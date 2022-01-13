@@ -145,6 +145,10 @@ set_defaults("source_set") {
   configs = []
 }
 
+set_defaults("executable") {
+  configs = []
+}
+
 set_defaults("static_library") {
   configs = []
 }
