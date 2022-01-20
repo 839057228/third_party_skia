@@ -28,9 +28,8 @@ if (defined(skia_settings)) {
 import("gn/ios.gni")
 
 config("skia_wno") {
-  # visibility = [ ":*" ]
-
   cflags = [
+    "-Wno-deprecated-declarations",
     "-Wno-pessimizing-move",
     "-Wno-return-type",
     "-Wno-sign-compare",
@@ -1820,7 +1819,6 @@ if (skia_enable_tools) {
       "tools/gpu/gl/GLTestContext.cpp",  # See comment below about
                                          # GrContextFactory workaround.
       "tools/gpu/mock/MockTestContext.cpp",
-      "tools/gpu/gl/none/CreatePlatformGLTestContext_none.cpp",
     ]
 
     libs = []
@@ -1834,6 +1832,8 @@ if (skia_enable_tools) {
         frameworks += [ "OpenGLES.framework" ]
       } else if (is_mac) {
         sources += [ "tools/gpu/gl/mac/CreatePlatformGLTestContext_mac.cpp" ]
+      } else if(defined(is_ohos) && is_ohos) {
+        sources += ["tools/gpu/gl/none/CreatePlatformGLTestContext_none.cpp",]
       }
       if (skia_use_angle) {
         deps += [ "${skia_third_party_dir}/angle2" ]
