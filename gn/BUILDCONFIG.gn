@@ -153,6 +153,10 @@ set_defaults("shared_library") {
   configs = []
 }
 
+set_defaults("executable") {
+  configs = []
+}
+
 if (is_win) {
   # Windows tool chain
   set_default_toolchain("${skia_root_dir}/gn/toolchain:msvc")
