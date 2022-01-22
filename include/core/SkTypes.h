@@ -20,7 +20,7 @@
 #define SK_NOTHING_ARG3(arg1, arg2, arg3)
 
 #if !defined(SK_BUILD_FOR_ANDROID) && !defined(SK_BUILD_FOR_IOS) && !defined(SK_BUILD_FOR_WIN) && \
-    !defined(SK_BUILD_FOR_UNIX) && !defined(SK_BUILD_FOR_MAC)
+    !defined(SK_BUILD_FOR_UNIX) && !defined(SK_BUILD_FOR_MAC) && !defined(SK_BUILD_FOR_OHOS)
 
     #ifdef __APPLE__
         #include <TargetConditionals.h>
@@ -276,13 +276,17 @@
 #  else
 #    define SK_DUMP_LINE_FORMAT "%s:%d"
 #  endif
-#  define SK_ABORT(message, ...) \
-    do { \
-        SkDebugf(SK_DUMP_LINE_FORMAT ": fatal error: \"" message "\"\n", \
-                 __FILE__, __LINE__, ##__VA_ARGS__); \
-        SK_DUMP_GOOGLE3_STACK(); \
-        sk_abort_no_print(); \
-    } while (false)
+#  ifdef SK_BUILD_FOR_OHOS
+#    define SK_ABORT(message, ...)
+#  else
+#    define SK_ABORT(message, ...) \
+      do { \
+          SkDebugf(SK_DUMP_LINE_FORMAT ": fatal error: \"" message "\"\n", \
+                   __FILE__, __LINE__, ##__VA_ARGS__); \
+          SK_DUMP_GOOGLE3_STACK(); \
+          sk_abort_no_print(); \
+      } while (false)
+#  endif
 #endif
 
 // If SK_R32_SHIFT is set, we'll use that to choose RGBA or BGRA.
@@ -487,6 +491,9 @@
     #define SkDEBUGFAILF(fmt, ...)
     #define SkDEBUGCODE(...)
     #define SkDEBUGF(...)
+    #ifdef SK_BUILD_FOR_OHOS
+      #define SkDebugf(...)
+    #endif
 
     // unlike SkASSERT, this macro executes its condition in the non-debug build.
     // The if is present so that this can be used with functions marked SK_WARN_UNUSED_RESULT.
