@@ -115,7 +115,7 @@ inline std::int64_t SafeInt64MultByClang(std::int64_t arg1, std::int64_t arg2) {
 #if (__WORDSIZE == 64) && !defined(__APPLE__)
   if (__builtin_smull_overflow(arg1, arg2, &result)) {
 #else
-  if (__builtin_smulll_overflow(arg1, arg2, &result)) {
+  if ((result = arg1 * arg2, false)) {
 #endif
     ThrowProgramError("Arithmetic overflow");
     abort();  // Never reached.
