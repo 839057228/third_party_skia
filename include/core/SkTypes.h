@@ -29,12 +29,12 @@
     #if defined(_WIN32) || defined(__SYMBIAN32__)
         #define SK_BUILD_FOR_WIN
     #elif defined(ANDROID) || defined(__ANDROID__)
-        #define SK_BUILD_FOR_ANDROID
+        // #define SK_BUILD_FOR_ANDROID
     #elif defined(linux) || defined(__linux) || defined(__FreeBSD__) || \
           defined(__OpenBSD__) || defined(__sun) || defined(__NetBSD__) || \
           defined(__DragonFly__) || defined(__Fuchsia__) || \
           defined(__GLIBC__) || defined(__GNU__) || defined(__unix__)
-        #define SK_BUILD_FOR_UNIX
+        // #define SK_BUILD_FOR_UNIX
     #elif TARGET_OS_IPHONE || TARGET_IPHONE_SIMULATOR
         #define SK_BUILD_FOR_IOS
     #else
@@ -233,7 +233,7 @@
 #endif
 
 #if !defined(SK_SUPPORT_GPU)
-#  define SK_SUPPORT_GPU 1
+#  define SK_SUPPORT_GPU true
 #endif
 
 #if SK_SUPPORT_GPU || SK_GRAPHITE_ENABLED

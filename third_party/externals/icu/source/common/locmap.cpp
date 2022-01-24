@@ -35,10 +35,10 @@
 #include "ulocimp.h"
 #include "unicode/uloc.h"
 
-#if U_PLATFORM_HAS_WIN32_API && UCONFIG_USE_WINDOWS_LCID_MAPPING_API
+// #if U_PLATFORM_HAS_WIN32_API && UCONFIG_USE_WINDOWS_LCID_MAPPING_API
 #include <windows.h>
 #include <winnls.h> // LCIDToLocaleName and LocaleNameToLCID
-#endif
+// #endif
 
 /*
  * Note:

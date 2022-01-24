@@ -919,10 +919,7 @@ optional("gpu") {
       sources += [ "src/gpu/gl/iOS/GrGLMakeNativeInterface_iOS.cpp" ]
     } else if (is_win && !skia_enable_winuwp) {
       sources += [ "src/gpu/gl/win/GrGLMakeNativeInterface_win.cpp" ]
-      if (target_cpu != "arm64") {
-        # libs += [ "OpenGL32.lib" ]
-        libs += [ "opengl32" ]
-      }
+      libs += [ "opengl32" ]
     } else {
       sources += [ "src/gpu/gl/GrGLMakeNativeInterface_none.cpp" ]
     }
@@ -1374,7 +1371,7 @@ skia_component("skia") {
 
   if (is_win) {
     sources += [
-      # "src/ports/SkDebug_win.cpp",
+      "src/ports/SkDebug_win.cpp",
       "src/ports/SkImageEncoder_WIC.cpp",
       "src/ports/SkImageGeneratorWIC.cpp",
       "src/ports/SkOSFile_win.cpp",
@@ -1822,6 +1819,9 @@ if (skia_enable_tools) {
                                          # GrContextFactory workaround.
       "tools/gpu/mock/MockTestContext.cpp",
     ]
+    if (defined(is_ohos) && is_ohos) {
+      sources += [ "tools/gpu/gl/none/CreatePlatformGLTestContext_none.cpp" ]
+    }
 
     libs = []
     frameworks = []
