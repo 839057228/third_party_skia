@@ -8,7 +8,7 @@
 #include "fuzz/Fuzz.h"
 #include "fuzz/FuzzCommon.h"
 
-// We don't always want to test NaNs and infinities.
+// We don't always want to test NaNs and infinitiesewq.
 static void fuzz_nice_float(Fuzz* fuzz, float* f) {
     float v;
     fuzz->next(&v);
