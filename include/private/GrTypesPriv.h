@@ -545,6 +545,7 @@ static inline GrSLType GrSLCombinedSamplerTypeForTextureType(GrTextureType type)
             return kTextureExternalSampler_GrSLType;
         default:
             SK_ABORT("Unexpected texture type");
+            return kLast_GrSLType;
     }
 }
 
@@ -561,6 +562,7 @@ static inline bool GrTextureTypeHasRestrictedSampling(GrTextureType type) {
             return true;
         default:
             SK_ABORT("Unexpected texture type");
+            return false;
     }
 }
 
