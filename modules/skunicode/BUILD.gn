@@ -5,7 +5,6 @@
 
 import("../../gn/skia.gni")
 import("skunicode.gni")
-import("//foundation/arkui/ace_engine/ace_config.gni")
 
 declare_args() {
   skia_use_runtime_icu = false
@@ -32,9 +31,6 @@ if (skia_use_icu) {
     if (skia_use_runtime_icu && (is_android || is_linux)) {
       sources += skia_unicode_runtime_icu_sources
       deps += [ "${skia_third_party_dir}/icu:headers" ]
-    } else if (use_new_skia) {
-      sources += skia_unicode_builtin_icu_sources
-      deps += [ "//third_party/icu/icu4c:shared_icuuc" ]
     } else {
       sources += skia_unicode_builtin_icu_sources
       deps += [ "${skia_third_party_dir}/icu" ]
