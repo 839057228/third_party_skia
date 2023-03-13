@@ -4,8 +4,9 @@
 # found in the LICENSE file.
 
 import("../../gn/skia.gni")
-import("//foundation/arkui/ace_engine/ace_config.gni")
-if ((skia_enable_svg && skia_use_expat) || use_new_skia) {
+import("//build/ohos_var.gni")
+
+if ((skia_enable_svg && skia_use_expat) || (use_new_skia)) {
   config("public_config") {
     defines = [ "SK_ENABLE_SVG" ]
     include_dirs = [ "include" ]
