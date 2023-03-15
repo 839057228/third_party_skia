@@ -912,11 +912,16 @@ optional("gpu") {
         libs += [ "android" ]
       }
     } else if (skia_use_egl) {
+      include_dirs = [
+        "//third_party/EGL/api",
+        "//third_party/openGLES/api",
+      ]
       sources += [
         "src/gpu/gl/egl/GrGLMakeEGLInterface.cpp",
         "src/gpu/gl/egl/GrGLMakeNativeInterface_egl.cpp",
       ]
-      libs += [ "EGL" ]
+      #libs += [ "EGL" ]
+      deps += [  "//foundation/graphic/graphic_2d:libgl" ]
     } else if (skia_use_webgl) {
       sources += [ "src/gpu/gl/webgl/GrGLMakeNativeInterface_webgl.cpp" ]
     } else if (is_linux && skia_use_x11) {
@@ -1858,8 +1863,10 @@ if (skia_enable_tools) {
     # in GrContextFactory. This only matters for OSes that can run Vulkan.
     if ((skia_use_gl || skia_use_vulkan) && target_cpu != "wasm") {
       if (is_android || skia_use_egl) {
+        include_dirs = [ "//third_party/EGL/api" ]
         sources += [ "tools/gpu/gl/egl/CreatePlatformGLTestContext_egl.cpp" ]
-        libs += [ "EGL" ]
+        #libs += [ "EGL" ]
+        deps += [  "//foundation/graphic/graphic_2d:libgl" ]
       } else if (is_linux) {
         sources += [ "tools/gpu/gl/glx/CreatePlatformGLTestContext_glx.cpp" ]
         libs += [
