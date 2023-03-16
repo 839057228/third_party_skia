@@ -51,7 +51,7 @@ config("skia_wno") {
 config("skia_public") {
   include_dirs = [ "." ]
 
-  defines = []
+  defines = [ "NEW_SKIA" ]
   cflags_objcc = []
   if (is_component_build) {
     defines += [ "SKIA_DLL" ]
