@@ -176,7 +176,7 @@ void Sk3DView::restore() {
     fRec = next;
 }
 
-#ifdef SK_BUILD_FOR_ANDROID_FRAMEWORK
+//#ifdef SK_BUILD_FOR_ANDROID_FRAMEWORK
 void Sk3DView::setCameraLocation(SkScalar x, SkScalar y, SkScalar z) {
     // the camera location is passed in inches, set in pt
     SkScalar lz = z * 72.0f;
@@ -197,7 +197,7 @@ SkScalar Sk3DView::getCameraLocationY() const {
 SkScalar Sk3DView::getCameraLocationZ() const {
     return fCamera.fLocation.z / 72.0f;
 }
-#endif
+//#endif
 
 void Sk3DView::translate(SkScalar x, SkScalar y, SkScalar z) {
     fRec->fMatrix.preTranslate(x, y, z);
