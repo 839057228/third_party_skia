@@ -277,7 +277,10 @@
 #    define SK_DUMP_LINE_FORMAT "%s:%d"
 #  endif
 #  ifdef SK_BUILD_FOR_OHOS
-#    define SK_ABORT(message, ...)
+#    define SK_ABORT(message, ...) \
+        do { \
+            sk_abort_no_print(); \
+        } while (false)
 #  else
 #    define SK_ABORT(message, ...) \
         do { \
