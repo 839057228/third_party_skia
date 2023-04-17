@@ -15,7 +15,7 @@ is_cross_platform_build =
     defined(build_cross_platform_version) && build_cross_platform_version
 
 if (is_cross_platform_build) {
-  import("//build/config/aosp/config.gni")
+  import("//build/config/config.gni")
   if (is_android) {
     ndk = aosp_ndk_root
     ndk_host = ""
@@ -57,6 +57,7 @@ if (is_cross_platform_build) {
   is_android = host_os == "android"
   is_mingw = current_os == "mingw"
   is_ios = current_os == "ios" || current_os == "tvos"
+  is_ohos = current_os == "ohos"
   is_tvos = current_os == "tvos"
   is_linux = current_os == "linux"
   is_mac = host_os == "mac"
@@ -67,4 +68,4 @@ if (is_cross_platform_build) {
 }
 
 is_fuchsia = host_os == "fuchsia"
-sanitize = ""
+sanitize_skia = ""
