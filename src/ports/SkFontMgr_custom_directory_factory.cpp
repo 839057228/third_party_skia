@@ -31,7 +31,7 @@ sk_sp<SkFontMgr> SkFontMgr::Factory()
     return SkFontMgr_New_Custom_Directory(SK_FONT_FILE_PREFIX);
 }
 #else
-sk_sp<SkFontMgr> SkFontMgr::Factory() 
+sk_sp<SkFontMgr> SkFontMgr::Factory()
 {
     return SkFontMgr_New_Custom_Directory(SK_FONT_FILE_PREFIX);
 }

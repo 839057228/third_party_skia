@@ -100,4 +100,3 @@ SkTypeface* SkFontStyleSet_OHOS::matchStyle(const SkFontStyle& pattern)
     }
     return nullptr;
 }
-
