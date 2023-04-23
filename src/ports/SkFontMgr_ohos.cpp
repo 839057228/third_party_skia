@@ -3,8 +3,8 @@
  *
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
- * 2021.2.10 SkFontMgr on ohos.
- *           Copyright (c) 2021 Huawei Device Co., Ltd. All rights reserved.
+ * 2023.4.23 SkFontMgr on ohos.
+ *           Copyright (c) 2023 Huawei Device Co., Ltd. All rights reserved.
  */
 
 #include "src/ports/SkFontMgr_ohos.h"

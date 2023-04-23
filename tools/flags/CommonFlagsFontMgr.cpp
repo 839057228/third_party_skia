@@ -6,7 +6,6 @@
  */
 
 #include "src/core/SkFontMgrPriv.h"
-//#include "src/ports/SkFontMgr_ohos.h"
 #include "tools/flags/CommandLineFlags.h"
 #include "tools/flags/CommonFlags.h"
 #include "tools/fonts/TestFontMgr.h"
@@ -28,14 +27,6 @@ static DEFINE_bool(gdi, false, "Use GDI instead of DirectWrite for font renderin
 #endif
 
 void SetDefaultFontMgr() {
-/*    if (!FLAGS_nativeFonts) {
-        gSkFontMgr_DefaultFactory = &ToolUtils::MakePortableFontMgr;
-    }
-#if defined(SK_BUILD_FOR_WIN)
-    if (FLAGS_gdi) {
-        gSkFontMgr_DefaultFactory = &SkFontMgr_New_GDI;
-    }
-#endif*/
     gSkFontMgr_DefaultFactory = &SkFontMgr_New_OHOS;
 }
 
