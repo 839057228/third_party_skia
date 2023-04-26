@@ -4,6 +4,7 @@
 
 import("../build_overrides/skia.gni")
 import("platform.gni")
+import("oh_skia.gni")
 
 if (!defined(is_skia_standalone)) {
   is_skia_standalone = true
@@ -114,6 +115,9 @@ declare_args() {
 declare_args() {
   skia_compile_sksl_tests = skia_compile_processors
   skia_enable_fontmgr_android = skia_use_expat && skia_use_freetype
+  if (use_oh_skia) {
+    skia_enable_fontmgr_ohos = true
+  }
   skia_enable_fontmgr_custom_directory = skia_use_freetype && !is_fuchsia
   skia_enable_fontmgr_custom_embedded = skia_use_freetype && !is_fuchsia
   skia_enable_fontmgr_custom_empty = skia_use_freetype

@@ -8,6 +8,7 @@ declare_args() {
 }
 
 import("../third_party.gni")
+import("../../gn/oh_skia.gni")
 
 if (skia_use_system_libpng) {
   system("libpng") {
@@ -21,7 +22,11 @@ if (skia_use_system_libpng) {
     ]
 
     defines = [ "PNG_SET_OPTION_SUPPORTED" ]
-    deps = [ "${skia_third_party_dir}/zlib" ]
+    if (use_oh_skia) {
+      deps = [ "//third_party/zlib:libz" ]
+    } else {
+      deps = [ "${skia_third_party_dir}/zlib" ]
+    }
     sources = [
       "../externals/libpng/png.c",
       "../externals/libpng/pngerror.c",

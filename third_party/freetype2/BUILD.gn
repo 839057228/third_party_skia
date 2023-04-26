@@ -4,11 +4,15 @@
 # found in the LICENSE file.
 
 import("../third_party.gni")
+import("../../gn/oh_skia.gni")
 
 declare_args() {
   # TODO: build from source all the time for testing?
-  skia_use_system_freetype2 =
-      (is_official_build || !(is_android || sanitize == "MSAN")) && !is_fuchsia
+  if (use_oh_skia) {
+    skia_use_system_freetype2 = false
+  } else {
+    skia_use_system_freetype2 = (is_official_build || !(is_android || sanitize_skia == "MSAN")) && !is_fuchsia
+  }
   skia_use_freetype_woff2 = false
 }
 
