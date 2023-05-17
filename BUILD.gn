@@ -1767,6 +1767,7 @@ if (use_oh_skia) {
   }
 
   ohos_shared_library("new_skia") {
+    innerapi_tags = [ "platformsdk" ]
     part_name = "third_party_skia"
     subsystem_name = "thirdparty"
 
