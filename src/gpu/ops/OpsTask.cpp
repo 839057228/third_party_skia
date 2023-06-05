@@ -658,7 +658,9 @@ bool OpsTask::onExecute(GrOpFlushState* flushState) {
             if (grGpu && tag.isGrTagValid()) {
                 grGpu->setCurrentGrResourceTag(tag);
             }
-
+#ifdef SK_BUILD_TRCE_FOR_OHOS
+        SkOHOSTraceUtil::addOpsCount(chain.head()->name());
+#endif
         GrOpFlushState::OpArgs opArgs(chain.head(),
                                       dstView,
                                       fUsesMSAASurface,
