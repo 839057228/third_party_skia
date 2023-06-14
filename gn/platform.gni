@@ -52,6 +52,7 @@ if (is_cross_platform_build) {
     win_toolchain_version = ""
     clang_win = ""
     cc_wrapper = ""
+    is_tvos = current_os == "tvos"
   }
 } else {
   is_android = host_os == "android"
