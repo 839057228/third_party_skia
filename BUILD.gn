@@ -466,7 +466,6 @@ optional("fontmgr_custom_directory_factory") {
   enabled = skia_enable_fontmgr_custom_directory
   deps = [ ":fontmgr_custom_directory" ]
   sources = [ "src/ports/SkFontMgr_custom_directory_factory.cpp" ]
-  defines = [ "SK_BUILD_FONT_MGR_FOR_PREVIEW_LINUX" ]
 }
 
 optional("fontmgr_custom_embedded") {
@@ -670,7 +669,7 @@ if (use_oh_skia) {
 
     deps += [ ":ohos_fontconfig.json" ]
 
-    if (graphic_standard_feature_wuji_enable) {
+    if (graphic_2d_feature_wuji_enable) {
       deps += [ "$ace_graphic_ext:ohos_fonts_wuji" ]
     } else if (ace_engine_standard_fonts_enable) {
       deps += [ "//base/global/system_resources:ohos_fonts" ]
