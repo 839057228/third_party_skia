@@ -26,6 +26,12 @@
 #include "src/gpu/text/GrTextBlobCache.h"
 #endif
 
+#ifdef ENABLE_DDGR_DATA_ST_OPT
+#include <sys/mman.h>
+#include "securec.h"
+#include "ashmem.h"
+#endif
+
 namespace {
 struct RunFontStorageEquivalent {
     SkScalar fSize, fScaleX;
@@ -855,6 +861,30 @@ void SkTextBlob::dump(std::string& desc, int depth) const {
     desc += split + "\t fUniqueID:" + std::to_string(fUniqueID) + "\n";
     desc += split + "}\n";
 }
+
+#ifdef ENABLE_DDGR_DATA_ST_OPT
+sk_sp<SkData> SkTextBlob::serialize_fast(const SkSerialProcs& procs, int* fd)
+{
+    SkBinaryWriteBuffer buffer;
+    buffer.setSerialProcs(procs);
+    SkTextBlobPriv::Flatten(*this, buffer);
+    size_t total = buffer.bytesWritten();
+    
+    bool useAshFlag = true;
+    int tmpFd = OHOS::AshmemCreate("ddgr_textblob", total);
+    if (ptr == nullptr) {
+        useAshFlag = false;
+    }
+    
+    sk_sp<SkData> data;
+    if (useAshFlag) {
+        data = SkData::MakeUninitialized(1);
+        buffer.writeToMemory(data->writable_data());
+    }
+    *fd = tmpFd;
+    return data;
+}
+#endif
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 

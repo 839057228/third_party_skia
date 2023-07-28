@@ -177,6 +177,10 @@ public:
     */
     sk_sp<SkData> serialize(const SkSerialProcs& procs) const;
 
+#ifdef ENABLE_DDGR_DATA_ST_OPT
+    sk_sp<SkData> serialize_fast(const SkSerialProcs& procs, int* fd);
+#endif
+
     /** Recreates SkTextBlob that was serialized into data. Returns constructed SkTextBlob
         if successful; otherwise, returns nullptr. Fails if size is smaller than
         required data length, or if data does not permit constructing valid SkTextBlob.
