@@ -471,6 +471,12 @@ void SkSVGDOM::render(SkCanvas* canvas) const {
     }
 }
 
+void SkSVGDOM::setResizePercentage(uint32_t resizePercentage)
+{
+    fContainerSize.fWidth *= resizePercentage / 100;
+    fContainerSize.fHeight *= resizePercentage / 100;
+} 
+
 const SkSize& SkSVGDOM::containerSize() const {
     return fContainerSize;
 }
