@@ -67,6 +67,7 @@ public:
      */
     void setContainerSize(const SkSize&);
 
+    void setResizePercentage(uint32_t resizePercentage);
     /**
      * DEPRECATED: use getRoot()->intrinsicSize() to query the root element intrinsic size.
      *
