@@ -38,7 +38,7 @@ bool SkSVGSVG::onPrepareToRender(SkSVGRenderContext* ctx) const {
         ctx->canvas()->concat(contentMatrix);
     }
 
-    float scaleToFitCanvas = min(ctx->canvas()->imageInfo().width() / viewPort.width(), ctx->canvas()->imageInfo().height() / viewPort.height());
+    float scaleToFitCanvas = std::min(ctx->canvas()->imageInfo().width() / viewPort.width(), ctx->canvas()->imageInfo().height() / viewPort.height());
     ctx->canvas()->concat(SkMatrix::Scale(scaleToFitCanvas, scaleToFitCanvas));
 
     if (viewPort != ctx->lengthContext().viewPort()) {
