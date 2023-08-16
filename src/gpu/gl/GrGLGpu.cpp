@@ -39,6 +39,7 @@
 #include "src/gpu/gl/GrGLTextureRenderTarget.h"
 #include "src/gpu/gl/builders/GrGLShaderStringBuilder.h"
 #include "src/sksl/SkSLCompiler.h"
+#include "hitrace_meter.h"
 
 #include <cmath>
 #include <memory>
@@ -1038,6 +1039,8 @@ void GrGLGpu::uploadTexData(SkISize texDims,
                             size_t bpp,
                             const GrMipLevel texels[],
                             int mipLevelCount) {
+    HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, "GrGLGpu::uploadTexData width = %d, height = %d", dstRect.width(),
+        dstRect.height());                        
     SkASSERT(!texDims.isEmpty());
     SkASSERT(!dstRect.isEmpty());
     SkASSERT(SkIRect::MakeSize(texDims).contains(dstRect));
@@ -1355,6 +1358,7 @@ sk_sp<GrTexture> GrGLGpu::onCreateTexture(SkISize dimensions,
                                           GrProtected isProtected,
                                           int mipLevelCount,
                                           uint32_t levelClearMask) {
+    HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, "GrGLGpu::onCreateTexture");                                        
     // We don't support protected textures in GL.
     if (isProtected == GrProtected::kYes) {
         return nullptr;
@@ -1666,8 +1670,6 @@ int GrGLGpu::getCompatibleStencilIndex(GrGLFormat format) {
 
 static void set_khr_debug_label(GrGLGpu* gpu, const GrGLuint id) {
     if (gpu->glCaps().debugSupport()) {
-        SkString label = SkStringPrintf("Skia_Texture_%d", id);
-        GR_GL_CALL(gpu->glInterface(), ObjectLabel(GR_GL_TEXTURE, id, -1, label.c_str()));
     }
 }
 
@@ -1701,6 +1703,7 @@ GrGLuint GrGLGpu::createTexture(SkISize dimensions,
                                 GrRenderable renderable,
                                 GrGLTextureParameters::SamplerOverriddenState* initialState,
                                 int mipLevelCount) {
+    HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, "GrGLGpu::createTexture");
     SkASSERT(format != GrGLFormat::kUnknown);
     SkASSERT(!GrGLFormatIsCompressed(format));
 
@@ -1710,7 +1713,8 @@ GrGLuint GrGLGpu::createTexture(SkISize dimensions,
     if (!id) {
         return 0;
     }
-
+    HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, "GrGLGpu::createTexture GenTextures -%d, dimensions.width = %d,
+        dimensions.height = %d", id, dimensions.width(), dimensions.height());
     this->bindTextureToScratchUnit(target, id);
 
     set_khr_debug_label(this, id);
@@ -1732,6 +1736,8 @@ GrGLuint GrGLGpu::createTexture(SkISize dimensions,
     if (internalFormat) {
         if (this->glCaps().formatSupportsTexStorage(format)) {
             auto levelCount = std::max(mipLevelCount, 1);
+            HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, "GrGLGpu::createTexture TexStorage2D, levelCount -%d
+             internalFormat -%u", levelCount, internalFormat);
             GrGLenum error = GL_ALLOC_CALL(TexStorage2D(target, levelCount, internalFormat,
                                                         dimensions.width(), dimensions.height()));
             success = (error == GR_GL_NO_ERROR);
