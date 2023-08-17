@@ -96,7 +96,7 @@ private:
     const sk_sp<skresources::ResourceProvider> fResourceProvider;
     const SkSVGIDMapper                        fIDMapper;
     float                                      fSVGResizePercentage;
-    SkSize                 fContainerSize;
+    SkSize                                     fContainerSize;
 };
 
 #endif // SkSVGDOM_DEFINED
