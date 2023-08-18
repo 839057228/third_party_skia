@@ -161,6 +161,7 @@ std::tuple<bool, SkVector> check_integer_translate(
     // (0, 0) through both the initial matrix and the draw matrix; take the difference.
     SkVector translation = drawMatrix.mapOrigin() - initialMatrix.mapOrigin();
 
+
     return {SkScalarIsInt(translation.x()) && SkScalarIsInt(translation.y()), translation};
 }
 
