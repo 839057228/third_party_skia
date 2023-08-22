@@ -22,7 +22,6 @@
 #include "src/gpu/effects/GrSkSLFP.h"
 #include "src/gpu/text/GrTextBlob.h"
 #include "src/gpu/text/GrTextBlobCache.h"
-
 #if SK_GPU_V1
 #include "src/gpu/ops/AtlasTextOp.h"
 #endif
@@ -43,13 +42,29 @@ GrRecordingContext::ProgramData::~ProgramData() = default;
 GrRecordingContext::GrRecordingContext(sk_sp<GrContextThreadSafeProxy> proxy, bool ddlRecording)
         : INHERITED(std::move(proxy))
         , fAuditTrail(new GrAuditTrail())
-        , fArenas(ddlRecording) {
+        , fArenas(ddlRecording)
+#ifdef SK_DEBUG_CHECK
+        , threadId_(gettid())
+#endif
+{
     fProxyProvider = std::make_unique<GrProxyProvider>(this);
 }
 
 GrRecordingContext::~GrRecordingContext() {
 #if SK_GPU_V1
     skgpu::v1::AtlasTextOp::ClearCache();
+#endif
+}
+
+
+void GrRecordingContext::checkThreadId() const {
+#ifdef SK_DEBUG_CHECK
+    auto id = gettid();
+    if (id == threadId_) {
+        return;
+    }
+    SkDebugInfo("checkThreadId %{public}d threadId_ %{public}d", id, threadId_);
+    abort();
 #endif
 }
 
