@@ -80,7 +80,7 @@ SkSVGImage::ImageInfo SkSVGImage::LoadImage(const sk_sp<skresources::ResourcePro
 void SkSVGImage::onRender(const SkSVGRenderContext& ctx) const {
     // Per spec: x, w, width, height attributes establish the new viewport.
     const SkSVGLengthContext& lctx = ctx.lengthContext();
-    const SkRect viewPort = lctx.resolveRectForNode(fX, fY, fWidth, fHeight);
+    const SkRect viewPort = lctx.resolveRect(fX, fY, fWidth, fHeight);
 
     const auto imgInfo = LoadImage(ctx.resourceProvider(), fHref, viewPort, fPreserveAspectRatio);
     if (!imgInfo.fImage) {
@@ -97,5 +97,5 @@ SkPath SkSVGImage::onAsPath(const SkSVGRenderContext&) const { return {}; }
 
 SkRect SkSVGImage::onObjectBoundingBox(const SkSVGRenderContext& ctx) const {
     const SkSVGLengthContext& lctx = ctx.lengthContext();
-    return lctx.resolveRectForNode(fX, fY, fWidth, fHeight);
+    return lctx.resolveRect(fX, fY, fWidth, fHeight);
 }

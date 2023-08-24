@@ -26,7 +26,7 @@ bool SkSVGRect::parseAndSetAttribute(const char* n, const char* v) {
 }
 
 SkRRect SkSVGRect::resolve(const SkSVGLengthContext& lctx) const {
-    const auto rect = lctx.resolveRectForNode(fX, fY, fWidth, fHeight);
+    const auto rect = lctx.resolveRect(fX, fY, fWidth, fHeight);
 
     // https://www.w3.org/TR/SVG11/shapes.html#RectElementRXAttribute:
     //
@@ -53,9 +53,9 @@ SkRRect SkSVGRect::resolve(const SkSVGLengthContext& lctx) const {
     };
 
     const auto [ rxlen, rylen ] = radii();
-    const auto rx = std::min(lctx.resolveForNode(rxlen, SkSVGLengthContext::LengthType::kHorizontal),
+    const auto rx = std::min(lctx.resolve(rxlen, SkSVGLengthContext::LengthType::kHorizontal),
                              rect.width() / 2),
-               ry = std::min(lctx.resolveForNode(rylen, SkSVGLengthContext::LengthType::kVertical),
+               ry = std::min(lctx.resolve(rylen, SkSVGLengthContext::LengthType::kVertical),
                              rect.height() / 2);
 
     return SkRRect::MakeRectXY(rect, rx, ry);
@@ -75,5 +75,5 @@ SkPath SkSVGRect::onAsPath(const SkSVGRenderContext& ctx) const {
 }
 
 SkRect SkSVGRect::onObjectBoundingBox(const SkSVGRenderContext& ctx) const {
-    return ctx.lengthContext().resolveRectForNode(fX, fY, fWidth, fHeight);
+    return ctx.lengthContext().resolveRect(fX, fY, fWidth, fHeight);
 }
