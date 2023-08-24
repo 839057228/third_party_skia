@@ -63,11 +63,11 @@ SkRRect SkSVGRect::resolve(const SkSVGLengthContext& lctx) const {
 
 void SkSVGRect::onDraw(SkCanvas* canvas, const SkSVGLengthContext& lctx,
                        const SkPaint& paint, SkPathFillType) const {
-    canvas->drawRRect(this->resolveForNode(lctx), paint);
+    canvas->drawRRect(this->resolve(lctx), paint);
 }
 
 SkPath SkSVGRect::onAsPath(const SkSVGRenderContext& ctx) const {
-    SkPath path = SkPath::RRect(this->resolveForNode(ctx.lengthContext()));
+    SkPath path = SkPath::RRect(this->resolve(ctx.lengthContext()));
 
     this->mapToParent(&path);
 
