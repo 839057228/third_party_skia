@@ -53,10 +53,6 @@ private:
     SkSVGImage() : INHERITED(SkSVGTag::kImage) {}
 
     using INHERITED = SkSVGTransformableNode;
-    
-    bool isFitedSize = false;
-
-    void checkFitSize(const SkSVGLengthContext&);
 };
 
 #endif  // SkSVGImage_DEFINED

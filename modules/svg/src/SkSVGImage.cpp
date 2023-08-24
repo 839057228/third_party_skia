@@ -25,15 +25,6 @@ bool SkSVGImage::parseAndSetAttribute(const char* n, const char* v) {
 }
 
 
-void SkSVGImage::checkFitSize(const SkSVGLengthContext& lctx) {
-    if (isFitedSize) return;
-    fX *= DEFAULT_RESIZE_PERCENTAGE / lctx.getResizePercentage();
-    fY *= DEFAULT_RESIZE_PERCENTAGE / lctx.getResizePercentage();
-    fWidth *= DEFAULT_RESIZE_PERCENTAGE / lctx.getResizePercentage();
-    fHeight *= DEFAULT_RESIZE_PERCENTAGE / lctx.getResizePercentage();
-    isFitedSize = true;
-}
-
 bool SkSVGImage::onPrepareToRender(SkSVGRenderContext* ctx) const {
     // Width or height of 0 disables rendering per spec:
     // https://www.w3.org/TR/SVG11/struct.html#ImageElement
@@ -86,11 +77,10 @@ SkSVGImage::ImageInfo SkSVGImage::LoadImage(const sk_sp<skresources::ResourcePro
     return {std::move(image), dst};
 }
 
-void SkSVGImage::onRender(const SkSVGRenderContext& ctx) {
+void SkSVGImage::onRender(const SkSVGRenderContext& ctx) const {
     // Per spec: x, w, width, height attributes establish the new viewport.
     const SkSVGLengthContext& lctx = ctx.lengthContext();
-    checkFitSize(lctx);
-    const SkRect viewPort = lctx.resolveRect(fX, fY, fWidth, fHeight);
+    const SkRect viewPort = lctx.resolveRectForNode(fX, fY, fWidth, fHeight);
 
     const auto imgInfo = LoadImage(ctx.resourceProvider(), fHref, viewPort, fPreserveAspectRatio);
     if (!imgInfo.fImage) {
@@ -105,8 +95,7 @@ void SkSVGImage::onRender(const SkSVGRenderContext& ctx) {
 
 SkPath SkSVGImage::onAsPath(const SkSVGRenderContext&) const { return {}; }
 
-SkRect SkSVGImage::onObjectBoundingBox(const SkSVGRenderContext& ctx) {
+SkRect SkSVGImage::onObjectBoundingBox(const SkSVGRenderContext& ctx) const {
     const SkSVGLengthContext& lctx = ctx.lengthContext();
-    checkFitSize(lctx);
-    return lctx.resolveRect(fX, fY, fWidth, fHeight);
+    return lctx.resolveRectForNode(fX, fY, fWidth, fHeight);
 }

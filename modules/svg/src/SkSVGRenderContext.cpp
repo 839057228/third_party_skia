@@ -81,6 +81,39 @@ SkRect SkSVGLengthContext::resolveRect(const SkSVGLength& x, const SkSVGLength& 
         this->resolve(h, SkSVGLengthContext::LengthType::kVertical));
 }
 
+SkScalar SkSVGLengthContext::resolveForNode(const SkSVGLength& l, LengthType t) const {
+    switch (l.unit()) {
+    case SkSVGLength::Unit::kNumber:
+        // Fall through.
+    case SkSVGLength::Unit::kPX:
+        return l.value();
+    case SkSVGLength::Unit::kPercentage:
+        return l.value() * length_size_for_type(fViewport, t) / 100;
+    case SkSVGLength::Unit::kCM:
+        return l.value() * fDPI * kCMMultiplier;
+    case SkSVGLength::Unit::kMM:
+        return l.value() * fDPI * kMMMultiplier;
+    case SkSVGLength::Unit::kIN:
+        return l.value() * fDPI * kINMultiplier;
+    case SkSVGLength::Unit::kPT:
+        return l.value() * fDPI * kPTMultiplier;
+    case SkSVGLength::Unit::kPC:
+        return l.value() * fDPI * kPCMultiplier;
+    default:
+        SkDebugf("unsupported unit type: <%d>\n", (int)l.unit());
+        return 0;
+    }
+}
+
+SkRect SkSVGLengthContext::resolveRectForNode(const SkSVGLength& x, const SkSVGLength& y,
+                                       const SkSVGLength& w, const SkSVGLength& h) const {
+    return SkRect::MakeXYWH(
+        this->resolveForNode(x, SkSVGLengthContext::LengthType::kHorizontal),
+        this->resolveForNode(y, SkSVGLengthContext::LengthType::kVertical),
+        this->resolveForNode(w, SkSVGLengthContext::LengthType::kHorizontal),
+        this->resolveForNode(h, SkSVGLengthContext::LengthType::kVertical));
+}
+
 namespace {
 
 SkPaint::Cap toSkCap(const SkSVGLineCap& cap) {

@@ -25,18 +25,8 @@ bool SkSVGRect::parseAndSetAttribute(const char* n, const char* v) {
            this->setRy(SkSVGAttributeParser::parse<SkSVGLength>("ry", n, v));
 }
 
-void SkSVGRect::checkFitSize(const SkSVGLengthContext& lctx) {
-    if (isFitedSize) return;
-    fX *= DEFAULT_RESIZE_PERCENTAGE / lctx.getResizePercentage();
-    fY *= DEFAULT_RESIZE_PERCENTAGE / lctx.getResizePercentage();
-    fWidth *= DEFAULT_RESIZE_PERCENTAGE / lctx.getResizePercentage();
-    fHeight *= DEFAULT_RESIZE_PERCENTAGE / lctx.getResizePercentage();
-    isFitedSize = true;
-}
-
-SkRRect SkSVGRect::resolve(const SkSVGLengthContext& lctx) {
-    checkFitSize(lctx);
-    const auto rect = lctx.resolveRect(fX, fY, fWidth, fHeight);
+SkRRect SkSVGRect::resolve(const SkSVGLengthContext& lctx) const {
+    const auto rect = lctx.resolveRectForNode(fX, fY, fWidth, fHeight);
 
     // https://www.w3.org/TR/SVG11/shapes.html#RectElementRXAttribute:
     //
@@ -63,9 +53,9 @@ SkRRect SkSVGRect::resolve(const SkSVGLengthContext& lctx) {
     };
 
     const auto [ rxlen, rylen ] = radii();
-    const auto rx = std::min(lctx.resolve(rxlen, SkSVGLengthContext::LengthType::kHorizontal),
+    const auto rx = std::min(lctx.resolveForNode(rxlen, SkSVGLengthContext::LengthType::kHorizontal),
                              rect.width() / 2),
-               ry = std::min(lctx.resolve(rylen, SkSVGLengthContext::LengthType::kVertical),
+               ry = std::min(lctx.resolveForNode(rylen, SkSVGLengthContext::LengthType::kVertical),
                              rect.height() / 2);
 
     return SkRRect::MakeRectXY(rect, rx, ry);
@@ -73,18 +63,17 @@ SkRRect SkSVGRect::resolve(const SkSVGLengthContext& lctx) {
 
 void SkSVGRect::onDraw(SkCanvas* canvas, const SkSVGLengthContext& lctx,
                        const SkPaint& paint, SkPathFillType) const {
-    canvas->drawRRect(this->resolve(lctx), paint);
+    canvas->drawRRect(this->resolveForNode(lctx), paint);
 }
 
 SkPath SkSVGRect::onAsPath(const SkSVGRenderContext& ctx) const {
-    SkPath path = SkPath::RRect(this->resolve(ctx.lengthContext()));
+    SkPath path = SkPath::RRect(this->resolveForNode(ctx.lengthContext()));
 
     this->mapToParent(&path);
 
     return path;
 }
 
-SkRect SkSVGRect::onObjectBoundingBox(const SkSVGRenderContext& ctx) {
-    checkFitSize(ctx.lengthContext());
-    return ctx.lengthContext().resolveRect(fX, fY, fWidth, fHeight);
+SkRect SkSVGRect::onObjectBoundingBox(const SkSVGRenderContext& ctx) const {
+    return ctx.lengthContext().resolveRectForNode(fX, fY, fWidth, fHeight);
 }
