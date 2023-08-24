@@ -40,10 +40,10 @@ public:
     void setViewPort(const SkSize& viewport) { fViewport = viewport; }
 
     SkScalar resolve(const SkSVGLength&, LengthType) const;
-    SkScalar resolveForNode(const SkSVGLength&, LengthType) const;
+    SkScalar resolveForSVG(const SkSVGLength&, LengthType) const;
     SkRect   resolveRect(const SkSVGLength& x, const SkSVGLength& y,
                          const SkSVGLength& w, const SkSVGLength& h) const;
-    SkRect   resolveRectForNode(const SkSVGLength& x, const SkSVGLength& y,
+    SkRect   resolveRectForSVG(const SkSVGLength& x, const SkSVGLength& y,
                          const SkSVGLength& w, const SkSVGLength& h) const;
 
 private:

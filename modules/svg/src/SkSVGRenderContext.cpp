@@ -48,7 +48,7 @@ constexpr SkScalar kCMMultiplier = kMMMultiplier * 10;
 
 }  // namespace
 
-SkScalar SkSVGLengthContext::resolve(const SkSVGLength& l, LengthType t) const {
+SkScalar SkSVGLengthContext::resolveForSVG(const SkSVGLength& l, LengthType t) const {
     switch (l.unit()) {
     case SkSVGLength::Unit::kNumber:
         // Fall through.
@@ -72,16 +72,16 @@ SkScalar SkSVGLengthContext::resolve(const SkSVGLength& l, LengthType t) const {
     }
 }
 
-SkRect SkSVGLengthContext::resolveRect(const SkSVGLength& x, const SkSVGLength& y,
+SkRect SkSVGLengthContext::resolveRectForSVG(const SkSVGLength& x, const SkSVGLength& y,
                                        const SkSVGLength& w, const SkSVGLength& h) const {
     return SkRect::MakeXYWH(
-        this->resolve(x, SkSVGLengthContext::LengthType::kHorizontal),
-        this->resolve(y, SkSVGLengthContext::LengthType::kVertical),
-        this->resolve(w, SkSVGLengthContext::LengthType::kHorizontal),
-        this->resolve(h, SkSVGLengthContext::LengthType::kVertical));
+        this->resolveForSVG(x, SkSVGLengthContext::LengthType::kHorizontal),
+        this->resolveForSVG(y, SkSVGLengthContext::LengthType::kVertical),
+        this->resolveForSVG(w, SkSVGLengthContext::LengthType::kHorizontal),
+        this->resolveForSVG(h, SkSVGLengthContext::LengthType::kVertical));
 }
 
-SkScalar SkSVGLengthContext::resolveForNode(const SkSVGLength& l, LengthType t) const {
+SkScalar SkSVGLengthContext::resolve(const SkSVGLength& l, LengthType t) const {
     switch (l.unit()) {
     case SkSVGLength::Unit::kNumber:
         // Fall through.
@@ -105,13 +105,13 @@ SkScalar SkSVGLengthContext::resolveForNode(const SkSVGLength& l, LengthType t) 
     }
 }
 
-SkRect SkSVGLengthContext::resolveRectForNode(const SkSVGLength& x, const SkSVGLength& y,
+SkRect SkSVGLengthContext::resolveRect(const SkSVGLength& x, const SkSVGLength& y,
                                        const SkSVGLength& w, const SkSVGLength& h) const {
     return SkRect::MakeXYWH(
-        this->resolveForNode(x, SkSVGLengthContext::LengthType::kHorizontal),
-        this->resolveForNode(y, SkSVGLengthContext::LengthType::kVertical),
-        this->resolveForNode(w, SkSVGLengthContext::LengthType::kHorizontal),
-        this->resolveForNode(h, SkSVGLengthContext::LengthType::kVertical));
+        this->resolve(x, SkSVGLengthContext::LengthType::kHorizontal),
+        this->resolve(y, SkSVGLengthContext::LengthType::kVertical),
+        this->resolve(w, SkSVGLengthContext::LengthType::kHorizontal),
+        this->resolve(h, SkSVGLengthContext::LengthType::kVertical));
 }
 
 namespace {
