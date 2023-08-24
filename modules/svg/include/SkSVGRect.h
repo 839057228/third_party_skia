@@ -41,6 +41,10 @@ private:
     SkRRect resolve(const SkSVGLengthContext&) const;
 
     using INHERITED = SkSVGShape;
+    
+    bool isFitedSize = false;
+
+    void checkFitSize(const SkSVGLengthContext&);
 };
 
 #endif // SkSVGRect_DEFINED

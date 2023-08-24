@@ -13,6 +13,8 @@
 #include "modules/svg/include/SkSVGRenderContext.h"
 #include "modules/svg/include/SkSVGValue.h"
 
+static constexpr float DEFAULT_RESIZE_PERCENTAGE = 100;
+
 SkSVGRect::SkSVGRect() : INHERITED(SkSVGTag::kRect) {}
 
 bool SkSVGRect::parseAndSetAttribute(const char* n, const char* v) {
@@ -25,7 +27,17 @@ bool SkSVGRect::parseAndSetAttribute(const char* n, const char* v) {
            this->setRy(SkSVGAttributeParser::parse<SkSVGLength>("ry", n, v));
 }
 
+void SkSVGRect::checkFitSize(const SkSVGLengthContext& lctx) {
+    if (isFitedSize) return;
+    fX *= DEFAULT_RESIZE_PERCENTAGE / lctx.fResizePercentage;
+    fY *= DEFAULT_RESIZE_PERCENTAGE / lctx.fResizePercentage;
+    fWidth *= DEFAULT_RESIZE_PERCENTAGE / lctx.fResizePercentage;
+    fHeight *= DEFAULT_RESIZE_PERCENTAGE / lctx.fResizePercentage;
+    isFitedSize = true;
+}
+
 SkRRect SkSVGRect::resolve(const SkSVGLengthContext& lctx) const {
+    checkFitSize(lctx);
     const auto rect = lctx.resolveRect(fX, fY, fWidth, fHeight);
 
     // https://www.w3.org/TR/SVG11/shapes.html#RectElementRXAttribute:
@@ -75,5 +87,6 @@ SkPath SkSVGRect::onAsPath(const SkSVGRenderContext& ctx) const {
 }
 
 SkRect SkSVGRect::onObjectBoundingBox(const SkSVGRenderContext& ctx) const {
+    checkFitSize(ctx.lengthContext());
     return ctx.lengthContext().resolveRect(fX, fY, fWidth, fHeight);
 }

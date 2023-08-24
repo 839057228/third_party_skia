@@ -13,6 +13,8 @@
 #include "modules/svg/include/SkSVGValue.h"
 #include "src/utils/SkOSPath.h"
 
+static constexpr float DEFAULT_RESIZE_PERCENTAGE = 100;
+
 bool SkSVGImage::parseAndSetAttribute(const char* n, const char* v) {
     return INHERITED::parseAndSetAttribute(n, v) ||
            this->setX(SkSVGAttributeParser::parse<SkSVGLength>("x", n, v)) ||
@@ -22,6 +24,16 @@ bool SkSVGImage::parseAndSetAttribute(const char* n, const char* v) {
            this->setHref(SkSVGAttributeParser::parse<SkSVGIRI>("xlink:href", n, v)) ||
            this->setPreserveAspectRatio(SkSVGAttributeParser::parse<SkSVGPreserveAspectRatio>(
                    "preserveAspectRatio", n, v));
+}
+
+
+void SkSVGImage::checkFitSize(const SkSVGLengthContext& lctx) {
+    if (isFitedSize) return;
+    fX *= DEFAULT_RESIZE_PERCENTAGE / lctx.fResizePercentage;
+    fY *= DEFAULT_RESIZE_PERCENTAGE / lctx.fResizePercentage;
+    fWidth *= DEFAULT_RESIZE_PERCENTAGE / lctx.fResizePercentage;
+    fHeight *= DEFAULT_RESIZE_PERCENTAGE / lctx.fResizePercentage;
+    isFitedSize = true;
 }
 
 bool SkSVGImage::onPrepareToRender(SkSVGRenderContext* ctx) const {
@@ -79,6 +91,7 @@ SkSVGImage::ImageInfo SkSVGImage::LoadImage(const sk_sp<skresources::ResourcePro
 void SkSVGImage::onRender(const SkSVGRenderContext& ctx) const {
     // Per spec: x, w, width, height attributes establish the new viewport.
     const SkSVGLengthContext& lctx = ctx.lengthContext();
+    checkFitSize(lctx);
     const SkRect viewPort = lctx.resolveRect(fX, fY, fWidth, fHeight);
 
     const auto imgInfo = LoadImage(ctx.resourceProvider(), fHref, viewPort, fPreserveAspectRatio);
@@ -96,5 +109,6 @@ SkPath SkSVGImage::onAsPath(const SkSVGRenderContext&) const { return {}; }
 
 SkRect SkSVGImage::onObjectBoundingBox(const SkSVGRenderContext& ctx) const {
     const SkSVGLengthContext& lctx = ctx.lengthContext();
+    checkFitSize(lctx);
     return lctx.resolveRect(fX, fY, fWidth, fHeight);
 }
