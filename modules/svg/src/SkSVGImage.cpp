@@ -13,8 +13,6 @@
 #include "modules/svg/include/SkSVGValue.h"
 #include "src/utils/SkOSPath.h"
 
-static constexpr float DEFAULT_RESIZE_PERCENTAGE = 100;
-
 bool SkSVGImage::parseAndSetAttribute(const char* n, const char* v) {
     return INHERITED::parseAndSetAttribute(n, v) ||
            this->setX(SkSVGAttributeParser::parse<SkSVGLength>("x", n, v)) ||
@@ -29,10 +27,10 @@ bool SkSVGImage::parseAndSetAttribute(const char* n, const char* v) {
 
 void SkSVGImage::checkFitSize(const SkSVGLengthContext& lctx) {
     if (isFitedSize) return;
-    fX *= DEFAULT_RESIZE_PERCENTAGE / lctx.fResizePercentage;
-    fY *= DEFAULT_RESIZE_PERCENTAGE / lctx.fResizePercentage;
-    fWidth *= DEFAULT_RESIZE_PERCENTAGE / lctx.fResizePercentage;
-    fHeight *= DEFAULT_RESIZE_PERCENTAGE / lctx.fResizePercentage;
+    fX *= DEFAULT_RESIZE_PERCENTAGE / lctx.getResizePercentage();
+    fY *= DEFAULT_RESIZE_PERCENTAGE / lctx.getResizePercentage();
+    fWidth *= DEFAULT_RESIZE_PERCENTAGE / lctx.getResizePercentage();
+    fHeight *= DEFAULT_RESIZE_PERCENTAGE / lctx.getResizePercentage();
     isFitedSize = true;
 }
 
@@ -88,7 +86,7 @@ SkSVGImage::ImageInfo SkSVGImage::LoadImage(const sk_sp<skresources::ResourcePro
     return {std::move(image), dst};
 }
 
-void SkSVGImage::onRender(const SkSVGRenderContext& ctx) const {
+void SkSVGImage::onRender(const SkSVGRenderContext& ctx) {
     // Per spec: x, w, width, height attributes establish the new viewport.
     const SkSVGLengthContext& lctx = ctx.lengthContext();
     checkFitSize(lctx);
@@ -107,7 +105,7 @@ void SkSVGImage::onRender(const SkSVGRenderContext& ctx) const {
 
 SkPath SkSVGImage::onAsPath(const SkSVGRenderContext&) const { return {}; }
 
-SkRect SkSVGImage::onObjectBoundingBox(const SkSVGRenderContext& ctx) const {
+SkRect SkSVGImage::onObjectBoundingBox(const SkSVGRenderContext& ctx) {
     const SkSVGLengthContext& lctx = ctx.lengthContext();
     checkFitSize(lctx);
     return lctx.resolveRect(fX, fY, fWidth, fHeight);

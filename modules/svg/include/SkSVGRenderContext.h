@@ -35,6 +35,7 @@ public:
         kOther,
     };
 
+    const float& getResizePercentage() const { return fResizePercentage; }
     const SkSize& viewPort() const { return fViewport; }
     void setViewPort(const SkSize& viewport) { fViewport = viewport; }
 
