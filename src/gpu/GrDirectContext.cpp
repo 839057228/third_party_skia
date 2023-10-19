@@ -329,21 +329,27 @@ void GrDirectContext::purgeUnlockedResources(bool scratchResourcesOnly) {
     fGpu->releaseUnlockedBackendObjects();
 }
 
-void GrDirectContext::purgeUnlockAndSafeCacheGpuResources() {
+bool GrDirectContext::purgeUnlockAndSafeCacheGpuResources(bool scratchResourceOnly) {
     ASSERT_SINGLE_OWNER
 
-    if (this->abandoned()) {
-        return;
+    if (!scratchResourceOnly) {
+        if (this->abandoned()) {
+            return true;
+        }
+
+        bool ret = fResourceCache->purgeUnlockAndSafeCacheGpuResources(scratchResourceOnly);
+        fResourceCache->purgeAsNeeded();
+
+        // The textBlob Cache doesn't actually hold any GPU resource but this is a convenient
+        // place to purge stale blobs
+        this->getTextBlobCache()->purgeStaleBlobs();
+
+        fGpu->releaseUnlockedBackendObjects();
+        return ret;
+    } else {
+        return fResourceCache->purgeUnlockAndSafeCacheGpuResources(scratchResourceOnly);
     }
 
-    fResourceCache->purgeUnlockAndSafeCacheGpuResources();
-    fResourceCache->purgeAsNeeded();
-
-    // The textBlob Cache doesn't actually hold any GPU resource but this is a convenient
-    // place to purge stale blobs
-    this->getTextBlobCache()->purgeStaleBlobs();
-
-    fGpu->releaseUnlockedBackendObjects();
 }
 
 void GrDirectContext::purgeUnlockedResourcesByTag(bool scratchResourceseOnly, const GrGpuResourceTag tag) {

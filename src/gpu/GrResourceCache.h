@@ -68,6 +68,8 @@ public:
 
     // Default maximum number of bytes of gpu memory of budgeted resources in the cache.
     static const size_t kDefaultMaxSize             = 256 * (1 << 20);
+    // Resource count threshold to purge
+    uint32_t kMaxPurgeSize = 50;
 
     /** Used to access functionality needed by GrGpuResource for lifetime management. */
     class ResourceAccess;
@@ -167,6 +169,16 @@ public:
         return nullptr;
     }
 
+    /*
+     * Set the count of gpu resources to purge.
+     */
+    void setPurgeCount(uint32_t number);
+
+    /*
+     * Obtain the count of gpu resources to purge.
+     */
+    uint32_t getPurgeCount() const;
+
     /**
      * Query whether a unique key exists in the cache.
      */
@@ -186,7 +198,7 @@ public:
     }
 
     void purgeUnlockedResourcesByTag(bool scratchResourceOnly, const GrGpuResourceTag tag);
-    void purgeUnlockAndSafeCacheGpuResources();
+    bool purgeUnlockAndSafeCacheGpuResources(bool scratchResourceOnly);
 
     // Purge unlocked resources not used since the passed point in time. If 'scratchResourcesOnly'
     // is true the purgeable resources containing persistent data are spared. If it is false then
@@ -381,6 +393,7 @@ private:
     uint32_t                            fTimestamp = 0;
     PurgeableQueue                      fPurgeableQueue;
     ResourceArray                       fNonpurgeableResources;
+    SkTDArray<GrGpuResource*>           fScratchResources;
 
     // This map holds all resources that can be used as scratch resources.
     ScratchMap                          fScratchMap;

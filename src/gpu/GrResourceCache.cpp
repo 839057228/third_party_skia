@@ -716,28 +716,45 @@ void GrResourceCache::purgeUnlockedResources(const GrStdSteadyClock::time_point*
     this->validate();
 }
 
-void GrResourceCache::purgeUnlockAndSafeCacheGpuResources() {
-    fThreadSafeCache->dropUniqueRefs(nullptr);
-    // Sort the queue
-    fPurgeableQueue.sort();
+void GrResourceCache::setPurgeCount(uint32_t number) {
+    kMaxPurgeSize = number;
+}
 
-    //Make a list of the scratch resources to delete
-    SkTDArray<GrGpuResource*> scratchResources;
-    for (int i = 0; i < fPurgeableQueue.count(); i++) {
-        GrGpuResource* resource = fPurgeableQueue.at(i);
-        SkASSERT(resource->resourcePriv().isPurgeable());
-        if (!resource->getUniqueKey().isValid()) {
-            *scratchResources.append() = resource;
+uint32_t GrResourceCache::getPurgeCount() const {
+    return kMaxPurgeSize;
+}
+
+bool GrResourceCache::purgeUnlockAndSafeCacheGpuResources(bool scratchResourceOnly) {
+    if (!scratchResourceOnly) {
+        fThreadSafeCache->dropUniqueRefs(nullptr);
+
+        // Sort the queue
+        fPurgeableQueue.sort();
+
+        // Make a list of the scratch resources to delete
+        for (int i = 0; i < fPurgeableQueue.count(); i++) {
+            GrGpuResource *resource = fPurgeableQueue.at(i);
+            SkASSERT(resource->resourcePriv().isPurgeable());
+            if (!resource->getUniqueKey().isValid()) {
+                *fScratchResources.append() = resource;
+            }
         }
     }
 
-    //Delete the scatch resource. This must be done as a separate pass
-    //to avoid messing up the sorted order of the queue
-    for (int i = 0; i <scratchResources.count(); i++) {
-        scratchResources.getAt(i)->cacheAccess().release();
+    // Delete the scratch resource. But there are the limit(kMaxPurgeSize) of resources to purge.
+    int releaseNumber = 0;
+    while (fScratchResources.count()) {
+        auto resource = fScratchResources.top();
+        if (resource) {
+            resource->cacheAccess().release();
+        }
+        fScratchResources.pop();
+        if (++releaseNumber > kMaxPurgeSize) {
+            break;
+        }
     }
-
     this->validate();
+    return fScratchResources.empty();
 }
 
 void GrResourceCache::purgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GrGpuResourceTag tag) {
