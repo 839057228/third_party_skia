@@ -457,7 +457,12 @@ bool GrVkPrimaryCommandBuffer::beginRenderPass(GrVkGpu* gpu,
                                                const VkClearValue clearValues[],
                                                const GrSurface* target,
                                                const SkIRect& bounds,
+#ifdef SK_VK_PARTIALRENDER
+                                               bool forSecondaryCB,
+                                               std:vector<SkIRect>& renderAreas) {
+#else
                                                bool forSecondaryCB) {
+#endif
     SkASSERT(fIsActive);
     SkASSERT(!fActiveRenderPass);
 
@@ -481,6 +486,24 @@ bool GrVkPrimaryCommandBuffer::beginRenderPass(GrVkGpu* gpu,
 
     VkSubpassContents contents = forSecondaryCB ? VK_SUBPASS_CONTENTS_SECONDARY_COMMAND_BUFFERS
                                                 : VK_SUBPASS_CONTENTS_INLINE;
+
+#ifdef SK_VK_PARTIALRENDER
+    VkRenderPassDamageRegionBeginInfo renderPassDamageRegionBeginInfo {};
+    std::vector<VkRect2D> regions;
+    if (!renderAreas.empty()) {
+        renderPassDamageRegionBeginInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_DAMAGE_REGION_BEGIN_INFO_TYPE;
+        renderPassDamageRegionBeginInfo.pNext = nullptr;
+
+        for (auto &rect : renderAreas) {
+            VkRect2D vkRect = {{rect.fLeft, rect.fTop}, {rect.width(), rect.height()}};
+            regions.push_back(vkRect);
+        }
+
+        renderPassDamageRegionBeginInfo.regionCount = static_cast<uint32_t>(renderAreas.size());
+        renderPassDamageRegionBeginInfo.regions = regions.data();
+        beginInfo.pNext = &renderPassDamageRegionBeginInfo;
+    }
+#endif
 
     GR_VK_CALL(gpu->vkInterface(), CmdBeginRenderPass(fCmdBuffer, &beginInfo, contents));
     fActiveRenderPass = renderPass;

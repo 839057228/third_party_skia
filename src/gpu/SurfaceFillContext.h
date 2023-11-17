@@ -101,6 +101,10 @@ public:
 
     virtual sk_sp<GrRenderTask> refRenderTask() = 0;
 
+#ifdef SK_VK_PARTIALRENDER
+    virtual void setDrawingArea(const std::vector<SkIRect>& rects) {}
+#endif
+
 protected:
     SurfaceFillContext(GrRecordingContext* rContext,
                        GrSurfaceProxyView readView,

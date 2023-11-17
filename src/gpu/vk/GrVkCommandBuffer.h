@@ -219,7 +219,12 @@ public:
                          const VkClearValue clearValues[],
                          const GrSurface* target,
                          const SkIRect& bounds,
+#ifdef SK_VK_PARTIALRENDER
+                         bool forSecondaryCB,
+                         std:vector<SkIRect>& renderAreas);
+#else
                          bool forSecondaryCB);
+#endif
     void endRenderPass(const GrVkGpu* gpu);
 
     void nexSubpass(GrVkGpu* gpu, bool forSecondaryCB);

@@ -138,6 +138,10 @@ public:
      */
     void executeDrawable(std::unique_ptr<SkDrawable::GpuDrawHandler>);
 
+#ifdef SK_VK_PARTIALRENDER
+    virtual void setDrawingArea(const std::vector<SkIRect>& rects) {}
+#endif
+
 protected:
     GrOpsRenderPass() : fOrigin(kTopLeft_GrSurfaceOrigin), fRenderTarget(nullptr) {}
 

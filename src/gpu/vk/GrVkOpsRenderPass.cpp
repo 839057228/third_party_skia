@@ -205,7 +205,11 @@ bool GrVkOpsRenderPass::beginRenderPass(const VkClearValue& clearColor,
     }
 
     if (!fGpu->beginRenderPass(fCurrentRenderPass, fFramebuffer, &clearColor, fRenderTarget,
+#ifdef SK_VK_PARTIALRENDER
+                               adjustedBounds, firstSubpassUsesSecondaryCB, fDrawingArea)) {
+#else
                                adjustedBounds, firstSubpassUsesSecondaryCB)) {
+#endif
         if (fCurrentSecondaryCommandBuffer) {
             fCurrentSecondaryCommandBuffer->end(fGpu);
         }
@@ -607,6 +611,12 @@ void GrVkOpsRenderPass::inlineUpload(GrOpFlushState* state, GrDeferredTextureUpl
 
     this->addAdditionalRenderPass(false);
 }
+
+#ifdef SK_VK_PARTIALRENDER
+void GrVkOpsRenderPass::setDrawingArea(const std::vector<SkIRect>& rects) {
+    fDrwaingArea = rects;
+}
+#endif
 
 ////////////////////////////////////////////////////////////////////////////////
 

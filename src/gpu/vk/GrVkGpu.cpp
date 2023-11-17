@@ -2488,7 +2488,12 @@ bool GrVkGpu::beginRenderPass(const GrVkRenderPass* renderPass,
                               const VkClearValue* colorClear,
                               const GrSurface* target,
                               const SkIRect& renderPassBounds,
+#ifdef SK_VK_PARTIALRENDER
+                              bool forSecondaryCB,
+                              std:vector<SkIRect>& renderAreas) {
+#else
                               bool forSecondaryCB) {
+#endif
     if (!this->currentCommandBuffer()) {
         return false;
     }
@@ -2510,7 +2515,11 @@ bool GrVkGpu::beginRenderPass(const GrVkRenderPass* renderPass,
     clears[stencilIndex].depthStencil.stencil = 0;
 
    return this->currentCommandBuffer()->beginRenderPass(
+#ifdef SK_VK_PARTIALRENDER
+        this, renderPass, std::move(framebuffer), clears, target, renderPassBounds, forSecondaryCB, renderAreas);
+#else
         this, renderPass, std::move(framebuffer), clears, target, renderPassBounds, forSecondaryCB);
+#endif
 }
 
 void GrVkGpu::endRenderPass(GrRenderTarget* target, GrSurfaceOrigin origin,

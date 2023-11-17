@@ -59,6 +59,10 @@ public:
 
     const GrSurfaceProxyView& writeSurfaceView() const { return fWriteView; }
 
+#ifdef SK_VK_PARTIALRENDER
+    void setDrawingArea(const std::vector<SkIRect>& rects) override;
+#endif
+
 protected:
     /**
      * Creates a constant color paint for a clear, using src-over if possible to improve batching.
@@ -96,6 +100,10 @@ private:
     sk_sp<OpsTask> fOpsTask;
 
     bool fFlushTimeOpsTask;
+
+#ifdef SK_VK_PARTIALRENDER
+    std::vector<SkIRect> fDrawingArea;
+#endif
 
     using INHERITED = skgpu::SurfaceFillContext;
 };

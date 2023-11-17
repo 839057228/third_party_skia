@@ -46,6 +46,10 @@ public:
 
     void submit();
 
+#ifdef SK_VK_PARTIALRENDER
+    void setDrawingArea(const std::vector<SkIRect>& rects) override;
+#endif
+
 #ifdef SK_DEBUG
     bool isActive() const { return fIsActive; }
 #endif
@@ -126,6 +130,10 @@ private:
     // a outstanding secondary command buffer allocated from that pool that we'll try to access
     // after the pool as been reset.
     bool fIsActive = false;
+#endif
+
+#ifdef SK_VK_PARTIALRENDER
+    std::vector<SkIRect> fDrawingArea;
 #endif
 
     using INHERITED = GrOpsRenderPass;
