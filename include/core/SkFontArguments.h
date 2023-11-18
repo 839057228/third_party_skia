@@ -22,6 +22,15 @@ struct SkFontArguments {
         int coordinateCount;
     };
 
+    /** Used to adjust the font thickness, width, tilt and other attributes
+     *  fTag is font axis labe
+     *  the value of the font axis
+     */
+    struct AxisAttribute {
+        SkFourByteTag fTag;
+        float fStyleValue;
+    };
+
     SkFontArguments() : fCollectionIndex(0), fVariationDesignPosition{nullptr, 0} {}
 
     /** Specify the index of the desired font.
@@ -31,6 +40,18 @@ struct SkFontArguments {
      */
     SkFontArguments& setCollectionIndex(int collectionIndex) {
         fCollectionIndex = collectionIndex;
+        return *this;
+    }
+
+    /** Used to set the axial parameters of the font.
+     *
+     *  axes: A pointer to the Axis type indicating the starting address of the axial parameter array
+     *  axisCount: one represents the number of axial parameters.
+     */
+    SkFontArguments& setAxes(const AxisAttribute* axes, int axisCount) {
+        fVariationDesignPosition.coordinates =
+                reinterpret_cast<const VariationPosition::Coordinate*>(axes);
+        fVariationDesignPosition.coordinateCount = axisCount;
         return *this;
     }
 
