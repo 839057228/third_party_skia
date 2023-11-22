@@ -36,7 +36,7 @@ using RenderGroup = struct RenderGroup {
 using SymbolLayers = struct SymbolLayers {
     uint32_t symbolGlyohId_;
     std::vector<std::vector<size_t>> layers_;
-    std::vector<RenderGroup> renderGroups;
+    std::vector<RenderGroup> renderGroups_;
 };
 
 class SK_API HWSymbolData
@@ -44,7 +44,7 @@ class SK_API HWSymbolData
 public:
     SymbolLayers symbolInfo_;
     SkPath path_;
-}
+};
 
 class SK_API HWSymbol
 {
@@ -133,6 +133,6 @@ public:
 private:
     SymbolLayers symbolInfo_;
     SkFont font_;
-}
+};
 
 #endif
