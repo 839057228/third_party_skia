@@ -19,14 +19,14 @@
 #include "third_party/skia/include/effects/SkDashPathEffect.h"
 #include "third_party/skia/include/effects/SkDiscretePathEffect.h"
 
-using SCorlor = struct SCorlor {
+using SColor = struct SColor {
     float a_ = 1;
     U8CPU r_ = 0;
     U8CPU g_ = 0;
     U8CPU b_ = 0;
 };
 
-using RenderGruop = struct RenderGruop {
+using RenderGroup = struct RenderGroup {
     std::vector<size_t> layerIndexes_;
     std::vector<size_t> maskIndexs_;
     SColor color_;
@@ -36,7 +36,7 @@ using RenderGruop = struct RenderGruop {
 using SymbolLayers = struct SymbolLayers {
     uint32_t symbolGlyohId_;
     std::vector<std::vector<size_t>> layers_;
-    std::vector<RenderGruop> renderGroups;
+    std::vector<RenderGroup> renderGroups;
 };
 
 class SK_API HWSymbolData
@@ -96,7 +96,7 @@ public:
                 }
                 path_stemp.reset();
                 points.clear();
-                SKUNREACHABLE;
+                SkUNREACHABLE;
                 break;
             }
         }
@@ -106,7 +106,7 @@ public:
     }
 
     static void MultilayerPath(const std::vector<std::vector<size_t>>& multMap,
-        const std::vecctor<SkPath>& paths, std::vector<SkPath>& multPaths)
+        const std::vector<SkPath>& paths, std::vector<SkPath>& multPaths)
     {
         if (multMap.empty()) {
             SkPath path;
