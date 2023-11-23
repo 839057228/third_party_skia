@@ -26,11 +26,14 @@ using SColor = struct SColor {
     U8CPU b_ = 0;
 };
 
-using RenderGroup = struct RenderGroup {
+using GroupInfo = struct GroupInfo {
     std::vector<size_t> layerIndexes_;
-    std::vector<size_t> maskIndexs_;
+    std::vector<size_t> maskIndexes_;
+}
+
+using RenderGroup = struct RenderGroup {
+    std::vector<GroupInfo> groupInfo_;
     SColor color_;
-    bool isMask_ = false;
 };
 
 using SymbolLayers = struct SymbolLayers {
