@@ -42,6 +42,18 @@ using SymbolLayers = struct SymbolLayers {
     std::vector<RenderGroup> renderGroups_;
 };
 
+enum SymbolRenderingStrategy {
+    SINGLE = 0,
+    MULTIPLE_COLOR = 1,
+    MULTIPLE_OPACITY = 2,
+};
+
+using SymbolLayersGroups = struct SymbolLayersGroups {
+    uint32_t symbolGlyohId_;
+    std::vector<std::vector<size_t>> layers_;
+    std::map<SymbolRenderingStrategy, std::vector<RenderGroup>> renderModeGroups_;
+};
+
 class SK_API HWSymbolData
 {
 public:
@@ -134,7 +146,7 @@ public:
     void Read();
 
 private:
-    SymbolLayers symbolInfo_;
+    SymbolLayersGroups symbolInfo_;
     SkFont font_;
 };
 

@@ -14,17 +14,28 @@ void HWSymbol::Read()
 {
     // 67
     std::vector<std::vector<size_t>> paths = {{0}, {1}, {2, 3}};
-    RenderGroup group1 = {
-        std::vector<size_t>{0, 1},
-        std::vector<size_t>{},
-        SColor{1, 0X00, 0X00, 0X00}
-    };
-    RenderGroup group2 = {
-        std::vector<size_t>{2},
-        std::vector<size_t>{},
-        SColor{1, 0X28, 0XCD, 0X41}
-    };
+    GroupInfo groupInfo = {std::vector<size_t>{0, 1}, std::vector<size_t>{}};
+    
+    RenderGroup group1;
+    group1.groupInfo_ = {groupInfo};
+    group1.color_ = SColor{1, 0x00, 0x00, 0x00};
+
+    groupInfo.layerIndexes_ = std::vector<size_t>{2};
+    RenderGroup group2;
+    group2.groupInfo_ = {groupInfo};
+    group2.color_ = SColor{1, 0x28, 0xCD, 0x41};
+
     std::vector<RenderGroup> groups = {group1, group2};
+    std::map<SymbolRenderingStrategy , std::vector<RenderGroup>> renderGroups;
+    renderGroups.insert({SymbolRenderingStrategy::MULTIPLE_COLOR, groups});
+
+    groupInfo.layerIndexes_ = std::vector<size_t>{0, 1, 2};
+    group1.groupInfo_ = {groupInfo};
+    group1.color_ = SColor{1, 0x00, 0x00, 0x00};
+    renderGroups.insert({SymbolRenderingStrategy::SINGLE, std::vector<RenderGroup>>{group1}});
+
+    SymbolLayersGroups symbol67g = {67, paths, renderGroups};
+
     SymbolLayers symbol67 = {67, paths, groups};
     symbolInfo_ = symbol67;
 }
