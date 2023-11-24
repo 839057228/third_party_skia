@@ -29,7 +29,7 @@ using SColor = struct SColor {
 using GroupInfo = struct GroupInfo {
     std::vector<size_t> layerIndexes_;
     std::vector<size_t> maskIndexes_;
-}
+};
 
 using RenderGroup = struct RenderGroup {
     std::vector<GroupInfo> groupInfo_;
@@ -145,8 +145,19 @@ public:
     void InitDemo();
     void Read();
 
+    void SetFontSize(float size) {
+        font_.setSize(size);
+    }
+
+    HWSymbolData GetSymbolData() const {
+        HWSymbolData data;
+        data.symbolInfo_ = symbolInfo_;
+        font_.getPath(symbolInfo_.symbolGlyohId_, &data.path_);
+    }
+
 private:
-    SymbolLayersGroups symbolInfo_;
+
+    SymbolLayers symbolInfo_;
     SkFont font_;
 };
 

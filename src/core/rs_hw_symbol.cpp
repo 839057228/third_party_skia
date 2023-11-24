@@ -27,12 +27,12 @@ void HWSymbol::Read()
 
     std::vector<RenderGroup> groups = {group1, group2};
     std::map<SymbolRenderingStrategy , std::vector<RenderGroup>> renderGroups;
-    renderGroups.insert({SymbolRenderingStrategy::MULTIPLE_COLOR, groups});
+    renderGroups.insert(std::pair(SymbolRenderingStrategy::MULTIPLE_COLOR, groups));
 
     groupInfo.layerIndexes_ = std::vector<size_t>{0, 1, 2};
     group1.groupInfo_ = {groupInfo};
     group1.color_ = SColor{1, 0x00, 0x00, 0x00};
-    renderGroups.insert({SymbolRenderingStrategy::SINGLE, std::vector<RenderGroup>>{group1}});
+    renderGroups.insert(std::pair(SymbolRenderingStrategy::SINGLE, std::vector<RenderGroup>{group1}));
 
     SymbolLayersGroups symbol67g = {67, paths, renderGroups};
 
