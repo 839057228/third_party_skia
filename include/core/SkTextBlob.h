@@ -524,6 +524,6 @@ private:
 */
 SK_API SkGlyphID GetGlyphIDforTextBlob(const SkTextBlob* blob);
 
-SK_API SkPath GetGlyphIDforTextBlob(const SkGlyphID& glyphId, const SkTextBlob* blob);
+SK_API SkPath GetPathforTextBlob(const SkGlyphID& glyphId, const SkTextBlob* blob);
 
 #endif // SkTextBlob_DEFINED

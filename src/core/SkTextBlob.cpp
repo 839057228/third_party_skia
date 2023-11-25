@@ -1056,7 +1056,7 @@ SkGlyphID GetGlyphIDforTextBlob(const SkTextBlob* blob)
     return glyphId;
 }
 
-SkPath GetGlyphIDforTextBlob(const SkGlyphID& glyphId, const SkTextBlob* blob)
+SkPath GetPathforTextBlob(const SkGlyphID& glyphId, const SkTextBlob* blob)
 {
     SkPath path;
     SkTextBlobRunIterator it(blob);

@@ -158,6 +158,7 @@ public:
         HWSymbolData data;
         data.symbolInfo_ = symbolInfo_;
         font_.getPath(symbolInfo_.symbolGlyphId_, &data.path_);
+        return data;
     }
 
 private:
