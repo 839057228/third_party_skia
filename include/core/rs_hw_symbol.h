@@ -48,6 +48,11 @@ enum SymbolRenderingStrategy {
     MULTIPLE_OPACITY = 2,
 };
 
+enum EffectStrategy {
+    SCALE = 0,
+    HIERARCHICAL = 1,
+};
+
 using SymbolLayersGroups = struct SymbolLayersGroups {
     uint32_t symbolGlyphId_;
     std::vector<std::vector<size_t>> layers_;
