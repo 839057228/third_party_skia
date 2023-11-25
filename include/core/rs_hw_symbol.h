@@ -37,7 +37,7 @@ using RenderGroup = struct RenderGroup {
 };
 
 using SymbolLayers = struct SymbolLayers {
-    uint32_t symbolGlyohId_;
+    uint32_t symbolGlyphId_;
     std::vector<std::vector<size_t>> layers_;
     std::vector<RenderGroup> renderGroups_;
 };
@@ -49,7 +49,7 @@ enum SymbolRenderingStrategy {
 };
 
 using SymbolLayersGroups = struct SymbolLayersGroups {
-    uint32_t symbolGlyohId_;
+    uint32_t symbolGlyphId_;
     std::vector<std::vector<size_t>> layers_;
     std::map<SymbolRenderingStrategy, std::vector<RenderGroup>> renderModeGroups_;
 };
@@ -152,7 +152,7 @@ public:
     HWSymbolData GetSymbolData() const {
         HWSymbolData data;
         data.symbolInfo_ = symbolInfo_;
-        font_.getPath(symbolInfo_.symbolGlyohId_, &data.path_);
+        font_.getPath(symbolInfo_.symbolGlyphId_, &data.path_);
     }
 
 private:
