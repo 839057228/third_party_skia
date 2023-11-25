@@ -518,4 +518,12 @@ private:
     RunBuffer              fCurrentRunBuffer;
 };
 
+/** function GetGlyphIDforTextBlob:
+ * Obtain the path of the first glyph from SkTextBlob blob
+ * 
+*/
+SK_API SkGlyphID GetGlyphIDforTextBlob(const SkTextBlob* blob);
+
+SK_API SkPath GetGlyphIDforTextBlob(const SkGlyphID& glyphId, const SkTextBlob* blob);
+
 #endif // SkTextBlob_DEFINED
