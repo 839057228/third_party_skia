@@ -49,8 +49,9 @@ enum SymbolRenderingStrategy {
 };
 
 enum EffectStrategy {
-    SCALE = 0,
-    HIERARCHICAL = 1,
+    NONE = 0,
+    SCALE = 1,
+    HIERARCHICAL = 2,
 };
 
 using SymbolLayersGroups = struct SymbolLayersGroups {
