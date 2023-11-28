@@ -49,6 +49,10 @@ SurfaceFillContext::SurfaceFillContext(GrRecordingContext* rContext,
         , fFlushTimeOpsTask(flushTimeOpsTask) {
     fOpsTask = sk_ref_sp(rContext->priv().drawingManager()->getLastOpsTask(this->asSurfaceProxy()));
 
+#ifdef SK_VK_PARTIALRENDER
+    fDrawingArea = {};
+#endif
+
     SkDEBUGCODE(this->validate();)
 }
 
@@ -127,7 +131,14 @@ OpsTask* SurfaceFillContext::getOpsTask() {
     SkDEBUGCODE(this->validate();)
 
     if (!fOpsTask || fOpsTask->isClosed()) {
+#ifdef SK_VK_PARTIALRENDER
+        OpsTask* opsTask = this->replaceOpsTask();
+        if (opsTask && !fDrawingArea.empty()) {
+            opsTask->setDrawingArea(fDrawingArea);
+        }
+#else
         this->replaceOpsTask();
+#endif
     }
     SkASSERT(!fOpsTask->isClosed());
     return fOpsTask.get();
@@ -253,4 +264,9 @@ bool SurfaceFillContext::blitTexture(GrSurfaceProxyView view,
     return true;
 }
 
+#ifdef SK_VK_PARTIALRENDER
+void SurfaceFillContext::setDrawingArea(const std::vector<SkIRect>& rects) {
+    fDrwaingArea = rects;
+}
+#endif
 } // namespace skgpu::v1

@@ -56,6 +56,10 @@ public:
                 const SkPaint* paint) override;
     bool onDraw(sk_sp<const SkDeferredDisplayList>, SkIPoint offset) override;
 
+#ifdef SK_VK_PARTIALRENDER
+    void onSetDrawingArea(const std::vector<SkIRect>& rects) override;
+#endif
+
     skgpu::BaseDevice* getDevice();
 
 private:

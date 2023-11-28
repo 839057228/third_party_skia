@@ -142,6 +142,10 @@ public:
     // called by SkSurface to compute a new genID
     uint32_t newGenerationID();
 
+#ifdef SK_VK_PARTIALRENDER
+    virtual void onSetDrawingArea(const std::vector<SkIRect>& rects) {}
+#endif
+
 private:
     std::unique_ptr<SkCanvas>   fCachedCanvas;
     sk_sp<SkImage>              fCachedImage;

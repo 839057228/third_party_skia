@@ -368,6 +368,13 @@ GrSemaphoresSubmitted SkSurface::flush(const GrFlushInfo& info,
 void SkSurface::flush() {
     this->flush({});
 }
+
+#ifdef SK_VK_PARTIALRENDER
+void SkSurface::setDrawingArea(const std::vector<SkIRect>& rects) {
+    return asSB(this)->onSetDrawingArea(rects);
+}
+#endif
+
 #else
 void SkSurface::flush() {} // Flush is a no-op for CPU surfaces
 

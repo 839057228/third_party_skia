@@ -100,6 +100,10 @@ public:
     // renderPass compatible. Return the number of tasks merged into 'this'.
     int mergeFrom(SkSpan<const sk_sp<GrRenderTask>> tasks);
 
+#ifdef SK_VK_PARTIALRENDER
+    void setDrawingArea(const std::vector<SkIRect>& rects);
+#endif
+
 #ifdef SK_DEBUG
     int numClips() const override { return fNumClips; }
     void visitProxies_debugOnly(const GrVisitProxyFunc&) const override;
@@ -286,6 +290,10 @@ private:
 
     SkRect fTotalBounds = SkRect::MakeEmpty();
     SkIRect fClippedContentBounds = SkIRect::MakeEmpty();
+
+#ifdef SK_VK_PARTIALRENDER
+    std::vector<SkIRect> fDrawingArea;
+#endif
 };
 
 } // namespace skgpu::v1

@@ -191,7 +191,12 @@ public:
                          const VkClearValue* colorClear,
                          const GrSurface*,
                          const SkIRect& renderPassBounds,
+#ifdef SK_VK_PARTIALRENDER
+                         bool forSecondaryCB,
+                         std:vector<SkIRect>& renderAreas);
+#else
                          bool forSecondaryCB);
+#endif
     void endRenderPass(GrRenderTarget* target, GrSurfaceOrigin origin, const SkIRect& bounds);
 
     // Returns true if VkResult indicates success and also checks for device lost or OOM. Every

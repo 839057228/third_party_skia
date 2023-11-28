@@ -373,6 +373,12 @@ GrOp::Owner OpsTask::OpChain::appendOp(
     return nullptr;
 }
 
+#ifdef SK_VK_PARTIALRENDER
+void OpsTask::setDrawingArea(const std::vector<SkIRect>& rects) {
+    fDrawingArea = rects;
+}
+#endif
+
 inline void OpsTask::OpChain::validate() const {
 #ifdef SK_DEBUG
     fList.validate();
@@ -398,6 +404,9 @@ OpsTask::OpsTask(GrDrawingManager* drawingMgr,
         , fArenas{std::move(arenas)}
           SkDEBUGCODE(, fNumClips(0)) {
     this->addTarget(drawingMgr, view.detachProxy());
+#ifdef SK_VK_PARTIALRENDER
+    fDrawingArea = {};
+#endif
 }
 
 void OpsTask::deleteOps() {
@@ -640,6 +649,11 @@ bool OpsTask::onExecute(GrOpFlushState* flushState) {
     if (!renderPass) {
         return false;
     }
+#ifdef SK_VK_PARTIALRENDER
+    if (!fDrawingArea.empty()) {
+        renderPass->setDrawingArea(fDrawingArea);
+    }
+#endif
     flushState->setOpsRenderPass(renderPass);
     renderPass->begin();
 

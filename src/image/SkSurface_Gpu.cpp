@@ -27,8 +27,14 @@
 #include "src/image/SkImage_Base.h"
 #include "src/image/SkImage_Gpu.h"
 #include "src/image/SkSurface_Base.h"
+#ifdef SK_VK_PARTIALRENDER
+#include "src/gpu/SurfaceFillContext.h"
+#endif
 
 #if SK_SUPPORT_GPU
+#ifdef SK_VK_PARTIALRENDER
+namespace skgpu {class SurfaceFillContext;}
+#endif
 
 SkSurface_Gpu::SkSurface_Gpu(sk_sp<skgpu::BaseDevice> device)
     : INHERITED(device->width(), device->height(), &device->surfaceProps())
@@ -388,6 +394,13 @@ bool SkSurface_Gpu::onDraw(sk_sp<const SkDeferredDisplayList> ddl, SkIPoint offs
     direct->priv().createDDLTask(std::move(ddl), view.asRenderTargetProxyRef(), offset);
     return true;
 }
+
+#ifdef SK_VK_PARTIALRENDER
+void SkSurface_Gpu::onSetDrawingArea(const std::vector<SkIRect>& rects) {
+    skgpu::SurfaceFillContext* surfaceFillContext = fDevice->surfaceFillContext();
+    surfaceFillContext->setDrawingArea(rects);
+}
+#endif
 
 ///////////////////////////////////////////////////////////////////////////////
 
