@@ -178,7 +178,12 @@ SkImage_Raster::SkImage_Raster(const SkImageInfo& info, sk_sp<SkData> data, size
 
 SkImage_Raster::~SkImage_Raster() {
 #if SK_SUPPORT_GPU
-    SkASSERT(!fPinnedView);  // want the caller to have manually unpinned
+    if (releasePinnedViewFunc) {
+        releasePinnedViewFunc(fPinnedView);
+        fPinnedView = GrSurfaceProxyView();
+    } else {
+        SkASSERT(!fPinnedView);
+    }
 #endif
 }
 
