@@ -123,6 +123,10 @@ public:
 
     virtual GrBackendTexture onGetBackendTexture(bool flushPendingGrContextIO,
                                                  GrSurfaceOrigin* origin) const;
+    using ReleasePinnedViewFunc = std::function<void(GrSurfaceProxyView& proxyView)>;
+    virtual void setReleasePinnedViewFunc(ReleasePinnedViewFunc func) {
+        releasePinnedViewFunc = func;
+    }
 #endif
 
     virtual bool onPinAsTexture(GrRecordingContext*) const { return false; }
@@ -196,6 +200,7 @@ protected:
     static GrSurfaceProxyView FindOrMakeCachedMipmappedView(GrRecordingContext*,
                                                             GrSurfaceProxyView,
                                                             uint32_t imageUniqueID);
+    ReleasePinnedViewFunc releasePinnedViewFunc = nullptr;
 #endif
 
 private:
