@@ -535,8 +535,7 @@ void OpsTask::onPrepare(GrOpFlushState* flushState) {
             chain.head()->prepare(flushState);
             flushState->setOpArgs(nullptr);
             if (grGpu && tag.isGrTagValid()) {
-                GrGpuResourceTag grGpuResourceTag;
-                grGpu->setCurrentGrResourceTag(grGpuResourceTag);
+                grGpu->popGrResourceTag();
             }
         }
     }
@@ -671,8 +670,7 @@ bool OpsTask::onExecute(GrOpFlushState* flushState) {
         chain.head()->execute(flushState, chain.bounds());
         flushState->setOpArgs(nullptr);
         if (grGpu && tag.isGrTagValid()) {
-                GrGpuResourceTag grGpuResourceTag;
-                grGpu->setCurrentGrResourceTag(grGpuResourceTag);
+                grGpu->popGrResourceTag();
             }
     }
 
