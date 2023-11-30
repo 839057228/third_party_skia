@@ -1342,7 +1342,7 @@ int FontConfig_OHOS::parseConfigOfHmSymbol(const char* fname, SkString fontDir)
         strcat_s(fullname, len, "\\");
     }
 #else
-    if (fontDir[fontDir.size() - 1] != '/' {
+    if (fontDir[fontDir.size() - 1] != '/') {
         strcat_s(fullname, len, "/");
     }
 #endif
