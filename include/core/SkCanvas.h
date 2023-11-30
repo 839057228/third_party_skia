@@ -64,8 +64,8 @@ class SkSurface_Base;
 class SkTextBlob;
 class SkVertices;
 
-class HWSymbolData;
-class HWSymbol;
+class HMSymbolData;
+class HMSymbol;
 
 namespace skstd {
     template<typename T> class optional;
@@ -1870,12 +1870,12 @@ public:
         this->drawTextBlob(blob.get(), x, y, paint);
     }
 
-    /** Draws HWSymbol at locate wih paint.
-        @param symbol  HWSymbol information
+    /** Draws HMSymbol at locate wih paint.
+        @param symbol  HMSymbol information
         @param locate  draw locate
         @param paint  blend, color, stroking, and so on, used to draw
     */
-    void drawSymbol(const HWSymbolData& symbol, SkPoint locate, const SkPaint& paint) {
+    void drawSymbol(const HMSymbolData& symbol, SkPoint locate, const SkPaint& paint) {
         this->onDrawSymbol(symbol, locate, paint);
     }
 
@@ -2252,7 +2252,7 @@ protected:
     virtual void onDrawTextBlob(const SkTextBlob* blob, SkScalar x, SkScalar y,
                                 const SkPaint& paint);
 
-    virtual void onDrawSymbol(const HWSymbolData& symbol, SkPoint locate, const SkPaint& paint) {}
+    virtual void onDrawSymbol(const HMSymbolData& symbol, SkPoint locate, const SkPaint& paint) {}
 
     virtual void onDrawGlyphRunList(const SkGlyphRunList& glyphRunList, const SkPaint& paint);
 

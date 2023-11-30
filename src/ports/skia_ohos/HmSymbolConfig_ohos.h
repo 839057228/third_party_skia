@@ -1,6 +1,6 @@
 #include <unordered_map>
 #include "include/core/SkTypes.h"
-#include "include/core/rs_hw_symbol.h"
+#include "include/core/rs_hm_symbol.h"
 
 class SK_API HmSymbolConfig_OHOS
 {

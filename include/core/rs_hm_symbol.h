@@ -1,6 +1,6 @@
 
-#ifndef LIB_RS_SRC_HW_SYMBOL_H_
-#define LIB_RS_SRC_HW_SYMBOL_H_
+#ifndef LIB_RS_SRC_HM_SYMBOL_H_
+#define LIB_RS_SRC_HM_SYMBOL_H_
 #include <iostream>
 #include <vector>
 #include <string>
@@ -118,19 +118,19 @@ using SymbolLayersGroups = struct SymbolLayersGroups {
     std::vector<AnimationSetting> animationSettings_;
 };
 
-class SK_API HWSymbolData
+class SK_API HMSymbolData
 {
 public:
     SymbolLayers symbolInfo_;
     SkPath path_;
 };
 
-class SK_API HWSymbol
+class SK_API HMSymbol
 {
 public:
-    HWSymbol(){};
+    HMSymbol(){};
 
-    ~HWSymbol(){};
+    ~HMSymbol(){};
 
     static void PathOutlineDecompose(const SkPath& path, std::vector<SkPath>& paths)
     {
@@ -207,8 +207,8 @@ public:
         font_.setSize(size);
     }
 
-    HWSymbolData GetSymbolData() const {
-        HWSymbolData data;
+    HMSymbolData GetSymbolData() const {
+        HMSymbolData data;
         data.symbolInfo_ = symbolInfo_;
         font_.getPath(symbolInfo_.symbolGlyphId_, &data.path_);
         return data;

@@ -1,8 +1,8 @@
 
-#include "include/core/rs_hw_symbol.h"
+#include "include/core/rs_hm_symbol.h"
 
 
-void HWSymbol::InitDemo()
+void HMSymbol::InitDemo()
 {
     const char FONT_TYPE_SYMBOL[] = "/system/fonts/HMSymboltest-Regular.ttf";
     sk_sp<SkTypeface> symbolTypeface = SkTypeface::MakeFromFile(FONT_TYPE_SYMBOL);
@@ -10,7 +10,7 @@ void HWSymbol::InitDemo()
     font_.setTypeface(symbolTypeface);
 }
 
-void HWSymbol::Read()
+void HMSymbol::Read()
 {
     // 67
     std::vector<std::vector<size_t>> paths = {{0}, {1}, {2, 3}};
