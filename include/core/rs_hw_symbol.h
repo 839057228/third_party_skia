@@ -19,6 +19,47 @@
 #include "third_party/skia/include/effects/SkDashPathEffect.h"
 #include "third_party/skia/include/effects/SkDiscretePathEffect.h"
 
+enum AnimationType {
+    INVALID_ANIMATION_TYPE = 0,
+    SCALE_EFFECT = 1,
+    VARIABLE_COLOR = 2,
+};
+
+enum AnimationSubType {
+    INVALID_ANIMATION_SUB_TYPE = 0,
+    UNIT = 1,
+    VARIABLE_3_GROUP = 2,
+    VARIABLE_4_GROUP = 3,
+};
+
+enum CurveType {
+    INVALID_CURVE_TYPE = 0,
+    SPRING = 1,
+    LINEAR = 2,
+};
+
+using PiecewiseParameter = struct PiecewiseParameter
+{
+    CurveType curveType_;
+    std::map<std::string, double_t> curveArgs_;
+    uint32_t duration_;
+    uint32_t delay_;
+    std::map<std::string, std::vector<double_t>> properties_;
+};
+
+using AnimationPara = struct AnimationPara
+{
+    uint32_t animationMode_;
+    AnimationSubType subType_;
+    std::vector<std::vector<PiecewiseParameter>> groupParameters_;
+};
+
+using AnimationInfo = struct AnimationInfo
+{
+    AnimationType animationType_;
+    std::vector<AnimationPara> animationParas_;
+};
+
 using SColor = struct SColor {
     float a_ = 1;
     U8CPU r_ = 0;
@@ -29,6 +70,19 @@ using SColor = struct SColor {
 using GroupInfo = struct GroupInfo {
     std::vector<size_t> layerIndexes_;
     std::vector<size_t> maskIndexes_;
+};
+
+using GroupSetting = struct GroupSetting
+{
+    std::vector<GroupInfo> groupInfos_;
+    uint32_t animationIndex_;
+};
+
+using AnimationSetting = struct AnimationSetting
+{
+    AnimationType animationType_;
+    AnimationSubType animationSubType_;
+    std::vector<GroupSetting> groupSettings_;
 };
 
 using RenderGroup = struct RenderGroup {
@@ -43,21 +97,24 @@ using SymbolLayers = struct SymbolLayers {
 };
 
 enum SymbolRenderingStrategy {
-    SINGLE = 0,
-    MULTIPLE_COLOR = 1,
-    MULTIPLE_OPACITY = 2,
+    INVALID_RENDERING_STRATEGY = 0,
+    SINGLE = 1,
+    MULTIPLE_COLOR = 2,
+    MULTIPLE_OPACITY = 3,
 };
 
 enum EffectStrategy {
-    NONE = 0,
-    SCALE = 1,
-    HIERARCHICAL = 2,
+    INVALID_EFFECT_STRATEGY = 0,
+    NONE = 1,
+    SCALE = 2,
+    HIERARCHICAL = 3,
 };
 
 using SymbolLayersGroups = struct SymbolLayersGroups {
     uint32_t symbolGlyphId_;
     std::vector<std::vector<size_t>> layers_;
     std::map<SymbolRenderingStrategy, std::vector<RenderGroup>> renderModeGroups_;
+    std::vector<AnimationSetting> animationSettings_;
 };
 
 class SK_API HWSymbolData
