@@ -17,12 +17,12 @@ void HWSymbol::Read()
     GroupInfo groupInfo = {std::vector<size_t>{0, 1}, std::vector<size_t>{}};
     
     RenderGroup group1;
-    group1.groupInfo_ = {groupInfo};
+    group1.groupInfos_ = {groupInfo};
     group1.color_ = SColor{1, 0x00, 0x00, 0x00};
 
     groupInfo.layerIndexes_ = std::vector<size_t>{2};
     RenderGroup group2;
-    group2.groupInfo_ = {groupInfo};
+    group2.groupInfos_ = {groupInfo};
     group2.color_ = SColor{1, 0x28, 0xCD, 0x41};
 
     std::vector<RenderGroup> groups = {group1, group2};
@@ -30,7 +30,7 @@ void HWSymbol::Read()
     renderGroups.insert(std::pair(SymbolRenderingStrategy::MULTIPLE_COLOR, groups));
 
     groupInfo.layerIndexes_ = std::vector<size_t>{0, 1, 2};
-    group1.groupInfo_ = {groupInfo};
+    group1.groupInfos_ = {groupInfo};
     group1.color_ = SColor{1, 0x00, 0x00, 0x00};
     renderGroups.insert(std::pair(SymbolRenderingStrategy::SINGLE, std::vector<RenderGroup>{group1}));
 
