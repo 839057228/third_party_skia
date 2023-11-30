@@ -1049,6 +1049,12 @@ int FontConfig_OHOS::scanFonts(const SkTypeface_FreeType::Scanner& fontScanner)
             }
 #endif
             const char* fname = node->d_name;
+
+            if (strcmp(fname, "hm_symbol_config.json") == 0) {
+                parseConfigOfHmSymbol(fname, fontDirSet[i]);
+                continue;
+            }
+
             int len = strlen(fname);
             int suffixLen = strlen(".ttf");
             if (len < suffixLen || (strncmp(fname + len - suffixLen, ".ttf", suffixLen) &&
@@ -1332,13 +1338,14 @@ int FontConfig_OHOS::parseConfigOfHmSymbol(const char* fname, SkString fontDir)
     memset_s(fullname, len, 0, len);
     strcpy_s(fullname, len, fontDir.c_str());
 #if defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_WIN)
-    if (fontDir[fontDir.size() - 1] != "\\") {
+    if (fontDir[fontDir.size() - 1] != '\\') {
         strcat_s(fullname, len, "\\");
     }
 #else
-    if (fontDir[fontDir.size() - 1] != "/") {
+    if (fontDir[fontDir.size() - 1] != '/' {
         strcat_s(fullname, len, "/");
     }
+#endif
     strcat_s(fullname, len, fname);
 
     Json::Value root;
@@ -1355,7 +1362,8 @@ int FontConfig_OHOS::parseConfigOfHmSymbol(const char* fname, SkString fontDir)
             continue;
         }
         if (!root[key].isArray()) {
-            SkDebugf("%{public}s is not array", key);
+            SkDebugf("%{public}s is not array!", key);
+            continue;
         }
 
         if (!strcmp(key, "common_animations") || !strcmp(key, "special_animations")) {
@@ -1365,7 +1373,7 @@ int FontConfig_OHOS::parseConfigOfHmSymbol(const char* fname, SkString fontDir)
         }
     }
 
-    roor.clear();
+    root.clear();
 
     return NO_ERROR;
 }
@@ -1387,7 +1395,7 @@ void FontConfig_OHOS::parseSymbolAnimations(const Json::Value& root, std::vector
             continue;
         }
 
-        if (!root[i].isMember("animation_type") || root[i].isMember("animation_parameters")) {
+        if (!root[i].isMember("animation_type") || !root[i].isMember("animation_parameters")) {
             continue;
         }
         AnimationInfo animationInfo;
@@ -1398,31 +1406,32 @@ void FontConfig_OHOS::parseSymbolAnimations(const Json::Value& root, std::vector
         const char* animationType = root[i]["animation_type"].asCString();
         parseAnimationType(animationType, animationInfo.animationType_);
 
-        if (!root["i"]["animation_parameters"].isArray()) {
+        if (!root[i]["animation_parameters"].isArray()) {
             SkDebugf("animation_parameters is not array!");
             continue;
         }
-        parseSymbolAnimationParas(root["i"]["animation_parameters"], animationInfo.animationParas_);
+        parseSymbolAnimationParas(root[i]["animation_parameters"], animationInfo.animationParas_);
+        animationInfos->push_back(animationInfo);
     }
 }
 
-void FontConfig_OHOS::parseSymbolAnimationParas(const Json::Value& root, std::vector<AnimationPara>& AnimationParas)
+void FontConfig_OHOS::parseSymbolAnimationParas(const Json::Value& root, std::vector<AnimationPara>& animationParas)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
         if (!root[i].isObject()) {
             SkDebugf("animation_parameter is not object!");
-            continue;            
+            continue;
         }
         AnimationPara animationPara;
         parseSymbolAnimationPara(root[i], animationPara);
-        AnimationParas.push_back(animationPara);
+        animationParas.push_back(animationPara);
     }
 }
 
-void FontConfig_OHOS::parseSymbolAnimationPara(const Json::Value& root, AnimationPara animationPara)
+void FontConfig_OHOS::parseSymbolAnimationPara(const Json::Value& root, AnimationPara& animationPara)
 {
     const char* key = nullptr;
-    const char* tags = {"animation_mode", "sub_type", "group_parameters"};
+    const char* tags[] = {"animation_mode", "sub_type", "group_parameters"};
     for (unsigned int i = 0; i < sizeof(tags) / sizeof(char*); i++) {
         key = tags[i];
         if (!root.isMember(key)) {
@@ -1452,7 +1461,7 @@ void FontConfig_OHOS::parseSymbolAnimationPara(const Json::Value& root, Animatio
     }
 }
 
-void FontConfig_OHOS::parseSymbolAnimationSubType(const char* subTypeStr, AnimationSubType subType)
+void FontConfig_OHOS::parseSymbolAnimationSubType(const char* subTypeStr, AnimationSubType& subType)
 {
     if (!strcmp(subTypeStr, "unit")) {
         subType = AnimationSubType::UNIT;
@@ -1470,13 +1479,13 @@ void FontConfig_OHOS::parseSymbolGroupParas(const Json::Value& root, std::vector
     for (unsigned int i = 0; i < root.size(); i++) {
         if (!root[i].isArray()) {
             SkDebugf("group_parameter is not array!");
-            continue;            
+            continue;
         }
         std::vector<PiecewiseParameter> piecewiseParameters;
         for (unsigned int j = 0; j < root[i].size(); j++) {
             if (!root[i][j].isObject()) {
                 SkDebugf("piecewise_parameter is not object!");
-                continue;                            
+                continue;
             }
             PiecewiseParameter piecewiseParameter;
             parseSymbolPiecewisePara(root[i][j], piecewiseParameter);
@@ -1489,7 +1498,7 @@ void FontConfig_OHOS::parseSymbolGroupParas(const Json::Value& root, std::vector
 void FontConfig_OHOS::parseSymbolPiecewisePara(const Json::Value& root, PiecewiseParameter& piecewiseParameter)
 {
     const char* key = nullptr;
-    const char* tags = {"curve", "curve_args", "duration", "delay", "properties"};
+    const char* tags[] = {"curve", "curve_args", "duration", "delay", "properties"};
     for (unsigned int i = 0; i < sizeof(tags) / sizeof(char*); i++) {
         key = tags[i];
         if (!root.isMember(key)) {
@@ -1499,7 +1508,7 @@ void FontConfig_OHOS::parseSymbolPiecewisePara(const Json::Value& root, Piecewis
         if (!strcmp(key, "curve")) {
             if (!root[key].isString()) {
                 SkDebugf("curve is not string!");
-                continue;                
+                continue;
             }
             if (!strcmp(root[key].asCString(), "spring")) {
                 piecewiseParameter.curveType_ = CurveType::SPRING;
@@ -1511,29 +1520,29 @@ void FontConfig_OHOS::parseSymbolPiecewisePara(const Json::Value& root, Piecewis
         } else if (!strcmp(key, "curve_args")) {
             if (!root[key].isObject()) {
                 SkDebugf("curve_args is not object!");
-                continue;                
+                continue;
             }
             parseSymbolCurveArgs(root[key], piecewiseParameter.curveArgs_);
-        }  else if (!strcmp(key, "duration")) {
+        } else if (!strcmp(key, "duration")) {
             if (!root[key].isInt()) {
                 SkDebugf("duration is not int!");
-                continue;                
+                continue;
             }
             piecewiseParameter.duration_ = root[key].asInt();
         } else if (!strcmp(key, "delay")) {
             if (!root[key].isInt()) {
                 SkDebugf("delay is not int!");
-                continue;                
+                continue;
             }
             piecewiseParameter.delay_ = root[key].asInt();
         } else {
             if (!root[key].isObject()) {
                 SkDebugf("properties is not object!");
-                continue;                
+                continue;
             }
             parseSymbolProperties(root[key], piecewiseParameter.properties_);
         }
-    }    
+    }
 }
 
 void FontConfig_OHOS::parseSymbolCurveArgs(const Json::Value& root, std::map<std::string, double_t>& curveArgs)
@@ -1565,7 +1574,7 @@ void FontConfig_OHOS::parseSymbolProperties(const Json::Value& root, std::map<st
         for (unsigned int i = 0; i < root[memberName].size(); i++) {
             if (!root[memberName][i].isNumeric()) {
                 SkDebugf("property value is not numeric!");
-                continue;                
+                continue;
             }
             propertyValues.push_back(root[memberName][i].asDouble());
         }
@@ -1574,13 +1583,12 @@ void FontConfig_OHOS::parseSymbolProperties(const Json::Value& root, std::map<st
     }
 }
 
-
 void FontConfig_OHOS::parseSymbolLayersGrouping(const Json::Value& root)
 {
     std::unordered_map<uint32_t, SymbolLayersGroups>* hmSymbolConfig = HmSymbolConfig_OHOS::getInstance()->getHmSymbolConfig();
     for (unsigned int i = 0; i < root.size(); i++) {
         if (!root[i].isObject()) {
-            SkDebugf("symbol_layers_grouping[%{public}d] indeis not object!", i);
+            SkDebugf("symbol_layers_grouping[%{public}d] is not object!", i);
             continue;
         }
         parseOneSymbol(root[i], hmSymbolConfig);
@@ -1590,7 +1598,7 @@ void FontConfig_OHOS::parseSymbolLayersGrouping(const Json::Value& root)
 void FontConfig_OHOS::parseOneSymbol(const Json::Value& root, std::unordered_map<uint32_t, SymbolLayersGroups>* hmSymbolConfig)
 {
     const char* key = nullptr;
-    const char* tags = {"native_glyph_id", "symbol_glyph_id", "layers", "render_modes", "animation_settings"};
+    const char* tags[] = {"native_glyph_id", "symbol_glyph_id", "layers", "render_modes", "animation_settings"};
     uint32_t nativeGlyphId;
     SymbolLayersGroups symbolLayersGroups;
     for (unsigned int i = 0; i < sizeof(tags) / sizeof(char*); i++) {
@@ -1602,31 +1610,31 @@ void FontConfig_OHOS::parseOneSymbol(const Json::Value& root, std::unordered_map
         if (!strcmp(key, "native_glyph_id")) {
             if (!root[key].isInt()) {
                 SkDebugf("native_glyph_id is not int!");
-                continue;                
+                continue;
             }
             nativeGlyphId = root[key].asInt();
         } else if (!strcmp(key, "symbol_glyph_id")) {
             if (!root[key].isInt()) {
                 SkDebugf("symbol_glyph_id is not int!");
-                continue;                
+                continue;
             }
             symbolLayersGroups.symbolGlyphId_ = root[key].asInt();
         } else if (!strcmp(key, "layers")) {
             if (!root[key].isArray()) {
                 SkDebugf("layers is not array!");
-                continue;                
+                continue;
             }
             parseLayers(root[key], symbolLayersGroups.layers_);
         } else if (!strcmp(key, "render_modes")) {
             if (!root[key].isArray()) {
                 SkDebugf("render_modes is not array!");
-                continue;                
+                continue;
             }
-            parseRenderModes(root[key], symbolLayersGroups.layers_);
+            parseRenderModes(root[key], symbolLayersGroups.renderModeGroups_);
         } else {
             if (!root[key].isArray()) {
-                SkDebugf("animation_settings is not object!");
-                continue;                
+                SkDebugf("animation_settings is not array!");
+                continue;
             }
             parseAnimationSettings(root[key], symbolLayersGroups.animationSettings_);
         }
@@ -1643,7 +1651,7 @@ void FontConfig_OHOS::parseLayers(const Json::Value& root, std::vector<std::vect
             SkDebugf("layer is not object!");
             continue;
         }
-        
+
         if (!root[i].isMember(key)) {
             continue;
         }
@@ -1657,12 +1665,12 @@ void FontConfig_OHOS::parseLayers(const Json::Value& root, std::vector<std::vect
     }
 }
 
-void FontConfig_OHOS::parseComponets(const Json::Value& root, std::vector<size_t> components)
+void FontConfig_OHOS::parseComponets(const Json::Value& root, std::vector<size_t>& components)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
         if (!root[i].isInt()) {
             SkDebugf("component is not int!");
-            continue;            
+            continue;
         }
         components.push_back(root[i].asInt());
     }
@@ -1673,23 +1681,23 @@ void FontConfig_OHOS::parseRenderModes(const Json::Value& root, std::map<SymbolR
     for (unsigned int i = 0; i < root.size(); i++) {
         if (!root[i].isObject()) {
             SkDebugf("render_mode is not object!");
-            continue;            
+            continue;
         }
 
-        SymbolRenderingStrategy renderingStragy;
+        SymbolRenderingStrategy renderingStrategy;
         std::vector<RenderGroup> renderGroups;
         if (root[i].isMember("mode")) {
-            if (!root[i][mode].isString()) {
+            if (!root[i]["mode"].isString()) {
                 SkDebugf("mode is not string!");
                 continue;
             }
             const char* modeValue = root[i]["mode"].asCString();
             if (!strcmp(modeValue, "monochrome")) {
-                renderingStragy = SymbolRenderingStrategy::SINGLE;
+                renderingStrategy = SymbolRenderingStrategy::SINGLE;
             } else if (!strcmp(modeValue, "multicolor")) {
-                renderingStragy = SymbolRenderingStrategy::MULTIPLE_COLOR;
+                renderingStrategy = SymbolRenderingStrategy::MULTIPLE_COLOR;
             } else if (!strcmp(modeValue, "hierarchical")) {
-                renderingStragy = SymbolRenderingStrategy::MULTIPLE_OPACITY;
+                renderingStrategy = SymbolRenderingStrategy::MULTIPLE_OPACITY;
             } else {
                 SkDebugf("%{public}s is invalid value!", modeValue);
                 continue;
@@ -1698,20 +1706,20 @@ void FontConfig_OHOS::parseRenderModes(const Json::Value& root, std::map<SymbolR
         if (root[i].isMember("render_groups")) {
             if (!root[i]["render_groups"].isArray()) {
                 SkDebugf("render_groups is not array!");
-                continue;                
+                continue;
             }
             parseRenderGroups(root[i]["render_groups"], renderGroups);
         }
-        renderModesGroups.insert({renderingStragy, renderGroups});
+        renderModesGroups.insert({renderingStrategy, renderGroups});
     }
 }
 
-void FontConfig_OHOS::parseRenderGroups(const Json::Value& root, std::vector<RenderGroup> renderGroups)
+void FontConfig_OHOS::parseRenderGroups(const Json::Value& root, std::vector<RenderGroup>& renderGroups)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
         if (!root[i].isObject()) {
             SkDebugf("render_group is not object!");
-            continue;              
+            continue;
         }
 
         RenderGroup renderGroup;
@@ -1720,19 +1728,19 @@ void FontConfig_OHOS::parseRenderGroups(const Json::Value& root, std::vector<Ren
                 SkDebugf("group_indexes is not array!");
                 continue;
             }
-            parseGroupIndexes(root[i]["group_indexes"], renderGroup.groupInfo_);
+            parseGroupIndexes(root[i]["group_indexes"], renderGroup.groupInfos_);
         }
         if (root[i].isMember("default_color")) {
-            if (!root[i]["default_color"].isArray()) {
+            if (!root[i]["default_color"].isString()) {
                 SkDebugf("default_color is not string!");
                 continue;
             }
             parseDefaultColor(root[i]["default_color"].asCString(), renderGroup);
-        }        
+        }
         if (root[i].isMember("fix_alpha")) {
             if (!root[i]["fix_alpha"].isDouble()) {
                 SkDebugf("fix_alpha is not double!");
-                continue;                
+                continue;
             }
             renderGroup.color_.a_ = root[i]["fix_alpha"].asFloat();
         }
@@ -1747,14 +1755,14 @@ void FontConfig_OHOS::parseGroupIndexes(const Json::Value& root, std::vector<Gro
         if (root[i].isMember("layer_indexes")) {
             if (!root[i]["layer_indexes"].isArray()) {
                 SkDebugf("layer_indexes is not array!");
-                continue;                
+                continue;
             }
             parseLayerOrMaskIndexes(root[i]["layer_indexes"], groupInfo.layerIndexes_);
         }
         if (root[i].isMember("mask_indexes")) {
             if (!root[i]["mask_indexes"].isArray()) {
                 SkDebugf("mask_indexes is not array!");
-                continue;                
+                continue;
             }
             parseLayerOrMaskIndexes(root[i]["mask_indexes"], groupInfo.maskIndexes_);
         }
@@ -1767,7 +1775,7 @@ void FontConfig_OHOS::parseLayerOrMaskIndexes(const Json::Value& root, std::vect
     for (unsigned int i = 0; i < root.size(); i++) {
         if (!root[i].isInt()) {
             SkDebugf("index is not int!");
-            continue;            
+            continue;
         }
         indexes.push_back(root[i].asInt());
     }
@@ -1778,11 +1786,11 @@ void FontConfig_OHOS::parseDefaultColor(const char* defaultColorStr, RenderGroup
     char defaultColorHex[9] = {'0', 'X'};
     if (strlen(defaultColorStr) == 7) {
         for (unsigned int i = 1; i < 7; i++) {
-            defaultColorHex[2 + i - 7] = defaultColorStr[i];
+            defaultColorHex[2 + i - 1] = defaultColorStr[i];
         }
     } else {
         SkDebugf("%{public}s is invalid value!", defaultColorStr);
-        continue;
+        return;
     }
 
     char* endPtr;
@@ -1792,12 +1800,12 @@ void FontConfig_OHOS::parseDefaultColor(const char* defaultColorStr, RenderGroup
     renderGroup.color_.b_ = defaultColorInt & 0xFF;
 }
 
-void FontConfig_OHOS::parseAnimationSettings(const Json::Value& root, std::vector<AnimationSetting> animationSettings)
+void FontConfig_OHOS::parseAnimationSettings(const Json::Value& root, std::vector<AnimationSetting>& animationSettings)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
         if (!root[i].isObject()) {
             SkDebugf("animation_setting is not object!");
-            continue;             
+            continue;
         }
         AnimationSetting animationSetting;
         parseAnimationSetting(root[i], animationSetting);
@@ -1805,7 +1813,7 @@ void FontConfig_OHOS::parseAnimationSettings(const Json::Value& root, std::vecto
     }
 }
 
-void FontConfig_OHOS::parseAnimationSetting(const Json::Value& root, AnimationSetting animationSetting)
+void FontConfig_OHOS::parseAnimationSetting(const Json::Value& root, AnimationSetting& animationSetting)
 {
     if (root.isMember("animation_type")) {
         if (!root["animation_type"].isString()) {
@@ -1819,7 +1827,7 @@ void FontConfig_OHOS::parseAnimationSetting(const Json::Value& root, AnimationSe
         if (!root["sub_type"].isString()) {
             SkDebugf("sub_type is not string!");
         } else {
-            parseAnimationType(root["sub_type"].asCString(), animationSetting.animationSubType_);
+            parseSymbolAnimationSubType(root["sub_type"].asCString(), animationSetting.animationSubType_);
         }
     }
 
@@ -1829,7 +1837,7 @@ void FontConfig_OHOS::parseAnimationSetting(const Json::Value& root, AnimationSe
         } else {
             parseGroupSettings(root["group_settings"], animationSetting.groupSettings_);
         }
-    }    
+    }
 }
 
 void FontConfig_OHOS::parseAnimationType(const char* animationTypeStr, AnimationType& animationType)

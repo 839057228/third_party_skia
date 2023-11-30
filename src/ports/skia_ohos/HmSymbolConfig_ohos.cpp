@@ -7,7 +7,7 @@ HmSymbolConfig_OHOS* HmSymbolConfig_OHOS::getInstance() {
 
     once([]{
         singleton = new HmSymbolConfig_OHOS();
-    })
+    });
     return singleton;
 }
 

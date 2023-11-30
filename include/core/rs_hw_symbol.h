@@ -86,7 +86,7 @@ using AnimationSetting = struct AnimationSetting
 };
 
 using RenderGroup = struct RenderGroup {
-    std::vector<GroupInfo> groupInfo_;
+    std::vector<GroupInfo> groupInfos_;
     SColor color_;
 };
 
