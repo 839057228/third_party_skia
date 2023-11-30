@@ -1831,6 +1831,14 @@ void FontConfig_OHOS::parseAnimationSetting(const Json::Value& root, AnimationSe
         }
     }
 
+    if (root.isMember("animation_mode")) {
+        if (!root["animation_mode"].isInt()) {
+            SkDebugf("animation_mode is not int!");
+        } else {
+            animationSetting.animationMode_ = root["animation_mode"].asInt();
+        }
+    }
+
     if (root.isMember("group_settings")) {
         if (!root["group_settings"].isArray()) {
             SkDebugf("group_settings is not array!");

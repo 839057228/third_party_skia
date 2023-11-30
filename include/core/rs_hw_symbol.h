@@ -82,6 +82,7 @@ using AnimationSetting = struct AnimationSetting
 {
     AnimationType animationType_;
     AnimationSubType animationSubType_;
+    uint32_t animationMode_;
     std::vector<GroupSetting> groupSettings_;
 };
 
