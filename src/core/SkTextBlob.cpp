@@ -1041,3 +1041,28 @@ bool SkTextBlob::Iter::experimentalNext(ExperimentalRun* rec) {
     }
     return false;
 }
+
+SkGlyphID GetGlyphIDforTextBlob(const SkTextBlob* blob)
+{
+    SkGlyphID glyphId = 0;
+    SkTextBlobRunIterator it(blob);
+    if (!it.done()) {
+        size_t runSize = it.glyphCount();
+        auto glyphIDs = it.glyphs();
+        if (runSize > 0) {
+            glyphId = glyphIDs[0];
+        }
+    }
+    return glyphId;
+}
+
+SkPath GetPathforTextBlob(const SkGlyphID& glyphId, const SkTextBlob* blob)
+{
+    SkPath path;
+    SkTextBlobRunIterator it(blob);
+    if (!it.done()) {
+        SkFont font = it.font();
+        font.getPath(glyphId, &path);
+    }
+    return path;
+}
