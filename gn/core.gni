@@ -426,6 +426,7 @@ skia_core_sources = [
   "$_src/core/SkYUVPlanesCache.cpp",
   "$_src/core/SkYUVPlanesCache.h",
   "$_src/core/SkZip.h",
+  "$_src/core/rs_hm_symbol.cpp",
   "$_src/image/SkImage.cpp",
   "$_src/image/SkImage_Base.h",
   "$_src/image/SkImage_Lazy.cpp",
