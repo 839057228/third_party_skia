@@ -1474,7 +1474,8 @@ void FontConfig_OHOS::parseSymbolAnimationSubType(const char* subTypeStr, Animat
     }
 }
 
-void FontConfig_OHOS::parseSymbolGroupParas(const Json::Value& root, std::vector<std::vector<PiecewiseParameter>>& groupParameters)
+void FontConfig_OHOS::parseSymbolGroupParas(const Json::Value& root,
+    std::vector<std::vector<PiecewiseParameter>>& groupParameters)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
         if (!root[i].isArray()) {
@@ -1561,7 +1562,8 @@ void FontConfig_OHOS::parseSymbolCurveArgs(const Json::Value& root, std::map<std
     }
 }
 
-void FontConfig_OHOS::parseSymbolProperties(const Json::Value& root, std::map<std::string, std::vector<double_t>>& properties)
+void FontConfig_OHOS::parseSymbolProperties(const Json::Value& root,
+    std::map<std::string, std::vector<double_t>>& properties)
 {
     for (Json::Value::const_iterator iter = root.begin(); iter != root.end(); iter++) {
         const char* memberName = iter.name().c_str();
@@ -1585,7 +1587,8 @@ void FontConfig_OHOS::parseSymbolProperties(const Json::Value& root, std::map<st
 
 void FontConfig_OHOS::parseSymbolLayersGrouping(const Json::Value& root)
 {
-    std::unordered_map<uint32_t, SymbolLayersGroups>* hmSymbolConfig = HmSymbolConfig_OHOS::getInstance()->getHmSymbolConfig();
+    std::unordered_map<uint32_t, SymbolLayersGroups>* hmSymbolConfig
+        = HmSymbolConfig_OHOS::getInstance()->getHmSymbolConfig();
     for (unsigned int i = 0; i < root.size(); i++) {
         if (!root[i].isObject()) {
             SkDebugf("symbol_layers_grouping[%{public}d] is not object!", i);
@@ -1595,7 +1598,8 @@ void FontConfig_OHOS::parseSymbolLayersGrouping(const Json::Value& root)
     }
 }
 
-void FontConfig_OHOS::parseOneSymbol(const Json::Value& root, std::unordered_map<uint32_t, SymbolLayersGroups>* hmSymbolConfig)
+void FontConfig_OHOS::parseOneSymbol(const Json::Value& root,
+    std::unordered_map<uint32_t, SymbolLayersGroups>* hmSymbolConfig)
 {
     const char* key = nullptr;
     const char* tags[] = {"native_glyph_id", "symbol_glyph_id", "layers", "render_modes", "animation_settings"};
@@ -1676,7 +1680,8 @@ void FontConfig_OHOS::parseComponets(const Json::Value& root, std::vector<size_t
     }
 }
 
-void FontConfig_OHOS::parseRenderModes(const Json::Value& root, std::map<SymbolRenderingStrategy, std::vector<RenderGroup>>& renderModesGroups)
+void FontConfig_OHOS::parseRenderModes(const Json::Value& root, std::map<SymbolRenderingStrategy,
+    std::vector<RenderGroup>>& renderModesGroups)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
         if (!root[i].isObject()) {
@@ -1783,10 +1788,12 @@ void FontConfig_OHOS::parseLayerOrMaskIndexes(const Json::Value& root, std::vect
 
 void FontConfig_OHOS::parseDefaultColor(const char* defaultColorStr, RenderGroup& renderGroup)
 {
-    char defaultColorHex[9] = {'0', 'X'};
-    if (strlen(defaultColorStr) == 7) {
-        for (unsigned int i = 1; i < 7; i++) {
-            defaultColorHex[2 + i - 1] = defaultColorStr[i];
+    char defaultColorHex[DEFAULT_COLOR_HEX_LEN];
+    defaultColorHex[0] = '0';
+    defaultColorHex[1] = 'X';
+    if (strlen(defaultColorStr) == DEFAULT_COLOR_STR_LEN) {
+        for (unsigned int i = 1; i < DEFAULT_COLOR_STR_LEN; i++) {
+            defaultColorHex[i + 1] = defaultColorStr[i];
         }
     } else {
         SkDebugf("%{public}s is invalid value!", defaultColorStr);
@@ -1794,9 +1801,9 @@ void FontConfig_OHOS::parseDefaultColor(const char* defaultColorStr, RenderGroup
     }
 
     char* endPtr;
-    int defaultColorInt = strtol(defaultColorHex, &endPtr, 16);
-    renderGroup.color_.r_ = (defaultColorInt >> 16) & 0xFF;
-    renderGroup.color_.g_ = (defaultColorInt >> 8) & 0xFF;
+    int defaultColorInt = strtol(defaultColorHex, &endPtr, HEX_FLAG);
+    renderGroup.color_.r_ = (defaultColorInt >> TWO_BYTES_BITS_LEN) & 0xFF;
+    renderGroup.color_.g_ = (defaultColorInt >> ONE_BYTE_BITS_LEN) & 0xFF;
     renderGroup.color_.b_ = defaultColorInt & 0xFF;
 }
 
