@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "include/core/rs_hm_symbol.h"
+#include "include/core/SkHMSymbol.h"
 
 void HMSymbol::PathOutlineDecompose(const SkPath& path, std::vector<SkPath>& paths)
 {
