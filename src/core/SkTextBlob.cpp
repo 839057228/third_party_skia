@@ -1042,18 +1042,16 @@ bool SkTextBlob::Iter::experimentalNext(ExperimentalRun* rec) {
     return false;
 }
 
-SkGlyphID GetGlyphIDforTextBlob(const SkTextBlob* blob)
+void GetGlyphIDforTextBlob(const SkTextBlob* blob, std::vector<SkGlyphID>& glyphIds)
 {
-    SkGlyphID glyphId = 0;
     SkTextBlobRunIterator it(blob);
     if (!it.done()) {
         size_t runSize = it.glyphCount();
         auto glyphIDs = it.glyphs();
-        if (runSize > 0) {
-            glyphId = glyphIDs[0];
+        for (size_t i = 0; i < runSize; ++i) {
+            glyphIds.push_back(glyphIDs[i]);
         }
     }
-    return glyphId;
 }
 
 SkPath GetPathforTextBlob(const SkGlyphID& glyphId, const SkTextBlob* blob)
