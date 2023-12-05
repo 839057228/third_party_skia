@@ -21,7 +21,7 @@ class SkStream;
 class SkSVGNode;
 class SkSVGSVG;
 
-class SK_API SkSVGDOM : public SkRefCnt {
+class SkSVGDOM : public SkRefCnt {
 public:
     class Builder final {
     public:
