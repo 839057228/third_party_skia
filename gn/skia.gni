@@ -98,10 +98,10 @@ declare_args() {
   } else if (is_fuchsia) {
     skia_use_vulkan = true
   } else {
-    skia_use_vulkan = false
+    skia_use_vulkan = true
   }
 
-  skia_vk_enable_partialrender = false
+  skia_vk_enable_partialrender = true
   skia_build_fuzzers = is_clang && is_linux && target_cpu == "x64"
   skia_use_libfuzzer_defaults = true
 
