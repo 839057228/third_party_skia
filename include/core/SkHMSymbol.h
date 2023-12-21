@@ -99,10 +99,19 @@ using RenderGroup = struct RenderGroup {
     SColor color;
 };
 
+enum EffectStrategy {
+    INVALID_EFFECT_STRATEGY = 0,
+    NONE = 1,
+    SCALE = 2,
+    HIERARCHICAL = 3,
+};
+
 using SymbolLayers = struct SymbolLayers {
     uint32_t symbolGlyphId;
     std::vector<std::vector<size_t>> layers;
     std::vector<RenderGroup> renderGroups;
+    EffectStrategy effect;
+    AnimationSetting animationSetting;
 };
 
 enum SymbolRenderingStrategy {
@@ -110,13 +119,6 @@ enum SymbolRenderingStrategy {
     SINGLE = 1,
     MULTIPLE_COLOR = 2,
     MULTIPLE_OPACITY = 3,
-};
-
-enum EffectStrategy {
-    INVALID_EFFECT_STRATEGY = 0,
-    NONE = 1,
-    SCALE = 2,
-    HIERARCHICAL = 3,
 };
 
 using SymbolLayersGroups = struct SymbolLayersGroups {
