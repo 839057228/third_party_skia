@@ -1008,6 +1008,35 @@ void GrDirectContext::deleteBackendTexture(GrBackendTexture backendTex) {
     fGpu->deleteBackendTexture(backendTex);
 }
 
+void GrDirectContext::ResourceCollection::enableCollect() {
+    fEnableFlag = true;
+}
+
+bool GrDirectContext::ResourceCollection::getCollectFlag() const {
+    return fEnableFlag;
+}
+
+void GrDirectContext::ResourceCollection::addToCollection(sk_sp<GrSurfaceProxy>& surface) {
+    if (fEnableFlag) {
+        std::unique_lock<std::mutex> lock(fMutex_);
+        fGrSurfaceCollection.push_back(surface);
+    }
+}
+void GrDirectContext::ResourceCollection::detachCollection(std::vector<sk_sp<GrSurfaceProxy>>& dst) {
+    if (fEnableFlag) {
+        std::unique_lock<std::mutex> lock(fMutex_);
+        std::swap(fGrSurfaceCollection, dst);
+    }
+}
+size_t GrDirectContext::ResourceCollection::getCollectonSize() {
+    size_t size = 0;
+    if (fEnableFlag) {
+        std::unique_lock<std::mutex> lock(fMutex_);
+        size = fGrSurfaceCollection.size();
+    }
+    return size;
+}
+
 //////////////////////////////////////////////////////////////////////////////
 
 bool GrDirectContext::precompileShader(const SkData& key, const SkData& data) {

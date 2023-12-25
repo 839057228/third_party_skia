@@ -856,6 +856,23 @@ public:
      */
     std::set<GrGpuResourceTag> getAllGrGpuResourceTags() const;
 
+    class ResourceCollection {
+    public:
+        void enableCollect();
+        bool getCollectFlag() const;
+        void addToCollection(sk_sp<GrSurfaceProxy>& surface);
+        void detachCollection(std::vector<sk_sp<GrSurfaceProxy>>& dts);
+        size_t getCollectonSize();
+
+    private:
+        bool fEnableFlag = false;
+        std::mutex fMutex_;
+        std::vector<sk_sp<GrSurfaceProxy>> fGrSurfaceCollection;
+    };
+    ResourceCollection& getCollection() {
+        return fResourceCollection;
+    }
+
 protected:
     GrDirectContext(GrBackendApi backend, const GrContextOptions& options);
 
@@ -901,6 +918,8 @@ private:
     std::unique_ptr<GrAtlasManager> fAtlasManager;
 
     std::unique_ptr<skgpu::v1::SmallPathAtlasMgr> fSmallPathAtlasMgr;
+
+    ResourceCollection fResourceCollection;
 
     friend class GrDirectContextPriv;
 
