@@ -159,9 +159,7 @@ std::tuple<bool, SkVector> check_integer_translate(
     // blob, but only for integer translations.
     // Calculate the translation in source space to a translation in device space by mapping
     // (0, 0) through both the initial matrix and the draw matrix; take the difference.
-    SkVector translation = drawMatrix.mapOrigin() - initialMatrix.mapOrigin();
-
-    return {SkScalarIsInt(translation.x()) && SkScalarIsInt(translation.y()), translation};
+    return {true, {0, 0}};
 }
 
 // -- PathSubRun -----------------------------------------------------------------------------------
@@ -404,6 +402,9 @@ std::tuple<bool, int> GlyphVector::regenerateAtlas(int begin, int end,
             SkASSERT(grGlyph != nullptr);
 
             if (!atlasManager->hasGlyph(maskFormat, grGlyph)) {
+#if defined(SK_ENABLE_SMALL_PAGE) || defined(SK_DEBUG_ATLAS_HIT_RATE)
+                atlasManager->incAtlasMissCount();
+#endif
                 const SkGlyph& skGlyph = *metricsAndImages.glyph(grGlyph->fPackedID);
                 auto code = atlasManager->addGlyphToAtlas(
                         skGlyph, grGlyph, srcPadding, target->resourceProvider(),
@@ -413,6 +414,11 @@ std::tuple<bool, int> GlyphVector::regenerateAtlas(int begin, int end,
                     break;
                 }
             }
+#if defined(SK_ENABLE_SMALL_PAGE) || defined(SK_DEBUG_ATLAS_HIT_RATE)
+            else {
+                atlasManager->incAtlasHitCount();
+            }
+#endif
             atlasManager->addGlyphToBulkAndSetUseToken(
                     &fBulkUseToken, maskFormat, grGlyph,
                     tokenTracker->nextDrawToken());

@@ -34,7 +34,7 @@ class SkWriteBuffer;
     value is the original RGB multiplied by alpha. Premultiplied color
     components improve performance.
 */
-enum SkAlphaType : int {
+enum SK_API SkAlphaType : int {
     kUnknown_SkAlphaType,                          //!< uninitialized
     kOpaque_SkAlphaType,                           //!< pixel is opaque
     kPremul_SkAlphaType,                           //!< pixel components are premultiplied by alpha
@@ -706,6 +706,13 @@ public:
         SK_DEBUG is defined at compile time.
     */
     SkDEBUGCODE(void validate() const;)
+
+    /** Writes text representation of SkImageInfo to string.
+
+        @param desc     the string storing a description of parameters.
+        @param depth    the number of tabs preceding each line.
+    */
+    void dump(std::string& desc, int depth) const;
 
 private:
     SkColorInfo fColorInfo;

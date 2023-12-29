@@ -19,6 +19,13 @@ if (skia_enable_skrive) {
     sources = skia_skrive_sources
     configs += [ "../../:skia_private" ]
     deps = [ "../..:skia" ]
+    if (is_ohos) {
+      include_dirs = [ "//base/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter" ]
+    }
+    if (use_oh_skia) {
+      deps -= [ "../..:skia" ]
+      deps += [ "../..:skia_canvaskit" ]
+    }
   }
 
   if (defined(is_skia_standalone)) {
@@ -36,11 +43,17 @@ if (skia_enable_skrive) {
           "tests/JsonReader.cpp",
         ]
 
+        if (is_ohos) {
+          include_dirs = [ "//base/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter" ]
+        }
         deps = [
           ":skrive",
           "../..:skia",
           "../..:test",
         ]
+        if (use_oh_skia) {
+          deps -= [ "../..:skia" ]
+        }
       }
     }
   }

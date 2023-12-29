@@ -15,6 +15,7 @@
 #include "include/private/SkTemplates.h"
 
 #include <atomic>
+#include <string>
 
 struct SkRSXform;
 struct SkSerialProcs;
@@ -193,6 +194,11 @@ public:
     static sk_sp<SkTextBlob> Deserialize(const void* data, size_t size,
                                          const SkDeserialProcs& procs);
 
+#if defined (ENABLE_DDGR_OPTIMIZE)
+    void TextBlobSetShareParas(int fId, int fSize, void* fPtr);
+    void TextBlobFlatten(SkWriteBuffer& buffer);
+#endif
+
     class SK_API Iter {
     public:
         struct Run {
@@ -227,6 +233,12 @@ public:
         const RunRecord* fRunRecord;
     };
 
+    /** Writes text representation of SkTextBlob to string.
+
+        @param desc     the string storing a description of parameters.
+        @param depth    the number of tabs preceding each line.
+    */
+    void dump(std::string& desc, int depth) const;
 private:
     friend class SkNVRefCnt<SkTextBlob>;
 
@@ -266,6 +278,12 @@ private:
     // (see the .cpp for more details)
 
     using INHERITED = SkRefCnt;
+
+#if defined (ENABLE_DDGR_OPTIMIZE)
+    int fd_ = -1;
+    int fdSize_ = 0;
+    void* fdPtr_ = nullptr;
+#endif
 };
 
 /** \class SkTextBlobBuilder
@@ -499,5 +517,12 @@ private:
 
     RunBuffer              fCurrentRunBuffer;
 };
+
+/** function GetGlyphIDforTextBlob:
+    Obtain the path of the first glyph from SkTextBlob blob
+*/
+SK_API void GetGlyphIDforTextBlob(const SkTextBlob* blob, std::vector<SkGlyphID>& glyphIds);
+
+SK_API SkPath GetPathforTextBlob(const SkGlyphID& glyphId, const SkTextBlob* blob);
 
 #endif // SkTextBlob_DEFINED

@@ -202,7 +202,10 @@ public:
 
         kBC1_RGB8_UNORM,
         kBC1_RGBA8_UNORM,
-        kLast = kBC1_RGBA8_UNORM,
+        kASTC_RGBA8_4x4,
+        kASTC_RGBA8_6x6,
+        kASTC_RGBA8_8x8,
+        kLast = kASTC_RGBA8_8x8,
     };
 
     static constexpr int kCompressionTypeCount = static_cast<int>(CompressionType::kLast) + 1;
@@ -1254,6 +1257,13 @@ public:
         differently.
     */
     sk_sp<SkImage> reinterpretColorSpace(sk_sp<SkColorSpace> newColorSpace) const;
+
+    /** Writes text representation of SkImage to string.
+
+        @param desc     the string storing a description of parameters.
+        @param depth    the number of tabs preceding each line.
+    */
+    void dump(std::string& desc, int depth) const;
 
 private:
     SkImage(const SkImageInfo& info, uint32_t uniqueID);

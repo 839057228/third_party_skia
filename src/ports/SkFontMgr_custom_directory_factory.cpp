@@ -16,6 +16,19 @@
 #  endif
 #endif
 
-sk_sp<SkFontMgr> SkFontMgr::Factory() {
+#if defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_LINUX)
+std::string SkFontMgr::runtimeOS = "OHOS";
+SK_API sk_sp<SkFontMgr> SkFontMgr_New_OHOS(const char *path);
+sk_sp<SkFontMgr> SkFontMgr::Factory()
+{
+    if (SkFontMgr::runtimeOS == "OHOS") {
+        return SkFontMgr_New_OHOS(nullptr);
+    }
     return SkFontMgr_New_Custom_Directory(SK_FONT_FILE_PREFIX);
 }
+#else
+sk_sp<SkFontMgr> SkFontMgr::Factory()
+{
+    return SkFontMgr_New_Custom_Directory(SK_FONT_FILE_PREFIX);
+}
+#endif

@@ -1,8 +1,10 @@
-# Copyright 2019 Google LLC.
+# Copyright 2023 Google LLC.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import("//foundation/graphic/graphic_2d/graphic_config.gni")
 import("../build_overrides/skia.gni")
+import("oh_skia.gni")
 import("platform.gni")
 
 if (!defined(is_skia_standalone)) {
@@ -31,13 +33,13 @@ declare_args() {
   skia_enable_skrive = true
   skia_enable_sksl = true
   skia_enable_skvm_jit_when_possible = is_skia_dev_build
-  skia_enable_svg = !is_component_build
+  skia_enable_svg = !is_skia_component_build
   skia_enable_tools = is_skia_dev_build
   skia_enable_gpu_debug_layers = is_skia_dev_build && is_debug
   skia_disable_vma_stl_shared_mutex = false
   skia_enable_winuwp = false
   skia_generate_workarounds = false
-  skia_include_multiframe_procs = false
+  skia_include_multiframe_procs = true
   skia_lex = false
   skia_libgifcodec_path = "third_party/externals/libgifcodec"
   skia_qt_path = getenv("QT_PATH")
@@ -76,7 +78,7 @@ declare_args() {
   skia_use_xps = true
   skia_enable_graphite = false
   skia_use_zlib = true
-
+  skia_ohos_debug = false
   skia_vtune_path = ""
 
   if (is_ios) {
@@ -92,16 +94,24 @@ declare_args() {
     skia_gl_standard = ""
   }
 
+  skia_vk_enable_partialrender = false
   if (is_android) {
     skia_use_vulkan = defined(ndk_api) && ndk_api >= 24
   } else if (is_fuchsia) {
     skia_use_vulkan = true
   } else {
     skia_use_vulkan = false
+    if (graphic_2d_feature_enable_vulkan) {
+      skia_use_vulkan = true
+      skia_vk_enable_partialrender = true
+    }
   }
 
   skia_build_fuzzers = is_clang && is_linux && target_cpu == "x64"
   skia_use_libfuzzer_defaults = true
+
+  # TODO: move to ace feature gni when ace feature is ready
+  ace_enable_skia_small_page_texture = true
 }
 
 declare_args() {
@@ -111,6 +121,9 @@ declare_args() {
 declare_args() {
   skia_compile_sksl_tests = skia_compile_processors
   skia_enable_fontmgr_android = skia_use_expat && skia_use_freetype
+  if (use_oh_skia) {
+    skia_enable_fontmgr_ohos = true
+  }
   skia_enable_fontmgr_custom_directory = skia_use_freetype && !is_fuchsia
   skia_enable_fontmgr_custom_embedded = skia_use_freetype && !is_fuchsia
   skia_enable_fontmgr_custom_empty = skia_use_freetype
@@ -155,7 +168,8 @@ declare_args() {
 }
 
 # Our tools require static linking (they use non-exported symbols), and the GPU backend.
-skia_enable_tools = skia_enable_tools && !is_component_build && skia_enable_gpu
+skia_enable_tools =
+    skia_enable_tools && !is_component_build && skia_enable_gpu && !is_arkui_x
 
 # The GPU build requires SkSL
 skia_enable_sksl = skia_enable_sksl || skia_enable_gpu
@@ -169,11 +183,11 @@ skia_enable_sksl = skia_enable_sksl || skia_enable_gpu
 # Other projects may optionally set these configs as they see fit.
 template("component") {
   _component_mode = "static_library"
-  if (is_cross_platform_build) {
+  if (is_arkui_x) {
     _component_mode = "source_set"
   }
 
-  if (is_component_build) {
+  if (is_skia_component_build) {
     _component_mode = "shared_library"
   }
 
@@ -183,12 +197,12 @@ template("component") {
 }
 
 set_defaults("component") {
-  if (!is_component_build) {
+  if (is_skia_component_build) {
     configs = []
     if (defined(default_compiler_configs)) {
       configs += default_compiler_configs
     }
-    if (!is_cross_platform_build) {
+    if (!is_arkui_x) {
       complete_static_lib = true
     }
   } else {

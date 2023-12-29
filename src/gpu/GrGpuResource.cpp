@@ -23,6 +23,10 @@ static inline GrResourceCache* get_resource_cache(GrGpu* gpu) {
 
 GrGpuResource::GrGpuResource(GrGpu* gpu) : fGpu(gpu), fUniqueID(CreateUniqueID()) {
     SkDEBUGCODE(fCacheArrayIndex = -1);
+    auto cache = get_resource_cache(fGpu);
+    if (cache) {
+        fGrResourceTag = cache->resourceAccess().getCurrentGrResourceTag();
+    }
 }
 
 void GrGpuResource::registerWithCache(SkBudgeted budgeted) {
@@ -49,6 +53,11 @@ GrGpuResource::~GrGpuResource() {
 
 void GrGpuResource::release() {
     SkASSERT(fGpu);
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (!fGpu) {
+        SkDebugf("OHOS GrGpuResource::release(), fGpu == nullptr");
+        return;
+    }
     this->onRelease();
     get_resource_cache(fGpu)->resourceAccess().removeResource(this);
     fGpu = nullptr;
@@ -199,6 +208,19 @@ void GrGpuResource::makeUnbudgeted() {
         !fUniqueKey.isValid()) {
         fBudgetedType = GrBudgetedType::kUnbudgetedUncacheable;
         get_resource_cache(fGpu)->resourceAccess().didChangeBudgetStatus(this);
+    }
+}
+
+void GrGpuResource::userRegisterResource()
+{
+    if (this->wasDestroyed()) {
+        return;
+    }
+    SkASSERT(!fScratchKey.isValid());
+    SkASSERT(!fUniqueKey.isValid());
+    if (fCacheArrayIndex >= 0 && fBudgetedType == GrBudgetedType::kUnbudgetedUncacheable) {
+        this->computeScratchKey(&fScratchKey);
+        makeBudgeted();
     }
 }
 

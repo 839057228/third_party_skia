@@ -25,6 +25,12 @@ if (skia_enable_skottie) {
       "../skshaper",
       "../skunicode",
     ]
+    if (is_ohos) {
+      include_dirs = [ "//base/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter" ]
+    }
+    if (use_oh_skia) {
+      deps -= [ "../..:skia" ]
+    }
   }
 
   if (defined(is_skia_standalone)) {
@@ -43,6 +49,9 @@ if (skia_enable_skottie) {
         ":skottie",
         "../..:skia",
       ]
+      if (use_oh_skia) {
+        deps -= [ "../..:skia" ]
+      }
     }
 
     if (skia_enable_tools) {
@@ -62,12 +71,18 @@ if (skia_enable_skottie) {
           "tests/Text.cpp",
         ]
 
+        if (is_ohos) {
+          include_dirs = [ "//base/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter" ]
+        }
         deps = [
           ":skottie",
           "../..:skia",
           "../..:test",
           "../skshaper",
         ]
+        if (use_oh_skia) {
+          deps -= [ "../..:skia" ]
+        }
       }
 
       skia_source_set("fuzz") {
@@ -135,6 +150,9 @@ if (skia_enable_skottie) {
           "../..:skia",
           "../..:tool_utils",
         ]
+        if (use_oh_skia) {
+          deps -= [ "../..:skia" ]
+        }
       }
     }
   }

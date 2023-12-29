@@ -425,25 +425,27 @@ static sk_sp<SkTypeface> makeDistortableWithNonDefaultAxes(skiatest::Reporter* r
 static void TestPictureTypefaceSerialization(const SkSerialProcs* serial_procs,
                                              const SkDeserialProcs* deserial_procs,
                                              skiatest::Reporter* reporter) {
-    {
-        // Load typeface from file to test CreateFromFile with index.
-        auto typeface = MakeResourceAsTypeface("fonts/test.ttc", 1);
-        if (!typeface) {
-            INFOF(reporter, "Could not run fontstream test because test.ttc not found.");
-        } else {
-            serialize_and_compare_typeface(std::move(typeface), "A!", serial_procs, deserial_procs,
-                                           reporter);
+    if (serial_procs != nullptr) {
+        {
+            // Load typeface from file to test CreateFromFile with index.
+            auto typeface = MakeResourceAsTypeface("fonts/test.ttc", 1);
+            if (!typeface) {
+                INFOF(reporter, "Could not run fontstream test because test.ttc not found.");
+            } else {
+                serialize_and_compare_typeface(std::move(typeface), "A!", serial_procs, deserial_procs,
+                    reporter);
+            }
         }
-    }
 
-    {
-        // Load typeface as stream to create with axis settings.
-        auto typeface = makeDistortableWithNonDefaultAxes(reporter);
-        if (!typeface) {
-            INFOF(reporter, "Could not run fontstream test because Distortable.ttf not created.");
-        } else {
-            serialize_and_compare_typeface(std::move(typeface), "ab", serial_procs,
-                                            deserial_procs, reporter);
+        {
+            // Load typeface as stream to create with axis settings.
+            auto typeface = makeDistortableWithNonDefaultAxes(reporter);
+            if (!typeface) {
+                INFOF(reporter, "Could not run fontstream test because Distortable.ttf not created.");
+            } else {
+                serialize_and_compare_typeface(std::move(typeface), "ab", serial_procs,
+                    deserial_procs, reporter);
+            }
         }
     }
 }
@@ -473,11 +475,14 @@ static void TestTypefaceSerialization(skiatest::Reporter* reporter, sk_sp<SkType
     REPORTER_ASSERT(reporter, fontMetrics == cloneMetrics,
         "Typeface: \"%s\" CloneTypeface: \"%s\"", name.c_str(), cloneName.c_str());
 }
+
+#ifdef SKIA_COMPILE_DM_ALL
 DEF_TEST(Serialization_Typeface, reporter) {
     SkFont font;
     TestTypefaceSerialization(reporter, font.refTypefaceOrDefault());
     TestTypefaceSerialization(reporter, ToolUtils::sample_user_typeface());
 }
+#endif
 
 static void setup_bitmap_for_canvas(SkBitmap* bitmap) {
     bitmap->allocN32Pixels(kBitmapSize, kBitmapSize);

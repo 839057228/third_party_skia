@@ -11,6 +11,7 @@
 #include "include/private/GrResourceKey.h"
 #include "include/private/GrTypesPriv.h"
 #include "include/private/SkNoncopyable.h"
+#include <mutex>
 
 class GrGpu;
 class GrResourceCache;
@@ -102,6 +103,84 @@ private:
     mutable std::atomic<int32_t> fCommandBufferUsageCnt;
 
     using INHERITED = SkNoncopyable;
+};
+
+struct GrGpuResourceTag {
+    GrGpuResourceTag() : fPid(0), fTid(0), fWid(0), fFid(0) {}
+
+    GrGpuResourceTag(uint32_t pid, uint32_t tid, uint32_t wid, uint32_t fid)
+        : fPid(pid), fTid(tid), fWid(wid), fFid(fid) {}
+
+    bool operator< (const GrGpuResourceTag& tag) const {
+        if (fPid != tag.fPid) {
+            return fPid < tag.fPid;
+        }
+        if (fTid != tag.fTid) {
+            return fTid < tag.fTid;
+        }
+        if (fWid != tag.fWid) {
+            return fWid < tag.fWid;
+        }
+        if (fFid != tag.fFid) {
+            return fFid < tag.fFid;
+        }
+        return false;
+    }
+
+    bool operator== (const GrGpuResourceTag& tag) const {
+        return (fPid == tag.fPid) && (fTid == tag.fTid) && (fWid == tag.fWid) && (fFid == tag.fFid);
+    }
+
+    std::string toString() const {
+        return "[" + std::to_string(fPid) + "," + std::to_string(fTid) + ","
+            + std::to_string(fWid) + "," + std::to_string(fFid) + "]";
+    }
+
+    bool isGrTagValid() const {
+        return fPid || fTid || fWid || fFid;
+    }
+
+    bool filter(GrGpuResourceTag& tag) const {
+        if (!isGrTagValid()) {
+            return !tag.isGrTagValid();
+        }
+        if (fPid && fPid != tag.fPid) {
+            return false;
+        }
+        if (fTid && fTid != tag.fTid) {
+            return false;
+        }
+        if (fWid && fWid != tag.fWid) {
+            return false;
+        }
+        if (fFid && fFid != tag.fFid) {
+            return false;
+        }
+        return true;
+    }
+
+    bool filter(GrGpuResourceTag&& tag) const {
+        if (!isGrTagValid()) {
+            return !tag.isGrTagValid();
+        }
+        if (fPid && fPid != tag.fPid) {
+            return false;
+        }
+        if (fTid && fTid != tag.fTid) {
+            return false;
+        }
+        if (fWid && fWid != tag.fWid) {
+            return false;
+        }
+        if (fFid && fFid != tag.fFid) {
+            return false;
+        }
+        return true;
+    }
+    uint32_t fPid;
+    uint32_t fTid;
+    uint32_t fWid;
+    uint32_t fFid;
 };
 
 /**
@@ -212,6 +291,18 @@ public:
 
     static uint32_t CreateUniqueID();
 
+    /**
+     * Set the resource tag.
+     */
+        void setResourceTag(const GrGpuResourceTag tag) { fGrResourceTag = tag; }
+
+    /**
+     * Get the resource tag.
+     *
+     * @return all GrGpuResourceTags.
+     */
+    GrGpuResourceTag getResourceTag() const { return fGrResourceTag; }
+
 protected:
     // This must be called by every non-wrapped GrGpuObject. It should be called once the object is
     // fully initialized (i.e. only from the constructors of the final class).
@@ -286,6 +377,7 @@ private:
     void removeScratchKey();
     void makeBudgeted();
     void makeUnbudgeted();
+    void userRegisterResource();
 
 #ifdef SK_DEBUG
     friend class GrGpu;  // for assert in GrGpu to access getGpu
@@ -293,7 +385,7 @@ private:
 
     // An index into a heap when this resource is purgeable or an array when not. This is maintained
     // by the cache.
-    int fCacheArrayIndex;
+    int fCacheArrayIndex = -1;
     // This value reflects how recently this resource was accessed in the cache. This is maintained
     // by the cache.
     uint32_t fTimestamp;
@@ -311,10 +403,12 @@ private:
     GrBudgetedType fBudgetedType = GrBudgetedType::kUnbudgetedUncacheable;
     bool fRefsWrappedObjects = false;
     const UniqueID fUniqueID;
+    GrGpuResourceTag fGrResourceTag;
 
     using INHERITED = GrIORef<GrGpuResource>;
     friend class GrIORef<GrGpuResource>; // to access notifyRefCntWillBeZero and
                                          // notifyARefCntIsZero.
+    std::mutex mutex_; // The gpu cache is released abnormally due to multi threads.
 };
 
 class GrGpuResource::ProxyAccess {
