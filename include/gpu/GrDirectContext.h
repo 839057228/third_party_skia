@@ -286,7 +286,7 @@ public:
      *                               resource types.
      */
     void purgeUnlockedResources(size_t bytesToPurge, bool preferScratchResources);
-    void purgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GrGpuResourceTag tag);
+    void purgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GrGpuResourceTag& tag);
     void purgeUnlockAndSafeCacheGpuResources();
 
     /**
@@ -411,7 +411,7 @@ public:
     /** Enumerates all cached GPU resources and dumps their memory to traceMemoryDump. */
     // Chrome is using this!
     void dumpMemoryStatistics(SkTraceMemoryDump* traceMemoryDump) const;
-    void dumpMemoryStatisticsByTag(SkTraceMemoryDump* traceMemoryDump, const GrGpuResourceTag tag) const;
+    void dumpMemoryStatisticsByTag(SkTraceMemoryDump* traceMemoryDump, const GrGpuResourceTag& tag) const;
 
     bool supportsDistanceFieldText() const;
 
@@ -835,7 +835,13 @@ public:
     /**
      * Set current resource tag for gpu cache recycle.
      */
-    void setCurrentGrResourceTag(const GrGpuResourceTag tag);
+    void setCurrentGrResourceTag(const GrGpuResourceTag& tag);
+
+    /**
+     * Pop resource tag.
+     */
+    void popGrResourceTag();
+
 
     /**
      * Get current resource tag for gpu cache recycle.
@@ -847,7 +853,7 @@ public:
     /**
      * Releases GrGpuResource objects and removes them from the cache by tag.
      */
-    void releaseByTag(const GrGpuResourceTag tag);
+    void releaseByTag(const GrGpuResourceTag& tag);
 
     /**
      * Get all GrGpuResource tag.
@@ -855,6 +861,21 @@ public:
      * @return all GrGpuResourceTags.
      */
     std::set<GrGpuResourceTag> getAllGrGpuResourceTags() const;
+
+    class SK_API ResourceCollector {
+    public:
+        virtual void collectSurfaceProxy(sk_sp<GrSurfaceProxy>& surface) = 0;
+    };
+
+    void setResourceCollector(ResourceCollector* collector) {
+        fResourceCollector = collector;
+    }
+
+    void collectResource(sk_sp<GrSurfaceProxy>& surface) {
+        if (fResourceCollector != nullptr) {
+            fResourceCollector->collectSurfaceProxy(surface);
+        }
+    }
 
 protected:
     GrDirectContext(GrBackendApi backend, const GrContextOptions& options);
@@ -901,6 +922,8 @@ private:
     std::unique_ptr<GrAtlasManager> fAtlasManager;
 
     std::unique_ptr<skgpu::v1::SmallPathAtlasMgr> fSmallPathAtlasMgr;
+
+    ResourceCollector* fResourceCollector = nullptr;
 
     friend class GrDirectContextPriv;
 
