@@ -42,6 +42,9 @@ typedef uint32_t SkFontTableTag;
 
     Typeface objects are immutable, and so they can be shared between threads.
 */
+namespace {
+using familyName = std::string;
+}
 class SK_API SkTypeface : public SkWeakRefCnt {
 public:
     /** Returns the typeface's intrinsic style attributes. */
@@ -355,6 +358,9 @@ public:
         return this->onGetCTFontRef();
     }
 
+    static void SetCurrentAppPid(pid_t currentAppPid);
+
+    static bool IfNeedtoClearFontPid(pid_t remotePid);
 protected:
     explicit SkTypeface(const SkFontStyle& style, bool isFixedPitch = false);
     ~SkTypeface() override;

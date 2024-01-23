@@ -4,7 +4,7 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-
+#include <unordered_map>
 #include "include/core/SkFontMetrics.h"
 #include "include/core/SkFontMgr.h"
 #include "include/core/SkStream.h"
@@ -206,6 +206,29 @@ sk_sp<SkData> SkTypeface::serialize(SerializeBehavior behavior) const {
     return stream.detachAsData();
 }
 
+static std::unordered_map<familyName, sk_sp<SkTypeface>> customTypefaceMap_;
+static std::unordered_map<pid_t, std::vector<familyName>> pidToTypefaceMap_;
+static std::unordered_map<familyName, pid_t> typefaceToPidMap_;
+thread_local static int32_t currentAppPid_ = 0;
+
+void SkTypeface::SetCurrentAppPid(pid_t currentAppPid) {
+    currentAppPid_ = currentAppPid;
+}
+
+bool SkTypeface::IfNeedtoClearFontPid(pid_t remotePid) {
+    auto vec = pidToTypefaceMap_[remotePid];
+    for (auto item : vec) {
+        typefaceToPidMap_[item]--;
+        if (typefaceToPidMap_[item] == 0) {
+            customTypefaceMap_.erase(item);
+            pidToTypefaceMap_.erase(remotePid);
+            typefaceToPidMap_.erase(item);
+            return true;
+        }
+    }
+    return false;
+}
+
 sk_sp<SkTypeface> SkTypeface::MakeDeserialize(SkStream* stream) {
     SkFontDescriptor desc;
     if (!SkFontDescriptor::Deserialize(stream, &desc)) {
@@ -214,6 +237,9 @@ sk_sp<SkTypeface> SkTypeface::MakeDeserialize(SkStream* stream) {
 
     if (desc.hasStream()) {
         if (auto tf = SkCustomTypefaceBuilder::Deserialize(desc.dupStream().get())) {
+            customTypefaceMap_.emplace(desc.getFamilyName(), tf);
+            pidToTypefaceMap_[currentAppPid_].emplace_back(desc.getFamilyName());
+            typefaceToPidMap_[desc.getFamilyName()]++;
             return tf;
         }
     }
@@ -225,10 +251,17 @@ sk_sp<SkTypeface> SkTypeface::MakeDeserialize(SkStream* stream) {
         sk_sp<SkFontMgr> defaultFm = SkFontMgr::RefDefault();
         sk_sp<SkTypeface> typeface = defaultFm->makeFromStream(desc.detachStream(), args);
         if (typeface) {
+            customTypefaceMap_.emplace(desc.getFamilyName(), typeface);
+            pidToTypefaceMap_[currentAppPid_].emplace_back(desc.getFamilyName());
+            typefaceToPidMap_[desc.getFamilyName()]++;
             return typeface;
         }
     }
-
+    SkDebugf("Customfont size in render_servcie:%{public}lu", customTypefaceMap_.size());
+    if (customTypefaceMap_.count(desc.getFamilyName()) != 0) {
+        auto iter = customTypefaceMap_.find(desc.getFamilyName());
+        return iter->second;
+    }
     return SkTypeface::MakeFromName(desc.getFamilyName(), desc.getStyle());
 }
 
