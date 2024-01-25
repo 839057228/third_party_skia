@@ -242,6 +242,8 @@ public:
 
     float detectIndents(size_t index);
 
+    void measureText() const override;
+
 private:
     friend class ParagraphBuilder;
     friend class ParagraphCacheKey;

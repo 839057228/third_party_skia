@@ -5,6 +5,7 @@
 #include "include/core/SkMatrix.h"
 #include "include/core/SkPictureRecorder.h"
 #include "include/core/SkSpan.h"
+#include "include/core/SkTypes.h"
 #include "include/core/SkTypeface.h"
 #include "include/private/SkTFitsIn.h"
 #include "include/private/SkTo.h"
@@ -54,6 +55,8 @@ Paragraph::Paragraph(ParagraphStyle style, sk_sp<FontCollection> fonts)
             , fParagraphStyle(std::move(style))
             , fAlphabeticBaseline(0)
             , fIdeographicBaseline(0)
+            , fTopBaseline(0)
+            , fBottomBaseline(0)
             , fHeight(0)
             , fWidth(0)
             , fMaxIntrinsicWidth(0)
@@ -185,6 +188,8 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
                 }
                 fAlphabeticBaseline = fEmptyMetrics.alphabeticBaseline();
                 fIdeographicBaseline = fEmptyMetrics.ideographicBaseline();
+                //fTopBaseline =
+                //fBottomBaseline =
                 fLongestLine = FLT_MIN - FLT_MAX;  // That is what flutter has
                 fMinIntrinsicWidth = 0;
                 fMaxIntrinsicWidth = 0;
@@ -1297,6 +1302,37 @@ std::vector<Paragraph::FontInfo> ParagraphImpl::getFonts() const {
         results.emplace_back(run.font(), run.textRange());
     }
     return results;
+}
+
+void ParagraphImpl::measureText() const {
+    auto strutStyle = this->paragraphStyle().getStrutStyle();
+    if (!strutStyle.getStrutEnabled() || strutStyle.getFontSize() < 0) {
+        return;
+    }
+
+    std::vector<sk_sp<SkTypeface>> typefaces = fFontCollection->findTypefaces(strutStyle.getFontFamilies(), strutStyle.getFontStyle(), std::nullopt);
+    if (typefaces.empty()) {
+        SkDEBUGF("Could not resolve strut font\n");
+        return;
+    }
+
+    SkFont font(typefaces.front(), strutStyle.getFontSize());
+    SkFontMetrics metrics;
+    font.getMetrics(&metrics);
+    fTopBaseline = metrics.fTop;//负数
+    fBottomBaseline = metrics.fBottom;//正数
+
+    const size_t len = sizeof(fText) - 1;
+    SkGlyphID glyphs[len];
+    /*获取glyphID，不确定是不是UTF8*/
+    const int32_t count = font.textToGlyphs(fText.c_str(), len, SkTextEncoding::kUTF8, glyphs, len);
+    SkScalar widths[len];//advance
+    SkRect bounds[len];
+    font.getWidthsBounds(glyphs, count, widths, bounds, nullptr);
+    SkRect glyph_bounds = bounds[0];//所有字符的bounds
+    for (int i = 1; i < len; ++i) {
+        glyph_bounds.joinPossiblyEmptyRect(bounds[i]);
+    }
 }
 
 }  // namespace textlayout
