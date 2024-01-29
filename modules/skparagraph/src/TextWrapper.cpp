@@ -412,13 +412,16 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
             needEllipsis = true;
             fHardLineBreak = false;
         }
-
+        float indentActual = 0.0;
+        if (parent->paragraphStyle().getTextAlign() != TextAlign::kCenter) {
+            indentActual = parent->detectIndents(fLineNumber - 1);
+        }
         addLine(textExcludingSpaces,
                 text,
                 textIncludingNewlines, clusters, clustersWithGhosts, widthWithSpaces,
                 fEndLine.startPos(),
                 fEndLine.endPos(),
-                SkVector::Make(parent->detectIndents(fLineNumber - 1), fHeight),
+                SkVector::Make(indentActual, fHeight),
                 SkVector::Make(fEndLine.width(), lineHeight),
                 fEndLine.metrics(),
                 needEllipsis && !fHardLineBreak);
