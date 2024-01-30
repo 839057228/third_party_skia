@@ -131,13 +131,13 @@ public:
     }
 
     // TODO: Take if from the Client or hard code here?
-    static bool isControl(SkUnichar utf8) {
+    bool isControl(SkUnichar utf8) override {
         return (utf8 < ' ') || (utf8 >= 0x7f && utf8 <= 0x9f) ||
                (utf8 >= 0x200D && utf8 <= 0x200F) ||
                (utf8 >= 0x202A && utf8 <= 0x202E);
     }
 
-    static bool isWhitespace(SkUnichar unichar) {
+    bool isWhitespace(SkUnichar unichar) override {
         static constexpr std::array<SkUnichar, 21> whitespaces {
                 0x0009, // character tabulation
                 0x000A, // line feed
@@ -167,7 +167,7 @@ public:
         return std::find(whitespaces.begin(), whitespaces.end(), unichar) != whitespaces.end();
     }
 
-    static bool isSpace(SkUnichar unichar) {
+    bool isSpace(SkUnichar unichar) override {
         static constexpr std::array<SkUnichar, 25> spaces {
                 0x0009, // character tabulation
                 0x000A, // line feed
