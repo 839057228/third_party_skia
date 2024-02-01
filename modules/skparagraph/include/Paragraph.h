@@ -36,6 +36,10 @@ public:
 
     SkScalar getLongestLine() { return fLongestLine; }
 
+    SkScalar getMaxGlyphBoundsTop() { return fMaxGlyphBoundsTop; }
+
+    SkScalar getMaxGlyphBoundsBottom() { return fMaxGlyphBoundsBottom; }
+
     bool didExceedMaxLines() { return fExceededMaxLines; }
 
     virtual void layout(SkScalar width) = 0;
@@ -165,6 +169,8 @@ public:
 
     virtual void setIndents(const std::vector<float>& indents) = 0;
 
+    virtual SkFontMetrics measureText() = 0;
+
 protected:
     sk_sp<FontCollection> fFontCollection;
     ParagraphStyle fParagraphStyle;
@@ -172,6 +178,8 @@ protected:
     // Things for Flutter
     SkScalar fAlphabeticBaseline;
     SkScalar fIdeographicBaseline;
+    SkScalar fMaxGlyphBoundsTop;
+    SkScalar fMaxGlyphBoundsBottom;
     SkScalar fHeight;
     SkScalar fWidth;
     SkScalar fMaxIntrinsicWidth;

@@ -5,6 +5,7 @@
 #include "include/core/SkMatrix.h"
 #include "include/core/SkPictureRecorder.h"
 #include "include/core/SkSpan.h"
+#include "include/core/SkTypes.h"
 #include "include/core/SkTypeface.h"
 #include "include/private/SkTFitsIn.h"
 #include "include/private/SkTo.h"
@@ -1297,6 +1298,26 @@ std::vector<Paragraph::FontInfo> ParagraphImpl::getFonts() const {
         results.emplace_back(run.font(), run.textRange());
     }
     return results;
+}
+
+SkFontMetrics ParagraphImpl::measureText() {
+    SkFontMetrics metrics;
+    if (fTextStyles.size() <= 0) {
+        return metrics;
+    }
+    auto& style = fTextStyles[0].fStyle;
+    std::vector<sk_sp<SkTypeface>> typefaces = fFontCollection->findTypefaces(style.getFontFamilies(), style.getFontStyle(), std::nullopt);
+    if (typefaces.empty()) {
+        return metrics;
+    }
+    SkFont font(typefaces.front(), style.getFontSize());
+    font.getMetrics(&metrics);
+    const size_t len = fText.size();
+    SkRect bounds;
+    font.measureText(fText.c_str(), len, SkTextEncoding::kUTF8, &bounds, nullptr);
+    fMaxGlyphBoundsTop = bounds.top();
+    fMaxGlyphBoundsBottom = bounds.bottom();
+    return metrics;
 }
 
 }  // namespace textlayout
