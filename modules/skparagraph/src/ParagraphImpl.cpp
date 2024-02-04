@@ -566,16 +566,13 @@ void ParagraphImpl::buildClusterTable() {
         TextLine textLine;
         size_t start = 0;
         SkSpan<const char> text(fText.c_str(), fText.size());
-
         Cluster cluster(this, 0, start, start+1, text,
         fRuns.begin()->calculateWidth(start,start+1,false),
         fRuns.begin()->calculateHeight(LineMetricStyle::CSS, LineMetricStyle::CSS));
         std::unique_ptr<Run> ellipsisRun;
 
         textLine.setParagraphImpl(this);
-
         ellipsisRun = textLine.shapeEllipsis(this->getEllipsis(), &cluster);
-
         ellipsisWidth = ellipsisRun->fAdvanceX();
     }
 
