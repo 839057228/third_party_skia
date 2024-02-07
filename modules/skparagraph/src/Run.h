@@ -89,6 +89,7 @@ public:
         fOffset.fX += shiftX;
         fOffset.fY += shiftY;
     }
+    SkScalar fAdvanceX() const { return fAdvance.fX; }
     SkVector advance() const {
         return SkVector::Make(fAdvance.fX, fFontMetrics.fDescent - fFontMetrics.fAscent + fFontMetrics.fLeading);
     }
@@ -144,7 +145,8 @@ public:
     void copyTo(SkTextBlobBuilder& builder, size_t pos, size_t size) const;
 
     template<typename Visitor>
-    void iterateThroughClustersInTextOrder(Visitor visitor);
+    void iterateThroughClustersInTextOrder(float maxWidth, size_t *leftGlyph, size_t *rightGlyph,
+        bool &isMiddleEll, float ellipsisWidth, Visitor visitor);
 
     using ClusterVisitor = std::function<void(Cluster* cluster)>;
     void iterateThroughClusters(const ClusterVisitor& visitor);
@@ -243,9 +245,34 @@ private:
 };
 
 template<typename Visitor>
-void Run::iterateThroughClustersInTextOrder(Visitor visitor) {
-    // Can't figure out how to do it with one code for both cases without 100 ifs
-    // Can't go through clusters because there are no cluster table yet
+void Run::iterateThroughClustersInTextOrder(float maxWidth, size_t *leftGlyph, size_t *rightGlyph,
+    bool &isMiddleEll, float ellipsisWidth, Visitor visitor) {
+    size_t rightCal = this->size() - 1;
+    size_t start = 0;
+    if (isMiddleEll) {
+        float measureWidth = ellipsisWidth;
+        for (size_t glyph = 1; glyph <= this->size(); ++glyph) {
+                measureWidth += calculateWidth(start, glyph, false);
+                start = glyph;
+                while (rightCal >= glyph && measureWidth < maxWidth) {
+                    measureWidth += calculateWidth(rightCal, rightCal+1, false);
+
+                    rightCal--;
+                    break;
+                }
+                if (measureWidth >= maxWidth) {
+                    if(leftToRight()) {
+                        *leftGlyph = glyph - 1;
+                        *rightGlyph = rightCal + 1;
+                    } else {
+                        *leftGlyph = glyph + 1;
+                        *rightGlyph = rightCal - 1;
+                    }
+                    break;
+                }
+            }
+    }
+
     if (leftToRight()) {
         size_t start = 0;
         size_t cluster = this->clusterIndex(start);

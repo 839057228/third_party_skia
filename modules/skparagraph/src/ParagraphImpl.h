@@ -195,6 +195,7 @@ public:
     sk_sp<SkPicture> getPicture() { return fPicture; }
 
     SkScalar widthWithTrailingSpaces() { return fMaxWidthWithTrailingSpaces; }
+    SkScalar getMaxWidth() { return fOldMaxWidth; }
 
     void resetContext();
     void resolveStrut();
@@ -245,7 +246,10 @@ public:
     SkScalar getTextSplitRatio() const override { return fParagraphStyle.getTextSplitRatio(); }
 
     SkFontMetrics measureText() override;
-
+    void setGlyph(size_t left, size_t right) { glyphLeft = left; glyphRight = right;}
+    size_t *getRightGlyph() { return &glyphRight; }
+    size_t *getLeftGlyph() { return &glyphLeft; }
+    bool &getEllipsisState() { return isMiddleEllipsis; }
 private:
     friend class ParagraphBuilder;
     friend class ParagraphCacheKey;
@@ -283,6 +287,9 @@ private:
     SkTArray<size_t, true> fUTF16IndexForUTF8Index;
     SkOnce fillUTF16MappingOnce;
     size_t fUnresolvedGlyphs;
+    size_t glyphLeft;
+    size_t glyphRight;
+    bool isMiddleEllipsis;
     std::unordered_set<SkUnichar> fUnresolvedCodepoints;
 
     SkTArray<TextLine, false> fLines;   // kFormatted   (cached: width, max lines, ellipsis, text align)
@@ -296,7 +303,7 @@ private:
     SkScalar fOldWidth;
     SkScalar fOldHeight;
     SkScalar fMaxWidthWithTrailingSpaces;
-
+    SkScalar fOldMaxWidth;
     std::shared_ptr<SkUnicode> fUnicode;
     bool fHasLineBreaks;
     bool fHasWhitespacesInside;

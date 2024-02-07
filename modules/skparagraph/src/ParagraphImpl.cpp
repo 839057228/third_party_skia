@@ -131,6 +131,11 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
     fLineNumber = 1;
     // TODO: This rounding is done to match Flutter tests. Must be removed...
     auto floorWidth = rawWidth;
+
+    if (fParagraphStyle.getEllipsisMod() == EllipsisModal::MIDDLE) {
+        fOldMaxWidth = rawWidth;
+        isMiddleEllipsis = true;
+    }
     if (getApplyRoundingHack()) {
         floorWidth = SkScalarFloorToScalar(floorWidth);
     }
@@ -191,7 +196,6 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
                 fMaxIntrinsicWidth = 0;
                 this->fOldWidth = floorWidth;
                 this->fOldHeight = this->fHeight;
-
                 return;
             } else {
                 // Add the paragraph to the cache
@@ -207,6 +211,57 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
         this->computeEmptyMetrics();
         this->fLines.reset();
         this->breakShapedTextIntoLines(floorWidth);
+        fState = kLineBroken;
+    }
+
+    if (fParagraphStyle.getEllipsisMod() == EllipsisModal::MIDDLE) {
+        isMiddleEllipsis = false;
+        SkString ellipsis = getEllipsis();
+        const char *ellStr = ellipsis.c_str();
+        if (fRuns.begin()->leftToRight()) {
+            fText.remove(glyphLeft, glyphRight - glyphLeft + 1);
+        } else {
+            fText.remove(glyphLeft, glyphRight - glyphLeft - 1);
+        }
+        fText.insert(glyphLeft, ellStr, ellipsis.size());
+
+        setGlyph(0, 0);
+        this->computeCodeUnitProperties();
+        this->fRuns.reset();
+        this->fClusters.reset();
+        this->fClustersIndexFromCodeUnit.reset();
+        this->fClustersIndexFromCodeUnit.push_back_n(fText.size() + 1, EMPTY_INDEX);
+        if (!this->shapeTextIntoEndlessLine()) {
+            this->resetContext();
+            this->resolveStrut();
+            this->computeEmptyMetrics();
+            this->fLines.reset();
+            fWidth = floorWidth;
+            fHeight = fEmptyMetrics.height();
+            if (fParagraphStyle.getStrutStyle().getStrutEnabled() &&
+                fParagraphStyle.getStrutStyle().getForceStrutHeight()) {
+                fHeight = fStrutMetrics.height();
+            }
+            if (fParagraphStyle.getMaxLines() == 0) {
+                fHeight = 0;
+            }
+            fAlphabeticBaseline = fEmptyMetrics.alphabeticBaseline();
+            fIdeographicBaseline = fEmptyMetrics.ideographicBaseline();
+            fLongestLine = FLT_MIN - FLT_MAX;  // That is what flutter has
+            fMinIntrinsicWidth = 0;
+            fMaxIntrinsicWidth = 0;
+            this->fOldWidth = floorWidth;
+            this->fOldHeight = this->fHeight;
+            return;
+        } else {
+            fFontCollection->getParagraphCache()->updateParagraph(this);
+        }
+        this->resetContext();
+        this->resolveStrut();
+        this->computeEmptyMetrics();
+        this->fLines.reset();
+        this->breakShapedTextIntoLines(floorWidth);
+        fText.reset();
         fState = kLineBroken;
     }
 
@@ -505,6 +560,22 @@ void ParagraphImpl::buildClusterTable() {
     fClusters.reserve_back(fClusters.size() + cluster_count);
 
     // Walk through all the run in the direction of input text
+
+    float ellipsisWidth = 0.0;
+    if (fParagraphStyle.getEllipsisMod() == EllipsisModal::MIDDLE) {
+        TextLine textLine;
+        size_t start = 0;
+        SkSpan<const char> text(fText.c_str(), fText.size());
+        Cluster cluster(this, 0, start, start+1, text,
+        fRuns.begin()->calculateWidth(start,start+1,false),
+        fRuns.begin()->calculateHeight(LineMetricStyle::CSS, LineMetricStyle::CSS));
+        std::unique_ptr<Run> ellipsisRun;
+
+        textLine.setParagraphImpl(this);
+        ellipsisRun = textLine.shapeEllipsis(this->getEllipsis(), &cluster);
+        ellipsisWidth = ellipsisRun->fAdvanceX();
+    }
+
     for (auto& run : fRuns) {
         auto runIndex = run.index();
         auto runStart = fClusters.size();
@@ -519,7 +590,9 @@ void ParagraphImpl::buildClusterTable() {
             fCodeUnitProperties[run.textRange().end] |= SkUnicode::CodeUnitFlags::kSoftLineBreakBefore;
         } else {
             // Walk through the glyph in the direction of input text
-            run.iterateThroughClustersInTextOrder([runIndex, this](size_t glyphStart,
+            run.iterateThroughClustersInTextOrder(run.owner()->getMaxWidth(), run.owner()->getLeftGlyph(),
+            run.owner()->getRightGlyph(), run.owner()->getEllipsisState(),
+            ellipsisWidth, [runIndex, this](size_t glyphStart,
                                                                    size_t glyphEnd,
                                                                    size_t charStart,
                                                                    size_t charEnd,
