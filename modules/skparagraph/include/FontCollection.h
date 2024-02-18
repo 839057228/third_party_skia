@@ -74,6 +74,7 @@ private:
     sk_sp<SkFontMgr> fAssetFontManager;
     sk_sp<SkFontMgr> fDynamicFontManager;
     sk_sp<SkFontMgr> fTestFontManager;
+    mutable SkMutex fTypefacesMutex;
 
     std::vector<SkString> fDefaultFamilyNames;
     ParagraphCache fParagraphCache;
