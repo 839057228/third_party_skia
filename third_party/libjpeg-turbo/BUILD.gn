@@ -7,8 +7,8 @@ declare_args() {
   skia_use_system_libjpeg_turbo = is_official_build
 }
 
-import("//build/ohos_var.gni")
 import("//build/ohos.gni")
+import("//build/ohos_var.gni")
 import("../third_party.gni")
 
 config("libjpeg-turbo-inline") {
