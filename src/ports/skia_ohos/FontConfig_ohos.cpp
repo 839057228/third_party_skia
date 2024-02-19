@@ -247,6 +247,7 @@ int FontConfig_OHOS::getStyleIndex(const char* familyName, bool& isFallback) con
         if (fallbackNames.count() == 0) {
             return -1;
         }
+
         p = fallbackNames.find(fname);
         if (p) {
             isFallback = true;
