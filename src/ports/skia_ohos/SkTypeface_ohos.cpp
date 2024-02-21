@@ -84,6 +84,9 @@ void SkTypeface_OHOS::onGetFontDescriptor(SkFontDescriptor* descriptor, bool* is
         onGetFamilyName(&familyName);
         descriptor->setFamilyName(familyName.c_str());
         descriptor->setStyle(this->fontStyle());
+        if (this->MakeFromName(familyName.c_str(), this->fontStyle()) == nullptr) {
+            *isLocal = true;
+        }
     }
 }
 

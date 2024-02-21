@@ -374,7 +374,7 @@ sk_sp<SkTypeface> SkFontMgr_OHOS::onLegacyMakeTypeface(const char familyName[], 
     SkTypeface* typeface = this->onMatchFamilyStyle(familyName, style);
     // if familyName is not found, then try the default family
     if (typeface == nullptr && familyName != nullptr) {
-        typeface = this->onMatchFamilyStyle(nullptr, style);
+        SkDebugf("try the default family to find Typeface");
     }
 
     if (typeface) {
