@@ -34,6 +34,9 @@ public:
 
     SymbolLayersGroups* getSymbolLayersGroups(uint32_t glyphId);
 
+    std::vector<std::vector<PiecewiseParameter>>* getGroupParameters(AnimationType type,
+        AnimationSubType subType, int animationMode);
+
     bool getHmSymbolEnable();
 
     bool getInit() const
@@ -69,6 +72,8 @@ private:
     std::vector<AnimationInfo> specialAnimationInfos_;
     std::mutex hmSymbolMut_;
     bool isInit_ = false;
+
+    AnimationInfo* getAnimationInfo(AnimationType type);
 };
 
 #endif
