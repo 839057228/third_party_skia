@@ -75,7 +75,7 @@ const int ERROR_TYPE_COUNT = 11;
  * \param err the id of an error
  * \return The text to explain the error
  */
-const char* errInfoToString(int err)
+const char* ErrInfoToString(int err)
 {
     const static std::array<const char*, ERROR_TYPE_COUNT> errInfoToString{
         "successful",                                                      // NO_ERROR = 0
@@ -109,7 +109,7 @@ int logErrInfo(int err, const char* key, Json::ValueType expected = Json::nullVa
     Json::ValueType actual = Json::nullValue)
 {
     if (err != ERROR_CONFIG_INVALID_VALUE_TYPE) {
-        LOGE("%s : %s\n", errInfoToString(err), key);
+        LOGE("%s : %s\n", ErrInfoToString(err), key);
     } else {
         const char* types[] = {
             "null",
@@ -125,9 +125,9 @@ int logErrInfo(int err, const char* key, Json::ValueType expected = Json::nullVa
         if ((expected >= 0 && expected < size) &&
             (actual >= 0 && actual < size)) {
             LOGE("%s : '%s' should be '%s', but here it's '%s'\n",
-                errInfoToString(err), key, types[expected], types[actual]);
+                ErrInfoToString(err), key, types[expected], types[actual]);
         } else {
-            LOGE("%s : %s\n", errInfoToString(err), key);
+            LOGE("%s : %s\n", ErrInfoToString(err), key);
         }
     }
     return err;
@@ -139,7 +139,7 @@ int logErrInfo(int err, const char* key, Json::ValueType expected = Json::nullVa
  * \return The pointer of content of the file
  * \note The returned pointer should be freed by the caller
  */
-char* getDataFromFile(const char* fname, int& size)
+char* GetDataFromFile(const char* fname, int& size)
 {
     FILE* fp = fopen(fname, "r");
     if (fp == nullptr) {
@@ -153,7 +153,10 @@ char* getDataFromFile(const char* fname, int& size)
         fclose(fp);
         return nullptr;
     }
-    memset_s(data, size, 0, size);
+    if (memset_s(data, size, 0, size) != 0) {
+        fclose(fp);
+        return nullptr;
+    }
     (void) fread(data, size, 1, fp);
     fclose(fp);
     return (char*)data;
@@ -246,7 +249,7 @@ AnimationInfo* HmSymbolConfig_OHOS::getAnimationInfo(AnimationType type)
 int HmSymbolConfig_OHOS::checkConfigFile(const char* fname, Json::Value& root)
 {
     int size = 0;
-    char* data = getDataFromFile(fname, size);
+    char* data = GetDataFromFile(fname, size);
     if (data == nullptr) {
         return logErrInfo(ERROR_CONFIG_NOT_FOUND, fname);
     }
@@ -265,32 +268,37 @@ int HmSymbolConfig_OHOS::checkConfigFile(const char* fname, Json::Value& root)
 
 int HmSymbolConfig_OHOS::parseConfigOfHmSymbol(const char* fname, SkString fontDir)
 {
-    lock();
+    std::lock_guard<std::mutex> lock(hmSymbolMut_);
     if (getInit()) {
-        unlock();
         return NO_ERROR;
     }
     clear();
     const int fontEndSize = 2;
     int len = strlen(fname) + (fontDir.size() + fontEndSize);
     char fullname[len];
-    memset_s(fullname, len, 0, len);
-    strcpy_s(fullname, len, fontDir.c_str());
+    if (memset_s(fullname, len, 0, len) != 0) {
+        return ERROR_CONFIG_NOT_FOUND;
+    }
+    if (strcpy_s(fullname, len, fontDir.c_str()) != 0) {
+        return ERROR_CONFIG_NOT_FOUND;
+    }
 #if defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_WIN)
     if (fontDir[fontDir.size() - 1] != '\\') {
         strcat_s(fullname, len, "\\");
     }
 #else
     if (fontDir[fontDir.size() - 1] != '/') {
-        strcat_s(fullname, len, "/");
+        if(strcat_s(fullname, len, "/") != 0) {
+            return ERROR_CONFIG_NOT_FOUND;
+        }
     }
 #endif
-    strcat_s(fullname, len, fname);
-
+    if (strcat_s(fullname, len, fname) != 0) {
+        return ERROR_CONFIG_NOT_FOUND;
+    }
     Json::Value root;
     int err = checkConfigFile(fullname, root);
     if (err != NO_ERROR) {
-        unlock();
         return err;
     }
 
@@ -314,7 +322,6 @@ int HmSymbolConfig_OHOS::parseConfigOfHmSymbol(const char* fname, SkString fontD
     }
     root.clear();
     setInit(true);
-    unlock();
     return NO_ERROR;
 }
 
