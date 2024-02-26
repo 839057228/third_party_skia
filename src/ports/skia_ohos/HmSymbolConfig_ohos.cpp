@@ -211,7 +211,8 @@ SymbolLayersGroups* HmSymbolConfig_OHOS::getSymbolLayersGroups(uint32_t glyphId)
     return nullptr;
 }
 
-std::vector<std::vector<PiecewiseParameter>>* HmSymbolConfig_OHOS::getGroupParameters(AnimationType type, AnimationSubType subType, int animationMode)
+std::vector<std::vector<PiecewiseParameter>>* HmSymbolConfig_OHOS::getGroupParameters(AnimationType type,
+    AnimationSubType subType, int animationMode)
 {
     auto info = getAnimationInfo(type);
     if (info == nullptr) {
@@ -276,21 +277,18 @@ int HmSymbolConfig_OHOS::parseConfigOfHmSymbol(const char* fname, SkString fontD
     const int fontEndSize = 2;
     int len = strlen(fname) + (fontDir.size() + fontEndSize);
     char fullname[len];
-    if (memset_s(fullname, len, 0, len) != 0) {
+    if (memset_s(fullname, len, 0, len) != 0 ||
+        strcpy_s(fullname, len, fontDir.c_str()) != 0) {
         return ERROR_CONFIG_NOT_FOUND;
     }
-    if (strcpy_s(fullname, len, fontDir.c_str()) != 0) {
-        return ERROR_CONFIG_NOT_FOUND;
-    }
+
 #if defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_WIN)
     if (fontDir[fontDir.size() - 1] != '\\') {
         strcat_s(fullname, len, "\\");
     }
 #else
     if (fontDir[fontDir.size() - 1] != '/') {
-        if(strcat_s(fullname, len, "/") != 0) {
-            return ERROR_CONFIG_NOT_FOUND;
-        }
+        strcat_s(fullname, len, "/");
     }
 #endif
     if (strcat_s(fullname, len, fname) != 0) {
@@ -310,10 +308,8 @@ int HmSymbolConfig_OHOS::parseConfigOfHmSymbol(const char* fname, SkString fontD
             continue;
         }
         if (!root[key].isArray()) {
-            SkDebugf("%{public}s is not array!", key);
             continue;
         }
-
         if (!strcmp(key, COMMON_ANIMATIONS) || !strcmp(key, SPECIAL_ANIMATIONS)) {
             parseSymbolAnimations(root[key], key);
         } else {
@@ -757,7 +753,8 @@ void HmSymbolConfig_OHOS::parseDefaultColor(const char* defaultColorStr, RenderG
     renderGroup.color.b = defaultColorInt & 0xFF;
 }
 
-void HmSymbolConfig_OHOS::parseAnimationSettings(const Json::Value& root, std::vector<AnimationSetting>& animationSettings)
+void HmSymbolConfig_OHOS::parseAnimationSettings(const Json::Value& root,
+    std::vector<AnimationSetting>& animationSettings)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
         if (!root[i].isObject()) {
