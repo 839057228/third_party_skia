@@ -49,6 +49,7 @@
 
 #include "include/gpu/vk/GrVkExtensions.h"
 #include "include/gpu/vk/GrVkTypes.h"
+#include "hitrace_meter.h"
 
 #include <utility>
 
@@ -1047,6 +1048,8 @@ sk_sp<GrTexture> GrVkGpu::onCreateTexture(SkISize dimensions,
     SkAssertResult(format.asVkFormat(&pixelFormat));
     SkASSERT(!GrVkFormatIsCompressed(pixelFormat));
     SkASSERT(mipLevelCount > 0);
+    HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, "onCreateTexture width = %d, height= %d",
+        dimensions.width(), dimensions.height());
 
     GrMipmapStatus mipmapStatus =
             mipLevelCount > 1 ? GrMipmapStatus::kDirty : GrMipmapStatus::kNotAllocated;
