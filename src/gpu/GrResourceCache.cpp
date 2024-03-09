@@ -725,6 +725,9 @@ void GrResourceCache::purgeUnlockAndSafeCacheGpuResources() {
     SkTDArray<GrGpuResource*> scratchResources;
     for (int i = 0; i < fPurgeableQueue.count(); i++) {
         GrGpuResource* resource = fPurgeableQueue.at(i);
+        if (!resource->resourcePriv().isPurgeable()) {
+            continue;
+        }
         SkASSERT(resource->resourcePriv().isPurgeable());
         if (!resource->getUniqueKey().isValid()) {
             *scratchResources.append() = resource;
