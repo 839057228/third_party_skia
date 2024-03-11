@@ -135,7 +135,7 @@ void ParagraphImpl::middleEllipsisDeal()
     size_t start = 0;
     size_t end = 0;
     if (fRuns.begin()->leftToRight()) {
-        if (runTimeEllipsisWidth + ltrTextSize[0].phraseWidth >= fOldMaxWidth) {
+        if (ltrTextSize[0].phraseWidth >= fOldMaxWidth) {
             fText.reset();
             fText.set(ellStr);
             end = 1;
