@@ -1,5 +1,6 @@
 {
   "fontdir": ["/system/fonts/"],
+  "fontdir-preview": ["fonts"],
   "generic": [
     {
       "family": "HarmonyOS Sans",
