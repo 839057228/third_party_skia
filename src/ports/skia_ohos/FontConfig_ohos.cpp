@@ -373,7 +373,11 @@ int FontConfig_OHOS::parseConfig(const char* fname)
         return err;
     }
     // "fontdir" - optional, the data type should be string
+#if defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_WIN) or defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_MAC) or defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_LINUX)
+    const char* key = "fontdir-preview";
+#else
     const char* key = "fontdir";
+#endif
     if (root.isMember(key)) {
         if (root[key].isArray()) {
             parseFontDir(root[key]);
@@ -1041,7 +1045,11 @@ int FontConfig_OHOS::scanFonts(const SkTypeface_FreeType::Scanner& fontScanner)
 {
     int err = NO_ERROR;
     if (fontDirSet.size() == 0) {
-        fontDirSet.emplace_back(SkString("/system/fonts/"));
+#if defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_WIN) or defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_MAC) or defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_LINUX)
+    fontDirSet.emplace_back(SkString("fonts"));
+#else
+    fontDirSet.emplace_back(SkString("/system/fonts/"));
+#endif
     }
     for (unsigned int i = 0; i < fontDirSet.size(); i++) {
         DIR* dir = opendir(fontDirSet[i].c_str());
