@@ -1616,14 +1616,19 @@ bool SkCanvas::isClipRect() const {
     return this->topDevice()->onGetClipType() == SkBaseDevice::ClipType::kRect;
 }
 
-bool SkCanvas::quickReject(const SkRect& src) const {
+bool SkCanvas::quickReject(const SkRect& src, SkRect& gloablRect) const {
 #ifdef SK_DEBUG
     // Verify that fQuickRejectBounds are set properly.
     this->validateClip();
 #endif
 
-    SkRect devRect = SkMatrixPriv::MapRect(fMCRec->fMatrix, src);
-    return !devRect.isFinite() || !devRect.intersects(fQuickRejectBounds);
+    gloablRect = SkMatrixPriv::MapRect(fMCRec->fMatrix, src);
+    return !gloablRect.isFinite() || !gloablRect.intersects(fQuickRejectBounds);
+}
+
+bool SkCanvas::quickReject(const SkRect& src) const {
+    auto rect = SkRect::MakeEmpty();
+    return quickReject(src, rect);
 }
 
 bool SkCanvas::quickReject(const SkPath& path) const {
