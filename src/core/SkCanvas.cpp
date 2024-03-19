@@ -1616,8 +1616,18 @@ bool SkCanvas::isClipRect() const {
     return this->topDevice()->onGetClipType() == SkBaseDevice::ClipType::kRect;
 }
 
-bool SkCanvas::quickReject(const SkRect& src) const {
+bool SkCanvas::quickReject(const SkRect& src, SkRect& gloablRect) const {
 #ifdef SK_DEBUG
+    // Verify that fQuickRejectBounds are set properly.
+    this->validateClip();
+#endif
+
+    gloablRect = SkMatrixPriv::MapRect(fMCRec->fMatrix, src);
+    return !gloablRect.isFinite() || !gloablRect.intersect(fQuickRejectBounds);
+}
+
+bool SkCanvas::quickReject(const SkRect& src) const {
+    #ifdef SK_DEBUG
     // Verify that fQuickRejectBounds are set properly.
     this->validateClip();
 #endif
