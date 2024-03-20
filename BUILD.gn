@@ -1537,14 +1537,6 @@ if (use_oh_skia) {
     ]
   }
 
-  config("icu_config") {
-    include_dirs = [ "${skia_third_party_dir}/externals/icu/source/common" ]
-    if (is_arkui_x) {
-      include_dirs = []
-      include_dirs = [ "//third_party/icu/icu4c/source/common" ]
-    }
-  }
-
   template("make_skia_deps") {
     forward_variables_from(invoker, "*")
     ohos_source_set("skia_$platform") {
@@ -1554,7 +1546,6 @@ if (use_oh_skia) {
       public_configs = [
         ":skia_config",
         ":harfbuzz_config",
-        ":icu_config",
       ]
 
       if (is_arkui_x) {
