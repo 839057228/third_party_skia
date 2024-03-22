@@ -52,6 +52,10 @@
 
 #include <utility>
 
+#ifdef SK_BUILD_FOR_OHOS_PHONE_FRAMEWORK
+#include "hitrace_meter.h"
+#endif
+
 #define VK_CALL(X) GR_VK_CALL(this->vkInterface(), X)
 #define VK_CALL_RET(RET, X) GR_VK_CALL_RESULT(this, RET, X)
 
@@ -1047,6 +1051,11 @@ sk_sp<GrTexture> GrVkGpu::onCreateTexture(SkISize dimensions,
     SkAssertResult(format.asVkFormat(&pixelFormat));
     SkASSERT(!GrVkFormatIsCompressed(pixelFormat));
     SkASSERT(mipLevelCount > 0);
+    
+#ifdef SK_BUILD_FOR_OHOS_PHONE_FRAMEWORK
+    HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, "onCreateTexture width = %d, height = %d",
+        dimensions.width(), dimensions.height());
+#endif
 
     GrMipmapStatus mipmapStatus =
             mipLevelCount > 1 ? GrMipmapStatus::kDirty : GrMipmapStatus::kNotAllocated;
