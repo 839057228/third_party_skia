@@ -30,7 +30,7 @@ sk_sp<GrTextBlob> GrTextBlobCache::addOrReturnExisting(
 
 sk_sp<GrTextBlob> GrTextBlobCache::find(const GrTextBlob::Key& key) {
     SkAutoSpinlock lock{fSpinLock};
-    const BlobIDCacheEntry* idEntry = fBlobIDCache.find(key.fUniqueID);
+    BlobIDCacheEntry* idEntry = fBlobIDCache.find(key.fUniqueID);
     if (idEntry == nullptr) {
         return nullptr;
     }
@@ -172,6 +172,7 @@ void GrTextBlobCache::BlobIDCacheEntry::addBlob(sk_sp<GrTextBlob> blob) {
     SkASSERT(!this->find(blob->key()));
 
     fBlobs.emplace_back(std::move(blob));
+    isChanged |= 0x01;
 }
 
 void GrTextBlobCache::BlobIDCacheEntry::removeBlob(GrTextBlob* blob) {
@@ -182,15 +183,42 @@ void GrTextBlobCache::BlobIDCacheEntry::removeBlob(GrTextBlob* blob) {
     SkASSERT(index >= 0);
 
     fBlobs.removeShuffle(index);
+
+    isChanged |= 0x02;
+    if (lastFindIndex >= index) {
+        lastFindIndex = -1;
+    }
+
+    if (lastSize > index) {
+        lastSize = index;
+    }
 }
 
-sk_sp<GrTextBlob> GrTextBlobCache::BlobIDCacheEntry::find(const GrTextBlob::Key& key) const {
-    auto index = this->findBlobIndex(key);
+sk_sp<GrTextBlob> GrTextBlobCache::BlobIDCacheEntry::find(const GrTextBlob::Key& key) {
+    int startPos = 0;
+    if (key.Compare(lastFindKey)) {
+        if (isChanged == 0) {
+            return lastFindIndex < 0 ? nullptr : fBlobs[lastFindIndex];
+        } else {
+            if (lastFindIndex == -1) {
+                startPos = lastSize;
+            } else {
+                return fBlobs[lastFindIndex];
+            }
+        }
+    }
+
+    auto index = this->findBlobIndex(key, startPos);
+    isChanged = 0;
+    lastSize = fBlobs.count();
+    lastFindIndex = index;
+    lastFindKey = key;
     return index < 0 ? nullptr : fBlobs[index];
 }
 
-int GrTextBlobCache::BlobIDCacheEntry::findBlobIndex(const GrTextBlob::Key& key) const {
-    for (int i = 0; i < fBlobs.count(); ++i) {
+int GrTextBlobCache::BlobIDCacheEntry::findBlobIndex(const GrTextBlob::Key& key, int startPos) const {
+    int i = startPos;
+    for (; i < fBlobs.count(); ++i) {
         if (fBlobs[i]->key() == key) {
             return i;
         }
