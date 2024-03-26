@@ -38,7 +38,7 @@ enum AnimationType {
     VARIABLE_COLOR_TYPE = 2,
     APPEAR_TYPE = 3,
     DISAPPEAR_TYPE = 4,
-    BOUNCE_TYPE =5
+    BOUNCE_TYPE = 5
 };
 
 enum CurveType {
@@ -98,7 +98,7 @@ enum EffectStrategy {
     VARIABLE_COLOR = 2,
     APPEAR = 3,
     DISAPPEAR = 4,
-    BOUNCE =5
+    BOUNCE = 5
 };
 
 using SymbolLayers = struct SymbolLayers {
