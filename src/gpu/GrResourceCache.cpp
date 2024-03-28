@@ -681,7 +681,10 @@ void GrResourceCache::purgeUnlockedResources(const GrStdSteadyClock::time_point*
                 // one.
                 break;
             }
-
+            if (!resource->resourcePriv().isPurgeable()) {
+                SkDebugf("OHOS GrResourceCache::purgeUnlockedResources resource is not isPurgeable!");
+                continue;
+            }
             SkASSERT(resource->resourcePriv().isPurgeable());
             resource->cacheAccess().release();
         }
