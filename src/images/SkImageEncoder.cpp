@@ -9,6 +9,7 @@
 #include "include/encode/SkJpegEncoder.h"
 #include "include/encode/SkPngEncoder.h"
 #include "include/encode/SkWebpEncoder.h"
+#include "include/encode/SkRawEncoder.h"
 #include "src/images/SkImageEncoderPriv.h"
 
 #ifndef SK_ENCODE_JPEG
@@ -29,13 +30,13 @@ std::unique_ptr<SkEncoder> SkPngEncoder::Make(SkWStream*, const SkPixmap&, const
 bool SkWebpEncoder::Encode(SkWStream*, const SkPixmap&, const Options&) { return false; }
 #endif
 
-bool SkEncodeImage(SkWStream* dst, const SkBitmap& src, SkEncodedImageFormat f, int q) {
+bool SkEncodeImage(SkWStream* dst, const SkBitmap& src, SkEncodedImageFormat f, int q, SkCodec::ExternalData* data) {
     SkPixmap pixmap;
-    return src.peekPixels(&pixmap) && SkEncodeImage(dst, pixmap, f, q);
+    return src.peekPixels(&pixmap) && SkEncodeImage(dst, pixmap, f, q, data);
 }
 
 bool SkEncodeImage(SkWStream* dst, const SkPixmap& src,
-                   SkEncodedImageFormat format, int quality) {
+                   SkEncodedImageFormat format, int quality, SkCodec::ExternalData* data) {
     #ifdef SK_USE_CG_ENCODER
         (void)quality;
         return SkEncodeImageWithCG(dst, src, format);
@@ -45,6 +46,15 @@ bool SkEncodeImage(SkWStream* dst, const SkPixmap& src,
         return SkEncodeImageWithNDK(dst, src, format, quality);
     #else
         switch(format) {
+            case SkEncodedImageFormat::kDNG: {
+                SkDebugf("SkEncodeImage call SkRawEncoder::Encode.\n");
+                SkRawEncoder::Options opts;
+                if (data == nullptr) {
+                    SkDebugf("SkEncodeImage call SkRawEncoder::Encode data = nullptr\n");
+                    return false;
+                }
+                return SkRawEncoder::Encode(dst, src, opts, data);
+            }
             case SkEncodedImageFormat::kJPEG: {
                 SkJpegEncoder::Options opts;
                 opts.fQuality = quality;

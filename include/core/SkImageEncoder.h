@@ -15,7 +15,7 @@
 #include "include/core/SkEncodedImageFormat.h"
 #include "include/core/SkPixmap.h"
 #include "include/core/SkStream.h"
-
+#include "include/codec/SkCodec.h"
 class SkBitmap;
 
 /**
@@ -39,12 +39,13 @@ class SkBitmap;
  * see tools/ToolUtils.h.
  */
 SK_API bool SkEncodeImage(SkWStream* dst, const SkPixmap& src,
-                          SkEncodedImageFormat format, int quality);
+                          SkEncodedImageFormat format, int quality, SkCodec::ExternalData* data = nullptr);
+
 
 /**
  * The following helper function wraps SkEncodeImage().
  */
-SK_API bool SkEncodeImage(SkWStream* dst, const SkBitmap& src, SkEncodedImageFormat f, int q);
+SK_API bool SkEncodeImage(SkWStream* dst, const SkBitmap& src, SkEncodedImageFormat f, int q, SkCodec::ExternalData* data = nullptr);
 
 /**
  * Encode SkPixmap in the given binary image format.
