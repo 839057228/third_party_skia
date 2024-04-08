@@ -1412,7 +1412,10 @@ optional("raw") {
   # Skia.
   configs = [ "gn/portable:add_exceptions" ]
 
-  sources = [ "src/codec/SkRawCodec.cpp" ]
+  sources = [
+    "src/codec/SkRawCodec.cpp", 
+    "src/images/SkRawEncoder.cpp",
+  ]
 }
 
 import("third_party/skcms/skcms.gni")
