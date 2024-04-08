@@ -1422,7 +1422,7 @@ optional("png_encode") {
 
 optional("raw") {
   enabled = skia_use_dng_sdk && skia_use_libjpeg_turbo_decode && skia_use_piex
-  public_defines = [ "SK_CODEC_DECODES_RAW" ]
+  public_defines = [ "SK_CODEC_DECODES_RAW", "SK_ENCODE_RAW" ]
 
   deps = [
     "${skia_third_party_dir}/dng_sdk",
