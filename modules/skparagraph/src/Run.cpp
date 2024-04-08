@@ -60,6 +60,11 @@ Run::Run(ParagraphImpl* owner,
     fClusterIndexes[info.glyphCount] = this->leftToRight() ? info.utf8Range.end() : info.utf8Range.begin();
     fEllipsis = false;
     fPlaceholderIndex = std::numeric_limits<size_t>::max();
+
+    {
+        SkDebugf(" clp Run::Run 000  fGlyphs.size() = %zu fIndex = %zu ", 
+            fGlyphs.size(), fIndex);
+    }
 }
 
 void Run::calculateMetrics() {
@@ -298,6 +303,37 @@ void Run::updateMetrics(InternalLineMetrics* endlineMetrics) {
     endlineMetrics->add(this);
 }
 
+std::vector<uint16_t> Run::getGlyphs() const
+{
+    std::vector<uint16_t> glyphIDs;
+    for (auto& glyph : fGlyphs) {
+        glyphIDs.emplace_back(glyph);
+    }
+    return glyphIDs;
+}
+
+std::vector<RSPoint> Run::getPositions() const
+{
+    std::vector<RSPoint> positions;
+    for (auto& position : fPositions) {
+        RSPoint point(position.fX, position.fX);
+        positions.emplace_back(point);
+    }
+
+    return positions;
+}
+
+std::vector<RSPoint> Run::getOffsets() const
+{
+    std::vector<RSPoint> offsets;
+    for (auto& offset : fOffsets) {
+        RSPoint point(offset.fX, offset.fX);
+        offsets.emplace_back(point);
+    }
+
+    return offsets;
+}
+
 SkScalar Cluster::sizeToChar(TextIndex ch) const {
     if (ch < fTextRange.start || ch >= fTextRange.end) {
         return 0;
@@ -343,6 +379,10 @@ PlaceholderStyle* Run::placeholderStyle() const {
 }
 
 bool Run::isResolved() const {
+    {
+        SkDebugf(" clp Run::isResolved 000  fGlyphs.size() = %zu fIndex = %zu ", 
+            fGlyphs.size(), fIndex);
+    }
     for (auto& glyph :fGlyphs) {
         if (glyph == 0) {
             return false;

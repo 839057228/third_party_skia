@@ -179,6 +179,10 @@ public:
     }
     Run& run(RunIndex runIndex) {
         SkASSERT(runIndex < SkToSizeT(fRuns.size()));
+        {
+            SkDebugf(" clp skparagraph .h ParagraphImpl::run 000 fRuns.size() = %zu runIndex = %zu &fRuns[runIndex] = %p",
+                fRuns.size(), runIndex, &fRuns[runIndex]);
+        }
         return fRuns[runIndex];
     }
 
@@ -272,6 +276,8 @@ public:
     bool GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
         std::vector<RSFontMetrics>& fontMetrics) override;
 #endif
+
+    std::vector<std::unique_ptr<RunBase>> GetRuns() const override;
 private:
     friend class ParagraphBuilder;
     friend class ParagraphCacheKey;

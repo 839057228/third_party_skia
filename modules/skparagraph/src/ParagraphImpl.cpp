@@ -333,7 +333,7 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
     fLineNumber = 1;
     // TODO: This rounding is done to match Flutter tests. Must be removed...
     auto floorWidth = rawWidth;
-
+    SkDebugf(" clp skparagraph src ParagraphImpl layout 000 fLines.size() = %zu fRuns.size() = %zu ", fLines.size(), fRuns.size());
     if (fParagraphStyle.getMaxLines() == 1 &&
         fParagraphStyle.getEllipsisMod() == EllipsisModal::MIDDLE) {
         fOldMaxWidth = rawWidth;
@@ -453,6 +453,8 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
 
     fLineNumber = std::max(size_t(1), fLines.size());
     //SkDebugf("layout('%s', %f): %f %f\n", fText.c_str(), rawWidth, fMinIntrinsicWidth, fMaxIntrinsicWidth);
+
+    SkDebugf(" clp skparagraph src ParagraphImpl layout 100 fLines.size() = %zu fRuns.size() = %zu ", fLines.size(), fRuns.size());
 }
 
 void ParagraphImpl::paint(SkCanvas* canvas, SkScalar x, SkScalar y) {
@@ -1634,6 +1636,13 @@ RSFontMetrics ParagraphImpl::measureText()
     return metrics;
 }
 #endif
+
+std::vector<std::unique_ptr<RunBase>> ParagraphImpl::GetRuns() const
+{
+    // std::vector<std::unique_ptr<RunBase>> runBases;
+
+    return {};
+}
 
 }  // namespace textlayout
 }  // namespace skia
