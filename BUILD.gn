@@ -1435,7 +1435,7 @@ optional("raw") {
   configs = [ "gn/portable:add_exceptions" ]
 
   sources = [
-    "src/codec/SkRawCodec.cpp", 
+    "src/codec/SkRawCodec.cpp",
     "src/images/SkRawEncoder.cpp",
   ]
 }
