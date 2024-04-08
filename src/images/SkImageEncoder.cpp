@@ -30,6 +30,10 @@ std::unique_ptr<SkEncoder> SkPngEncoder::Make(SkWStream*, const SkPixmap&, const
 bool SkWebpEncoder::Encode(SkWStream*, const SkPixmap&, const Options&) { return false; }
 #endif
 
+#ifndef SK_ENCODE_RAW
+bool SkRawEncoder::Encode(SkWStream*, const SkPixmap&, const Options&, SkCodec::ExternalData*) { return false; }
+#endif
+
 bool SkEncodeImage(SkWStream* dst, const SkBitmap& src, SkEncodedImageFormat f, int q, SkCodec::ExternalData* data) {
     SkPixmap pixmap;
     return src.peekPixels(&pixmap) && SkEncodeImage(dst, pixmap, f, q, data);
