@@ -467,24 +467,13 @@ public:
         const int preferredSize = std::max(width, height);
         try {
             // render() takes ownership of fHost, fInfo, fNegative and fDngStream when available.
-            std::unique_ptr<dng_host> host(fHost.release());
+            std::shared_ptr<dng_host> host(fHost);
             std::unique_ptr<dng_info> info(fInfo.release());
-            std::unique_ptr<dng_negative> negative(fNegative.release());
+            std::shared_ptr<dng_negative> negative(fNegative);
             std::unique_ptr<dng_stream> dngStream(fDngStream.release());
 
             host->SetPreferredSize(preferredSize);
             host->ValidateSizes();
-
-            negative->ReadStage1Image(*host, *dngStream, *info);
-
-            if (info->fMaskIndex != -1) {
-                negative->ReadTransparencyMask(*host, *dngStream, *info);
-            }
-
-            negative->ValidateRawImageDigest(*host);
-            if (negative->IsDamaged()) {
-                return nullptr;
-            }
 
             const int32 kMosaicPlane = -1;
             negative->BuildStage2Image(*host);
@@ -503,6 +492,16 @@ public:
         }
     }
 
+    bool SetExternalData(SkRawCodec::RawExternalData& externalData)
+    {
+        if (fHost == nullptr && fNegative == nullptr)
+        {
+            return false;
+        }
+        externalData.fDngHost = fHost;
+        externalData.fDngNegative = fNegative;
+        return true;
+    }
     int width() const {
         return fWidth;
     }
@@ -567,10 +566,11 @@ private:
     bool readDng() {
         try {
             // Due to the limit of DNG SDK, we need to reset host and info.
-            fHost = std::make_unique<SkDngHost>(&fAllocator);
+            fHost = std::make_shared<SkDngHost>(&fAllocator);
             fInfo = std::make_unique<dng_info>();
             fDngStream = std::make_unique<SkDngStream>(fStream.get());
 
+            fHost->SetSaveDNGVersion(dngVersion_SaveDefault);
             fHost->ValidateSizes();
             fInfo->Parse(*fHost, *fDngStream);
             fInfo->PostParse(*fHost);
@@ -582,6 +582,17 @@ private:
             fNegative->Parse(*fHost, *fDngStream, *fInfo);
             fNegative->PostParse(*fHost, *fDngStream, *fInfo);
             fNegative->SynchronizeMetadata();
+
+            fNegative->ReadStage1Image(*fHost, *fDngStream, *fInfo);
+
+            if (fInfo->fMaskIndex != -1) {
+                fNegative->ReadTransparencyMask(*fHost, *fDngStream, *fInfo);
+            }
+
+            fNegative->ValidateRawImageDigest(*fHost);
+            if (fNegative->IsDamaged()) {
+                return false;
+            }
 
             dng_point cfaPatternSize(0, 0);
             if (fNegative->GetMosaicInfo() != nullptr) {
@@ -601,9 +612,9 @@ private:
 
     dng_memory_allocator fAllocator;
     std::unique_ptr<SkRawStream> fStream;
-    std::unique_ptr<dng_host> fHost;
+    std::shared_ptr<dng_host> fHost;
     std::unique_ptr<dng_info> fInfo;
-    std::unique_ptr<dng_negative> fNegative;
+    std::shared_ptr<dng_negative> fNegative;
     std::unique_ptr<dng_stream> fDngStream;
 
     int fWidth;
@@ -633,6 +644,7 @@ std::unique_ptr<SkCodec> SkRawCodec::MakeFromStream(std::unique_ptr<SkStream> st
         ::piex::Error error = ::piex::GetPreviewImageData(&piexStream, &imageData);
         if (error == ::piex::Error::kFail) {
             *result = kInvalidInput;
+            SkDebugf("SkRawCodec::MakeFromStream piex fail 1\n");
             return nullptr;
         }
 
@@ -656,6 +668,7 @@ std::unique_ptr<SkCodec> SkRawCodec::MakeFromStream(std::unique_ptr<SkStream> st
             auto memoryStream = rawStream->transferBuffer(imageData.preview.offset,
                                                           imageData.preview.length);
             if (!memoryStream) {
+                SkDebugf("SkRawCodec::MakeFromStream piex fail 2\n");
                 *result = kInvalidInput;
                 return nullptr;
             }
@@ -665,6 +678,7 @@ std::unique_ptr<SkCodec> SkRawCodec::MakeFromStream(std::unique_ptr<SkStream> st
     }
 
     if (!SkDngImage::IsTiffHeaderValid(rawStream.get())) {
+        SkDebugf("SkRawCodec::MakeFromStream dng image fail 1\n");
         *result = kUnimplemented;
         return nullptr;
     }
@@ -673,6 +687,7 @@ std::unique_ptr<SkCodec> SkRawCodec::MakeFromStream(std::unique_ptr<SkStream> st
     std::unique_ptr<SkDngImage> dngImage(SkDngImage::NewFromStream(rawStream.release()));
     if (!dngImage) {
         *result = kInvalidInput;
+        SkDebugf("SkRawCodec::MakeFromStream not dng image fail\n");
         return nullptr;
     }
 
@@ -795,3 +810,18 @@ SkRawCodec::SkRawCodec(SkDngImage* dngImage)
                                     SkEncodedInfo::kOpaque_Alpha, 8),
                 skcms_PixelFormat_RGBA_8888, nullptr)
     , fDngImage(dngImage) {}
+
+
+std::unique_ptr<SkCodec::ExternalData> SkRawCodec::getExternalData()
+{
+    std::unique_ptr<RawExternalData> extData;
+    if (fDngImage != nullptr)
+    {
+        extData = std::make_unique<RawExternalData>();
+        if (!fDngImage->SetExternalData(*extData))
+        {
+            extData.reset();
+        }
+    }
+    return extData;
+}
