@@ -1413,7 +1413,11 @@ optional("raw") {
   configs = [ "gn/portable:add_exceptions" ]
 
   sources = [
+<<<<<<< HEAD
     "src/codec/SkRawCodec.cpp",
+=======
+    "src/codec/SkRawCodec.cpp", 
+>>>>>>> 2988637a55b0d749888c8d120e074b22e05f4dd4
     "src/images/SkRawEncoder.cpp",
   ]
 }
