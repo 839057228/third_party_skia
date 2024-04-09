@@ -1804,10 +1804,10 @@ std::vector<std::unique_ptr<RunBase>> TextLine::getGlyphRuns() const
     return runBases;
 }
 
-SkRange<size_t> TextLine::getTextRange() const
-{
-    return fText;
-}
+// SkRange<size_t> TextLine::getTextRange() const
+// {
+//     return fText;
+// }
 
 }  // namespace textlayout
 }  // namespace skia

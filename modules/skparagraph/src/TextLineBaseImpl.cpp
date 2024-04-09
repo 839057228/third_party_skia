@@ -34,6 +34,7 @@ std::vector<std::unique_ptr<RunBase>> TextLineBaseImpl::getGlyphRuns() const
     if (!fVisitorTextLine) {
         return {};
     }
+    fVisitorTextLine->ensureTextBlobCachePopulated();
     return fVisitorTextLine->getGlyphRuns();
 }
 
@@ -42,7 +43,7 @@ SkRange<size_t> TextLineBaseImpl::getTextRange() const
     if (!fVisitorTextLine) {
         return {};
     }
-    return fVisitorTextLine->getTextRange();
+    return fVisitorTextLine->text();
 }
 
 void TextLineBaseImpl::paint(ParagraphPainter* painter, SkScalar x, SkScalar y)
