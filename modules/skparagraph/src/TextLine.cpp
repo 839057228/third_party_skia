@@ -1804,10 +1804,41 @@ std::vector<std::unique_ptr<RunBase>> TextLine::getGlyphRuns() const
     return runBases;
 }
 
-// SkRange<size_t> TextLine::getTextRange() const
-// {
-//     return fText;
-// }
+TextLine TextLine::CloneSelf()
+{
+    TextLine textLine;
+    textLine.fBlockRange = this->fBlockRange;
+    textLine.fTextExcludingSpaces = this->fTextExcludingSpaces;
+    textLine.fText = this->fText;
+    textLine.fTextIncludingNewlines = this->fTextIncludingNewlines;
+    textLine.fClusterRange = this->fClusterRange;
+
+    textLine.fGhostClusterRange = this->fGhostClusterRange;
+    textLine.fRunsInVisualOrder = this->fRunsInVisualOrder;
+    textLine.fAdvance = this->fAdvance;
+    textLine.fOffset = this->fOffset;
+    textLine.fShift = this->fShift;
+
+    textLine.fWidthWithSpaces = this->fWidthWithSpaces;
+
+
+    textLine.fEllipsis = std::make_unique<Run>(*this->fEllipsis);
+
+    textLine.fSizes = this->fSizes;
+    textLine.fMaxRunMetrics = this->fMaxRunMetrics;
+
+
+    textLine.fHasBackground = this->fHasBackground;
+    textLine.fHasShadows = this->fHasShadows;
+    textLine.fHasDecorations = this->fHasDecorations;
+    textLine.fAscentStyle = this->fAscentStyle;
+    textLine.fDescentStyle = this->fDescentStyle;
+    textLine.fTextBlobCachePopulated = this->fTextBlobCachePopulated;
+
+    textLine.roundRectAttrs = this->roundRectAttrs;
+    textLine.fTextBlobCache = this->fTextBlobCache;
+    return textLine;
+}
 
 }  // namespace textlayout
 }  // namespace skia

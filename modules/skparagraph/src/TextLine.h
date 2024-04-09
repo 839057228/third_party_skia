@@ -149,7 +149,7 @@ public:
 
     size_t getGlyphCount() const;
     std::vector<std::unique_ptr<RunBase>> getGlyphRuns() const;
-    //SkRange<size_t> getTextRange() const;
+    TextLine CloneSelf();
 
 private:
     struct RoundRectAttr {

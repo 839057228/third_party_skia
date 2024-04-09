@@ -97,6 +97,8 @@ class ParagraphImpl final : public Paragraph {
 
 public:
 
+    ParagraphImpl();
+
     ParagraphImpl(const SkString& text,
                   ParagraphStyle style,
                   SkTArray<Block, true> blocks,
@@ -278,8 +280,8 @@ public:
         std::vector<RSFontMetrics>& fontMetrics) override;
 #endif
 
-    //std::vector<std::unique_ptr<RunBase>> GetRuns() const override;
     std::vector<std::unique_ptr<TextLineBase>> GetTextLines() override;
+    std::unique_ptr<Paragraph> CloneSelf() override;
 
 private:
     friend class ParagraphBuilder;
