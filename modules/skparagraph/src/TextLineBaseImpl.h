@@ -1,0 +1,59 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.. All rights reserved.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#ifndef SKPARAGRAPH_SRC_TEXT_LINE_BASE_IMPL_H
+#define SKPARAGRAPH_SRC_TEXT_LINE_BASE_IMPL_H
+
+// #include "include/core/SkPoint.h"
+// #include "include/core/SkRect.h"
+// #include "include/core/SkScalar.h"
+
+// #include "include/private/SkTArray.h"
+// #include "modules/skparagraph/include/DartTypes.h"
+// #include "modules/skparagraph/include/Metrics.h"
+// #include "modules/skparagraph/include/ParagraphPainter.h"
+
+#include "modules/skparagraph/include/TextLineBase.h"
+// #include "modules/skparagraph/include/TextStyle.h"
+#include "modules/skparagraph/src/TextLine.h"
+
+// #include <stddef.h>
+// #include <functional>
+// #include <memory>
+// #include <vector>
+
+namespace skia {
+namespace textlayout {
+class TextLineBaseImpl : public TextLineBase {
+public:
+    TextLineBaseImpl(TextLine* visitorTextLine);
+    size_t getGlyphCount() const override;
+    std::vector<std::unique_ptr<RunBase>> getGlyphRuns() const override;
+    SkRange<size_t> getTextRange() const override;
+    void paint(ParagraphPainter* painter, SkScalar x, SkScalar y) override;
+
+    // size_t size() const override;
+    // std::vector<uint16_t> getGlyphs() const override;
+    // std::vector<RSPoint> getPositions() const override;
+    // std::vector<RSPoint> getOffsets() const override;
+
+    // void paint(ParagraphPainter* painter, SkScalar x, SkScalar y) override;
+private:
+    TextLine* fVisitorTextLine;
+};
+}  // namespace textlayout
+}  // namespace skia
+
+#endif  // SKPARAGRAPH_SRC_TEXT_LINE_BASE_IMPL_H

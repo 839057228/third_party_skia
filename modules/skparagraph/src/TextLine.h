@@ -147,7 +147,9 @@ public:
     std::unique_ptr<Run> shapeEllipsis(const SkString& ellipsis, const Cluster* cluster);
     SkSTArray<1, size_t, true> getLineAllRuns() const { return fRunsInVisualOrder; };
 
-    std::vector<std::unique_ptr<RunBase>> getRuns();
+    size_t getGlyphCount() const;
+    std::vector<std::unique_ptr<RunBase>> getGlyphRuns() const;
+    SkRange<size_t> getTextRange() const;
 
 private:
     struct RoundRectAttr {

@@ -1782,25 +1782,19 @@ void TextLine::getRectsForPlaceholders(std::vector<TextBox>& boxes) {
         });
 }
 
-std::vector<std::unique_ptr<RunBase>> TextLine::getRuns()
+size_t TextLine::getGlyphCount() const
+{
+    size_t glyphCount = 0;
+    for (auto& blob: fTextBlobCache) {
+        glyphCount += blob.fVisitor_Size;
+    }
+    return glyphCount;
+}
+
+std::vector<std::unique_ptr<RunBase>> TextLine::getGlyphRuns() const
 {
     std::vector<std::unique_ptr<RunBase>> runBases;
     for (auto& blob: fTextBlobCache) {
-        // vec.push_back(std::make_unique(
-        //     blob.fVisitor_Run,
-        //     ..../
-        // ));
-
-        // fBlob(blob),
-        // fFont(font),
-        // fOffset(offset),
-        // fPaint(std::get_if<SkPaint>(&paint) ? *std::get_if<SkPaint>(&paint) : *std::get_if<ParagraphPainter::PaintID>(&paint)),
-        // fClippingNeeded(clippingNeeded),
-        // fClipRect(clipRect),
-        // fVisitor_Run(visitorRun),
-        // fVisitor_Pos(visitorPos),
-        // fVisitor_Size(visitorSize)
-
         std::unique_ptr<RunBaseImpl> runBaseImplPtr = std::make_unique<RunBaseImpl>(
             blob.fBlob, blob.fOffset, blob.fPaint, blob.fClippingNeeded, blob.fClipRect,
             blob.fVisitor_Run, blob.fVisitor_Pos, blob.fVisitor_Size);
@@ -1809,5 +1803,11 @@ std::vector<std::unique_ptr<RunBase>> TextLine::getRuns()
 
     return runBases;
 }
+
+SkRange<size_t> TextLine::getTextRange() const
+{
+    return fText;
+}
+
 }  // namespace textlayout
 }  // namespace skia

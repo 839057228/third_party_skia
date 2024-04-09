@@ -5,8 +5,9 @@
 #include "modules/skparagraph/include/FontCollection.h"
 #include "modules/skparagraph/include/Metrics.h"
 #include "modules/skparagraph/include/ParagraphStyle.h"
-#include "modules/skparagraph/include/RunBase.h"
+//#include "modules/skparagraph/include/RunBase.h"
 #include "modules/skparagraph/include/TextStyle.h"
+#include "modules/skparagraph/include/TextLineBase.h"
 #include <unordered_set>
 #include "drawing.h"
 
@@ -214,7 +215,9 @@ public:
         std::vector<RSFontMetrics>& fontMetrics) = 0;
 #endif
 
-    virtual std::vector<std::unique_ptr<RunBase>> GetRuns() const = 0;
+    //virtual std::vector<std::unique_ptr<RunBase>> GetRuns() const = 0;
+
+    virtual std::vector<std::unique_ptr<TextLineBase>> GetTextLines() = 0;
 protected:
     sk_sp<FontCollection> fFontCollection;
     ParagraphStyle fParagraphStyle;

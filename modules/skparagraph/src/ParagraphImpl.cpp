@@ -19,6 +19,7 @@
 #include "modules/skparagraph/src/OneLineShaper.h"
 #include "modules/skparagraph/src/ParagraphImpl.h"
 #include "modules/skparagraph/src/ParagraphPainterImpl.h"
+#include "modules/skparagraph/src/TextLineBaseImpl.h"
 #include "modules/skparagraph/src/Run.h"
 #include "modules/skparagraph/src/TextLine.h"
 #include "modules/skparagraph/src/TextWrapper.h"
@@ -1637,11 +1638,21 @@ RSFontMetrics ParagraphImpl::measureText()
 }
 #endif
 
-std::vector<std::unique_ptr<RunBase>> ParagraphImpl::GetRuns() const
-{
-    // std::vector<std::unique_ptr<RunBase>> runBases;
+// std::vector<std::unique_ptr<RunBase>> ParagraphImpl::GetRuns() const
+// {
+//     // std::vector<std::unique_ptr<RunBase>> runBases;
 
-    return {};
+//     return {};
+// }
+
+std::vector<std::unique_ptr<TextLineBase>> ParagraphImpl::GetTextLines() {
+    std::vector<std::unique_ptr<TextLineBase>> textLineBases;
+    for (auto& line: fLines) {
+        std::unique_ptr<TextLineBaseImpl> textLineBaseImplPtr = std::make_unique<TextLineBaseImpl>(&line);
+        textLineBases.emplace_back(std::move(textLineBaseImplPtr));
+    }
+
+    return textLineBases;
 }
 
 }  // namespace textlayout

@@ -23,6 +23,7 @@
 #include "modules/skparagraph/include/ParagraphStyle.h"
 #include "modules/skparagraph/include/TextShadow.h"
 #include "modules/skparagraph/include/TextStyle.h"
+#include "modules/skparagraph/include/TextLineBase.h"
 #include "modules/skparagraph/src/Run.h"
 #include "modules/skparagraph/src/TextLine.h"
 #include "modules/skunicode/include/SkUnicode.h"
@@ -277,7 +278,9 @@ public:
         std::vector<RSFontMetrics>& fontMetrics) override;
 #endif
 
-    std::vector<std::unique_ptr<RunBase>> GetRuns() const override;
+    //std::vector<std::unique_ptr<RunBase>> GetRuns() const override;
+    std::vector<std::unique_ptr<TextLineBase>> GetTextLines() override;
+
 private:
     friend class ParagraphBuilder;
     friend class ParagraphCacheKey;
