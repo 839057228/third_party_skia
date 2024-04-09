@@ -16,14 +16,17 @@
 #ifndef LIB_HW_SYMBOL_CONFIG_H_
 #define LIB_HW_SYMBOL_CONFIG_H_
 
-#include <unordered_map>
 #include <mutex>
-#include <json/json.h>
+#include <unordered_map>
 
 #include "SkStream.h"
 #include "SkString.h"
-#include "include/core/SkTypes.h"
 #include "include/core/HMSymbol.h"
+#include "include/core/SkTypes.h"
+
+namespace Json {
+class Value;
+};
 
 class SK_API HmSymbolConfig_OHOS
 {

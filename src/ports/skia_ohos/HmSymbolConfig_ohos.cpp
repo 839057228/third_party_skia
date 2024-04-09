@@ -20,6 +20,7 @@
 #include "securec.h"
 
 #include "include/private/SkOnce.h"
+#include <json/json.h>
 
 #ifdef SK_BUILD_FONT_MGR_FOR_OHOS
 #include <parameters.h>
