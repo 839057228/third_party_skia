@@ -1565,9 +1565,9 @@ if (use_oh_skia) {
       ]
 
       if (is_arkui_x) {
-        public_deps = [ ":skia_canvaskit_static" ]
+        deps = [ ":skia_canvaskit_static" ]
       } else {
-        public_deps = [ ":skia_canvaskit" ]
+        deps = [ ":skia_canvaskit" ]
       }
     }
   }
@@ -1760,7 +1760,7 @@ if (use_oh_skia) {
     if (enhanced_opt) {
       configs += [ ":skia_canvaskit_link_config" ]
     }
-    public_deps = [
+    deps = [
       ":fontmgr_FontConfigInterface",
       ":fontmgr_android",
       ":fontmgr_custom_directory",
@@ -1777,17 +1777,17 @@ if (use_oh_skia) {
     ]
 
     if (is_arkui_x) {
-      public_deps -= [ ":fontmgr_ohos" ]
+      deps -= [ ":fontmgr_ohos" ]
     }
 
     if (is_ios) {
-      public_deps += [ ":gpu" ]
+      deps += [ ":gpu" ]
     } else {
       if (defined(ace_enable_gpu) && ace_enable_gpu) {
-        public_deps += [ ":gpu" ]
+        deps += [ ":gpu" ]
       }
     }
-    deps = [
+    deps += [
       ":android_utils",
       ":arm64",
       ":armv7",
