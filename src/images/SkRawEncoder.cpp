@@ -67,6 +67,7 @@ public:
             
             auto iter = data.front();
             dstStream->write(iter.data(), tmpSize);           
+            dstStream->flush();
             startOffset += tmpSize;                        
 
             if (tmpSize == dataLineSize || startOffset == endOffset)
@@ -75,7 +76,7 @@ public:
             }
         }
 
-        dstStream->flush();
+        
         return flushSize;
     }    
 
