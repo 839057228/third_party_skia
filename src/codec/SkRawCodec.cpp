@@ -467,17 +467,11 @@ public:
         const int preferredSize = std::max(width, height);
         try {
             // render() takes ownership of fHost, fInfo, fNegative and fDngStream when available.
-            std::shared_ptr<dng_host> host(fHost);
-            std::unique_ptr<dng_info> info(fInfo.release());
+            std::shared_ptr<dng_host> host(fHost);           
             std::shared_ptr<dng_negative> negative(fNegative);
-            std::unique_ptr<dng_stream> dngStream(fDngStream.release());
-
+           
             host->SetPreferredSize(preferredSize);
             host->ValidateSizes();
-
-            const int32 kMosaicPlane = -1;
-            negative->BuildStage2Image(*host);
-            negative->BuildStage3Image(*host, kMosaicPlane);
 
             dng_render render(*host, *negative);
             render.SetFinalSpace(dng_space_sRGB::Get());
@@ -492,14 +486,14 @@ public:
         }
     }
 
-    bool SetExternalData(SkRawCodec::RawExternalData& externalData)
-    {
+    bool SetExternalData(SkRawCodec::RawExternalData* externalData)
+    {        
         if (fHost == nullptr && fNegative == nullptr)
         {
             return false;
         }
-        externalData.fDngHost = fHost;
-        externalData.fDngNegative = fNegative;
+        externalData->fDngHost = fHost;
+        externalData->fDngNegative = fNegative;
         return true;
     }
     int width() const {
@@ -593,6 +587,10 @@ private:
             if (fNegative->IsDamaged()) {
                 return false;
             }
+
+            const int32 kMosaicPlane = -1;
+            fNegative->BuildStage2Image(*fHost);
+            fNegative->BuildStage3Image(*fHost, kMosaicPlane);
 
             dng_point cfaPatternSize(0, 0);
             if (fNegative->GetMosaicInfo() != nullptr) {
@@ -818,7 +816,7 @@ std::unique_ptr<SkCodec::ExternalData> SkRawCodec::getExternalData()
     if (fDngImage != nullptr)
     {
         extData = std::make_unique<RawExternalData>();
-        if (!fDngImage->SetExternalData(*extData))
+        if (!fDngImage->SetExternalData(extData.get()))
         {
             extData.reset();
         }
