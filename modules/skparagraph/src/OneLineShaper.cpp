@@ -168,6 +168,9 @@ void OneLineShaper::finish(const Block& block, SkScalar height, SkScalar& advanc
                 return a.fText.start < b.fText.start;
               });
 
+    SkDebugf(" clp OneLineShaper::finish 000 fResolvedBlocks  this->fParagraph->fRuns.size() = %zu fResolvedBlocks.size() = %zu ", 
+        this->fParagraph->fRuns.size(), fResolvedBlocks.size());
+
     // Go through all of them
     size_t lastTextEnd = blockText.start;
     for (auto& resolvedBlock : fResolvedBlocks) {
@@ -191,9 +194,18 @@ void OneLineShaper::finish(const Block& block, SkScalar height, SkScalar& advanc
         lastTextEnd = text.end;
 
         if (resolvedBlock.isFullyResolved()) {
+            {
+                SkDebugf(" clp OneLineShaper::finish 100  this->fParagraph->fRuns.size() = %zu ", 
+                    this->fParagraph->fRuns.size());
+            }
+
             // Just move the entire run
             resolvedBlock.fRun->fIndex = this->fParagraph->fRuns.size();
             this->fParagraph->fRuns.emplace_back(*resolvedBlock.fRun);
+            {
+                SkDebugf(" clp OneLineShaper::finish 200  this->fParagraph->fRuns.size() = %zu ", 
+                    this->fParagraph->fRuns.size());
+            }
             resolvedBlock.fRun.reset();
             continue;
         } else if (run == nullptr) {
@@ -208,6 +220,10 @@ void OneLineShaper::finish(const Block& block, SkScalar height, SkScalar& advanc
                 glyphs.width(),
                 SkShaper::RunHandler::Range(text.start - run->fClusterStart, text.width())
         };
+        {
+            SkDebugf(" clp OneLineShaper::finish 010  this->fParagraph->fRuns.size() = %zu ", 
+                this->fParagraph->fRuns.size());
+        }
         this->fParagraph->fRuns.emplace_back(
                     this->fParagraph,
                     info,
@@ -218,6 +234,10 @@ void OneLineShaper::finish(const Block& block, SkScalar height, SkScalar& advanc
                     this->fParagraph->fRuns.size(),
                     advanceX
                 );
+        {
+            SkDebugf(" clp OneLineShaper::finish 020  this->fParagraph->fRuns.size() = %zu ", 
+                this->fParagraph->fRuns.size());
+        }
         auto piece = &this->fParagraph->fRuns.back();
 
         // TODO: Optimize copying
@@ -613,6 +633,10 @@ bool OneLineShaper::iterateThroughShapingRegions(const ShapeVisitor& shape) {
             1,
             SkShaper::RunHandler::Range(0, placeholder.fRange.width())
         };
+        {
+            SkDebugf(" clp OneLineShaper::finish 030  this->fParagraph->fRuns.size() = %zu ", 
+                this->fParagraph->fRuns.size());
+        }
         auto& run = fParagraph->fRuns.emplace_back(this->fParagraph,
                                        runInfo,
                                        placeholder.fRange.start,
@@ -621,7 +645,10 @@ bool OneLineShaper::iterateThroughShapingRegions(const ShapeVisitor& shape) {
                                        false,
                                        fParagraph->fRuns.size(),
                                        advanceX);
-
+        {
+            SkDebugf(" clp OneLineShaper::finish 040  this->fParagraph->fRuns.size() = %zu ", 
+                this->fParagraph->fRuns.size());
+        }
         run.fPositions[0] = { advanceX, 0 };
         run.fOffsets[0] = {0, 0};
         run.fClusterIndexes[0] = 0;

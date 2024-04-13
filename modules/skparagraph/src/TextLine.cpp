@@ -20,6 +20,7 @@
 #include "modules/skparagraph/src/Decorations.h"
 #include "modules/skparagraph/src/ParagraphImpl.h"
 #include "modules/skparagraph/src/ParagraphPainterImpl.h"
+#include "modules/skparagraph/src/RunBaseImpl.h"
 #include "modules/skparagraph/src/TextLine.h"
 #include "modules/skshaper/include/SkShaper.h"
 
@@ -175,12 +176,24 @@ TextLine::TextLine(ParagraphImpl* owner,
     fOwner->getUnicode()->reorderVisual(runLevels.data(), numRuns, logicalOrder.data());
     auto firstRunIndex = start.runIndex();
     auto placeholderIter = placeholdersInOriginalOrder.begin();
+    {
+        SkDebugf(" clp TextLine::TextLine 000  logicalOrder.size() = %zu firstRunIndex =  %zu numRuns = %zu ", 
+            logicalOrder.size(), firstRunIndex, numRuns);
+    }
+
+
     for (auto index : logicalOrder) {
         auto runIndex = firstRunIndex + index;
         if (fOwner->run(runIndex).isPlaceholder()) {
             fRunsInVisualOrder.push_back(*placeholderIter++);
         } else {
             fRunsInVisualOrder.push_back(runIndex);
+        }
+        {
+            SkDebugf(" clp TextLine::TextLine 100  logicalOrder.size() = %zu runIndex = %zu "
+                "firstRunIndex =  %zu index = %d fRunsInVisualOrder.size() = %zu &fOwner->run(runIndex) = %p ", 
+                logicalOrder.size(), runIndex,
+                firstRunIndex, index, fRunsInVisualOrder.size(), &fOwner->run(runIndex));
         }
     }
 
@@ -318,9 +331,19 @@ void TextLine::prepareRoundRect() {
     std::vector<Run*> groupRuns;
     int index = 0;
     int preIndex = -1;
+    SkDebugf(" clp TextLine::prepareRoundRect 000  fRunsInVisualOrder.size() = %zu ", 
+        fRunsInVisualOrder.size());
     for (auto& runIndex : fRunsInVisualOrder) {
+        {
+            SkDebugf(" clp TextLine::prepareRoundRect 100  preIndex = %d index = %d ", 
+                preIndex, index);
+        }
         auto run = &this->fOwner->run(runIndex);
         run->setIndexInLine(static_cast<size_t>(index));
+        {
+            SkDebugf(" clp TextLine::prepareRoundRect 200  preIndex = %d index = %d run = %p ", 
+                preIndex, index, run);
+        }
         computeRoundRect(index, preIndex, groupRuns, run);
     }
 }
@@ -362,12 +385,34 @@ void TextLine::ensureTextBlobCachePopulated() {
                                /*fExcludedTrailingSpaces=*/0.0f,            // no need for that
                                /*clippingNeeded=*/false};                   // no need for that
         this->buildTextBlob(fTextExcludingSpaces, style, context);
+        {
+            SkDebugf(" clp TextLine::ensureTextBlobCachePopulated 100  this->fRunsInVisualOrder.size() = %zu ", 
+                this->fRunsInVisualOrder.size());
+            for (auto& runIndex : this->fRunsInVisualOrder) {
+                {
+                    SkDebugf(" clp TextLine::ensureTextBlobCachePopulated 110   runIndex = %zu ", 
+                        runIndex);
+                }
+            }
+        }
     } else {
         this->iterateThroughVisualRuns(false,
            [this](const Run* run,
                   SkScalar runOffsetInLine,
                   TextRange textRange,
                   SkScalar* runWidthInLine) {
+
+                {
+                    SkDebugf(" clp TextLine::ensureTextBlobCachePopulated 700  this->fRunsInVisualOrder.size() = %zu textRange.start = %zu textRange.end = %zu  run = %p ", 
+                        this->fRunsInVisualOrder.size(), textRange.start, textRange.end, run);
+                    for (auto& runIndex : this->fRunsInVisualOrder) {
+                        {
+                            SkDebugf(" clp TextLine::ensureTextBlobCachePopulated 710   runIndex = %zu textRange.start = %zu textRange.end = %zu   ", 
+                                runIndex, textRange.start, textRange.end);
+                        }
+                    }
+                }
+
                if (run->placeholderStyle() != nullptr) {
                    *runWidthInLine = run->advance().fX;
                    return true;
@@ -453,6 +498,13 @@ void TextLine::buildTextBlob(TextRange textRange, const TextStyle& style, const 
     }
     record.fVisitor_Run = context.run;
     record.fVisitor_Pos = context.pos;
+    record.fVisitor_Size = context.size;
+
+    {
+        SkDebugf(" clp TextLine::buildTextBlob 100 textRange.start = %zu textRange.end = %zu "
+            " record.fVisitor_Run = %p record.fVisitor_Pos = %zu record.fVisitor_Size = %zu ", 
+            textRange.start, textRange.end, record.fVisitor_Run, record.fVisitor_Pos, record.fVisitor_Size);
+    }
 
     // TODO: This is the change for flutter, must be removed later
 #ifndef USE_SKIA_TXT
@@ -1729,5 +1781,64 @@ void TextLine::getRectsForPlaceholders(std::vector<TextBox>& boxes) {
             return true;
         });
 }
+
+size_t TextLine::getGlyphCount() const
+{
+    size_t glyphCount = 0;
+    for (auto& blob: fTextBlobCache) {
+        glyphCount += blob.fVisitor_Size;
+    }
+    return glyphCount;
+}
+
+std::vector<std::unique_ptr<RunBase>> TextLine::getGlyphRuns() const
+{
+    std::vector<std::unique_ptr<RunBase>> runBases;
+    for (auto& blob: fTextBlobCache) {
+        std::unique_ptr<RunBaseImpl> runBaseImplPtr = std::make_unique<RunBaseImpl>(
+            blob.fBlob, blob.fOffset, blob.fPaint, blob.fClippingNeeded, blob.fClipRect,
+            blob.fVisitor_Run, blob.fVisitor_Pos, blob.fVisitor_Size);
+        runBases.emplace_back(std::move(runBaseImplPtr));
+    }
+
+    return runBases;
+}
+
+TextLine TextLine::CloneSelf()
+{
+    TextLine textLine;
+    textLine.fBlockRange = this->fBlockRange;
+    textLine.fTextExcludingSpaces = this->fTextExcludingSpaces;
+    textLine.fText = this->fText;
+    textLine.fTextIncludingNewlines = this->fTextIncludingNewlines;
+    textLine.fClusterRange = this->fClusterRange;
+
+    textLine.fGhostClusterRange = this->fGhostClusterRange;
+    textLine.fRunsInVisualOrder = this->fRunsInVisualOrder;
+    textLine.fAdvance = this->fAdvance;
+    textLine.fOffset = this->fOffset;
+    textLine.fShift = this->fShift;
+
+    textLine.fWidthWithSpaces = this->fWidthWithSpaces;
+
+
+    textLine.fEllipsis = std::make_unique<Run>(*this->fEllipsis);
+
+    textLine.fSizes = this->fSizes;
+    textLine.fMaxRunMetrics = this->fMaxRunMetrics;
+
+
+    textLine.fHasBackground = this->fHasBackground;
+    textLine.fHasShadows = this->fHasShadows;
+    textLine.fHasDecorations = this->fHasDecorations;
+    textLine.fAscentStyle = this->fAscentStyle;
+    textLine.fDescentStyle = this->fDescentStyle;
+    textLine.fTextBlobCachePopulated = this->fTextBlobCachePopulated;
+
+    textLine.roundRectAttrs = this->roundRectAttrs;
+    textLine.fTextBlobCache = this->fTextBlobCache;
+    return textLine;
+}
+
 }  // namespace textlayout
 }  // namespace skia
