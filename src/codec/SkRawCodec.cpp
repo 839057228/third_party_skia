@@ -812,7 +812,9 @@ SkRawCodec::SkRawCodec(SkDngImage* dngImage)
 
 std::unique_ptr<SkCodec::ExternalData> SkRawCodec::getExternalData()
 {
-#ifdef SK_ENCODE_RAW
+#ifndef SK_ENCODE_RAW
+   return nullptr;
+#else
     std::unique_ptr<RawExternalData> extData;
     if (fDngImage != nullptr)
     {
@@ -823,7 +825,5 @@ std::unique_ptr<SkCodec::ExternalData> SkRawCodec::getExternalData()
         }
     }
     return extData;
-#else
-    return nullptr;
 #endif
 }
