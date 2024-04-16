@@ -1406,6 +1406,7 @@ optional("raw") {
     "${skia_third_party_dir}/dng_sdk",
     "${skia_third_party_dir}/libjpeg-turbo:libjpeg",
     "${skia_third_party_dir}/piex",
+    ":raw_encode",
   ]
 
   # SkRawCodec catches any exceptions thrown by dng_sdk, insulating the rest of
@@ -1419,7 +1420,7 @@ optional("raw_encode") {
   enabled = skia_use_dng_sdk && skia_use_libjpeg_turbo_decode && skia_use_piex
   public_defines = [ "SK_ENCODE_RAW" ]
 
-  deps = [ 
+  deps = [
     "${skia_third_party_dir}/dng_sdk",
     "${skia_third_party_dir}/libjpeg-turbo:libjpeg",
     "${skia_third_party_dir}/piex",
@@ -1623,7 +1624,6 @@ if (use_oh_skia) {
       ":png_decode",
       ":png_encode",
       ":raw",
-      ":raw_encode",
       ":skvm_jit",
       ":skx",
       ":sse2",
@@ -1814,7 +1814,6 @@ if (use_oh_skia) {
       ":png_decode",
       ":png_encode",
       ":raw",
-      ":raw_encode",
       ":skvm_jit",
       ":skx",
       ":sse2",
