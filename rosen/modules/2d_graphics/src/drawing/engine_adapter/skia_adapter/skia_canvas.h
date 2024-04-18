@@ -40,6 +40,7 @@
 
 #include "common/rs_macros.h"
 #include "impl_interface/core_canvas_impl.h"
+#include "draw/canvas.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -169,6 +170,8 @@ public:
     void Reset(int32_t width, int32_t height) override;
 
     void SetGrContextToSkiaImage(SkiaImage* skiaImage);
+
+    bool DrawBlurImage(const Image& image, const Drawing::HpsBlurParameter& blurParams) override;
 
 private:
     void RoundRectCastToSkRRect(const RoundRect& roundRect, SkRRect& skRRect) const;
