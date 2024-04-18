@@ -1422,12 +1422,10 @@ optional("png_encode") {
 
 optional("raw") {
   enabled = skia_use_dng_sdk && skia_use_libjpeg_turbo_decode && skia_use_piex
-  public_defines = [
-    "SK_CODEC_DECODES_RAW",
-    "SK_ENCODE_RAW",
-  ]
+  public_defines = [ "SK_CODEC_DECODES_RAW" ]
 
   deps = [
+    ":raw_encode",
     "${skia_third_party_dir}/dng_sdk",
     "${skia_third_party_dir}/libjpeg-turbo:libjpeg",
     "${skia_third_party_dir}/piex",
@@ -1437,10 +1435,21 @@ optional("raw") {
   # Skia.
   configs = [ "gn/portable:add_exceptions" ]
 
-  sources = [
-    "src/codec/SkRawCodec.cpp",
-    "src/images/SkRawEncoder.cpp",
+  sources = [ "src/codec/SkRawCodec.cpp" ]
+}
+
+optional("raw_encode") {
+  enabled = skia_use_dng_sdk && skia_use_libjpeg_turbo_decode && skia_use_piex
+  public_defines = [ "SK_ENCODE_RAW" ]
+
+  deps = [
+    "${skia_third_party_dir}/dng_sdk",
+    "${skia_third_party_dir}/libjpeg-turbo:libjpeg",
+    "${skia_third_party_dir}/piex",
   ]
+  configs = [ "gn/portable:add_exceptions" ]
+
+  sources = [ "src/images/SkRawEncoder.cpp" ]
 }
 
 import("third_party/skcms/skcms.gni")
