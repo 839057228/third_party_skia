@@ -12,6 +12,7 @@
 #include "include/core/SkCanvasVirtualEnforcer.h"
 #include "include/private/SkTDArray.h"
 #include "include/utils/SkNoDrawCanvas.h"
+#include "include/core/SkBlurTypes.h"
 
 class SK_API SkNWayCanvas : public SkCanvasVirtualEnforcer<SkNoDrawCanvas> {
 public:
@@ -82,6 +83,8 @@ protected:
                                const SkSamplingOptions&,const SkPaint*, SrcRectConstraint) override;
 
     void onFlush() override;
+
+    bool onDrawBlurImage(const SkImage* image, const SkBlurArg& blurArg) override;
 
     class Iter;
 

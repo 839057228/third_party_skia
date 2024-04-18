@@ -17,6 +17,7 @@
 #include "src/gpu/SkGr.h"
 #include "src/gpu/v1/ClipStack.h"
 #include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "include/core/SkBlurTypes.h"
 
 class SkSpecialImage;
 class SkSurface;
@@ -143,6 +144,8 @@ public:
     bool onAccessPixels(SkPixmap*) override;
 
     bool android_utils_clipWithStencil() override;
+
+    bool drawBlurImage(const SkImage* image, const SkBlurArg& blurArg) override;
 
 protected:
     bool onReadPixels(const SkPixmap&, int, int) override;

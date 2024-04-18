@@ -14,6 +14,7 @@
 #include "src/gpu/vk/GrVkGpu.h"
 #include "src/gpu/vk/GrVkSemaphore.h"
 #include "src/gpu/vk/GrVkUtil.h"
+#include "include/core/SkBlurTypes.h"
 
 class GrVkFramebuffer;
 class GrVkImage;
@@ -319,6 +320,8 @@ public:
     }
 
     void recycleSecondaryCommandBuffers(GrVkCommandPool* cmdPool);
+
+    void drawBlurImage(const GrVkGpu* gpu, const GrVkImage* image, const SkBlurArg& blurArg);
 
 private:
     explicit GrVkPrimaryCommandBuffer(VkCommandBuffer cmdBuffer)

@@ -15,6 +15,7 @@
 #include "src/gpu/GrColor.h"
 #include "src/gpu/vk/GrVkPipelineState.h"
 #include "src/gpu/vk/GrVkRenderPass.h"
+#include "include/core/SkBlurTypes.h"
 
 class GrVkFramebuffer;
 class GrVkGpu;
@@ -92,6 +93,8 @@ private:
     void onClear(const GrScissorState& scissor, std::array<float, 4> color) override;
 
     void onClearStencilClip(const GrScissorState& scissor, bool insideStencilMask) override;
+
+    void onDrawBlurImage(const GrSurfaceProxy* proxy, const SkBlurArg& blurArg) override;
 
     using LoadFromResolve = GrVkRenderPass::LoadFromResolve;
 

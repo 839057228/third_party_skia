@@ -10,6 +10,7 @@
 
 #include "include/core/SkCanvas.h"
 #include "include/core/SkCanvasVirtualEnforcer.h"
+#include "include/core/SkBlurTypes.h"
 
 struct SkIRect;
 
@@ -72,6 +73,8 @@ protected:
     void onDrawEdgeAAImageSet2(const ImageSetEntry[], int, const SkPoint[], const SkMatrix[],
                                const SkSamplingOptions&, const SkPaint*,
                                SrcRectConstraint) override {}
+
+    bool onDrawBlurImage(const SkImage* image, const SkBlurArg& blurArg) override { return false; }
 
 private:
     using INHERITED = SkCanvasVirtualEnforcer<SkCanvas>;

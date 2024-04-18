@@ -27,4 +27,6 @@
 #endif
 #endif
 
+#include "src/gpu/vk/vlukan_header_ext_huawei.h"
+
 #endif
