@@ -1050,6 +1050,7 @@ public:
         example: https://fiddle.skia.org/c/@Canvas_quickReject
     */
     bool quickReject(const SkRect& rect) const;
+    bool quickReject(const SkRect& rect, SkRect& globalRect) const;
 
     /** Returns true if path, transformed by SkMatrix, can be quickly determined to be
         outside of clip. May return false even though path is outside of clip.
