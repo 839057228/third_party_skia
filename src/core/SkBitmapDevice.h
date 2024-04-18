@@ -20,6 +20,7 @@
 #include "src/core/SkGlyphRunPainter.h"
 #include "src/core/SkRasterClip.h"
 #include "src/core/SkRasterClipStack.h"
+#include "include/core/SkBlurTypes.h"
 
 class SkImageFilterCache;
 class SkMatrix;
@@ -134,6 +135,8 @@ protected:
 
     void drawBitmap(const SkBitmap&, const SkMatrix&, const SkRect* dstOrNull,
                     const SkSamplingOptions&, const SkPaint&);
+
+    bool drawBlurImage(const SkImage* image, const SkBlurArg& blurArg) override { return false; }
 
 private:
     friend class SkCanvas;

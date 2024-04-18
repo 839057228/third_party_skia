@@ -70,6 +70,7 @@
 #include "src/gpu/text/GrSDFTControl.h"
 #include "src/gpu/text/GrTextBlobCache.h"
 #include "src/gpu/v1/PathRenderer.h"
+#include "src/gpu/ops/BlurOp.h"
 
 #define ASSERT_OWNED_RESOURCE(R) SkASSERT(!(R) || (R)->getContext() == this->drawingManager()->getContext())
 #define ASSERT_SINGLE_OWNER        GR_ASSERT_SINGLE_OWNER(this->singleOwner())
@@ -2126,6 +2127,16 @@ OpsTask* SurfaceDrawContext::replaceOpsTaskIfModifiesColor() {
         this->replaceOpsTask();
     }
     return this->getOpsTask();
+}
+
+bool SurfaceDrawContext::drawBlurImage(GrSurfaceProxyView proxyView, const SkBlurArg& blurArg)
+{
+    if (!this->caps()->supportsHpsBlur(&proxyView)) {
+        SkDebugf("ERROR: check HpsBlur fail.\n");
+        return false;
+    }
+    this->addOp(GrOp::Make<BlurOp>(fContext, std::move(proxyView), blurArg));
+    return true;
 }
 
 } // namespace skgpu::v1

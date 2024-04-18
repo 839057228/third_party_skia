@@ -22,6 +22,7 @@
 #include "src/gpu/geometry/GrQuad.h"
 #include "src/gpu/ops/OpsTask.h"
 #include "src/gpu/v1/SurfaceFillContext_v1.h"
+#include "include/core/SkBlurTypes.h"
 
 class GrBackendSemaphore;
 class GrClip;
@@ -624,6 +625,8 @@ public:
 #if GR_TEST_UTILS
     void testingOnly_SetPreserveOpsOnFullClear() { fPreserveOpsOnFullClear_TestingOnly = true; }
 #endif
+
+    bool drawBlurImage(GrSurfaceProxyView proxyView, const SkBlurArg& blurArg);
 
 private:
     enum class QuadOptimization;
