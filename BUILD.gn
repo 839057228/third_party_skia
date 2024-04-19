@@ -1403,7 +1403,7 @@ optional("raw") {
   public_defines = [ "SK_CODEC_DECODES_RAW" ]
 
   deps = [
-    ":raw_encode",
+    #":raw_encode",
     "${skia_third_party_dir}/dng_sdk",
     "${skia_third_party_dir}/libjpeg-turbo:libjpeg",
     "${skia_third_party_dir}/piex",
