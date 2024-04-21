@@ -1760,7 +1760,7 @@ if (use_oh_skia) {
     if (enhanced_opt) {
       configs += [ ":skia_canvaskit_link_config" ]
     }
-    public_deps = [
+    deps = [
       ":fontmgr_FontConfigInterface",
       ":fontmgr_android",
       ":fontmgr_custom_directory",
@@ -1784,10 +1784,10 @@ if (use_oh_skia) {
       public_deps += [ ":gpu" ]
     } else {
       if (defined(ace_enable_gpu) && ace_enable_gpu) {
-        public_deps += [ ":gpu" ]
+        deps += [ ":gpu" ]
       }
     }
-    deps = [
+    deps += [
       ":android_utils",
       ":arm64",
       ":armv7",
