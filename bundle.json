@@ -33,9 +33,6 @@
             ],
             "inner_kits": [
                 {
-                    "name": "//third_party/skia:skia_canvaskit"
-                },
-                {
                     "name": "//third_party/skia:skia_ohos_ng"
                 },
                 {
