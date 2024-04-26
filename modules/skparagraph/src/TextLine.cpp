@@ -596,10 +596,7 @@ void TextLine::paintDecorations(ParagraphPainter* painter, SkScalar x, SkScalar 
     SkScalar correctedBaseline = SkScalarFloorToScalar(-this->sizes().rawAscent() + style.getBaselineShift() + 0.5);
     SkScalar rightBaseLineValue = 0;
     for (auto& lineIndex: fOwner->lines()) {
-        SkDebugf("BaseLineTrace | lineIndex.getLineAllRuns().back()=%zu context.run->index()=%zu lineIndex.getLineAllRuns().begin()=%zu",
-            lineIndex.getLineAllRuns().back(),context.run->index(),lineIndex.getLineAllRuns().front());
-        if (lineIndex.getLineAllRuns().back() >= context.run->index())
-        {
+        if (lineIndex.getLineAllRuns().back() >= context.run->index()) {
             Run& targetRun = fOwner->run(lineIndex.getLineAllRuns().front());
 #ifndef USE_SKIA_TXT
             SkFontMetrics newFontMetrics;
@@ -608,8 +605,6 @@ void TextLine::paintDecorations(ParagraphPainter* painter, SkScalar x, SkScalar 
             RSFontMetrics newFontMetrics;
             targetRun.fFont.GetMetrics(&newFontMetrics);
 #endif
-            SkDebugf("BaseLineTrace | newFontMetrics.fUnderlinePosition=%f",
-                newFontMetrics.fUnderlinePosition);
             rightBaseLineValue = newFontMetrics.fUnderlinePosition;
             break;
         }

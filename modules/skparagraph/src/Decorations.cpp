@@ -196,8 +196,6 @@ void Decorations::calculatePosition(TextDecoration decoration, SkScalar ascent,
           } else {
             fPosition = fThickness;
           }
-          SkDebugf("TraceUnderLine-> START This one position:%f fThickness:%f fUnderlinePosition=%f",fPosition,fThickness,
-          fFontMetrics.fUnderlinePosition);
           fPosition -= ascent;
           break;
       case TextDecoration::kOverline:
