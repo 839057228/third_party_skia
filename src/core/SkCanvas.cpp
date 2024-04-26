@@ -2776,4 +2776,14 @@ SkRasterHandleAllocator::MakeCanvas(std::unique_ptr<SkRasterHandleAllocator> all
     return hndl ? std::unique_ptr<SkCanvas>(new SkCanvas(bm, std::move(alloc), hndl)) : nullptr;
 }
 
+bool SkCanvas::onDrawBlurImage(const SkImage* image, const SkBlurArg& blurArg)
+{
+    if (blurArg.dstRect.width() < this->imageInfo().width() ||
+        blurArg.dstRect.height() < this->imageInfo().height()) {
+        SkDebugf("SkCanvas::onDrawBlurImage is not full screen");
+        return false;
+    }
+    return this->topDevice()->drawBlurImage(image, blurArg);
+}
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////

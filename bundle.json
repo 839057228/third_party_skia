@@ -38,6 +38,15 @@
                         "header_files": ""
                     },
                     "name": "//third_party/skia:skia_ohos"
+                },
+                {
+                    "name": "//third_party/skia/third_party/libjpeg-turbo:libjpeg"
+                },
+                {
+                    "name": "//third_party/skia/third_party/piex:piex"
+                },
+                {
+                    "name": "//third_party/skia/third_party/libwebp:libwebp"
                 }
             ],
             "test": []

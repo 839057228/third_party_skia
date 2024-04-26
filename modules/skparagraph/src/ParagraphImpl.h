@@ -23,6 +23,7 @@
 #include "modules/skparagraph/include/ParagraphStyle.h"
 #include "modules/skparagraph/include/TextShadow.h"
 #include "modules/skparagraph/include/TextStyle.h"
+#include "modules/skparagraph/include/TextLineBase.h"
 #include "modules/skparagraph/src/Run.h"
 #include "modules/skparagraph/src/TextLine.h"
 #include "modules/skunicode/include/SkUnicode.h"
@@ -96,6 +97,8 @@ class ParagraphImpl final : public Paragraph {
 
 public:
 
+    ParagraphImpl();
+
     ParagraphImpl(const SkString& text,
                   ParagraphStyle style,
                   SkTArray<Block, true> blocks,
@@ -120,7 +123,7 @@ public:
                                           RectHeightStyle rectHeightStyle,
                                           RectWidthStyle rectWidthStyle) override;
     std::vector<TextBox> getRectsForPlaceholders() override;
-    void getLineMetrics(std::vector<LineMetrics>& metrics, std::vector<size_t>& startIndexs) override;
+    void getLineMetrics(std::vector<LineMetrics>&) override;
     PositionWithAffinity getGlyphPositionAtCoordinate(SkScalar dx, SkScalar dy) override;
     SkRange<size_t> getWordBoundary(unsigned offset) override;
 
@@ -168,6 +171,7 @@ public:
 
     SkString getEllipsis() const;
     WordBreakType getWordBreakType() const;
+    LineBreakStrategy getLineBreakStrategy() const;
 
     SkSpan<const char> text(TextRange textRange);
     SkSpan<Cluster> clusters(ClusterRange clusterRange);
@@ -221,7 +225,7 @@ public:
 
     void setIndents(const std::vector<SkScalar>& indents) override;
     int getLineNumberAt(TextIndex codeUnitIndex) const override;
-    bool getLineMetricsAt(int lineNumber, LineMetrics* lineMetrics, size_t& startIndex) const override;
+    bool getLineMetricsAt(int lineNumber, LineMetrics* lineMetrics) const override;
     TextRange getActualTextRange(int lineNumber, bool includeSpaces) const override;
     bool getGlyphClusterAt(TextIndex codeUnitIndex, GlyphClusterInfo* glyphInfo) override;
     bool getClosestGlyphClusterAt(SkScalar dx,
@@ -272,6 +276,10 @@ public:
     bool GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
         std::vector<RSFontMetrics>& fontMetrics) override;
 #endif
+
+    std::vector<std::unique_ptr<TextLineBase>> GetTextLines() override;
+    std::unique_ptr<Paragraph> CloneSelf() override;
+
 private:
     friend class ParagraphBuilder;
     friend class ParagraphCacheKey;
@@ -292,6 +300,10 @@ private:
     void scanLTRTextCutPoint(const std::vector<TextCutRecord>& rawTextSize, size_t& start, size_t& end);
     void prepareForMiddleEllipsis(SkScalar rawWidth);
     bool shapeForMiddleEllipsis(SkScalar rawWidth);
+    TextRange resetRangeWithDeletedRange(const TextRange& sourceRange,
+        const TextRange& deletedRange, const size_t& ellSize);
+    void resetTextStyleRange(const TextRange& deletedRange);
+    void resetPlaceholderRange(const TextRange& deletedRange);
 
     // Input
     SkTArray<StyleBlock<SkScalar>> fLetterSpaceStyles;

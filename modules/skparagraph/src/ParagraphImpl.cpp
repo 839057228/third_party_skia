@@ -19,6 +19,7 @@
 #include "modules/skparagraph/src/OneLineShaper.h"
 #include "modules/skparagraph/src/ParagraphImpl.h"
 #include "modules/skparagraph/src/ParagraphPainterImpl.h"
+#include "modules/skparagraph/src/TextLineBaseImpl.h"
 #include "modules/skparagraph/src/Run.h"
 #include "modules/skparagraph/src/TextLine.h"
 #include "modules/skparagraph/src/TextWrapper.h"
@@ -26,6 +27,7 @@
 #include <math.h>
 #include <algorithm>
 #include <utility>
+#include "log.h"
 
 namespace skia {
 namespace textlayout {
@@ -53,6 +55,9 @@ TextRange operator*(const TextRange& a, const TextRange& b) {
     return end > begin ? TextRange(begin, end) : EMPTY_TEXT;
 }
 
+Paragraph::Paragraph()
+{ }
+
 Paragraph::Paragraph(ParagraphStyle style, sk_sp<FontCollection> fonts)
             : fFontCollection(std::move(fonts))
             , fParagraphStyle(std::move(style))
@@ -64,6 +69,9 @@ Paragraph::Paragraph(ParagraphStyle style, sk_sp<FontCollection> fonts)
             , fMinIntrinsicWidth(0)
             , fLongestLine(0)
             , fExceededMaxLines(0)
+{ }
+
+ParagraphImpl::ParagraphImpl()
 { }
 
 ParagraphImpl::ParagraphImpl(const SkString& text,
@@ -170,21 +178,90 @@ void ParagraphImpl::addUnresolvedCodepoints(TextRange textRange) {
     );
 }
 
+TextRange ParagraphImpl::resetRangeWithDeletedRange(const TextRange& sourceRange,
+    const TextRange& deletedRange, const size_t& ellSize)
+{
+    if (sourceRange.end <= deletedRange.start) {
+        return sourceRange;
+    }
+    auto changeSize = ellSize - deletedRange.width();
+
+    if (sourceRange.start >= deletedRange.end) {
+        return TextRange(sourceRange.start + changeSize, sourceRange.end + changeSize);
+    }
+
+    TextRange target;
+    target.start = sourceRange.start <= deletedRange.start ? sourceRange.start : deletedRange.start + ellSize;
+    target.end = sourceRange.end <= deletedRange.end ? deletedRange.start + ellSize : sourceRange.end + changeSize;
+    return target.start <= target.end ? target : EMPTY_RANGE;
+}
+
+void ParagraphImpl::resetTextStyleRange(const TextRange& deletedRange)
+{
+    auto tmpTextStyle = fTextStyles;
+    fTextStyles.reset();
+    for (auto fs : tmpTextStyle) {
+        auto newTextRange = resetRangeWithDeletedRange(fs.fRange, deletedRange, this->getEllipsis().size());
+        LOGD("ParagraphImpl::resetTextStyleRange old = [%{public}lu,%{public}lu), new = [%{public}lu,%{public}lu)",
+            static_cast<unsigned long>(fs.fRange.start), static_cast<unsigned long>(fs.fRange.end),
+            static_cast<unsigned long>(newTextRange.start), static_cast<unsigned long>(newTextRange.end));
+        if (newTextRange.width() == 0) {
+            continue;
+        }
+        fs.fRange = newTextRange;
+        fTextStyles.emplace_back(fs);
+    }
+}
+
+void ParagraphImpl::resetPlaceholderRange(const TextRange& deletedRange)
+{
+    // reset fRange && fTextBefore && fBlockBefore
+    auto ellSize = this->getEllipsis().size();
+    auto tmpPlaceholders = fPlaceholders;
+    fPlaceholders.reset();
+    for (auto ph : tmpPlaceholders) {
+        auto newTextRange = resetRangeWithDeletedRange(ph.fRange, deletedRange, ellSize);
+        LOGD("ParagraphImpl::resetPlaceholderRange old = [%{public}lu,%{public}lu), new = [%{public}lu,%{public}lu)",
+            static_cast<unsigned long>(ph.fRange.start), static_cast<unsigned long>(ph.fRange.end),
+            static_cast<unsigned long>(newTextRange.start), static_cast<unsigned long>(newTextRange.end));
+        if (newTextRange.empty()) {
+            continue;
+        }
+        ph.fRange = newTextRange;
+        newTextRange = ph.fTextBefore;
+        newTextRange.start = fPlaceholders.empty() ? 0 : fPlaceholders.back().fRange.end;
+        if (newTextRange.end > deletedRange.start) {
+            newTextRange.end = newTextRange.end <= deletedRange.end ?
+                deletedRange.start + ellSize : newTextRange.end + ellSize - deletedRange.width();
+        }
+        ph.fTextBefore = newTextRange;
+        fPlaceholders.emplace_back(ph);
+    }
+}
+
 bool ParagraphImpl::middleEllipsisDeal()
 {
+    if (fRuns.empty()) {
+        return false;
+    }
     isMiddleEllipsis = false;
     const SkString& ell = this->getEllipsis();
     const char *ellStr = ell.c_str();
     size_t start = 0;
     size_t end = 0;
+    size_t charbegin = 0;
+    size_t charend = 0;
     if (fRuns.begin()->leftToRight()) {
         if (ltrTextSize[0].phraseWidth >= fOldMaxWidth) {
             fText.reset();
             fText.set(ellStr);
             end = 1;
+            charend = ell.size();
         } else {
             scanTextCutPoint(ltrTextSize, start, end);
             if (end) {
+                charbegin = ltrTextSize[start].charbegin;
+                charend = ltrTextSize[end].charOver;
                 fText.remove(ltrTextSize[start].charbegin, ltrTextSize[end].charOver - ltrTextSize[start].charbegin);
                 fText.insert(ltrTextSize[start].charbegin, ellStr);
             }
@@ -192,12 +269,24 @@ bool ParagraphImpl::middleEllipsisDeal()
         ltrTextSize.clear();
     } else {
         scanTextCutPoint(rtlTextSize, start, end);
+        if (start < 1 || end + PARAM_DOUBLE >= rtlTextSize.size()) {
+            start = 0;
+            end = 0;
+        }
         if (end) {
+            charbegin = rtlTextSize[start - 1].charbegin;
+            charend = rtlTextSize[end + PARAM_DOUBLE].charbegin;
             fText.remove(rtlTextSize[start - 1].charbegin,
                 rtlTextSize[end + PARAM_DOUBLE].charbegin - rtlTextSize[start - 1].charbegin);
             fText.insert(rtlTextSize[start - 1].charbegin, ellStr);
-            rtlTextSize.clear();
         }
+        rtlTextSize.clear();
+    }
+
+    if (end != 0) {
+        TextRange deletedRange(charbegin, charend);
+        resetTextStyleRange(deletedRange);
+        resetPlaceholderRange(deletedRange);
     }
 
     // end = 0 means the text does not exceed the width limit
@@ -303,7 +392,8 @@ void ParagraphImpl::scanTextCutPoint(const std::vector<TextCutRecord>& rawTextSi
 
 bool ParagraphImpl::shapeForMiddleEllipsis(SkScalar rawWidth)
 {
-    if (fParagraphStyle.getMaxLines() != 1 || fParagraphStyle.getEllipsisMod() != EllipsisModal::MIDDLE) {
+    if (fParagraphStyle.getMaxLines() != 1 || fParagraphStyle.getEllipsisMod() != EllipsisModal::MIDDLE ||
+        !fParagraphStyle.ellipsized()) {
         return true;
     }
     fOldMaxWidth = rawWidth;
@@ -313,24 +403,30 @@ bool ParagraphImpl::shapeForMiddleEllipsis(SkScalar rawWidth)
     this->fClusters.reset();
     this->fClustersIndexFromCodeUnit.reset();
     this->fClustersIndexFromCodeUnit.push_back_n(fText.size() + 1, EMPTY_INDEX);
-    this->shapeTextIntoEndlessLine();
+    if (!this->shapeTextIntoEndlessLine()) {
+        return false;
+    }
     return middleEllipsisDeal();
 }
 
 void ParagraphImpl::prepareForMiddleEllipsis(SkScalar rawWidth)
 {
-    if (fParagraphStyle.getMaxLines() != 1 || fParagraphStyle.getEllipsisMod() != EllipsisModal::MIDDLE) {
+    if (fParagraphStyle.getMaxLines() != 1 || fParagraphStyle.getEllipsisMod() != EllipsisModal::MIDDLE ||
+        !fParagraphStyle.ellipsized()) {
         return;
     }
     std::shared_ptr<ParagraphImpl> tmpParagraph = std::make_shared<ParagraphImpl>(fText, fParagraphStyle, fTextStyles,
         fPlaceholders, fFontCollection, fUnicode);
     if (tmpParagraph->shapeForMiddleEllipsis(rawWidth)) {
         fText = tmpParagraph->fText;
+        fTextStyles = tmpParagraph->fTextStyles;
+        fPlaceholders = tmpParagraph->fPlaceholders;
     }
 }
 
 void ParagraphImpl::layout(SkScalar rawWidth) {
     fLineNumber = 1;
+    allTextWidth = 0;
     // TODO: This rounding is done to match Flutter tests. Must be removed...
     auto floorWidth = rawWidth;
 
@@ -632,12 +728,12 @@ void ParagraphImpl::applySpacingAndBuildClusterTable() {
         // We have to letter space the entire paragraph (second most common case)
         auto& run = fRuns[0];
         auto& style = fTextStyles[0].fStyle;
-        run.addSpacesEvenly(style.getLetterSpacing());
         this->buildClusterTable();
-        // This is something Flutter requires
-        for (auto& cluster : fClusters) {
-            cluster.setHalfLetterSpacing(style.getLetterSpacing()/2);
-        }
+        SkScalar shift = 0;
+        run.iterateThroughClusters([this, &run, &shift, &style](Cluster* cluster) {
+            run.shift(cluster, shift);
+            shift += run.addSpacesEvenly(style.getLetterSpacing(), cluster);
+        });
         return;
     }
 
@@ -1162,11 +1258,10 @@ SkRange<size_t> ParagraphImpl::getWordBoundary(unsigned offset) {
     return { SkToU32(start), SkToU32(end) };
 }
 
-void ParagraphImpl::getLineMetrics(std::vector<LineMetrics>& metrics, std::vector<size_t>& startIndexs) {
+void ParagraphImpl::getLineMetrics(std::vector<LineMetrics>& metrics) {
     metrics.clear();
     for (auto& line : fLines) {
         metrics.emplace_back(line.getMetrics());
-        startIndexs.emplace_back(line.text().start);
     }
 }
 
@@ -1315,6 +1410,10 @@ SkString ParagraphImpl::getEllipsis() const {
 
 WordBreakType ParagraphImpl::getWordBreakType() const {
     return fParagraphStyle.getStrutStyle().getWordBreakType();
+}
+
+LineBreakStrategy ParagraphImpl::getLineBreakStrategy() const {
+    return fParagraphStyle.getStrutStyle().getLineBreakStrategy();
 }
 
 void ParagraphImpl::updateFontSize(size_t from, size_t to, SkScalar fontSize) {
@@ -1473,14 +1572,13 @@ int ParagraphImpl::getLineNumberAt(TextIndex codeUnitIndex) const {
     return -1;
 }
 
-bool ParagraphImpl::getLineMetricsAt(int lineNumber, LineMetrics* lineMetrics, size_t& startIndex) const {
+bool ParagraphImpl::getLineMetricsAt(int lineNumber, LineMetrics* lineMetrics) const {
     if (lineNumber < 0 || lineNumber >= fLines.size()) {
         return false;
     }
     auto& line = fLines[lineNumber];
     if (lineMetrics) {
         *lineMetrics = line.getMetrics();
-        startIndex = line.text().start;
     }
     return true;
 }
@@ -1634,6 +1732,96 @@ RSFontMetrics ParagraphImpl::measureText()
     return metrics;
 }
 #endif
+
+std::vector<std::unique_ptr<TextLineBase>> ParagraphImpl::GetTextLines() {
+    std::vector<std::unique_ptr<TextLineBase>> textLineBases;
+    for (auto& line: fLines) {
+        std::unique_ptr<TextLineBaseImpl> textLineBaseImplPtr = std::make_unique<TextLineBaseImpl>(&line);
+        textLineBases.emplace_back(std::move(textLineBaseImplPtr));
+    }
+
+    return textLineBases;
+}
+
+std::unique_ptr<Paragraph> ParagraphImpl::CloneSelf()
+{
+    std::unique_ptr<ParagraphImpl> paragraph = std::make_unique<ParagraphImpl>();
+
+    paragraph->fFontCollection = this->fFontCollection;
+    paragraph->fParagraphStyle = this->fParagraphStyle;
+    paragraph->fAlphabeticBaseline = this->fAlphabeticBaseline;
+    paragraph->fIdeographicBaseline = this->fIdeographicBaseline;
+    paragraph->fGlyphsBoundsTop = this->fGlyphsBoundsTop;
+    paragraph->fGlyphsBoundsBottom = this->fGlyphsBoundsBottom;
+    paragraph->fGlyphsBoundsLeft = this->fGlyphsBoundsLeft;
+    paragraph->fGlyphsBoundsRight = this->fGlyphsBoundsRight;
+    paragraph->fHeight = this->fHeight;
+    paragraph->fWidth = this->fWidth;
+    paragraph->fMaxIntrinsicWidth = this->fMaxIntrinsicWidth;
+    paragraph->fMinIntrinsicWidth = this->fMinIntrinsicWidth;
+    paragraph->fLongestLine = this->fLongestLine;
+    paragraph->fExceededMaxLines = this->fExceededMaxLines;
+
+    paragraph->fLetterSpaceStyles = this->fLetterSpaceStyles;
+    paragraph->fWordSpaceStyles = this->fWordSpaceStyles;
+    paragraph->fBackgroundStyles = this->fBackgroundStyles;
+    paragraph->fForegroundStyles = this->fForegroundStyles;
+    paragraph->fShadowStyles = this->fShadowStyles;
+    paragraph->fDecorationStyles = this->fDecorationStyles;
+    paragraph->fTextStyles = this->fTextStyles;
+    paragraph->fPlaceholders = this->fPlaceholders;
+    paragraph->fText = this->fText;
+
+    paragraph->fState = this->fState;
+    paragraph->fRuns = this->fRuns;
+    paragraph->fClusters = this->fClusters;
+    paragraph->fCodeUnitProperties = this->fCodeUnitProperties;
+    paragraph->fClustersIndexFromCodeUnit = this->fClustersIndexFromCodeUnit;
+
+    paragraph->fWords = this->fWords;
+    paragraph->fIndents = this->fIndents;
+    paragraph->rtlTextSize = this->rtlTextSize;
+    paragraph->ltrTextSize = this->ltrTextSize;
+    paragraph->fBidiRegions = this->fBidiRegions;
+
+    paragraph->fUTF8IndexForUTF16Index = this->fUTF8IndexForUTF16Index;
+    paragraph->fUTF16IndexForUTF8Index = this->fUTF16IndexForUTF8Index;
+    paragraph->fUnresolvedGlyphs = this->fUnresolvedGlyphs;
+    paragraph->isMiddleEllipsis = this->isMiddleEllipsis;
+    paragraph->fUnresolvedCodepoints = this->fUnresolvedCodepoints;
+
+    for (auto& line : this->fLines) {
+        paragraph->fLines.emplace_back(line.CloneSelf());
+    }
+
+    paragraph->fPicture = this->fPicture;
+    paragraph->fFontSwitches = this->fFontSwitches;
+    paragraph->fEmptyMetrics = this->fEmptyMetrics;
+    paragraph->fStrutMetrics = this->fStrutMetrics;
+
+    paragraph->fOldWidth = this->fOldWidth;
+    paragraph->fOldHeight = this->fOldHeight;
+    paragraph->fMaxWidthWithTrailingSpaces = this->fMaxWidthWithTrailingSpaces;
+    paragraph->fOldMaxWidth = this->fOldMaxWidth;
+    paragraph->allTextWidth = this->allTextWidth;
+
+    paragraph->fUnicode = this->fUnicode;
+    paragraph->fHasLineBreaks = this->fHasLineBreaks;
+    paragraph->fHasWhitespacesInside = this->fHasWhitespacesInside;
+    paragraph->fTrailingSpaces = this->fTrailingSpaces;
+    paragraph->fLineNumber = this->fLineNumber;
+
+    for (auto& run : paragraph->fRuns) {
+        run.setOwner(paragraph.get());
+    }
+    for (auto& cluster : paragraph->fClusters) {
+        cluster.setOwner(paragraph.get());
+    }
+    for (auto& line : paragraph->fLines) {
+        line.setParagraphImpl(paragraph.get());
+    }
+    return paragraph;
+}
 
 }  // namespace textlayout
 }  // namespace skia

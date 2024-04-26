@@ -6,6 +6,7 @@
 #include "modules/skparagraph/include/Metrics.h"
 #include "modules/skparagraph/include/ParagraphStyle.h"
 #include "modules/skparagraph/include/TextStyle.h"
+#include "modules/skparagraph/include/TextLineBase.h"
 #include <unordered_set>
 #include "drawing.h"
 
@@ -19,6 +20,8 @@ class ParagraphPainter;
 class Paragraph {
 
 public:
+    Paragraph();
+
     Paragraph(ParagraphStyle style, sk_sp<FontCollection> fonts);
 
     virtual ~Paragraph() = default;
@@ -70,7 +73,7 @@ public:
     // the glyph at index offset
     virtual SkRange<size_t> getWordBoundary(unsigned offset) = 0;
 
-    virtual void getLineMetrics(std::vector<LineMetrics>& metrics, std::vector<size_t>& startIndexs) = 0;
+    virtual void getLineMetrics(std::vector<LineMetrics>&) = 0;
 
     virtual size_t lineNumber() = 0;
 
@@ -115,7 +118,7 @@ public:
      * @param lineMetrics   an address to return the info (in case of null just skipped)
      * @return              true if the line is found; false if not
      */
-    virtual bool getLineMetricsAt(int lineNumber, LineMetrics* lineMetrics, size_t& startIndex) const = 0;
+    virtual bool getLineMetricsAt(int lineNumber, LineMetrics* lineMetrics) const = 0;
 
     /* Returns the visible text on the line (excluding a possible ellipsis)
      *
@@ -212,6 +215,9 @@ public:
     virtual bool GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
         std::vector<RSFontMetrics>& fontMetrics) = 0;
 #endif
+    virtual std::vector<std::unique_ptr<TextLineBase>> GetTextLines() = 0;
+    virtual std::unique_ptr<Paragraph> CloneSelf() = 0;
+
 protected:
     sk_sp<FontCollection> fFontCollection;
     ParagraphStyle fParagraphStyle;

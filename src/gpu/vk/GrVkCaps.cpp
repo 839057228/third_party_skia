@@ -514,7 +514,7 @@ void GrVkCaps::applyDriverCorrectnessWorkarounds(const VkPhysicalDevicePropertie
 
     // On Mali galaxy s7 and s9 we see lots of rendering issues with image filters dropping out when
     // using only primary command buffers. We also see issues on the P30 running android 28.
-    if ((kARM_VkVendor == properties.vendorID) && androidAPIVersion <= 28) {
+    if ((kARM_VkVendor == properties.vendorID || kHisi_VkVendor == properties.vendorID) && androidAPIVersion <= 28) {
         fPreferPrimaryOverSecondaryCommandBuffers = false;
         // If we are using secondary command buffers our code isn't setup to insert barriers into
         // the secondary cb so we need to disable support for them.
@@ -695,6 +695,8 @@ void GrVkCaps::initGrCaps(const GrVkInterface* vkInterface,
     if (kQualcomm_VkVendor == properties.vendorID) {
         fPerformPartialClearsAsDraws = true;
     }
+
+    fSupportHpsBlur = (kHisi_VkVendor == properties.vendorID);
 }
 
 void GrVkCaps::initShaderCaps(const VkPhysicalDeviceProperties& properties,
@@ -1968,6 +1970,24 @@ GrInternalSurfaceFlags GrVkCaps::getExtraSurfaceFlagsForDeferredRT() const {
 VkShaderStageFlags GrVkCaps::getPushConstantStageFlags() const {
     VkShaderStageFlags stageFlags = VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT;
     return stageFlags;
+}
+
+bool GrVkCaps::supportsHpsBlur(const GrSurfaceProxyView* proxyViewPtr) const {
+    if (proxyViewPtr == nullptr) {
+        return false;
+    }
+    if (proxyViewPtr->asTextureProxy() == nullptr) {
+        return false;
+    }
+    const GrBackendFormat& grBackendFormat = proxyViewPtr->asTextureProxy()->backendFormat();
+    VkFormat format;
+    if (!grBackendFormat.asVkFormat(&format)) {
+        return false;
+    }
+    if (((format == VkFormat::VK_FORMAT_R8G8B8A8_UNORM) || (format == VkFormat::VK_FORMAT_R8G8B8_UNORM)) && fSupportHpsBlur) {
+        return true;
+    }
+    return false;
 }
 
 #if GR_TEST_UTILS

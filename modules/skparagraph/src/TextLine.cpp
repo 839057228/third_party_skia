@@ -20,6 +20,7 @@
 #include "modules/skparagraph/src/Decorations.h"
 #include "modules/skparagraph/src/ParagraphImpl.h"
 #include "modules/skparagraph/src/ParagraphPainterImpl.h"
+#include "modules/skparagraph/src/RunBaseImpl.h"
 #include "modules/skparagraph/src/TextLine.h"
 #include "modules/skshaper/include/SkShaper.h"
 
@@ -453,6 +454,7 @@ void TextLine::buildTextBlob(TextRange textRange, const TextStyle& style, const 
     }
     record.fVisitor_Run = context.run;
     record.fVisitor_Pos = context.pos;
+    record.fVisitor_Size = context.size;
 
     // TODO: This is the change for flutter, must be removed later
 #ifndef USE_SKIA_TXT
@@ -920,6 +922,10 @@ std::unique_ptr<Run> TextLine::shapeEllipsis(const SkString& ellipsis, const Clu
         auto typeface = fOwner->fontCollection()->defaultFallback(
             unicode, textStyle.getFontStyle(), textStyle.getLocale());
         if (typeface) {
+            if (textStyle.getFontArguments()) {
+                auto varTypeface = textStyle.getFontArguments()->CloneTypeface(typeface);
+                typeface = varTypeface ? varTypeface : typeface;
+            }
             auto ellipsisRun = shaped(typeface, true);
             if (ellipsisRun->isResolved()) {
                 return ellipsisRun;
@@ -1125,7 +1131,7 @@ SkScalar TextLine::iterateThroughSingleRunByStyles(TextAdjustment textAdjustment
             textRange, run, runOffset, textOffsetInRun, includeGhostSpaces, textAdjustment);
         if (styleType == StyleType::kDecorations) {
             // Decorations are drawn based on the real font metrics (regardless of styles and strut)
-            result.clip.fTop = this->sizes().runTop(run, LineMetricStyle::CSS);
+            result.clip.fTop = this->sizes().runTop(run, LineMetricStyle::CSS) - run->baselineShift();
             result.clip.fBottom = result.clip.fTop +
                                   run->calculateHeight(LineMetricStyle::CSS, LineMetricStyle::CSS);
         }
@@ -1211,6 +1217,15 @@ SkScalar TextLine::iterateThroughSingleRunByStyles(TextAdjustment textAdjustment
         textOffsetInRun += clipContext.clip.width();
         if (clipContext.clip.height() == 0) {
             continue;
+        }
+
+        RectStyle temp;
+        if (styleType == StyleType::kBackground &&
+            prevStyle->getBackgroundRect() != temp &&
+            prevStyle->getHeight() != 0) {
+                clipContext.clip.fTop = run->fFontMetrics.fAscent - run->fCorrectAscent;
+                clipContext.clip.fBottom = clipContext.clip.fTop + run->fFontMetrics.fDescent -
+                    run->fFontMetrics.fAscent;
         }
         visitor(runStyleTextRange, *prevStyle, clipContext);
 
@@ -1329,7 +1344,7 @@ LineMetrics TextLine::getMetrics() const {
         }
         *runWidthInLine = this->iterateThroughSingleRunByStyles(
         TextAdjustment::GlyphCluster, run, runOffsetInLine, textRange, StyleType::kForeground,
-        [&result, &run, this](TextRange textRange, const TextStyle& style, const ClipContext& context) {
+        [&result, &run](TextRange textRange, const TextStyle& style, const ClipContext& context) {
 #ifndef USE_SKIA_TXT
             SkFontMetrics fontMetrics;
             run->fFont.getMetrics(&fontMetrics);
@@ -1728,6 +1743,61 @@ void TextLine::getRectsForPlaceholders(std::vector<TextBox>& boxes) {
             boxes.emplace_back(clip, run->getTextDirection());
             return true;
         });
+}
+
+size_t TextLine::getGlyphCount() const
+{
+    size_t glyphCount = 0;
+    for (auto& blob: fTextBlobCache) {
+        glyphCount += blob.fVisitor_Size;
+    }
+    return glyphCount;
+}
+
+std::vector<std::unique_ptr<RunBase>> TextLine::getGlyphRuns() const
+{
+    std::vector<std::unique_ptr<RunBase>> runBases;
+    for (auto& blob: fTextBlobCache) {
+        std::unique_ptr<RunBaseImpl> runBaseImplPtr = std::make_unique<RunBaseImpl>(
+            blob.fBlob, blob.fOffset, blob.fPaint, blob.fClippingNeeded, blob.fClipRect,
+            blob.fVisitor_Run, blob.fVisitor_Pos, blob.fVisitor_Size);
+        runBases.emplace_back(std::move(runBaseImplPtr));
+    }
+    return runBases;
+}
+
+TextLine TextLine::CloneSelf()
+{
+    TextLine textLine;
+    textLine.fBlockRange = this->fBlockRange;
+    textLine.fTextExcludingSpaces = this->fTextExcludingSpaces;
+    textLine.fText = this->fText;
+    textLine.fTextIncludingNewlines = this->fTextIncludingNewlines;
+    textLine.fClusterRange = this->fClusterRange;
+
+    textLine.fGhostClusterRange = this->fGhostClusterRange;
+    textLine.fRunsInVisualOrder = this->fRunsInVisualOrder;
+    textLine.fAdvance = this->fAdvance;
+    textLine.fOffset = this->fOffset;
+    textLine.fShift = this->fShift;
+
+    textLine.fWidthWithSpaces = this->fWidthWithSpaces;
+    if (this->fEllipsis) {
+        textLine.fEllipsis = std::make_unique<Run>(*this->fEllipsis);
+    }
+
+    textLine.fSizes = this->fSizes;
+    textLine.fMaxRunMetrics = this->fMaxRunMetrics;
+    textLine.fHasBackground = this->fHasBackground;
+    textLine.fHasShadows = this->fHasShadows;
+    textLine.fHasDecorations = this->fHasDecorations;
+    textLine.fAscentStyle = this->fAscentStyle;
+    textLine.fDescentStyle = this->fDescentStyle;
+    textLine.fTextBlobCachePopulated = this->fTextBlobCachePopulated;
+
+    textLine.roundRectAttrs = this->roundRectAttrs;
+    textLine.fTextBlobCache = this->fTextBlobCache;
+    return textLine;
 }
 }  // namespace textlayout
 }  // namespace skia
