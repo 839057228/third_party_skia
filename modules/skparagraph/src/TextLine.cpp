@@ -593,8 +593,28 @@ void TextLine::paintShadow(ParagraphPainter* painter,
 void TextLine::paintDecorations(ParagraphPainter* painter, SkScalar x, SkScalar y, TextRange textRange, const TextStyle& style, const ClipContext& context) const {
     ParagraphPainterAutoRestore ppar(painter);
     painter->translate(x + this->offset().fX, y + this->offset().fY + style.getBaselineShift());
-    Decorations decorations;
     SkScalar correctedBaseline = SkScalarFloorToScalar(-this->sizes().rawAscent() + style.getBaselineShift() + 0.5);
+    SkScalar rightBaseLineValue = 0;
+    for (auto& lineIndex: fOwner->lines()) {
+        SkDebugf("BaseLineTrace | lineIndex.getLineAllRuns().back()=%zu context.run->index()=%zu lineIndex.getLineAllRuns().begin()=%zu",
+            lineIndex.getLineAllRuns().back(),context.run->index(),lineIndex.getLineAllRuns().front());
+        if (lineIndex.getLineAllRuns().back() >= context.run->index())
+        {
+            Run& targetRun = fOwner->run(lineIndex.getLineAllRuns().front());
+#ifndef USE_SKIA_TXT
+            SkFontMetrics newFontMetrics;
+            targetRun.fFont.getMetrics(&newFontMetrics);
+#else
+            RSFontMetrics newFontMetrics;
+            targetRun.fFont.GetMetrics(&newFontMetrics);
+#endif
+            SkDebugf("BaseLineTrace | newFontMetrics.fUnderlinePosition=%f",
+                newFontMetrics.fUnderlinePosition);
+            rightBaseLineValue = newFontMetrics.fUnderlinePosition;
+            break;
+        }
+    }
+    Decorations decorations(rightBaseLineValue);
     decorations.paint(painter, style, context, correctedBaseline);
 }
 

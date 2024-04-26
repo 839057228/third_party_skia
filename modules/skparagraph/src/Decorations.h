@@ -12,6 +12,7 @@ namespace textlayout {
 
 class Decorations {
     public:
+    Decorations(SkScalar rightBaseLineValue);
     void paint(ParagraphPainter* painter, const TextStyle& textStyle, const TextLine::ClipContext& context, SkScalar baseline);
 
     private:
@@ -28,7 +29,7 @@ class Decorations {
 
     SkScalar fThickness;
     SkScalar fPosition;
-
+    SkScalar rightBaseLineValue_;
 #ifndef USE_SKIA_TXT
     SkFontMetrics fFontMetrics;
     ParagraphPainter::DecorationStyle fDecorStyle;

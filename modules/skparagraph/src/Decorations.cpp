@@ -19,6 +19,10 @@ void draw_line_as_rect(ParagraphPainter* painter, SkScalar x, SkScalar y, SkScal
 const SkScalar kDoubleDecorationSpacing = 3.0f;
 }  // namespace
 
+Decorations::Decorations(SkScalar rightBaseLineValue) :rightBaseLineValue_(rightBaseLineValue)
+{
+}
+
 void Decorations::paint(ParagraphPainter* painter, const TextStyle& textStyle, const TextLine::ClipContext& context, SkScalar baseline) {
     if (textStyle.getDecorationType() == TextDecoration::kNoDecoration) {
         return;
@@ -188,10 +192,12 @@ void Decorations::calculatePosition(TextDecoration decoration, SkScalar ascent,
           if ((fFontMetrics.fFlags & RSFontMetrics::FontMetricsFlags::UNDERLINE_POSITION_IS_VALID_FLAG) &&
 #endif
                fFontMetrics.fUnderlinePosition > 0) {
-            fPosition  = fFontMetrics.fUnderlinePosition;
+            fPosition  = rightBaseLineValue_;
           } else {
             fPosition = fThickness;
           }
+          SkDebugf("TraceUnderLine-> START This one position:%f fThickness:%f fUnderlinePosition=%f",fPosition,fThickness,
+          fFontMetrics.fUnderlinePosition);
           fPosition -= ascent;
           break;
       case TextDecoration::kOverline:
