@@ -1567,7 +1567,7 @@ if (use_oh_skia) {
       if (is_arkui_x) {
         public_deps = [ ":skia_canvaskit_static" ]
       } else {
-        public_deps = [ ":skia_canvaskit" ]
+        deps = [ ":skia_canvaskit" ]
       }
     }
   }
