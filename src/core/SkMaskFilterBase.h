@@ -133,6 +133,17 @@ public:
                                              SkAlphaType srcAlphaType,
                                              const SkMatrix& ctm,
                                              const SkIRect& maskRect) const;
+
+    virtual bool getSigma3(float& sigma3, const SkMatrix& viewMatrix) const;
+
+    virtual bool getNoxFormedSigma3(float& sigma3) const;
+
+    virtual bool canFilterMaskGPUNoxFormed(const GrStyledShape&, const SkIRect& devSpaceShapeBounds,
+        const SkIRect& clipBounds, const SkMatrix& ctm, SkIRect* maskRect) const;
+
+    virtual GrSurfaceProxyView filterMaskGPUNoxFormed(GrRecordingContext*,
+        GrSurfaceProxyView srcView, GrColorType srcColorType, SkAlphaType srcAlphaType,
+        const SkMatrix& ctm, const SkIRect& maskRect, const SkRRect& srcRRect) const;
 #endif
 
     /**
