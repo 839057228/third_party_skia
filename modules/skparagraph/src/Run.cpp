@@ -292,13 +292,11 @@ void Run::updateMetrics(InternalLineMetrics* endlineMetrics) {
             break;
 
         case PlaceholderAlignment::kTop:
-            fFontMetrics.fAscent = endlineMetrics->ascent();
-            fFontMetrics.fDescent = height + fFontMetrics.fAscent;
+            fFontMetrics.fDescent = - height - fFontMetrics.fAscent;
             break;
 
         case PlaceholderAlignment::kBottom:
-            fFontMetrics.fDescent = endlineMetrics->descent();
-            fFontMetrics.fAscent = fFontMetrics.fDescent - height;
+            fFontMetrics.fAscent += height;
             break;
 
         case PlaceholderAlignment::kMiddle:
