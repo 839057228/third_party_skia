@@ -1920,8 +1920,10 @@ if (use_oh_skia) {
       sources += [ "//third_party/skia/src/ports/SkDebug_ohos.cpp" ]
       external_deps = [
         "hilog:libhilog",
+        "init:libbegetutil"
         "hitrace:hitrace_meter",
       ]
+      defines += [ "SK_ENABLE_SDF_BLUR_SWITCH" ]
     }
 
     if (is_android) {
