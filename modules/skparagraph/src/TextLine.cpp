@@ -545,12 +545,8 @@ void TextLine::paintRoundRect(ParagraphPainter* painter, SkScalar x, SkScalar y,
         run->getBottomInGroup()));
     SkRRect skRRect;
     skRRect.setRectRadii(skRect, radii);
-
-    if (fOwner->paragraphStyle().getTextAlign() == TextAlign::kEnd) {
-        skRRect.offset(x + fShift, y + fOffset.y());
-    } else {
-        skRRect.offset(x + fOffset.x(), y + fOffset.y());
-    }
+    skRRect.offset(x + (fOwner->paragraphStyle().getTextAlign() == TextAlign::kEnd ?
+        fShift : fOffset.x()), y + fOffset.y());
     painter->drawRRect(skRRect, attr.roundRectStyle.color);
 }
 
