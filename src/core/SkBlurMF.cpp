@@ -19,6 +19,7 @@
 #include "src/core/SkRRectPriv.h"
 #include "src/core/SkReadBuffer.h"
 #include "src/core/SkStringUtils.h"
+#include "src/core/SkSDFFilter.h"
 #include "src/core/SkWriteBuffer.h"
 
 #if SK_SUPPORT_GPU
@@ -71,6 +72,17 @@ public:
                                      SkAlphaType srcAlphaType,
                                      const SkMatrix& ctm,
                                      const SkIRect& maskRect) const override;
+
+    bool getSigma3(float& sigma3, const SkMatrix& viewMatrix) const override;
+
+    bool getNoxFormedSigma3(float& sigma3) const override;
+
+    bool canFilterMaskGPUNoxFormed(const GrStyledShape& shape, const SkIRect& devSpaceShapeBounds,
+        const SkIRect& clipBounds, const SkMatrix& ctm, SkIRect* maskRect) const override;
+
+    GrSurfaceProxyView filterMaskGPUNoxFormed(GrRecordingContext*, GrSurfaceProxyView srcView,
+        GrColorType srcColorType, SkAlphaType srcAlphaType, const SkMatrix& ctm,
+        const SkIRect& maskRect, const SkRRect& srcRRect) const override;
 #endif
 
     void computeFastBounds(const SkRect&, SkRect*) const override;
@@ -1644,6 +1656,100 @@ GrSurfaceProxyView SkBlurMaskFilterImpl::filterMaskGPU(GrRecordingContext* conte
         } else if (kOuter_SkBlurStyle == fBlurStyle) {
             // outer:  dst = dst * (1 - src)
             //             = 0 * src + (1 - src) * dst
+            paint.setCoverageSetOpXPFactory(SkRegion::kDifference_Op);
+        } else {
+            paint.setCoverageSetOpXPFactory(SkRegion::kReplace_Op);
+        }
+
+        surfaceDrawContext->fillPixelsWithLocalMatrix(nullptr, std::move(paint), clipRect,
+                                                      SkMatrix::I());
+    }
+
+    return surfaceDrawContext->readSurfaceView();
+}
+
+bool SkBlurMaskFilterImpl::getSigma3(float& sigma3, const SkMatrix& viewMatrix) const
+{
+    constexpr float kSigma_Factor = 3.f;
+    SkScalar xformedSigma = this->computeXformedSigma(viewMatrix);
+    sigma3 = kSigma_Factor * SkScalarToFloat(xformedSigma);
+    return true;
+}
+
+bool SkBlurMaskFilterImpl::getNoxFormedSigma3(float& sigma3) const
+{
+    constexpr float kSigma_Factor = 3.f;
+    sigma3 = kSigma_Factor * fSigma;
+    return true;
+}
+
+bool SkBlurMaskFilterImpl::canFilterMaskGPUNoxFormed(const GrStyledShape& shape,
+    const SkIRect& devSpaceShapeBounds, const SkIRect& clipBounds, const SkMatrix& ctm,
+    SkIRect* maskRect) const
+{
+    SkScalar xformedSigma = this->computeXformedSigma(ctm);
+    if (SkGpuBlurUtils::IsEffectivelyZeroSigma(xformedSigma)) {
+        *maskRect = devSpaceShapeBounds;
+        return maskRect->intersect(clipBounds);
+    }
+
+    if (maskRect) {
+        constexpr float kSigma_Factor = 3.f;
+        float sigma3 = kSigma_Factor * fSigma;
+
+        SkIRect clipRect = clipBounds.makeOutset(sigma3, sigma3);
+        SkIRect srcRect = devSpaceShapeBounds.makeOutset(sigma3, sigma3);
+
+        SkRect shapeBounds = shape.styledBounds();
+        SkIRect shapeIBounds = SkIRect::MakeLTRB(
+            shapeBounds.fLeft, shapeBounds.fTop, shapeBounds.fRight, shapeBounds.fBottom);
+        SkIRect noxformSrcRect = shapeIBounds.makeOutset(sigma3, sigma3);
+
+        if (!srcRect.intersect(clipRect)) {
+            srcRect.setEmpty();
+        }
+        *maskRect = SkIRect::MakeXYWH(srcRect.fLeft, srcRect.fTop, 
+            noxformSrcRect.width() + sigma3,
+            noxformSrcRect.height() + sigma3);
+    }
+
+    static const SkScalar kMIN_GPU_BLUR_SIZE  = SkIntToScalar(64);
+    static const SkScalar kMIN_GPU_BLUR_SIGMA = SkIntToScalar(32);
+    if (devSpaceShapeBounds.width() <= kMIN_GPU_BLUR_SIZE &&
+        devSpaceShapeBounds.height() <= kMIN_GPU_BLUR_SIZE &&
+        xformedSigma <= kMIN_GPU_BLUR_SIGMA) {
+        return false;
+    }
+
+    return true;
+}
+
+GrSurfaceProxyView SkBlurMaskFilterImpl::filterMaskGPUNoxFormed(GrRecordingContext* context,
+    GrSurfaceProxyView srcView, GrColorType srcColorType, SkAlphaType srcAlphaType, const SkMatrix& ctm,
+    const SkIRect& maskRect, const SkRRect& srcRRect) const
+{
+    const SkIRect clipRect = SkIRect::MakeWH(maskRect.width(), maskRect.height());
+
+    SkScalar xformedSigma = this->computeXformedSigma(ctm);
+    constexpr float kSigma_Factor = 3.f;
+    float noxFormedSigma = kSigma_Factor * fSigma;
+
+    bool isNormalBlur = (kNormal_SkBlurStyle == fBlurStyle);
+    auto srcBounds = SkIRect::MakeSize(srcView.proxy()->dimensions());
+    auto surfaceDrawContext = SDFBlur::SDFBlur(context, srcView, srcColorType, srcAlphaType, nullptr,
+        clipRect, srcBounds, xformedSigma, xformedSigma, noxFormedSigma, SkTileMode::kClamp, srcRRect);
+    if (!surfaceDrawContext || !surfaceDrawContext->asTextureProxy()) {
+        return {};
+    }
+
+    if (!isNormalBlur) {
+        GrPaint paint;
+        paint.setCoverageFragmentProcessor(GrTextureEffect::Make(std::move(srcView), srcAlphaType));
+        if (kInner_SkBlurStyle == fBlurStyle) {
+            paint.setCoverageSetOpXPFactory(SkRegion::kIntersect_Op);
+        } else if (kSolid_SkBlurStyle == fBlurStyle) {
+            paint.setCoverageSetOpXPFactory(SkRegion::kUnion_Op);
+        } else if (kOuter_SkBlurStyle == fBlurStyle) {
             paint.setCoverageSetOpXPFactory(SkRegion::kDifference_Op);
         } else {
             paint.setCoverageSetOpXPFactory(SkRegion::kReplace_Op);
