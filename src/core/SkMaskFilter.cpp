@@ -352,6 +352,29 @@ GrSurfaceProxyView SkMaskFilterBase::filterMaskGPU(GrRecordingContext*,
                                                    const SkIRect& maskRect) const {
     return {};
 }
+
+bool SkMaskFilterBase::getSigma3(float& sigma3, const SkMatrix& viewMatrix) const
+{
+    return false;
+}
+
+bool SkMaskFilterBase::getNoxFormedSigma3(float& sigma3) const
+{
+    return false;
+}
+
+bool SkMaskFilterBase::canFilterMaskGPUNoxFormed(const GrStyledShape& shape, const SkIRect& devSpaceShapeBounds,
+    const SkIRect& clipBounds, const SkMatrix& ctm, SkIRect* maskRect) const
+{
+    return false;
+}
+
+GrSurfaceProxyView SkMaskFilterBase::filterMaskGPUNoxFormed(GrRecordingContext*, GrSurfaceProxyView view,
+    GrColorType srcColorType, SkAlphaType srcAlphaType, const SkMatrix& ctm, const SkIRect& maskRect,
+    const SkRRect& srcRRect) const
+{
+    return {};
+}
 #endif
 
 void SkMaskFilterBase::computeFastBounds(const SkRect& src, SkRect* dst) const {
