@@ -30,6 +30,7 @@
 #include "src/core/SkDraw.h"
 #include "src/core/SkMaskFilterBase.h"
 #include "src/core/SkMatrixProvider.h"
+#include "src/core/SkSDFFilter.h"
 #include "src/core/SkTLazy.h"
 #include "src/gpu/SkGr.h"
 
@@ -558,6 +559,11 @@ void GrBlurUtils::drawShapeWithMaskFilter(GrRecordingContext* rContext,
                                           GrPaint&& paint,
                                           const SkMatrix& viewMatrix,
                                           const SkMaskFilter* mf) {
+    if (SDFBlur::isSDFBlur(shape) &&
+        SDFBlur::draw_shape_with_mask_filter_no_xFormed(rContext, sdc, clip, std::move(paint),
+                                                        viewMatrix, as_MFB(mf), shape)) {
+        return;
+    }
     draw_shape_with_mask_filter(rContext, sdc, clip, std::move(paint),
                                 viewMatrix, as_MFB(mf), shape);
 }
@@ -581,6 +587,11 @@ void GrBlurUtils::drawShapeWithMaskFilter(GrRecordingContext* rContext,
     SkMaskFilterBase* mf = as_MFB(paint.getMaskFilter());
     if (mf && !mf->hasFragmentProcessor()) {
         // The MaskFilter wasn't already handled in SkPaintToGrPaint
+        if (SDFBlur::isSDFBlur(shape) &&
+            SDFBlur::draw_shape_with_mask_filter_no_xFormed(rContext, sdc, clip, std::move(grPaint),
+                                                            viewMatrix, mf, shape)) {
+            return;
+        }
         draw_shape_with_mask_filter(rContext, sdc, clip, std::move(grPaint), viewMatrix, mf, shape);
     } else {
         sdc->drawShape(clip, std::move(grPaint), sdc->chooseAA(paint), viewMatrix,
