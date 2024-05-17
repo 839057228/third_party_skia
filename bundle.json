@@ -33,6 +33,18 @@
             ],
             "inner_kits": [
                 {
+                    "name": "//third_party/skia:skia_canvaskit"
+                },
+                {
+                    "name": "//third_party/skia:skia_ohos_ng"
+                },
+                {
+                    "name": "//third_party/skia:skia_ohos"
+                },
+                {
+                    "name": "//third_party/skia:skcms"
+                },
+                {
                     "name": "//third_party/skia/third_party/libjpeg-turbo:libjpeg"
                 },
                 {
