@@ -296,6 +296,8 @@ skia_core_sources = [
   "$_src/core/SkPathBuilder.cpp",
   "$_src/core/SkPathEffect.cpp",
   "$_src/core/SkPathMeasure.cpp",
+  "$_src/core/SkPathComplexityDfx.cpp",
+  "$_src/core/SkPathComplexityDfx.h",
   "$_src/core/SkPathPriv.h",
   "$_src/core/SkPathRef.cpp",
   "$_src/core/SkPath_serial.cpp",
