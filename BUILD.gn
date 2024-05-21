@@ -1121,7 +1121,7 @@ optional("gpu") {
 
   libs = []
   frameworks = []
-
+  deps += [ "//base/startup/init/interfaces/innerkits:libbegetutil" ]
   if (skia_use_gl) {
     public_defines += [ "SK_GL" ]
     if (is_android) {
@@ -1169,7 +1169,6 @@ optional("gpu") {
     }
     sources += skia_gl_gpu_sources
   }
-
   if (skia_use_vulkan) {
     public_defines += [ "SK_VULKAN" ]
     if (skia_use_vma) {
