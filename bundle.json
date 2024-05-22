@@ -33,6 +33,13 @@
             ],
             "inner_kits": [
                 {
+                    "header": {
+                        "header_base": "third_party/skia",
+                        "header_files": ""
+                    },
+                    "name": "//third_party/skia:skia_ohos"
+                },
+                {
                     "name": "//third_party/skia/third_party/libjpeg-turbo:libjpeg"
                 },
                 {
