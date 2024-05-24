@@ -1395,6 +1395,16 @@ void dng_info::ParseMakerNote (dng_host &host,
 		return;
 			
 		}
+
+	// Huawei MakerNote.
+	if (fExif->fMake.StartsWith("HUAWEI") &&
+		memcmp(firstBytes, "HUAWEI\0\0", 8) == 0)
+		{
+			if (fShared.Get() != NULL)
+			{
+				fShared->fMakerNoteSafety = true;
+			}
+		}
 	
 	}
 							   		 
