@@ -386,7 +386,7 @@ private:
     TextIndex fTrailingSpaces;
 
     size_t fLineNumber;
-    uint32_t hash_;
+    uint32_t hash_{0u};
 };
 }  // namespace textlayout
 }  // namespace skia
