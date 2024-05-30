@@ -1118,7 +1118,9 @@ optional("gpu") {
   if (!skia_enable_skgpu_v1) {
     sources -= skia_skgpu_v1_sources
   }
-
+  if (is_ohos) {
+    external_deps = [ "hilog:libhilog" ]
+  }
   libs = []
   frameworks = []
 
@@ -1142,7 +1144,7 @@ optional("gpu") {
           "//third_party/EGL/api",
           "//third_party/openGLES/api",
         ]
-        external_deps = [
+        external_deps += [
           "graphic_2d:EGL",
           "graphic_2d:GLESv3",
         ]
