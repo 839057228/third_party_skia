@@ -59,6 +59,9 @@ enum class RoundRectType {
     ALL,
 };
 
+// first: words length, second: spacing width ratio
+constexpr SkScalar autoSpacingWidthRatio = 8;
+
 class Run {
 public:
     Run(ParagraphImpl* owner,
@@ -188,6 +191,10 @@ public:
         fJustificationShifts.reset();
     }
 
+    void resetAutoSpacing() {
+        fAutoSpacings.reset();
+    }
+
     bool isResolved() const;
 
     RoundRectType getRoundRectType() const { return fRoundRectType; }
@@ -244,6 +251,8 @@ private:
 
     SkSTArray<64, SkPoint, true> fJustificationShifts; // For justification
                                                                    // (current and prev shifts)
+    SkSTArray<64, SkPoint, true> fAutoSpacings; // For auto spacing
+                                                                   // (current and prev spacings)
     SkSTArray<64, SkScalar, true> fHalfLetterspacings; // For letterspacing
 
 #ifndef USE_SKIA_TXT
@@ -364,6 +373,9 @@ public:
     bool isHardBreak() const { return fIsHardBreak; }
     bool isIdeographic() const { return fIsIdeographic; }
     bool isWordBreak() const { return isWhitespaceBreak() || isHardBreak() || isSoftBreak() || run().isPlaceholder(); }
+    bool isCJK() const { return fIsCJK; }
+    bool isCopyright() const { return fIsCopyright; }
+    bool isWestern() const { return fIsWestern; }
 
     bool isSoftBreak() const;
     bool isGraphemeBreak() const;
@@ -402,6 +414,10 @@ public:
         return fTextRange.start >= text.start && fTextRange.start < text.end;
     }
 
+    SkScalar getFontSize() const {
+        return font().GetSize();
+    }
+
 private:
 
     friend ParagraphImpl;
@@ -421,6 +437,9 @@ private:
     bool fIsIntraWordBreak;
     bool fIsHardBreak;
     bool fIsIdeographic;
+    bool fIsCJK;
+    bool fIsCopyright;
+    bool fIsWestern;
 };
 
 class InternalLineMetrics {
