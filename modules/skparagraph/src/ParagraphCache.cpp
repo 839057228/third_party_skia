@@ -47,6 +47,9 @@ public:
         other.fHash = 0;
     }
 
+    // thin constructor suitable only for searching
+    ParagraphCacheKey(uint32_t hash) : fHash(hash){}
+
     bool operator==(const ParagraphCacheKey& other) const;
 
     uint32_t hash() const { return fHash; }
@@ -92,6 +95,21 @@ public:
     bool fHasLineBreaks;
     bool fHasWhitespacesInside;
     TextIndex fTrailingSpaces;
+    SkTArray<TextLine, false> fLines;
+    SkScalar fHeight;
+    SkScalar fWidth;
+    SkScalar fMaxIntrinsicWidth;
+    SkScalar fMinIntrinsicWidth;
+    SkScalar fAlphabeticBaseline;
+    SkScalar fIdeographicBaseline;
+    SkScalar fLongestLine;
+    bool fExceededMaxLines;
+    // criteria to apply the layout cache, should presumably hash it, same
+    // hash could be used to check if the entry has cached layout available
+    LineBreakStrategy linebreakStrategy;
+    WordBreakType wordBreakType;
+    std::vector<SkScalar> indents;
+    SkScalar breakWidth;
 };
 
 uint32_t ParagraphCacheKey::mix(uint32_t hash, uint32_t data) {
@@ -268,6 +286,7 @@ void ParagraphCache::updateTo(ParagraphImpl* paragraph, const Entry* entry) {
     for (auto& cluster : paragraph->fClusters) {
         cluster.setOwner(paragraph);
     }
+    paragraph->hash() = entry->fValue->fKey.hash();
 }
 
 void ParagraphCache::printStatistics() {
@@ -293,6 +312,80 @@ void ParagraphCache::reset() {
 #endif
     fLRUCacheMap.reset();
     fLastCachedValue = nullptr;
+}
+
+bool ParagraphCache::useCachedLayout(const ParagraphImpl& paragraph, const ParagraphCacheValue* value, SkScalar breakWidth) {
+    if (value) {
+        if (value->indents == paragraph.fIndents && breakWidth != value->breakWidth &&
+            paragraph.getLineBreakStrategy() == value->linebreakStrategy &&
+            paragraph.getWordBreakType() == value->wordBreakType) {
+            return true;
+        }
+    }
+    return false;
+}
+
+ParagraphCacheValue* ParagraphCache::resolveValue(ParagraphImpl& paragraph) {
+    auto value = fLastCachedValue;
+    if (fCacheIsOn && paragraph.hash() != 0) {
+        // short path
+        if (!fLastCachedValue || fLastCachedValue->fKey.hash() != paragraph.hash()) {
+            auto key = ParagraphCacheKey(paragraph.hash());
+            std::unique_ptr<Entry>* entry = fLRUCacheMap.find(key);
+
+            if (entry && *entry) {
+                value = (*entry)->fValue.get();
+            } else {
+                value = nullptr;
+            }
+        }
+    }
+    return value;
+}
+
+void ParagraphCache::SetStoredLayout(ParagraphImpl& paragraph, SkScalar breakWidth) {
+    if (auto value = resolveValue(paragraph)) {
+        value->fLines.reset();
+        value->indents.clear();
+
+        for( auto& line : paragraph.fLines) {
+            value->fLines.emplace_back(line.CloneSelf());
+        }
+        paragraph.getSize(value->fHeight, value->fWidth, value->fLongestLine);
+        paragraph.getIntrinsicSize(value->fMaxIntrinsicWidth, value->fMinIntrinsicWidth,
+            value->fAlphabeticBaseline, value->fIdeographicBaseline,
+            value->fExceededMaxLines );
+        for (auto& indent : paragraph.fIndents) {
+            value->indents.push_back(indent);
+        }
+        value->linebreakStrategy = paragraph.getLineBreakStrategy();
+        value->wordBreakType = paragraph.getWordBreakType();
+        value->breakWidth = breakWidth;
+    }
+}
+
+bool ParagraphCache::GetStoredLayout(ParagraphImpl& paragraph, SkScalar breakWidth) {
+    auto value = resolveValue(paragraph);
+    // check if we have a match, that should be pretty much only lenght and wrapping modes
+    // if the paragraph and text style match otherwise
+    if (useCachedLayout(paragraph, value, breakWidth)) {
+        // need to ensure we have sufficient info for restoring
+        // need some additional metrics
+        if (value->fLines.empty()) {
+            return false;
+        }
+        paragraph.fLines.reset();
+        for( auto& line : value->fLines) {
+            paragraph.fLines.emplace_back(line.CloneSelf());
+            paragraph.fLines.back().setParagraphImpl(&paragraph);
+        }
+        paragraph.setSize(value->fHeight, value->fWidth, value->fLongestLine);
+        paragraph.setIntrinsicSize(value->fMaxIntrinsicWidth, value->fMinIntrinsicWidth,
+            value->fAlphabeticBaseline, value->fIdeographicBaseline,
+            value->fExceededMaxLines );
+        return true;
+    }
+    return false;
 }
 
 bool ParagraphCache::findParagraph(ParagraphImpl* paragraph) {
@@ -321,6 +414,8 @@ bool ParagraphCache::findParagraph(ParagraphImpl* paragraph) {
     LOGD("ParagraphCache: cache hit, hash-%{public}d", key.hash());
 #endif
     updateTo(paragraph, entry->get());
+    fLastCachedValue = entry->get()->fValue.get();
+
     fChecker(paragraph, "foundParagraph", true);
     return true;
 }
@@ -346,6 +441,8 @@ bool ParagraphCache::updateParagraph(ParagraphImpl* paragraph) {
         fLRUCacheMap.insert(value->fKey, std::make_unique<Entry>(value));
         fChecker(paragraph, "addedParagraph", true);
         fLastCachedValue = value;
+
+        paragraph->hash() = key.hash();
         return true;
     } else {
         // We do not have to update the paragraph
