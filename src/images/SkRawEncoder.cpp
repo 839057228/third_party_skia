@@ -116,7 +116,8 @@ protected:
         calculateWritePosition(offset, col, row);
 
         //copy
-        uint8_t* tmpData = reinterpret_cast<uint8_t*>(data);
+        void* tmp = const_cast<void*>(data);
+        uint8_t* tmpData = reinterpret_cast<uint8_t*>(tmp);
         size_t tmpCount = count;
         size_t tmpRow = row;
         for (int i = 0; tmpCount > 0; i++) {
