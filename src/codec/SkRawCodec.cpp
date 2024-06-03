@@ -642,7 +642,7 @@ std::unique_ptr<SkCodec> SkRawCodec::MakeFromStream(std::unique_ptr<SkStream> st
         ::piex::Error error = ::piex::GetPreviewImageData(&piexStream, &imageData);
         if (error == ::piex::Error::kFail) {
             *result = kInvalidInput;
-            SkDebugf("SkRawCodec::MakeFromStream piex fail 1\n");
+            SkDebugf("SkRawCodec::MakeFromStream get preview image failed \n");
             return nullptr;
         }
 
@@ -666,7 +666,7 @@ std::unique_ptr<SkCodec> SkRawCodec::MakeFromStream(std::unique_ptr<SkStream> st
             auto memoryStream = rawStream->transferBuffer(imageData.preview.offset,
                                                           imageData.preview.length);
             if (!memoryStream) {
-                SkDebugf("SkRawCodec::MakeFromStream piex fail 2\n");
+                SkDebugf("SkRawCodec::MakeFromStream transfer buffer failed\n");
                 *result = kInvalidInput;
                 return nullptr;
             }
