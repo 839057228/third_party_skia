@@ -214,11 +214,11 @@ public:
   INTERNAL_TRACE_EVENT_ADD_SCOPED(category_group, name)
 
 #define TRACE_EVENT1(category_group, name, arg1_name, arg1_val) \
-  HitraceScoped _trace(HITRACE_TAG_GRAPHIC_AGP, name); \  
+  HitraceScoped _trace(HITRACE_TAG_GRAPHIC_AGP, name); \
   INTERNAL_TRACE_EVENT_ADD_SCOPED(category_group, name, arg1_name, arg1_val)
 
 #define TRACE_EVENT2(category_group, name, arg1_name, arg1_val, arg2_name, arg2_val) \
-  HitraceScoped _trace(HITRACE_TAG_GRAPHIC_AGP, name); \  
+  HitraceScoped _trace(HITRACE_TAG_GRAPHIC_AGP, name); \
   INTERNAL_TRACE_EVENT_ADD_SCOPED(category_group, name, arg1_name, arg1_val, arg2_name, arg2_val)
 #else
 #define TRACE_EVENT0(category_group, name) \
