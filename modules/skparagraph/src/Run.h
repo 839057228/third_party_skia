@@ -304,7 +304,7 @@ void Run::iterateThroughClustersInTextOrder(Visitor visitor) {
     } else {
         size_t glyph = this->size();
         size_t cluster = this->fUtf8Range.begin();
-        for (int32_t start = this->size() - 1; start >= 0; --start) {
+        for (size_t start = this->size(); start--;) {
             size_t nextCluster =
                     start == 0 ? this->fUtf8Range.end() : this->clusterIndex(start - 1);
             if (nextCluster <= cluster) {
