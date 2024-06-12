@@ -56,30 +56,10 @@ struct LineBreakerWithLittleRounding {
 }  // namespace
 
 #ifdef OHOS_SUPPORT
-SkScalar TextWrapper::calculateFakeSpacing(Cluster* cluster, bool autoSpacingEnable)
-{
-    if (!autoSpacingEnable || cluster == fEndLine.endCluster()) {
-        return 0;
-    }
-    if ((cluster - 1)->isWhitespaceBreak() || cluster->isWhitespaceBreak()) {
-        return 0;
-    }
-    if ((cluster - 1)->isHardBreak() || cluster->isHardBreak()) {
-        return 0;
-    }
-    if ((cluster - 1)->isCopyright() || cluster->isCopyright()) {
-        return (cluster - 1)->getFontSize() / AUTO_SPACING_WIDTH_RATIO;
-    }
-    if ((cluster->isCJK() && (cluster - 1)->isWestern()) || (cluster->isWestern() && (cluster - 1)->isCJK())) {
-        return (cluster - 1)->getFontSize() / AUTO_SPACING_WIDTH_RATIO;
-    }
-    return 0;
-}
-
 // Since we allow cluster clipping when they don't fit
 // we have to work with stretches - parts of clusters
 void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool applyRoundingHack,
-    WordBreakType wordBreakType, bool autoSpacingEnable) {
+    WordBreakType wordBreakType) {
 
     reset();
     fEndLine.metrics().clean();
@@ -94,9 +74,10 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
     LineBreakerWithLittleRounding breaker(maxWidth, applyRoundingHack);
     Cluster* nextNonBreakingSpace = nullptr;
     SkScalar totalFakeSpacing = 0.0;
+    bool autoSpacingEnable = TextParameter::GetAutoSpacingEnable();
     for (auto cluster = fEndLine.endCluster(); cluster < endOfClusters; ++cluster) {
-        auto fakeSpacing = calculateFakeSpacing(cluster, autoSpacingEnable);
-        totalFakeSpacing += fakeSpacing;
+        totalFakeSpacing += (autoSpacingEnable && cluster != fEndLine.endCluster() && cluster->needAutoSpacing()) ?
+            (cluster - 1)->getFontSize() / AUTO_SPACING_WIDTH_RATIO : 0;
         if (cluster->isHardBreak()) {
             if (cluster != fEndLine.endCluster()) {
                 isFirstWord = false;
@@ -746,7 +727,6 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
     auto disableLastDescent = parent->paragraphStyle().getTextHeightBehavior() & TextHeightBehavior::kDisableLastDescent;
     bool firstLine = true; // We only interested in fist line if we have to disable the first ascent
 
-    bool autoSpacingEnableFlag = TextParameter::GetAutoSpacingEnable();
     // Resolve balanced line widths
     std::vector<SkScalar> balancedWidths;
 
@@ -778,8 +758,7 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
         } else {
             newWidth = maxWidth - parent->detectIndents(fLineNumber - 1);
         }
-        this->lookAhead(newWidth, end, parent->getApplyRoundingHack(), parent->getWordBreakType(),
-            autoSpacingEnableFlag);
+        this->lookAhead(newWidth, end, parent->getApplyRoundingHack(), parent->getWordBreakType());
 
         auto lastLine = (hasEllipsis && unlimitedLines) || fLineNumber >= maxLines;
         needEllipsis = hasEllipsis && !endlessLine && lastLine;

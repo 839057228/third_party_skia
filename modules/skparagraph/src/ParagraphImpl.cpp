@@ -65,6 +65,7 @@ TextRange textRangeMergeBtoA(const TextRange& a, const TextRange& b) {
     return TextRange(std::min(a.start, b.start), std::max(a.end, b.end));
 }
 
+#ifdef OHOS_SUPPORT
 std::vector<SkUnichar> ParagraphImpl::convertUtf8ToUnicode(const SkString& utf8)
 {
     fUnicodeIndexForUTF8Index.reset();
@@ -82,6 +83,7 @@ std::vector<SkUnichar> ParagraphImpl::convertUtf8ToUnicode(const SkString& utf8)
     fUnicodeIndexForUTF8Index.emplace_back(result.size());
     return result;
 }
+#endif
 
 Paragraph::Paragraph()
 { }
@@ -526,7 +528,6 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
     }
 
     this->prepareForMiddleEllipsis(rawWidth);
-    this->fUnicodeText = convertUtf8ToUnicode(fText);
     auto paragraphCache = fFontCollection->getParagraphCache();
 
     if (fState < kShaped) {
@@ -789,49 +790,46 @@ static bool is_ascii_7bit_space(int c) {
 }
 
 #ifdef OHOS_SUPPORT
-static std::vector<SkRange<SkUnichar>> CJK_UNICODE_SET = {
-    SkRange<SkUnichar>(0x4E00, 0x9FFF),
-    SkRange<SkUnichar>(0x3400, 0x4DBF),
-    SkRange<SkUnichar>(0x20000, 0x2A6DF),
-    SkRange<SkUnichar>(0x2A700, 0x2B73F),
-    SkRange<SkUnichar>(0x2B740, 0x2B81F),
-    SkRange<SkUnichar>(0x2B820, 0x2CEAF),
-    SkRange<SkUnichar>(0x2CEB0, 0x2EBEF),
-    SkRange<SkUnichar>(0x30000, 0x3134F),
-    SkRange<SkUnichar>(0xF900, 0xFAFF),
-    SkRange<SkUnichar>(0x3040, 0x309F),
-    SkRange<SkUnichar>(0x30A0, 0x30FF),
-    SkRange<SkUnichar>(0x31F0, 0x31FF),
+static const std::vector<SkRange<SkUnichar>> CJK_UNICODE_SET = {
     SkRange<SkUnichar>(0x1100, 0x11FF),
-    SkRange<SkUnichar>(0x3130, 0x318F),
-    SkRange<SkUnichar>(0xAC00, 0xD7AF),
-    SkRange<SkUnichar>(0x31C0, 0x31EF),
     SkRange<SkUnichar>(0x2E80, 0x2EFF),
+    // [0x3040, 0x309F] + [0x30A0, 0x30FF]
+    SkRange<SkUnichar>(0x3040, 0x30FF),
+    SkRange<SkUnichar>(0x3130, 0x318F),
+    // [0x31C0, 0x31EF] + [0x31F0, 0x31FF]
+    SkRange<SkUnichar>(0x31C0, 0x31FF),
+    SkRange<SkUnichar>(0x3400, 0x4DBF),
+    SkRange<SkUnichar>(0x4E00, 0x9FFF),
+    SkRange<SkUnichar>(0xAC00, 0xD7AF),
+    SkRange<SkUnichar>(0xF900, 0xFAFF),
+    SkRange<SkUnichar>(0x20000, 0x2A6DF),
+    // [0x2A700, 0x2B73F] + [0x2B740, 0x2B81F] + [0x2B820, 0x2CEAF] + [0x2CEB0, 0x2EBEF]
+    SkRange<SkUnichar>(0x2A700, 0x2EBEF),
     SkRange<SkUnichar>(0x2F800, 0x2FA1F),
+    SkRange<SkUnichar>(0x30000, 0x3134F),
 };
 
-static std::vector<SkRange<SkUnichar>> WESTERN_UNICODE_SET = {
+static const std::vector<SkRange<SkUnichar>> WESTERN_UNICODE_SET = {
+    SkRange<SkUnichar>(0x0030, 0x0039),
     SkRange<SkUnichar>(0x0041, 0x005A),
     SkRange<SkUnichar>(0x0061, 0x007A),
-    SkRange<SkUnichar>(0x0030, 0x0039),
 };
 
 constexpr SkUnichar COPYRIGHT_UNICODE = 0x00A9;
 
 struct UnicodeSet {
-    std::unordered_set<SkUnichar> set_;
-    explicit UnicodeSet(const std::vector<SkRange<SkUnichar>>& unicodeSet) {
-        if (!TextParameter::GetAutoSpacingEnable()) {
-            return;
-        }
-        for (auto unicodeSetRange : unicodeSet) {
-            for (auto i = unicodeSetRange.start; i <= unicodeSetRange.end; ++i) {
-                set_.insert(i);
-            }
-        }
+    static bool cmp(SkRange<SkUnichar> a, SkRange<SkUnichar> b) {
+        return a.start < b.start;
     }
+    const std::vector<SkRange<SkUnichar>>& fUnicodeSet;
+    explicit UnicodeSet(const std::vector<SkRange<SkUnichar>>& unicodeSet) : fUnicodeSet(unicodeSet) {}
     bool exist(SkUnichar c) const {
-        return set_.find(c) != set_.end();
+        auto pos = std::upper_bound(fUnicodeSet.begin(), fUnicodeSet.end(), SkRange<SkUnichar>(c, c), cmp);
+        if (pos == fUnicodeSet.begin()) {
+            return false;
+        }
+        --pos;
+        return pos->start <= c && pos->end >= c;
     }
 };
 
@@ -839,6 +837,27 @@ static const UnicodeSet CJK_SET(CJK_UNICODE_SET);
 static const UnicodeSet WESTERN_SET(WESTERN_UNICODE_SET);
 #endif
 
+#ifdef OHOS_SUPPORT
+Cluster::Cluster(ParagraphImpl* owner,
+                 RunIndex runIndex,
+                 size_t start,
+                 size_t end,
+                 SkSpan<const char> text,
+                 SkScalar width,
+                 SkScalar height,
+                 Cluster::AutoSpacingFlag& lastAutoSpacingFlag)
+        : fOwner(owner)
+        , fRunIndex(runIndex)
+        , fTextRange(text.begin() - fOwner->text().begin(), text.end() - fOwner->text().begin())
+        , fGraphemeRange(EMPTY_RANGE)
+        , fStart(start)
+        , fEnd(end)
+        , fWidth(width)
+        , fHeight(height)
+        , fHalfLetterSpacing(0.0)
+        , fIsIdeographic(false)
+        , fNeedAutoSpacing(false) {
+#else
 Cluster::Cluster(ParagraphImpl* owner,
                  RunIndex runIndex,
                  size_t start,
@@ -856,6 +875,7 @@ Cluster::Cluster(ParagraphImpl* owner,
         , fHeight(height)
         , fHalfLetterSpacing(0.0)
         , fIsIdeographic(false) {
+#endif
     size_t whiteSpacesBreakLen = 0;
     size_t intraWordBreakLen = 0;
 
@@ -886,16 +906,33 @@ Cluster::Cluster(ParagraphImpl* owner,
 #ifdef OHOS_SUPPORT
     fIsTabulation = fOwner->codeUnitHasProperty(fTextRange.start,
                                                 SkUnicode::CodeUnitFlags::kTabulation);
-#endif
+    if (!TextParameter::GetAutoSpacingEnable()) {
+        return;
+    }
+
     auto unicodeStart = fOwner->getUnicodeIndex(fTextRange.start);
     auto unicodeEnd = fOwner->getUnicodeIndex(fTextRange.end);
     SkUnichar unicode = 0;
     if (unicodeEnd - unicodeStart == 1 && unicodeStart < fOwner->unicodeText().size()) {
         unicode = fOwner->unicodeText()[unicodeStart];
     }
-    fIsCopyright = unicode == COPYRIGHT_UNICODE;
-    fIsCJK = CJK_SET.exist(unicode);
-    fIsWestern = WESTERN_SET.exist(unicode);
+
+    auto curAutoSpacingFlag = Cluster::AutoSpacingFlag::NoFlag;
+    if (WESTERN_SET.exist(unicode)) {
+        curAutoSpacingFlag = Cluster::AutoSpacingFlag::Western;
+    } else if (CJK_SET.exist(unicode)) {
+        curAutoSpacingFlag = Cluster::AutoSpacingFlag::CJK;
+    } else if (unicode == COPYRIGHT_UNICODE) {
+        curAutoSpacingFlag = Cluster::AutoSpacingFlag::Copyright;
+    } else {
+        fNeedAutoSpacing = false;
+        lastAutoSpacingFlag = Cluster::AutoSpacingFlag::NoFlag;
+        return;
+    }
+
+    fNeedAutoSpacing = lastAutoSpacingFlag && (curAutoSpacingFlag != lastAutoSpacingFlag);
+    lastAutoSpacingFlag = curAutoSpacingFlag;
+#endif
 }
 
 SkScalar Run::calculateWidth(size_t start, size_t end, bool clip) const {
@@ -907,10 +944,12 @@ SkScalar Run::calculateWidth(size_t start, size_t end, bool clip) const {
         correction = fJustificationShifts[end - 1].fX -
                      fJustificationShifts[start].fY;
     }
+#ifdef OHOS_SUPPORT
     if (end > start && !fAutoSpacings.empty()) {
         // This is not a tyopo: we are using Point as a pair of SkScalars
         correction += fAutoSpacings[end - 1].fX - fAutoSpacings[start].fY;
     }
+#endif
     return posX(end) - posX(start) + correction;
 }
 
@@ -1044,6 +1083,9 @@ void ParagraphImpl::buildClusterTable() {
     fClusters.reserve_back(fClusters.size() + cluster_count);
 
     // Walk through all the run in the direction of input text
+#ifdef OHOS_SUPPORT
+    int lastAutoSpacingFlag = 0;
+#endif
     for (auto& run : fRuns) {
         auto runIndex = run.index();
         auto runStart = fClusters.size();
@@ -1053,17 +1095,31 @@ void ParagraphImpl::buildClusterTable() {
               fClustersIndexFromCodeUnit[i] = fClusters.size();
             }
             // There are no glyphs but we want to have one cluster
+#ifdef OHOS_SUPPORT
+            fClusters.emplace_back(this, runIndex, 0ul, 1ul, this->text(run.textRange()),
+                run.advance().fX, run.advance().fY, lastAutoSpacingFlag);
+#else
             fClusters.emplace_back(this, runIndex, 0ul, 1ul, this->text(run.textRange()), run.advance().fX, run.advance().fY);
+#endif
             fCodeUnitProperties[run.textRange().start] |= SkUnicode::CodeUnitFlags::kSoftLineBreakBefore;
             fCodeUnitProperties[run.textRange().end] |= SkUnicode::CodeUnitFlags::kSoftLineBreakBefore;
         } else {
             // Walk through the glyph in the direction of input text
+#ifdef OHOS_SUPPORT
+            run.iterateThroughClustersInTextOrder([&run, runIndex, &lastAutoSpacingFlag, this](size_t glyphStart,
+                                                                   size_t glyphEnd,
+                                                                   size_t charStart,
+                                                                   size_t charEnd,
+                                                                   SkScalar width,
+                                                                   SkScalar height) {
+#else
             run.iterateThroughClustersInTextOrder([&run, runIndex, this](size_t glyphStart,
                                                                    size_t glyphEnd,
                                                                    size_t charStart,
                                                                    size_t charEnd,
                                                                    SkScalar width,
                                                                    SkScalar height) {
+#endif
                 SkASSERT(charEnd >= charStart);
                 // Add info to cluster indexes table (text -> cluster)
                 for (auto i = charStart; i < charEnd; ++i) {
@@ -1072,7 +1128,12 @@ void ParagraphImpl::buildClusterTable() {
 
                 middleEllipsisAddText(charStart, charEnd, allTextWidth, width, run.leftToRight());
                 SkSpan<const char> text(fText.c_str() + charStart, charEnd - charStart);
+#ifdef OHOS_SUPPORT
+                fClusters.emplace_back(this, runIndex, glyphStart, glyphEnd, text,
+                    width, height, lastAutoSpacingFlag);
+#else
                 fClusters.emplace_back(this, runIndex, glyphStart, glyphEnd, text, width, height);
+#endif
                 fCodeUnitProperties[charStart] |= SkUnicode::CodeUnitFlags::kGlyphClusterStart;
             });
         }
@@ -1082,7 +1143,11 @@ void ParagraphImpl::buildClusterTable() {
         fMaxIntrinsicWidth += run.advance().fX;
     }
     fClustersIndexFromCodeUnit[fText.size()] = fClusters.size();
+#ifdef OHOS_SUPPORT
+    fClusters.emplace_back(this, EMPTY_RUN, 0, 0, this->text({fText.size(), fText.size()}), 0, 0, lastAutoSpacingFlag);
+#else
     fClusters.emplace_back(this, EMPTY_RUN, 0, 0, this->text({fText.size(), fText.size()}), 0, 0);
+#endif
 }
 
 bool ParagraphImpl::shapeTextIntoEndlessLine() {
@@ -1090,6 +1155,7 @@ bool ParagraphImpl::shapeTextIntoEndlessLine() {
     if (fText.size() == 0) {
         return false;
     }
+    this->fUnicodeText = convertUtf8ToUnicode(fText);
 
     fUnresolvedCodepoints.clear();
     fFontSwitches.reset();
