@@ -234,8 +234,8 @@ public:
 
     void setIndents(const std::vector<SkScalar>& indents) override;
     int getLineNumberAt(TextIndex codeUnitIndex) const override;
-    bool getLineMetricsAt(int lineNumber, LineMetrics* lineMetrics) const override;
-    TextRange getActualTextRange(int lineNumber, bool includeSpaces) const override;
+    bool getLineMetricsAt(size_t lineNumber, LineMetrics* lineMetrics) const override;
+    TextRange getActualTextRange(size_t lineNumber, bool includeSpaces) const override;
     bool getGlyphClusterAt(TextIndex codeUnitIndex, GlyphClusterInfo* glyphInfo) override;
     bool getClosestGlyphClusterAt(SkScalar dx,
                                   SkScalar dy,

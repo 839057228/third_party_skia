@@ -120,7 +120,7 @@ public:
      * @param lineMetrics   an address to return the info (in case of null just skipped)
      * @return              true if the line is found; false if not
      */
-    virtual bool getLineMetricsAt(int lineNumber, LineMetrics* lineMetrics) const = 0;
+    virtual bool getLineMetricsAt(size_t lineNumber, LineMetrics* lineMetrics) const = 0;
 
     /* Returns the visible text on the line (excluding a possible ellipsis)
      *
@@ -128,7 +128,7 @@ public:
      * @param includeSpaces indicates if the whitespaces should be included
      * @return              the range of the text that is shown in the line
      */
-    virtual TextRange getActualTextRange(int lineNumber, bool includeSpaces) const = 0;
+    virtual TextRange getActualTextRange(size_t lineNumber, bool includeSpaces) const = 0;
 
     struct GlyphClusterInfo {
         SkRect fBounds;
