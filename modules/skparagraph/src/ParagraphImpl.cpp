@@ -1704,8 +1704,8 @@ int ParagraphImpl::getLineNumberAt(TextIndex codeUnitIndex) const {
     return -1;
 }
 
-bool ParagraphImpl::getLineMetricsAt(size_t lineNumber, LineMetrics* lineMetrics) const {
-    if (lineNumber < 0 || lineNumber >= fLines.size()) {
+bool ParagraphImpl::getLineMetricsAt(int lineNumber, LineMetrics* lineMetrics) const {
+    if (lineNumber < 0 || static_cast<size_t>(lineNumber) >= fLines.size()) {
         return false;
     }
     auto& line = fLines[lineNumber];
@@ -1715,8 +1715,8 @@ bool ParagraphImpl::getLineMetricsAt(size_t lineNumber, LineMetrics* lineMetrics
     return true;
 }
 
-TextRange ParagraphImpl::getActualTextRange(size_t lineNumber, bool includeSpaces) const {
-    if (lineNumber < 0 || lineNumber >= fLines.size()) {
+TextRange ParagraphImpl::getActualTextRange(int lineNumber, bool includeSpaces) const {
+    if (lineNumber < 0 || static_cast<size_t>(lineNumber) >= fLines.size()) {
         return EMPTY_TEXT;
     }
     auto& line = fLines[lineNumber];
