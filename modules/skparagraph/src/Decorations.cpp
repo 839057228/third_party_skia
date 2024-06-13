@@ -175,6 +175,7 @@ void Decorations::calculateGaps(const TextLine::ClipContext& context, const SkRe
     path.MoveTo(rect.fLeft, rect.fTop);
     for (size_t i = 0; i + 1 < intersections.size(); i += 2) {
         auto end = intersections[i] - halo;
+        SkASSERT(i < SIZE_MAX - 1);
         start = intersections[i + 1] + halo;
         if (end - start >= halo) {
             path.LineTo(end, rect.fTop);
