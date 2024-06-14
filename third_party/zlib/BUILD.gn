@@ -44,8 +44,10 @@ if (skia_use_system_zlib) {
         # iOS@ARM is a special case where we always have NEON but don't check
         # for crypto extensions.
         defines += [ "ARM_OS_IOS" ]
-      } # else {
-        # assert(false, "Unsupported ARM OS")
+      } else if (is_ohos) {
+        defines += [ "ARMV8_OS_OHOS" ]
+      }  # else {
+         # assert(false, "Unsupported ARM OS")
       # }
     }
 
@@ -55,6 +57,10 @@ if (skia_use_system_zlib) {
     } else {
       cflags = [ "-w" ]
     }
+  }
+
+  config("zlib_crc32_config") {
+    defines = [ "CRC32_ARMV8_CRC32" ]
   }
 
   source_set("zlib_adler32_simd") {
@@ -80,7 +86,7 @@ if (skia_use_system_zlib) {
     #  "All implementations of the ARMv8.1 architecture are required to
     #   implement the CRC32* instructions. These are optional in ARMv8.0."
     if (!is_ios && use_arm_neon_optimizations) {
-      defines = [ "CRC32_ARMV8_CRC32" ]
+      public_configs = [ ":zlib_crc32_config" ]
 
       # An ARMv7 GCC build will fail to compile without building this target
       # for ARMv8-a+crc and letting runtime cpu detection select the correct
