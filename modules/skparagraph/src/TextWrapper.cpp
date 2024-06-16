@@ -658,13 +658,6 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
     auto disableLastDescent = parent->paragraphStyle().getTextHeightBehavior() & TextHeightBehavior::kDisableLastDescent;
     bool firstLine = true; // We only interested in fist line if we have to disable the first ascent
 
-    bool autoSpacingEnableFlag = false;
-#ifdef TXT_AUTO_SPACING
-    static constexpr int AUTO_SPACING_ENABLE_LENGTH = 10;
-    char autoSpacingEnable[AUTO_SPACING_ENABLE_LENGTH] = {0};
-    GetParameter("persist.sys.text.autospacing.enable", "0", autoSpacingEnable, AUTO_SPACING_ENABLE_LENGTH);
-    autoSpacingEnableFlag = std::strcmp(autoSpacingEnable, "0") != 0;
-#endif
     // Resolve balanced line widths
     std::vector<SkScalar> balancedWidths;
 
@@ -677,6 +670,7 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
         }
     }
     LOGD("Got %{public}lu", static_cast<unsigned long>(balancedWidths.size()));
+    auto autoSpacingEnable = parent->paragraphStyle().getAutoSpacingEnable();
 
     SkScalar softLineMaxIntrinsicWidth = 0;
     fEndLine = TextStretch(span.begin(), span.begin(), parent->strutForceHeight());
@@ -696,8 +690,7 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
             newWidth = maxWidth - parent->detectIndents(fLineNumber - 1);
             noIndentWidth = maxWidth - parent->detectIndents(fLineNumber - 1);
         }
-        this->lookAhead(newWidth, end, parent->getApplyRoundingHack(), parent->getWordBreakType(),
-            autoSpacingEnableFlag);
+        this->lookAhead(newWidth, end, parent->getApplyRoundingHack(), parent->getWordBreakType(), autoSpacingEnable);
 
         auto lastLine = (hasEllipsis && unlimitedLines) || fLineNumber >= maxLines;
         needEllipsis = hasEllipsis && !endlessLine && lastLine;
