@@ -113,7 +113,7 @@ struct SkDCubic {
         fPts[1] = pts[1];
         fPts[2] = pts[2];
         fPts[3] = pts[3];
-        SkDEBUGCODE(fDebugGlobalState = state);
+        //SkDEBUGCODE(fDebugGlobalState = state);
         return *this;
     }
 
