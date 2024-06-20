@@ -55,7 +55,7 @@ struct SkDQuad {
         fPts[0] = pts[0];
         fPts[1] = pts[1];
         fPts[2] = pts[2];
-        //SkDEBUGCODE(fDebugGlobalState = state);
+        SkDEBUGCODE(fDebugGlobalState = state);
         return *this;
     }
 

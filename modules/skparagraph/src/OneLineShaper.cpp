@@ -66,8 +66,8 @@ void OneLineShaper::printState() {
                     resolved.fText.start, resolved.fText.end);
             continue;
         }
+
         SkString name("???");
-        //std::string name("???");
         if (resolved.fRun->fFont.GetTypeface() != nullptr) {
             name = SkString{resolved.fRun->fFont.GetTypeface()->GetFamilyName()};
         }
