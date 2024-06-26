@@ -77,7 +77,7 @@ std::vector<SkUnichar> ParagraphImpl::convertUtf8ToUnicode(const SkString& utf8)
     while (p < end) {
         auto tmp = p;
         auto unichar = SkUTF::NextUTF8(&p, end);
-        for(auto i = 0; i < p - tmp; ++i) {
+        for (auto i = 0; i < p - tmp; ++i) {
             fUnicodeIndexForUTF8Index.emplace_back(result.size());
         }
         result.emplace_back(unichar);
@@ -457,6 +457,14 @@ void ParagraphImpl::prepareForMiddleEllipsis(SkScalar rawWidth)
 }
 
 void ParagraphImpl::layout(SkScalar rawWidth) {
+#ifdef TXT_AUTO_SPACING
+    static constexpr int AUTO_SPACING_ENABLE_LENGTH = 10;
+    char autoSpacingEnable[AUTO_SPACING_ENABLE_LENGTH] = {0};
+    GetParameter("persist.sys.text.autospacing.enable", "0", autoSpacingEnable, AUTO_SPACING_ENABLE_LENGTH);
+    fParagraphStyle.setAutoSpacingEnable(std::strcmp(autoSpacingEnable, "0") != 0);
+#else
+    fParagraphStyle.setAutoSpacingEnable(false);
+#endif
     fLineNumber = 1;
     allTextWidth = 0;
     // TODO: This rounding is done to match Flutter tests. Must be removed...
@@ -490,7 +498,6 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
     }
 
     this->prepareForMiddleEllipsis(rawWidth);
-    this->fUnicodeText = convertUtf8ToUnicode(fText);
     if (fState < kShaped) {
         // Check if we have the text in the cache and don't need to shape it again
         if (!fFontCollection->getParagraphCache()->findParagraph(this)) {
@@ -1001,6 +1008,7 @@ bool ParagraphImpl::shapeTextIntoEndlessLine() {
     if (fText.size() == 0) {
         return false;
     }
+    this->fUnicodeText = convertUtf8ToUnicode(fText);
 
     fUnresolvedCodepoints.clear();
     fFontSwitches.reset();
@@ -1087,7 +1095,7 @@ void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
                       textExcludingSpaces, textRange, textRange,
                       clusterRange, clusterRangeWithGhosts, run.advance().x(),
                       metrics);
-        auto spacing = line.autoSpacing();
+        auto spacing = fParagraphStyle.getAutoSpacingEnable() ? line.autoSpacing() : 0;
         fLongestLine = std::max(run.advance().fX, advance.fX) + spacing;
         fHeight = advance.fY;
         fWidth = maxWidth;
@@ -1123,7 +1131,7 @@ void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
                 } else if (addEllipsis && this->paragraphStyle().getEllipsisMod() == EllipsisModal::HEAD) {
                     line.createHeadEllipsis(noIndentWidth, this->getEllipsis(), true);
                 }
-                auto spacing = line.autoSpacing();
+                auto spacing = fParagraphStyle.getAutoSpacingEnable() ? line.autoSpacing() : 0;
                 fLongestLine = std::max(fLongestLine, std::max(advance.fX, widthWithSpaces) + spacing);
             });
 

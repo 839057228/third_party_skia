@@ -471,16 +471,6 @@ SkScalar TextLine::calculateSpacing(const Cluster prevCluster, const Cluster cur
 }
 
 SkScalar TextLine::autoSpacing() {
-#ifdef TXT_AUTO_SPACING
-    static constexpr int AUTO_SPACING_ENABLE_LENGTH = 10;
-    char autoSpacingEnable[AUTO_SPACING_ENABLE_LENGTH] = {0};
-    GetParameter("persist.sys.text.autospacing.enable", "0", autoSpacingEnable, AUTO_SPACING_ENABLE_LENGTH);
-    if (!std::strcmp(autoSpacingEnable, "0")) {
-        return 0;
-    }
-#else
-    return 0;
-#endif
     SkScalar spacing = 0.0;
     auto prevCluster = fOwner->cluster(fClusterRange.start);
     for (auto clusterIndex = fClusterRange.start + 1; clusterIndex < fClusterRange.end; ++clusterIndex) {
@@ -741,7 +731,10 @@ void TextLine::justify(SkScalar maxWidth) {
                 whitespacePatch = false;
                 leadingWhitespaces = false;
             }
-            textLen += cluster->width();
+            auto& run = cluster->run();
+            auto spacing = run.fAutoSpacings.size() <= cluster->startPos() ? 0 :
+                run.fAutoSpacings[cluster->startPos()].fX - run.fAutoSpacings[cluster->startPos()].fY;
+            textLen += cluster->width() + spacing;
             return true;
         });
 

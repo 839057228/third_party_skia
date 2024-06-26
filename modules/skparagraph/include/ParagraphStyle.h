@@ -166,6 +166,9 @@ struct ParagraphStyle {
 
     bool getTextOverflower() const { return fTextOverflower; }
     void setTextOverflower(bool textOverflowerFlag) { fTextOverflower = textOverflowerFlag; }
+
+    bool getAutoSpacingEnable() const { return fAutoSpacingEnable; }
+    void setAutoSpacingEnable(bool autoSpacingEnable) { fAutoSpacingEnable = autoSpacingEnable; }
 private:
     StrutStyle fStrutStyle;
     TextStyle fDefaultTextStyle;
@@ -181,6 +184,7 @@ private:
     bool fTextOverflower;
     skia::textlayout::EllipsisModal fEllipsisModal;
     SkScalar fTextSplitRatio = 0.5f;
+    bool fAutoSpacingEnable = false;
 };
 }  // namespace textlayout
 }  // namespace skia
