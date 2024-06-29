@@ -27,14 +27,16 @@ struct SkBlurArg {
     SkScalar sigma { 1E-6 };
     float saturation { 1.0 };
     float brightness { 1.0 };
+    bool onScreenDraw { false };
     SkBlurArg(const SkRect& srcRect, const SkRect& dstRect, const SkScalar& sigma,
-        float saturation, float brightness)
+        float saturation, float brightness, bool onScreenDraw)
     {
         this->srcRect = srcRect;
         this->dstRect = dstRect;
         this->sigma = sigma;
         this->saturation = saturation;
         this->brightness = brightness;
+        this->onScreenDraw = onScreenDraw;
     }
 };
 
