@@ -1599,7 +1599,10 @@ if (use_oh_skia) {
   }
 
   config("harfbuzz_config") {
-    include_dirs = [ "//third_party/skia/third_party/externals/harfbuzz/src" ]
+    include_dirs = [
+      "//third_party/skia/third_party/externals/harfbuzz/src",
+      "//third_party/skia/third_party/harfbuzz",
+    ]
 
     defines = [
       "HAVE_ICU",
