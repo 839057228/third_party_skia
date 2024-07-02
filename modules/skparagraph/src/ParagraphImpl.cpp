@@ -1156,8 +1156,13 @@ void ParagraphImpl::formatLines(SkScalar maxWidth) {
         return;
     }
 
+    size_t iLineNumber = 0;
     for (auto& line : fLines) {
-        line.format(effectiveAlign, maxWidth, this->paragraphStyle().getEllipsisMod());
+        SkScalar noIndentWidth = maxWidth - detectIndents(iLineNumber++);
+        if (fParagraphStyle.getTextDirection() == TextDirection::kRtl) {
+            line.setLineOffsetX(0);
+        }
+        line.format(effectiveAlign, noIndentWidth, this->paragraphStyle().getEllipsisMod());
     }
 }
 
