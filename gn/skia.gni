@@ -78,7 +78,7 @@ declare_args() {
   skia_use_xps = true
   skia_enable_graphite = false
   skia_use_zlib = true
-  skia_ohos_debug = false
+  skia_ohos_debug = true
   skia_use_xeg = true
   skia_vtune_path = ""
 
