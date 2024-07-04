@@ -450,7 +450,7 @@ static GrSurfaceProxyView hw_create_filtered_mask(GrDirectContext* dContext,
         filteredMaskView = filter->filterMaskGPUNoxFormed(dContext, maskSDC->readSurfaceView(),
                                                           maskSDC->colorInfo().colorType(),
                                                           maskSDC->colorInfo().alphaType(),
-                                                          *maskRect, srcRRect);
+                                                          viewMatrix, *maskRect, srcRRect);
     } else {
         filteredMaskView = filter->filterMaskGPU(dContext, maskSDC->readSurfaceView(),
                                                  maskSDC->colorInfo().colorType(),
@@ -524,7 +524,7 @@ static void draw_shape_with_mask_filter(GrRecordingContext* rContext,
     SkRRect srcRRect;
     bool inverted;
     if (canUseSDFBlur && shape->asRRect(&srcRRect, nullptr, nullptr, &inverted)) {
-        SDFBlur::GetSDFBlurScaleFactor(srcRRect, sx, sy);
+        SDFBlur::GetSDFBlurScaleFactor(srcRRect, viewMatrix, sx, sy);
     }
     SkMatrix matrixScale = SkMatrix::I().Scale(sx, sy);
     SkIRect unclippedDevShapeBounds, devClipBounds;
@@ -575,6 +575,11 @@ static void draw_shape_with_mask_filter(GrRecordingContext* rContext,
     // Either HW mask rendering failed or we're in a DDL recording thread
     if (canUseSDFBlur) {
         // Update Key With ViewMatrix
+        if (!get_shape_and_clip_bounds(sdc, clip, *shape, viewMatrix, &unclippedDevShapeBounds, &devClipBounds)) {
+            if (!inverseFilled) {
+                return;
+            }
+        }
         if (!compute_key_and_clip_bounds(&maskKey, &boundsForClip, sdc->caps(), viewMatrix, inverseFilled, maskFilter,
             *shape, unclippedDevShapeBounds, devClipBounds)) {
                 return;

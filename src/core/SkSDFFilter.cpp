@@ -31,14 +31,18 @@ bool isSDFBlur(const GrStyledShape& shape)
     return true;
 }
 
-void GetSDFBlurScaleFactor(const SkRRect srcRRect, SkScalar& sx, SkScalar& sy)
+void GetSDFBlurScaleFactor(const SkRRect srcRRect, const SkMatrix& viewMatrix, SkScalar& sx, SkScalar& sy)
 {
+    if (viewMatrix.getScaleX() >= 1.f || viewMatrix.getScaleY() >= 1.f) {
+        return;
+    }
     constexpr float minScaleFactor = 1.f;
-    constexpr float maxScaleFactor = 3.f;
+    constexpr float maxScaleFactor = 2.f;
     constexpr float sizeThreshold = 500.f;
     int srcRRectW = srcRRect.rect().width();
     int srcRRectH = srcRRect.rect().height();
-    // When the input size is greater than the threshold, it needs to be scaled. scale factor will be clamped in [1.0, 3.0].
+    // When the input size is greater than the threshold, it needs to be scaled.
+    // scale factor will be clamped in [1.0, 2.0].
     int scaleX = std::max(minScaleFactor, std::min(std::ceil(srcRRectW / sizeThreshold), maxScaleFactor));
     int scaleY = std::max(minScaleFactor, std::min(std::ceil(srcRRectH / sizeThreshold), maxScaleFactor));
     sx = SK_Scalar1 / scaleX;
@@ -54,7 +58,7 @@ bool drawMaskSDFBlur(GrRecordingContext* rContext, skgpu::v1::SurfaceDrawContext
 
     SkMatrix matrixTrans =
             SkMatrix::Translate(-SkIntToScalar(noxFormedSigma3), -SkIntToScalar(noxFormedSigma3));
-    SkMatrix matrixInverseScale =SkMatrix::Scale(1 / sx, 1 / sy);
+    SkMatrix matrixInverseScale = SkMatrix::Scale(1 / sx, 1 / sy);
     SkMatrix matrix;
     matrix.preConcat(viewMatrix);
     matrix.preConcat(matrixTrans);
@@ -92,7 +96,7 @@ bool drawMaskSDFBlur(GrRecordingContext* rContext, skgpu::v1::SurfaceDrawContext
 
 static std::unique_ptr<skgpu::v1::SurfaceDrawContext> sdf_2d(GrRecordingContext* rContext,
     GrSurfaceProxyView srcView, GrColorType srcColorType, const SkIRect& srcBounds, const SkIRect& dstBounds,
-    float noxFormedSigma, SkTileMode mode, sk_sp<SkColorSpace> finalCS, SkBackingFit dstFit,
+    float noxFormedSigma, SkTileMode mode, sk_sp<SkColorSpace> finalCS, SkBackingFit dstFit, const SkMatrix& viewMatrix,
     const SkRRect& srcRRect)
 {
     auto sdc = skgpu::v1::SurfaceDrawContext::Make(
@@ -112,9 +116,8 @@ static std::unique_ptr<skgpu::v1::SurfaceDrawContext> sdf_2d(GrRecordingContext*
     paint.setColorFragmentProcessor(std::move(sdfFp));
     paint.setPorterDuffXPFactory(SkBlendMode::kSrc);
 
-    SkScalar sx = 1.f;
-    SkScalar sy = 1.f;
-    SDFBlur::GetSDFBlurScaleFactor(srcRRect, sx, sy);
+    SkScalar sx = viewMatrix.getScaleX();
+    SkScalar sy = viewMatrix.getScaleY();
     sdc->drawPaint(nullptr, std::move(paint), SkMatrix::I().Scale(sx, sy));
 
     return sdc;
@@ -123,7 +126,7 @@ static std::unique_ptr<skgpu::v1::SurfaceDrawContext> sdf_2d(GrRecordingContext*
 std::unique_ptr<skgpu::v1::SurfaceDrawContext> SDFBlur(GrRecordingContext* rContext,
     GrSurfaceProxyView srcView, GrColorType srcColorType, SkAlphaType srcAlphaType,
     sk_sp<SkColorSpace> colorSpace, SkIRect dstBounds, SkIRect srcBounds, float noxFormedSigma,
-    SkTileMode mode, const SkRRect& srcRRect, SkBackingFit fit)
+    SkTileMode mode, const SkMatrix& viewMatrix, const SkRRect& srcRRect, SkBackingFit fit)
 {
     SkASSERT(rContext);
     TRACE_EVENT0("skia.gpu", "SDFBlur");
@@ -138,6 +141,6 @@ std::unique_ptr<skgpu::v1::SurfaceDrawContext> SDFBlur(GrRecordingContext* rCont
     }
 
     return sdf_2d(rContext, std::move(srcView), srcColorType, srcBounds, dstBounds, noxFormedSigma, mode,
-                  std::move(colorSpace), fit, srcRRect);
+                  std::move(colorSpace), fit, viewMatrix, srcRRect);
 }
 } // SDFBlur
