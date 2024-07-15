@@ -836,7 +836,7 @@ public:
 #endif
     private:
         constexpr DirectContextID(uint32_t id) : fID(id) {}
-#ifdef SKIA_SUBTREE_PARALLEL
+#ifndef SKIA_SUBTREE_PARALLEL
         uint32_t fID;
 #endif
     };
@@ -919,7 +919,7 @@ private:
     // bool is used for this signal.
 
     void syncAllOutstandingGpuWork(bool shouldExecuteWhileAbandoned);
-#ifdef SKIA_SUBTREE_PARALLEL
+#ifndef SKIA_SUBTREE_PARALLEL
         const DirectContextID                   fDirectContextID;
 #endif
    

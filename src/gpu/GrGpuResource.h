@@ -14,7 +14,7 @@
 #include <mutex>
 
 #ifdef SKIA_SUBTREE_PARALLEL
-#include "include/private/migrate/UnRefHook.h
+#include "include/private/migrate/UnRefHook.h"
 #include "include/private/migrate/GrIORefHook.h"
 #endif
 
@@ -390,6 +390,9 @@ private:
     void setUniqueKey(const GrUniqueKey&);
     void removeUniqueKey();
     void notifyARefCntIsZero(LastRemovedRef removedRef) const;
+#ifdef SKIA_SUBTREE_PARALLEL
+    void __notifyARefCntIsZero(LastRemovedRef removedRef) const;
+#endif
     void removeScratchKey();
     void makeBudgeted();
     void makeUnbudgeted();

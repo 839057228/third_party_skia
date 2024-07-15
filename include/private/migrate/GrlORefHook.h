@@ -60,7 +60,7 @@ protected:
 
   void addInitialRef() const{
     SkASSERT(fRefCnt >= 0);
-    (void)fRefCnt.fetch_add(+1 std::memory_order_relaxed);
+    (void)fRefCnt.fetch_add(+1, std::memory_order_relaxed);
   }
 
 private:

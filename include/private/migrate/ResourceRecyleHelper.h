@@ -29,7 +29,7 @@ public:
    void migrate(void* ctx,const OnMigrateFunc& func);
    void debug(const std::string& debug);
    bool canMigrate();
-   ThreadTag getThreadTag ();
+   ThreadTag getThreadTag();
 
 private:
    MigrateFunc migrate_;

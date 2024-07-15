@@ -88,7 +88,7 @@ private:
 
      void exit(const char* file, int line) {
          SkAutoMutexExclusive lock(fMutex);
-#ifdef SKIA_OHOS_SINGLE_OWNER
+#ifndef SKIA_OHOS_SINGLE_OWNER
          SkASSERTF(fOwner == SkGetThreadID(), "%s:%d Single owner failure.", file, line);
          fReentranceCount--;
          if (fReentranceCount == 0) {
@@ -133,7 +133,7 @@ private:
 
         OhosErrorLog(" ======== tid:%d",tid);
         for(auto const& line: out){
-            OhosErrorLog(" callstack %S",line.c_str());
+            OhosErrorLog(" callstack %s",line.c_str());
         }
     }
   }
