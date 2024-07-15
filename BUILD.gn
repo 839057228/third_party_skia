@@ -1814,6 +1814,22 @@ if (use_oh_skia) {
     }
   }
 
+  config("enable_inst_prefetch") {
+    if (is_ohos && is_clang && graphic_2d_feature_enable_pgo &&
+        (target_cpu == "arm" || target_cpu == "arm64")) {
+      ldflags = [
+        "-Wl,-mllvm,--aarch64-enable-inst-prefetch",
+        "-Wl,-mllvm,--aarch64-prefetch-max-distance=1024",
+        "-Wl,-mllvm,--aarch64-prefetch-min-distance=32",
+        "-Wl,-mllvm,--aarch64-min-branch-probability=10",
+        "-Wl,-mllvm,--aarch64-prefetch-size-limit=1",
+        "-Wl,-mllvm,--cachemiss-profile-l2i=" + rebase_path(
+                "${graphic_2d_feature_pgo_path}/afdo/libskia_canvaskit_merged_l2i.afdo",
+                root_build_dir),
+      ]
+    }
+  }
+
   config("skia_canvaskit_link_config") {
     if (is_ohos && is_clang && (target_cpu == "arm" || target_cpu == "arm64")) {
       ldflags = [
@@ -1839,7 +1855,10 @@ if (use_oh_skia) {
     ]
     configs = skia_library_configs
     if (enhanced_opt) {
-      configs += [ ":skia_canvaskit_link_config" ]
+      configs += [
+        ":skia_canvaskit_link_config",
+        ":enable_inst_prefetch",
+      ]
     }
     deps = [
       ":fontmgr_FontConfigInterface",
