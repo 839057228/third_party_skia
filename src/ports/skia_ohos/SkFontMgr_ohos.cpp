@@ -2,6 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <fstream>
+#include <limits.h>
+#include <cstdlib>
 #include "SkFontMgr_ohos.h"
 
 #include "SkTypeface_ohos.h"
@@ -426,6 +429,95 @@ sk_sp<SkTypeface> SkFontMgr_OHOS::makeTypeface(std::unique_ptr<SkStreamAsset> st
     fontInfo.stream = std::move(stream);
     fontInfo.index = ttcIndex;
     return sk_make_sp<SkTypeface_OHOS>(fontInfo);
+}
+
+int SkFontMgr_OHOS::CheckFontPath(const char *fontPath) const
+{
+    if (fontPath == nullptr) {
+        return ERROR_TYPE_OTHER;
+    }
+    const std::string path = fontPath;
+    char tmpPath[PATH_MAX] = {0};
+    char *ret = nullptr;
+#ifdef _WIN32
+    ret = _fullpath(tmpPath, path.c_str(), sizeof(tmpPath));
+#else
+    ret = realpath(path.c_str(), tmpPath);
+#endif
+    if (ret == nullptr) {
+        return ERROR_FILE_NOT_EXISTS;
+    }
+
+    std::ifstream ifs(tmpPath, std::ios_base::in);
+    if (!ifs.is_open()) {
+        return ERROR_OPEN_FILE_FAILED;
+    }
+
+    ifs.seekg(0, ifs.end);
+    if (!ifs.good()) {
+        ifs.close();
+        return ERROR_SEEK_FAILED;
+    }
+
+    auto size = ifs.tellg();
+    if (ifs.fail()) {
+        ifs.close();
+        return ERROR_GET_SIZE_FAILED;
+    }
+
+    ifs.seekg(ifs.beg);
+    if (!ifs.good()) {
+        ifs.close();
+        return ERROR_SEEK_FAILED;
+    }
+
+    std::unique_ptr<char[]> buffer = std::make_unique<char[]>(size);
+    ifs.read(buffer.get(), size);
+    if (!ifs.good()) {
+        ifs.close();
+        return ERROR_READ_FILE_FAILED;
+    }
+
+    ifs.close();
+    return SUCCESSED;
+}
+
+/*! Check that the font file is valid
+ * \param fontPath the full path of a font file
+ * \param fullnameVec The dynamic array of fullname, the retrieved fullname is filled into this array
+ * \return Returns whether the font file is valid, 0 means valid, See FontCheckCode for details
+ */
+int SkFontMgr_OHOS::CheckFontValidity(const char *fontPath, std::vector<std::string> &fullnameVec) const
+{
+    int ret = CheckFontPath(fontPath);
+    if (ret != SUCCESSED) {
+        return ret;
+    }
+    int errorCode = SUCCESSED;
+    std::unique_ptr<SkStreamAsset> stream = SkStream::MakeFromFile(fontPath);
+    int numFaces;
+    if (!fontScanner.recognizedFont(stream.get(), &numFaces)) {
+        SkDebugf("recognizedFont failed, fontPath: %s\n", fontPath);
+        return ERROR_TYPE_OTHER;
+    }
+    for (int faceIndex = 0; faceIndex < numFaces; ++faceIndex) {
+        bool isFixedPitch;
+        SkString realname;
+        SkFontStyle style = SkFontStyle(); // avoid uninitialized warning
+        if (!fontScanner.scanFont(stream.get(), faceIndex,
+            &realname, &style, &isFixedPitch, nullptr)) {
+            SkDebugf("scanFont failed, fontPath: %s,faceIndex:%d \n", fontPath, faceIndex);
+            errorCode = ERROR_TYPE_OTHER;
+            break;
+        }
+        std::string fullname;
+        if (fontScanner.GetTypefaceFullname(stream.get(), faceIndex, fullname)) {
+            fullnameVec.push_back(fullname);
+        }
+    }
+    SkDebugf("CheckFontValidity end, errorCode:%d, fontPath:%s, numFaces:%d, size:%zu \n",
+        errorCode, fontPath, numFaces, fullnameVec.size());
+    return errorCode;
 }
 
 /*! To create SkFontMgr object for Harmony platform
