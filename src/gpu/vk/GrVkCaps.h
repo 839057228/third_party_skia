@@ -274,6 +274,8 @@ public:
 
     bool supportsHpsBlur(const GrSurfaceProxyView* proxyViewPtr) const override;
 
+    std::array<int, 2> GetHpsDimension(const SkBlurArg& blurArg) const override;
+
 #if GR_TEST_UTILS
     std::vector<TestFormatColorTypeCombination> getTestingCombinations() const override;
 #endif
@@ -428,6 +430,9 @@ private:
     bool fSupportsMemorylessAttachments = false;
 
     bool fSupportHpsBlur = false;
+
+    const GrVkInterface* grVkInterface = nullptr;
+    VkPhysicalDevice fVkPhysicalDevice = VK_NULL_HANDLE;
 
     uint32_t fMaxDrawIndirectDrawCount = 0;
 

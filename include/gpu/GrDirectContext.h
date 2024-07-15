@@ -10,6 +10,8 @@
 
 #include <set>
 
+#include <array>
+
 #include "include/gpu/GrRecordingContext.h"
 
 #include "include/gpu/GrBackendSurface.h"
@@ -18,6 +20,8 @@
 
 // We shouldn't need this but currently Android is relying on this being include transitively.
 #include "include/core/SkUnPreMultiply.h"
+
+#include "include/core/SkBlurTypes.h"
 
 class GrAtlasManager;
 class GrBackendSemaphore;
@@ -292,6 +296,7 @@ public:
                                  const std::set<int>& exitedPidSet,
                                  const std::set<int>& protectedPidSet);
     void purgeUnlockAndSafeCacheGpuResources();
+    std::array<int, 2> GetHpsBluredImageDimension(const SkBlurArg& blurArg);
 
     /**
      * This entry point is intended for instances where an app has been backgrounded or

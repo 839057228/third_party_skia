@@ -8,6 +8,7 @@
 #ifndef GrCaps_DEFINED
 #define GrCaps_DEFINED
 
+#include "include/core/SkBlurTypes.h"
 #include "include/core/SkImageInfo.h"
 #include "include/core/SkRefCnt.h"
 #include "include/core/SkString.h"
@@ -518,6 +519,8 @@ public:
 #endif
 
     virtual bool supportsHpsBlur(const GrSurfaceProxyView* proxyViewPtr) const { return false; }
+
+    virtual std::array<int, 2> GetHpsDimension(const SkBlurArg& blurArg) const { return {0, 0}; }
 
 protected:
     // Subclasses must call this at the end of their init method in order to do final processing on
