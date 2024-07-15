@@ -51,11 +51,18 @@ typedef struct VkBlurColorFilterInfoHUAWEI {
 } VkBlurColorFilterInfoHUAWEI;
 
 typedef void (VKAPI_PTR *PFN_vkCmdDrawBlurImageHUAWEI)(VkCommandBuffer commandBuffer, const VkDrawBlurImageInfoHUAWEI *drawBlurImageInfo);
+typedef VkResult (VKAPI_PTR *PFN_vkGetBlurImageSizeHUAWEI)(VkPhysicalDevice physicalDevice, \
+    const VkDrawBlurImageInfoHUAWEI *drawBlurImageInfo, VkRect2D *pSize);
 
 #ifndef VK_NO_PROTOTYPES
 VKAPI_ATTR void VKAPI_CALL vkCmdDrawBlurImageHUAWEI(
     VkCommandBuffer                   commandBuffer,
     const VkDrawBlurImageInfoHUAWEI*  drawBlurImageInfo);
+
+VKAPI_ATTR VkResult VKAPI_CALL vkGetBlurImageSizeHUAWEI(
+    VkPhysicalDevice                  physicalDevice,
+    const VkDrawBlurImageInfoHUAWEI*  drawBlurImageInfo,
+    VkRect2D*                         pSize);
 #endif
 
 #ifdef __cplusplus

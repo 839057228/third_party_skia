@@ -633,6 +633,8 @@ void GrVkCaps::initGrCaps(const GrVkInterface* vkInterface,
         fConservativeRasterSupport = true;
     }
 
+    grVkInterface = vkInterface;
+    fVkPhysicalDevice = physDev;
     fWireframeSupport = true;
 
     // We could actually query and get a max size for each config, however maxImageDimension2D will
@@ -1988,6 +1990,37 @@ bool GrVkCaps::supportsHpsBlur(const GrSurfaceProxyView* proxyViewPtr) const {
         return true;
     }
     return false;
+}
+
+std::array<int, 2> GrVkCaps::GetHpsDimension(const SkBlurArg& blurArg) const
+{
+    int width = 0;
+    int height = 0;
+    VkRect2D srcRegion;
+    srcRegion.offset = { blurArg.srcRect.fLeft, blurArg.srcRect.fTop };
+    srcRegion.extent = { (uint32_t)blurArg.srcRect.width(), (uint32_t)blurArg.srcRect.height() };
+
+    VkRect2D dstRegion;
+    dstRegion.offset = { blurArg.dstRect.fLeft, blurArg.dstRect.fTop };
+    dstRegion.extent = { (uint32_t)blurArg.dstRect.width(), (uint32_t)blurArg.dstRect.height() };
+
+    VkDrawBlurImageInfoHUAWEI drawBlurImageInfo {};
+    drawBlurImageInfo.sType = VkStructureTypeHUAWEI::VK_STRUCTURE_TYPE_DRAW_BLUR_IMAGE_INFO_HUAWEI;
+    drawBlurImageInfo.pNext = nullptr;
+    drawBlurImageInfo.sigma = blurArg.sigma;
+    drawBlurImageInfo.srcRegion = srcRegion;
+    drawBlurImageInfo.dstRegion = dstRegion;
+    drawBlurImageInfo.srcImageView = VK_NULL_HANDLE;
+
+    VkRect2D hpsDimension {};
+    if (grVkInterface != nullptr && grVkInterface->fFunctions.fGetBlurImageSizeHUAWEI != nullptr) {
+        GR_VK_CALL(grVkInterface, GetBlurImageSizeHUAWEI(fVkPhysicalDevice, &drawBlurImageInfo, &hpsDimension));
+        width = static_cast<int>(hpsDimension.extent.width);
+        height = static_cast<int>(hpsDimension.extent.height);
+    }
+
+    std::array<int, 2> res = {width, height}; // There are 2 variables here.
+    return res;
 }
 
 #if GR_TEST_UTILS
