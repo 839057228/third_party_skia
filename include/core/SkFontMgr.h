@@ -144,6 +144,15 @@ public:
         runtimeOS = runtime;
     }
 #endif
+    /**
+     *  Adding a base class interface function to a subclass
+     *  SkFontMgr_OHOS generally doesn't go here
+     *  0 means success
+     */
+    virtual int VerifyFontIsNormal(const char* fpath) const
+    {
+        return -1;
+    }
 
 protected:
     virtual int onCountFamilies() const = 0;
