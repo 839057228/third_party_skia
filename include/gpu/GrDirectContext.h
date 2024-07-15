@@ -14,7 +14,11 @@
 
 #include "include/gpu/GrBackendSurface.h"
 
+#ifdef SKIA_SUBTREE_PARALLEL
+#include "include/private/migrate/CommonDeclare.h"
+#else
 #include "src/gpu/GrGpuResource.h"
+#endif
 
 // We shouldn't need this but currently Android is relying on this being include transitively.
 #include "include/core/SkUnPreMultiply.h"
@@ -49,6 +53,9 @@ class SkTraceMemoryDump;
 namespace skgpu { namespace v1 { class SmallPathAtlasMgr; }}
 
 class SK_API GrDirectContext : public GrRecordingContext {
+#ifdef SKIA_SUBTREE_PARALLEL
+RESOURCE_MANAGER_MEMBERS
+#endif
 public:
 #ifdef SK_GL
     /**
@@ -824,10 +831,14 @@ public:
 
         void makeInvalid() { fID = SK_InvalidUniqueID; }
         bool isValid() const { return fID != SK_InvalidUniqueID; }
-
+#ifdef SKIA_SUBTREE_PARALLEL
+    uint32_t fID;
+#endif
     private:
         constexpr DirectContextID(uint32_t id) : fID(id) {}
+#ifdef SKIA_SUBTREE_PARALLEL
         uint32_t fID;
+#endif
     };
 
     DirectContextID directContextID() const { return fDirectContextID; }
@@ -865,6 +876,9 @@ public:
      * @return all GrGpuResourceTags.
      */
     std::set<GrGpuResourceTag> getAllGrGpuResourceTags() const;
+#ifdef SKIA_SUBTREE_PARALLEL
+        const DirectContextID           fDirectContextID;
+#endif
 
     class SK_API ResourceCollector {
     public:
@@ -903,9 +917,12 @@ private:
     // GrDirectContext's state to be abandoned. However, we need to be able to get by the abaonded
     // check in the call to know that it is safe to execute this. The shouldExecuteWhileAbandoned
     // bool is used for this signal.
-    void syncAllOutstandingGpuWork(bool shouldExecuteWhileAbandoned);
 
-    const DirectContextID                   fDirectContextID;
+    void syncAllOutstandingGpuWork(bool shouldExecuteWhileAbandoned);
+#ifdef SKIA_SUBTREE_PARALLEL
+        const DirectContextID                   fDirectContextID;
+#endif
+   
     // fTaskGroup must appear before anything that uses it (e.g. fGpu), so that it is destroyed
     // after all of its users. Clients of fTaskGroup will generally want to ensure that they call
     // wait() on it as they are being destroyed, to avoid the possibility of pending tasks being

@@ -112,6 +112,9 @@ public:
         SkArenaAlloc* fRecordTimeAllocator;
         GrSubRunAllocator* fRecordTimeSubRunAllocator;
     };
+#ifdef SKIA_SUBTREE_PARALLEL
+   virtual bool check() {return false;}
+#endif
 
 protected:
     friend class GrRecordingContextPriv;    // for hidden functions

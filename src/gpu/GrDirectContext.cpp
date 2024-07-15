@@ -60,6 +60,10 @@ public:
 #include "src/gpu/dawn/GrDawnGpu.h"
 #endif
 #include <memory>
+#ifdef  SKIA_SUBTREE_PARALLEL
+#include "include/private/migrate/ResourceRecyleHelper.h"
+#include "include/private/migrate/GrDirectContextHookImpl.h"
+#endif
 
 #if GR_TEST_UTILS
 #   include "include/utils/SkRandom.h"

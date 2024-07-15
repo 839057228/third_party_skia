@@ -32,6 +32,13 @@ void SkDebugf(const char format[], ...) {
     }
 
     HiLogPrintArgs(LOG_CORE, LogLevel::LOG_DEBUG, 0xD001406, LOG_TAG, format, args1);
+    va_end(args1);
+}
+
+void OhosErrorLog(const char format[], ...) {
+    va_list args1;
+    va_start(args1,format);
+    HiLogPrintArgs(LOG_CORE,LogLevel::LOG_ERROR,0xD003900,"OhosSingleOwner",format,args1);
 
     va_end(args1);
 }

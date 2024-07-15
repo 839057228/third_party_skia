@@ -13,6 +13,11 @@
 #include "include/private/SkNoncopyable.h"
 #include <mutex>
 
+#ifdef SKIA_SUBTREE_PARALLEL
+#include "include/private/migrate/UnRefHook.h
+#include "include/private/migrate/GrIORefHook.h"
+#endif
+
 class GrGpu;
 class GrResourceCache;
 class SkTraceMemoryDump;
@@ -27,7 +32,11 @@ class SkTraceMemoryDump;
  * during this time. AFTER the ref count reaches zero DERIVED::notifyARefCntIsZero() will be
  * called.
  */
+#ifdef SKIA_SUBTREE_PARALLEL
+template<typename DERIVED> class GrIORef<DERIVED,Unused> : public SkNoncopyable {
+#else
 template <typename DERIVED> class GrIORef : public SkNoncopyable {
+#endif
 public:
     bool unique() const { return fRefCnt == 1; }
 
