@@ -24,7 +24,11 @@ BlurOp::BlurOp(GrSurfaceProxyView proxyView, const SkBlurArg& blurArg)
     : GrOp(ClassID()),
       fProxyView(proxyView),
       skBlurArg(blurArg){
-    this->setBounds(skBlurArg.srcRect, HasAABloat::kNo, IsHairline::kNo);
+    if (blurArg.onScreenDraw) {
+        this->setBounds(skBlurArg.dstRect, HasAABloat::kNo, IsHairline::kNo);
+    } else {
+        this->setBounds(skBlurArg.srcRect, HasAABloat::kNo, IsHairline::kNo);
+    }
 }
 
 GrOp::CombineResult BlurOp::onCombineIfPossible(GrOp* t, SkArenaAlloc*, const GrCaps& caps) {

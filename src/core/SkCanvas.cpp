@@ -406,6 +406,7 @@ void SkCanvas::init(sk_sp<SkBaseDevice> device) {
     SkASSERT(device);
 
     fSaveCount = 1;
+    fMCLayers = 0;
     fMCRec = new (fMCStack.push_back()) MCRec(device.get());
     fMarkerStack = sk_make_sp<SkMarkerStack>();
 
@@ -1140,6 +1141,7 @@ void SkCanvas::internalSaveLayer(const SaveLayerRec& rec, SaveLayerStrategy stra
     }
 
     fMCRec->newLayer(std::move(newDevice), sk_ref_sp(filter), restorePaint);
+    fMCLayers++;
     fQuickRejectBounds = this->computeDeviceClipBounds();
 }
 
@@ -1220,6 +1222,10 @@ void SkCanvas::internalRestore() {
                                        SkMatrix::Translate(backImage->fLoc),
                                        SkSamplingOptions(),
                                        paint);
+    }
+
+    if (layer) {
+        fMCLayers--;
     }
 
     // Draw the layer's device contents into the now-current older device. We can't call public
@@ -2790,8 +2796,16 @@ SkRasterHandleAllocator::MakeCanvas(std::unique_ptr<SkRasterHandleAllocator> all
 
 bool SkCanvas::onDrawBlurImage(const SkImage* image, const SkBlurArg& blurArg)
 {
-    if (blurArg.dstRect.width() < this->imageInfo().width() ||
-        blurArg.dstRect.height() < this->imageInfo().height()) {
+    bool isNotFullSurface = ((blurArg.dstRect.width() < this->imageInfo().width() ||
+        blurArg.dstRect.height() < this->imageInfo().height()));
+    if (blurArg.onScreenDraw) {
+        if (this->isClipRect() && (!isNotFullSurface || this->fMCLayers == 0)) {
+            (void)this->predrawNotify(!isNotFullSurface);
+        } else {
+            SkDebugf("SkCanvas::onSrawBlurImage is not applicable");
+            return false;
+        }
+    } else if (isNotFullSurface) {
         SK_LOGD("SkCanvas::onDrawBlurImage is not full screen");
         return false;
     }

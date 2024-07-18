@@ -2414,6 +2414,7 @@ private:
     SkDeque     fMCStack;
     // points to top of stack
     MCRec*      fMCRec;
+    int fMCLayers;
 
     sk_sp<SkMarkerStack> fMarkerStack;
 
