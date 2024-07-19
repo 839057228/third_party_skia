@@ -857,6 +857,18 @@ void TextLine::spacingCluster(const Cluster* cluster, SkScalar spacing, SkScalar
     }
 }
 
+void TextLine::countWord(int& wordCount, bool& inWord) {
+    for (auto clusterIndex = fGhostClusterRange.start; clusterIndex < fGhostClusterRange.end; ++clusterIndex) {
+        auto& cluster = fOwner->cluster(clusterIndex);
+        if (cluster.isWordBreak()) {
+            inWord = false;
+        } else if (!inWord) {
+            ++wordCount;
+            inWord = true;
+        }
+    }
+}
+
 void TextLine::ellipsisNotFitProcess(EllipsisModal ellipsisModal) {
     if (fEllipsis) {
         return;
@@ -894,18 +906,9 @@ void TextLine::createTailEllipsis(SkScalar maxWidth, const SkString& ellipsis, b
     std::unique_ptr<Run> ellipsisRun;
     int wordCount = 0;
     bool inWord = false;
-
-    for (auto clusterIndex = fGhostClusterRange.start; clusterIndex < fGhostClusterRange.end; ++clusterIndex) {
-        auto& cluster = fOwner->cluster(clusterIndex);
-        if (cluster.isWordBreak()) {
-            inWord = false;
-        } else if (!inWord) {
-            ++wordCount;
-            inWord = true;
-        }
-    }
-
+    countWord(wordCount, inWord);
     bool iterForWord = false;
+
     for (auto clusterIndex = fGhostClusterRange.end; clusterIndex > fGhostClusterRange.start; --clusterIndex) {
         auto& cluster = fOwner->cluster(clusterIndex - 1);
         // Shape the ellipsis if the run has changed
@@ -937,6 +940,10 @@ void TextLine::createTailEllipsis(SkScalar maxWidth, const SkString& ellipsis, b
                 continue;
             }
         }
+        
+        // Get the last run directions after clipping
+        fEllipsisIndex = cluster.runIndex();
+        fLastClipRunLtr = fOwner->run(fEllipsisIndex).leftToRight();
 
         // We found enough room for the ellipsis
         fAdvance.fX = width;
@@ -1433,6 +1440,21 @@ SkScalar TextLine::iterateThroughSingleRunByStyles(TextAdjustment textAdjustment
     return textOffsetInRun;
 }
 
+void TextLine::processEllipsisRun(bool& isAlreadyUseEllipsis,
+                                  SkScalar& runOffset,
+                                  bool includingEllipsis,
+                                  const RunVisitor& visitor,
+                                  SkScalar& runWidthInLine) const {
+        isAlreadyUseEllipsis = true;
+        runOffset += this->ellipsis()->offset().fX;
+        if (includingEllipsis) {
+            if (visitor(ellipsis(), runOffset, fTextRangeReplacedByEllipsis, &runWidthInLine)) {
+            };
+        }else {
+            runWidthInLine = this->ellipsis()->advance().fX;
+        }
+} 
+
 void TextLine::iterateThroughVisualRuns(bool includingEllipsis, bool includingGhostSpaces, const RunVisitor& visitor) const {
 
     // Walk through all the runs that intersect with the line in visual order
@@ -1482,23 +1504,20 @@ void TextLine::iterateThroughVisualRuns(bool includingEllipsis, bool includingGh
                 runOffset -= whitespacesLen;
             }
         }
-        runOffset += width;
-        totalWidth += width;
+
         if (!visitor(run, runOffset, lineIntersection, &width)) {
             return;
         }
-    }
 
-    runOffset += width;
-    totalWidth += width;
-
-    if (this->ellipsis() != nullptr && !isAlreadyUseEllipsis) {
-        if (includingEllipsis) {
-            visitor(ellipsis(), runOffset, fTextRangeReplacedByEllipsis, &width);
-        }else {
-            width = this->ellipsis()->advance().fX;
-        }
+        runOffset += width;
         totalWidth += width;
+
+        if (!isAlreadyUseEllipsis && fEllipsisIndex == runIndex) {
+            processEllipsisRun(isAlreadyUseEllipsis, runOffset, includingEllipsis, visitor, width);
+            runOffset += width;
+            totalWidth += width;
+        }
+
     }
 
     if (!includingGhostSpaces && compareRound(totalWidth, this->width(), fOwner->getApplyRoundingHack()) != 0) {
