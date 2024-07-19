@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include <fstream>
+#include <unistd.h>
 #include "SkFontMgr_ohos.h"
 
 #include "SkTypeface_ohos.h"
@@ -429,12 +430,12 @@ sk_sp<SkTypeface> SkFontMgr_OHOS::makeTypeface(std::unique_ptr<SkStreamAsset> st
     return sk_make_sp<SkTypeface_OHOS>(fontInfo);
 }
 
-int SkFontMgr_OHOS::CheckFontPath(const char* fpath) const
+int SkFontMgr_OHOS::CheckFontPath(const char* fontPath) const
 {
-    if (fpath == nullptr) {
+    if (fontPath == nullptr) {
         return ERROR_TYPE_OTHER;
     }
-    const std::string path = fpath;
+    const std::string path = fontPath;
     char tmpPath[PATH_MAX] = {0};
     if (realpath(path.c_str(), tmpPath) == nullptr) {
         return ERROR_FILE_NOT_EXISTS;
@@ -474,24 +475,23 @@ int SkFontMgr_OHOS::CheckFontPath(const char* fpath) const
     return SUCCESSED;
 }
 
-/*! Check whether a font file format is correct and whether it can be installed normally
- * \param fpath the full path of a font file
- * \return 0 means correct, see the enum FontCheckCode for details
+/*! Check that the font file is valid
+ * \param fontPath the full path of a font file
+ * \param fullnameVec The dynamic array of fullname, the retrieved fullname is filled into this array
+ * \return Returns whether the font file is valid, 0 means valid, See FontCheckCode for details
  */
-int SkFontMgr_OHOS::VerifyFontIsNormal(const char* fpath) const
+int SkFontMgr_OHOS::CheckFontValidity(const char* fontPath, std::vector<std::string> &fullnameVec) const
 {
-    int ret = CheckFontPath(fpath);
-    if (ret != SUCCESSED)
-    {
+    int ret = CheckFontPath(fontPath);
+    if (ret != SUCCESSED) {
         return ret;
     }
-
     int errorCode = SUCCESSED;
-    std::unique_ptr<SkStreamAsset> stream = SkStream::MakeFromFile(fpath);
-    int numFaces;
 
+    std::unique_ptr<SkStreamAsset> stream = SkStream::MakeFromFile(fontPath);
+    int numFaces;
     if (!fontScanner.recognizedFont(stream.get(), &numFaces)) {
-        LOGE("recognizedFont Fail, fpath: %s\n", fpath);
+        LOGE("recognizedFont Fail, fontPath: %s\n", fontPath);
         return ERROR_TYPE_OTHER;
     }
     for (int faceIndex = 0; faceIndex < numFaces; ++faceIndex) {
@@ -499,14 +499,18 @@ int SkFontMgr_OHOS::VerifyFontIsNormal(const char* fpath) const
         SkString realname;
         SkFontStyle style = SkFontStyle(); // avoid uninitialized warning
         if (!fontScanner.scanFont(stream.get(), faceIndex,
-                              &realname, &style, &isFixedPitch, nullptr))
-        {
-            LOGE("scanFont Fail, fpath: %s,faceIndex:%d, familyName:%s \n", fpath, faceIndex, realname.c_str());
+            &realname, &style, &isFixedPitch, nullptr)) {
+            LOGE("scanFont Fail, fontPath: %s,faceIndex:%d \n", fontPath, faceIndex);
             errorCode = ERROR_TYPE_OTHER;
             break;
         }
+        std::string fullname;
+        if (fontScanner.GetTypefaceFullname(stream.get(), faceIndex, fullname)) {
+            fullnameVec.push_back(fullname);
+        }
     }
-    LOGE("VerifyFontIsNormal invoke, fpath is: %s, errorCode:%d \n", fpath, errorCode);
+    LOGE("CheckFontValidity end, fontPath:%s, numFaces:%d, size:%d \n", 
+        fontPath, numFaces, fullnameVec.size());
     return errorCode;
 }
 
