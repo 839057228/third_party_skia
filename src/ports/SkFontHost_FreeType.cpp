@@ -1926,6 +1926,28 @@ bool SkTypeface_FreeType::Scanner::scanFont(
     return true;
 }
 
+/**
+ *  Get fullname with family_name and style_name in typeface, true means success
+ */
+bool SkTypeface_FreeType::Scanner::GetTypefaceFullname(SkStreamAsset* stream,
+    int ttcIndex, std::string &fullname) const {
+    SkAutoMutexExclusive libraryLock(fLibraryMutex);
+    FT_StreamRec streamRec;
+    SkUniqueFTFace face(this->openFace(stream, ttcIndex, &streamRec));
+    if (!face) {
+        return false;
+    }
+    if (face->family_name != nullptr) {
+        fullname = std::string(face->family_name);
+    } else {
+        return false;
+    }
+    if (face->style_name != nullptr) {
+        fullname += " " + std::string(face->style_name);
+    }
+    return true;
+}
+
 bool SkTypeface_FreeType::Scanner::GetAxes(FT_Face face, AxisDefinitions* axes) {
     SkASSERT(face && axes);
     if (face->face_flags & FT_FACE_FLAG_MULTIPLE_MASTERS) {
