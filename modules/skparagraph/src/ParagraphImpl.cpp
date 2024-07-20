@@ -561,6 +561,18 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
         fState = kLineBroken;
     }
 
+#ifdef OHOS_SUPPORT
+    if (getWordBreakType() != WordBreakType::NORMAL) {
+        if (fLongestLine > rawWidth) {
+            LOGE("break into lines failed. excceed the limit. max width = %{public}f, longest line = %{public}f",
+                rawWidth, fLongestLine);
+        } else if (fMaxIntrinsicWidth <= rawWidth && fLineNumber > 1 && !fHasLineBreaks) {
+            LOGE("break into lines failed. max width = %{public}f, total width = %{public}f, line count = %{public}lu",
+                rawWidth, fMaxIntrinsicWidth, static_cast<unsigned long>(fLineNumber));
+        }
+    }
+#endif
+
     if (fState == kLineBroken) {
         // Build the picture lazily not until we actually have to paint (or never)
         this->resetShifts();
@@ -1026,7 +1038,11 @@ bool ParagraphImpl::shapeTextIntoEndlessLine() {
     fUnresolvedGlyphs = oneLineShaper.unresolvedGlyphs();
 
     this->applySpacingAndBuildClusterTable();
-
+#ifdef OHOS_SUPPORT
+    if (!result) {
+        LOGE("shape failed, fText size = %{public}lu", static_cast<unsigned long>(fText.size()));
+    }
+#endif
     return result;
 }
 
