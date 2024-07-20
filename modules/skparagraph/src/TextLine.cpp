@@ -940,7 +940,7 @@ void TextLine::createTailEllipsis(SkScalar maxWidth, const SkString& ellipsis, b
                 continue;
             }
         }
-        
+
         // Get the last run directions after clipping
         fEllipsisIndex = cluster.runIndex();
         fLastClipRunLtr = fOwner->run(fEllipsisIndex).leftToRight();
@@ -994,6 +994,12 @@ void TextLine::createHeadEllipsis(SkScalar maxWidth, const SkString& ellipsis, b
                 continue;
             }
         }
+
+        // Get the last run directions after clipping
+        auto fEllipsisIndexRun = fOwner->run(cluster.runIndex());
+        fEllipsisIndex = fEllipsisIndexRun.index();
+        fLastClipRunLtr = fEllipsisIndexRun.leftToRight();
+
         // We found enough room for the ellipsis
         fAdvance.fX = width + ellipsisRun->advance().fX;
         fEllipsis = std::move(ellipsisRun);
@@ -1441,10 +1447,10 @@ SkScalar TextLine::iterateThroughSingleRunByStyles(TextAdjustment textAdjustment
 }
 
 void TextLine::processEllipsisRun(bool& isAlreadyUseEllipsis,
-                                  SkScalar& runOffset,
-                                  bool includingEllipsis,
-                                  const RunVisitor& visitor,
-                                  SkScalar& runWidthInLine) const {
+                                    SkScalar& runOffset,
+                                    bool includingEllipsis,
+                                    const RunVisitor& visitor,
+                                    SkScalar& runWidthInLine) const {
         isAlreadyUseEllipsis = true;
         runOffset += this->ellipsis()->offset().fX;
         if (includingEllipsis) {
@@ -1455,8 +1461,8 @@ void TextLine::processEllipsisRun(bool& isAlreadyUseEllipsis,
         }
 } 
 
-void TextLine::iterateThroughVisualRuns(bool includingEllipsis, bool includingGhostSpaces, const RunVisitor& visitor) const {
-
+void TextLine::iterateThroughVisualRuns(bool includingEllipsis,
+                                        bool includingGhostSpaces, const RunVisitor& visitor) const {
     // Walk through all the runs that intersect with the line in visual order
     SkScalar width = 0;
     SkScalar runOffset = 0;
@@ -1465,27 +1471,14 @@ void TextLine::iterateThroughVisualRuns(bool includingEllipsis, bool includingGh
     bool isAlreadyUseEllipsis = false;
     auto textRange = includingGhostSpaces ? this->textWithNewlines() : this->trimmedText();
 
-    if (fOwner->paragraphStyle().getTextDirection() == TextDirection::kRtl &&
-        this->ellipsis() != nullptr && !ellipsisModeIsHead) {
-        isAlreadyUseEllipsis = true;
-        runOffset = this->ellipsis()->offset().fX;
-        if (includingEllipsis) {
-            visitor(ellipsis(), runOffset, fTextRangeReplacedByEllipsis, &width);
-        }else {
-            width = this->ellipsis()->advance().fX;
-        }
-    } else if (ellipsisModeIsHead && this->ellipsis() != nullptr &&
-        fOwner->paragraphStyle().getTextDirection() == TextDirection::kLtr) {
-        isAlreadyUseEllipsis = true;
-        runOffset = this->ellipsis()->offset().fX;
-        if (includingEllipsis) {
-            visitor(ellipsis(), runOffset, fTextRangeReplacedByEllipsis, &width);
-        }else {
-            width = this->ellipsis()->advance().fX;
-        }
-    }
 
     for (auto& runIndex : fRunsInVisualOrder) {
+        if (!isAlreadyUseEllipsis && fEllipsisIndex == runIndex &&
+            ((!fLastClipRunLtr && !ellipsisModelIsHead) || (ellipsisModelIsHead && fLastClipRunLtr))) {
+            processEllipsisRun(isAlreadyUseEllipsis, runOffset, includingEllipsis, visitor, width);
+            runOffset += width;
+            totalWidth += width;
+        }
 
         const auto run = &this->fOwner->run(runIndex);
         auto lineIntersection = intersected(run->textRange(), textRange);
