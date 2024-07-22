@@ -407,6 +407,7 @@ public:
             if (replaceTabs && SkUnicode_icu::isTabulation(unichar)) {
                 results->at(before) |= SkUnicode::kTabulation;
                 if (replaceTabs) {
+                    SkDebugf("yqf::skia::computeCodeUnitFlags replaceTabs value = %u", replaceTabs);
                     unichar = ' ';
                     utf8[before] = ' ';
                 }
