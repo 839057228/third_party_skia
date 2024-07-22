@@ -44,7 +44,6 @@ public:
     void updateFrom(const ParagraphImpl* paragraph, Entry* entry);
     void updateTo(ParagraphImpl* paragraph, const Entry* entry);
 
-    ParagraphCacheValue* resolveValue(ParagraphImpl& paragraph);
     bool useCachedLayout(const ParagraphImpl& paragraph, const ParagraphCacheValue* value);
     void SetStoredLayoutImpl(ParagraphImpl& paragraph, ParagraphCacheValue* value);
 
