@@ -16,6 +16,7 @@
 #include "include/private/SkTo.h"
 #include "src/core/SkBuffer.h"
 #include "src/core/SkCubicClipper.h"
+#include "src/core/SKContinuousRRect.h"
 #include "src/core/SkGeometry.h"
 #include "src/core/SkMatrixPriv.h"
 #include "src/core/SkPathMakers.h"
@@ -933,6 +934,12 @@ SkPath& SkPath::addRRect(const SkRRect& rrect, SkPathDirection dir) {
 
 SkPath& SkPath::addRRect(const SkRRect &rrect, SkPathDirection dir, unsigned startIndex) {
     assert_known_direction(dir);
+
+    if(SKContinuousRRect::CanBeContinuous(rrect)){
+        SKContinuousRRect::addContinuousRRect(*this, rrect, dir, startIndex);
+        return *this;
+    }
+
 
     bool isRRect = hasOnlyMoveTos();
     const SkRect& bounds = rrect.getBounds();
