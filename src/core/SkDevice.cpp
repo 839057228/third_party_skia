@@ -168,6 +168,19 @@ void SkBaseDevice::drawPatch(const SkPoint cubics[12], const SkColor colors[4],
     }
 }
 
+void SkBaseDevice::drawDoublePatches(const SkPoint cubicsUp[12], const SkPoint cubicsDown[12],
+                                     const SkPoint texCoords[4], SkBlendMode bmode, const SkPaint& paint) {
+    SkISize lodUp = SkPatchUtils::GetLevelOfDetail(cubicsUp, &this->localToDevice());
+    SkISize lodDown = SkPatchUtils::GetLevelOfDetail(cubicsDown, &this->localToDevice());
+    auto vertices = SkPatchUtils::MakeVerticesForDoublePatches(cubicsUp, cubicsDown, texCoords,
+                                                               std::max(lodUp.width(), lodDown.width()),
+                                                               std::max(lodUp.height(), lodDown.height()),
+                                                               this->imageInfo().colorSpace());
+    if (vertices) {
+        this->drawVertices(vertices.get(), bmode, paint);
+    }
+}
+
 void SkBaseDevice::drawImageLattice(const SkImage* image, const SkCanvas::Lattice& lattice,
                                     const SkRect& dst, SkFilterMode filter, const SkPaint& paint) {
     SkLatticeIter iter(lattice, dst);

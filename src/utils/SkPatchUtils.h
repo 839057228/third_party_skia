@@ -52,6 +52,10 @@ public:
     static sk_sp<SkVertices> MakeVertices(const SkPoint cubics[12], const SkColor colors[4],
                                           const SkPoint texCoords[4], int lodX, int lodY,
                                           SkColorSpace* colorSpace = nullptr);
+
+    static sk_sp<SkVertices> MakeVerticesForDoublePatches(const SkPoint cubicsUp[12],const SkPoint cubicsDown[12],
+                                                          const SkPoint texCoords[4], int lodX, int lodY,
+                                                          SkColorSpace* colorSpace = nullptr);
 };
 
 #endif

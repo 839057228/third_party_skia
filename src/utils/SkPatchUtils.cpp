@@ -369,3 +369,155 @@ sk_sp<SkVertices> SkPatchUtils::MakeVertices(const SkPoint cubics[12], const SkC
     }
     return builder.detach();
 }
+
+sk_sp<SkVertices> SkPatchUtils::MakeVerticesForDoublePatches(const SkPoint cubicsUp[12],const SkPoint cubicsDown[12],
+                                                             const SkPoint srcTexCoords[4], int lodX, int lodY,
+                                                             SkColorSpace* colorSpace) {
+    if (lodX < 1 || lodY < 1 || nullptr == cubicsUp || nullptr == cubicsDown) {
+        return nullptr;
+    }
+
+    lodY = lodY * 2;
+
+    // check for overflow in multiplication
+    const int64_t lodX64 = (lodX + 1),
+    lodY64 = (lodY + 1),
+    mult64 = lodX64 * lodY64;
+    if (mult64 > SK_MaxS32) {
+        return nullptr;
+    }
+
+    // Treat null interpolation space as sRGB.
+    if (!colorSpace) {
+        colorSpace = sk_srgb_singleton();
+    }
+
+    int vertexCount = SkToS32(mult64);
+    // it is recommended to generate draw calls of no more than 65536 indices, so we never generate
+    // more than 60000 indices. To accomplish that we resize the LOD and vertex count
+    if (vertexCount > 10000 || lodX > 200 || lodY > 200) {
+        float weightX = static_cast<float>(lodX) / (lodX + lodY);
+        float weightY = static_cast<float>(lodY) / (lodX + lodY);
+
+        // 200 comes from the 100 * 2 which is the max value of vertices because of the limit of
+        // 60000 indices ( sqrt(60000 / 6) that comes from data->fIndexCount = lodX * lodY * 6)
+        // Need a min of 1 since we later divide by lod
+        lodX = std::max(1, sk_float_floor2int_no_saturate(weightX * 200));
+        lodY = std::max(1, sk_float_floor2int_no_saturate(weightY * 200));
+        vertexCount = (lodX + 1) * (lodY + 1);
+    }
+    const int indexCount = lodX * lodY * 6;
+    uint32_t flags = 0;
+    if (srcTexCoords) {
+        flags |= SkVertices::kHasTexCoords_BuilderFlag;
+    }
+
+    SkSTArenaAlloc<2048> alloc;
+
+    SkVertices::Builder builder(SkVertices::kTriangles_VertexMode, vertexCount, indexCount, flags);
+    SkPoint* pos = builder.positions();
+    SkPoint* texs = builder.texCoords();
+    uint16_t* indices = builder.indices();
+
+    SkPoint pts[kNumPtsCubic];
+
+    // up means the upper patch, down means the lower patch; top, bottom, left, right means the edge of a patch
+    SkPatchUtils::GetBottomCubic(cubicsUp, pts);
+    FwDCubicEvaluator fBottomUp(pts);
+    SkPatchUtils::GetTopCubic(cubicsUp, pts);
+    FwDCubicEvaluator fTopUp(pts);
+    SkPatchUtils::GetLeftCubic(cubicsUp, pts);
+    FwDCubicEvaluator fLeftUp(pts);
+    SkPatchUtils::GetRightCubic(cubicsUp, pts);
+    FwDCubicEvaluator fRightUp(pts);
+
+    SkPatchUtils::GetBottomCubic(cubicsDown, pts);
+    FwDCubicEvaluator fBottomDown(pts);
+    SkPatchUtils::GetTopCubic(cubicsDown, pts);
+    FwDCubicEvaluator fTopDown(pts);
+    SkPatchUtils::GetLeftCubic(cubicsDown, pts);
+    FwDCubicEvaluator fLeftDown(pts);
+    SkPatchUtils::GetRightCubic(cubicsDown, pts);
+    FwDCubicEvaluator fRightDown(pts);
+
+    fBottomUp.restart(lodX);
+    fTopUp.restart(lodX);
+    fBottomDown.restart(lodX);
+    fTopDown.restart(lodX);
+
+    SkScalar u = 0.0f;
+    int stride = lodY + 1;
+    for (int x = 0; x <= lodX; x++) {
+        SkPoint bottom = fBottomUp.next(), top = fTopUp.next();
+        SkPoint bottom2 = fBottomDown.next(), top2 = fTopDown.next();
+        fLeftUp.restart(lodY / 2);
+        fRightUp.restart(lodY / 2);
+        fLeftDown.restart(lodY / 2);
+        fRightDown.restart(lodY / 2);
+        SkScalar v = 0.f;
+        for (int y = 0; y <= lodY; y++) {
+            int dataIndex = x * (lodY + 1) + y;
+
+            if (y < lodY / 2) {
+                SkPoint left = fLeftUp.next(), right = fRightUp.next();
+
+                SkPoint s0 = SkPoint::Make((0.5f - v) * top.x() + v * bottom.x(),
+                                           (0.5f - v) * top.y() + v * bottom.y());
+                SkPoint s1 = SkPoint::Make((1.0f - u) * left.x() + u * right.x(),
+                                           (1.0f - u) * left.y() + u * right.y());
+                SkPoint s2 = SkPoint::Make(
+                                           (0.5f - v) * ((1.0f - u) * fTopUp.getCtrlPoints()[0].x()
+                                                         + u * fTopUp.getCtrlPoints()[3].x())
+                                           + v * ((1.0f - u) * fBottomUp.getCtrlPoints()[0].x()
+                                                  + u * fBottomUp.getCtrlPoints()[3].x()),
+                                           (0.5f - v) * ((1.0f - u) * fTopUp.getCtrlPoints()[0].y()
+                                                         + u * fTopUp.getCtrlPoints()[3].y())
+                                           + v * ((1.0f - u) * fBottomUp.getCtrlPoints()[0].y()
+                                                  + u * fBottomUp.getCtrlPoints()[3].y()));
+                pos[dataIndex] = s0 + s1 - s2;
+            } else {
+                SkPoint left2 = fLeftDown.next(), right2 = fRightDown.next();
+
+                SkPoint s02 = SkPoint::Make((1.0f - v) * top2.x() + (v - 0.5) * bottom2.x(),
+                                            (1.0f - v) * top2.y() + (v - 0.5) * bottom2.y());
+                SkPoint s12 = SkPoint::Make((1.0f - u) * left2.x() + u * right2.x(),
+                                            (1.0f - u) * left2.y() + u * right2.y());
+                SkPoint s22 = SkPoint::Make(
+                                            (1.0f - v) * ((1.0f - u) * fTopDown.getCtrlPoints()[0].x()
+                                                          + u * fTopDown.getCtrlPoints()[3].x())
+                                            + (v - 0.5)* ((1.0f - u) * fBottomDown.getCtrlPoints()[0].x()
+                                                          + u * fBottomDown.getCtrlPoints()[3].x()),
+                                            (1.0f - v) * ((1.0f - u) * fTopDown.getCtrlPoints()[0].y()
+                                                          + u * fTopDown.getCtrlPoints()[3].y())
+                                            + (v - 0.5)* ((1.0f - u) * fBottomDown.getCtrlPoints()[0].y()
+                                                          + u * fBottomDown.getCtrlPoints()[3].y()));
+                pos[dataIndex] = s02 + s12 - s22;
+            }
+
+            if (texs) {
+                texs[dataIndex] = SkPoint::Make(bilerp(u, v, srcTexCoords[kTopLeft_Corner].x(),
+                                                       srcTexCoords[kTopRight_Corner].x(),
+                                                       srcTexCoords[kBottomLeft_Corner].x(),
+                                                       srcTexCoords[kBottomRight_Corner].x()),
+                                                bilerp(u, v, srcTexCoords[kTopLeft_Corner].y(),
+                                                       srcTexCoords[kTopRight_Corner].y(),
+                                                       srcTexCoords[kBottomLeft_Corner].y(),
+                                                       srcTexCoords[kBottomRight_Corner].y()));
+            }
+
+            if(x < lodX && y < lodY) {
+                int i = 6 * (x * lodY + y);
+                indices[i] = x * stride + y;
+                indices[i + 1] = x * stride + 1 + y;
+                indices[i + 2] = (x + 1) * stride + 1 + y;
+                indices[i + 3] = indices[i];
+                indices[i + 4] = indices[i + 2];
+                indices[i + 5] = (x + 1) * stride + y;
+            }
+            v = SkTPin(v + 1.f / lodY, 0.0f, 1.0f);
+        }
+        u = SkTPin(u + 1.f / lodX, 0.0f, 1.0f);
+    }
+
+    return builder.detach();
+}

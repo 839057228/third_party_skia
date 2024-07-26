@@ -279,6 +279,10 @@ protected:
                            const SkPoint texCoords[4], SkBlendMode, const SkPaint& paint);
 
     // default implementation calls drawVertices
+    virtual void drawDoublePatches(const SkPoint cubicsUp[12], const SkPoint cubicsDown[12],
+                                   const SkPoint texCoords[4], SkBlendMode, const SkPaint& paint);
+
+    // default implementation calls drawVertices
     virtual void drawAtlas(const SkRSXform[], const SkRect[], const SkColor[], int count,
                            SkBlendMode, const SkPaint&);
 
