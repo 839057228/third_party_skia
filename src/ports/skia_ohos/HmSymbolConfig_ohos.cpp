@@ -16,10 +16,17 @@
 #include "HmSymbolConfig_ohos.h"
 
 #include <functional>
+#include <fstream>
+#include <unistd.h>
+#include <climits>
 
 #include "securec.h"
 
 #include "include/private/SkOnce.h"
+
+#ifdef SK_BUILD_FONT_MGR_FOR_PREVIEW_WIN
+#include <shlwapi.h>
+#endif
 
 #ifdef SK_BUILD_FONT_MGR_FOR_OHOS
 #include <parameters.h>
@@ -79,6 +86,8 @@ const int ERROR_CONFIG_NOT_FOUND = 1; // the configuration document is not found
 const int ERROR_CONFIG_FORMAT_NOT_SUPPORTED = 2; // the formation of configuration is not supported
 const int ERROR_CONFIG_INVALID_VALUE_TYPE = 4; // invalid value type in the configuration
 const int ERROR_TYPE_COUNT = 11;
+
+HmSymbolConfig_OHOS* HmSymbolConfig_OHOS::symbolSingleton_ = nullptr;
 
 static const std::map<std::string, AnimationType> ANIMATIONS_TYPES = {
     {"scale", AnimationType::SCALE_TYPE},
@@ -164,27 +173,42 @@ int LogErrInfo(int err, const char* key, Json::ValueType expected = Json::nullVa
  * \return The pointer of content of the file
  * \note The returned pointer should be freed by the caller
  */
-char* GetDataFromFile(const char* fname, int& size)
+std::unique_ptr<char[]> GetDataFromFile(const char* fname, int& size)
 {
-    FILE* fp = fopen(fname, "r");
-    if (fp == nullptr) {
+    auto realFileName = std::make_unique<char[]>(PATH_MAX);
+    if (realFileName == nullptr) {
         return nullptr;
     }
-    fseek(fp, 0L, SEEK_END);
-    size = ftell(fp) + 1;
-    rewind(fp);
-    void* data = malloc(size);
+#if defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_WIN)
+    if (strlen(fname) > PATH_MAX || !PathCanonicalize(fname, realFileName.get())) {
+        return nullptr;
+    }
+#else
+    if (strlen(fname) > PATH_MAX || realpath(fname, realFileName.get()) == nullptr) {
+        return nullptr;
+    }
+#endif
+
+    auto file = std::make_unique<std::ifstream>(realFileName.get());
+    if (!file->is_open()) {
+        size = 0;
+        return nullptr;
+    }
+
+    file->seekg(0, std::ios::end);
+    size = file->tellg(); // get the length of file
+    if (size <= 0) {
+        size = 0;
+        return nullptr;
+    }
+    auto data = std::make_unique<char[]>(size);
     if (data == nullptr) {
-        fclose(fp);
-        return nullptr;
+        size = 0;
+        return data;
     }
-    if (memset_s(data, size, 0, size) != 0) {
-        fclose(fp);
-        return nullptr;
-    }
-    (void) fread(data, size, 1, fp);
-    fclose(fp);
-    return (char*)data;
+    file->seekg(0, std::ios::beg);
+    file->read(data.get(), size); // read data a block
+    return data;
 }
 
 bool HmSymbolConfig_OHOS::GetHmSymbolEnable()
@@ -201,12 +225,20 @@ bool HmSymbolConfig_OHOS::GetHmSymbolEnable()
 HmSymbolConfig_OHOS* HmSymbolConfig_OHOS::GetInstance()
 {
     static SkOnce once;
-    static HmSymbolConfig_OHOS* singleton;
-
     once([] {
-        singleton = new HmSymbolConfig_OHOS();
+        if (symbolSingleton_ == nullptr) {
+            symbolSingleton_ = new HmSymbolConfig_OHOS();
+        }
     });
-    return singleton;
+    return symbolSingleton_;
+}
+
+HmSymbolConfig_OHOS::~HmSymbolConfig_OHOS()
+{
+    if (symbolSingleton_ != nullptr) {
+        delete symbolSingleton_;
+        symbolSingleton_ = nullptr;
+    }
 }
 
 SymbolLayersGroups HmSymbolConfig_OHOS::GetSymbolLayersGroups(uint32_t glyphId)
@@ -255,16 +287,14 @@ std::vector<std::vector<PiecewiseParameter>> HmSymbolConfig_OHOS::GetGroupParame
 int HmSymbolConfig_OHOS::CheckConfigFile(const char* fname, Json::Value& root)
 {
     int size = 0;
-    char* data = GetDataFromFile(fname, size);
+    auto data = GetDataFromFile(fname, size);
     if (data == nullptr) {
         return LogErrInfo(ERROR_CONFIG_NOT_FOUND, fname);
     }
     JSONCPP_STRING errs;
     Json::CharReaderBuilder charReaderBuilder;
     std::unique_ptr<Json::CharReader> jsonReader(charReaderBuilder.newCharReader());
-    bool isJson = jsonReader->parse(data, data + size, &root, &errs);
-    free((void*)data);
-    data = nullptr;
+    bool isJson = jsonReader->parse(data.get(), data.get() + size, &root, &errs);
 
     if (!isJson || !errs.empty()) {
         return LogErrInfo(ERROR_CONFIG_FORMAT_NOT_SUPPORTED, fname);
