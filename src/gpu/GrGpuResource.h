@@ -33,7 +33,7 @@ class SkTraceMemoryDump;
  * called.
  */
 #ifdef SKIA_SUBTREE_PARALLEL
-template<typename DERIVED> class GrIORef<DERIVED,Unused> : public SkNoncopyable {
+template<typename DERIVED> class GrIORef<DERIVED, Unused> : public SkNoncopyable {
 #else
 template <typename DERIVED> class GrIORef : public SkNoncopyable {
 #endif

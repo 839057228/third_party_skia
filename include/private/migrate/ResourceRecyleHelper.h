@@ -13,63 +13,63 @@
  * limitations under the License.
  */
 
- #pragma once
+#pragma once
 
- #include <string>
+#include <string>
 
- static inline ThreadTag GetThreadTag()
- {
+static inline ThreadTag GetThreadTag()
+{
     return gettid();
- }
+}
 
- class SK_API ResourceRecyleHelper{
+class SK_API ResourceRecyleHelper {
 public:
-   ResourceRecyleHelper();
-   ~ResourceRecyleHelper();
-   void migrate(void* ctx,const OnMigrateFunc& func);
-   void debug(const std::string& debug);
-   bool canMigrate();
-   ThreadTag getThreadTag();
+    ResourceRecyleHelper();
+    ~ResourceRecyleHelper();
+    void migrate(void* ctx, const OnMigrateFunc& func);
+    void debug(const std::string& debug);
+    bool canMigrate();
+    ThreadTag getThreadTag();
 
 private:
-   MigrateFunc migrate_;
-   DebugCallback debug_;
-   bool forceMigrate_;
-   const ThreadTag tid_;
+    MigrateFunc migrate_;
+    DebugCallback debug_;
+    bool forceMigrate_;
+    const ThreadTag tid_;
 
-   friend class GrDirectContext;
+    friend class GrDirectContext;
  };
 
 
 ResourceRecyleHelper::ResourceRecyleHelper()
-    : migrate_(nullptr),debug_(nullptr),tid_(GetThreadTag())
-    {
+    : migrate_(nullptr), debug_(nullptr), tid_(GetThreadTag())
+{
+}
 
-    }
 ResourceRecyleHelper::~ResourceRecyleHelper() = default;
 
- inline void ResourceRecyleHelper::migrate(void* ctx,const OnMigrateFunc& func)
- {
-    if(migrate_ == nullptr){
+inline void ResourceRecyleHelper::migrate(void* ctx, const OnMigrateFunc& func)
+{
+    if (migrate_ == nullptr) {
         func();
-    }else{
-        migrate_(ctx,func);
+    } else {
+        migrate_(ctx, func);
     }
- }
+}
 
- inline void ResourceRecyleHelper::debug(const std::string& debug)
- {
-    if(debug_ != nullptr){
+inline void ResourceRecyleHelper::debug(const std::string& debug)
+{
+    if (debug_ != nullptr) {
         debug_(debug);
     }
- }
+}
 
- inline bool ResourceRecyleHelper::canMigrate()
- {
+inline bool ResourceRecyleHelper::canMigrate()
+{
     return migrate_ != nullptr && (forceMigrate_ || tid_ != GetThreadTag());
- }
+}
 
- inline int ResourceRecyleHelper::getThreadTag()
- {
+inline int ResourceRecyleHelper::getThreadTag()
+{
     return tid_;
- }
+}

@@ -13,35 +13,35 @@
  * limitations under the License.
  */
 
- #pragma once
+#pragma once
 
- #include <string>
+#include <string>
 
- using OnMigrateFunc = std::function<void()>;
- using MigrateFunc  = std::function<void(void*,const OnMigrateFunc&)>;
- using DebugCallback = std::function<void(const std::string&)>;
- using ThreadTag = int;
+using OnMigrateFunc = std::function<void()>;
+using MigrateFunc  = std::function<void(void*, const OnMigrateFunc&)>;
+using DebugCallback = std::function<void(const std::string&)>;
+using ThreadTag = int;
 
- class ResourceRecyleHelper;
- class GrGpuResource;
- struct GrGpuResourceTag;
+class ResourceRecyleHelper;
+class GrGpuResource;
+struct GrGpuResourceTag;
 
- 
- #define RESOURCE_MANAGER_MEMBERS \
- public: \
-    void registerMigrateCallback(const MigrateFunc& func,bool force = false) const; \
+
+#define RESOURCE_MANAGER_MEMBERS \
+public: \
+    void registerMigrateCallback(const MigrateFunc& func, bool force = false) const; \
     void onMigrateCallback(const OnMigrateFunc& func) const; \
-   bool canMigrate() const; \
+    bool canMigrate() const; \
 private: \
-   mutable std::unique_ptr<ResourceRecyleHelper> fResourceRecyleHelper {}; \
+    mutable std::unique_ptr<ResourceRecyleHelper> fResourceRecyleHelper {}; \
 RESOURCE_MANAGER_DEBUG
 
 #ifdef SUBTREE_PARALLEL_DEBUG
 #define RESOURCE_MANAGER_DEBUG \
 public: \
     void registerDebugCallback(const DebugCallback& func) const; \
-    void onDebugCallback(GrGpuResource* res,int tag) const; \
-    void generateLog(GrGpuResource* res,int tag,std::stringstream& ss) const; 
+    void onDebugCallback(GrGpuResource* res, int tag) const; \
+    void generateLog(GrGpuResource* res, int tag, std::stringstream& ss) const;
 #else
 #define RESOURCE_MANAGER_DEBUG
 #endif

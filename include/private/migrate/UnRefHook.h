@@ -13,27 +13,24 @@
  * limitations under the License.
  */
 
- #pragma once
+#pragma once
 
- #include "include/gpu/GrDirectContext.h"
- #include "src/core/SkTraceEvent.h"
- #include "include/core/SkString.h"
- #include <string>
- #include <sstream>
- #include <type_traits>
+#include "include/gpu/GrDirectContext.h"
+#include "src/core/SkTraceEvent.h"
+#include "include/core/SkString.h"
+#include <string>
+#include <sstream>
+#include <type_traits>
 
-
- #define RELEASE_MIGRATE(RESOURCE) \
-     static inline void SkSafeUnref(RESOURCE* obj) { \
+#define RELEASE_MIGRATE(RESOURCE) \
+    static inline void SkSafeUnref(RESOURCE* obj) { \
         tryMigrate(obj); \
-     }
-
+    }
 
 class GrDirectContext;
 class GrGpuResource;
 
-
-struct GrIORefMock{
+struct GrIORefMock {
 public:
     virtual ~GrIORefMock() = default;
     inline bool uniqeRef() const {return fRefCnt == 1; }
@@ -42,9 +39,8 @@ public:
     mutable std::atomic<int32_t> fCommandBufferUsageCnt;
 };
 
-
 template<typename T>
-struct NeedHook{
+struct NeedHook {
     static const bool value = false;
 };
 
@@ -53,43 +49,41 @@ struct NeedHook <GrGpuResource> {
     static const bool value = true;
 };
 
-template<typename T,typename std::enable_if<!NeedHook<T>::value,T>:: type* = nullptr>
-static inline void tryMigrate(T* obj){
-    if(obj){
+template<typename T, typename std::enable_if<!NeedHook<T>::value, T> :: type* = nullptr>
+static inline void tryMigrate(T* obj) {
+    if (obj) {
         obj->unref();
     }
 }
 
-template<typename T,typename std::enable_if<NeedHook<T>::value,T>::type* = nullptr>
-static inline void tryMigrate(T* obj){
-    if(obj->unique()){
+template<typename T, typename std::enable_if<NeedHook<T>::value, T> :: type* = nullptr>
+static inline void tryMigrate(T* obj) {
+    if (obj->unique()) {
         auto ctx = obj->getContext();
-        if(ctx != nullptr && ctx->canMigrate()){
-
-            ctx->onMigrateCallback([hold = obj] () { hold->_unref();});
-        }else{
+        if (ctx != nullptr && ctx->canMigrate()) {
+            ctx->onMigrateCallback([hold = obj] () { hold->_unref(); });
+        } else {
             obj->_unref();
         }
-    }else{
+    } else {
         obj->_unref();
     }
 }
 
-template<typename T,typename std::enable_if<!NeedHook<T>::value,T>:: type* = nullptr>
-static inline void tryMigrate2(T* obj){
+template<typename T, typename std::enable_if<!NeedHook<T>::value, T> :: type* = nullptr>
+static inline void tryMigrate2(T* obj) {
     auto ctx = obj->getContext();
-    if(ctx != nullptr && ctx ->canMigrate()){
-
-        ctx->onMigrateCallback([hold = obj] () { hold->_removeCommandBufferUsage();});
-    }else{
+    if (ctx != nullptr && ctx ->canMigrate()) {
+        ctx->onMigrateCallback([hold = obj] () { hold->_removeCommandBufferUsage(); });
+    } else {
         obj->_removeCommandBufferUsage();
     }
 
 }
 
-template<typename T,typename std::enable_if<NeedHook<T>::value,T>:: type* = nullptr>
-static inline void tryMigrate2(T* obj){
-    if(obj){
+template<typename T, typename std::enable_if<NeedHook<T>::value, T> :: type* = nullptr>
+static inline void tryMigrate2(T* obj) {
+    if (obj) {
         obj->_removeCommandBufferUsage();
     }
 }

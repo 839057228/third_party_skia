@@ -832,7 +832,7 @@ public:
         void makeInvalid() { fID = SK_InvalidUniqueID; }
         bool isValid() const { return fID != SK_InvalidUniqueID; }
 #ifdef SKIA_SUBTREE_PARALLEL
-    uint32_t fID;
+        uint32_t fID;
 #endif
     private:
         constexpr DirectContextID(uint32_t id) : fID(id) {}
@@ -877,7 +877,7 @@ public:
      */
     std::set<GrGpuResourceTag> getAllGrGpuResourceTags() const;
 #ifdef SKIA_SUBTREE_PARALLEL
-        const DirectContextID           fDirectContextID;
+    const DirectContextID           fDirectContextID;
 #endif
 
     class SK_API ResourceCollector {
@@ -917,12 +917,10 @@ private:
     // GrDirectContext's state to be abandoned. However, we need to be able to get by the abaonded
     // check in the call to know that it is safe to execute this. The shouldExecuteWhileAbandoned
     // bool is used for this signal.
-
     void syncAllOutstandingGpuWork(bool shouldExecuteWhileAbandoned);
 #ifndef SKIA_SUBTREE_PARALLEL
-        const DirectContextID                   fDirectContextID;
+    const DirectContextID                   fDirectContextID;
 #endif
-   
     // fTaskGroup must appear before anything that uses it (e.g. fGpu), so that it is destroyed
     // after all of its users. Clients of fTaskGroup will generally want to ensure that they call
     // wait() on it as they are being destroyed, to avoid the possibility of pending tasks being

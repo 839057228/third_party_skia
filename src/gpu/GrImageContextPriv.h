@@ -27,7 +27,7 @@ public:
         return GrImageContext::MakeForPromiseImage(std::move(tsp));
     }
 #ifdef SKIA_OHOS_SINGLE_OWNER
-   GrSingleOwner* singleOwner() const { return this->context()->singleOwner();}
+    GrSingleOwner* singleOwner() const { return this->context()->singleOwner(); }
 #else
 
     /** This is only useful for debug purposes */

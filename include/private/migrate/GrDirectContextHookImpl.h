@@ -13,89 +13,88 @@
  * limitations under the License.
  */
 
- #include <sstream>
- #include <string>
- #include "src/gpu/GrGpuResource.h"
+#include <sstream>
+#include <string>
+#include "src/gpu/GrGpuResource.h"
 
 
- bool GrDirectContext::canMigrate() const 
- {
+bool GrDirectContext::canMigrate() const
+{
     return fResourceRecyleHelper != nullptr && fResourceRecyleHelper->canMigrate();
- }
+}
 
- void GrDirectContext::registerMigrateCallback(const MigrateFunc& func,bool force) const
- {
-    if(fResourceRecyleHelper == nullptr){
+void GrDirectContext::registerMigrateCallback(const MigrateFunc& func, bool force) const
+{
+    if (fResourceRecyleHelper == nullptr) {
         fResourceRecyleHelper = std::make_unique<ResourceRecyleHelper>();
     }
     fResourceRecyleHelper->migrate_ = func;
     fResourceRecyleHelper->forceMigrate_ = force;
- }
+}
 
- void GrDirectContext::onMigrateCallback(const OnMigrateFunc& func) const
- {
-    if(fResourceRecyleHelper != nullptr){
-        fResourceRecyleHelper->migrate((void*)this,func);
+void GrDirectContext::onMigrateCallback(const OnMigrateFunc& func) const
+{
+    if (fResourceRecyleHelper != nullptr) {
+        fResourceRecyleHelper->migrate((void*)this, func);
     }
- }
+}
 
- #ifdef SUBTREE_PARALLEL_DEBUG
- void GrDirectContext::registerDebugCallback(const DebugCallback&  debug) const
- {
-    if(fResourceRecyleHelper == nullptr){
+#ifdef SUBTREE_PARALLEL_DEBUG
+void GrDirectContext::registerDebugCallback(const DebugCallback&  debug) const
+{
+    if (fResourceRecyleHelper == nullptr) {
         fResourceRecyleHelper = std::make_unique<ResourceRecyleHelper>();
     }
     fResourceRecyleHelper->debug_ = debug;
- }
+}
 
- void GrDirectContext::onDebugCallback(GrGpuResource* res,int tag) const
- {
-    if(fResourceRecyleHelper == nullptr || fResourceRecyleHelper->debug_ == nullptr){
+void GrDirectContext::onDebugCallback(GrGpuResource* res,int tag) const
+{
+    if (fResourceRecyleHelper == nullptr || fResourceRecyleHelper->debug_ == nullptr) {
         return;
     }
-    if(tag == 1 || tag == 2){
-        if(fResourceRecyleHelper->tid_ != gettid()){
+    if (tag == 1 || tag == 2) {
+        if (fResourceRecyleHelper->tid_ != gettid()) {
             fResourceRecyleHelper->debug("ReleaseMigrate: FATAL ERROR");
         }
         return;
     }
     std::stringstream ss;
-    generateLog(res,tag,ss);
+    generateLog(res, tag, ss);
     fResourceRecyleHelper->debug(ss.str());
- }
+}
 
- void GrDirectContext::generateLog(GrGpuResource* res,int tag,std::stringstream& ss) const
- {
-    if(fResourceRecyleHelper == nullptr || fResourceRecyleHelper->debug_ == nullptr){
+void GrDirectContext::generateLog(GrGpuResource* res, int tag, std::stringstream& ss) const
+{
+    if (fResourceRecyleHelper == nullptr || fResourceRecyleHelper->debug_ == nullptr) {
         ss << "Normal Release";
         return;
     }
-    switch(tag){
+    switch(tag) {
         case 0:
-          ss << "(M)";
-          break;
+            ss << "(M)";
+            break;
         case 1:
-          ss << "(~)";
-          break;
+            ss << "(~)";
+            break;
         case 2:
-          ss << "(~~)";
-          break;
+            ss << "(~~)";
+            break;
         default:
-         break;
+            break;
     }
     ss << fResourceRecyleHelper->canMigrate();
     ss << " src: " << gettid();
     ss << " dst: " << fResourceRecyleHelper->tid_;
     ss << " ReleaseMigrate: " << tag << " ";
-    if(strcmp("Surface",res->getResourceType()) == 0){
+    if (strcmp("Surface",res->getResourceType()) == 0) {
         auto sf = static_cast<GrSurface*>(res);
         ss << "|" << res->unique()
-           << "|" << res->getResourceType() << "|"
-           << "(" << sf->width() << ", " << sf->height() << ") " << sf->readOnly();
+            << "|" << res->getResourceType() << "|"
+            << "(" << sf->width() << ", " << sf->height() << ") " << sf->readOnly();
     }else{
         ss << "|" << res->unique();
-           << "|" << res->getResourceType() << "|";
+            << "|" << res->getResourceType() << "|";
     }
- }
- #endif
- 
+    }
+#endif

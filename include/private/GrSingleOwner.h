@@ -16,16 +16,16 @@
 #include "include/private/SkMutex.h"
 #include "include/private/SkThreadID.h"
 
-#ifdef  SKIA_OHOS_SINGLE_OWNER
+#ifdef SKIA_OHOS_SINGLE_OWNER
 #include <thread>
 #include <string>
 #include <sstream>
 #include "dfx_dump_catcher.h"
 #include "hitrace_meter.h"
 
-#define SkASSERTF_SO(cond,fmt,...)static_cast<void>( (cond)?(void)0:[&]{               \
-                                   OhosErrorLog(fmt"\n",##__VA_ARGS__);                \
-                                   SK_ABORT("Ohos Single Owner Assert Cond(%s)",#cond);\
+#define SkASSERTF_SO(cond, fmt, ...) static_cast<void>( (cond) ? (void)0 : [&]{            \
+                                      OhosErrorLog(fmt"\n", ##__VA_ARGS__);                 \
+                                      SK_ABORT("Ohos Single Owner Assert Cond(%s)", #cond); \
                                    }() )
 #endif
 
@@ -59,13 +59,13 @@ private:
          fReentranceCount++;
          fOwner = self;
 #else
-    bool assertCheck = (fOwner == self || fOwner == kIllegalThreadID);
-    if(!assertCheck){
-        OhosErrorLog("\n\n\n\n ========== BackTrace  Start ==========");
-        PrintBackTrace(getpid(),gettid(),"now");
-        PrintBackTrace(ownerPid,ownerTid,"owner");
-        OhosErrorLog("========= BackTrace End ========== occur file:%s line:%d lastfile:%s lastline:%d\n\n\n\n",
-            file,line,lastfile.c_str(),lastline);
+        bool assertCheck = (fOwner == self || fOwner == kIllegalThreadID);
+        if (!assertCheck) {
+            OhosErrorLog("\n\n\n\n ========== BackTrace  Start ==========");
+            PrintBackTrace(getpid(),gettid(),"now");
+            PrintBackTrace(ownerPid,ownerTid,"owner");
+            OhosErrorLog("========== BackTrace End ========== occur file:%s line:%d lastfile:%s lastline:%d\n\n\n\n",
+                file, line, lastfile.c_str(), lastline);
             fReentranceCount = 0;
             fOwner = kIllegalThreadID;
             ownerPid = 0;
@@ -73,16 +73,14 @@ private:
             lastfile = "";
             lastline = -1;
             abort();
-    }else{
-
-
-        fReentranceCount++;
-        fOwner = self;
-        ownerPid = getpid();
-        ownerTid = gettid();
-        lastfile = file;
-        lastline = line;
-    }
+        } else {
+           fReentranceCount++;
+           fOwner = self;
+           ownerPid = getpid();
+           ownerTid = gettid();
+           lastfile = file;
+           lastline = line;
+        }
 #endif
      }
 
@@ -95,48 +93,47 @@ private:
              fOwner = kIllegalThreadID;
          }
 #else
-        SkThreadID self = SkGetThreadID();
-        fReentranceCount--;
-        bool assertCheck = (fOwner == self || fOwner == kIllegalThreadID);
-      if(!assertCheck){
-           OhosErrorLog("\n\n\n\n ========== BackTrace  Start ==========");
-           PrintBackTrace(getpid(),gettid(),"now");
-           PrintBackTrace(ownerPid,ownerTid,"owner");
-            OhosErrorLog("========= BackTrace End ========== occur file:%s line:%d lastfile:%s lastline:%d\n\n\n\n",
+         SkThreadID self = SkGetThreadID();
+         fReentranceCount--;
+         bool assertCheck = (fOwner == self || fOwner == kIllegalThreadID);
+         if (!assertCheck) {
+          OhosErrorLog("\n\n\n\n ========== BackTrace  Start ==========");
+          PrintBackTrace(getpid(),gettid(),"now");
+          PrintBackTrace(ownerPid,ownerTid,"owner");
+          OhosErrorLog("========= BackTrace End ========== occur file:%s line:%d lastfile:%s lastline:%d\n\n\n\n",
             file,line,lastfile.c_str(),lastline);
-    
-            abort();
+          abort();
        }
-    if(fReentranceCount <=0){
-        fReentranceCount = 0;
-        fOwner = kIllegalThreadID;
-        ownerPid = 0;
-        ownerTid = 0;
-        lastfile = "";
-        lastline = -1;
-    }
+        if (fReentranceCount <= 0) {
+            fReentranceCount = 0;
+            fOwner = kIllegalThreadID;
+            ownerPid = 0;
+            ownerTid = 0;
+            lastfile = "";
+            lastline = -1;
+        }
 #endif
      }
 #ifdef SKIA_OHOS_SINGLE_OWNER
-  void PrintBackTrace(pid_t pid,pid_t tid,std::string info)
-  {
-    OHOS::HiviewDFX::DfxDumpCatcher dumplog;
-    std::string msg = "";
-    bool result = dumplog.DumpCatch(pid,tid,msg);
-    if(result){
-        std::vector<std::string> out;
-        std::stringstream ss(msg);
-        std::string s;
-        while(std::getline(ss,s,'\n')){
-            out.push_back(s);
-        }
+    void PrintBackTrace(pid_t pid, pid_t tid, std::string info)
+    {
+        OHOS::HiviewDFX::DfxDumpCatcher dumplog;
+        std::string msg = "";
+        bool result = dumplog.DumpCatch(pid, tid, msg);
+        if (result) {
+            std::vector<std::string> out;
+            std::stringstream ss(msg);
+            std::string s;
+            while(std::getline(ss, s, '\n')){
+                out.push_back(s);
+            }
 
-        OhosErrorLog(" ======== tid:%d",tid);
-        for(auto const& line: out){
-            OhosErrorLog(" callstack %s",line.c_str());
+            OhosErrorLog(" ======== tid:%d", tid);
+            for(auto const& line: out){
+                OhosErrorLog(" callstack %s", line.c_str());
+            }
         }
     }
-  }
     std::string lastfile;
     int lastline;
     pid_t ownerPid SK_GUARDED_BY(fMutex);

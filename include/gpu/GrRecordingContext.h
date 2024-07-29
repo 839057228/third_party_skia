@@ -113,7 +113,7 @@ public:
         GrSubRunAllocator* fRecordTimeSubRunAllocator;
     };
 #ifdef SKIA_SUBTREE_PARALLEL
-   virtual bool check() {return false;}
+    virtual bool check() {return false;}
 #endif
 
 protected:
