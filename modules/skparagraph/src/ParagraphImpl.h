@@ -139,13 +139,9 @@ public:
 
     SkSpan<const char> text() const { return SkSpan<const char>(fText.c_str(), fText.size()); }
     std::vector<SkUnichar> convertUtf8ToUnicode(const SkString& utf8);
-    const std::vector<SkUnichar>& unicodeText() const { return fUnicodeText; }
-    size_t getUnicodeIndex(TextIndex index) const {
-        if (index >= fUnicodeIndexForUTF8Index.size()) {
-            return fUnicodeIndexForUTF8Index.empty() ? 0 : fUnicodeIndexForUTF8Index.back() + 1;
-        }
-        return fUnicodeIndexForUTF8Index[index];
-    }
+    void initUnicodeText() override;
+    const std::vector<SkUnichar>& unicodeText() const override { return fUnicodeText; }
+    size_t getUnicodeIndex(TextIndex index) const override;
     InternalState state() const { return fState; }
     SkSpan<Run> runs() { return SkSpan<Run>(fRuns.data(), fRuns.size()); }
     SkSpan<Block> styles() {
@@ -296,7 +292,8 @@ public:
 
     std::vector<std::unique_ptr<TextLineBase>> GetTextLines() override;
     std::unique_ptr<Paragraph> CloneSelf() override;
-
+    std::unique_ptr<Paragraph> createCroppedCopy(
+            size_t startIndex, size_t count = std::numeric_limits<size_t>::max()) override;
     uint32_t& hash() {
         return hash_;
     }
@@ -353,6 +350,7 @@ private:
     }
 
     ParagraphPainter::PaintID updateTextStyleColorAndForeground(TextStyle& TextStyle, SkColor color);
+    size_t prefixByteCountUntilChar(size_t index);
 
     // Input
     SkTArray<StyleBlock<SkScalar>> fLetterSpaceStyles;
