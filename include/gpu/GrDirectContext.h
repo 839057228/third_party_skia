@@ -13,7 +13,9 @@
 #include "include/gpu/GrRecordingContext.h"
 
 #include "include/gpu/GrBackendSurface.h"
+
 #include "src/gpu/GrGpuResource.h"
+
 // We shouldn't need this but currently Android is relying on this being include transitively.
 #include "include/core/SkUnPreMultiply.h"
 
@@ -825,6 +827,7 @@ public:
 
     private:
         constexpr DirectContextID(uint32_t id) : fID(id) {}
+        uint32_t fID;
     };
 
     DirectContextID directContextID() const { return fDirectContextID; }
@@ -901,6 +904,7 @@ private:
     // check in the call to know that it is safe to execute this. The shouldExecuteWhileAbandoned
     // bool is used for this signal.
     void syncAllOutstandingGpuWork(bool shouldExecuteWhileAbandoned);
+    const DirectContextID                   fDirectContextID;
     // fTaskGroup must appear before anything that uses it (e.g. fGpu), so that it is destroyed
     // after all of its users. Clients of fTaskGroup will generally want to ensure that they call
     // wait() on it as they are being destroyed, to avoid the possibility of pending tasks being
