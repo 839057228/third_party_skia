@@ -14,7 +14,7 @@
  */
 
 #pragma once
-
+#include <unistd.h>
 #include <string>
 
 static inline ThreadTag GetThreadTag()

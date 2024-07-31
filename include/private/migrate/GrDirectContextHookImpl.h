@@ -15,6 +15,7 @@
 
 #include <sstream>
 #include <string>
+#include <unistd.h>
 #include "src/gpu/GrGpuResource.h"
 
 

@@ -34,7 +34,7 @@ const int GrResourceProvider::kMinScratchTextureSize = 16;
 GrResourceProvider::GrResourceProvider(GrGpu* gpu, GrResourceCache* cache, GrSingleOwner* owner)
         : fCache(cache)
         , fGpu(gpu)
-#if defined(SK_DEBUG) || defined(SKIA_OHOS_SINGLE_OWNER) 
+#ifdef SK_DEBUG
         , fSingleOwner(owner)
 #endif
 {
@@ -186,7 +186,7 @@ sk_sp<GrTexture> GrResourceProvider::createCompressedTexture(SkISize dimensions,
     if (this->isAbandoned()) {
         return nullptr;
     }
-    
+
     if (data->getNativeBuffer() != nullptr) {
         return fGpu->createCompressedTexture(dimensions, format, budgeted, mipmapped,
                                              isProtected, data->getNativeBuffer(), data->size());

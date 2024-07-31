@@ -76,9 +76,6 @@ config("skia_wno") {
 config("skia_public") {
   include_dirs = [ "." ]
   defines = [ "NEW_SKIA" ]
-  include_dirs += [
-    "//base/hiviewdfx/faultloggerd/interfaces/innerkits/dump_catcher/include/",
-  ]
   if (defined(graphic_2d_feature_subtree_parallel_enable) &&
       graphic_2d_feature_subtree_parallel_enable) {
     defines += [ "SKIA_SUBTREE_PARALLEL" ]
@@ -1160,7 +1157,6 @@ optional("gpu") {
 
   libs = []
   frameworks = []
-  deps += [ "//base/hiviewdfx/faultloggerd/interfaces/innerkits/dump_catcher:libdfx_dumpcatcher" ]
 
   if (skia_use_gl) {
     public_defines += [ "SK_GL" ]

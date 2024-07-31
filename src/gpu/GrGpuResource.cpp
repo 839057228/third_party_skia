@@ -53,9 +53,7 @@ GrGpuResource::~GrGpuResource() {
 
 void GrGpuResource::release() {
     SkASSERT(fGpu);
-#ifndef SKIA_SUBTREE_PARALLEL
     std::lock_guard<std::mutex> lock(mutex_);
-#endif
     if (!fGpu) {
         SkDebugf("OHOS GrGpuResource::release(), fGpu == nullptr");
         return;
