@@ -226,6 +226,7 @@ public:
     void positionShapedTextIntoLine(SkScalar maxWidth);
     void breakShapedTextIntoLines(SkScalar maxWidth);
 
+    bool isTextContaiansTab(SkString& text);
     void updateTextAlign(TextAlign textAlign) override;
     void updateFontSize(size_t from, size_t to, SkScalar fontSize) override;
     void updateForegroundPaint(size_t from, size_t to, SkPaint paint) override;

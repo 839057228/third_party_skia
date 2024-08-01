@@ -460,6 +460,18 @@ void ParagraphImpl::prepareForMiddleEllipsis(SkScalar rawWidth)
     }
 }
 
+bool ParagraphImpl::isTextContaiansTab(SkString& text)
+{
+    // SkDebugf("yqf::isTextContaiansTab text = %s", text.c_str());
+    for(const auto& elem: convertUtf8ToUnicode(text)) {
+        if (elem == '\t') {
+            SkDebugf("yqf:: isTextContaiansTab return true ggb");
+            return true;
+        }
+    }
+    return false;
+}
+
 void ParagraphImpl::layout(SkScalar rawWidth) {
     fLineNumber = 1;
     allTextWidth = 0;
@@ -544,6 +556,11 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
             }
         }
         fState = kShaped;
+    }
+
+    SkDebugf("yqf::ParagraphImpl::layout(tab location = %f) ,align = %u ", this->paragraphStyle().getTextTab().location_, this->paragraphStyle().getTextTab().alignment_);
+    if(isTextContaiansTab(fText)) {
+        SkDebugf("yqf::ParagraphImpl::layout(tab location = %f) ,align = %u ", fParagraphStyle.getTextTab().location_, fParagraphStyle.getTextTab().alignment_);
     }
 
     if (fState == kShaped) {
@@ -665,7 +682,7 @@ bool ParagraphImpl::computeCodeUnitProperties() {
     // (and also substitute \t with a space while we are at it)
     if (!fUnicode->computeCodeUnitFlags(&fText[0],
                                         fText.size(),
-                                        this->paragraphStyle().getReplaceTabCharacters(),
+                                        false,
                                         &fCodeUnitProperties)) {
         return false;
     }
