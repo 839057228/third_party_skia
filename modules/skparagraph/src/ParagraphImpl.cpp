@@ -100,6 +100,7 @@ Paragraph::Paragraph(ParagraphStyle style, sk_sp<FontCollection> fonts)
             , fMaxIntrinsicWidth(0)
             , fMinIntrinsicWidth(0)
             , fLongestLine(0)
+            , fLongestLineWithIndent(0)
             , fExceededMaxLines(0)
 { }
 
@@ -642,6 +643,7 @@ void ParagraphImpl::resetContext() {
     fMaxIntrinsicWidth = 0;
     fMinIntrinsicWidth = 0;
     fLongestLine = 0;
+    fLongestLineWithIndent = 0;
     fMaxWidthWithTrailingSpaces = 0;
     fExceededMaxLines = false;
 }
