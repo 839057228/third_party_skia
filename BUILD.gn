@@ -1832,6 +1832,7 @@ if (use_oh_skia) {
         ldflags += [
           "-Wl,-mllvm,-vectorization-bonus-factor=4",
           "-Wl,-mllvm,-vectorizer-min-trip-count=4",
+          "-Wl,-mllvm,-force-sched-model=${graphic_2d_feature_sched_model}",
         ]
       }
     }
