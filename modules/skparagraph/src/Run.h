@@ -149,6 +149,7 @@ public:
     SkScalar addSpacesEvenly(SkScalar space, Cluster* cluster);
     SkScalar addSpacesEvenly(SkScalar space);
     void shift(const Cluster* cluster, SkScalar offset);
+    void addOffset(const Cluster* cluster, SkScalar offset);
 
     SkScalar calculateHeight(LineMetricStyle ascentStyle, LineMetricStyle descentStyle) const {
         auto ascent = ascentStyle == LineMetricStyle::Typographic ? this->ascent()
@@ -385,6 +386,7 @@ public:
     bool isCJK() const { return fIsCJK; }
     bool isCopyright() const { return fIsCopyright; }
     bool isWestern() const { return fIsWestern; }
+    bool isTabulation() const { return fIsTabulation; }
 
     bool isSoftBreak() const;
     bool isGraphemeBreak() const;
@@ -449,6 +451,7 @@ private:
     bool fIsCJK;
     bool fIsCopyright;
     bool fIsWestern;
+    bool fIsTabulation;
 };
 
 class InternalLineMetrics {

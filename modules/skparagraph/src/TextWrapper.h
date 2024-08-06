@@ -11,6 +11,7 @@ namespace skia {
 namespace textlayout {
 
 class ParagraphImpl;
+class TextTab;
 
 class TextWrapper {
     class ClusterPos {
@@ -193,6 +194,8 @@ public:
     bool exceededMaxLines() const { return fExceededMaxLines; }
 
 private:
+    friend TextTab;
+
     TextStretch fWords;
     TextStretch fClusters;
     TextStretch fClip;
@@ -203,6 +206,7 @@ private:
 
     bool fHardLineBreak;
     bool fExceededMaxLines;
+    bool fBreakByTab;
 
     SkScalar fHeight;
     SkScalar fMinIntrinsicWidth;
