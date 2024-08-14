@@ -404,12 +404,12 @@ public:
             SkUnichar unichar = SkUTF::NextUTF8(&current, end);
             if (unichar < 0) unichar = 0xFFFD;
             auto after = current - utf8;
-            if (replaceTabs && SkUnicode_icu::isTabulation(unichar)) {
-                results->at(before) |= SkUnicode::kTabulation;
-                if (replaceTabs) {
-                    unichar = ' ';
-                    utf8[before] = ' ';
+            if (SkUnicode_icu::isTabulation(unichar)) {
+                if (!replaceTabs) {
+                    results->at(before) |= SkUnicode::kTabulation;
                 }
+                unichar = ' ';
+                utf8[before] = ' ';
             }
             for (auto i = before; i < after; ++i) {
                 if (SkUnicode_icu::isSpace(unichar)) {
@@ -439,12 +439,12 @@ public:
         this->forEachCodepoint((char16_t*)&utf16[0], utf16Units,
            [results, replaceTabs, &utf16](SkUnichar unichar, int32_t start, int32_t end) {
                 for (auto i = start; i < end; ++i) {
-                    if (replaceTabs && SkUnicode_icu::isTabulation(unichar)) {
-                        results->at(i) |= SkUnicode::kTabulation;
-                    if (replaceTabs) {
-                            unichar = ' ';
-                            utf16[start] = ' ';
+                    if (SkUnicode_icu::isTabulation(unichar)) {
+                        if (!replaceTabs) {
+                            results->at(i) |= SkUnicode::kTabulation;
                         }
+                        unichar = ' ';
+                        utf16[start] = ' ';
                     }
                     if (SkUnicode_icu::isSpace(unichar)) {
                         results->at(i) |= SkUnicode::kPartOfIntraWordBreak;

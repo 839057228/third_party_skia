@@ -464,6 +464,9 @@ void ParagraphImpl::prepareForMiddleEllipsis(SkScalar rawWidth)
 }
 
 void ParagraphImpl::layout(SkScalar rawWidth) {
+
+    SkDebugf("ZYDBG_SK: ParagraphImpl::layout, fText = %s", fText.c_str());
+
     fLineNumber = 1;
     allTextWidth = 0;
     fLayoutRawWidth = rawWidth;
@@ -554,6 +557,8 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
         this->resolveStrut();
         this->computeEmptyMetrics();
         this->fLines.reset();
+
+        SkDebugf("ZYDBG_SK: ParagraphImpl::layout, fHasLineBreaks = %u, fHasWhitespacesInside = %u", fHasLineBreaks, fHasWhitespacesInside);
 
         // fast path
         if (!fHasLineBreaks &&
@@ -823,6 +828,11 @@ Cluster::Cluster(ParagraphImpl* owner,
     fIsIntraWordBreak = intraWordBreakLen == fTextRange.width();
     fIsHardBreak = fOwner->codeUnitHasProperty(fTextRange.end,
                                                SkUnicode::CodeUnitFlags::kHardLineBreakBefore);
+    fIsTabulation = fOwner->codeUnitHasProperty(fTextRange.start,
+                                                SkUnicode::CodeUnitFlags::kTabulation);
+    SkDebugf("ZYDBG_SK: Cluster::Cluster, start = %zu, end = %zu, fIsTabulation = %d", 
+        start, end, fIsTabulation);
+
     auto unicodeStart = fOwner->getUnicodeIndex(fTextRange.start);
     auto unicodeEnd = fOwner->getUnicodeIndex(fTextRange.end);
     SkUnichar unicode = 0;
@@ -979,6 +989,8 @@ void ParagraphImpl::buildClusterTable() {
     }
     fClusters.reserve_back(fClusters.size() + cluster_count);
 
+    SkDebugf("ZYDBG_SK: buildClusterTable, cluster_count = %d, fText = %s", cluster_count, fText.c_str());
+
     // Walk through all the run in the direction of input text
     for (auto& run : fRuns) {
         auto runIndex = run.index();
@@ -1008,6 +1020,9 @@ void ParagraphImpl::buildClusterTable() {
 
                 middleEllipsisAddText(charStart, charEnd, allTextWidth, width, run.leftToRight());
                 SkSpan<const char> text(fText.c_str() + charStart, charEnd - charStart);
+
+                SkDebugf("ZYDBG_SK: buildClusterTable, current char = %d, text = %d ", *(fText.c_str() + charStart), text[0]);
+
                 fClusters.emplace_back(this, runIndex, glyphStart, glyphEnd, text, width, height);
                 fCodeUnitProperties[charStart] |= SkUnicode::CodeUnitFlags::kGlyphClusterStart;
             });
@@ -1058,6 +1073,8 @@ SkScalar ParagraphImpl::detectIndents(size_t index)
 
 #ifdef OHOS_SUPPORT
 void ParagraphImpl::positionShapedTextIntoLine(SkScalar maxWidth) {
+    SkDebugf("ZYDBG_SK: ParagraphImpl::positionShapedTextIntoLine");
+
     resetAutoSpacing();
     // This is a short version of a line breaking when we know that:
     // 1. We have only one line of text
