@@ -10,10 +10,23 @@ declare_args() {
 import("//build/ohos_var.gni")
 import("../third_party.gni")
 
+cflags = []
+
 config("libjpeg-turbo-inline") {
-  cflags = [
+  cflags += [
     "-mllvm",
     "-inline-threshold=325",
+  ]
+}
+
+config("vectorize-bonus-config") {
+  cflags += [
+    "-mllvm",
+    "-vectorizer-min-trip-count=4",
+  ]
+  cflags += [
+    "-mllvm",
+    "-vectorization-bonus-factor=4",
   ]
 }
 
@@ -26,6 +39,10 @@ if (skia_use_system_libjpeg_turbo) {
     if (is_ohos && is_clang && (target_cpu == "arm" || target_cpu == "arm64") &&
         enhanced_opt) {
       configs = [ ":libjpeg-turbo-inline" ]
+
+      if (enable_enhanced_opt) {
+        configs += [ ":vectorize-bonus-config" ]
+      }
     }
     public_include_dirs = [
       ".",
