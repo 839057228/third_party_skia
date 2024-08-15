@@ -19,13 +19,25 @@ constexpr SkScalar PARAM_TWO = 2.0;
 // 1px font size "HarmonyOS Sans" metrics
 constexpr SkScalar DEFAULT_TOP = -1.056;
 constexpr SkScalar DEFAULT_BOTTOM = 0.271;
-constexpr SkScalar DEFAULT_TOP_BOTTOM_HEIGHT = DEFAULT_BOTTOM - DEFAULT_TOP;
-// unordered_map<familyName, scale>: compress <familyName> font height.
-// target height = (DEFAULT_BOTTOM - DEFAULT_TOP) * font size * scale.
-const std::unordered_map<std::string, SkScalar> TARGET_COMPRESSION_FAMILY = {
-    {"Noto Serif Tibetan", 1.3},
-    {"Noto Sans CJK JP", 1.0},
-    {"Noto Sans Tibetan", 1.3},
+// unordered_map<familyName, std::pair<topScale, bottomScale>>: compress <familyName> font height.
+// target top = DEFAULT_TOP * font size * topScale.
+// target bottom = DEFAULT_BOTTOM * font size * bottomScale.
+const std::unordered_map<std::string, std::pair<SkScalar, SkScalar>> TARGET_COMPRESSION_FAMILY = {
+    {"Noto Serif Tibetan", std::make_pair(1.15, 3.2)},
+    {"Noto Sans CJK JP", std::make_pair(1, 1)},
+    {"Noto Sans Tibetan", std::make_pair(1.15, 3.2)},
+};
+
+// the font padding does not take effect for these font families.
+const std::unordered_set<std::string> TEMPORARY_FONT_PADDING_NOT_EFFECT_FAMILY = {
+    "Harmony Clock_01",
+    "Harmony Clock_02",
+    "Harmony Clock_03",
+    "Harmony Clock_04",
+    "Harmony Clock_05",
+    "Harmony Clock_06",
+    "Harmony Clock_07",
+    "Harmony Clock_08",
 };
 
 #ifdef USE_SKIA_TXT
@@ -35,19 +47,23 @@ void metricsIncludeFontPadding(RSFontMetrics* metrics, const RSFont& font)
         return;
     }
     auto typeface = font.GetTypeface();
-    if (typeface) {
-        auto curFamilyName = typeface->GetFamilyName();
-        auto iter = TARGET_COMPRESSION_FAMILY.find(curFamilyName);
-        if (iter != TARGET_COMPRESSION_FAMILY.end()) {
-            auto scale = font.GetSize() * iter->second;
-            metrics->fTop = DEFAULT_TOP * font.GetSize();
-            metrics->fBottom = DEFAULT_TOP_BOTTOM_HEIGHT * scale + metrics->fTop;
-        }
+    if (typeface == nullptr) {
+        return;
     }
-    // use top and bottom as ascent and descent.
-    // calculate height with top and bottom.(includeFontPadding)
-    metrics->fAscent = metrics->fTop;
-    metrics->fDescent = metrics->fBottom;
+    auto curFamilyName = typeface->GetFamilyName();
+    auto iter = TARGET_COMPRESSION_FAMILY.find(curFamilyName);
+    if (iter != TARGET_COMPRESSION_FAMILY.end()) {
+        metrics->fTop = DEFAULT_TOP * font.GetSize() * iter->second.first;
+        metrics->fBottom = DEFAULT_BOTTOM * font.GetSize() * iter->second.second;
+    }
+
+    auto setIter = TEMPORARY_FONT_PADDING_NOT_EFFECT_FAMILY.find(curFamilyName);
+    if (setIter == TEMPORARY_FONT_PADDING_NOT_EFFECT_FAMILY.end()) {
+        // use top and bottom as ascent and descent.
+        // calculate height with top and bottom.(includeFontPadding)
+        metrics->fAscent = metrics->fTop;
+        metrics->fDescent = metrics->fBottom;
+    }
 }
 #else
 void metricsIncludeFontPadding(SkFontMetrics* metrics, const SkFont& font)
@@ -56,21 +72,25 @@ void metricsIncludeFontPadding(SkFontMetrics* metrics, const SkFont& font)
         return;
     }
     auto typeface = font.refTypeface();
-    if (typeface) {
-        SkString familyName;
-        typeface->getFamilyName(&familyName);
-        std::string curFamilyName(familyName.c_str(), familyName.size());
-        auto iter = TARGET_COMPRESSION_FAMILY.find(curFamilyName);
-        if (iter != TARGET_COMPRESSION_FAMILY.end()) {
-            auto scale = font.getSize() * iter->second;
-            metrics->fTop = DEFAULT_TOP * font.getSize();
-            metrics->fBottom = DEFAULT_TOP_BOTTOM_HEIGHT * scale + metrics->fTop;
-        }
+    if (typeface == nullptr) {
+        return;
     }
-    // use top and bottom as ascent and descent.
-    // calculate height with top and bottom.(includeFontPadding)
-    metrics->fAscent = metrics->fTop;
-    metrics->fDescent = metrics->fBottom;
+    SkString familyName;
+    typeface->getFamilyName(&familyName);
+    std::string curFamilyName(familyName.c_str(), familyName.size());
+    auto iter = TARGET_COMPRESSION_FAMILY.find(curFamilyName);
+    if (iter != TARGET_COMPRESSION_FAMILY.end()) {
+        metrics->fTop = DEFAULT_TOP * font.getSize() * iter->second.first;
+        metrics->fBottom = DEFAULT_BOTTOM * font.getSize() * iter->second.second;
+    }
+
+    auto setIter = TEMPORARY_FONT_PADDING_NOT_EFFECT_FAMILY.find(curFamilyName);
+    if (setIter == TEMPORARY_FONT_PADDING_NOT_EFFECT_FAMILY.end()) {
+        // use top and bottom as ascent and descent.
+        // calculate height with top and bottom.(includeFontPadding)
+        metrics->fAscent = metrics->fTop;
+        metrics->fDescent = metrics->fBottom;
+    }
 }
 #endif
 #endif
