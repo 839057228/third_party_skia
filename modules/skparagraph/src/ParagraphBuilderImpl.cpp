@@ -8,6 +8,7 @@
 #include "modules/skparagraph/include/TextStyle.h"
 #include "modules/skparagraph/src/ParagraphBuilderImpl.h"
 #include "modules/skparagraph/src/ParagraphImpl.h"
+#include "modules/skparagraph/src/ParagraphLineFetcherImpl.h"
 
 #include <algorithm>
 #include <utility>
@@ -197,6 +198,11 @@ std::unique_ptr<Paragraph> ParagraphBuilderImpl::Build() {
     SkASSERT(fUnicode);
     return std::make_unique<ParagraphImpl>(
             fUtf8, fParagraphStyle, fStyledBlocks, fPlaceholders, fFontCollection, fUnicode);
+}
+
+std::unique_ptr<ParagraphLineFetcher> ParagraphBuilderImpl::buildLineFetcher() {
+    fParagraphStyle.setMaxLines(1);
+    return std::make_unique<ParagraphLineFetcherImpl>(Build());
 }
 
 SkSpan<char> ParagraphBuilderImpl::getText() {

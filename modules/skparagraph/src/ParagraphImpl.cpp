@@ -2065,6 +2065,73 @@ std::vector<std::unique_ptr<TextLineBase>> ParagraphImpl::GetTextLines() {
     return textLineBases;
 }
 
+size_t ParagraphImpl::prefixByteCountUntilChar(size_t index) {
+    convertUtf8ToUnicode(fText);
+    if (fUnicodeIndexForUTF8Index.empty()) {
+        return std::numeric_limits<size_t>::max();
+    }
+    auto it = std::lower_bound(fUnicodeIndexForUTF8Index.begin(), fUnicodeIndexForUTF8Index.end(), index);
+    if (it != fUnicodeIndexForUTF8Index.end() && *it == index) {
+        return std::distance(fUnicodeIndexForUTF8Index.begin(), it);
+    } else {
+        return std::numeric_limits<size_t>::max();
+    }
+}
+
+std::unique_ptr<Paragraph> ParagraphImpl::createCroppedCopy(size_t startIndex, size_t count) {
+    std::unique_ptr<ParagraphImpl> paragraph = std::make_unique<ParagraphImpl>();
+    paragraph->fText = this->fText;
+    paragraph->fTextStyles = this->fTextStyles;
+    paragraph->fPlaceholders = this->fPlaceholders;
+    paragraph->fParagraphStyle = this->fParagraphStyle;
+    paragraph->fFontCollection = this->fFontCollection;
+    paragraph->fUnicode = this->fUnicode;
+
+    paragraph->fState = kUnknown;
+    paragraph->fUnresolvedGlyphs = 0;
+    paragraph->fPicture = nullptr;
+    paragraph->fStrutMetrics = false;
+    paragraph->fOldWidth = 0;
+    paragraph->fOldHeight = 0;
+    paragraph->fHasLineBreaks = false;
+    paragraph->fHasWhitespacesInside = false;
+    paragraph->fTrailingSpaces = 0;
+
+    // change range
+    auto validStart = prefixByteCountUntilChar(startIndex);
+    if (validStart == std::numeric_limits<size_t>::max()) {
+        return nullptr;
+    }
+    TextRange firstDeleteRange(0, validStart);
+    paragraph->fText.remove(0, validStart);
+    paragraph->resetTextStyleRange(firstDeleteRange);
+    paragraph->resetPlaceholderRange(firstDeleteRange);
+
+    if (count != std::numeric_limits<size_t>::max()) {
+        auto invalidStart = paragraph->prefixByteCountUntilChar(count);
+        if (invalidStart == std::numeric_limits<size_t>::max()) {
+            return nullptr;
+        }
+        auto invalidEnd = paragraph->fText.size();
+        TextRange secodeDeleteRange(invalidStart, invalidEnd);
+        paragraph->fText.remove(invalidStart, invalidEnd - invalidStart);
+        paragraph->resetTextStyleRange(secodeDeleteRange);
+        paragraph->resetPlaceholderRange(secodeDeleteRange);
+    }
+    return paragraph;
+}
+
+size_t ParagraphImpl::getUnicodeIndex(TextIndex index) const {
+    if (index >= fUnicodeIndexForUTF8Index.size()) {
+        return fUnicodeIndexForUTF8Index.empty() ? 0 : fUnicodeIndexForUTF8Index.back() + 1;
+    }
+    return fUnicodeIndexForUTF8Index[index];
+}
+
+void ParagraphImpl::initUnicodeText() {
+    this->fUnicodeText = convertUtf8ToUnicode(fText);
+}
+
 std::unique_ptr<Paragraph> ParagraphImpl::CloneSelf()
 {
     std::unique_ptr<ParagraphImpl> paragraph = std::make_unique<ParagraphImpl>();
