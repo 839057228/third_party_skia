@@ -84,8 +84,11 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
     SkDebugf("ZYDBG_SK: TextWrapper::lookAhead, maxWidth = %f, endOfClusters = [%zu, %zu], wordBreakType = %d", 
         maxWidth, endOfClusters->textRange().start, endOfClusters->textRange().end, wordBreakType);
 
-    TextTab textTab;
-    textTab.init(maxWidth, endOfClusters);
+    TextTab textTab(endOfClusters->getOwner()->paragraphStyle().getTextTab());
+    SkDebugf("yqf::TextWrapper::lookAhead textTab.fTabPosition = %f, textTab.fTabAlignMode = %u ", textTab.getTabPosition(), textTab.getTabAlignMode());
+    if (textTab.getTabPosition() > 0) {
+        textTab.init(maxWidth, endOfClusters);
+    }
 
     reset();
     fEndLine.metrics().clean();

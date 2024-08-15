@@ -71,6 +71,22 @@ public:
         return fTabShift - fTabWidth;
     }
 
+    TextTab(TextAlign alignment, SkScalar location)
+        : fTabAlignMode(alignment), fTabPosition(location) {}
+
+    explicit TextTab(const TextTabs& other)
+        : fTabAlignMode(other.alignment_), fTabPosition(other.location_) {}
+
+    SkScalar getTabPosition()
+    {
+        return fTabPosition;
+    }
+
+    TextAlign getTabAlignMode()
+    {
+        return fTabAlignMode;
+    }
+
 private:
     TextAlign fTabAlignMode = TextAlign::kCenter;
     SkScalar fTabPosition = 200.0;
