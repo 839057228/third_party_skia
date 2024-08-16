@@ -385,9 +385,9 @@ std::shared_ptr<RSTypeface> FontCollection::CloneTypeface(std::shared_ptr<RSType
     const std::optional<FontArguments>& fontArgs)
 {
 #ifndef USE_SKIA_TXT
-    if (!typeface || !fontArgs || typeface->isCustomTypeface()) {
+    if (!typeface || !fontArgs) {
 #else
-    if (!typeface || !fontArgs || typeface->IsCustomTypeface()) {
+    if (!typeface || !fontArgs) {
 #endif
         return typeface;
     }
