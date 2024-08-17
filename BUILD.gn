@@ -1519,6 +1519,10 @@ optional("typeface_freetype") {
     "src/ports/SkFontHost_FreeType_common.cpp",
     "src/ports/SkFontHost_FreeType_common.h",
   ]
+
+  if (use_ohos_support) {
+    public_defines = [ "OHOS_SUPPORT" ]
+  }
 }
 
 optional("webp_decode") {
