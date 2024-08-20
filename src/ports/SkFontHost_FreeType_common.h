@@ -84,6 +84,8 @@ public:
         bool scanFont(SkStreamAsset* stream, int ttcIndex,
                       SkString* name, SkFontStyle* style, bool* isFixedPitch,
                       AxisDefinitions* axes) const;
+        bool GetTypefaceFullname(SkStreamAsset *stream, int ttcIndex, std::string &fullname) const;
+
         static void computeAxisValues(
             AxisDefinitions axisDefinitions,
             const SkFontArguments::VariationPosition position,
