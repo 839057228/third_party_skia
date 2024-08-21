@@ -2057,6 +2057,36 @@ public:
         this->drawPatch(cubics, colors, texCoords, SkBlendMode::kModulate, paint);
     }
 
+    /** Draws two Coons patch: two patches are aligned top to bottom, the interpolation of seven cubics
+        with shared corners, associating a texture SkPoint, with each corner.
+             -----
+            |     |
+        eg.  -----
+            |     |
+             -----
+        Coons patch uses clip and SkMatrix, paint SkShader, SkColorFilter,
+        alpha, SkImageFilter, and SkBlendMode. If SkShader is provided it is treated
+        as Coons patch texture; SkBlendMode mode combines color colors and SkShader if
+        both are provided.
+
+        SkPoint array cubics specifies six of the seven SkPath cubic starting at the top-left corner,
+        in clockwise order, sharing every fourth point. The last SkPath cubic ends at the
+        first point. Two patches share one cubics.
+
+        If paint contains SkShader, SkPoint array texCoords maps SkShader as texture to
+        corners in top-left, top-right, bottom-right, bottom-left order.
+
+        SkMaskFilter and SkPathEffect on paint are ignored.
+
+        @param cubicsUp    SkPath cubic array, sharing common points, express the upper patch
+        @param cubicsDown  SkPath cubic array, sharing common points, express the lower patch
+        @param texCoords   SkPoint array of texture coordinates, mapping SkShader to corners
+        @param mode        SkBlendMode for SkShader if paint has one
+        @param paint       SkShader, SkBlendMode, used to draw
+    */
+    void drawDoublePatches(const SkPoint cubicsUp[12], const SkPoint cubicsDown[12],
+                           const SkPoint texCoords[4], SkBlendMode mode, const SkPaint& paint);
+
     /** Draws a set of sprites from atlas, using clip, SkMatrix, and optional SkPaint paint.
         paint uses anti-alias, alpha, SkColorFilter, SkImageFilter, and SkBlendMode
         to draw, if present. For each entry in the array, SkRect tex locates sprite in
@@ -2292,6 +2322,8 @@ protected:
 
     virtual void onDrawPatch(const SkPoint cubics[12], const SkColor colors[4],
                            const SkPoint texCoords[4], SkBlendMode mode, const SkPaint& paint);
+    virtual void onDrawDoublePatches(const SkPoint cubicsUp[12], const SkPoint cubicsDown[12],
+                                   const SkPoint texCoords[4], SkBlendMode mode, const SkPaint& paint);
     virtual void onDrawPoints(PointMode mode, size_t count, const SkPoint pts[],
                               const SkPaint& paint);
 

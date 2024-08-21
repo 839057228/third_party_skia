@@ -2463,6 +2463,41 @@ void SkCanvas::onDrawPatch(const SkPoint cubics[12], const SkColor colors[4],
     }
 }
 
+void SkCanvas::drawDoublePatches(const SkPoint cubicsUp[12], const SkPoint cubicsDown[12],
+                     const SkPoint texCoords[4], SkBlendMode bmode, const SkPaint& paint) {
+    TRACE_EVENT0("skia", TRACE_FUNC);
+    if (nullptr == cubicsUp || nullptr == cubicsDown) {
+        return;
+    }
+
+    this->onDrawDoublePatches(cubicsUp, cubicsDown, texCoords, bmode, paint);
+}
+
+void SkCanvas::onDrawDoublePatches(const SkPoint cubicsUp[12], const SkPoint cubicsDown[12],
+                                   const SkPoint texCoords[4], SkBlendMode bmode, const SkPaint& paint) {
+    // onDrawDoublePatch has the same behavior restrictions as drawVertices
+    SkPaint simplePaint = clean_paint_for_drawVertices(paint);
+
+    const size_t cubicsPointCount = 12;
+    SkPoint cubics[cubicsPointCount * 2];
+    for (size_t i = 0; i < cubicsPointCount; i++) {
+        cubics[i] = cubicsUp[i];
+        cubics[i + cubicsPointCount] = cubicsDown[i];
+    }
+    // Since a patch is always within the convex hull of the control points, we discard it when its
+    // bounding rectangle is completely outside the current clip.
+    SkRect bounds;
+    bounds.setBounds(cubics, SkPatchUtils::kNumCtrlPts);
+    if (this->internalQuickReject(bounds, simplePaint)) {
+        return;
+    }
+
+    auto layer = this->aboutToDraw(this, simplePaint, &bounds);
+    if (layer) {
+        this->topDevice()->drawDoublePatches(cubicsUp, cubicsDown, texCoords, bmode, layer->paint());
+    }
+}
+
 void SkCanvas::drawDrawable(SkDrawable* dr, SkScalar x, SkScalar y) {
 #ifndef SK_BUILD_FOR_ANDROID_FRAMEWORK
     TRACE_EVENT0("skia", TRACE_FUNC);
