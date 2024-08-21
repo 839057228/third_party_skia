@@ -457,6 +457,7 @@ void TextLine::ensureTextBlobCachePopulated() {
 
 void TextLine::format(TextAlign align, SkScalar maxWidth, EllipsisModal ellipsisModal) {
     SkScalar delta = maxWidth - this->widthWithEllipsisSpaces();
+    SkDebugf("yqf::skia::TextLine::format align = %u  maxWidth = %f", align, maxWidth);
     if (delta <= 0) {
         return;
     }
@@ -867,7 +868,7 @@ void TextLine::justify(SkScalar maxWidth) {
 }
 
 void TextLine::shiftCluster(const Cluster* cluster, SkScalar shift, SkScalar prevShift) {
-
+    SkDebugf("yqf::skia::TextLine::shiftCluster shift = %f  , prevShift = %f ", shift, prevShift);
     auto& run = cluster->run();
     auto start = cluster->startPos();
     auto end = cluster->endPos();

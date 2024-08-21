@@ -450,6 +450,16 @@ bool ParagraphImpl::shapeForMiddleEllipsis(SkScalar rawWidth)
     return middleEllipsisDeal();
 }
 
+bool ParagraphImpl::isTextContaiansTab(SkString& text)
+{
+    for(const auto& elem: convertUtf8ToUnicode(text)) {
+        if (elem == '\t') {
+            return true;
+        }
+    }
+    return false;
+}
+
 void ParagraphImpl::prepareForMiddleEllipsis(SkScalar rawWidth)
 {
     if (fParagraphStyle.getMaxLines() != 1 || fParagraphStyle.getEllipsisMod() != EllipsisModal::MIDDLE ||
@@ -549,6 +559,17 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
             }
         }
         fState = kShaped;
+    }
+
+    if(isTextContaiansTab(fText)) {
+        SkDebugf("yqf::skia::ParagraphImpl::layout fRuns size  is %u fClusters size is %u ", fRuns.size(), fClusters.size());
+        auto& run = fRuns[0];
+        SkScalar shift = -150;
+        run.shift(&this->cluster(0), shift);   //偏移
+        for(auto i = 0; i < fText.size(); i++) {
+            SkDebugf("yqf::skia::ParagraphImpl::layout fText[i] = %c, i = %u ", fText[i], i);
+        }
+        SkDebugf("yqf::skia::ParagraphImpl::layout this->cluster(0) rang start =  %u , end = %u ,fText[6] = %c",this->cluster(6).textRange().start, this->cluster(0).textRange().end, fText[0]);
     }
 
     if (fState == kShaped) {
@@ -1258,6 +1279,7 @@ void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
 
 void ParagraphImpl::formatLines(SkScalar maxWidth) {
     auto effectiveAlign = fParagraphStyle.effective_align();
+    SkDebugf("yqf::skia::ParagraphImpl::formatLines effectiveAlign = %u", effectiveAlign);
     const bool isLeftAligned = effectiveAlign == TextAlign::kLeft
         || (effectiveAlign == TextAlign::kJustify && fParagraphStyle.getTextDirection() == TextDirection::kLtr);
 

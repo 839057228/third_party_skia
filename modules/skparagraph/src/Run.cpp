@@ -466,7 +466,7 @@ void Run::shift(const Cluster* cluster, SkScalar offset) {
     if (offset == 0) {
         return;
     }
-
+    SkDebugf("yqf::Run::shift offset = %f startPos = %u endPos = %u  size = %u ", offset, cluster->startPos(), cluster->endPos(), this->size());
     for (size_t i = cluster->startPos(); i < cluster->endPos(); ++i) {
         fPositions[i].fX += offset;
     }
