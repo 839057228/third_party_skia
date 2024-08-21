@@ -1510,6 +1510,10 @@ ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
                                   Feature const * const features, size_t const featuresSize) const
 {
     size_t utf8runLength = utf8End - utf8Start;
+    {
+        SkDebugf("[clp-ark] ShaperHarfBuzz::shape 000, utf8 = %s utf8Bytes = %zu utf8runLength = %zu ",
+            utf8,  utf8Bytes, utf8runLength);
+    }
     ShapedRun run(RunHandler::Range(utf8Start - utf8, utf8runLength),
                   font.currentFont(), bidi.currentLevel(), nullptr, 0);
 
@@ -1522,7 +1526,12 @@ ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
     // Currently BOT forces a dotted circle when first codepoint is a mark; EOT has no effect.
     // Avoid adding dotted circle, re-evaluate if BOT/EOT change. See https://skbug.com/9618.
     // hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_BOT | HB_BUFFER_FLAG_EOT);
-
+    {
+        size_t rangeStart = utf8Start - utf8;
+        std::string tmpText(utf8 + rangeStart, utf8runLength);
+        SkDebugf("[clp-ark] ShaperHarfBuzz::shape 100 tmpText = %s, rangeStart = %zu, utf8 = %s utf8Bytes = %zu utf8runLength = %zu",
+            tmpText.c_str(), rangeStart, utf8,  utf8Bytes, utf8runLength);
+    }
     // Add precontext.
     hb_buffer_add_utf8(buffer, utf8, utf8Start - utf8, utf8Start - utf8, 0);
 
@@ -1566,9 +1575,24 @@ ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
         HBFont* typefaceFontCached = cache.find(dataId);
         if (!typefaceFontCached) {
 #ifndef USE_SKIA_TXT
+            {
+                if (font.currentFont().getTypeface())
+                {
+                    SkString skName;
+                    font.currentFont().getTypeface()->getFamilyName(&skName);
+
+                    SkDebugf("[clp-ark] ShaperHarfBuzz::shape 200, getTypeface() = %p skName = %s, utf8 = %s utf8Bytes = %zu utf8runLength = %zu ",
+                        font.currentFont().getTypeface(), skName.c_str(), utf8,  utf8Bytes, utf8runLength);
+                }
+            }
             HBFont typefaceFont(create_typeface_hb_font(*font.currentFont().getTypeface()));
 #else
             HBFont typefaceFont(create_typeface_hb_font(*const_cast<RSFont&>(font.currentFont()).GetTypeface()));
+            {
+                RSTypeface& typeface = *const_cast<RSFont&>(font.currentFont()).GetTypeface();
+                    SkDebugf("[clp-ark] ShaperHarfBuzz::shape 210, skName = %s, utf8 = %s utf8Bytes = %zu utf8runLength = %zu",
+                         typeface.GetFamilyName().c_str(), utf8,  utf8Bytes, utf8runLength);
+            }
 #endif
             typefaceFontCached = cache.insert(dataId, std::move(typefaceFont));
         }

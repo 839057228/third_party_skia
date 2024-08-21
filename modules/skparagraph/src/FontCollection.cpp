@@ -84,6 +84,15 @@ void FontCollection::setTestFontManager(std::shared_ptr<RSFontMgr> font_manager)
 }
 
 #ifndef USE_SKIA_TXT
+void FontCollection::setInstallFontManager(sk_sp<SkFontMgr> font_manager) {
+#else
+void FontCollection::setInstallFontManager(std::shared_ptr<RSFontMgr> font_manager)
+{
+#endif
+    fInstallFontManager = font_manager;
+}
+
+#ifndef USE_SKIA_TXT
 void FontCollection::setDefaultFontManager(sk_sp<SkFontMgr> fontManager,
                                            const char defaultFamilyName[]) {
 #else
@@ -129,6 +138,9 @@ std::vector<std::shared_ptr<RSFontMgr>> FontCollection::getFontManagerOrder() co
     }
     if (fTestFontManager) {
         order.push_back(fTestFontManager);
+    }
+    if (fInstallFontManager) {
+        order.push_back(fInstallFontManager);
     }
     if (fDefaultFontManager && fEnableFontFallback) {
         order.push_back(fDefaultFontManager);

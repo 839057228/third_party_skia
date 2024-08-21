@@ -87,7 +87,11 @@ config("skia_public") {
       "SKIA_OHOS_FOR_OHOS_TRACE",
       "SKIA_OHOS_FOR_OHOS_LOG",
       "SKIA_OHOS_SHADER_REDUCE",
+      "OHOS_SUPPORT",
     ]
+  }
+  if (build_ohos_sdk) {
+    defines += [ "OHOS_SUPPORT" ]
   }
   cflags_objcc = []
   if (is_skia_dev_build) {
@@ -1512,7 +1516,7 @@ optional("typeface_freetype") {
   } else {
     enabled = skia_use_freetype
   }
-
+  public_defines = [ "OHOS_SUPPORT" ]
   deps = [ "${skia_third_party_dir}/freetype2" ]
   sources = [
     "src/ports/SkFontHost_FreeType.cpp",

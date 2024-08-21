@@ -52,8 +52,10 @@
 #include <freetype/tttables.h>
 #include <freetype/t1tables.h>
 #include <freetype/ftfntfmt.h>
+#ifdef OHOS_SUPPORT
 #include <freetype/ftsnames.h>
 #include <freetype/ttnameid.h>
+#endif
 
 // SK_FREETYPE_MINIMUM_RUNTIME_VERSION 0x<major><minor><patch><flags>
 // Flag SK_FREETYPE_DLOPEN: also try dlopen to get newer features.
@@ -1931,7 +1933,8 @@ bool SkTypeface_FreeType::Scanner::scanFont(
 /**
  *  Gets fullname from stream, true means success
  */
-bool SkTypeface_FreeType::Scanner::GetTypefaceFullname(SkStreamAsset *stream,
+#ifdef OHOS_SUPPORT
+bool SkTypeface_FreeType::Scanner::GetTypefaceFullname(SkStreamAsset* stream,
     int ttcIndex, std::string &fullname) const {
     if (stream == nullptr) {
         return false;
@@ -1958,6 +1961,7 @@ bool SkTypeface_FreeType::Scanner::GetTypefaceFullname(SkStreamAsset *stream,
     }
     return false;
 }
+#endif
 
 bool SkTypeface_FreeType::Scanner::GetAxes(FT_Face face, AxisDefinitions* axes) {
     SkASSERT(face && axes);

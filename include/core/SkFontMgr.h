@@ -17,6 +17,7 @@
 #include <string>
 #endif
 
+#ifdef OHOS_SUPPORT
 #include <vector>
 enum FontCheckCode {
     SUCCESSED              = 0,  // no error
@@ -27,6 +28,7 @@ enum FontCheckCode {
     ERROR_GET_SIZE_FAILED  = 5,  // get size failed
     ERROR_TYPE_OTHER       = 10, // other reasons, such as empty input parameters or other internal reasons
 };
+#endif
 
 class SkData;
 class SkFontData;
@@ -156,6 +158,7 @@ public:
     }
 #endif
 
+#ifdef OHOS_SUPPORT
     /**
      *  Adding a base class interface function to a subclass SkFontMgr_OHOS, generally doesn't go here
      *  0 means valid
@@ -164,6 +167,15 @@ public:
     {
         return ERROR_TYPE_OTHER;
     }
+    /**
+     *  Adding a base class interface function to a subclass InstallFontManager, generally doesn't go here
+     *  0 means success
+     */
+    virtual int ParseInstallFontConfig(const std::string& configPath, std::vector<std::string>& fontPathVec)
+    {
+        return ERROR_TYPE_OTHER;
+    }
+#endif
 
 protected:
     virtual int onCountFamilies() const = 0;

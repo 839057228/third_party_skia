@@ -84,8 +84,9 @@ public:
         bool scanFont(SkStreamAsset* stream, int ttcIndex,
                       SkString* name, SkFontStyle* style, bool* isFixedPitch,
                       AxisDefinitions* axes) const;
-        bool GetTypefaceFullname(SkStreamAsset *stream, int ttcIndex, std::string &fullname) const;
-
+#ifdef OHOS_SUPPORT
+        bool GetTypefaceFullname(SkStreamAsset* stream, int ttcIndex, std::string& fullname) const;
+#endif
         static void computeAxisValues(
             AxisDefinitions axisDefinitions,
             const SkFontArguments::VariationPosition position,

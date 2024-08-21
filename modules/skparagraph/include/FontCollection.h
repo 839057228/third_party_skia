@@ -30,6 +30,7 @@ public:
     void setAssetFontManager(sk_sp<SkFontMgr> fontManager);
     void setDynamicFontManager(sk_sp<SkFontMgr> fontManager);
     void setTestFontManager(sk_sp<SkFontMgr> fontManager);
+    void setInstallFontManager(sk_sp<SkFontMgr> fontManager);
     void setDefaultFontManager(sk_sp<SkFontMgr> fontManager);
     void setDefaultFontManager(sk_sp<SkFontMgr> fontManager, const char defaultFamilyName[]);
     void setDefaultFontManager(sk_sp<SkFontMgr> fontManager, const std::vector<SkString>& defaultFamilyNames);
@@ -45,6 +46,7 @@ public:
     void setAssetFontManager(std::shared_ptr<RSFontMgr> fontManager);
     void setDynamicFontManager(std::shared_ptr<RSFontMgr> fontManager);
     void setTestFontManager(std::shared_ptr<RSFontMgr> fontManager);
+    void setInstallFontManager(std::shared_ptr<RSFontMgr> fontManager);
     void setDefaultFontManager(std::shared_ptr<RSFontMgr> fontManager);
     void setDefaultFontManager(std::shared_ptr<RSFontMgr> fontManager, const char defaultFamilyName[]);
     void setDefaultFontManager(std::shared_ptr<RSFontMgr> fontManager, const std::vector<SkString>& defaultFamilyNames);
@@ -121,12 +123,14 @@ private:
     sk_sp<SkFontMgr> fAssetFontManager;
     sk_sp<SkFontMgr> fDynamicFontManager;
     sk_sp<SkFontMgr> fTestFontManager;
+    sk_sp<SkFontMgr> fInstallFontManager;
 #else
     std::unordered_map<FamilyKey, std::vector<std::shared_ptr<RSTypeface>>, FamilyKey::Hasher> fTypefaces;
     std::shared_ptr<RSFontMgr> fDefaultFontManager;
     std::shared_ptr<RSFontMgr> fAssetFontManager;
     std::shared_ptr<RSFontMgr> fDynamicFontManager;
     std::shared_ptr<RSFontMgr> fTestFontManager;
+    std::shared_ptr<RSFontMgr> fInstallFontManager;
 #endif
     std::mutex fMutex;
     std::vector<SkString> fDefaultFamilyNames;

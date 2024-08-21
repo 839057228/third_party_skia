@@ -460,7 +460,7 @@ int SkFontMgr_OHOS::CheckFontPath(int fontFd) const
 }
 
 /*! Get the full name of the specified font file
- * \param fontPath the full path of a font file
+ * \param fontFd      Open the font file to get the file descriptor, with readable permissions
  * \param fullnameVec The dynamic array of fullname, the retrieved fullname is filled into this array
  * \return Returns whether the font file is valid, 0 means valid, See FontCheckCode for details
  */
@@ -468,6 +468,7 @@ int SkFontMgr_OHOS::GetFontFullname(int fontFd, std::vector<std::string> &fullna
 {
     int ret = CheckFontPath(fontFd);
     if (ret != SUCCESSED) {
+        SkDebugf("Failed to check font path, ret: %d", ret);
         return ret;
     }
     std::unique_ptr<SkMemoryStream> stream = std::make_unique<SkMemoryStream>(SkData::MakeFromFD(fontFd));
@@ -477,7 +478,7 @@ int SkFontMgr_OHOS::GetFontFullname(int fontFd, std::vector<std::string> &fullna
     int errorCode = SUCCESSED;
     int numFaces;
     if (!fontScanner.recognizedFont(stream.get(), &numFaces)) {
-        SkDebugf("recognizedFont failed, fontFd: %d\n", fontFd);
+        SkDebugf("Failed to recognizedFont");
         return ERROR_TYPE_OTHER;
     }
     for (int faceIndex = 0; faceIndex < numFaces; ++faceIndex) {
@@ -485,7 +486,7 @@ int SkFontMgr_OHOS::GetFontFullname(int fontFd, std::vector<std::string> &fullna
         SkString realname;
         SkFontStyle style = SkFontStyle(); // avoid uninitialized warning
         if (!fontScanner.scanFont(stream.get(), faceIndex, &realname, &style, &isFixedPitch, nullptr)) {
-            SkDebugf("scanFont failed, fontFd: %d, faceIndex:%d \n", fontFd, faceIndex);
+            SkDebugf("Failed to scanFont, faceIndex:%d", faceIndex);
             errorCode = ERROR_TYPE_OTHER;
             break;
         }
@@ -494,8 +495,8 @@ int SkFontMgr_OHOS::GetFontFullname(int fontFd, std::vector<std::string> &fullna
             fullnameVec.push_back(fullname);
         }
     }
-    SkDebugf("GetFontFullname end, errorCode:%d, fontFd:%d, numFaces:%d, size:%zu \n",
-        errorCode, fontFd, numFaces, fullnameVec.size());
+    SkDebugf("GetFontFullname end, errorCode:%d, numFaces:%d, size:%zu",
+        errorCode, numFaces, fullnameVec.size());
     return errorCode;
 }
 
