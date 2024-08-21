@@ -202,6 +202,10 @@ void GrResourceCache::insertResource(GrGpuResource* resource) {
     size_t size = resource->gpuMemorySize();
     SkDEBUGCODE(++fCount;)
     fBytes += size;
+    auto pid = resource->getResourceTag().fPid;
+    if (pid && addMemoryToSnapshotInfo && addMemoryToSnapshotInfo(pid, size) > fMaxBytes && memoryOverCheck) {
+        memoryOverCheck(pid);
+    }
 #if GR_CACHE_STATS
     fHighWaterCount = std::max(this->getResourceCount(), fHighWaterCount);
     fHighWaterBytes = std::max(fBytes, fHighWaterBytes);
@@ -246,6 +250,10 @@ void GrResourceCache::removeResource(GrGpuResource* resource) {
 
     SkDEBUGCODE(--fCount;)
     fBytes -= size;
+    auto pid = resource->getResourceTag().fPid;
+    if (pid && removeMemoryFromSnapshotInfo) {
+        removeMemoryFromSnapshotInfo(pid, size);
+    }
     if (GrBudgetedType::kBudgeted == resource->resourcePriv().budgetedType()) {
         --fBudgetedCount;
         fBudgetedBytes -= size;
@@ -399,6 +407,24 @@ std::set<GrGpuResourceTag> GrResourceCache::getAllGrGpuResourceTags() const {
         result.insert(tag);
     }
     return result;
+}
+
+void GrResourceCache::setMemoryOverCheck(MemoryOverCheck callback) {
+    if (memoryOverCheck == nullptr) {
+        memoryOverCheck = callback;
+    }
+}
+
+void GrResourceCache::setAddMemoryToSnapshotInfo(AddMemoryToSnapshotInfo callback) {
+    if (addMemoryToSnapshotInfo == nullptr) {
+        addMemoryToSnapshotInfo = callback;
+    }
+}
+
+void GrResourceCache::setRemoveMemoryFromSnapshotInfo(RemoveMemoryFromSnapshotInfo callback) {
+    if (removeMemoryFromSnapshotInfo == nullptr) {
+        removeMemoryFromSnapshotInfo = callback;
+    }
 }
 
 void GrResourceCache::refResource(GrGpuResource* resource) {
