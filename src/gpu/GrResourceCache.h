@@ -293,6 +293,9 @@ public:
 
     std::set<GrGpuResourceTag> getAllGrGpuResourceTags() const; // Get the tag of all GPU resources
 
+    void setMemoryOverCheck(MemoryOverCheck callback);
+    void setAddMemoryToSnapshotInfo(AddMemoryToSnapshotInfo callback);
+    void setRemoveMemoryFromSnapshotInf(RemoveMemoryFromSnapshotInfo callback);
 private:
     ///////////////////////////////////////////////////////////////////////////
     /// @name Methods accessible via ResourceAccess
@@ -433,6 +436,9 @@ private:
 
     //Indicates the cached resource tags.
     std::stack<GrGpuResourceTag> grResourceTagCacheStack;
+    MemoryOverCheck memoryOverCheck;
+    AddMemoryToSnapshotInfo addMemoryToSnapshotInfo;
+    RemoveMemoryFromSnapshotInfo removeMemoryFromSnapshotInfo;
 };
 
 class GrResourceCache::ResourceAccess {

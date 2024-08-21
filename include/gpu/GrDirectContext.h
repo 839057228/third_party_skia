@@ -52,6 +52,9 @@ class SkTraceMemoryDump;
 
 namespace skgpu { namespace v1 { class SmallPathAtlasMgr; }}
 
+using MemoryOverCheck = void(*)(pid_t);
+using AddMemoryToSnapshotInfo = std::function<size_t(pid_t, size_t)>;
+using RemoveMemoryFromSnapshotInfo = std::function<void(pid_t, size_t)>;
 class SK_API GrDirectContext : public GrRecordingContext {
 public:
 #ifdef SK_GL
@@ -894,6 +897,9 @@ public:
     void vmaDefragment();
     void dumpVmaStats(SkString *out);
 
+    void setMemoryOverCheck(MemoryOverCheck callback);
+    void setAddMemoryToSnapshotInfo(AddMemoryToSnapshotInfo callback);
+    void setRemoveMemoryFromSnapshotInf(RemoveMemoryFromSnapshotInfo callback);
 protected:
     GrDirectContext(GrBackendApi backend, const GrContextOptions& options);
 

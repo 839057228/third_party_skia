@@ -601,6 +601,27 @@ void GrDirectContext::dumpVmaStats(SkString *out)
     }
 }
 
+void GrDirectContext::setMemoryOverCheck(MemoryOverCheck callback)
+{
+    if (fResourceCache) {
+        fResourceCache->setMemoryOverCheck(callback);
+    }
+}
+
+void GrDirectContext::setAddMemoryToSnapshotInfo(AddMemoryToSnapshotInfo callback)
+{
+    if (fResourceCache) {
+        fResourceCache->setAddMemoryToSnapshotInfo(callback);
+    }
+}
+
+void GrDirectContext::setRemoveMemoryFromSnapshotInf(RemoveMemoryFromSnapshotInfo callback)
+{
+    if (fResourceCache) {
+        fResourceCache->setRemoveMemoryFromSnapshotInf(callback);
+    }
+}
+
 GrBackendTexture GrDirectContext::createBackendTexture(int width, int height,
                                                        const GrBackendFormat& backendFormat,
                                                        GrMipmapped mipMapped,
