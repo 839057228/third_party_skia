@@ -4,7 +4,7 @@
 # found in the LICENSE file.
 
 import("//build/ohos.gni")
-import("//foundation/arkui/ace_engine/ace_config.gni")
+import("//build/config/components/ace_engine/ace_config.gni")
 import("//foundation/graphic/graphic_2d/graphic_config.gni")
 import("gn/flutter_defines.gni")
 import("gn/fuchsia_defines.gni")
