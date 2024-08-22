@@ -86,7 +86,11 @@ config("skia_public") {
     defines += [
       "SKIA_OHOS_FOR_OHOS_TRACE",
       "SKIA_OHOS_FOR_OHOS_LOG",
+      "OHOS_SUPPORT",
     ]
+  }
+  if (build_ohos_sdk) {
+    defines += [ "OHOS_SUPPORT" ]
   }
   cflags_objcc = []
   if (is_skia_dev_build) {
