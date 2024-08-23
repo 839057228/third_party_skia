@@ -337,6 +337,7 @@ bool ParagraphCache::useCachedLayout(const ParagraphImpl& paragraph, const Parag
 }
 
 void ParagraphCache::SetStoredLayout(ParagraphImpl& paragraph) {
+    SkAutoMutexExclusive lock(fParagraphMutex);
     auto key = ParagraphCacheKey(&paragraph);
     std::unique_ptr<Entry>* entry = fLRUCacheMap.find(key);
 
@@ -374,6 +375,7 @@ void ParagraphCache::SetStoredLayoutImpl(ParagraphImpl& paragraph, ParagraphCach
 }
 
 bool ParagraphCache::GetStoredLayout(ParagraphImpl& paragraph) {
+    SkAutoMutexExclusive lock(fParagraphMutex);
     auto key = ParagraphCacheKey(&paragraph);
     std::unique_ptr<Entry>* entry = fLRUCacheMap.find(key);
 
@@ -454,13 +456,13 @@ bool ParagraphCache::updateParagraph(ParagraphImpl* paragraph) {
             // Skip this paragraph
             return false;
         }
+        paragraph->hash() = key.hash();
         ParagraphCacheValue* value = new ParagraphCacheValue(std::move(key), paragraph);
         fLRUCacheMap.insert(value->fKey, std::make_unique<Entry>(value));
         fChecker(paragraph, "addedParagraph", true);
 #ifdef USE_UNSAFE_CACHED_VALUE
         fLastCachedValue = value;
 #endif
-        paragraph->hash() = key.hash();
         return true;
     } else {
         // We do not have to update the paragraph
@@ -485,13 +487,13 @@ ParagraphCacheValue* ParagraphCache::cacheLayout(ParagraphImpl* paragraph) {
             // Skip this paragraph
             return nullptr;
         }
+        paragraph->hash() = key.hash();
         ParagraphCacheValue* value = new ParagraphCacheValue(std::move(key), paragraph);
         fLRUCacheMap.insert(value->fKey, std::make_unique<Entry>(value));
         fChecker(paragraph, "addedParagraph", true);
 #ifdef USE_UNSAFE_CACHED_VALUE
         fLastCachedValue = value;
 #endif
-        paragraph->hash() = key.hash();
         return value;
     } else {
         // Paragraph&layout already cached
