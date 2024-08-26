@@ -303,8 +303,11 @@ uint32_t FontConfig_OHOS::getFontStyleDifference(const SkFontStyle& dstStyle,
         {2, 0, 1},
         {2, 1, 0}
     };
-    uint32_t slantDiff = diffSlantValue[dstStyle.slant()][srcStyle.slant()];
-
+    if (dstStyle.slant() < 0 || dstStyle.slant() >= 3 || srcStyle.slant() < 0 || srcStyle.slant() >= 3) {
+        LOGE("Slant value out of range: dstSlant=%d, srcSlant=%d", dstSlant, srcSlant);
+        return 0;
+    }
+    uint32_t slantDiff = diffSlantValue[dstSlant][srcSlant];
     int dstWeight = dstStyle.weight();
     int srcWeight = srcStyle.weight();
     uint32_t weightDiff = 0;
@@ -890,7 +893,10 @@ void FontConfig_OHOS::getAxisValues(const AxisDefinitions& axisDefs,
     SkFontArguments::VariationPosition position;
     position.coordinateCount = variation.axis.size();
     position.coordinates = variation.axis.data();
-
+    if (count < 0) {
+        LOGE("Invalid axis count: %d", count);
+        return;
+    }
     int count = axisDefs.count();
     SkFixed axisValues[count];
     SkTypeface_FreeType::Scanner::computeAxisValues(axisDefs, position,
