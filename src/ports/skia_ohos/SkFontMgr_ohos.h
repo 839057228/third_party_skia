@@ -23,6 +23,8 @@ class SK_API SkFontMgr_OHOS : public SkFontMgr {
 public:
     explicit SkFontMgr_OHOS(const char* path = nullptr);
     virtual ~SkFontMgr_OHOS() override = default;
+
+    int GetFontFullname(const int fontFd, std::vector<std::string> &fullnameVec) const override;
 protected:
     virtual int onCountFamilies() const override;
     virtual void onGetFamilyName(int index, SkString* familyName) const override;
@@ -59,6 +61,7 @@ private:
     SkTypeface* findTypeface(const FallbackSetPos& fallbackItem, const SkFontStyle& style,
                              const char* bcp47[], int bcp47Count,
                              SkUnichar character) const;
+    int CheckFontPath(int fontFd) const;
 };
 
 SK_API sk_sp<SkFontMgr> SkFontMgr_New_OHOS(const char* path);
