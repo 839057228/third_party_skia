@@ -60,6 +60,7 @@ public:
     bool isDeviceLost() const override { return fDeviceIsLost; }
 
     GrVkMemoryAllocator* memoryAllocator() const { return fMemoryAllocator.get(); }
+    GrVkMemoryAllocator* memoryAllocatorCacheImage() const { return fMemoryAllocatorCacheImage.get(); }
 
     VkPhysicalDevice physicalDevice() const { return fPhysicalDevice; }
     VkDevice device() const { return fDevice; }
@@ -93,6 +94,8 @@ public:
     void deleteBackendTexture(const GrBackendTexture&) override;
 
     bool compile(const GrProgramDesc&, const GrProgramInfo&) override;
+
+    static void AsyncFreeVMAMemoryBetweenFrames(std::function<bool(void)> nextFrameHasArrived);
 
 #if GR_TEST_UTILS
     bool isTestingOnlyBackendTexture(const GrBackendTexture&) const override;
@@ -199,6 +202,11 @@ public:
     // GrVkGpu should be processed by this function so that we respond to OOMs and lost devices.
     bool checkVkResult(VkResult);
 
+    std::array<int, 2> GetHpsDimension(const SkBlurArg& blurArg) const override;
+
+    void vmaDefragment() override { fMemoryAllocatorCacheImage->vmaDefragment(); }
+    void dumpVmaStats(SkString *out) override;
+
 private:
     enum SyncQueue {
         kForce_SyncQueue,
@@ -207,7 +215,7 @@ private:
 
     GrVkGpu(GrDirectContext*, const GrVkBackendContext&, const sk_sp<GrVkCaps> caps,
             sk_sp<const GrVkInterface>, uint32_t instanceVersion, uint32_t physicalDeviceVersion,
-            sk_sp<GrVkMemoryAllocator>);
+            sk_sp<GrVkMemoryAllocator>, sk_sp<GrVkMemoryAllocator>);
 
     void destroyResources();
 
@@ -392,6 +400,7 @@ private:
 
     sk_sp<const GrVkInterface>                            fInterface;
     sk_sp<GrVkMemoryAllocator>                            fMemoryAllocator;
+    sk_sp<GrVkMemoryAllocator>                            fMemoryAllocatorCacheImage;
     sk_sp<GrVkCaps>                                       fVkCaps;
     bool                                                  fDeviceIsLost = false;
 

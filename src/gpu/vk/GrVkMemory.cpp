@@ -11,22 +11,15 @@
 #endif
 
 #include "include/core/SkExecutor.h"
+#include "src/core/SkTraceEvent.h"
+#include "src/core/SkUtils.h"
 #include "src/gpu/vk/GrVkGpu.h"
 #include "src/gpu/vk/GrVkUtil.h"
-
-#ifdef SKIA_OHOS_FOR_OHOS_TRACE
-#include "hitrace_meter.h"
-#endif
 
 #define VK_CALL(GPU, X) GR_VK_CALL((GPU)->vkInterface(), X)
 
 using AllocationPropertyFlags = GrVkMemoryAllocator::AllocationPropertyFlags;
 using BufferUsage = GrVkMemoryAllocator::BufferUsage;
-
-static SkExecutor& GetThreadPool() {
-    static std::unique_ptr<SkExecutor> executor = SkExecutor::MakeFIFOThreadPool(1, false);
-    return *executor;
-}
 
 static bool FindMemoryType(GrVkGpu *gpu, uint32_t typeFilter, VkMemoryPropertyFlags properties, uint32_t &typeIndex)
 {
@@ -46,6 +39,82 @@ static bool FindMemoryType(GrVkGpu *gpu, uint32_t typeFilter, VkMemoryPropertyFl
     }
 
     return hasFound;
+}
+
+GrVkMemory::AsyncFreeVMAMemoryManager::AsyncFreeVMAMemoryManager() {
+    fAsyncFreedMemoryEnabled =
+            (std::atoi(OHOS::system::GetParameter(
+                               "persist.sys.graphic.mem.async_free_between_frames_enabled", "1")
+                               .c_str()) != 0);
+}
+
+GrVkMemory::AsyncFreeVMAMemoryManager& GrVkMemory::AsyncFreeVMAMemoryManager::GetInstance() {
+    static GrVkMemory::AsyncFreeVMAMemoryManager asyncFreeVMAMemoryManager;
+    return asyncFreeVMAMemoryManager;
+}
+
+void GrVkMemory::AsyncFreeVMAMemoryManager::FreeMemoryInWaitQueue(std::function<bool(void)> nextFrameHasArrived) {
+    if (!fAsyncFreedMemoryEnabled) {
+        return;
+    }
+    std::lock_guard<std::mutex> guard(fWaitQueuesLock);
+    thread_local pid_t tid = gettid();
+    for (auto& pair : fWaitQueues) {
+        if (tid != pair.first) {
+            continue;
+        }
+        while (!pair.second.fQueue.empty()) {
+            auto& free = pair.second.fQueue.back();
+            if (free.fIsBuffer && free.fAlloc.fIsExternalMemory) {
+                VK_CALL(free.fGpu, FreeMemory(free.fGpu->device(), free.fAlloc.fMemory, nullptr));
+            } else {
+                GrVkMemoryAllocator* allocator = free.fGpu->memoryAllocator();
+                if (free.fAlloc.fAllocator != nullptr) {
+                    allocator = free.fAlloc.fAllocator;
+                }
+                allocator->freeMemory(free.fAlloc.fBackendMemory);
+            }
+            pair.second.fTotalFreedMemorySize -= free.fAlloc.fSize;
+            pair.second.fQueue.pop_back();
+            if (nextFrameHasArrived()) {
+                return;
+            }
+        }
+        return;
+    }
+    fWaitQueues.emplace_back(tid, AsyncFreeVMAMemoryManager::FreeVMAMemoryWaitQueue());
+}
+
+bool GrVkMemory::AsyncFreeVMAMemoryManager::AddMemoryToWaitQueue(const GrVkGpu* gpu,
+                                                                 const GrVkAlloc& alloc,
+                                                                 bool isBuffer) {
+    if (!fAsyncFreedMemoryEnabled) {
+        return false;
+    }
+    if (alloc.fSize > fThresholdFreedMemorySize) {
+        return false;
+    }
+    std::lock_guard<std::mutex> guard(fWaitQueuesLock);
+    thread_local pid_t tid = gettid();
+    for (auto& pair : fWaitQueues) {
+        if (tid != pair.first) {
+            continue;
+        }
+        if ((pair.second.fTotalFreedMemorySize + alloc.fSize) > fLimitFreedMemorySize) {
+            return false;
+        }
+        if (!isBuffer || !alloc.fIsExternalMemory) {
+            SkASSERT(alloc.fBackendMemory);
+        }
+        pair.second.fTotalFreedMemorySize += alloc.fSize;
+        pair.second.fQueue.emplace_back(gpu, alloc, isBuffer);
+        return true;
+    }
+    return false;
+}
+
+void GrVkMemory::AsyncFreeVMAMemoryBetweenFrames(std::function<bool(void)> nextFrameHasArrived) {
+    AsyncFreeVMAMemoryManager::GetInstance().FreeMemoryInWaitQueue(nextFrameHasArrived);
 }
 
 bool GrVkMemory::AllocAndBindBufferMemory(GrVkGpu* gpu,
@@ -88,9 +157,7 @@ bool GrVkMemory::ImportAndBindBufferMemory(GrVkGpu* gpu,
                                            OH_NativeBuffer *nativeBuffer,
                                            VkBuffer buffer,
                                            GrVkAlloc* alloc) {
-#ifdef SKIA_OHOS_FOR_OHOS_TRACE
-    HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, "ImportAndBindBufferMemory");
-#endif
+    HITRACE_OHOS_NAME_ALWAYS("ImportAndBindBufferMemory");
     VkDevice device = gpu->device();
     VkMemoryRequirements memReqs{};
     VK_CALL(gpu, GetBufferMemoryRequirements(device, buffer, &memReqs));
@@ -143,40 +210,37 @@ bool GrVkMemory::ImportAndBindBufferMemory(GrVkGpu* gpu,
 }
 
 void GrVkMemory::FreeBufferMemory(const GrVkGpu* gpu, const GrVkAlloc& alloc) {
-#ifdef NOT_BUILD_FOR_OHOS_SDK
-    static bool asyncFreeVkMemoryEnabled =
-            (std::atoi(OHOS::system::GetParameter("persist.sys.graphic.mem.async_free_enabled", "1")
-                               .c_str()) != 0);
-#else
-    static bool asyncFreeVkMemoryEnabled = false;
-#endif
-    if (asyncFreeVkMemoryEnabled) {
-        SkASSERT(alloc.fBackendMemory);
-        GetThreadPool().add([allocator = gpu->memoryAllocator(), backedMem = alloc.fBackendMemory] {
-            allocator->freeMemory(backedMem);
-        });
+    if (AsyncFreeVMAMemoryManager::GetInstance().AddMemoryToWaitQueue(gpu, alloc, true)) {
+        return;
+    }
+    if (alloc.fIsExternalMemory) {
+        VK_CALL(gpu, FreeMemory(gpu->device(), alloc.fMemory, nullptr));
     } else {
-        if (alloc.fIsExternalMemory) {
-            VK_CALL(gpu, FreeMemory(gpu->device(), alloc.fMemory, nullptr));
-        } else {
-            SkASSERT(alloc.fBackendMemory);
-            GrVkMemoryAllocator *allocator = gpu->memoryAllocator();
-            allocator->freeMemory(alloc.fBackendMemory);
+        SkASSERT(alloc.fBackendMemory);
+        GrVkMemoryAllocator* allocator = gpu->memoryAllocator();
+        if (alloc.fAllocator != nullptr) {
+            allocator = alloc.fAllocator;
         }
+        allocator->freeMemory(alloc.fBackendMemory);
     }
 }
 
 bool GrVkMemory::AllocAndBindImageMemory(GrVkGpu* gpu,
                                          VkImage image,
                                          GrMemoryless memoryless,
-                                         GrVkAlloc* alloc) {
+                                         GrVkAlloc* alloc,
+                                         int memorySize) {
     GrVkMemoryAllocator* allocator = gpu->memoryAllocator();
     GrVkBackendMemory memory = 0;
 
+    bool vmaFlag = SkGetVmaCacheFlag();
+    bool vmaCacheFlag = vmaFlag && memorySize > SkGetNeedCachedMemroySize();
+    if (vmaCacheFlag) {
+        allocator = gpu->memoryAllocatorCacheImage();
+    }
+
     VkMemoryRequirements memReqs;
-#ifdef SKIA_OHOS_FOR_OHOS_TRACE
-    HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, "AllocAndBindImageMemory");
-#endif
+    HITRACE_OHOS_NAME_ALWAYS("AllocAndBindImageMemory");
     GR_VK_CALL(gpu->vkInterface(), GetImageMemoryRequirements(gpu->device(), image, &memReqs));
 
     AllocationPropertyFlags propFlags;
@@ -184,7 +248,9 @@ bool GrVkMemory::AllocAndBindImageMemory(GrVkGpu* gpu,
     // memory we can add a size check here to force the use of dedicate memory. However for now,
     // we let the allocators decide. The allocator can query the GPU for each image to see if the
     // GPU recommends or requires the use of dedicated memory.
-    if (gpu->vkCaps().shouldAlwaysUseDedicatedImageMemory()) {
+    if (vmaCacheFlag) {
+        propFlags = AllocationPropertyFlags::kNone;
+    } else if (gpu->vkCaps().shouldAlwaysUseDedicatedImageMemory()) {
         propFlags = AllocationPropertyFlags::kDedicatedAllocation;
     } else {
         propFlags = AllocationPropertyFlags::kNone;
@@ -218,28 +284,24 @@ bool GrVkMemory::AllocAndBindImageMemory(GrVkGpu* gpu,
 }
 
 void GrVkMemory::FreeImageMemory(const GrVkGpu* gpu, const GrVkAlloc& alloc) {
-    SkASSERT(alloc.fBackendMemory);
-#ifdef NOT_BUILD_FOR_OHOS_SDK
-    static bool asyncFreeVkMemoryEnabled =
-            (std::atoi(system::GetParameter("persist.sys.graphic.mem.async_free_enabled", "1")
-                               .c_str()) != 0);
-#else
-    static bool asyncFreeVkMemoryEnabled = false;
-#endif
-    if (asyncFreeVkMemoryEnabled) {
-        GetThreadPool().add([allocator = gpu->memoryAllocator(), backedMem = alloc.fBackendMemory] {
-            allocator->freeMemory(backedMem);
-        });
-    } else {
-        GrVkMemoryAllocator* allocator = gpu->memoryAllocator();
-        allocator->freeMemory(alloc.fBackendMemory);
+    if (AsyncFreeVMAMemoryManager::GetInstance().AddMemoryToWaitQueue(gpu, alloc, false)) {
+        return;
     }
+    SkASSERT(alloc.fBackendMemory);
+    GrVkMemoryAllocator* allocator = gpu->memoryAllocator();
+    if (alloc.fAllocator != nullptr) {
+        allocator = alloc.fAllocator;
+    }
+    allocator->freeMemory(alloc.fBackendMemory);
 }
 
 void* GrVkMemory::MapAlloc(GrVkGpu* gpu, const GrVkAlloc& alloc) {
     SkASSERT(GrVkAlloc::kMappable_Flag & alloc.fFlags);
     SkASSERT(alloc.fBackendMemory);
     GrVkMemoryAllocator* allocator = gpu->memoryAllocator();
+    if (alloc.fAllocator != nullptr) {
+        allocator = alloc.fAllocator;
+    }
     void* mapPtr;
     VkResult result = allocator->mapMemory(alloc.fBackendMemory, &mapPtr);
     if (!gpu->checkVkResult(result)) {
@@ -251,6 +313,9 @@ void* GrVkMemory::MapAlloc(GrVkGpu* gpu, const GrVkAlloc& alloc) {
 void GrVkMemory::UnmapAlloc(const GrVkGpu* gpu, const GrVkAlloc& alloc) {
     SkASSERT(alloc.fBackendMemory);
     GrVkMemoryAllocator* allocator = gpu->memoryAllocator();
+    if (alloc.fAllocator != nullptr) {
+        allocator = alloc.fAllocator;
+    }
     allocator->unmapMemory(alloc.fBackendMemory);
 }
 
@@ -284,6 +349,9 @@ void GrVkMemory::FlushMappedAlloc(GrVkGpu* gpu, const GrVkAlloc& alloc, VkDevice
         SkASSERT(size <= alloc.fSize);
         SkASSERT(alloc.fBackendMemory);
         GrVkMemoryAllocator* allocator = gpu->memoryAllocator();
+        if (alloc.fAllocator != nullptr) {
+            allocator = alloc.fAllocator;
+        }
         VkResult result = allocator->flushMemory(alloc.fBackendMemory, offset, size);
         gpu->checkVkResult(result);
     }
@@ -296,6 +364,9 @@ void GrVkMemory::InvalidateMappedAlloc(GrVkGpu* gpu, const GrVkAlloc& alloc,
         SkASSERT(size <= alloc.fSize);
         SkASSERT(alloc.fBackendMemory);
         GrVkMemoryAllocator* allocator = gpu->memoryAllocator();
+        if (alloc.fAllocator != nullptr) {
+            allocator = alloc.fAllocator;
+        }
         VkResult result = allocator->invalidateMemory(alloc.fBackendMemory, offset, size);
         gpu->checkVkResult(result);
     }

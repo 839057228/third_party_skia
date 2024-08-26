@@ -30,7 +30,7 @@
 #include <string>
 #include <utility>
 #include "log.h"
-#ifdef TXT_AUTO_SPACING
+#ifdef TXT_USE_PARAMETER
 #include "parameter.h"
 #endif
 
@@ -39,6 +39,7 @@ namespace textlayout {
 
 namespace {
 constexpr int PARAM_DOUBLE = 2;
+constexpr ParagraphPainter::PaintID INVALID_PAINT_ID = -1;
 
 SkScalar littleRound(SkScalar a) {
     // This rounding is done to match Flutter tests. Must be removed..
@@ -99,6 +100,9 @@ Paragraph::Paragraph(ParagraphStyle style, sk_sp<FontCollection> fonts)
             , fMaxIntrinsicWidth(0)
             , fMinIntrinsicWidth(0)
             , fLongestLine(0)
+#ifdef OHOS_SUPPORT
+            , fLongestLineWithIndent(0)
+#endif
             , fExceededMaxLines(0)
 { }
 
@@ -187,6 +191,11 @@ bool ParagraphImpl::GetLineFontMetrics(const size_t lineNumber, size_t& charNumb
 #else
             RSFontMetrics newFontMetrics;
             targetRun.fFont.GetMetrics(&newFontMetrics);
+#endif
+#ifdef OHOS_SUPPORT
+            auto decompressFont = targetRun.fFont;
+            scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS);
+            metricsIncludeFontPadding(&newFontMetrics, decompressFont);
 #endif
             fontMetrics.emplace_back(newFontMetrics);
         }
@@ -591,8 +600,11 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
     if (fMaxIntrinsicWidth < fMinIntrinsicWidth) {
         fMaxIntrinsicWidth = fMinIntrinsicWidth;
     }
-
-    fLineNumber = std::max(size_t(1), fLines.size());
+    if (fParagraphStyle.getMaxLines() == 0) {
+        fLineNumber = 0;
+    } else {
+        fLineNumber = std::max(size_t(1), fLines.size());
+    }
     //SkDebugf("layout('%s', %f): %f %f\n", fText.c_str(), rawWidth, fMinIntrinsicWidth, fMaxIntrinsicWidth);
 }
 
@@ -635,6 +647,9 @@ void ParagraphImpl::resetContext() {
     fMaxIntrinsicWidth = 0;
     fMinIntrinsicWidth = 0;
     fLongestLine = 0;
+#ifdef OHOS_SUPPORT
+    fLongestLineWithIndent = 0;
+#endif
     fMaxWidthWithTrailingSpaces = 0;
     fExceededMaxLines = false;
 }
@@ -710,6 +725,7 @@ static bool is_ascii_7bit_space(int c) {
 #undef M
 }
 
+#ifdef OHOS_SUPPORT
 static std::vector<SkRange<SkUnichar>> CJK_UNICODE_SET = {
     SkRange<SkUnichar>(0x4E00, 0x9FFF),
     SkRange<SkUnichar>(0x3400, 0x4DBF),
@@ -742,7 +758,7 @@ constexpr SkUnichar COPYRIGHT_UNICODE = 0x00A9;
 struct UnicodeSet {
     std::unordered_set<SkUnichar> set_;
     explicit UnicodeSet(const std::vector<SkRange<SkUnichar>>& unicodeSet) {
-#ifdef TXT_AUTO_SPACING
+#ifdef TXT_USE_PARAMETER
         static constexpr int AUTO_SPACING_ENABLE_LENGTH = 10;
         char autoSpacingEnable[AUTO_SPACING_ENABLE_LENGTH] = {0};
         GetParameter("persist.sys.text.autospacing.enable", "0", autoSpacingEnable, AUTO_SPACING_ENABLE_LENGTH);
@@ -765,6 +781,7 @@ struct UnicodeSet {
 
 static const UnicodeSet CJK_SET(CJK_UNICODE_SET);
 static const UnicodeSet WESTERN_SET(WESTERN_UNICODE_SET);
+#endif
 
 Cluster::Cluster(ParagraphImpl* owner,
                  RunIndex runIndex,
@@ -1043,6 +1060,7 @@ SkScalar ParagraphImpl::detectIndents(size_t index)
     return indent;
 }
 
+#ifdef OHOS_SUPPORT
 void ParagraphImpl::positionShapedTextIntoLine(SkScalar maxWidth) {
     resetAutoSpacing();
     // This is a short version of a line breaking when we know that:
@@ -1093,9 +1111,10 @@ void ParagraphImpl::positionShapedTextIntoLine(SkScalar maxWidth) {
                   textExcludingSpaces, textRange, textRange,
                   clusterRange, clusterRangeWithGhosts, run.advance().x(),
                   metrics);
-
-    setSize(advance.fY, maxWidth, std::max(run.advance().fX, advance.fX));
-            setIntrinsicSize(run.advance().fX, advance.fX,
+    auto longestLine = std::max(run.advance().fX, advance.fX);
+    setSize(advance.fY, maxWidth, longestLine);
+    setLongestLineWithIndent(std::min(longestLine + offsetX, maxWidth));
+    setIntrinsicSize(run.advance().fX, advance.fX,
             fLines.empty() ? fEmptyMetrics.alphabeticBaseline() : fLines.front().alphabeticBaseline(),
             fLines.empty() ? fEmptyMetrics.ideographicBaseline() : fLines.front().ideographicBaseline(),
             false);
@@ -1103,9 +1122,6 @@ void ParagraphImpl::positionShapedTextIntoLine(SkScalar maxWidth) {
 
 void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
     resetAutoSpacing();
-    for (auto& run : fRuns) {
-        run.resetAutoSpacing();
-    }
     TextWrapper textWrapper;
     textWrapper.breakTextIntoLines(
             this,
@@ -1122,6 +1138,7 @@ void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
                 SkVector advance,
                 InternalLineMetrics metrics,
                 bool addEllipsis,
+                SkScalar indent,
                 SkScalar noIndentWidth) {
                 // TODO: Take in account clipped edges
                 auto& line = this->addLine(offset, advance, textExcludingSpaces, text, textWithNewlines, clusters, clustersWithGhosts, widthWithSpaces, metrics);
@@ -1131,14 +1148,115 @@ void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
                     line.createHeadEllipsis(noIndentWidth, this->getEllipsis(), true);
                 }
                 auto spacing = line.autoSpacing();
-                fLongestLine = std::max(fLongestLine, std::max(line.width(), widthWithSpaces) + spacing);
+                auto longestLine = std::max(line.width(), widthWithSpaces) + spacing;
+                fLongestLine = std::max(fLongestLine, longestLine);
+                fLongestLineWithIndent =
+                        std::min(std::max(fLongestLineWithIndent, longestLine + indent), maxWidth);
             });
-    setSize(textWrapper.height(), maxWidth, textWrapper.maxIntrinsicWidth());
+    setSize(textWrapper.height(), maxWidth, fLongestLine);
     setIntrinsicSize(textWrapper.maxIntrinsicWidth(), textWrapper.minIntrinsicWidth(),
         fLines.empty() ? fEmptyMetrics.alphabeticBaseline() : fLines.front().alphabeticBaseline(),
         fLines.empty() ? fEmptyMetrics.ideographicBaseline() : fLines.front().ideographicBaseline(),
         textWrapper.exceededMaxLines());
 }
+#else
+void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
+
+    if (!fHasLineBreaks &&
+        !fHasWhitespacesInside &&
+        fPlaceholders.size() == 1 &&
+        fRuns.size() == 1 && fRuns[0].fAdvance.fX <= maxWidth) {
+        // This is a short version of a line breaking when we know that:
+        // 1. We have only one line of text
+        // 2. It's shaped into a single run
+        // 3. There are no placeholders
+        // 4. There are no linebreaks (which will format text into multiple lines)
+        // 5. There are no whitespaces so the minIntrinsicWidth=maxIntrinsicWidth
+        // (To think about that, the last condition is not quite right;
+        // we should calculate minIntrinsicWidth by soft line breaks.
+        // However, it's how it's done in Flutter now)
+        auto& run = this->fRuns[0];
+        auto advance = run.advance();
+        auto textRange = TextRange(0, this->text().size());
+        auto textExcludingSpaces = TextRange(0, fTrailingSpaces);
+        InternalLineMetrics metrics(this->strutForceHeight());
+        metrics.add(&run);
+        auto disableFirstAscent = this->paragraphStyle().getTextHeightBehavior() &
+                                  TextHeightBehavior::kDisableFirstAscent;
+        auto disableLastDescent = this->paragraphStyle().getTextHeightBehavior() &
+                                  TextHeightBehavior::kDisableLastDescent;
+        if (disableFirstAscent) {
+            metrics.fAscent = metrics.fRawAscent;
+        }
+        if (disableLastDescent) {
+            metrics.fDescent = metrics.fRawDescent;
+        }
+        if (this->strutEnabled()) {
+            this->strutMetrics().updateLineMetrics(metrics);
+        }
+        ClusterIndex trailingSpaces = fClusters.size();
+        do {
+            --trailingSpaces;
+            auto& cluster = fClusters[trailingSpaces];
+            if (!cluster.isWhitespaceBreak()) {
+                ++trailingSpaces;
+                break;
+            }
+            advance.fX -= cluster.width();
+        } while (trailingSpaces != 0);
+
+        advance.fY = metrics.height();
+        auto clusterRange = ClusterRange(0, trailingSpaces);
+        auto clusterRangeWithGhosts = ClusterRange(0, this->clusters().size() - 1);
+        this->addLine(SkPoint::Make(0, 0), advance,
+                      textExcludingSpaces, textRange, textRange,
+                      clusterRange, clusterRangeWithGhosts, run.advance().x(),
+                      metrics);
+
+        fLongestLine = nearlyZero(advance.fX) ? run.advance().fX : advance.fX;
+        fHeight = advance.fY;
+        fWidth = maxWidth;
+        fMaxIntrinsicWidth = run.advance().fX;
+        fMinIntrinsicWidth = advance.fX;
+        fAlphabeticBaseline = fLines.empty() ? fEmptyMetrics.alphabeticBaseline() : fLines.front().alphabeticBaseline();
+        fIdeographicBaseline = fLines.empty() ? fEmptyMetrics.ideographicBaseline() : fLines.front().ideographicBaseline();
+        fExceededMaxLines = false;
+        return;
+    }
+
+    TextWrapper textWrapper;
+    textWrapper.breakTextIntoLines(
+            this,
+            maxWidth,
+            [&](TextRange textExcludingSpaces,
+                TextRange text,
+                TextRange textWithNewlines,
+                ClusterRange clusters,
+                ClusterRange clustersWithGhosts,
+                SkScalar widthWithSpaces,
+                size_t startPos,
+                size_t endPos,
+                SkVector offset,
+                SkVector advance,
+                InternalLineMetrics metrics,
+                bool addEllipsis) {
+                // TODO: Take in account clipped edges
+                auto& line = this->addLine(offset, advance, textExcludingSpaces, text, textWithNewlines, clusters, clustersWithGhosts, widthWithSpaces, metrics);
+                if (addEllipsis) {
+                    line.createEllipsis(maxWidth, this->getEllipsis(), true);
+                }
+                fLongestLine = std::max(fLongestLine, nearlyZero(advance.fX) ? widthWithSpaces : advance.fX);
+            });
+
+    fHeight = textWrapper.height();
+    fWidth = maxWidth;
+    fMaxIntrinsicWidth = textWrapper.maxIntrinsicWidth();
+    fMinIntrinsicWidth = textWrapper.minIntrinsicWidth();
+    fAlphabeticBaseline = fLines.empty() ? fEmptyMetrics.alphabeticBaseline() : fLines.front().alphabeticBaseline();
+    fIdeographicBaseline = fLines.empty() ? fEmptyMetrics.ideographicBaseline() : fLines.front().ideographicBaseline();
+    fExceededMaxLines = textWrapper.exceededMaxLines();
+}
+#endif
 
 void ParagraphImpl::formatLines(SkScalar maxWidth) {
     auto effectiveAlign = fParagraphStyle.effective_align();
@@ -1177,11 +1295,25 @@ void ParagraphImpl::resolveStrut() {
 #ifndef USE_SKIA_TXT
     SkFont font(typefaces.front(), strutStyle.getFontSize());
     SkFontMetrics metrics;
+#ifdef OHOS_SUPPORT
+    SkFont compressFont = font;
+    scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS);
+    compressFont.getMetrics(&metrics);
+    metricsIncludeFontPadding(&metrics, font);
+#else
     font.getMetrics(&metrics);
+#endif
 #else
     RSFont font(typefaces.front(), strutStyle.getFontSize(), 1, 0);
     RSFontMetrics metrics;
+#ifdef OHOS_SUPPORT
+    RSFont compressFont = font;
+    scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS);
+    compressFont.GetMetrics(&metrics);
+    metricsIncludeFontPadding(&metrics, font);
+#else
     font.GetMetrics(&metrics);
+#endif
 #endif
 
     if (strutStyle.getHeightOverride()) {
@@ -1250,7 +1382,8 @@ std::vector<TextBox> ParagraphImpl::getRectsForRange(unsigned start,
                                                      RectHeightStyle rectHeightStyle,
                                                      RectWidthStyle rectWidthStyle) {
     std::vector<TextBox> results;
-    if (fText.isEmpty()) {
+    // this method should not be called before kshaped
+    if (fText.isEmpty() || fState < kShaped) {
         if (start == 0 && end > 0) {
             // On account of implied "\n" that is always at the end of the text
             //SkDebugf("getRectsForRange(%d, %d): %f\n", start, end, fHeight);
@@ -1315,7 +1448,8 @@ std::vector<TextBox> ParagraphImpl::getRectsForRange(unsigned start,
 
 std::vector<TextBox> ParagraphImpl::getRectsForPlaceholders() {
   std::vector<TextBox> boxes;
-  if (fText.isEmpty()) {
+  // this method should not be called before kshaped
+  if (fText.isEmpty() || fState < kShaped) {
        return boxes;
   }
   if (fPlaceholders.size() == 1) {
@@ -1502,7 +1636,11 @@ void ParagraphImpl::computeEmptyMetrics() {
 
     if (!paragraphStyle().getStrutStyle().getForceStrutHeight() &&
         textStyle.getHeightOverride()) {
+#ifdef OHOS_SUPPORT
+        const auto intrinsicHeight = fEmptyMetrics.fDescent - fEmptyMetrics.fAscent + fEmptyMetrics.fLeading;
+#else
         const auto intrinsicHeight = fEmptyMetrics.height();
+#endif
         const auto strutHeight = textStyle.getHeight() * textStyle.getFontSize();
         if (paragraphStyle().getStrutStyle().getHalfLeading()) {
             fEmptyMetrics.update(
@@ -1598,6 +1736,61 @@ void ParagraphImpl::updateBackgroundPaint(size_t from, size_t to, SkPaint paint)
     for (auto& textStyle : fTextStyles) {
         textStyle.fStyle.setBackgroundColor(paint);
     }
+}
+
+ParagraphPainter::PaintID ParagraphImpl::updateTextStyleColorAndForeground(TextStyle& textStyle, SkColor color)
+{
+    textStyle.setColor(color);
+    if (textStyle.hasForeground()) {
+        auto paintOrID = textStyle.getForegroundPaintOrID();
+        SkPaint* paint = std::get_if<SkPaint>(&paintOrID);
+        if (paint) {
+            paint->setColor(color);
+            textStyle.setForegroundPaint(*paint);
+        } else {
+            auto paintID = std::get_if<ParagraphPainter::PaintID>(&paintOrID);
+            if (paintID) {
+                return *paintID;
+            }
+        }
+    }
+    return INVALID_PAINT_ID;
+}
+
+std::vector<ParagraphPainter::PaintID> ParagraphImpl::updateColor(size_t from, size_t to, SkColor color) {
+    std::vector<ParagraphPainter::PaintID> unresolvedPaintID;
+    if (from >= to) {
+        return unresolvedPaintID;
+    }
+    this->ensureUTF16Mapping();
+    from = (from < SkToSizeT(fUTF8IndexForUTF16Index.size())) ? fUTF8IndexForUTF16Index[from] : fText.size();
+    to = (to < SkToSizeT(fUTF8IndexForUTF16Index.size())) ? fUTF8IndexForUTF16Index[to] : fText.size();
+    if (from == 0 && to == fText.size()) {
+        auto defaultStyle = fParagraphStyle.getTextStyle();
+        auto paintID = updateTextStyleColorAndForeground(defaultStyle, color);
+        if (paintID != INVALID_PAINT_ID) {
+            unresolvedPaintID.emplace_back(paintID);
+        }
+        fParagraphStyle.setTextStyle(defaultStyle);
+    }
+
+    for (auto& textStyle : fTextStyles) {
+        auto& fRange = textStyle.fRange;
+        if (to < fRange.end) {
+            break;
+        }
+        if (from > fRange.start) {
+            continue;
+        }
+        auto paintID = updateTextStyleColorAndForeground(textStyle.fStyle, color);
+        if (paintID != INVALID_PAINT_ID) {
+            unresolvedPaintID.emplace_back(paintID);
+        }
+    }
+    for (auto& line : fLines) {
+        line.setTextBlobCachePopulated(false);
+    }
+    return unresolvedPaintID;
 }
 
 SkTArray<TextIndex> ParagraphImpl::countSurroundingGraphemes(TextRange textRange) const {
@@ -1809,6 +2002,11 @@ SkFontMetrics ParagraphImpl::measureText() {
     SkRect firstBounds;
     auto firstStr = text(fRuns.front().textRange());
     firstFont.getMetrics(&metrics);
+#ifdef OHOS_SUPPORT
+    auto decompressFont = firstFont;
+    scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS);
+    metricsIncludeFontPadding(&metrics, decompressFont);
+#endif
     firstFont.measureText(firstStr.data(), firstStr.size(), SkTextEncoding::kUTF8, &firstBounds, nullptr);
     fGlyphsBoundsTop = firstBounds.top();
     fGlyphsBoundsBottom = firstBounds.bottom();
@@ -1845,6 +2043,11 @@ RSFontMetrics ParagraphImpl::measureText()
     RSRect firstBounds;
     auto firstStr = text(fRuns.front().textRange());
     firstFont.GetMetrics(&metrics);
+#ifdef OHOS_SUPPORT
+    auto decompressFont = firstFont;
+    scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS);
+    metricsIncludeFontPadding(&metrics, decompressFont);
+#endif
     firstFont.MeasureText(firstStr.data(), firstStr.size(), RSDrawing::TextEncoding::UTF8, &firstBounds);
     fGlyphsBoundsTop = firstBounds.GetTop();
     fGlyphsBoundsBottom = firstBounds.GetBottom();

@@ -441,6 +441,8 @@ void popGrResourceTag()
      */
     virtual void releaseUnlockedBackendObjects() {}
 
+    virtual std::array<int, 2> GetHpsDimension(const SkBlurArg& blurArg) const { return {0, 0}; }
+
     const int TEXT_UPLOAD_TIME = 500;
 
     ///////////////////////////////////////////////////////////////////////////
@@ -672,6 +674,9 @@ void popGrResourceTag()
 
     // Called before certain draws in order to guarantee coherent results from dst reads.
     virtual void xferBarrier(GrRenderTarget*, GrXferBarrierType) = 0;
+
+    virtual void vmaDefragment() {}
+    virtual void dumpVmaStats(SkString *out) {}
 
 protected:
     static bool CompressedDataIsCorrect(SkISize dimensions,

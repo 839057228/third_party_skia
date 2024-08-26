@@ -40,6 +40,12 @@ public:
 
     SkScalar getLongestLine() { return fLongestLine; }
 
+    SkScalar getLongestLineWithIndent() { return fLongestLineWithIndent; }
+
+    void setLongestLineWithIndent(SkScalar longestLineWithIndent) {
+        fLongestLineWithIndent = longestLineWithIndent;
+    }
+
     SkScalar getGlyphsBoundsTop() { return fGlyphsBoundsTop; }
 
     SkScalar getGlyphsBoundsBottom() { return fGlyphsBoundsBottom; }
@@ -92,6 +98,7 @@ public:
     virtual void updateFontSize(size_t from, size_t to, SkScalar fontSize) = 0;
     virtual void updateForegroundPaint(size_t from, size_t to, SkPaint paint) = 0;
     virtual void updateBackgroundPaint(size_t from, size_t to, SkPaint paint) = 0;
+    virtual std::vector<ParagraphPainter::PaintID> updateColor(size_t from, size_t to, SkColor color) = 0;
 
     enum VisitorFlags {
         kWhiteSpace_VisitorFlag = 1 << 0,
@@ -236,6 +243,7 @@ protected:
     SkScalar fMaxIntrinsicWidth;
     SkScalar fMinIntrinsicWidth;
     SkScalar fLongestLine;
+    SkScalar fLongestLineWithIndent;
     bool fExceededMaxLines;
 };
 }  // namespace textlayout

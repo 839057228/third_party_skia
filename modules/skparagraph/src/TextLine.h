@@ -26,7 +26,11 @@ namespace skia {
 namespace textlayout {
 
 class ParagraphImpl;
-
+struct DecorationContext {
+    SkScalar thickness = 0.0f;
+    SkScalar underlinePosition = 0.0f;
+    SkScalar textBlobTop = 0.0f;
+};
 class TextLine {
 public:
 
@@ -52,6 +56,14 @@ public:
         Grapheme = 0x04,        // Text adjusted to graphemes
         GraphemeGluster = 0x05, // GlyphCluster & Grapheme
     };
+
+#ifdef OHOS_SUPPORT
+    enum EllipsisReadStrategy {
+        DEFAULT = 0,            // default
+        READ_REPLACED_WORD = 1,  // read replaced word
+        READ_ELLIPSIS_WORD = 2, // read ellipsis word
+    };
+#endif
 
     TextLine() = default;
     TextLine(const TextLine&) = delete;
@@ -101,7 +113,22 @@ public:
 
     using RunVisitor = std::function<bool(
             const Run* run, SkScalar runOffset, TextRange textRange, SkScalar* width)>;
-    void iterateThroughVisualRuns(bool includingEllipsis, bool includingGhostSpaces, const RunVisitor& runVisitor) const;
+
+#ifdef OHOS_SUPPORT
+    bool processEllipsisRun(bool& isAlreadyUseEllipsis,
+                            SkScalar& runOffset,
+                            EllipsisReadStrategy ellipsisReadStrategy,
+                            const RunVisitor& visitor,
+                            SkScalar& runWidthInLine) const;
+#endif
+
+#ifdef OHOS_SUPPORT
+    void iterateThroughVisualRuns(EllipsisReadStrategy ellipsisReadStrategy,
+                                  bool includingGhostSpaces,
+                                  const RunVisitor& runVisitor) const;
+#else
+    void iterateThroughVisualRuns(bool includingGhostSpaces, const RunVisitor& runVisitor) const;
+#endif
     using RunStyleVisitor = std::function<void(
             TextRange textRange, const TextStyle& style, const ClipContext& context)>;
     SkScalar iterateThroughSingleRunByStyles(TextAdjustment textAdjustment,
@@ -125,6 +152,7 @@ public:
     void ensureTextBlobCachePopulated();
     void setParagraphImpl(ParagraphImpl* newpara) { fOwner = newpara; }
     void setBlockRange(const BlockRange& blockRange) { fBlockRange = blockRange; }
+    void countWord(int& wordCount, bool& inWord);
     void ellipsisNotFitProcess(EllipsisModal ellipsisModal);
     void createTailEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool ltr, WordBreakType wordBreakType);
     void createHeadEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool ltr);
@@ -167,6 +195,9 @@ public:
     std::vector<std::unique_ptr<RunBase>> getGlyphRuns() const;
     TextLine CloneSelf();
     TextRange getTextRangeReplacedByEllipsis() const { return fTextRangeReplacedByEllipsis; }
+    void setTextBlobCachePopulated(const bool textBlobCachePopulated) {
+        fTextBlobCachePopulated = textBlobCachePopulated;
+    }
 private:
     struct RoundRectAttr {
         int styleId;
@@ -203,6 +234,10 @@ private:
     void computeRoundRect(int& index, int& preIndex, std::vector<Run*>& groupRuns, Run* run);
     void prepareRoundRect();
     SkScalar calculateThickness(const TextStyle& style, const ClipContext& context);
+#ifdef OHOS_SUPPORT
+    void measureTextWithSpacesAtTheEnd(ClipContext& context, bool includeGhostSpaces) const;
+    void computeNextPaintGlyphRange(ClipContext& context, const TextRange& lastGlyphRange, StyleType styleType) const;
+#endif
 
     ParagraphImpl* fOwner;
     BlockRange fBlockRange;
@@ -221,11 +256,14 @@ private:
     TextRange fTextRangeReplacedByEllipsis;     // text range replaced by ellipsis
     InternalLineMetrics fSizes;                 // Line metrics as a max of all run metrics and struts
     InternalLineMetrics fMaxRunMetrics;         // No struts - need it for GetRectForRange(max height)
+    size_t fEllipsisIndex = EMPTY_INDEX;
+
     bool fHasBackground;
     bool fHasShadows;
     bool fHasDecorations;
     bool fIsArcText;
     bool fArcTextState;
+    bool fLastClipRunLtr;
 
     LineMetricStyle fAscentStyle;
     LineMetricStyle fDescentStyle;
@@ -251,8 +289,7 @@ private:
         size_t     fVisitor_Size;
     };
     bool fTextBlobCachePopulated;
-    SkScalar maxThickness = 0.0f;
-    SkScalar underlinePosition = 0.0f;
+    DecorationContext fDecorationContext;
     std::vector<RoundRectAttr> roundRectAttrs = {};
 public:
     std::vector<TextBlobRecord> fTextBlobCache;

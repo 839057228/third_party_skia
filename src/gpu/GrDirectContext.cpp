@@ -166,6 +166,18 @@ bool GrDirectContext::abandoned() {
 
 bool GrDirectContext::oomed() { return fGpu ? fGpu->checkAndResetOOMed() : false; }
 
+void GrDirectContext::preAllocateTextureBetweenFrames() {
+#ifdef SK_VULKAN
+    GrVkImage::PreAllocateTextureBetweenFrames();
+#endif
+}
+
+void GrDirectContext::setLastTouchDownTime() {
+#ifdef SK_VULKAN
+    GrVkImage::SetLastTouchDownTime();
+#endif
+}
+
 void GrDirectContext::releaseResourcesAndAbandonContext() {
     if (INHERITED::abandoned()) {
         return;
@@ -349,6 +361,10 @@ void GrDirectContext::purgeUnlockAndSafeCacheGpuResources() {
     fGpu->releaseUnlockedBackendObjects();
 }
 
+std::array<int, 2> GrDirectContext::CalcHpsBluredImageDimension(const SkBlurArg& blurArg) {
+    return fGpu->GetHpsDimension(blurArg);
+}
+
 void GrDirectContext::purgeUnlockedResourcesByTag(bool scratchResourceseOnly, const GrGpuResourceTag& tag) {
     ASSERT_SINGLE_OWNER
     fResourceCache->purgeUnlockedResourcesByTag(scratchResourceseOnly, tag);
@@ -370,6 +386,9 @@ void GrDirectContext::purgeUnlockedResourcesByPid(bool scratchResourcesOnly, con
     // The StrikeCache indirectly references typeface, and in order to dereference the typeface,
     // it is necessary to clear the StrikeCache when the application exits.
     fStrikeCache->freeAll();
+#ifdef SK_VULKAN
+    GrVkImage::PurgeAllocatedTextureBetweenFrames();
+#endif
 }
 
 void GrDirectContext::purgeCacheBetweenFrames(bool scratchResourcesOnly,
@@ -383,6 +402,13 @@ void GrDirectContext::purgeCacheBetweenFrames(bool scratchResourcesOnly,
 
     fResourceCache->purgeCacheBetweenFrames(scratchResourcesOnly, exitedPidSet, protectedPidSet);
 }
+
+void GrDirectContext::asyncFreeVMAMemoryBetweenFrames(std::function<bool(void)> nextFrameHasArrived) {
+#ifdef SK_VULKAN
+    GrVkGpu::AsyncFreeVMAMemoryBetweenFrames(nextFrameHasArrived);
+#endif
+}
+
 void GrDirectContext::performDeferredCleanup(std::chrono::milliseconds msNotUsed,
                                              bool scratchResourcesOnly) {
     TRACE_EVENT0("skia.gpu", TRACE_FUNC);
@@ -556,6 +582,23 @@ std::set<GrGpuResourceTag> GrDirectContext::getAllGrGpuResourceTags() const {
         return fResourceCache->getAllGrGpuResourceTags();
     }
     return {};
+}
+
+void GrDirectContext::vmaDefragment()
+{
+    if (fGpu) {
+        fGpu->vmaDefragment();
+    }
+}
+
+void GrDirectContext::dumpVmaStats(SkString *out)
+{
+    if (out == nullptr) {
+        return;
+    }
+    if (fGpu) {
+        fGpu->dumpVmaStats(out);
+    }
 }
 
 GrBackendTexture GrDirectContext::createBackendTexture(int width, int height,
