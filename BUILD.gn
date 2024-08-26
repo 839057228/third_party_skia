@@ -87,7 +87,11 @@ config("skia_public") {
       "SKIA_OHOS_FOR_OHOS_LOG",
       "SKIA_OHOS_SHADER_REDUCE",
       "SKIA_DFX_FOR_OHOS",
+      "OHOS_SUPPORT",
     ]
+  }
+  if (build_ohos_sdk) {
+    defines += [ "OHOS_SUPPORT" ]
   }
   cflags_objcc = []
   if (is_skia_dev_build) {
