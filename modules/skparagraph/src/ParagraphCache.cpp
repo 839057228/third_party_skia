@@ -321,17 +321,15 @@ void ParagraphCache::reset() {
 }
 
 bool ParagraphCache::useCachedLayout(const ParagraphImpl& paragraph, const ParagraphCacheValue* value) {
-    if (value) {
-        if (value->indents == paragraph.fIndents &&
-            paragraph.getLineBreakStrategy() == value->linebreakStrategy &&
-            paragraph.getWordBreakType() == value->wordBreakType &&
-            abs(paragraph.fLayoutRawWidth - value->fLayoutRawWidth) < 1.f &&
-            paragraph.fParagraphStyle.getMaxLines() == value->fMaxLines &&
-            paragraph.fParagraphStyle.ellipsized() == value->fHasEllipsis &&
-            paragraph.fParagraphStyle.getEllipsisMod() == value->fEllipsisModal &&
-            paragraph.fText.size() == value->fKey.text().size() ) {
-            return true;
-        }
+    if (value && value->indents == paragraph.fIndents &&
+        paragraph.getLineBreakStrategy() == value->linebreakStrategy &&
+        paragraph.getWordBreakType() == value->wordBreakType &&
+        abs(paragraph.fLayoutRawWidth - value->fLayoutRawWidth) < 1.f &&
+        paragraph.fParagraphStyle.getMaxLines() == value->fMaxLines &&
+        paragraph.fParagraphStyle.ellipsized() == value->fHasEllipsis &&
+        paragraph.fParagraphStyle.getEllipsisMod() == value->fEllipsisModal &&
+        paragraph.fText.size() == value->fKey.text().size() ) {
+        return true;
     }
     return false;
 }
@@ -382,28 +380,26 @@ bool ParagraphCache::GetStoredLayout(ParagraphImpl& paragraph) {
     auto key = ParagraphCacheKey(paragraph.hash());
     std::unique_ptr<Entry>* entry = fLRUCacheMap.find(key);
 
-    if (entry && *entry) {
-        if (auto value = (*entry)->fValue.get()) {
-            // Check if we have a match, that should be pretty much only lentgh and wrapping modes
-            // if the paragraph and text style match otherwise
-            if (useCachedLayout(paragraph, value)) {
-                // Need to ensure we have sufficient info for restoring
-                // need some additionaö metrics
-                if (value->fLines.empty()) {
-                    return false;
-                }
-                paragraph.fLines.reset();
-                for ( auto& line : value->fLines) {
-                    paragraph.fLines.emplace_back(line.CloneSelf());
-                    paragraph.fLines.back().setParagraphImpl(&paragraph);
-                }
-                paragraph.setSize(value->fHeight, value->fWidth, value->fLongestLine);
-                paragraph.setIntrinsicSize(value->fMaxIntrinsicWidth, value->fMinIntrinsicWidth,
-                    value->fAlphabeticBaseline, value->fIdeographicBaseline,
-                    value->fExceededMaxLines );
-                return true;
-            }
+    if (!entry || !*entry) {
+         return false;
+    }
+    auto value = (*entry)->fValue.get();
+    if (!value || value->fLines.empty()) {
+        return false;
+    }
+
+    // Check if we have a match
+    if (useCachedLayout(paragraph, value)) {
+        paragraph.fLines.reset();
+        for ( auto& line : value->fLines) {
+            paragraph.fLines.emplace_back(line.CloneSelf());
+            paragraph.fLines.back().setParagraphImpl(&paragraph);
         }
+        paragraph.setSize(value->fHeight, value->fWidth, value->fLongestLine);
+        paragraph.setIntrinsicSize(value->fMaxIntrinsicWidth, value->fMinIntrinsicWidth,
+                                   value->fAlphabeticBaseline, value->fIdeographicBaseline,
+                                   value->fExceededMaxLines );
+        return true;
     }
     return false;
 }
