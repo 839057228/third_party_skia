@@ -437,6 +437,14 @@ void OneLineShaper::matchResolvedFonts(const TextStyle& textStyle,
     std::vector<std::shared_ptr<RSTypeface>> typefaces = fParagraph->fFontCollection->findTypefaces(
         textStyle.getFontFamilies(), textStyle.getFontStyle(), textStyle.getFontArguments());
 #endif
+    if (fParagraph->strutEnabled()) {
+        auto strutStyle = fParagraph->paragraphStyle().getStrutStyle();
+        typefaces = fParagraph->fFontCollection->findTypefaces(
+            strutStyle.getFontFamilies(), strutStyle.getFontStyle(), std::nullopt);
+        if (typefaces.empty()) {
+            SkDEBUGF("Could not resolve strut font\n");
+        }
+    }
 
     for (const auto& typeface : typefaces) {
         if (visitor(typeface) == Resolved::Everything) {
@@ -666,6 +674,14 @@ bool OneLineShaper::shape() {
             fCurrentText = block.fRange;
             fUnresolvedBlocks.emplace_back(RunBlock(block.fRange));
 
+            SkScalar fontSize = block.fStyle.getFontSize();
+            auto strutStyle = fParagraph->paragraphStyle().getStrutStyle();
+            if (fParagraph->strutEnabled()) {
+                fHeight = strutStyle.getHeightOverride() ? strutStyle.getHeight() : 0;
+                fUseHalfLeading = strutStyle.getHalfLeading();
+                fontSize = strutStyle.getFontSize();
+            }
+
 #ifndef USE_SKIA_TXT
             this->matchResolvedFonts(block.fStyle, [&](sk_sp<SkTypeface> typeface) {
 #else
@@ -674,13 +690,13 @@ bool OneLineShaper::shape() {
 
                 // Create one more font to try
 #ifndef USE_SKIA_TXT
-                SkFont font(std::move(typeface), block.fStyle.getFontSize());
+                SkFont font(std::move(typeface), fontSize);
                 font.setEdging(SkFont::Edging::kAntiAlias);
                 font.setHinting(SkFontHinting::kNone);
                 font.setSubpixel(true);
                 font.setBaselineSnap(false);
 #else
-                RSFont font(std::move(typeface), block.fStyle.getFontSize(), 1, 0);
+                RSFont font(std::move(typeface), fontSize, 1, 0);
                 font.SetEdging(RSDrawing::FontEdging::ANTI_ALIAS);
                 font.SetHinting(RSDrawing::FontHinting::NONE);
                 font.SetSubpixel(true);
@@ -694,21 +710,31 @@ bool OneLineShaper::shape() {
                 // typeface's attributes do not match the intended font style.
 #ifndef USE_SKIA_TXT
                 int wantedWeight = block.fStyle.getFontStyle().weight();
+                auto wantedSlant = block.fStyle.getFontStyle().slant();
+                if (fParagraph->strutEnabled()) {
+                    wantedWeight = strutStyle.getFontStyle().weight();
+                    wantedSlant = strutStyle.getFontStyle().slant();
+                }
                 bool fakeBold =
                     wantedWeight >= SkFontStyle::kSemiBold_Weight &&
                     wantedWeight - font.getTypeface()->fontStyle().weight() >= 200;
                 bool fakeItalic =
-                    block.fStyle.getFontStyle().slant() == SkFontStyle::kItalic_Slant &&
+                    wantedSlant == SkFontStyle::kItalic_Slant &&
                     font.getTypeface()->fontStyle().slant() != SkFontStyle::kItalic_Slant;
                 font.setEmbolden(fakeBold);
                 font.setSkewX(fakeItalic ? -SK_Scalar1 / 4 : 0);
 #else
                 int wantedWeight = block.fStyle.getFontStyle().GetWeight();
+                auto wantedSlant = block.fStyle.getFontStyle().GetSlant();
+                if (fParagraph->strutEnabled()) {
+                    wantedWeight = strutStyle.getFontStyle().GetWeight();
+                    wantedSlant = strutStyle.getFontStyle().GetSlant();
+                }
                 bool fakeBold =
                     wantedWeight >= RSFontStyle::SEMI_BOLD_WEIGHT &&
                     wantedWeight - font.GetTypeface()->GetFontStyle().GetWeight() >= 200;
                 bool fakeItalic =
-                    block.fStyle.getFontStyle().GetSlant() == RSFontStyle::ITALIC_SLANT &&
+                    wantedSlant == RSFontStyle::ITALIC_SLANT &&
                     font.GetTypeface()->GetFontStyle().GetSlant() != RSFontStyle::ITALIC_SLANT;
                 font.SetEmbolden(fakeBold);
                 font.SetSkewX(fakeItalic ? -SK_Scalar1 / 4 : 0);
