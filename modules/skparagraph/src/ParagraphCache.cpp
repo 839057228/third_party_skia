@@ -353,10 +353,14 @@ ParagraphCacheValue* ParagraphCache::resolveValue(ParagraphImpl& paragraph) {
 
 void ParagraphCache::SetStoredLayout(ParagraphImpl& paragraph) {
     if (auto value = resolveValue(paragraph)) {
-        SetStoredLayoutImpl(paragraph, value);
+        auto safeValue = std::make_shared<ParagraphCacheValue>(*value);
+        SetStoredLayoutImpl(paragraph, safeValue.get());
+        *value = std::move(*safeValue);
     } else {
         if (auto value = cacheLayout(&paragraph)) {
-            SetStoredLayoutImpl(paragraph, value);
+            auto safeValue = std::make_shared<ParagraphCacheValue>(*value);
+            SetStoredLayoutImpl(paragraph, safeValue.get());
+            *value = std::move(*safeValue);
         }
     }
 }

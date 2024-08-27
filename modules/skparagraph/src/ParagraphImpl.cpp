@@ -285,7 +285,7 @@ bool ParagraphImpl::middleEllipsisDeal()
         return false;
     }
     isMiddleEllipsis = false;
-    const SkString& ell = this->getEllipsis();
+    const SkString ell = this->getEllipsis();
     const char *ellStr = ell.c_str();
     size_t start = 0;
     size_t end = 0;
@@ -341,7 +341,7 @@ SkScalar ParagraphImpl::resetEllipsisWidth(SkScalar ellipsisWidth, size_t& lastR
         textLine.setParagraphImpl(this);
         auto blockRange = findAllBlocks(TextRange(textIndex, textIndex + 1));
         textLine.setBlockRange(blockRange);
-        const SkString& ellipsis = this->getEllipsis();
+        SkString ellipsis = this->getEllipsis();
         std::unique_ptr<Run> ellipsisRun;
         ellipsisRun = textLine.shapeEllipsis(ellipsis, &targetCluster);
         lastRunIndex = targetCluster.runIndex();
@@ -1142,10 +1142,11 @@ void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
                 SkScalar noIndentWidth) {
                 // TODO: Take in account clipped edges
                 auto& line = this->addLine(offset, advance, textExcludingSpaces, text, textWithNewlines, clusters, clustersWithGhosts, widthWithSpaces, metrics);
+                SkString ellipsis = this->getEllipsis();
                 if (addEllipsis && this->paragraphStyle().getEllipsisMod() == EllipsisModal::TAIL) {
-                    line.createTailEllipsis(noIndentWidth, this->getEllipsis(), true, this->getWordBreakType());
+                    line.createTailEllipsis(noIndentWidth, ellipsis, true, this->getWordBreakType());
                 } else if (addEllipsis && this->paragraphStyle().getEllipsisMod() == EllipsisModal::HEAD) {
-                    line.createHeadEllipsis(noIndentWidth, this->getEllipsis(), true);
+                    line.createHeadEllipsis(noIndentWidth, ellipsis, true);
                 }
                 auto spacing = line.autoSpacing();
                 auto longestLine = std::max(line.width(), widthWithSpaces) + spacing;
