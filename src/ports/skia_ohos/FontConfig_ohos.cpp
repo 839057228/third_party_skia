@@ -304,10 +304,10 @@ uint32_t FontConfig_OHOS::getFontStyleDifference(const SkFontStyle& dstStyle,
         {2, 1, 0}
     };
     if (dstStyle.slant() < 0 || dstStyle.slant() >= 3 || srcStyle.slant() < 0 || srcStyle.slant() >= 3) {
-        LOGE("Slant value out of range: dstSlant=%d, srcSlant=%d", dstSlant, srcSlant);
+        LOGE("Slant value out of range: dst slant=%d, src slant=%d", dstSlant, srcSlant);
         return 0;
     }
-    uint32_t slantDiff = diffSlantValue[dstSlant][srcSlant];
+    uint32_t slantDiff = diffSlantValue[dstStyle.slant()][srcStyle.slant()];
     int dstWeight = dstStyle.weight();
     int srcWeight = srcStyle.weight();
     uint32_t weightDiff = 0;
