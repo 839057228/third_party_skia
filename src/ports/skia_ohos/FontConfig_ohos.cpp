@@ -893,11 +893,11 @@ void FontConfig_OHOS::getAxisValues(const AxisDefinitions& axisDefs,
     SkFontArguments::VariationPosition position;
     position.coordinateCount = variation.axis.size();
     position.coordinates = variation.axis.data();
+    int count = axisDefs.count();
     if (count < 0) {
         LOGE("Invalid axis count: %d", count);
         return;
     }
-    int count = axisDefs.count();
     SkFixed axisValues[count];
     SkTypeface_FreeType::Scanner::computeAxisValues(axisDefs, position,
         axisValues, font.familyName);
