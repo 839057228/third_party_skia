@@ -27,6 +27,7 @@
 #include "src/gpu/geometry/GrStyledShape.h"
 #include "src/gpu/ops/GrDrawOp.h"
 #include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "hitrace_meter.h"
 
 namespace {
 
@@ -347,7 +348,9 @@ bool SoftwarePathRenderer::onDrawPath(const DrawPathArgs& args) {
                     *boundsForMask, *args.fViewMatrix, *args.fShape, aa);
             GrTDeferredProxyUploader<SoftwarePathData>* uploaderRaw = uploader.get();
 
+            // post new thread in here
             auto drawAndUploadMask = [uploaderRaw] {
+                HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, "arong drawAndUploadMask");
                 TRACE_EVENT0("skia.gpu", "Threaded SW Mask Render");
                 GrSWMaskHelper helper(uploaderRaw->getPixels());
                 if (helper.init(uploaderRaw->data().getMaskBounds())) {
