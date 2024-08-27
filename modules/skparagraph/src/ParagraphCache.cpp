@@ -338,18 +338,21 @@ bool ParagraphCache::useCachedLayout(const ParagraphImpl& paragraph, const Parag
 
 void ParagraphCache::SetStoredLayout(ParagraphImpl& paragraph) {
     SkAutoMutexExclusive lock(fParagraphMutex);
-    auto key = ParagraphCacheKey(&paragraph);
+    auto key = ParagraphCacheKey(paragraph.hash());
     std::unique_ptr<Entry>* entry = fLRUCacheMap.find(key);
 
     if (entry && *entry) {
         if (auto value = (*entry)->fValue.get()) {
             SetStoredLayoutImpl(paragraph, value);
         }
-    } else {
+    }
+#ifdef REFILL_MISSING_LAYOUT_CACHE_ITEMS
+    else {
         if (auto value = cacheLayout(&paragraph)) {
             SetStoredLayoutImpl(paragraph, value);
         }
     }
+#endif
 }
 
 void ParagraphCache::SetStoredLayoutImpl(ParagraphImpl& paragraph, ParagraphCacheValue* value) {
@@ -376,7 +379,7 @@ void ParagraphCache::SetStoredLayoutImpl(ParagraphImpl& paragraph, ParagraphCach
 
 bool ParagraphCache::GetStoredLayout(ParagraphImpl& paragraph) {
     SkAutoMutexExclusive lock(fParagraphMutex);
-    auto key = ParagraphCacheKey(&paragraph);
+    auto key = ParagraphCacheKey(paragraph.hash());
     std::unique_ptr<Entry>* entry = fLRUCacheMap.find(key);
 
     if (entry && *entry) {
@@ -470,6 +473,7 @@ bool ParagraphCache::updateParagraph(ParagraphImpl* paragraph) {
     }
 }
 
+// caller needs to hold fParagraphMutex
 ParagraphCacheValue* ParagraphCache::cacheLayout(ParagraphImpl* paragraph) {
     if (!fCacheIsOn) {
         return nullptr;
@@ -477,7 +481,6 @@ ParagraphCacheValue* ParagraphCache::cacheLayout(ParagraphImpl* paragraph) {
 #ifdef PARAGRAPH_CACHE_STATS
     ++fTotalRequests;
 #endif
-    SkAutoMutexExclusive lock(fParagraphMutex);
 
     ParagraphCacheKey key(paragraph);
     std::unique_ptr<Entry>* entry = fLRUCacheMap.find(key);
