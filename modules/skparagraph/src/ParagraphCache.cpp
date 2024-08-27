@@ -214,7 +214,7 @@ bool ParagraphCacheKey::operator==(const ParagraphCacheKey& other) const {
         return false;
     }
 
-    for (int i = 0; i < fTextStyles.size(); ++i) {
+    for (size_t i = 0; i < fTextStyles.size(); ++i) {
         auto& tsa = fTextStyles[i];
         auto& tsb = other.fTextStyles[i];
         if (tsa.fStyle.isPlaceholder()) {
@@ -230,7 +230,7 @@ bool ParagraphCacheKey::operator==(const ParagraphCacheKey& other) const {
             return false;
         }
     }
-    for (int i = 0; i < fPlaceholders.size(); ++i) {
+    for (size_t i = 0; i < fPlaceholders.size(); ++i) {
         auto& tsa = fPlaceholders[i];
         auto& tsb = other.fPlaceholders[i];
         if (tsa.fRange.width() == 0 && tsb.fRange.width() == 0) {
@@ -351,12 +351,12 @@ ParagraphCacheValue* ParagraphCache::resolveValue(ParagraphImpl& paragraph) {
 
 void ParagraphCache::SetStoredLayout(ParagraphImpl& paragraph) {
     if (auto value = resolveValue(paragraph)) {
-        auto safeValue = std::make_shared<ParagraphCacheValue>(*value);
+        auto safeValue = std::make_shared<ParagraphCacheValue>(std::move(*value));
         SetStoredLayoutImpl(paragraph, safeValue.get());
         *value = std::move(*safeValue);
     } else {
         if (auto value = cacheLayout(&paragraph)) {
-            auto safeValue = std::make_shared<ParagraphCacheValue>(*value);
+            auto safeValue = std::make_shared<ParagraphCacheValue>(std::move(*value));
             SetStoredLayoutImpl(paragraph, safeValue.get());
             *value = std::move(*safeValue);
         }
