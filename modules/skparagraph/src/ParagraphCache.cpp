@@ -397,8 +397,8 @@ bool ParagraphCache::GetStoredLayout(ParagraphImpl& paragraph) {
         }
         paragraph.setSize(value->fHeight, value->fWidth, value->fLongestLine);
         paragraph.setIntrinsicSize(value->fMaxIntrinsicWidth, value->fMinIntrinsicWidth,
-                                   value->fAlphabeticBaseline, value->fIdeographicBaseline,
-                                   value->fExceededMaxLines );
+            value->fAlphabeticBaseline, value->fIdeographicBaseline,
+            value->fExceededMaxLines );
         return true;
     }
     return false;
