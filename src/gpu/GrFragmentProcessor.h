@@ -166,6 +166,11 @@ public:
                              SkPoint center,
                              float radius);
 
+    static GrFPResult CircleSDF(std::unique_ptr<GrFragmentProcessor>,
+                             GrClipEdgeType,
+                             SkPoint center,
+                             float radius);
+
     static GrFPResult Ellipse(std::unique_ptr<GrFragmentProcessor>,
                               GrClipEdgeType,
                               SkPoint center,
