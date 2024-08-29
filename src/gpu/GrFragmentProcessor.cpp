@@ -720,7 +720,7 @@ GrFPResult GrFragmentProcessor::Circle(std::unique_ptr<GrFragmentProcessor> inpu
                                       "circle", circle));
 }
 
-
+#ifdef SKIA_OHOS
 GrFPResult GrFragmentProcessor::CircleSDF(std::unique_ptr<GrFragmentProcessor> inputFP,
                                        GrClipEdgeType edgeType,
                                        SkPoint center,
@@ -773,6 +773,7 @@ GrFPResult GrFragmentProcessor::CircleSDF(std::unique_ptr<GrFragmentProcessor> i
                                       "edgeType", GrSkSLFP::Specialize(static_cast<int>(edgeType)),
                                       "circle", circle));
 }
+#endif
 
 GrFPResult GrFragmentProcessor::Ellipse(std::unique_ptr<GrFragmentProcessor> inputFP,
                                         GrClipEdgeType edgeType,
