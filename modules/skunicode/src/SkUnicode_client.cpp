@@ -246,12 +246,12 @@ public:
             SkUnichar unichar = SkUTF::NextUTF8(&current, end);
             if (unichar < 0) unichar = 0xFFFD;
             auto after = current - utf8;
-            if (replaceTabs && SkUnicode_client::isTabulation(unichar)) {
-                results->at(before) |= SkUnicode::kTabulation;
-                if (replaceTabs) {
-                    unichar = ' ';
-                    utf8[before] = ' ';
+            if (SkUnicode_client::isTabulation(unichar)) {
+                if (!replaceTabs) {
+                    results->at(before) |= SkUnicode::kTabulation;
                 }
+                unichar = ' ';
+                utf8[before] = ' ';
             }
             for (auto i = before; i < after; ++i) {
                 if (SkUnicode_client::isSpace(unichar)) {

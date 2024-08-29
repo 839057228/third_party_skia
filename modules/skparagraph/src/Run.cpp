@@ -496,6 +496,19 @@ void Run::shift(const Cluster* cluster, SkScalar offset) {
     }
 }
 
+void Run::addOffset(const Cluster* cluster, SkScalar offset) {
+    if (offset == 0) {
+        return;
+    }
+
+    for (size_t i = cluster->startPos(); i < cluster->endPos(); ++i) {
+        fOffsets[i].fX += offset;
+    }
+    if (this->size() == cluster->endPos()) {
+        fOffsets[cluster->endPos()].fX += offset;
+    }
+}
+
 void Run::updateMetrics(InternalLineMetrics* endlineMetrics) {
 
     SkASSERT(isPlaceholder());

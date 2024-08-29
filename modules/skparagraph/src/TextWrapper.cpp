@@ -2,6 +2,7 @@
 #include "include/ParagraphStyle.h"
 #include "modules/skparagraph/src/ParagraphImpl.h"
 #include "modules/skparagraph/src/TextWrapper.h"
+#include "modules/skparagraph/src/TextTab.h"
 #include <cfloat>
 #include <cstring>
 #include "Run.h"
@@ -80,6 +81,15 @@ SkScalar TextWrapper::calculateFakeSpacing(Cluster* cluster, bool autoSpacingEna
 void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool applyRoundingHack,
     WordBreakType wordBreakType, bool autoSpacingEnable) {
 
+    SkDebugf("ZYDBG_SK: TextWrapper::lookAhead, maxWidth = %f, endOfClusters = [%zu, %zu], wordBreakType = %d", 
+        maxWidth, endOfClusters->textRange().start, endOfClusters->textRange().end, wordBreakType);
+
+    TextTab textTab(endOfClusters->getOwner()->paragraphStyle().getTextTab());
+    SkDebugf("yqf::TextWrapper::lookAhead textTab.fTabPosition = %f, textTab.fTabAlignMode = %u ", textTab.getTabPosition(), textTab.getTabAlignMode());
+    if (textTab.getTabPosition() > 0) {
+        textTab.init(maxWidth, endOfClusters);
+    }
+
     reset();
     fEndLine.metrics().clean();
     fWords.startFrom(fEndLine.startCluster(), fEndLine.startPos());
@@ -87,11 +97,16 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
     fClip.startFrom(fEndLine.startCluster(), fEndLine.startPos());
 
     bool isFirstWord = true;
+    fBreakByTab = false;
 
     LineBreakerWithLittleRounding breaker(maxWidth, applyRoundingHack);
     Cluster* nextNonBreakingSpace = nullptr;
     SkScalar totalFakeSpacing = 0.0;
     for (auto cluster = fEndLine.endCluster(); cluster < endOfClusters; ++cluster) {
+        SkSpan<const char> text = cluster->owner()->text(cluster->textRange());
+        SkDebugf("ZYDBG_SK: TextWrapper::lookAhead, cluster = [%zu, %zu], [%c], %d", 
+            cluster->textRange().start, cluster->textRange().end, text[0], text[0]);
+
         auto fakeSpacing = calculateFakeSpacing(cluster, autoSpacingEnable);
         totalFakeSpacing += fakeSpacing;
         if (cluster->isHardBreak()) {
@@ -100,13 +115,16 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
             }
         } else if (
                 // TODO: Trying to deal with flutter rounding problem. Must be removed...
-                SkScalar width = fWords.width() + fClusters.width() + cluster->width() + totalFakeSpacing;
+                SkScalar width = fWords.width() + fClusters.width() + cluster->width() + totalFakeSpacing + textTab.getTabShift();
                 (!isFirstWord || wordBreakType != WordBreakType::NORMAL) &&
                 breaker.breakLine(width)) {
             if (cluster->isWhitespaceBreak()) {
                 // It's the end of the word
                 isFirstWord = false;
                 fClusters.extend(cluster);
+
+                textTab.processEndofWord(fWords, fClusters, cluster, totalFakeSpacing);
+
                 fMinIntrinsicWidth = std::max(fMinIntrinsicWidth, this->getClustersTrimmedWidth());
                 fWords.extend(fClusters);
                 continue;
@@ -129,6 +147,8 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
                 }
                 break;
             }
+
+            textTab.processEndofLine(fWords, fClusters, cluster, totalFakeSpacing);
 
             // Walk further to see if there is a too long word, cluster or glyph
             SkScalar nextWordLength = fClusters.width();
@@ -208,10 +228,27 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
         } else {
             fClusters.extend(cluster);
 
-            // Keep adding clusters/words
-            if (fClusters.endOfWord()) {
+            if (cluster->isTabulation()) {
+                if (textTab.processTab(fWords, fClusters, cluster, totalFakeSpacing)) {
+                    fBreakByTab = true;
+                    break;
+                }
+
                 fMinIntrinsicWidth = std::max(fMinIntrinsicWidth, getClustersTrimmedWidth());
                 fWords.extend(fClusters);
+            } else if (fClusters.endOfWord()) { // Keep adding clusters/words
+                if (textTab.processEndofWord(fWords, fClusters, cluster, totalFakeSpacing)) {
+                    fBreakByTab = true;
+                    break;
+                }
+
+                fMinIntrinsicWidth = std::max(fMinIntrinsicWidth, getClustersTrimmedWidth());
+                fWords.extend(fClusters);
+            } else {
+                if (textTab.processCluster(fWords, fClusters, cluster, totalFakeSpacing)) {
+                    fClusters.trim(cluster);
+                    break;
+                }
             }
         }
 
@@ -236,6 +273,9 @@ void TextWrapper::moveForward(bool hasEllipsis, bool breakAll) {
 #else
         if (!fTooLongWord && !hasEllipsis) { // Ellipsis added to a grapheme
 #endif
+            return;
+        }
+        if (fBreakByTab) {
             return;
         }
     }
@@ -700,6 +740,10 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
         this->lookAhead(newWidth, end, parent->getApplyRoundingHack(), parent->getWordBreakType(),
             autoSpacingEnableFlag);
 
+        SkDebugf("ZYDBG_SK: TextWrapper::breakTextIntoLines, fEndLine.startCluster() = [%zu, %zu]", 
+            fEndLine.startCluster()->textRange().start, fEndLine.startCluster()->textRange().end);
+
+
         auto lastLine = (hasEllipsis && unlimitedLines) || fLineNumber >= maxLines;
         needEllipsis = hasEllipsis && !endlessLine && lastLine;
 
@@ -783,6 +827,9 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
             }
         }
 
+        SkDebugf("ZYDBG_SK: TextWrapper::breakTextIntoLines, addLine, textExcludingSpaces=[%zu,%zu], text=[%zu,%zu], textIncludingNewlines=[%zu,%zu]", 
+            textExcludingSpaces.start, textExcludingSpaces.end, text.start, text.end, textIncludingNewlines.start, textIncludingNewlines.end);
+
         SkScalar offsetX = parent->detectIndents(fLineNumber - 1);
         addLine(textExcludingSpaces,
                 text,
@@ -809,6 +856,16 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
         }
         fEndLine.startFrom(startLine, pos);
         parent->fMaxWidthWithTrailingSpaces = std::max(parent->fMaxWidthWithTrailingSpaces, widthWithSpaces);
+
+        SkDebugf("ZYDBG_SK: TextWrapper::breakTextIntoLines, fEndLine.startCluster() = [%zu, %zu]", 
+            fEndLine.startCluster()->textRange().start, fEndLine.startCluster()->textRange().end);
+        SkDebugf("ZYDBG_SK: TextWrapper::breakTextIntoLines, fEndLine.endCluster() = [%zu, %zu]", 
+            fEndLine.endCluster()->textRange().start, fEndLine.endCluster()->textRange().end);
+        Cluster* breakCluster = fEndLine.breakCluster();
+        if (breakCluster) {
+            SkDebugf("ZYDBG_SK: TextWrapper::breakTextIntoLines, fEndLine.breakCluster() = [%zu, %zu]", 
+                breakCluster->textRange().start, breakCluster->textRange().end);
+        }
 
         if (hasEllipsis && unlimitedLines) {
             // There is one case when we need an ellipsis on a separate line

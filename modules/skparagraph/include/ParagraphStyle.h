@@ -19,6 +19,15 @@
 namespace skia {
 namespace textlayout {
 
+struct TextTabs {
+    TextTabs() = default;
+    TextTabs(TextAlign alignment, SkScalar location){alignment_ = alignment; location_ = location;}
+    TextTabs& operator=(const TextTabs& other) = default;
+
+    TextAlign alignment_;
+    SkScalar location_;
+};
+
 enum class WordBreakType {
     NORMAL,     // to be done.
     BREAK_ALL,  // break occur after any characters.
@@ -166,6 +175,11 @@ struct ParagraphStyle {
 
     bool getTextOverflower() const { return fTextOverflower; }
     void setTextOverflower(bool textOverflowerFlag) { fTextOverflower = textOverflowerFlag; }
+
+    const TextTabs& getTextTab() const { return fTextTab; }
+
+    void setTextTab(const TextTabs& textTab) {fTextTab = textTab; 
+        SkDebugf("yqf::skia::ParagraphStyle::setTextTab alignment_ = %u, location_ = %f", fTextTab.alignment_, fTextTab.location_);}
 private:
     StrutStyle fStrutStyle;
     TextStyle fDefaultTextStyle;
@@ -181,6 +195,7 @@ private:
     bool fTextOverflower;
     skia::textlayout::EllipsisModal fEllipsisModal;
     SkScalar fTextSplitRatio = 0.5f;
+    TextTabs fTextTab;
 };
 }  // namespace textlayout
 }  // namespace skia
