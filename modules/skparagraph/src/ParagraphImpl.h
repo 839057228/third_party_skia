@@ -19,6 +19,7 @@
 #include "modules/skparagraph/include/DartTypes.h"
 #include "modules/skparagraph/include/FontCollection.h"
 #include "modules/skparagraph/include/Paragraph.h"
+#include "modules/skparagraph/include/ParagraphBuilder.h"
 #include "modules/skparagraph/include/ParagraphCache.h"
 #include "modules/skparagraph/include/ParagraphStyle.h"
 #include "modules/skparagraph/include/TextLineBase.h"
@@ -323,6 +324,7 @@ private:
 #ifdef OHOS_SUPPORT
     void middleEllipsisLtrDeal(size_t& end, size_t& charbegin, size_t& charend);
     void middleEllipsisRtlDeal(size_t& end, size_t& charbegin, size_t& charend);
+    void layoutWithHyphens(std::unique_ptr<ParagraphBuilder>& builder, SkScalar w);
 #endif
     void computeEmptyMetrics();
     void middleEllipsisAddText(size_t charStart,
@@ -413,6 +415,7 @@ private:
     InternalLineMetrics fStrutMetrics;
 
     SkScalar fOldWidth;
+    SkScalar fOldLayoutWidth;   // Only to be used for hyphening
     SkScalar fOldHeight;
     SkScalar fMaxWidthWithTrailingSpaces;
     SkScalar fOldMaxWidth;
