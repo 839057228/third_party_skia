@@ -640,6 +640,7 @@ void ParagraphImpl::paint(ParagraphPainter* painter, RSPath* path, SkScalar hOff
 }
 
 TextRange ParagraphImpl::getEllipsisTextRange() {
+
     TextRange ellipsisTextRange = EMPTY_RANGE;
     this->ensureUTF16Mapping();
     for (const auto& line: fLines) {
