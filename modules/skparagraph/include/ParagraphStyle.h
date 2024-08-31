@@ -8,6 +8,7 @@
 #include "modules/skparagraph/include/DartTypes.h"
 #include "modules/skparagraph/include/TextStyle.h"
 #include "drawing.h"
+#include "modules/skparagraph/include/TextTab.h"
 
 #include <stddef.h>
 #include <algorithm>
@@ -166,6 +167,11 @@ struct ParagraphStyle {
 
     bool getTextOverflower() const { return fTextOverflower; }
     void setTextOverflower(bool textOverflowerFlag) { fTextOverflower = textOverflowerFlag; }
+
+    
+    const TextTab& getTextTab() const { return fTextTab; }
+    void setTextTab(const TextTab& textTab) {fTextTab = textTab; 
+        SkDebugf("yqf::setTextTab alignment_ = %u, location_ = %f", fTextTab.alignment_, fTextTab.location_);}
 private:
     StrutStyle fStrutStyle;
     TextStyle fDefaultTextStyle;
@@ -181,6 +187,7 @@ private:
     bool fTextOverflower;
     skia::textlayout::EllipsisModal fEllipsisModal;
     SkScalar fTextSplitRatio = 0.5f;
+    skia::textlayout::TextTab fTextTab;
 };
 }  // namespace textlayout
 }  // namespace skia
