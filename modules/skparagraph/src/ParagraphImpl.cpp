@@ -657,6 +657,21 @@ void ParagraphImpl::paint(ParagraphPainter* painter, RSPath* path, SkScalar hOff
     }
 }
 
+TextRange ParagraphImpl::getEllipsisTextRange() {
+    TextRange ellipsisTextRange = EMPTY_RANGE;
+    this->ensureUTF16Mapping();
+    for (const auto& line: fLines) {
+        if (line.getTextRangeReplacedByEllipsis().empty()) {
+            continue;
+        }
+        TextRange& ellipsisClusterRange = line.getTextRangeReplacedByEllipsis();
+        ellipsisTextRange = TextRange(getUTF16Index(ellipsisClusterRange.start),
+                                      getUTF16Index(ellipsisClusterRange.end));
+        return ellipsisTextRange;
+    }
+    return ellipsisTextRange;
+}
+
 void ParagraphImpl::resetContext() {
     fAlphabeticBaseline = 0;
     fHeight = 0;
