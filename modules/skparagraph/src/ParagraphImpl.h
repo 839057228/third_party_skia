@@ -132,6 +132,8 @@ public:
 
     size_t lineNumber() override { return fLineNumber; }
 
+    TextRange getEllipsisTextRange() override;
+
     TextLine& addLine(SkVector offset, SkVector advance,
                       TextRange textExcludingSpaces, TextRange text, TextRange textIncludingNewlines,
                       ClusterRange clusters, ClusterRange clustersWithGhosts, SkScalar widthWithSpaces,
