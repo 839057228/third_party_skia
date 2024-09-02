@@ -347,29 +347,64 @@ struct TextWrapScorer {
     TextWrapScorer(SkScalar maxWidth, ParagraphImpl& parent, size_t maxLines)
         : maxWidth_(maxWidth), currentTarget_(maxWidth), maxLines_(maxLines), parent_(parent)
     {
+        if (parent_.getLineBreakStrategy() == LineBreakStrategy::BALANCED) {
+            // calculate cumulative length  & target width before breakes
+            for (auto& cluster : parent.clusters()) {
+                auto len = cluster.width();
+                cumulativeLen_ += len;
+            }
+            size_t targetLines = 1 + cumulativeLen_ / maxWidth_;
+            currentTarget_ = cumulativeLen_ / targetLines;
+        }
+
         // we trust that clusters are sorted on parent
         bool prevWasWhitespace = false;
-        for (auto& cluster : parent.clusters()) {
+        SkScalar currentWidth = cumulativeLen_ = 0;
+        for (size_t ix = 0; ix < parent.clusters().size(); ix++) {
+            auto& cluster = parent.clusters()[ix];
             auto len = cluster.width();
             cumulativeLen_ += len;
+            currentWidth += len;
 
             if (cluster.isWhitespaceBreak()) {
                 breaks_.emplace_back(cumulativeLen_, Break::BreakType::BREAKTYPE_WHITE_SPACE, prevWasWhitespace);
                 LOGD("{%{public}f, WHITE_SPACE, %{public}d},", cumulativeLen_, prevWasWhitespace);
                 prevWasWhitespace = true;
+                currentWidth = 0;
             } else if (cluster.isHardBreak()) {
                 breaks_.emplace_back(cumulativeLen_, Break::BreakType::BREAKTYPE_HARD, false);
                 LOGD("{%{public}f, HARD, %{public}d},", cumulativeLen_, prevWasWhitespace);
                 prevWasWhitespace = true;
+                currentWidth = 0;
             } else if (cluster.isIntraWordBreak()) {
                 breaks_.emplace_back(cumulativeLen_, Break::BreakType::BREAKTYPE_INTRA, false);
                 LOGD("{%{public}f, INTRA, %{public}d},", cumulativeLen_, prevWasWhitespace);
                 prevWasWhitespace = true;
+                currentWidth = 0;
+            } else if (currentWidth > currentTarget_) {
+                cumulativeLen_ -= cluster.width();
+                ix--;
+                breaks_.emplace_back(cumulativeLen_, Break::BreakType::BREAKTYPE_FORCED, false);
+                LOGD("{%{public}f, FORCED, %{public}d},", cumulativeLen_, prevWasWhitespace);
+                prevWasWhitespace = false;
+                currentWidth = 0;
             } else {
                 prevWasWhitespace = false;
             }
         }
     }
+
+    struct RecursiveParam {
+        int64_t targetLines;
+        size_t maxLines;
+        size_t lineNumber;
+        SkScalar begin;
+        SkScalar remainingTextWidth;
+
+        // internal param
+        SkScalar currentMax;
+        size_t breakPos;
+    };
 
     void Run() {
         size_t targetLines = 1 + cumulativeLen_ / maxWidth_;
@@ -382,84 +417,86 @@ struct TextWrapScorer {
             // need to have at least two lines for algo to do anything useful
             return;
         }
-        CalculateRecursive(0.f, 0, maxLines_, cumulativeLen_, targetLines);
+        CalculateRecursive(RecursiveParam{
+            targetLines, maxLines_, 0, 0.f, cumulativeLen_,
+        });
+        LOGD("cache_: %{public}zu", cache_.size());
     }
 
-    int64_t CalculateRecursive(
-        SkScalar begin, size_t lineNumber, size_t maxLines, SkScalar remainingTextWidth, int64_t targetLines)
+    int64_t CalculateRecursive(RecursiveParam param)
     {
-        int64_t bestLocalScore = BEST_LOCAL_SCORE;
-
-        // have this in revesed order to avoid extra insertions
-        std::vector<SkScalar> currentBest;
-
-        if (maxLines == 0 || remainingTextWidth <= 1.f) {
-            return bestLocalScore;
+        if (param.maxLines == 0 || param.remainingTextWidth <= 1.f) {
+            return BEST_LOCAL_SCORE;
         }
 
         // This should come precalculated
-        SkScalar currentMax = maxWidth_ - parent_.detectIndents(lineNumber);
-
-        int64_t score = 0;
-        int64_t overallScore = score;
+        param.currentMax = maxWidth_ - parent_.detectIndents(param.lineNumber);
+        if (nearlyZero(param.currentMax)) {
+            return BEST_LOCAL_SCORE;
+        }
 
         // trim possible spaces at the beginning of line
-        while (lineNumber > 0 && lastBreakPos_ + 1 < breaks_.size() &&
+        while (param.lineNumber > 0 && lastBreakPos_ + 1 < breaks_.size() &&
             breaks_[lastBreakPos_ + 1].subsequentWhitespace) {
-            remainingTextWidth += (begin - breaks_[++lastBreakPos_].width);
-            begin = breaks_[lastBreakPos_].width;
+            param.remainingTextWidth += (param.begin - breaks_[++lastBreakPos_].width);
+            param.begin = breaks_[lastBreakPos_].width;
         }
 
         if (lastBreakPos_ < breaks_.size() && breaks_[lastBreakPos_].type == Break::BreakType::BREAKTYPE_FORCED) {
             lastBreakPos_++;
         }
-        size_t breakPos = lastBreakPos_;
+        param.breakPos = lastBreakPos_;
 
-        while (breakPos < breaks_.size() && breaks_[breakPos].width < (begin + currentMax)) {
-            breakPos++;
+        while (param.breakPos < breaks_.size() && breaks_[param.breakPos].width < (param.begin + param.currentMax)) {
+            param.breakPos++;
         }
 
-        bool forceThrough = false;
-        // if we cannot find a new break position
-        if (breakPos == lastBreakPos_) {
-            // but have more than a line of text remaining
-            if (remainingTextWidth > currentMax) {
-                LOGD("###### Could not find break, over line");
-                breaks_.insert(breaks_.cbegin() + breakPos,
-                    Break(begin + currentTarget_, Break::BreakType::BREAKTYPE_FORCED, false));
-                breakPos += 1;
-            } else {
-                LOGD("###### Could not find break");
-                forceThrough = true;
-            }
+        if (param.breakPos == lastBreakPos_ && param.remainingTextWidth > param.currentMax) {
+            // If we were unable to find a break that matches the criteria, insert new one
+            // This may happen if there is a long word and per line indent for this particular line
+            breaks_.insert(breaks_.cbegin() + param.breakPos + 1, Break(param.begin + param.currentMax, Break::BreakType::BREAKTYPE_FORCED, false));
+            param.breakPos += 2;
         }
 
         LOGD("Line %{public}lu about to loop %{public}f, %{public}lu, %{public}lu, max: %{public}f",
-            static_cast<unsigned long>(lineNumber), begin, static_cast<unsigned long>(breakPos),
+            static_cast<unsigned long>(param.lineNumber), param.begin, static_cast<unsigned long>(param.breakPos),
             static_cast<unsigned long>(lastBreakPos_), maxWidth_);
 
+        return FindOptimalSolutionForCurrentLine(param);
+    }
+
+    std::vector<SkScalar>& GetResult()
+    {
+        return current_;
+    }
+
+    int64_t FindOptimalSolutionForCurrentLine(RecursiveParam& param)
+    {
+        // have this in reversed order to avoid extra insertions
+        std::vector<SkScalar> currentBest;
         bool looped = false;
+        int64_t score = 0;
+        int64_t overallScore = score;
+        int64_t bestLocalScore = BEST_LOCAL_SCORE;
         do {
             // until the given threshold is crossed (minimum line fill rate)
             // re-break this line, if a result is different, calculate score
-            SkScalar newWidth = currentMax;
+            SkScalar newWidth = param.currentMax;
 
-            if (!forceThrough) {
-                if (breakPos > 0 && begin < breaks_[breakPos - 1].width) {
-                    newWidth = std::min(breaks_[--breakPos].width - begin, currentMax);
-                }
-
-                if (looped && ((lastBreakPos_ == breakPos) || (newWidth/currentMax < MINIMUM_FILL_RATIO))) {
-                    LOGD("line %{public}lu breaking %{public}f, %{public}lu, %{public}f/%{public}f",
-                        static_cast<unsigned long>(lineNumber), begin, static_cast<unsigned long>(breakPos), newWidth, maxWidth_);
-                    break;
-                }
-
-                lastBreakPos_ = breakPos;
+            if (param.breakPos > 0 && param.begin < breaks_[param.breakPos - 1].width) {
+                newWidth = std::min(breaks_[--param.breakPos].width - param.begin, param.currentMax);
             }
 
-            SkScalar currentWidth = std::min(newWidth, remainingTextWidth);
-            Index index { lineNumber, begin, currentWidth };
+            if (looped && ((lastBreakPos_ == param.breakPos) || (newWidth/param.currentMax*UNDERFLOW_SCORE < MINIMUM_FILL_RATIO))) {
+                LOGD("line %{public}lu breaking %{public}f, %{public}lu, %{public}f/%{public}f",
+                    static_cast<unsigned long>(param.lineNumber), param.begin, static_cast<unsigned long>(param.breakPos), newWidth, maxWidth_);
+                break;
+            }
+
+            lastBreakPos_ = param.breakPos;
+
+            SkScalar currentWidth = std::min(newWidth, param.remainingTextWidth);
+            Index index { param.lineNumber, param.begin, currentWidth };
 
             // check cache
             const auto& ite = cache_.find(index);
@@ -467,64 +504,80 @@ struct TextWrapScorer {
                 cacheHits_++;
                 current_ = ite->second.widths;
                 overallScore = ite->second.score;
-            } else {
-                SkScalar scoref = std::min(1.f, abs(currentTarget_ - currentWidth) / currentTarget_);
-                score = int64_t((1.f - scoref) * UNDERFLOW_SCORE);
-                score *= score;
+                UpdateSolution(bestLocalScore, overallScore, currentBest);
+                looped = true;
+                continue;
+            }
+            SkScalar scoref = std::min(1.f, abs(currentTarget_ - currentWidth) / currentTarget_);
+            score = int64_t((1.f - scoref) * UNDERFLOW_SCORE);
+            score *= score;
 
-                current_.clear();
-                overallScore = score;
+            current_.clear();
+            overallScore = score;
 
-                // Handle last line
-                if (abs(currentWidth - remainingTextWidth) < 1.f) {
-                    // this is last line, with high-quality wrapping, relax the score a bit
-                    if (parent_.getLineBreakStrategy() == LineBreakStrategy::HIGH_QUALITY) {
-                        overallScore = std::max(MINIMUM_FILL_RATIO, overallScore);
-                    } else {
-                        overallScore *= BALANCED_LAST_LINE_MULTIPLIER;
-                    }
-
-                    // let's break the loop, under no same condition / fill-rate added rows can result to a better
-                    // score.
-                    currentWidth = currentMax;
-                    score = MINIMUM_FILL_RATIO_SQUARED - 1;
-                    LOGD("last line %{public}lu reached", static_cast<unsigned long>(lineNumber));
-
-                } else if (((remainingTextWidth - currentWidth) / maxWidth_) < maxLines) {
-                    // recursively calculate best score for children
-                    overallScore += CalculateRecursive(begin + currentWidth, lineNumber + 1, maxLines - lineNumber,
-                        remainingTextWidth - currentWidth, targetLines - 1);
-                    lastBreakPos_ = breakPos; // restore our ix
-                } else {
-                    // the text is not going to fit anyway (anymore), no need to push it
-                    break;
-                }
-
-                // we have exceeded target number of lines, add some penalty
-                if (targetLines < 0) {
-                    overallScore += targetLines * PARAM_10000; // MINIMUM_FILL_RATIO;
-                }
-
-                // We always hold the best possible score of children at this point
-                current_.push_back(currentWidth);
-                cache_[index] = { overallScore, current_ };
+            // Handle last line
+            if (!HandleLastLine(param, overallScore, currentWidth, score)) {
+                break;
             }
 
-            if (overallScore > bestLocalScore) {
-                bestLocalScore = overallScore;
-                currentBest = current_;
+            // we have exceeded target number of lines, add some penalty
+            if (param.targetLines < 0) {
+                overallScore += param.targetLines * PARAM_10000; // MINIMUM_FILL_RATIO;
             }
+
+            // We always hold the best possible score of children at this point
+            current_.push_back(currentWidth);
+            cache_[index] = { overallScore, current_ };
+
+            UpdateSolution(bestLocalScore, overallScore, currentBest);
             looped = true;
-        } while (!forceThrough && score > MINIMUM_FILL_RATIO_SQUARED &&
-            !(lineNumber == 0 && bestLocalScore > targetLines * GOOD_ENOUGH_LINE_SCORE));
-
+        } while (score > MINIMUM_FILL_RATIO_SQUARED &&
+            !(param.lineNumber == 0 && bestLocalScore > param.targetLines * GOOD_ENOUGH_LINE_SCORE));
         current_ = currentBest;
         return bestLocalScore;
     }
 
-    std::vector<SkScalar>& GetResult()
+    bool HandleLastLine(RecursiveParam& param, int64_t& overallScore, SkScalar& currentWidth, int64_t&score)
     {
-        return current_;
+        // Handle last line
+        if (abs(currentWidth - param.remainingTextWidth) < 1.f) {
+            // this is last line, with high-quality wrapping, relax the score a bit
+            if (parent_.getLineBreakStrategy() == LineBreakStrategy::HIGH_QUALITY) {
+                overallScore = std::max(MINIMUM_FILL_RATIO, overallScore);
+            } else {
+                overallScore *= BALANCED_LAST_LINE_MULTIPLIER;
+            }
+
+            // let's break the loop, under no same condition / fill-rate added rows can result to a better
+            // score.
+            currentWidth = param.currentMax;
+            score = MINIMUM_FILL_RATIO_SQUARED - 1;
+            LOGD("last line %{public}lu reached", static_cast<unsigned long>(param.lineNumber));
+            return true;
+        }
+        if (((param.remainingTextWidth - currentWidth) / maxWidth_) < param.maxLines) {
+            // recursively calculate best score for children
+            overallScore += CalculateRecursive(RecursiveParam{
+                param.targetLines - 1,
+                param.maxLines - param.lineNumber,
+                param.lineNumber + 1,
+                param.begin + currentWidth,
+                param.remainingTextWidth - currentWidth
+            });
+            lastBreakPos_ = param.breakPos; // restore our ix
+            return true;
+        }
+
+        // the text is not going to fit anyway (anymore), no need to push it
+        return false;
+    }
+
+    void UpdateSolution(int64_t& bestLocalScore, const int64_t overallScore, std::vector<SkScalar>& currentBest)
+    {
+        if (overallScore > bestLocalScore) {
+            bestLocalScore = overallScore;
+            currentBest = current_;
+        }
     }
 
 private:
