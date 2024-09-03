@@ -410,6 +410,8 @@ private:
 
     size_t fLineNumber;
     uint32_t hash_{0u};
+
+    TextRange middleEllipsisRange{Empty_Range};
 };
 }  // namespace textlayout
 }  // namespace skia
