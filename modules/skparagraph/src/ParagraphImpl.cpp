@@ -655,7 +655,7 @@ TextRange ParagraphImpl::getEllipsisTextRange() {
         if (line.getTextRangeReplacedByEllipsis().empty()) {
             continue;
         }
-        TextRange& ellipsisClusterRange = line.getTextRangeReplacedByEllipsis();
+        auto ellipsisClusterRange = line.getTextRangeReplacedByEllipsis();
         ellipsisTextRange = TextRange(getUTF16Index(ellipsisClusterRange.start),
                                       getUTF16Index(ellipsisClusterRange.end));
         return ellipsisTextRange;
