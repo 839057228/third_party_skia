@@ -132,6 +132,8 @@ public:
 
     size_t lineNumber() override { return fLineNumber; }
 
+    TextRange getEllipsisTextRange() override;
+
     TextLine& addLine(SkVector offset, SkVector advance,
                       TextRange textExcludingSpaces, TextRange text, TextRange textIncludingNewlines,
                       ClusterRange clusters, ClusterRange clustersWithGhosts, SkScalar widthWithSpaces,
@@ -408,6 +410,8 @@ private:
 
     size_t fLineNumber;
     uint32_t hash_{0u};
+
+    TextRange middleEllipsisRange{EMPTY_RANGE};
 };
 }  // namespace textlayout
 }  // namespace skia
