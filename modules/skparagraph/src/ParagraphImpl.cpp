@@ -304,6 +304,8 @@ bool ParagraphImpl::middleEllipsisDeal()
                 charend = ltrTextSize[end].charOver;
                 fText.remove(ltrTextSize[start].charbegin, ltrTextSize[end].charOver - ltrTextSize[start].charbegin);
                 fText.insert(ltrTextSize[start].charbegin, ellStr);
+                TextRange deletedRange(charbegin, charend);
+                middleEllipsisRange = deletedRange;
             }
         }
         ltrTextSize.clear();
@@ -319,6 +321,8 @@ bool ParagraphImpl::middleEllipsisDeal()
             fText.remove(rtlTextSize[start - 1].charbegin,
                 rtlTextSize[end + PARAM_DOUBLE].charbegin - rtlTextSize[start - 1].charbegin);
             fText.insert(rtlTextSize[start - 1].charbegin, ellStr);
+            TextRange deletedRange(charbegin, charend);
+            middleEllipsisRange = deletedRange;
         }
         rtlTextSize.clear();
     }
@@ -327,6 +331,7 @@ bool ParagraphImpl::middleEllipsisDeal()
         TextRange deletedRange(charbegin, charend);
         resetTextStyleRange(deletedRange);
         resetPlaceholderRange(deletedRange);
+        middleEllipsisRange = deletedRange;
     }
 
     // end = 0 means the text does not exceed the width limit
@@ -462,6 +467,7 @@ void ParagraphImpl::prepareForMiddleEllipsis(SkScalar rawWidth)
         fText = tmpParagraph->fText;
         fTextStyles = tmpParagraph->fTextStyles;
         fPlaceholders = tmpParagraph->fPlaceholders;
+        middleEllipsisRange = tmpParagraph->middleEllipsisRange;
     }
 }
 
@@ -640,6 +646,9 @@ void ParagraphImpl::paint(ParagraphPainter* painter, RSPath* path, SkScalar hOff
 }
 
 TextRange ParagraphImpl::getEllipsisTextRange() {
+    if (!middleEllipsisRange.empty()) {
+        return middleEllipsisRange;
+    }
     TextRange ellipsisTextRange = EMPTY_RANGE;
     this->ensureUTF16Mapping();
     for (const auto& line: fLines) {
