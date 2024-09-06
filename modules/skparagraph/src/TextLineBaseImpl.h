@@ -29,6 +29,7 @@ public:
     SkRange<size_t> getTextRange() const override;
     void paint(ParagraphPainter* painter, SkScalar x, SkScalar y) override;
 
+    std::unique_ptr<TextLineBase> createJustifiedLine(double factor, double width) override;
 private:
     TextLine* fVisitorTextLine;
 };

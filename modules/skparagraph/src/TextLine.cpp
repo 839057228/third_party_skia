@@ -1085,6 +1085,66 @@ void TextLine::createHeadEllipsis(SkScalar maxWidth, const SkString& ellipsis, b
     ellipsisNotFitProcess(EllipsisModal::HEAD);
 }
 
+#ifdef OHOS_SUPPORT
+void TextLine::createMiddleEllipsis(SkScalar maxWidth, const SkString& ellipsis) {
+    SkScalar width = 0.0;
+    std::unique_ptr<Run> ellipsisRun = nullptr;
+    RunIndex lastRun = EMPTY_RUN;
+
+    SkString middleText = SkString(fOwner->text().data() + fText.start, fText.end - fText.start);
+    size_t start = fGhostClusterRange.start;
+    size_t end = fGhostClusterRange.end;
+    while (start < end) {
+        auto& startCluster = fOwner->cluster(start);
+        auto& endCluster = fOwner->cluster(end - 1);
+
+        if (lastRun != startCluster.runIndex()) {
+            ellipsisRun = this->shapeEllipsis(ellipsis, &startCluster);
+            lastRun = startCluster.runIndex();
+        }
+
+        // Check for start position.
+        if (ellipsisRun != nullptr && width + ellipsisRun->advance().fX < maxWidth) {
+            width += startCluster.width();
+            start++;
+        }
+
+        // Check for end position.
+        if (ellipsisRun != nullptr && width + ellipsisRun->advance().fX < maxWidth && start < end) {
+            width += endCluster.width();
+            end--;
+        }
+
+        // Check if we can fit the ellipsis now.
+        if (ellipsisRun != nullptr && width + ellipsisRun->advance().fX >= maxWidth) {
+            fAdvance.fX = width + ellipsisRun->advance().fX;
+            middleText.remove(0, endCluster.textRange().start - fText.start);
+            middleText.insert(0, ellipsis);
+            ellipsisRun = this->shapeEllipsis(middleText, &startCluster);
+            fEllipsis = std::move(ellipsisRun);
+            fEllipsis->setOwner(fOwner);
+            fEllipsis->fTextRange =
+                TextRange(startCluster.textRange().end, startCluster.textRange().end + middleText.size());
+            fEllipsis->fClusterStart = startCluster.textRange().end;
+            // Get the last run directions after clipping
+            fEllipsisIndex = startCluster.runIndex();
+            fLastClipRunLtr = fOwner->run(fEllipsisIndex).leftToRight();
+            fTextRangeReplacedByEllipsis = TextRange(startCluster.textRange().end, fOwner->text().size());
+
+            // Let's update the line
+            fClusterRange.end = start;
+            fGhostClusterRange.end = fClusterRange.end;
+            fText.end = startCluster.textRange().end;
+            fTextIncludingNewlines.end = startCluster.textRange().end;
+            fTextExcludingSpaces.end = startCluster.textRange().end;
+            break;
+        }
+    }
+
+    fWidthWithSpaces = width;
+}
+#endif
+
 static inline SkUnichar nextUtf8Unit(const char** ptr, const char* end) {
     SkUnichar val = SkUTF::NextUTF8(ptr, end);
     return val < 0 ? 0xFFFD : val;
@@ -2233,6 +2293,20 @@ std::vector<std::unique_ptr<RunBase>> TextLine::getGlyphRuns() const
         runBases.emplace_back(std::move(runBaseImplPtr));
     }
     return runBases;
+}
+
+std::unique_ptr<TextLineBase> TextLine::createJustifiedLine(double factor, double width)
+{
+    double lineWidth = widthWithEllipsisSpaces();
+    if (factor > 0 && width > lineWidth) {
+        TextLine textLine = CloneSelf();
+        double dstWidth = (factor < 1) ? (lineWidth + factor * width) : width;
+        textLine.fTextBlobCachePopulated = false;
+        textLine.justify(dstWidth);
+        return std::make_unique<TextLineBaseImpl>(std::make_unique<TextLine>(std::move(textLine)));
+    }
+
+    return nullptr;
 }
 
 TextLine TextLine::CloneSelf()

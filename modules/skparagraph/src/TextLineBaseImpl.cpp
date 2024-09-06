@@ -55,5 +55,14 @@ void TextLineBaseImpl::paint(ParagraphPainter* painter, SkScalar x, SkScalar y)
     return fVisitorTextLine->paint(painter, x, y);
 }
 
+std::unique_ptr<TextLineBase> TextLineBaseImpl::createJustifiedLine(double factor, double width)
+{
+    if (!fVisitorTextLine) {
+        return nullptr;
+    }
+
+    return fVisitorTextLine->createJustifiedLine(factor, width);
+}
+
 }  // namespace textlayout
 }  // namespace skia
