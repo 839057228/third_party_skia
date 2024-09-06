@@ -1471,8 +1471,8 @@ SkScalar TextLine::iterateThroughSingleRunByStyles(TextAdjustment textAdjustment
                visitor(fTextRangeReplacedByEllipsis, block->fStyle, clipContext);
                return run->advance().fX;
            }
-        }
 #endif
+        }
         SkASSERT(false);
     }
 
