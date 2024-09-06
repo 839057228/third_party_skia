@@ -7,12 +7,19 @@
 
 #include "src/utils/SkShaperJSONWriter.h"
 
+#include "include/core/SkFont.h"
+#include "include/core/SkSpan.h"
+#include "include/core/SkString.h"
+#include "include/core/SkTypeface.h"
+#include "include/private/SkTo.h"
+#include "src/utils/SkUTF.h"
+#include "src/utils/SkJSONWriter.h"
+
 #include <algorithm>
+#include <cstddef>
 #include <limits>
 #include <string>
-
-#include "src/utils/SkJSONWriter.h"
-#include "src/utils/SkUTF.h"
+#include <type_traits>
 
 SkShaperJSONWriter::SkShaperJSONWriter(SkJSONWriter* JSONWriter, const char* utf8, size_t size)
         : fJSONWriter{JSONWriter}
@@ -129,7 +136,7 @@ void SkShaperJSONWriter::commitRunBuffer(const SkShaper::RunHandler::RunInfo& in
 
 void SkShaperJSONWriter::BreakupClusters(size_t utf8Begin, size_t utf8End,
                                          SkSpan<const uint32_t> clusters,
-                                         const BreakupCluastersCallback& processMToN) {
+                                         const BreakupClustersCallback& processMToN) {
 
     if (clusters.front() <= clusters.back()) {
         // Handle left-to-right text direction

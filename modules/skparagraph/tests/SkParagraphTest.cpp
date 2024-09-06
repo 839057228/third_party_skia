@@ -32,7 +32,7 @@
 #include "modules/skparagraph/src/ParagraphImpl.h"
 #include "modules/skparagraph/src/Run.h"
 #include "modules/skparagraph/src/TextLine.h"
-#include "modules/skparagraph/tests/SkShaperJSONWriter.h"
+#include "src/utils/SkShaperJSONWriter.h"
 #include "modules/skparagraph/utils/TestFontCollection.h"
 #include "src/core/SkOSFile.h"
 #include "src/utils/SkOSPath.h"
@@ -47,8 +47,6 @@
 #include <utility>
 #include <vector>
 #include <thread>
-
-using namespace skia_private;
 
 struct GrContextOptions;
 
@@ -7427,18 +7425,18 @@ UNIX_ONLY_TEST(SkParagraph_MultiStyle_Zalgo, reporter) {
     text_style.setFontSize(20);
     text_style.setColor(SK_ColorRED);
     builder.pushStyle(text_style);
-    builder.addText(text.data(), K + 3);
+    builder.addText(text.c_str(), K + 3);
     text_style.setColor(SK_ColorBLUE);
     text_style.setBackgroundColor(SkPaint(SkColors::kYellow));
     builder.pushStyle(text_style);
-    builder.addText(text.data() + K + 3, P - K - 3 + 6);
+    builder.addText(text.c_str() + K + 3, P - K - 3 + 6);
     text_style.setColor(SK_ColorGREEN);
     builder.pushStyle(text_style);
-    builder.addText(text.data() + P + 6, h - P - 6);
+    builder.addText(text.c_str() + P + 6, h - P - 6);
     text_style.setColor(SK_ColorBLACK);
     text_style.setBackgroundColor(SkPaint(SkColors::kLtGray));
     builder.pushStyle(text_style);
-    builder.addText(text.data() + h, text.size() - h);
+    builder.addText(text.c_str() + h, text.size() - h);
     auto paragraph = builder.Build();
     paragraph->layout(TestCanvasWidth);
     paragraph->paint(canvas.get(), 0, paragraph->getHeight() / 2);

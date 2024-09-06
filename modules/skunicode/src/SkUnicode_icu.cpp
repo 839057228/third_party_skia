@@ -288,15 +288,15 @@ class SkUnicode_icu : public SkUnicode {
         return true;
     }
 
-    static bool isControl(SkUnichar utf8) {
+    bool isControl(SkUnichar utf8) override {
         return sk_u_iscntrl(utf8);
     }
 
-    static bool isWhitespace(SkUnichar utf8) {
+    bool isWhitespace(SkUnichar utf8) override {
         return sk_u_isWhitespace(utf8);
     }
 
-    static bool isSpace(SkUnichar utf8) {
+    bool isSpace(SkUnichar utf8) override {
         return sk_u_isspace(utf8);
     }
 
@@ -412,13 +412,13 @@ public:
                 }
             }
             for (auto i = before; i < after; ++i) {
-                if (SkUnicode_icu::isSpace(unichar)) {
+                if (this->isSpace(unichar)) {
                     results->at(i) |= SkUnicode::kPartOfIntraWordBreak;
                 }
-                if (SkUnicode_icu::isWhitespace(unichar)) {
+                if (this->isWhitespace(unichar)) {
                     results->at(i) |= SkUnicode::kPartOfWhiteSpaceBreak;
                 }
-                if (SkUnicode_icu::isControl(unichar)) {
+                if (this->isControl(unichar)) {
                     results->at(i) |= SkUnicode::kControl;
                 }
                 if (SkUnicode_icu::isIdeographic(unichar)) {
@@ -437,7 +437,7 @@ public:
 
         // Get white spaces
         this->forEachCodepoint((char16_t*)&utf16[0], utf16Units,
-           [results, replaceTabs, &utf16](SkUnichar unichar, int32_t start, int32_t end) {
+           [this, results, replaceTabs, &utf16](SkUnichar unichar, int32_t start, int32_t end) {
                 for (auto i = start; i < end; ++i) {
                     if (replaceTabs && SkUnicode_icu::isTabulation(unichar)) {
                         results->at(i) |= SkUnicode::kTabulation;
@@ -446,13 +446,13 @@ public:
                             utf16[start] = ' ';
                         }
                     }
-                    if (SkUnicode_icu::isSpace(unichar)) {
+                    if (this->isSpace(unichar)) {
                         results->at(i) |= SkUnicode::kPartOfIntraWordBreak;
                     }
-                    if (SkUnicode_icu::isWhitespace(unichar)) {
+                    if (this->isWhitespace(unichar)) {
                         results->at(i) |= SkUnicode::kPartOfWhiteSpaceBreak;
                     }
-                    if (SkUnicode_icu::isControl(unichar)) {
+                    if (this->isControl(unichar)) {
                         results->at(i) |= SkUnicode::kControl;
                     }
                 }

@@ -1,5 +1,5 @@
 // Copyright 2019 Google LLC.
-#include "include/ParagraphStyle.h"
+#include "modules/skparagraph/include/ParagraphStyle.h"
 #include "modules/skparagraph/src/ParagraphImpl.h"
 #include "modules/skparagraph/src/TextWrapper.h"
 #include <cfloat>
