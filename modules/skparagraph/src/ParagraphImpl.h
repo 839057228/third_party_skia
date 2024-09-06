@@ -339,15 +339,17 @@ private:
         const TextRange& deletedRange, const size_t& ellSize);
     void resetTextStyleRange(const TextRange& deletedRange);
     void resetPlaceholderRange(const TextRange& deletedRange);
-    void setSize(SkScalar height, SkScalar width, SkScalar longestLine) {
+    void setSize(SkScalar height, SkScalar width, SkScalar longestLine, SkScalar longestLineWithIndent) {
         fHeight = height;
         fWidth = width;
         fLongestLine = longestLine;
+        fLongestLineWithIndent = longestLineWithIndent;
     }
-    void getSize(SkScalar& height, SkScalar& width, SkScalar& longestLine) {
+    void getSize(SkScalar& height, SkScalar& width, SkScalar& longestLine, SkScalar& longestLineWithIndent) {
         height = fHeight;
         width = fWidth;
         longestLine = fLongestLine;
+        longestLineWithIndent = fLongestLineWithIndent;
     }
     void setIntrinsicSize(SkScalar maxIntrinsicWidth, SkScalar minIntrinsicWidth, SkScalar alphabeticBaseline,
                           SkScalar ideographicBaseline, bool exceededMaxLines) {
