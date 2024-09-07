@@ -69,11 +69,11 @@ enum class ScaleOP {
     DECOMPRESS,
 };
 #ifdef USE_SKIA_TXT
-void scaleFontWithCompressionConfig(RSFont& font, ScaleOP op);
-void metricsIncludeFontPadding(RSFontMetrics* metrics, const RSFont& font);
+void scaleFontWithCompressionConfig(RSFont& font, ScaleOP op, bool adapterTextHeight);
+void metricsIncludeFontPadding(RSFontMetrics* metrics, const RSFont& font, bool adapterTextHeight);
 #else
-void scaleFontWithCompressionConfig(SkFont& font, ScaleOP op);
-void metricsIncludeFontPadding(SkFontMetrics* metrics, const SkFont& font);
+void scaleFontWithCompressionConfig(SkFont& font, ScaleOP op, bool adapterTextHeight);
+void metricsIncludeFontPadding(SkFontMetrics* metrics, const SkFont& font, bool adapterTextHeight);
 #endif
 #endif
 
@@ -493,19 +493,25 @@ public:
         fForceStrut = false;
     }
 
-#ifndef USE_SKIA_TXT
+#ifdef OHOS_SUPPORT
+#ifdef USE_SKIA_TXT
+    InternalLineMetrics(const RSFont& font, bool forceStrut, bool adapterTextHeight) {
+        RSFontMetrics metrics;
+        auto compressFont = font;
+        scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS, adapterTextHeight);
+        compressFont.GetMetrics(&metrics);
+#else
+    InternalLineMetrics(const SkFont& font, bool forceStrut, bool adapterTextHeight) {
+        SkFontMetrics metrics;
+        auto compressFont = font;
+        scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS, adapterTextHeight);
+        compressFont.getMetrics(&metrics);
+#endif
+        metricsIncludeFontPadding(&metrics, font, adapterTextHeight);
+#else
     InternalLineMetrics(const SkFont& font, bool forceStrut) {
         SkFontMetrics metrics;
         font.getMetrics(&metrics);
-#else
-    InternalLineMetrics(const RSFont& font, bool forceStrut) {
-        RSFontMetrics metrics;
-        font.GetMetrics(&metrics);
-#endif
-#ifdef OHOS_SUPPORT
-        auto decompressFont = font;
-        scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS);
-        metricsIncludeFontPadding(&metrics, decompressFont);
 #endif
         fAscent = metrics.fAscent;
         fDescent = metrics.fDescent;
