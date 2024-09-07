@@ -174,38 +174,27 @@ bool TextStyle::matchOneAttribute(StyleType styleType, const TextStyle& other) c
     }
 }
 
-#ifndef USE_SKIA_TXT
-void TextStyle::getFontMetrics(SkFontMetrics* metrics) const {
-#else
-void TextStyle::getFontMetrics(RSFontMetrics* metrics) const {
-#endif
-#ifndef USE_SKIA_TXT
-    SkFont font(fTypeface, fFontSize);
-    font.setEdging(SkFont::Edging::kAntiAlias);
-    font.setSubpixel(true);
-    font.setHinting(SkFontHinting::kSlight);
 #ifdef OHOS_SUPPORT
-    auto compressFont = font;
-    scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS);
-    compressFont.getMetrics(metrics);
-    metricsIncludeFontPadding(metrics, font);
-#else
-    font.getMetrics(metrics);
-#endif
-#else
+#ifdef USE_SKIA_TXT
+void TextStyle::getFontMetrics(RSFontMetrics* metrics, bool adapterTextHeight) const {
     RSFont font(fTypeface, fFontSize, 1, 0);
     font.SetEdging(RSDrawing::FontEdging::ANTI_ALIAS);
     font.SetHinting(RSDrawing::FontHinting::SLIGHT);
     font.SetSubpixel(true);
-#ifdef OHOS_SUPPORT
     auto compressFont = font;
-    scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS);
+    scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS, adapterTextHeight);
     compressFont.GetMetrics(metrics);
-    metricsIncludeFontPadding(metrics, font);
 #else
-    font.GetMetrics(metrics);
+void TextStyle::getFontMetrics(SkFontMetrics* metrics, bool adapterTextHeight) const {
+    SkFont font(fTypeface, fFontSize);
+    font.setEdging(SkFont::Edging::kAntiAlias);
+    font.setSubpixel(true);
+    font.setHinting(SkFontHinting::kSlight);
+    auto compressFont = font;
+    scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS, adapterTextHeight);
+    compressFont.getMetrics(metrics);
 #endif
-#endif
+    metricsIncludeFontPadding(metrics, font, adapterTextHeight);
     if (fHeightOverride) {
         auto multiplier = fHeight * fFontSize;
         auto height = metrics->fDescent - metrics->fAscent + metrics->fLeading;
@@ -220,6 +209,28 @@ void TextStyle::getFontMetrics(RSFontMetrics* metrics) const {
     metrics->fAscent += fBaselineShift;
     metrics->fDescent += fBaselineShift;
 }
+#else
+void TextStyle::getFontMetrics(SkFontMetrics* metrics) const {
+    SkFont font(fTypeface, fFontSize);
+    font.setEdging(SkFont::Edging::kAntiAlias);
+    font.setSubpixel(true);
+    font.setHinting(SkFontHinting::kSlight);
+    font.getMetrics(metrics);
+    if (fHeightOverride) {
+        auto multiplier = fHeight * fFontSize;
+        auto height = metrics->fDescent - metrics->fAscent + metrics->fLeading;
+        metrics->fAscent = (metrics->fAscent - metrics->fLeading / 2) * multiplier / height;
+        metrics->fDescent = (metrics->fDescent + metrics->fLeading / 2) * multiplier / height;
+
+    } else {
+        metrics->fAscent = (metrics->fAscent - metrics->fLeading / 2);
+        metrics->fDescent = (metrics->fDescent + metrics->fLeading / 2);
+    }
+    // If we shift the baseline we need to make sure the shifted text fits the line
+    metrics->fAscent += fBaselineShift;
+    metrics->fDescent += fBaselineShift;
+}
+#endif
 
 void TextStyle::setFontArguments(const std::optional<SkFontArguments>& args) {
     if (!args) {
