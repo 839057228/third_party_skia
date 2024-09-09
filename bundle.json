@@ -29,6 +29,8 @@
                 "hitrace",
                 "init",
                 "bounds_checking_function",
+                "memmgr",
+                "ffrt",
                 "zlib",
                 "jsoncpp",
                 "egl",
