@@ -71,7 +71,7 @@ public:
 
 private:
     GrVkAMDMemoryAllocator(VmaAllocator allocator, sk_sp<const GrVkInterface> interface,
-                           bool mustUseCoherentHostVisibleMemory);
+                           bool mustUseCoherentHostVisibleMemory, bool cacheFlag);
 
     VmaAllocator fAllocator;
 
@@ -84,6 +84,8 @@ private:
     // to support a host visible and coherent memory type. This is used to work around bugs for
     // devices that don't handle non coherent memory correctly.
     bool fMustUseCoherentHostVisibleMemory;
+
+    bool fCacheFlag = false;
 
     using INHERITED = GrVkMemoryAllocator;
 };
