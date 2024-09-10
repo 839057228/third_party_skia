@@ -17,6 +17,26 @@
 #include <string>
 #endif
 
+#ifdef OHOS_SUPPORT
+#include <vector>
+#endif
+enum FontCheckCode {
+    SUCCESSED                  = 0,  // no error
+    ERROR_FILE_NOT_EXISTS      = 1,  // the file does not exist
+    ERROR_OPEN_FILE_FAILED     = 2,  // the file failed to open
+    ERROR_READ_FILE_FAILED     = 3,  // file read failed
+    ERROR_SEEK_FAILED          = 4,  // seek failed
+    ERROR_GET_SIZE_FAILED      = 5,  // get size failed
+    ERROR_TYPE_OTHER           = 10, // other reasons, such as empty input parameters or other internal reasons
+    ERROR_PARSE_CONFIG_FAILED  = 11, // failed to parse the JSON configuration file
+};
+
+struct SkFullname {
+    // a string of bytes (without a terminating `NULL` byte) or containing UTF-16BE entities.
+    std::unique_ptr<uint8_t[]> strData;
+    uint32_t strLen;
+};
+
 class SkData;
 class SkFontData;
 class SkStreamAsset;
@@ -142,6 +162,25 @@ public:
     {
         containerFontPath = containerFontBasePath;
         runtimeOS = runtime;
+    }
+#endif
+
+#ifdef OHOS_SUPPORT
+    /**
+     *  Adding a base class interface function to a subclass, generally doesn't go here
+     *  0 means valid
+     */
+    virtual int GetFontFullname(const int fontFd, std::vector<SkFullname> &fullnameVec) const
+    {
+        return ERROR_TYPE_OTHER;
+    }
+    /**
+     *  Adding a base class interface function to a subclass, generally doesn't go here
+     *  0 means success
+     */
+    virtual int ParseInstallFontConfig(const std::string& configPath, std::vector<std::string>& fontPathVec)
+    {
+        return ERROR_PARSE_CONFIG_FAILED;
     }
 #endif
 
