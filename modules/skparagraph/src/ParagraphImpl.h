@@ -19,7 +19,9 @@
 #include "modules/skparagraph/include/DartTypes.h"
 #include "modules/skparagraph/include/FontCollection.h"
 #include "modules/skparagraph/include/Paragraph.h"
+#ifdef OHOS_SUPPORT
 #include "modules/skparagraph/include/ParagraphBuilder.h"
+#endif
 #include "modules/skparagraph/include/ParagraphCache.h"
 #include "modules/skparagraph/include/ParagraphStyle.h"
 #include "modules/skparagraph/include/TextLineBase.h"
@@ -429,7 +431,9 @@ private:
     InternalLineMetrics fStrutMetrics;
 
     SkScalar fOldWidth;
+#ifdef OHOS_SUPPORT
     SkScalar fOldLayoutWidth;   // Only to be used for hyphening
+#endif
     SkScalar fOldHeight;
     SkScalar fMaxWidthWithTrailingSpaces;
     SkScalar fOldMaxWidth;

@@ -69,6 +69,7 @@ float getHyphenPixelWidth(sk_sp<FontCollection> fontCollection, const StrutStyle
     return width;
 }
 
+#ifdef OHOS_SUPPORT
 std::vector<size_t> findSoftHyphens(const SkString& utf8)
 {
     std::vector<size_t> result;
@@ -126,7 +127,7 @@ std::vector<size_t> softBreakHyphens(int w, skia::textlayout::ParagraphImpl* par
 bool hasTextHyphen(const SkString& text) {
     return text.find("\u00AD") != -1 || text.find("\u2010") != -1;
 }
-
+#endif // OHOS_SUPPORT
 }  // namespace
 
 TextRange operator*(const TextRange& a, const TextRange& b) {
@@ -199,7 +200,9 @@ ParagraphImpl::ParagraphImpl(const SkString& text,
         , fPicture(nullptr)
         , fStrutMetrics(false)
         , fOldWidth(0)
+#ifdef OHOS_SUPPORT
         , fOldLayoutWidth(0)
+#endif
         , fOldHeight(0)
         , fUnicode(std::move(unicode))
         , fHasLineBreaks(false)
@@ -725,6 +728,7 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
     }
     //SkDebugf("layout('%s', %f): %f %f\n", fText.c_str(), rawWidth, fMinIntrinsicWidth, fMaxIntrinsicWidth);
 
+#ifdef OHOS_SUPPORT
     const bool hasHighQualityBreakStrategy = this->getLineBreakStrategy() == LineBreakStrategy::HIGH_QUALITY;
     const bool hasNewLayoutWidth = fOldLayoutWidth != floorWidth;
     if (hasHighQualityBreakStrategy && hasNewLayoutWidth && hasTextHyphen(this->fText)) {
@@ -733,6 +737,7 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
             layoutWithHyphens(builder, floorWidth);
         }
     }
+#endif // OHOS_SUPPORT
 }
 
 void ParagraphImpl::paint(SkCanvas* canvas, SkScalar x, SkScalar y) {
@@ -2441,6 +2446,7 @@ std::unique_ptr<Paragraph> ParagraphImpl::CloneSelf()
     return paragraph;
 }
 
+#ifdef OHOS_SUPPORT
 void ParagraphImpl::layoutWithHyphens(std::unique_ptr<ParagraphBuilder>& builder, SkScalar w) {
     SkASSERT(builder);
     SkASSERT(w > 0.0f);         // Only positive widths possible
@@ -2479,6 +2485,7 @@ void ParagraphImpl::layoutWithHyphens(std::unique_ptr<ParagraphBuilder>& builder
         oldRuns[i].fClusterIndexes = newRuns[i].fClusterIndexes;
     }
 }
+#endif // OHOS_SUPPORT
 
 }  // namespace textlayout
 }  // namespace skia
