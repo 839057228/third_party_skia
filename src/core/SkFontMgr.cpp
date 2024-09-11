@@ -151,6 +151,11 @@ std::vector<sk_sp<SkTypeface>> SkFontMgr::getSystemFonts()
 {
     return this->onGetSystemFonts();
 }
+
+std::vector<sk_sp<SkTypeface>> SkFontMgr::onGetSystemFonts()
+{
+    return {};
+}
 #endif
 
 sk_sp<SkFontMgr> SkFontMgr::RefEmpty() {
