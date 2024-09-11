@@ -150,6 +150,9 @@ protected:
     sk_sp<SkTypeface> onMakeFromStreamArgs(std::unique_ptr<SkStreamAsset>, const SkFontArguments&) const override;
     sk_sp<SkTypeface> onMakeFromFile(const char path[], int ttcIndex) const override;
     sk_sp<SkTypeface> onLegacyMakeTypeface(const char familyName[], SkFontStyle style) const override;
+#ifdef OHOS_SUPPORT
+    virtual std::vector<sk_sp<SkTypeface>> onGetSystemFonts() const override;
+#endif
 
 private:
     Families fFamilies;
