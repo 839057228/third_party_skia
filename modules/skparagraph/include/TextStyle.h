@@ -325,10 +325,14 @@ public:
     TextBaseline getTextBaseline() const { return fTextBaseline; }
     void setTextBaseline(TextBaseline baseline) { fTextBaseline = baseline; }
 
-#ifndef USE_SKIA_TXT
-    void getFontMetrics(SkFontMetrics* metrics) const;
+#ifdef OHOS_SUPPORT
+#ifdef USE_SKIA_TXT
+    void getFontMetrics(RSFontMetrics* metrics, bool adapterTextHeight) const;
 #else
-    void getFontMetrics(RSFontMetrics* metrics) const;
+    void getFontMetrics(SkFontMetrics* metrics, bool adapterTextHeight) const;
+#endif
+#else
+    void getFontMetrics(SkFontMetrics* metrics) const;
 #endif
 
     bool isPlaceholder() const { return fIsPlaceholder; }
