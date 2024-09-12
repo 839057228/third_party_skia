@@ -9,7 +9,6 @@
 #define GrResourceCache_DEFINED
 
 #include <set>
-#include <sstream>
 #include <stack>
 
 #include "include/core/SkLog.h"
@@ -293,6 +292,28 @@ public:
 
     std::set<GrGpuResourceTag> getAllGrGpuResourceTags() const; // Get the tag of all GPU resources
 
+    // OH ISSUE: get the memory information of the updated pid.
+    void getUpdatedMemoryMap(std::unordered_map<int32_t, size_t> &out);
+
+    // OH ISSUE: change the fbyte when the resource tag changes.
+    void changeByteOfPid(int32_t beforePid, int32_t afterPid, size_t bytes);
+
+#ifdef SKIA_DFX_FOR_OHOS
+    void dumpInfo(SkString* out);
+    std::string cacheInfo();
+
+#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+    static bool purgeUnlocakedResTraceEnabled_;
+    struct SimpleCacheInfo {
+        int fPurgeableQueueCount;
+        int fNonpurgeableResourcesCount;
+        size_t fPurgeableBytes;
+        int fBudgetedCount;
+        size_t fBudgetedBytes;
+    };
+#endif
+#endif
+
 private:
     ///////////////////////////////////////////////////////////////////////////
     /// @name Methods accessible via ResourceAccess
@@ -327,7 +348,43 @@ private:
     void validate() const {}
 #endif
 
-    void dumpPidResource();
+#ifdef SKIA_DFX_FOR_OHOS
+#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+    void traceBeforePurgeUnlockRes(const std::string& method, SimpleCacheInfo& simpleCacheInfo);
+    void traceAfterPurgeUnlockRes(const std::string& method, const SimpleCacheInfo& simpleCacheInfo);
+    std::string cacheInfoComparison(const SimpleCacheInfo& simpleCacheInfo);
+#endif
+    std::string cacheInfoPurgeableQueue();
+    std::string cacheInfoNoPurgeableQueue();
+    void updatePurgeableWidMap(GrGpuResource* resource,
+                     std::map<uint32_t, std::string>& nameInfoWid,
+                     std::map<uint32_t, int>& sizeInfoWid,
+                     std::map<uint32_t, int>& pidInfoWid,
+                     std::map<uint32_t, int>& countInfoWid);
+    void updatePurgeablePidMap(GrGpuResource* resource,
+                     std::map<uint32_t, std::string>& nameInfoPid,
+                     std::map<uint32_t, int>& sizeInfoPid,
+                     std::map<uint32_t, int>& countInfoPid);
+    void updatePurgeableFidMap(GrGpuResource* resource,
+                     std::map<uint32_t, std::string>& nameInfoFid,
+                     std::map<uint32_t, int>& sizeInfoFid,
+                     std::map<uint32_t, int>& countInfoFid);
+    void updatePurgeableWidInfo(std::string& infoStr,
+                     std::map<uint32_t, std::string>& nameInfoWid,
+                     std::map<uint32_t, int>& sizeInfoWid,
+                     std::map<uint32_t, int>& pidInfoWid,
+                     std::map<uint32_t, int>& countInfoWid);
+    void updatePurgeablePidInfo(std::string& infoStr,
+                     std::map<uint32_t, std::string>& nameInfoPid,
+                     std::map<uint32_t, int>& sizeInfoPid,
+                     std::map<uint32_t, int>& countInfoPid);
+    void updatePurgeableFidInfo(std::string& infoStr,
+                     std::map<uint32_t, std::string>& nameInfoFid,
+                     std::map<uint32_t, int>& sizeInfoFid,
+                     std::map<uint32_t, int>& countInfoFid);
+    void updatePurgeableUnknownInfo(std::string& infoStr, const std::string& unknownPrefix,
+        const int countUnknown, const int sizeUnknown);
+#endif
 
     class AutoValidate;
 
@@ -433,6 +490,11 @@ private:
 
     //Indicates the cached resource tags.
     std::stack<GrGpuResourceTag> grResourceTagCacheStack;
+
+    // OH ISSUE: stores fBytes of each pid.
+    std::unordered_map<int32_t, size_t> fBytesOfPid;
+    // OH ISSUE: stores the memory information of the updated pid.
+    std::unordered_map<int32_t, size_t> fUpdatedBytesOfPid;
 };
 
 class GrResourceCache::ResourceAccess {
@@ -504,6 +566,12 @@ private:
      * Called by GrGpuResources when they change from budgeted to unbudgeted or vice versa.
      */
     void didChangeBudgetStatus(GrGpuResource* resource) { fCache->didChangeBudgetStatus(resource); }
+
+    // OH ISSUE: change the fbyte when the resource tag changes.
+    void changeByteOfPid(int32_t beforePid, int32_t afterPid, size_t bytes)
+    {
+        fCache->changeByteOfPid(beforePid, afterPid, bytes);
+    }
 
     // No taking addresses of this type.
     const ResourceAccess* operator&() const;

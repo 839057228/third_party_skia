@@ -78,7 +78,7 @@ std::vector<SkUnichar> ParagraphImpl::convertUtf8ToUnicode(const SkString& utf8)
     while (p < end) {
         auto tmp = p;
         auto unichar = SkUTF::NextUTF8(&p, end);
-        for(auto i = 0; i < p - tmp; ++i) {
+        for (auto i = 0; i < p - tmp; ++i) {
             fUnicodeIndexForUTF8Index.emplace_back(result.size());
         }
         result.emplace_back(unichar);
@@ -100,6 +100,9 @@ Paragraph::Paragraph(ParagraphStyle style, sk_sp<FontCollection> fonts)
             , fMaxIntrinsicWidth(0)
             , fMinIntrinsicWidth(0)
             , fLongestLine(0)
+#ifdef OHOS_SUPPORT
+            , fLongestLineWithIndent(0)
+#endif
             , fExceededMaxLines(0)
 { }
 
@@ -179,7 +182,7 @@ bool ParagraphImpl::GetLineFontMetrics(const size_t lineNumber, size_t& charNumb
         size_t currentRunCharNumber = targetRun.clusterRange().end -
             targetRun.clusterRange().start;
         for (;textRange < lineCharCount; textRange++) {
-            if(++runClock > currentRunCharNumber) {
+            if (++runClock > currentRunCharNumber) {
                 break;
             }
 #ifndef USE_SKIA_TXT
@@ -540,7 +543,8 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
                 this->fOldHeight = this->fHeight;
 
                 return;
-            } else {
+            } else if (!(fParagraphStyle.getMaxLines() == 1 &&
+                fParagraphStyle.getEllipsisMod() == EllipsisModal::MIDDLE)) {
                 // Add the paragraph to the cache
                 paragraphCache->updateParagraph(this);
             }
@@ -553,16 +557,21 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
         this->resolveStrut();
         this->computeEmptyMetrics();
         this->fLines.reset();
-
+#ifdef OHOS_SUPPORT
         // fast path
         if (!fHasLineBreaks &&
             !fHasWhitespacesInside &&
             fPlaceholders.size() == 1 &&
             (fRuns.size() == 1 && fRuns[0].fAdvance.fX <= floorWidth - this->detectIndents(0))) {
             positionShapedTextIntoLine(floorWidth);
-        } else {
+        } else if (!paragraphCache->GetStoredLayout(*this)) {
             breakShapedTextIntoLines(floorWidth);
+            // text breaking did not go to fast path and we did not have cached layout
+            paragraphCache->SetStoredLayout(*this);
         }
+#else
+        this->breakShapedTextIntoLines(floorWidth);
+#endif
         fState = kLineBroken;
     }
 
@@ -630,7 +639,6 @@ void ParagraphImpl::paint(ParagraphPainter* painter, RSPath* path, SkScalar hOff
             break;
     }
     hOffset += align * (fMaxIntrinsicWidth - style.getLetterSpacing() - path->GetLength(false));
-
     for (auto& line : fLines) {
         line.paint(painter, path, hOffset, vOffset);
     }
@@ -644,6 +652,9 @@ void ParagraphImpl::resetContext() {
     fMaxIntrinsicWidth = 0;
     fMinIntrinsicWidth = 0;
     fLongestLine = 0;
+#ifdef OHOS_SUPPORT
+    fLongestLineWithIndent = 0;
+#endif
     fMaxWidthWithTrailingSpaces = 0;
     fExceededMaxLines = false;
 }
@@ -1054,7 +1065,6 @@ SkScalar ParagraphImpl::detectIndents(size_t index)
     return indent;
 }
 
-#ifdef OHOS_SUPPORT
 void ParagraphImpl::positionShapedTextIntoLine(SkScalar maxWidth) {
     resetAutoSpacing();
     // This is a short version of a line breaking when we know that:
@@ -1099,23 +1109,27 @@ void ParagraphImpl::positionShapedTextIntoLine(SkScalar maxWidth) {
     advance.fY = metrics.height();
     auto clusterRange = ClusterRange(0, trailingSpaces);
     auto clusterRangeWithGhosts = ClusterRange(0, this->clusters().size() - 1);
-
     SkScalar offsetX = this->detectIndents(0);
-    this->addLine(SkPoint::Make(offsetX, 0), advance,
-                  textExcludingSpaces, textRange, textRange,
-                  clusterRange, clusterRangeWithGhosts, run.advance().x(),
-                  metrics);
-    auto longestLine = std::max(run.advance().fX, advance.fX);
+    auto &line = this->addLine(SkPoint::Make(offsetX, 0), advance,
+                               textExcludingSpaces, textRange, textRange,
+                               clusterRange, clusterRangeWithGhosts, run.advance().x(),
+                               metrics);
+    auto spacing = line.autoSpacing();
+    auto longestLine = std::max(run.advance().fX, advance.fX) + spacing;
     setSize(advance.fY, maxWidth, longestLine);
-    setLongestLineWithIndent(std::min(longestLine + offsetX, maxWidth));
+    setLongestLineWithIndent(longestLine + offsetX);
     setIntrinsicSize(run.advance().fX, advance.fX,
-            fLines.empty() ? fEmptyMetrics.alphabeticBaseline() : fLines.front().alphabeticBaseline(),
-            fLines.empty() ? fEmptyMetrics.ideographicBaseline() : fLines.front().ideographicBaseline(),
-            false);
+                     fLines.empty() ? fEmptyMetrics.alphabeticBaseline() : fLines.front().alphabeticBaseline(),
+                     fLines.empty() ? fEmptyMetrics.ideographicBaseline() : fLines.front().ideographicBaseline(),
+                     false);
+    return;
 }
 
 void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
     resetAutoSpacing();
+    for (auto& run : fRuns) {
+        run.resetAutoSpacing();
+    }
     TextWrapper textWrapper;
     textWrapper.breakTextIntoLines(
             this,
@@ -1142,10 +1156,9 @@ void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
                     line.createHeadEllipsis(noIndentWidth, this->getEllipsis(), true);
                 }
                 auto spacing = line.autoSpacing();
-                auto longestLine = std::max(line.width(), widthWithSpaces) + spacing;
+                auto longestLine = std::max(line.width(), line.widthWithEllipsisSpaces()) + spacing;
                 fLongestLine = std::max(fLongestLine, longestLine);
-                fLongestLineWithIndent =
-                        std::min(std::max(fLongestLineWithIndent, longestLine + indent), maxWidth);
+                fLongestLineWithIndent = std::max(fLongestLineWithIndent, longestLine + indent);
             });
     setSize(textWrapper.height(), maxWidth, fLongestLine);
     setIntrinsicSize(textWrapper.maxIntrinsicWidth(), textWrapper.minIntrinsicWidth(),
@@ -1153,104 +1166,6 @@ void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
         fLines.empty() ? fEmptyMetrics.ideographicBaseline() : fLines.front().ideographicBaseline(),
         textWrapper.exceededMaxLines());
 }
-#else
-void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
-
-    if (!fHasLineBreaks &&
-        !fHasWhitespacesInside &&
-        fPlaceholders.size() == 1 &&
-        fRuns.size() == 1 && fRuns[0].fAdvance.fX <= maxWidth) {
-        // This is a short version of a line breaking when we know that:
-        // 1. We have only one line of text
-        // 2. It's shaped into a single run
-        // 3. There are no placeholders
-        // 4. There are no linebreaks (which will format text into multiple lines)
-        // 5. There are no whitespaces so the minIntrinsicWidth=maxIntrinsicWidth
-        // (To think about that, the last condition is not quite right;
-        // we should calculate minIntrinsicWidth by soft line breaks.
-        // However, it's how it's done in Flutter now)
-        auto& run = this->fRuns[0];
-        auto advance = run.advance();
-        auto textRange = TextRange(0, this->text().size());
-        auto textExcludingSpaces = TextRange(0, fTrailingSpaces);
-        InternalLineMetrics metrics(this->strutForceHeight());
-        metrics.add(&run);
-        auto disableFirstAscent = this->paragraphStyle().getTextHeightBehavior() &
-                                  TextHeightBehavior::kDisableFirstAscent;
-        auto disableLastDescent = this->paragraphStyle().getTextHeightBehavior() &
-                                  TextHeightBehavior::kDisableLastDescent;
-        if (disableFirstAscent) {
-            metrics.fAscent = metrics.fRawAscent;
-        }
-        if (disableLastDescent) {
-            metrics.fDescent = metrics.fRawDescent;
-        }
-        if (this->strutEnabled()) {
-            this->strutMetrics().updateLineMetrics(metrics);
-        }
-        ClusterIndex trailingSpaces = fClusters.size();
-        do {
-            --trailingSpaces;
-            auto& cluster = fClusters[trailingSpaces];
-            if (!cluster.isWhitespaceBreak()) {
-                ++trailingSpaces;
-                break;
-            }
-            advance.fX -= cluster.width();
-        } while (trailingSpaces != 0);
-
-        advance.fY = metrics.height();
-        auto clusterRange = ClusterRange(0, trailingSpaces);
-        auto clusterRangeWithGhosts = ClusterRange(0, this->clusters().size() - 1);
-        this->addLine(SkPoint::Make(0, 0), advance,
-                      textExcludingSpaces, textRange, textRange,
-                      clusterRange, clusterRangeWithGhosts, run.advance().x(),
-                      metrics);
-
-        fLongestLine = nearlyZero(advance.fX) ? run.advance().fX : advance.fX;
-        fHeight = advance.fY;
-        fWidth = maxWidth;
-        fMaxIntrinsicWidth = run.advance().fX;
-        fMinIntrinsicWidth = advance.fX;
-        fAlphabeticBaseline = fLines.empty() ? fEmptyMetrics.alphabeticBaseline() : fLines.front().alphabeticBaseline();
-        fIdeographicBaseline = fLines.empty() ? fEmptyMetrics.ideographicBaseline() : fLines.front().ideographicBaseline();
-        fExceededMaxLines = false;
-        return;
-    }
-
-    TextWrapper textWrapper;
-    textWrapper.breakTextIntoLines(
-            this,
-            maxWidth,
-            [&](TextRange textExcludingSpaces,
-                TextRange text,
-                TextRange textWithNewlines,
-                ClusterRange clusters,
-                ClusterRange clustersWithGhosts,
-                SkScalar widthWithSpaces,
-                size_t startPos,
-                size_t endPos,
-                SkVector offset,
-                SkVector advance,
-                InternalLineMetrics metrics,
-                bool addEllipsis) {
-                // TODO: Take in account clipped edges
-                auto& line = this->addLine(offset, advance, textExcludingSpaces, text, textWithNewlines, clusters, clustersWithGhosts, widthWithSpaces, metrics);
-                if (addEllipsis) {
-                    line.createEllipsis(maxWidth, this->getEllipsis(), true);
-                }
-                fLongestLine = std::max(fLongestLine, nearlyZero(advance.fX) ? widthWithSpaces : advance.fX);
-            });
-
-    fHeight = textWrapper.height();
-    fWidth = maxWidth;
-    fMaxIntrinsicWidth = textWrapper.maxIntrinsicWidth();
-    fMinIntrinsicWidth = textWrapper.minIntrinsicWidth();
-    fAlphabeticBaseline = fLines.empty() ? fEmptyMetrics.alphabeticBaseline() : fLines.front().alphabeticBaseline();
-    fIdeographicBaseline = fLines.empty() ? fEmptyMetrics.ideographicBaseline() : fLines.front().ideographicBaseline();
-    fExceededMaxLines = textWrapper.exceededMaxLines();
-}
-#endif
 
 void ParagraphImpl::formatLines(SkScalar maxWidth) {
     auto effectiveAlign = fParagraphStyle.effective_align();
@@ -1363,7 +1278,7 @@ TextLine& ParagraphImpl::addLine(SkVector offset,
                                  SkScalar widthWithSpaces,
                                  InternalLineMetrics sizes) {
     // Define a list of styles that covers the line
-    auto blocks = findAllBlocks(textExcludingSpaces);
+    auto blocks = findAllBlocks(textIncludingNewLines);
     return fLines.emplace_back(this, offset, advance, blocks,
                                textExcludingSpaces, text, textIncludingNewLines,
                                clusters, clustersWithGhosts, widthWithSpaces, sizes);
@@ -2095,6 +2010,9 @@ std::unique_ptr<Paragraph> ParagraphImpl::CloneSelf()
     paragraph->fMaxIntrinsicWidth = this->fMaxIntrinsicWidth;
     paragraph->fMinIntrinsicWidth = this->fMinIntrinsicWidth;
     paragraph->fLongestLine = this->fLongestLine;
+#ifdef OHOS_SUPPORT
+    paragraph->fLongestLineWithIndent = this->fLongestLineWithIndent;
+#endif
     paragraph->fExceededMaxLines = this->fExceededMaxLines;
 
     paragraph->fLetterSpaceStyles = this->fLetterSpaceStyles;

@@ -12,6 +12,8 @@
 
 #include <array>
 
+#include <unordered_map>
+
 #include "include/gpu/GrRecordingContext.h"
 
 #include "include/gpu/GrBackendSurface.h"
@@ -428,9 +430,6 @@ public:
 
     void storeVkPipelineCacheData();
 
-    static void preAllocateTextureBetweenFrames();
-
-    static void setLastTouchDownTime();
     /**
      * Retrieve the default GrBackendFormat for a given SkColorType and renderability.
      * It is guaranteed that this backend format will be the one used by the following
@@ -876,20 +875,11 @@ public:
      */
     std::set<GrGpuResourceTag> getAllGrGpuResourceTags() const;
 
-    class SK_API ResourceCollector {
-    public:
-        virtual void collectSurfaceProxy(sk_sp<GrSurfaceProxy>& surface) = 0;
-    };
+    void vmaDefragment();
+    void dumpVmaStats(SkString *out);
 
-    void setResourceCollector(ResourceCollector* collector) {
-        fResourceCollector = collector;
-    }
-
-    void collectResource(sk_sp<GrSurfaceProxy>& surface) {
-        if (fResourceCollector != nullptr) {
-            fResourceCollector->collectSurfaceProxy(surface);
-        }
-    }
+    // OH ISSUE: get the memory information of the updated pid.
+    void getUpdatedMemoryMap(std::unordered_map<int32_t, size_t> &out);
 
 protected:
     GrDirectContext(GrBackendApi backend, const GrContextOptions& options);
@@ -936,8 +926,6 @@ private:
     std::unique_ptr<GrAtlasManager> fAtlasManager;
 
     std::unique_ptr<skgpu::v1::SmallPathAtlasMgr> fSmallPathAtlasMgr;
-
-    ResourceCollector* fResourceCollector = nullptr;
 
     friend class GrDirectContextPriv;
 

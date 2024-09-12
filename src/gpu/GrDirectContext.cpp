@@ -166,18 +166,6 @@ bool GrDirectContext::abandoned() {
 
 bool GrDirectContext::oomed() { return fGpu ? fGpu->checkAndResetOOMed() : false; }
 
-void GrDirectContext::preAllocateTextureBetweenFrames() {
-#ifdef SK_VULKAN
-    GrVkImage::PreAllocateTextureBetweenFrames();
-#endif
-}
-
-void GrDirectContext::setLastTouchDownTime() {
-#ifdef SK_VULKAN
-    GrVkImage::SetLastTouchDownTime();
-#endif
-}
-
 void GrDirectContext::releaseResourcesAndAbandonContext() {
     if (INHERITED::abandoned()) {
         return;
@@ -386,14 +374,11 @@ void GrDirectContext::purgeUnlockedResourcesByPid(bool scratchResourcesOnly, con
     // The StrikeCache indirectly references typeface, and in order to dereference the typeface,
     // it is necessary to clear the StrikeCache when the application exits.
     fStrikeCache->freeAll();
-#ifdef SK_VULKAN
-    GrVkImage::PurgeAllocatedTextureBetweenFrames();
-#endif
 }
 
-void GrDirectContext::purgeCacheBetweenFrames(bool scratchResourcesOnly,
-                                              const std::set<int>& exitedPidSet,
-                                              const std::set<int>& protectedPidSet) {
+void GrDirectContext::purgeCacheBetweenFrames(bool scratchResourcesOnly, const std::set<int>& exitedPidSet,
+    const std::set<int>& protectedPidSet)
+{
     ASSERT_SINGLE_OWNER
 
     if (this->abandoned()) {
@@ -582,6 +567,31 @@ std::set<GrGpuResourceTag> GrDirectContext::getAllGrGpuResourceTags() const {
         return fResourceCache->getAllGrGpuResourceTags();
     }
     return {};
+}
+
+// OH ISSUE: get the memory information of the updated pid.
+void GrDirectContext::getUpdatedMemoryMap(std::unordered_map<int32_t, size_t> &out)
+{
+    if (fResourceCache) {
+        fResourceCache->getUpdatedMemoryMap(out);
+    }
+}
+
+void GrDirectContext::vmaDefragment()
+{
+    if (fGpu) {
+        fGpu->vmaDefragment();
+    }
+}
+
+void GrDirectContext::dumpVmaStats(SkString *out)
+{
+    if (out == nullptr) {
+        return;
+    }
+    if (fGpu) {
+        fGpu->dumpVmaStats(out);
+    }
 }
 
 GrBackendTexture GrDirectContext::createBackendTexture(int width, int height,
