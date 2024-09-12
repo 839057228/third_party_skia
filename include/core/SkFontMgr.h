@@ -174,7 +174,7 @@ protected:
 
     virtual sk_sp<SkTypeface> onLegacyMakeTypeface(const char familyName[], SkFontStyle) const = 0;
 #ifdef OHOS_SUPPORT
-    virtual std::vector<sk_sp<SkTypeface>> onGetSystemFonts() { return {}; }
+    std::vector<sk_sp<SkTypeface>> onGetSystemFonts();
 #endif
     // this method is never called -- will be removed
     virtual SkTypeface* onMatchFaceStyle(const SkTypeface*,
