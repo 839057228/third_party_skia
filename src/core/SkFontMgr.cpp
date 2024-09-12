@@ -76,6 +76,11 @@ protected:
     sk_sp<SkTypeface> onLegacyMakeTypeface(const char [], SkFontStyle) const override {
         return nullptr;
     }
+#ifdef OHOS_SUPPORT
+    std::vector<sk_sp<SkTypeface>> onGetSystemFonts() const override {
+        return {};
+    }
+#endif
 };
 
 static SkFontStyleSet* emptyOnNull(SkFontStyleSet* fsset) {

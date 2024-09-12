@@ -273,3 +273,9 @@ sk_sp<SkTypeface> SkFontMgr_Custom::onLegacyMakeTypeface(const char familyName[]
 
     return tf;
 }
+
+#ifdef OHOS_SUPPORT
+std::vector<sk_sp<SkTypeface>> SkFontMgr_Custom::onGetSystemFonts() const {
+    return {};
+}
+#endif

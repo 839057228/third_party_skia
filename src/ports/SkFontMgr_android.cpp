@@ -487,6 +487,11 @@ protected:
         return sk_sp<SkTypeface>(fDefaultStyleSet->matchStyle(style));
     }
 
+#ifdef OHOS_SUPPORT
+    std::vector<sk_sp<SkTypeface>> onGetSystemFonts() const override {
+        return {};
+    }
+#endif
 
 private:
 

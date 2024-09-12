@@ -385,7 +385,7 @@ sk_sp<SkTypeface> SkFontMgr_OHOS::onLegacyMakeTypeface(const char familyName[], 
 }
 
 #ifdef OHOS_SUPPORT
-std::vector<sk_sp<SkTypeface>> SkFontMgr_OHOS::onGetSystemFonts()
+std::vector<sk_sp<SkTypeface>> SkFontMgr_OHOS::onGetSystemFonts() const
 {
     if (fontConfig == nullptr) {
         return;

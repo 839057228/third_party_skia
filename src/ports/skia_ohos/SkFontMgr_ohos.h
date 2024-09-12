@@ -49,7 +49,7 @@ protected:
     virtual sk_sp<SkTypeface> onLegacyMakeTypeface(const char familyName[], SkFontStyle style) const override;
 
 #ifdef OHOS_SUPPORT
-    virtual std::vector<sk_sp<SkTypeface>> onGetSystemFonts() override;
+    virtual std::vector<sk_sp<SkTypeface>> onGetSystemFonts() const override;
 #endif
 
 private:
