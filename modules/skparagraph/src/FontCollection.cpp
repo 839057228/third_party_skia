@@ -406,7 +406,6 @@ sk_sp<SkTypeface> FontCollection::CloneTypeface(sk_sp<SkTypeface> typeface,
 std::shared_ptr<RSTypeface> FontCollection::CloneTypeface(std::shared_ptr<RSTypeface> typeface,
     const std::optional<FontArguments>& fontArgs)
 {
-
 #ifndef USE_SKIA_TXT
     if (!typeface || !fontArgs || typeface->isCustomTypeface()) {
 #else
