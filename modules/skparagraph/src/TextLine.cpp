@@ -1788,8 +1788,9 @@ LineMetrics TextLine::getMetrics() const {
 #endif
 #ifdef OHOS_SUPPORT
             auto decompressFont = run->fFont;
-            scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS);
-            metricsIncludeFontPadding(&fontMetrics, decompressFont);
+            auto adapterTextHeight = run->fOwner && run->fOwner->getAdapterTextHeight();
+            scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS, adapterTextHeight);
+            metricsIncludeFontPadding(&fontMetrics, decompressFont, adapterTextHeight);
 #endif
             StyleMetrics styleMetrics(&style, fontMetrics);
             result.fLineMetrics.emplace(textRange.start, styleMetrics);

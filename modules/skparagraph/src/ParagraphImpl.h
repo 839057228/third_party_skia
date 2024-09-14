@@ -309,6 +309,7 @@ public:
 
 #ifdef OHOS_SUPPORT
     size_t GetMaxLines() const override { return fParagraphStyle.getMaxLines(); }
+    bool getAdapterTextHeight() const;
 #endif
 
 private:
