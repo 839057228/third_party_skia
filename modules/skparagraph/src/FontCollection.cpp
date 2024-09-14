@@ -58,21 +58,9 @@ size_t FontCollection::FamilyKey::Hasher::operator()(const FontCollection::Famil
 #endif
 }
 
-#ifdef OHOS_SUPPORT
-FontCollection::FontCollection()
-    : fEnableFontFallback(true),
-    fDefaultFamilyNames({SkString(DEFAULT_FONT_FAMILY)}),
-    fAdapterTextHeight(false) {}
-
-FontCollection::FontCollection(bool adapterTextHeight)
-    : fEnableFontFallback(true),
-    fDefaultFamilyNames({SkString(DEFAULT_FONT_FAMILY)}),
-    fAdapterTextHeight(adapterTextHeight) {}
-#else
 FontCollection::FontCollection()
     : fEnableFontFallback(true),
     fDefaultFamilyNames({SkString(DEFAULT_FONT_FAMILY)}) {}
-#endif
 
 size_t FontCollection::getFontManagersCount() const {
     std::shared_lock<std::shared_mutex> readLock(mutex_);

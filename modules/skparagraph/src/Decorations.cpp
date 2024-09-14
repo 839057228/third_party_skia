@@ -237,12 +237,7 @@ void Decorations::calculateThickness(TextStyle textStyle, std::shared_ptr<RSType
 #endif
 
     textStyle.setTypeface(typeface);
-#ifdef OHOS_SUPPORT
-    // get thickness from metrics, do not need to calculate height. so the adapterTextHeight value is set false.
-    textStyle.getFontMetrics(&fFontMetrics, false);
-#else
     textStyle.getFontMetrics(&fFontMetrics);
-#endif
     if (textStyle.getDecoration().fType == TextDecoration::kUnderline &&
         !SkScalarNearlyZero(fThickness)) {
         return;

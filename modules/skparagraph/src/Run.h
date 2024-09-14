@@ -69,11 +69,11 @@ enum class ScaleOP {
     DECOMPRESS,
 };
 #ifdef USE_SKIA_TXT
-void scaleFontWithCompressionConfig(RSFont& font, ScaleOP op, bool adapterTextHeight);
-void metricsIncludeFontPadding(RSFontMetrics* metrics, const RSFont& font, bool adapterTextHeight);
+void scaleFontWithCompressionConfig(RSFont& font, ScaleOP op);
+void metricsIncludeFontPadding(RSFontMetrics* metrics, const RSFont& font);
 #else
-void scaleFontWithCompressionConfig(SkFont& font, ScaleOP op, bool adapterTextHeight);
-void metricsIncludeFontPadding(SkFontMetrics* metrics, const SkFont& font, bool adapterTextHeight);
+void scaleFontWithCompressionConfig(SkFont& font, ScaleOP op);
+void metricsIncludeFontPadding(SkFontMetrics* metrics, const SkFont& font);
 #endif
 #endif
 
@@ -97,7 +97,11 @@ public:
 
     SkShaper::RunHandler::Buffer newRunBuffer();
 
+#ifdef OHOS_SUPPORT
     SkScalar posX(size_t index) const;
+#else
+    SkScalar posX(size_t index) const { return fPositions[index].fX; }
+#endif
     void addX(size_t index, SkScalar shift) { fPositions[index].fX += shift; }
     SkScalar halfLetterspacing(size_t index) const { return fHalfLetterspacings[index]; }
     SkScalar posY(size_t index) const { return fPositions[index].fY; }
@@ -495,19 +499,19 @@ public:
 
 #ifdef OHOS_SUPPORT
 #ifdef USE_SKIA_TXT
-    InternalLineMetrics(const RSFont& font, bool forceStrut, bool adapterTextHeight) {
+    InternalLineMetrics(const RSFont& font, bool forceStrut) {
         RSFontMetrics metrics;
         auto compressFont = font;
-        scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS, adapterTextHeight);
+        scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS);
         compressFont.GetMetrics(&metrics);
 #else
-    InternalLineMetrics(const SkFont& font, bool forceStrut, bool adapterTextHeight) {
+    InternalLineMetrics(const SkFont& font, bool forceStrut) {
         SkFontMetrics metrics;
         auto compressFont = font;
-        scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS, adapterTextHeight);
+        scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS);
         compressFont.getMetrics(&metrics);
 #endif
-        metricsIncludeFontPadding(&metrics, font, adapterTextHeight);
+        metricsIncludeFontPadding(&metrics, font);
 #else
     InternalLineMetrics(const SkFont& font, bool forceStrut) {
         SkFontMetrics metrics;

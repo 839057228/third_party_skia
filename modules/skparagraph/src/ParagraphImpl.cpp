@@ -194,8 +194,8 @@ bool ParagraphImpl::GetLineFontMetrics(const size_t lineNumber, size_t& charNumb
 #endif
 #ifdef OHOS_SUPPORT
             auto decompressFont = targetRun.fFont;
-            scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS, getAdapterTextHeight());
-            metricsIncludeFontPadding(&newFontMetrics, decompressFont, getAdapterTextHeight());
+            scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS);
+            metricsIncludeFontPadding(&newFontMetrics, decompressFont);
 #endif
             fontMetrics.emplace_back(newFontMetrics);
         }
@@ -1357,9 +1357,9 @@ void ParagraphImpl::resolveStrut() {
     SkFontMetrics metrics;
 #ifdef OHOS_SUPPORT
     SkFont compressFont = font;
-    scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS, getAdapterTextHeight());
+    scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS);
     compressFont.getMetrics(&metrics);
-    metricsIncludeFontPadding(&metrics, font, getAdapterTextHeight());
+    metricsIncludeFontPadding(&metrics, font);
 #else
     font.getMetrics(&metrics);
 #endif
@@ -1368,9 +1368,9 @@ void ParagraphImpl::resolveStrut() {
     RSFontMetrics metrics;
 #ifdef OHOS_SUPPORT
     RSFont compressFont = font;
-    scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS, getAdapterTextHeight());
+    scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS);
     compressFont.GetMetrics(&metrics);
-    metricsIncludeFontPadding(&metrics, font, getAdapterTextHeight());
+    metricsIncludeFontPadding(&metrics, font);
 #else
     font.GetMetrics(&metrics);
 #endif
@@ -1740,8 +1740,7 @@ void ParagraphImpl::computeEmptyMetrics() {
 #else
     RSFont font(typeface, textStyle.getFontSize(), 1, 0);
 #endif
-    fEmptyMetrics = InternalLineMetrics(font, paragraphStyle().getStrutStyle().getForceStrutHeight(),
-        getAdapterTextHeight());
+    fEmptyMetrics = InternalLineMetrics(font, paragraphStyle().getStrutStyle().getForceStrutHeight());
 
     if (!paragraphStyle().getStrutStyle().getForceStrutHeight() &&
         textStyle.getHeightOverride()) {
@@ -1901,12 +1900,6 @@ std::vector<ParagraphPainter::PaintID> ParagraphImpl::updateColor(size_t from, s
         line.setTextBlobCachePopulated(false);
     }
     return unresolvedPaintID;
-}
-
-bool ParagraphImpl::getAdapterTextHeight() const
-{
-    static bool adapterTextHeight = fFontCollection ? fFontCollection->getAdapterTextHeight() : false;
-    return adapterTextHeight;
 }
 #endif
 
@@ -2121,8 +2114,8 @@ SkFontMetrics ParagraphImpl::measureText() {
     firstFont.getMetrics(&metrics);
 #ifdef OHOS_SUPPORT
     auto decompressFont = firstFont;
-    scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS, getAdapterTextHeight());
-    metricsIncludeFontPadding(&metrics, decompressFont, getAdapterTextHeight());
+    scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS);
+    metricsIncludeFontPadding(&metrics, decompressFont);
 #endif
     firstFont.measureText(firstStr.data(), firstStr.size(), SkTextEncoding::kUTF8, &firstBounds, nullptr);
     fGlyphsBoundsTop = firstBounds.top();
@@ -2162,8 +2155,8 @@ RSFontMetrics ParagraphImpl::measureText()
     firstFont.GetMetrics(&metrics);
 #ifdef OHOS_SUPPORT
     auto decompressFont = firstFont;
-    scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS, getAdapterTextHeight());
-    metricsIncludeFontPadding(&metrics, decompressFont, getAdapterTextHeight());
+    scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS);
+    metricsIncludeFontPadding(&metrics, decompressFont);
 #endif
     firstFont.MeasureText(firstStr.data(), firstStr.size(), RSDrawing::TextEncoding::UTF8, &firstBounds);
     fGlyphsBoundsTop = firstBounds.GetTop();

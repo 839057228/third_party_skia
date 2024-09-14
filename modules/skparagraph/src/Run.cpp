@@ -10,7 +10,11 @@
 #include "modules/skparagraph/src/Run.h"
 #include "modules/skshaper/include/SkShaper.h"
 #include "src/utils/SkUTF.h"
-#include "log.h"
+
+#ifdef OHOS_SUPPORT
+#include "utils/log.h"
+#include "utils/text_bundle_config_parser.h"
+#endif
 
 namespace skia {
 namespace textlayout {
@@ -56,6 +60,7 @@ const std::unordered_set<std::string> FONT_PADDING_NOT_EFFECT_FAMILY = {
 // so the height compression is not enabled for symbol.
     "HM Symbol",
 };
+static bool IS_ADAPTER_TEXT_HEIGHT_ENABLED = OHOS::Rosen::TextBundleConfigParser::IsAdapterTextHeightEnabled();
 
 #ifdef USE_SKIA_TXT
 FontCompressionStatus getFontCompressionStatus(const RSFont& font)
@@ -93,9 +98,9 @@ std::string getFamilyNameFromFont(const SkFont& font)
 #endif
 
 #ifdef USE_SKIA_TXT
-const ScaleParam& findCompressionConfigWithFont(const RSFont& font, bool adapterTextHeight)
+const ScaleParam& findCompressionConfigWithFont(const RSFont& font)
 #else
-const ScaleParam& findCompressionConfigWithFont(const SkFont& font, bool adapterTextHeight)
+const ScaleParam& findCompressionConfigWithFont(const SkFont& font)
 #endif
 {
     auto fontCompressionStatus = getFontCompressionStatus(font);
@@ -103,8 +108,8 @@ const ScaleParam& findCompressionConfigWithFont(const SkFont& font, bool adapter
         return DEFAULT_SCALE_PARAM;
     }
 
-    const auto& config =
-        adapterTextHeight ? FONT_FAMILY_COMPRESSION_WITH_HEIGHT_ADAPTER_CONFIG : FONT_FAMILY_COMPRESSION_CONFIG;
+    const auto& config = IS_ADAPTER_TEXT_HEIGHT_ENABLED ?
+        FONT_FAMILY_COMPRESSION_WITH_HEIGHT_ADAPTER_CONFIG : FONT_FAMILY_COMPRESSION_CONFIG;
     std::string familyName = getFamilyNameFromFont(font);
     auto iter = config.find(familyName);
     if (iter == config.end()) {
@@ -114,9 +119,9 @@ const ScaleParam& findCompressionConfigWithFont(const SkFont& font, bool adapter
 }
 
 #ifdef USE_SKIA_TXT
-void metricsIncludeFontPadding(RSFontMetrics* metrics, const RSFont& font, bool adapterTextHeight)
+void metricsIncludeFontPadding(RSFontMetrics* metrics, const RSFont& font)
 #else
-void metricsIncludeFontPadding(SkFontMetrics* metrics, const SkFont& font, bool adapterTextHeight)
+void metricsIncludeFontPadding(SkFontMetrics* metrics, const SkFont& font)
 #endif
 {
     if (metrics == nullptr) {
@@ -131,9 +136,9 @@ void metricsIncludeFontPadding(SkFontMetrics* metrics, const SkFont& font, bool 
 #else
     SkScalar fontSize = font.getSize();
 #endif
-    if (!adapterTextHeight) {
+    if (!IS_ADAPTER_TEXT_HEIGHT_ENABLED) {
         if (fontCompressionStatus == FontCompressionStatus::SYSTEM &&
-            !SkScalarNearlyZero(findCompressionConfigWithFont(font, adapterTextHeight).fontScale)) {
+            !SkScalarNearlyZero(findCompressionConfigWithFont(font).fontScale)) {
             metrics->fAscent = DEFAULT_ASCENT * fontSize;
             metrics->fDescent = DEFAULT_DESCENT * fontSize;
         }
@@ -156,15 +161,15 @@ void metricsIncludeFontPadding(SkFontMetrics* metrics, const SkFont& font, bool 
 }
 
 #ifdef USE_SKIA_TXT
-void scaleFontWithCompressionConfig(RSFont& font, ScaleOP op, bool adapterTextHeight)
+void scaleFontWithCompressionConfig(RSFont& font, ScaleOP op)
 {
     SkScalar fontSize = font.GetSize();
 #else
-void scaleFontWithCompressionConfig(SkFont& font, ScaleOP op, bool adapterTextHeight)
+void scaleFontWithCompressionConfig(SkFont& font, ScaleOP op)
 {
     SkScalar fontSize = font.getSize();
 #endif
-    auto config = findCompressionConfigWithFont(font, adapterTextHeight);
+    auto config = findCompressionConfigWithFont(font);
     if (SkScalarNearlyZero(config.fontScale)) {
         return;
     }
@@ -228,10 +233,9 @@ Run::Run(ParagraphImpl* owner,
 
 #ifdef OHOS_SUPPORT
     auto decompressFont = info.fFont;
-    auto adapterTextHeight = owner && owner->getAdapterTextHeight();
-    scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS, adapterTextHeight);
-    metricsIncludeFontPadding(&fFontMetrics, decompressFont, adapterTextHeight);
-    auto config = findCompressionConfigWithFont(decompressFont, adapterTextHeight);
+    scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS);
+    metricsIncludeFontPadding(&fFontMetrics, decompressFont);
+    auto config = findCompressionConfigWithFont(decompressFont);
     fCompressionBaselineShift = (fFontMetrics.fDescent - fFontMetrics.fAscent) * config.baselineShiftScale;
 #endif
 
@@ -587,16 +591,18 @@ SkScalar Run::positionX(size_t pos) const {
         (fAutoSpacings.empty() ? 0 : fAutoSpacings[pos].fY);
 }
 
+#ifdef OHOS_SUPPORT
 SkScalar Run::posX(size_t index) const {
     if (index < fPositions.size()) {
         return fPositions[index].fX;
     }
-    LOGE("index:%{public}zu,size:%{public}zu", index, fPositions.size());
+    TEXT_LOGE("index:%{public}zu,size:%{public}zu", index, fPositions.size());
     if (fPositions.empty()) {
         return 0.0f;
     }
     return fPositions[fPositions.size() - 1].fX;
 }
+#endif
 
 PlaceholderStyle* Run::placeholderStyle() const {
     if (isPlaceholder()) {
