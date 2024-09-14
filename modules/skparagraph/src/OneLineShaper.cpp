@@ -688,7 +688,8 @@ bool OneLineShaper::shape() {
 #endif
 
 #ifdef OHOS_SUPPORT
-                scaleFontWithCompressionConfig(font, ScaleOP::COMPRESS);
+                scaleFontWithCompressionConfig(font, ScaleOP::COMPRESS,
+                    fParagraph ? fParagraph->getAdapterTextHeight() : false);
 #endif
                 // Apply fake bold and/or italic settings to the font if the
                 // typeface's attributes do not match the intended font style.

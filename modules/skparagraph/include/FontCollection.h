@@ -24,6 +24,9 @@ class Paragraph;
 class FontCollection : public SkRefCnt {
 public:
     FontCollection();
+#ifdef OHOS_SUPPORT
+    FontCollection(bool adapterTextHeight);
+#endif
 
     size_t getFontManagersCount() const;
 
@@ -93,6 +96,9 @@ public:
 
     void clearCaches();
 
+#ifdef OHOS_SUPPORT
+    bool getAdapterTextHeight() const { return fAdapterTextHeight; }
+#endif
 private:
 #ifndef USE_SKIA_TXT
     std::vector<sk_sp<SkFontMgr>> getFontManagerOrder() const;
@@ -149,6 +155,9 @@ private:
     std::vector<SkString> fDefaultFamilyNames;
     ParagraphCache fParagraphCache;
     mutable std::shared_mutex mutex_;
+#ifdef OHOS_SUPPORT
+    const bool fAdapterTextHeight;
+#endif
 };
 }  // namespace textlayout
 }  // namespace skia
