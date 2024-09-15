@@ -1374,7 +1374,9 @@ TextLine::ClipContext TextLine::measureTextInsideOneRun(TextRange textRange,
             result.clip.fRight = fAdvance.fX;
         }
     }
+#endif
 
+#ifndef OHOS_SUPPORT
     if (result.clip.width() < 0) {
         // Weird situation when glyph offsets move the glyph to the left
         // (happens with zalgo texts, for instance)
@@ -1642,7 +1644,6 @@ void TextLine::iterateThroughVisualRuns(EllipsisReadStrategy ellipsisReadStrateg
         const auto run = &this->fOwner->run(runIndex);
         auto lineIntersection = intersected(run->textRange(), textRange);
         if (lineIntersection.width() == 0 && this->width() != 0) {
-            // TODO: deal with empty runs in a better way
             continue;
         }
         if (!run->leftToRight() && runOffset == 0 && includingGhostSpaces) {
@@ -2187,7 +2188,7 @@ void TextLine::getRectsForPlaceholders(std::vector<TextBox>& boxes) {
 #ifdef OHOS_SUPPORT
     this->iterateThroughVisualRuns(EllipsisReadStrategy::READ_REPLACED_WORD, true,
 #else
-    this->iterateThroughVisualRuns( true,
+    this->iterateThroughVisualRuns(true,
 #endif
         [&boxes, this](const Run* run, SkScalar runOffset, TextRange textRange,
                         SkScalar* width) {
