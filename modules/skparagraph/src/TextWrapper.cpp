@@ -570,7 +570,6 @@ struct TextWrapScorer {
             lastBreakPos_ = param.breakPos; // restore our ix
             return true;
         }
-
         // the text is not going to fit anyway (anymore), no need to push it
         return false;
     }
