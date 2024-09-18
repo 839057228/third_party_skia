@@ -32,7 +32,9 @@
 #include "src/utils/SkCallableTraits.h"
 #include "src/utils/SkMatrix22.h"
 
+#include <codecvt>
 #include <memory>
+#include <locale>
 #include <tuple>
 
 #include <ft2build.h>
@@ -52,6 +54,11 @@
 #include <freetype/tttables.h>
 #include <freetype/t1tables.h>
 #include <freetype/ftfntfmt.h>
+#ifdef OHOS_SUPPORT
+#include <freetype/ftsnames.h>
+#include <freetype/ttnameid.h>
+#include <securec.h>
+#endif
 
 // SK_FREETYPE_MINIMUM_RUNTIME_VERSION 0x<major><minor><patch><flags>
 // Flag SK_FREETYPE_DLOPEN: also try dlopen to get newer features.
@@ -1925,6 +1932,122 @@ bool SkTypeface_FreeType::Scanner::scanFont(
     }
     return true;
 }
+
+/**
+ *  Gets fullname from stream, true means success
+ */
+#ifdef OHOS_SUPPORT
+static bool IsUtf8(const char* text)
+{
+    int len = strlen(text);
+    int n;
+    for (int i = 0; i < len; i++) {
+        uint32_t c = text[i];
+        if (c <= 0x7F) { // 0x00 and 0x7F is the range of utf-8
+            n = 0;
+        } else if ((c & 0xE0) == 0xC0) { // 0xE0 and 0xC0 is the range of utf-8
+            n = 1;
+        } else if (c == 0xED && i < (len - 1) && (text[i + 1] & 0xA0) == 0xA0) { // 0xA0 and 0xED is the range of utf-8
+            return false;
+        } else if ((c & 0xF0) == 0xE0) { // 0xE0 and 0xF0 is the range of utf-8
+            n = 2;                       // 2 means the size of range
+        } else if ((c & 0xF8) == 0xF0) { // 0xF0 and 0xF8 is the range of utf-8
+            n = 3;                       // 3 means the size of range
+        } else {
+            return false;
+        }
+        for (int j = 0; j < n && i < len; j++) {
+            // 0x80 and 0xC0 is the range of utf-8
+            if ((++i == len) || ((text[i] & 0xC0) != 0x80)) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+static void SwapBytes(char16_t* srcStr, uint32_t len)
+{
+    if (srcStr == nullptr || len == 0) {
+        return;
+    }
+    // if is big endian, high-order byte first
+    int num = 1;
+    if (*(reinterpret_cast<const uint8_t*>(&num)) == 0) {
+        return;
+    }
+    // swap bytes
+    for (uint32_t i = 0; i < len; i++) {
+        uint16_t temp = static_cast<uint16_t>(srcStr[i]);
+        srcStr[i] = static_cast<char16_t>((temp & 0xff) << 8 | (temp & 0xff00) >> 8);
+    }
+}
+
+static bool ConvertToUTF16BE(const FT_Byte* data, FT_UInt len, SkByteArray& fullname)
+{
+    if (data == nullptr || len == 0) {
+        return false;
+    }
+    // copy data
+    std::unique_ptr<uint8_t[]> srcStrPtr = std::make_unique<uint8_t[]>(len);
+    uint8_t* srcStr = srcStrPtr.get();
+    uint32_t srcLen = len;
+    if (memcpy_s(srcStr, srcLen, data, len) != EOK) {
+        return false;
+    }
+    // The encoding format of srcStr is UTF-16
+    if (strlen((char*)srcStr) < srcLen || !IsUtf8((const char*)srcStr)) {
+        fullname.strData = std::move(srcStrPtr);
+        fullname.strLen = srcLen;
+        return true;
+    }
+    // Create a converter from UTF-8 to UTF-16, defaulting to big-endian.
+    std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> converter;
+    std::string utf8String((char*)srcStr, srcLen);
+    std::u16string utf16String = converter.from_bytes(utf8String);
+    char16_t* u16Data = const_cast<char16_t*>(utf16String.c_str());
+    // Get the byte length and copy the data
+    size_t strByteLen = utf16String.size() * sizeof(char16_t);
+    if (strByteLen == 0) {
+        return false;
+    }
+    SwapBytes(u16Data, strByteLen / 2);
+    fullname.strData = std::make_unique<uint8_t[]>(strByteLen);
+    if (memcpy_s(fullname.strData.get(), strByteLen, u16Data, strByteLen) == EOK) {
+        fullname.strLen = strByteLen;
+        return true;
+    }
+    return false;
+}
+
+bool SkTypeface_FreeType::Scanner::GetTypefaceFullname(SkStreamAsset* stream,
+    int ttcIndex, SkByteArray& fullname) const {
+    if (stream == nullptr) {
+        return false;
+    }
+    SkAutoMutexExclusive libraryLock(fLibraryMutex);
+    FT_StreamRec streamRec;
+    SkUniqueFTFace face(this->openFace(stream, ttcIndex, &streamRec));
+    if (!face) {
+        return false;
+    }
+    FT_SfntName sfntName;
+    FT_UInt nameCount = FT_Get_Sfnt_Name_Count(face.get());
+    for (FT_UInt i = 0; i < nameCount; ++i) {
+        if (FT_Get_Sfnt_Name(face.get(), i, &sfntName) != 0) {
+            continue;
+        }
+        if (sfntName.name_id != TT_NAME_ID_FULL_NAME) {
+            continue;
+        }
+        if (!ConvertToUTF16BE(sfntName.string, sfntName.string_len, fullname)) {
+            return false;
+        }
+        return true;
+    }
+    return false;
+}
+#endif
 
 bool SkTypeface_FreeType::Scanner::GetAxes(FT_Face face, AxisDefinitions* axes) {
     SkASSERT(face && axes);
