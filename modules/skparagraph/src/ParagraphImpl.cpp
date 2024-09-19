@@ -124,8 +124,8 @@ std::vector<size_t> softBreakHyphens(int w, skia::textlayout::ParagraphImpl* par
     return softBreaks;
 }
 
-bool hasTextHyphen(const SkString& text) {
-    return text.find("\u00AD") != -1 || text.find("\u2010") != -1;
+bool hasTextSoftHyphen(const SkString& text) {
+    return text.find("\u00AD") != -1;
 }
 #endif // OHOS_SUPPORT
 }  // namespace
@@ -731,7 +731,7 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
 #ifdef OHOS_SUPPORT
     const bool hasHighQualityBreakStrategy = this->getLineBreakStrategy() == LineBreakStrategy::HIGH_QUALITY;
     const bool hasNewLayoutWidth = fOldLayoutWidth != floorWidth;
-    if (hasHighQualityBreakStrategy && hasNewLayoutWidth && hasTextHyphen(this->fText)) {
+    if (hasHighQualityBreakStrategy && hasNewLayoutWidth && hasTextSoftHyphen(this->fText)) {
         auto builder = ParagraphBuilder::make(this->fParagraphStyle, this->fFontCollection);
         if (builder) {
             layoutWithHyphens(builder, floorWidth);
@@ -2451,6 +2451,8 @@ void ParagraphImpl::layoutWithHyphens(std::unique_ptr<ParagraphBuilder>& builder
     SkASSERT(builder);
     SkASSERT(w > 0.0f);         // Only positive widths possible
     SkASSERT(w != this->fOldLayoutWidth);
+    SkASSERT(this->getLineBreakStrategy() == LineBreakStrategy::HIGH_QUALITY);
+    SkASSERT(hasTextHyphen(this->fText));
 
     this->fOldLayoutWidth = w;
 
@@ -2463,17 +2465,14 @@ void ParagraphImpl::layoutWithHyphens(std::unique_ptr<ParagraphBuilder>& builder
     const auto paragraph = builder->Build();
 
     const auto paragraphImpl = static_cast<skia::textlayout::ParagraphImpl*>(paragraph.get());
+
     paragraphImpl->fOldLayoutWidth = w;
-    // Only single recursion level
     paragraphImpl->layout(w);
 
     auto& oldRuns = this->fRuns;
     const auto& newRuns = paragraphImpl->fRuns;
 
-    for (auto& r : oldRuns) {
-        r.setOwner(this);
-    }
-    for (auto i = 0; i < newRuns.size(); ++i) {
+    for (size_t i = 0; i < newRuns.size(); ++i) {
         oldRuns[i].fTextRange = newRuns[i].fTextRange;
         oldRuns[i].fClusterRange = newRuns[i].fClusterRange;
         oldRuns[i].fClusterStart = newRuns[i].fClusterStart;
