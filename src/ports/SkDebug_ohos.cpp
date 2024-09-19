@@ -36,7 +36,6 @@ void SkDebugf(const char format[], ...) {
     }
 
     HiLogPrintArgs(LOG_CORE, LogLevel::LOG_DEBUG, 0xD001406, LOG_TAG, format, args1);
-
     va_end(args1);
 }
 

@@ -186,7 +186,7 @@ sk_sp<GrTexture> GrResourceProvider::createCompressedTexture(SkISize dimensions,
     if (this->isAbandoned()) {
         return nullptr;
     }
-    
+
     if (data->getNativeBuffer() != nullptr) {
         return fGpu->createCompressedTexture(dimensions, format, budgeted, mipmapped,
                                              isProtected, data->getNativeBuffer(), data->size());

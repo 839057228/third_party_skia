@@ -9,10 +9,10 @@
 #define GrSingleOwner_DEFINED
 
 #include "include/core/SkTypes.h"
-
 #ifdef SK_DEBUG
 #include "include/private/SkMutex.h"
 #include "include/private/SkThreadID.h"
+#include <unistd.h>
 
 #define GR_ASSERT_SINGLE_OWNER(obj) \
     GrSingleOwner::AutoEnforce debug_SingleOwner(obj, __FILE__, __LINE__);
@@ -52,7 +52,6 @@ private:
              fOwner = kIllegalThreadID;
          }
      }
-
      SkMutex fMutex;
      SkThreadID fOwner    SK_GUARDED_BY(fMutex);
      int fReentranceCount SK_GUARDED_BY(fMutex);

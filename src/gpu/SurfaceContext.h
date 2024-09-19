@@ -188,7 +188,6 @@ protected:
     const GrDrawingManager* drawingManager() const;
 
     SkDEBUGCODE(void validate() const;)
-
     SkDEBUGCODE(GrSingleOwner* singleOwner() const;)
 
     GrRecordingContext* fContext;
