@@ -51,6 +51,7 @@ SkScalar littleRound(SkScalar a) {
     }
 }
 
+#ifdef OHOS_SUPPORT
 constexpr std::array<uint8_t, 2> gSoftHyphen = { 0xC2, 0xAD };
 constexpr std::array<uint8_t, 3> gHardHyphen = { 0xE2, 0x80, 0x90 };
 
@@ -69,7 +70,6 @@ float getHyphenPixelWidth(sk_sp<FontCollection> fontCollection, const StrutStyle
     return width;
 }
 
-#ifdef OHOS_SUPPORT
 std::vector<size_t> findSoftHyphens(const SkString& utf8)
 {
     std::vector<size_t> result;
