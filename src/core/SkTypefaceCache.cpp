@@ -47,6 +47,10 @@ void SkTypefaceCache::purge(int numToPurge) {
 }
 
 void SkTypefaceCache::purgeAll() {
+    // first release SkTypeface internal caches so the unique check
+    // returns proper information
+    SkTypeface::resetCaches();
+
     this->purge(fTypefaces.count());
 }
 

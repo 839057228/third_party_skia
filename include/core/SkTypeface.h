@@ -148,9 +148,10 @@ public:
      *  to serialize.
      */
     enum class SerializeBehavior {
-        kDoIncludeData,
-        kDontIncludeData,
-        kIncludeDataIfLocal,
+        kDoIncludeData = 0,
+        kDontIncludeData = 1,
+        kIncludeDataIfLocal = 2,
+        kDontWriteStream = (1 << 8)
     };
 
     /** Write a unique signature to a stream, sufficient to reconstruct a
@@ -170,6 +171,10 @@ public:
         Does not affect ownership of SkStream.
      */
     static sk_sp<SkTypeface> MakeDeserialize(SkStream*);
+
+    /**  Calculate size required to store serialized data
+     */
+    size_t getSize(SerializeBehavior = SerializeBehavior::kIncludeDataIfLocal) const;
 
     /**
      *  Given an array of UTF32 character codes, return their corresponding glyph IDs.
@@ -358,6 +363,11 @@ public:
         return this->onGetCTFontRef();
     }
 
+    /**
+     *  Purge internal caches (if any)
+     */
+    static void resetCaches();
+
 protected:
     explicit SkTypeface(const SkFontStyle& style, bool isFixedPitch = false);
     ~SkTypeface() override;
@@ -463,6 +473,7 @@ private:
     mutable SkOnce      fBoundsOnce;
     bool                fIsFixedPitch;
     bool                fIsCustom = false;
+    mutable size_t      fFontDataSize;
 
     using INHERITED = SkWeakRefCnt;
 };
