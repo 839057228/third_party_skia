@@ -198,6 +198,8 @@ public:
     void setTextBlobCachePopulated(const bool textBlobCachePopulated) {
         fTextBlobCachePopulated = textBlobCachePopulated;
     }
+    void createMiddleEllipsis(SkScalar maxWidth, const SkString& ellipsis);
+    std::unique_ptr<TextLineBase> createJustifiedLine(double factor, double width);
 private:
     struct RoundRectAttr {
         int styleId;

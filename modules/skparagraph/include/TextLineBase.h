@@ -31,6 +31,7 @@ public:
     virtual std::vector<std::unique_ptr<RunBase>> getGlyphRuns() const = 0;
     virtual SkRange<size_t> getTextRange() const = 0;
     virtual void paint(ParagraphPainter* painter, SkScalar x, SkScalar y) = 0;
+    virtual std::unique_ptr<TextLineBase> createJustifiedLine(double factor, double width) = 0;
 };
 }  // namespace textlayout
 }  // namespace skia
