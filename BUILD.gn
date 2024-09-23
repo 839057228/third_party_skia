@@ -1863,6 +1863,10 @@ if (use_oh_skia) {
         ]
       }
     }
+
+    if (graphic_2d_feature_enable_pgo && enable_enhanced_opt) {
+      ldflags += [ "-Wl,-mllvm,-tail-dup-profile-percent-threshold=0" ]
+    }
   }
 
   ohos_shared_library("skia_canvaskit") {
