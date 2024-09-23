@@ -1823,6 +1823,10 @@ if (use_oh_skia) {
         "-Wl,-Bsymbolic",
       ]
     }
+
+    if (graphic_2d_feature_enable_pgo && enable_enhanced_opt) {
+      ldflags += [ "-Wl,-mllvm,-tail-dup-profile-hot-percentile-override=999990", ]
+    }
   }
 
   ohos_shared_library("skia_canvaskit") {
