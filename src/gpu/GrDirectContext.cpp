@@ -512,6 +512,10 @@ bool GrDirectContext::supportsDistanceFieldText() const {
     return this->caps()->shaderCaps()->supportsDistanceFieldText();
 }
 
+uint32_t GrDirectContext::getEnabledFeatures() const {
+    return this->caps()->getEnabledFeatures();
+}
+
 //////////////////////////////////////////////////////////////////////////////
 
 void GrDirectContext::dumpMemoryStatistics(SkTraceMemoryDump* traceMemoryDump) const {

@@ -519,6 +519,13 @@ public:
 
     virtual bool supportsHpsBlur(const GrSurfaceProxyView* proxyViewPtr) const { return false; }
 
+    enum EnabledFeatures {
+        knone     = 0x0,    //<! None feature supported.
+        kOverDraw = 0x1,    //<! Support overdraw.
+    };
+
+    uint32_t getEnabledFeatures() const { return fEnabledFeatures; }
+
 protected:
     // Subclasses must call this at the end of their init method in order to do final processing on
     // the caps (including overrides requested by the client).
@@ -603,6 +610,7 @@ protected:
     int fMinStrokeVerbsForHwTessellation = 50;
     uint32_t fMaxPushConstantsSize = 0;
     size_t fTransferBufferAlignment = 1;
+    uint32_t fEnabledFeatures = 0;
 
     GrDriverBugWorkarounds fDriverBugWorkarounds;
 
