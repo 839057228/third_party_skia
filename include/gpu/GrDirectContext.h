@@ -427,6 +427,7 @@ public:
     void dumpMemoryStatisticsByTag(SkTraceMemoryDump* traceMemoryDump, const GrGpuResourceTag& tag) const;
 
     bool supportsDistanceFieldText() const;
+    uint32_t getEnabledFeatures() const;
 
     void storeVkPipelineCacheData();
 
