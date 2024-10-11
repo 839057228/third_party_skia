@@ -19,7 +19,7 @@
 #include "src/core/SkRRectPriv.h"
 #include "src/core/SkReadBuffer.h"
 #include "src/core/SkStringUtils.h"
-#include "src/core/SkSDFFilter.h"
+// #include "src/core/SkSDFFilter.h"
 #include "src/core/SkWriteBuffer.h"
 
 #if SK_SUPPORT_GPU
