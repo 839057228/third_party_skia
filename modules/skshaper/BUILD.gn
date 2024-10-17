@@ -30,6 +30,7 @@ if (skia_enable_skshaper) {
     } else {
       include_dirs = [ "//third_party/skia" ]
       deps = []
+      external_deps = [ "hilog:libhilog" ]
     }
     defines = [ "SKSHAPER_IMPLEMENTATION=1" ]
     if (use_oh_skia) {
