@@ -1435,7 +1435,6 @@ void TextLine::computeNextPaintGlyphRange(ClipContext& context,
     context.size = curGlyphRange.width();
 }
 #endif
-
 SkScalar TextLine::iterateThroughSingleRunByStyles(TextAdjustment textAdjustment,
                                                    const Run* run,
                                                    SkScalar runOffset,
