@@ -192,6 +192,10 @@ public:
         return *fCurrentFont;
     }
 
+    const SkFont* font() const override {
+        return &fFont;
+    }
+
 private:
     char const * fCurrent;
     char const * const fBegin;
@@ -285,6 +289,10 @@ public:
 
     const RSFont& currentFont() const override {
         return *fCurrentFont;
+    }
+
+    const RSFont* font() const override {
+        return &fFont;
     }
 
 private:

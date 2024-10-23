@@ -42,6 +42,8 @@
 #include <type_traits>
 #include <utility>
 
+#include <fstream>
+#include <chrono>
 
 // HB_FEATURE_GLOBAL_START and HB_FEATURE_GLOBAL_END were not added until HarfBuzz 2.0
 // They would have always worked, they just hadn't been named yet.
@@ -50,6 +52,21 @@
 #endif
 #if !defined(HB_FEATURE_GLOBAL_END)
 # define HB_FEATURE_GLOBAL_END ((unsigned int) -1)
+#endif
+
+//#define SHAPECACHE_ENABLE_LOGGING
+
+#ifdef SHAPECACHE_ENABLE_LOGGING
+
+#include "hilog/log.h"
+
+#undef LOG_DOMAIN
+#define LOG_DOMAIN 0xD001402
+#undef LOG_TAG
+#define LOG_TAG "2DGraphics"
+#define LOGE(fmt, ...) HILOG_ERROR(LOG_CORE, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+#else
+#define LOGE(fmt, ...)
 #endif
 
 namespace sknonstd {
@@ -639,33 +656,42 @@ struct ShapedGlyph {
     bool fGraphemeBreakBefore;
     bool fUnsafeToBreak;
 };
+
+struct ShapedGlyphContainer {
+    ShapedGlyphContainer(size_t reserved) {
+        glyphs.reserve(reserved);
+        while(reserved--) {
+            glyphs.push_back(ShapedGlyph());
+        }
+    }
+    ShapedGlyph& at(size_t index) { return glyphs.at(index);}
+    std::vector<ShapedGlyph> glyphs;
+};
 #ifndef USE_SKIA_TXT
 struct ShapedRun {
     ShapedRun(SkShaper::RunHandler::Range utf8Range, const SkFont& font, SkBidiIterator::Level level,
-              std::unique_ptr<ShapedGlyph[]> glyphs, size_t numGlyphs, SkVector advance = {0, 0})
+              std::shared_ptr<ShapedGlyphContainer> glyphs, size_t numGlyphs, SkVector advance = {0, 0})
         : fUtf8Range(utf8Range), fFont(font), fLevel(level)
-        , fGlyphs(std::move(glyphs)), fNumGlyphs(numGlyphs), fAdvance(advance)
+        , fGlyphs(glyphs), fNumGlyphs(numGlyphs), fAdvance(advance)
     {}
-
     SkShaper::RunHandler::Range fUtf8Range;
     SkFont fFont;
     SkBidiIterator::Level fLevel;
-    std::unique_ptr<ShapedGlyph[]> fGlyphs;
+    std::shared_ptr<ShapedGlyphContainer> fGlyphs;
     size_t fNumGlyphs;
     SkVector fAdvance;
 };
 #else
 struct ShapedRun {
     ShapedRun(SkShaper::RunHandler::Range utf8Range, const RSFont& font, SkBidiIterator::Level level,
-              std::unique_ptr<ShapedGlyph[]> glyphs, size_t numGlyphs, SkVector advance = {0, 0})
+              std::shared_ptr<ShapedGlyphContainer> glyphs, size_t numGlyphs, SkVector advance = {0, 0})
         : fUtf8Range(utf8Range), fFont(font), fLevel(level),
-            fGlyphs(std::move(glyphs)), fNumGlyphs(numGlyphs), fAdvance(advance)
+            fGlyphs(glyphs), fNumGlyphs(numGlyphs), fAdvance(advance)
     {}
-
     SkShaper::RunHandler::Range fUtf8Range;
     RSFont fFont;
     SkBidiIterator::Level fLevel;
-    std::unique_ptr<ShapedGlyph[]> fGlyphs;
+    std::shared_ptr<ShapedGlyphContainer> fGlyphs;
     size_t fNumGlyphs;
     SkVector fAdvance;
 };
@@ -691,8 +717,8 @@ void append(SkShaper::RunHandler* handler, const SkShaper::RunHandler::RunInfo& 
     SkVector advance = {0,0};
     for (size_t i = 0; i < glyphLen; i++) {
         // Glyphs are in logical order, but output ltr since PDF readers seem to expect that.
-        const ShapedGlyph& glyph = run.fGlyphs[is_LTR(run.fLevel) ? startGlyphIndex + i
-                                                                  : endGlyphIndex - 1 - i];
+        const ShapedGlyph& glyph = run.fGlyphs->at(is_LTR(run.fLevel) ? startGlyphIndex + i
+                                                                  : endGlyphIndex - 1 - i);
         buffer.glyphs[i] = glyph.fID;
         if (buffer.offsets) {
             buffer.positions[i] = advance + buffer.point;
@@ -782,7 +808,7 @@ struct ShapedRunGlyphIterator {
                 return nullptr;
             }
         }
-        return &runs[fRunIndex].fGlyphs[fGlyphIndex];
+        return &runs[fRunIndex].fGlyphs->at(fGlyphIndex);
     }
 
     ShapedGlyph* current() {
@@ -790,7 +816,7 @@ struct ShapedRunGlyphIterator {
         if (fRunIndex >= runs.size()) {
             return nullptr;
         }
-        return &runs[fRunIndex].fGlyphs[fGlyphIndex];
+        return &runs[fRunIndex].fGlyphs->at(fGlyphIndex);
     }
 
     const SkTArray<ShapedRun>* fRuns;
@@ -1091,18 +1117,18 @@ void ShaperDrivenWrapper::wrap(char const * const utf8, size_t utf8Bytes,
                 size_t modelStartCluster = utf8Start - utf8;
                 size_t previousCluster = 0;
                 for (size_t i = 0; i < model.fNumGlyphs; ++i) {
-                    SkASSERT(modelStartCluster <= model.fGlyphs[i].fCluster);
-                    SkASSERT(                     model.fGlyphs[i].fCluster < (size_t)(utf8End - utf8));
-                    if (!model.fGlyphs[i].fUnsafeToBreak) {
+                    SkASSERT(modelStartCluster <= model.fGlyphs->at(i).fCluster);
+                    SkASSERT(                     model.fGlyphs->at(i).fCluster < (size_t)(utf8End - utf8));
+                    if (!model.fGlyphs->at(i).fUnsafeToBreak) {
                         // Store up to the first glyph in the cluster.
-                        size_t currentCluster = model.fGlyphs[i].fCluster - modelStartCluster;
+                        size_t currentCluster = model.fGlyphs->at(i).fCluster - modelStartCluster;
                         if (previousCluster != currentCluster) {
                             previousCluster  = currentCluster;
                             modelText[currentCluster].glyphLen = i;
                             modelText[currentCluster].advance = advance;
                         }
                     }
-                    advance += model.fGlyphs[i].fAdvance;
+                    advance += model.fGlyphs->at(i).fAdvance;
                 }
                 // Assume it is always safe to break after the end of an item
                 modelText[utf8runLength].glyphLen = model.fNumGlyphs;
@@ -1143,7 +1169,7 @@ void ShaperDrivenWrapper::wrap(char const * const utf8, size_t utf8Bytes,
                         candidateUsesModelForGlyphs = true;
                         return ShapedRun(RunHandler::Range(utf8Start - utf8, breakIteratorCurrent),
                                          font.currentFont(), bidi.currentLevel(),
-                                         std::unique_ptr<ShapedGlyph[]>(),
+                                         nullptr,
                                          props.glyphLen - modelGlyphOffset,
                                          props.advance - modelAdvanceOffset);
                     } else {
@@ -1174,7 +1200,7 @@ void ShaperDrivenWrapper::wrap(char const * const utf8, size_t utf8Bytes,
                 line.fAdvance = {0, 0};
             } else {
                 if (bestUsesModelForGlyphs) {
-                    best.fGlyphs = std::make_unique<ShapedGlyph[]>(best.fNumGlyphs);
+                    best.fGlyphs = std::make_shared<ShapedGlyphContainer>(best.fNumGlyphs);
                     memcpy(best.fGlyphs.get(), model.fGlyphs.get() + modelGlyphOffset,
                            best.fNumGlyphs * sizeof(ShapedGlyph));
                     modelGlyphOffset += best.fNumGlyphs;
@@ -1234,7 +1260,7 @@ void ShapeThenWrap::wrap(char const * const utf8, size_t utf8Bytes,
 
         uint32_t previousCluster = 0xFFFFFFFF;
         for (size_t i = 0; i < run.fNumGlyphs; ++i) {
-            ShapedGlyph& glyph = run.fGlyphs[i];
+            ShapedGlyph& glyph = run.fGlyphs->at(i);
             int32_t glyphCluster = glyph.fCluster;
 
             int32_t lineBreakIteratorCurrent = lineBreakIterator.current();
@@ -1380,14 +1406,14 @@ void ShapeThenWrap::wrap(char const * const utf8, size_t utf8Bytes,
             return SubRun{ run, startGlyphIndex, endGlyphIndex };
         };
         auto makeRunInfo = [](const SubRun& sub) {
-            uint32_t startUtf8 = sub.run.fGlyphs[sub.startGlyphIndex].fCluster;
+            uint32_t startUtf8 = sub.run.fGlyphs->at(sub.startGlyphIndex).fCluster;
             uint32_t endUtf8 = (sub.endGlyphIndex < sub.run.fNumGlyphs)
-                             ? sub.run.fGlyphs[sub.endGlyphIndex].fCluster
+                             ? sub.run.fGlyphs->at(sub.endGlyphIndex).fCluster
                              : sub.run.fUtf8Range.end();
 
             SkVector advance = SkVector::Make(0, 0);
             for (size_t i = sub.startGlyphIndex; i < sub.endGlyphIndex; ++i) {
-                advance += sub.run.fGlyphs[i].fAdvance;
+                advance += sub.run.fGlyphs->at(i).fAdvance;
             }
 
             return RunHandler::RunInfo{
@@ -1416,6 +1442,114 @@ void ShapeThenWrap::wrap(char const * const utf8, size_t utf8Bytes,
 }
 }
 
+struct ShapeCacheValues {
+    int64_t timestamp;
+    int referenceCount;
+    SkTArray<ShapedRun> runs;
+    std::string text;
+    uint32_t uniqueId;
+};
+
+static unsigned int g_requestCount;
+
+static const size_t HASH_MAP_MAX_SIZE = 128;
+
+class ShapeCache {
+public:
+    ShapeCache(std::unordered_map<size_t, ShapeCacheValues>& cache, SkMutex& mutex)
+        : fCache(cache), fMutex(mutex)
+    {
+        fMutex.acquire();
+    }
+    ShapeCache(const ShapeCache&) = delete;
+    ShapeCache& operator=(const ShapeCache&) = delete;
+    // Required until C++17 copy elision
+    ShapeCache(ShapeCache&&) = default;
+    ShapeCache& operator=(ShapeCache&&) = delete;
+
+    ~ShapeCache() {
+        fMutex.release();
+    }
+
+    std::unordered_map<size_t, ShapeCacheValues>::iterator find(size_t hash) {
+        return fCache.find(hash);
+    }
+
+    std::pair<std::unordered_map<size_t, ShapeCacheValues>::iterator, bool> emplace(size_t hash, ShapeCacheValues values) {
+        return fCache.emplace(hash, values);
+    }
+
+    size_t erase(size_t hash) {
+        return fCache.erase(hash);
+    }
+
+    void clear() {
+        fCache.clear();
+    }
+
+    std::unordered_map<size_t, ShapeCacheValues>::iterator getOldestShape() {
+        // start search with first element values
+        std::unordered_map< size_t, ShapeCacheValues>::iterator it = fCache.begin();
+
+        std::unordered_map< size_t, ShapeCacheValues>::iterator oldest = it;
+
+        ++it;
+
+        for(; it != fCache.end(); ++it) {
+            // if found smaller reference count, take that as current candidate for deletion
+            if(it->second.referenceCount < oldest->second.referenceCount) {
+                oldest = it;
+            // if there is a candidate with older timestamp than current candidate, take that as current candidate for deletion
+            } else if(it->second.referenceCount == oldest->second.referenceCount) {
+                if(it->second.timestamp < oldest->second.timestamp) {
+                    oldest = it;
+                }
+            }
+        }
+
+        return oldest;
+    }
+
+    std::unordered_map<size_t, ShapeCacheValues>::iterator begin() {
+        return fCache.begin();
+    }
+    std::unordered_map<size_t, ShapeCacheValues>::iterator end() {
+        return fCache.end();
+    }
+
+    size_t size() {
+        return fCache.size();
+    }
+    //
+    // debug features
+    //
+    void dumpHashMap(bool dumpBytes) {
+        LOGE("hash map length %{public}u", fCache.size());
+        for(auto& it: fCache) {
+            if(dumpBytes) {
+                std::string s;
+                for(unsigned int i = 0; i < it.second.text.length(); i++) {
+                    char buffer[10];
+                    sprintf(buffer,"%02x ", it.second.text[i]);
+                    s += buffer;
+                }
+                LOGE("hash: 0x%{public}08x timestamp: %{public}lld text: %{public}s refcount: %{public}d | uniqueId: %{public}u | bytes: %{public}s", it.first, it.second.timestamp, it.second.text.c_str(), it.second.referenceCount, it.second.uniqueId, s.c_str());
+            } else {
+                LOGE("hash: 0x%{public}08x timestamp: %{public}lld text: %{public}s refcount: %{public}d | uniqueId: %{public}u", it.first, it.second.timestamp, it.second.text.c_str(), it.second.referenceCount, it.second.uniqueId);
+            }
+        }
+    }
+
+private:
+    std::unordered_map<size_t, ShapeCacheValues>& fCache;
+    SkMutex& fMutex;
+};
+static ShapeCache get_shape_cache() {
+    static SkMutex gShapeCacheMutex;
+    static std::unordered_map<size_t, ShapeCacheValues> gShapeCache;
+    return ShapeCache(gShapeCache, gShapeCacheMutex);
+}
+
 void ShapeDontWrapOrReorder::wrap(char const * const utf8, size_t utf8Bytes,
                                   const BiDiRunIterator& bidi,
                                   const LanguageRunIterator& language,
@@ -1427,22 +1561,136 @@ void ShapeDontWrapOrReorder::wrap(char const * const utf8, size_t utf8Bytes,
                                   RunHandler* handler) const
 {
     sk_ignore_unused_variable(width);
-    SkTArray<ShapedRun> runs;
 
-    const char* utf8Start = nullptr;
-    const char* utf8End = utf8;
-    while (runSegmenter.advanceRuns()) {
-        utf8Start = utf8End;
-        utf8End = utf8 + runSegmenter.endOfCurrentRun();
+    ShapeCache cache = get_shape_cache();
 
-        runs.emplace_back(shape(utf8, utf8Bytes,
-                                utf8Start, utf8End,
-                                bidi, language, script, font,
-                                features, featuresSize));
+    // note: /proc/self/comm will give the last 15 characters of the application name (truncated)
+    std::string name;
+    std::ifstream ("/proc/self/comm") >> name;
+    LOGE("application: '%{public}s'", name.c_str());
+    LOGE("ShapeDontWrapOrReorder::wrap");
+
+    g_requestCount++;
+
+    // DEBUG get # of shapes with duplicates and percentage for it
+#ifdef SHAPECACHE_ENABLE_LOGGING
+    unsigned int hashesWithHits = 0;
+    unsigned int allReferences = 0;
+    int runSize = 0;
+
+    for(auto it = cache.begin(); it != cache.end(); ++it) {
+        for(const auto& run : it->second.runs) {
+            runSize += sizeof(run);
+            runSize += run.fNumGlyphs * sizeof(ShapedGlyph);
+        }
+
+        if(it->second.referenceCount > 1) {
+            hashesWithHits++;
+        }
+        allReferences += it->second.referenceCount;
+    }
+    unsigned int percentage = (hashesWithHits*100) / cache.size();
+    LOGE("Total requests: %{public}u references: %{public}u different hashes: %{public}u hashes that have hits: %{public}u hit percentage: %{public}u%%", g_requestCount, allReferences, cache.size(), hashesWithHits, percentage);
+    LOGE("Size of all cached ShapedRun %{public}d", runSize);
+#endif
+
+    // hash
+    size_t hash = utf8Bytes;
+
+    // utf8 may point to more data than utf8Bytes of characters so take only what we need
+    std::string text(utf8, utf8Bytes);
+    LOGE("utf8: '%{public}s'", text.c_str());
+    hash ^= std::hash<std::string>()(text);
+    LOGE("Initial hash: 0x%{public}08x", hash);
+
+    uint32_t uniqueId = 0;
+    std::string familyName = "";
+
+#ifndef USE_SKIA_TXT
+        uniqueId = font.font()->getTypeface()->uniqueID();
+        SkString skFamilyName;
+        font.font()->getTypeface()->getFamilyName(&skFamilyName);
+        familyName = skFamilyName.c_str();
+#else
+        uniqueId = const_cast<RSFont*>(font.font())->GetTypeface()->GetUniqueID();
+        familyName = const_cast<RSFont*>(font.font())->GetTypeface()->GetFamilyName();
+#endif
+    // include Unique ID as fontname might be the same but the unique id of the font is different
+    LOGE("Unique ID 0x%{public}08x", uniqueId);
+    hash ^= std::hash<uint32_t>()(uniqueId);
+
+    // include FamilyName as almost the same text and UniqueID combination might result in same hash
+    LOGE("FamilyName %{public}s", familyName.c_str());
+    hash ^= std::hash<std::string>()(familyName);
+
+    LOGE("hash 0x%{public}08x", hash);
+
+    bool newHash = false;
+
+    // check if key already in the map
+    auto search = cache.find(hash);
+
+    if(search != cache.end()) {
+        LOGE("hash 0x%{public}08x already exists", hash);
+        search->second.referenceCount++;
+        LOGE("increasing refcount to %{public}d", search->second.referenceCount);
+
+        // dump hash map
+        cache.dumpHashMap(true);
+    }
+    else {
+        // delete oldest if list max exceeded
+        if(cache.size() == HASH_MAP_MAX_SIZE) {
+
+            auto it = cache.getOldestShape();
+
+            LOGE("Minimum reference count %{public}u", it->second.referenceCount);
+            LOGE("DELETE hash: 0x%{public}08x refcount: %{public}d timestamp: %{public}lld", it->first, it->second.referenceCount, it->second.timestamp);
+            cache.erase(it->first);
+        }
+
+        // add new hash to map
+        ShapeCacheValues values;
+        values.referenceCount = 1;
+        values.text = text;
+        values.uniqueId = uniqueId;
+        values.timestamp = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
+        values.runs.reset();
+        LOGE("microseconds now: %{public}lld", values.timestamp);
+
+        auto pair = cache.emplace(hash, values);
+        search = pair.first;
+        LOGE("Added new hash to map, size is now: %{public}d", cache.size());
+
+        // used when determining whether shape is cached or a new one
+        newHash = true;
+
+        cache.dumpHashMap(false);
+    }
+
+    // if new hash, get shape info to cache
+    if(newHash) {
+        const char* utf8Start = nullptr;
+        const char* utf8End = utf8;
+        while (runSegmenter.advanceRuns()) {
+            utf8Start = utf8End;
+            utf8End = utf8 + runSegmenter.endOfCurrentRun();
+
+            LOGE("## ShapeDontWrapOrReorder::wrap calling ShapedRun shape (4)");
+            search->second.runs.emplace_back(shape(utf8, utf8Bytes,
+                                    utf8Start, utf8End,
+                                    bidi, language, script, font,
+                                    features, featuresSize));
+
+
+        }
+    }
+    else {
+        LOGE("## ShapeDontWrapOrReorder::wrap using shape cache");
     }
 
     handler->beginLine();
-    for (const auto& run : runs) {
+    for (const auto& run : search->second.runs) {
         const RunHandler::RunInfo info = {
             run.fFont,
             run.fLevel,
@@ -1453,7 +1701,7 @@ void ShapeDontWrapOrReorder::wrap(char const * const utf8, size_t utf8Bytes,
         handler->runInfo(info);
     }
     handler->commitRunInfo();
-    for (const auto& run : runs) {
+    for (const auto& run : search->second.runs) {
         const RunHandler::RunInfo info = {
             run.fFont,
             run.fLevel,
@@ -1618,7 +1866,7 @@ ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
 
     run = ShapedRun(RunHandler::Range(utf8Start - utf8, utf8runLength),
                     font.currentFont(), bidi.currentLevel(),
-                    std::unique_ptr<ShapedGlyph[]>(new ShapedGlyph[len]), len);
+                    std::make_shared<ShapedGlyphContainer>(len), len);
 
     // Undo skhb_position with (1.0/(1<<16)) and scale as needed.
     SkAutoSTArray<32, SkGlyphID> glyphIDs(len);
@@ -1642,7 +1890,7 @@ ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
     double SkScalarFromHBPosY = -(1.52587890625e-5);  // HarfBuzz y-up, Skia y-down
     SkVector runAdvance = { 0, 0 };
     for (unsigned i = 0; i < len; i++) {
-        ShapedGlyph& glyph = run.fGlyphs[i];
+        ShapedGlyph& glyph = run.fGlyphs->at(i);
         glyph.fID = info[i].codepoint;
         glyph.fCluster = info[i].cluster;
         glyph.fOffset.fX = pos[i].x_offset * SkScalarFromHBPosX;
@@ -1769,6 +2017,8 @@ std::unique_ptr<SkShaper> SkShaper::MakeShapeDontWrapOrReorder(std::unique_ptr<S
 void SkShaper::PurgeHarfBuzzCache() {
     HBLockedFaceCache cache = get_hbFace_cache();
     cache.reset();
+    ShapeCache shapeCache = get_shape_cache();
+    shapeCache.clear();
 }
 #ifdef USE_SKIA_TXT
 } // namespace SkiaRsText

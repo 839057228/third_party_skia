@@ -94,8 +94,10 @@ public:
     public:
 #ifndef USE_SKIA_TXT
         virtual const SkFont& currentFont() const = 0;
+        virtual const SkFont* font() const = 0;
 #else
         virtual const RSFont& currentFont() const = 0;
+        virtual const RSFont* font() const = 0;
 #endif
     };
     class BiDiRunIterator : public RunIterator {
@@ -149,6 +151,7 @@ public:
         TrivialFontRunIterator(const SkFont& font, size_t utf8Bytes)
             : TrivialRunIterator(utf8Bytes), fFont(font) {}
         const SkFont& currentFont() const override { return fFont; }
+        const SkFont* font() const override { return &fFont; }
     private:
         SkFont fFont;
     };
@@ -166,6 +169,7 @@ public:
         TrivialFontRunIterator(const RSFont& font, size_t utf8Bytes)
             : TrivialRunIterator(utf8Bytes), fFont(font) {}
         const RSFont& currentFont() const override { return fFont; }
+        const RSFont* font() const override { return &fFont; }
     private:
         RSFont fFont;
     };
