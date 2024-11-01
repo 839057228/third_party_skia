@@ -177,14 +177,14 @@ void Decorations::calculateGaps(const TextLine::ClipContext& context, const SkRe
     RSPath path;
     auto start = rect.fLeft;
     path.MoveTo(rect.fLeft, rect.fTop);
-    for (int i = 0; i < intersections.size(); i += 2) {
+    for (size_t i = 0; i + 1 < intersections.size(); i += 2) {
         auto end = intersections[i] - halo;
+        SkASSERT(i < SIZE_MAX - 1);
+        start = intersections[i + 1] + halo;
         if (end - start >= halo) {
-            start = intersections[i + 1] + halo;
             path.LineTo(end, rect.fTop);
             path.MoveTo(start, rect.fTop);
         } else {
-            start = intersections[i + 1] + halo;
             path.MoveTo(start, rect.fTop);
         }
     }
