@@ -25,6 +25,8 @@
 #include "src/utils/SkUTF.h"
 #include <math.h>
 #include <algorithm>
+#include <array>
+#include <string>
 #include <utility>
 
 #ifdef OHOS_SUPPORT
@@ -51,6 +53,84 @@ SkScalar littleRound(SkScalar a) {
         return SkScalarFloorToScalar(a);
     }
 }
+
+#ifdef OHOS_SUPPORT
+constexpr std::array<uint8_t, 2> gSoftHyphen = { 0xC2, 0xAD };
+constexpr std::array<uint8_t, 3> gHardHyphen = { 0xE2, 0x80, 0x90 };
+
+float getHyphenPixelWidth(sk_sp<FontCollection> fontCollection, const StrutStyle& strutStyle, float fontSize) {
+    const auto typefaces = fontCollection->findTypefaces(strutStyle.getFontFamilies(), strutStyle.getFontStyle(), std::nullopt);
+#ifndef USE_SKIA_TXT
+    const SkFont font(typefaces.front(), fontSize);
+    SkRect bounds;
+    const auto width = font.measureText("-", 1, SkTextEncoding::kUTF8, &bounds);
+#else
+    const RSFont font(typefaces.front(), fontSize, 1, 0);
+    RSDrawing::Rect bounds;
+    const auto width = font.MeasureText("-", 1, RSDrawing::TextEncoding::UTF8, &bounds);
+#endif
+
+    return width;
+}
+
+std::vector<size_t> findSoftHyphens(const SkString& utf8)
+{
+    std::vector<size_t> result;
+
+    for (size_t i = 0; i + 1 < utf8.size(); ++i) {
+        if ((uint8_t)utf8[i] == gSoftHyphen[0] && (uint8_t)utf8[i + 1] == gSoftHyphen[1]) {
+            result.push_back(i);
+            ++i;
+        }
+    }
+
+    return result;
+}
+
+std::string replaceSoftHyphensWithHard(const SkString& utf8, const std::vector<size_t>& hyphenIndexes) {
+    std::string utf8String{ utf8.c_str() };
+    utf8String.resize(utf8String.size() + hyphenIndexes.size());
+
+    for (size_t i = 0; i < hyphenIndexes.size(); ++i) {
+        const auto inputHyphenIndex = hyphenIndexes[i] + i;
+        // Shift everything up from the index by one
+        (void)memcpy_s(utf8String.data() + inputHyphenIndex + 1, utf8.size() - (inputHyphenIndex - i), utf8.c_str() + (inputHyphenIndex - i), utf8.size() - (inputHyphenIndex - i));
+        // Copy the hard-hyphen utf8 bytes
+        (void)memcpy_s(utf8String.data() + inputHyphenIndex, gHardHyphen.size(), gHardHyphen.data(), gHardHyphen.size());
+    }
+
+    return utf8String;
+}
+
+std::vector<size_t> softBreakHyphens(int w, skia::textlayout::ParagraphImpl* paragraphImpl, const std::vector<size_t>& hyphenIndexes) {
+    std::vector<size_t> softBreaks;
+    const auto strutStyle = paragraphImpl->paragraphStyle().getStrutStyle();
+    const auto hyphenPixelWidth = getHyphenPixelWidth(paragraphImpl->fontCollection(), strutStyle, strutStyle.getFontSize());
+
+    for (size_t i = 0; i < hyphenIndexes.size(); ++i) {
+        const auto softHyphenIndex = hyphenIndexes[i];
+
+        const auto preSoftBoundary = paragraphImpl->findPreviousGlyphClusterBoundary(softHyphenIndex);
+        const auto postSoftBoundary = paragraphImpl->findNextGlyphClusterBoundary(softHyphenIndex + 1);
+        const auto preSoftBoundaryNumber = paragraphImpl->getLineNumberAt(preSoftBoundary);
+        const auto postSoftBoundaryNumber = paragraphImpl->getLineNumberAt(postSoftBoundary);
+
+        skia::textlayout::LineMetrics metrics;
+        paragraphImpl->getLineMetricsAt(preSoftBoundaryNumber, &metrics);
+        const bool isBreak = ((int)(metrics.fWidth + 0.5f) + (int)(hyphenPixelWidth + 0.5f) < w) && (preSoftBoundaryNumber != postSoftBoundaryNumber);
+
+        if (isBreak) {
+            softBreaks.push_back(softHyphenIndex);
+        }
+    }
+
+    return softBreaks;
+}
+
+bool hasTextSoftHyphen(const SkString& text) {
+    return text.find("\u00AD") != -1;
+}
+#endif // OHOS_SUPPORT
 }  // namespace
 
 TextRange operator*(const TextRange& a, const TextRange& b) {
@@ -117,6 +197,9 @@ ParagraphImpl::ParagraphImpl(const SkString& text,
         , fPicture(nullptr)
         , fStrutMetrics(false)
         , fOldWidth(0)
+#ifdef OHOS_SUPPORT
+        , fOldLayoutWidth(0)
+#endif
         , fOldHeight(0)
         , fUnicode(std::move(unicode))
         , fHasLineBreaks(false)
@@ -643,6 +726,17 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
         fLineNumber = std::max(size_t(1), fLines.size());
     }
     //SkDebugf("layout('%s', %f): %f %f\n", fText.c_str(), rawWidth, fMinIntrinsicWidth, fMaxIntrinsicWidth);
+
+#ifdef OHOS_SUPPORT
+    const bool hasHighQualityBreakStrategy = this->getLineBreakStrategy() == LineBreakStrategy::HIGH_QUALITY;
+    const bool hasNewLayoutWidth = fOldLayoutWidth != floorWidth;
+    if (hasHighQualityBreakStrategy && hasNewLayoutWidth && hasTextSoftHyphen(this->fText)) {
+        auto builder = ParagraphBuilder::make(this->fParagraphStyle, this->fFontCollection);
+        if (builder) {
+            layoutWithHyphens(builder, floorWidth);
+        }
+    }
+#endif // OHOS_SUPPORT
 }
 
 void ParagraphImpl::paint(SkCanvas* canvas, SkScalar x, SkScalar y) {
@@ -2378,6 +2472,46 @@ std::unique_ptr<Paragraph> ParagraphImpl::CloneSelf()
     }
     return paragraph;
 }
+
+#ifdef OHOS_SUPPORT
+void ParagraphImpl::layoutWithHyphens(std::unique_ptr<ParagraphBuilder>& builder, SkScalar w) {
+    SkASSERT(builder);
+    SkASSERT(w > 0.0f);         // Only positive widths possible
+    SkASSERT(w != this->fOldLayoutWidth);
+    SkASSERT(this->getLineBreakStrategy() == LineBreakStrategy::HIGH_QUALITY);
+    SkASSERT(hasTextHyphen(this->fText));
+
+    this->fOldLayoutWidth = w;
+
+    const auto softHyphens = findSoftHyphens(this->fText);
+    const auto softBreaks = softBreakHyphens(w, this, softHyphens);
+    const auto hyphenedText = replaceSoftHyphensWithHard(this->fText, softBreaks);
+
+    builder->Reset();
+    builder->addText(hyphenedText.c_str(), hyphenedText.size());
+    const auto paragraph = builder->Build();
+
+    const auto paragraphImpl = static_cast<skia::textlayout::ParagraphImpl*>(paragraph.get());
+
+    paragraphImpl->fOldLayoutWidth = w;
+    paragraphImpl->layout(w);
+
+    auto& oldRuns = this->fRuns;
+    const auto& newRuns = paragraphImpl->fRuns;
+
+    for (size_t i = 0; i < newRuns.size(); ++i) {
+        oldRuns[i].fTextRange = newRuns[i].fTextRange;
+        oldRuns[i].fClusterRange = newRuns[i].fClusterRange;
+        oldRuns[i].fClusterStart = newRuns[i].fClusterStart;
+        oldRuns[i].fUtf8Range = newRuns[i].fUtf8Range;
+        oldRuns[i].fGlyphData = newRuns[i].fGlyphData;
+        oldRuns[i].fGlyphs = newRuns[i].fGlyphs;
+        oldRuns[i].fPositions = newRuns[i].fPositions;
+        oldRuns[i].fOffsets = newRuns[i].fOffsets;
+        oldRuns[i].fClusterIndexes = newRuns[i].fClusterIndexes;
+    }
+}
+#endif // OHOS_SUPPORT
 
 }  // namespace textlayout
 }  // namespace skia
