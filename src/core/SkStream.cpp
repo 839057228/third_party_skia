@@ -17,7 +17,6 @@
 #include "src/core/SkOSFile.h"
 #include "src/core/SkSafeMath.h"
 #include "src/core/SkStreamPriv.h"
-
 #include <limits>
 
 ///////////////////////////////////////////////////////////////////////////////

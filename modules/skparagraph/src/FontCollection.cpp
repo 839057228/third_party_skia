@@ -455,6 +455,10 @@ void FontCollection::enableFontFallback() {
 
 void FontCollection::clearCaches() {
     std::unique_lock<std::shared_mutex> writeLock(mutex_);
+    SkTypeface::resetCaches();
+#ifdef OHOS_SUPPORT
+    g_faceTypeCache.clear();
+#endif
     fParagraphCache.reset();
 #ifndef USE_SKIA_TXT
     fTypefaces.reset();

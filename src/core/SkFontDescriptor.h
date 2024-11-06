@@ -79,7 +79,8 @@ public:
     void setPostscriptName(const char* name) { fPostscriptName.set(name); }
 
     bool hasStream() const { return bool(fStream); }
-    std::unique_ptr<SkStreamAsset> dupStream() const { return fStream->duplicate(); }
+    std::unique_ptr<SkStreamAsset> dupStream() const { return fStream ? fStream->duplicate() : nullptr; }
+    size_t getStreamLength() const { return fStream ? fStream->getLength() : 0; }
     int getCollectionIndex() const { return fCollectionIndex; }
     int getVariationCoordinateCount() const { return fCoordinateCount; }
     const SkFontArguments::VariationPosition::Coordinate* getVariation() const {

@@ -22,7 +22,7 @@
 #include "src/core/SkTypefaceCache.h"
 #include "src/sfnt/SkOTTable_OS_2.h"
 #include "src/utils/SkUTF.h"
-
+#include "include/core/SkLog.h"
 #include <mutex>
 
 SkTypeface::SkTypeface(const SkFontStyle& style, bool isFixedPitch)
@@ -138,6 +138,12 @@ public:
         return *cached;
     }
 
+    void reset()
+    {
+        std::lock_guard<std::mutex> lock(fMutex);
+        fLRUCache.reset();
+    }
+
 private:
     SkLRUCache<uint32_t, sk_sp<SkTypeface>> fLRUCache;
     std::mutex fMutex;
@@ -235,10 +241,10 @@ void SkTypeface::serialize(SkWStream* wstream, SerializeBehavior behavior) const
     this->onGetFontDescriptor(&desc, &isLocalData);
 
     bool shouldSerializeData = false;
-    switch (behavior) {
-        case SerializeBehavior::kDoIncludeData:      shouldSerializeData = true;        break;
-        case SerializeBehavior::kDontIncludeData:    shouldSerializeData = false;       break;
-        case SerializeBehavior::kIncludeDataIfLocal: shouldSerializeData = isLocalData; break;
+    switch (static_cast<int>(behavior) & 0xF ) {
+        case static_cast<int>(SerializeBehavior::kDoIncludeData):      shouldSerializeData = true;        break;
+        case static_cast<int>(SerializeBehavior::kDontIncludeData):    shouldSerializeData = false;       break;
+        case static_cast<int>(SerializeBehavior::kIncludeDataIfLocal): shouldSerializeData = isLocalData; break;
     }
 
     if (shouldSerializeData) {
@@ -246,6 +252,11 @@ void SkTypeface::serialize(SkWStream* wstream, SerializeBehavior behavior) const
         desc.setStream(this->openStream(&index));
         if (desc.hasStream()) {
             desc.setCollectionIndex(index);
+            fFontDataSize = desc.getStreamLength();
+        }
+        else
+        {
+            fFontDataSize = 0;
         }
 
         int numAxes = this->getVariationDesignPosition(nullptr, 0);
@@ -256,6 +267,9 @@ void SkTypeface::serialize(SkWStream* wstream, SerializeBehavior behavior) const
             }
         }
     }
+    if (static_cast<int>(behavior) & static_cast<int>(SerializeBehavior::kDontWriteStream)) {
+        desc.detachStream();
+    }
     desc.serialize(wstream);
 }
 
@@ -263,6 +277,15 @@ sk_sp<SkData> SkTypeface::serialize(SerializeBehavior behavior) const {
     SkDynamicMemoryWStream stream;
     this->serialize(&stream, behavior);
     return stream.detachAsData();
+}
+
+size_t SkTypeface::getSize(SerializeBehavior behavior) const {
+    SkDynamicMemoryWStream stream; // from stack, assumed to be always small
+    serialize(&stream, static_cast<SerializeBehavior>(static_cast<int>(behavior) | static_cast<int>(SerializeBehavior::kDontWriteStream)));
+
+    // Need to add padding, refer to SkFontDescriptor::serialize().
+    // writePackedUInt(0) writes 1 byte and writePackedUInt(length) writes 3 or 5 bytes
+    return stream.bytesWritten() + fFontDataSize + (fFontDataSize > 0 ? sizeof(uint32_t) : 0);
 }
 
 sk_sp<SkTypeface> SkTypeface::MakeDeserialize(SkStream* stream) {
@@ -583,4 +606,9 @@ bool SkTypeface::onComputeBounds(SkRect* bounds) const {
 std::unique_ptr<SkAdvancedTypefaceMetrics> SkTypeface::onGetAdvancedMetrics() const {
     SkDEBUGFAIL("Typefaces that need to work with PDF backend must override this.");
     return nullptr;
+}
+
+void SkTypeface::resetCaches()
+{
+    SkVarFontCache::Instance().reset();
 }
