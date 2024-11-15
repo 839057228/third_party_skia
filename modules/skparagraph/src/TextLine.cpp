@@ -1107,8 +1107,10 @@ void TextLine::createHeadEllipsis(SkScalar maxWidth, const SkString& ellipsis, b
         fLastClipRunLtr = fOwner->run(fEllipsisIndex).leftToRight();
 
         // We found enough room for the ellipsis
-        fAdvance.fX = width + ellipsisRun->advance().fX;
-        fEllipsis = std::move(ellipsisRun);
+        if (ellipsisRun) {
+            fAdvance.fX = width + ellipsisRun->advance().fX;
+            fEllipsis = std::move(ellipsisRun);
+        }
         fEllipsis->setOwner(fOwner);
         fTextRangeReplacedByEllipsis = TextRange(0, cluster.textRange().start);
         fClusterRange.start = clusterIndex;
