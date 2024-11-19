@@ -49,6 +49,7 @@ config("skia_wno") {
     cflags += [ "-flto=thin" ]
     if (enhanced_opt) {
       cflags += [ "-fwhole-program-vtables" ]
+      cflags += [ "-fstrict-vtable-pointers" ]
       if (skia_feature_enable_pgo && skia_feature_product != "default") {
         cflags += [
           "-fprofile-use=" +
