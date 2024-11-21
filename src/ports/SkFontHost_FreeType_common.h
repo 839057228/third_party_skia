@@ -86,6 +86,7 @@ public:
                       AxisDefinitions* axes) const;
 #ifdef OHOS_SUPPORT
         bool GetTypefaceFullname(SkStreamAsset* stream, int ttcIndex, SkByteArray& fullname) const;
+        int32_t GetSystemLocaleId() const;
 #endif
         static void computeAxisValues(
             AxisDefinitions axisDefinitions,
