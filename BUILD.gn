@@ -1539,6 +1539,15 @@ optional("typeface_freetype") {
     "src/ports/SkFontHost_FreeType_common.cpp",
     "src/ports/SkFontHost_FreeType_common.h",
   ]
+
+  if (!build_ohos_sdk && !is_arkui_x) {
+    if (defined(defines)) {
+      defines += [ "NOT_BUILD_FOR_OHOS_SDK" ]
+    } else {
+      defines = [ "NOT_BUILD_FOR_OHOS_SDK" ]
+    }
+    external_deps += [ "init:libbegetutil" ]
+  }
 }
 
 optional("webp_decode") {

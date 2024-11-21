@@ -56,6 +56,9 @@
 #include <freetype/ftsnames.h>
 #include <freetype/ttnameid.h>
 #include <securec.h>
+#ifdef NOT_BUILD_FOR_OHOS_SDK
+#include "parameter.h"
+#endif
 #endif
 
 // SK_FREETYPE_MINIMUM_RUNTIME_VERSION 0x<major><minor><patch><flags>
@@ -1932,6 +1935,36 @@ bool SkTypeface_FreeType::Scanner::scanFont(
 }
 
 #ifdef OHOS_SUPPORT
+int32_t SkTypeface_FreeType::Scanner::GetSystemLocaleId() const
+{
+    static constexpr unsigned int LANGUAGE_SC = 2052;
+#ifdef NOT_BUILD_FOR_OHOS_SDK
+    static constexpr int32_t CONFIG_LEN = 128;
+    static const char* LOCALE_KEY = "persist.global.locale";
+    static const char* DEFAULT_LOCALE_KEY = "const.global.locale";
+    static const std::string TRADITIONAL_CHINESE = "zh-hant";
+    static const std::string ENGLISH = "en-latn";
+    static constexpr unsigned int LANGUAGE_TC = 1028;
+    static constexpr unsigned int LANGUAGE_EN = 1033;
+
+    char localeParam[CONFIG_LEN] = { 0 };
+    if (GetParameter(LOCALE_KEY, "", localeParam, CONFIG_LEN - 1) > 0) {
+        SkDebugf("Current system locale: %s", localeParam);
+    } else if (GetParameter(DEFAULT_LOCALE_KEY, "", localeParam, CONFIG_LEN - 1) > 0) {
+        SkDebugf("Current system default locale: %s", localeParam);
+    }
+
+    std::string localeLower(localeParam);
+    std::transform(localeLower.begin(), localeLower.end(), localeLower.begin(), tolower);
+    if (localeLower.find(TRADITIONAL_CHINESE) == 0) {
+        return LANGUAGE_TC;
+    } else if (localeLower.find(ENGLISH) == 0) {
+        return LANGUAGE_EN;
+    }
+#endif
+    return LANGUAGE_SC;
+}
+
 /**
  *  Gets fullname from stream, true means success
  */
@@ -1947,7 +1980,10 @@ bool SkTypeface_FreeType::Scanner::GetTypefaceFullname(SkStreamAsset* stream,
     if (!face) {
         return false;
     }
+
+    int32_t languageId = GetSystemLocaleId();
     FT_SfntName sfntName;
+    sfntName.string = nullptr;
     FT_UInt nameCount = FT_Get_Sfnt_Name_Count(face.get());
     for (FT_UInt i = 0; i < nameCount; ++i) {
         if (FT_Get_Sfnt_Name(face.get(), i, &sfntName) != 0) {
@@ -1956,14 +1992,16 @@ bool SkTypeface_FreeType::Scanner::GetTypefaceFullname(SkStreamAsset* stream,
         if (sfntName.name_id != TT_NAME_ID_FULL_NAME) {
             continue;
         }
+
+        if (fullname.strData != nullptr && static_cast<int32_t>(sfntName.language_id) != languageId) {
+            continue;
+        }
         fullname.strData = std::make_unique<uint8_t[]>(sfntName.string_len);
         if (memcpy_s(fullname.strData.get(), sfntName.string_len, sfntName.string, sfntName.string_len) == EOK) {
             fullname.strLen = sfntName.string_len;
-            return true;
         }
-        return false;
     }
-    return false;
+    return fullname.strData != nullptr;
 }
 #endif
 
