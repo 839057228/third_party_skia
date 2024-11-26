@@ -25,6 +25,8 @@
 
 #include <mutex>
 
+#include "log.h"
+
 SkTypeface::SkTypeface(const SkFontStyle& style, bool isFixedPitch)
     : fUniqueID(SkTypefaceCache::NewFontID()), fStyle(style), fIsFixedPitch(isFixedPitch) { }
 
@@ -244,6 +246,8 @@ void SkTypeface::serialize(SkWStream* wstream, SerializeBehavior behavior) const
         case SerializeBehavior::kDontIncludeData:    shouldSerializeData = false;       break;
         case SerializeBehavior::kIncludeDataIfLocal: shouldSerializeData = isLocalData; break;
     }
+
+    LOGI("LOG_ftl1ght--------------------->shouldSerializeData:%{public}d", shouldSerializeData);
 
     if (shouldSerializeData) {
         int index;
