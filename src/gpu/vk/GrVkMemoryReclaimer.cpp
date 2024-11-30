@@ -36,7 +36,7 @@ SkExecutor& GrVkMemoryReclaimer::getThreadPool()
             }
 
             if (fSetThreadPriority) {
-                fSetThreadPriority()
+                fSetThreadPriority();
             }
         });
         std::move(executor);
