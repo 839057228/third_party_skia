@@ -32,6 +32,13 @@
 #include "src/gpu/GrTextureProxyPriv.h"
 #include "src/gpu/GrTracing.h"
 #include "src/sksl/SkSLCompiler.h"
+#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+#include "hitrace_meter.h"
+#endif
+
+#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+#define LARGE_TEXTURE_SIZE 512
+#endif
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -482,6 +489,12 @@ bool GrGpu::writePixels(GrSurface* surface,
                         int mipLevelCount,
                         bool prepForTexSampling) {
     TRACE_EVENT0("skia.gpu", TRACE_FUNC);
+#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+    if (rect.width() > LARGE_TEXTURE_SIZE || rect.height() > LARGE_TEXTURE_SIZE) {
+        HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, "Texture upload(%u) %ix%i",
+            surface->uniqueID().asUInt(), rect.width(), rect.height());
+    }
+#endif
     ATRACE_ANDROID_FRAMEWORK_ALWAYS("Texture upload(%u) %ix%i",
                                     surface->uniqueID().asUInt(), rect.width(), rect.height());
     SkASSERT(surface);
