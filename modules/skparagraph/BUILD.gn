@@ -1,5 +1,6 @@
 # Copyright 2019 Google LLC.
 
+import("//build/ohos.gni")
 import("../../gn/skia.gni")
 import("../skshaper/skshaper.gni")
 import("../skunicode/skunicode.gni")
@@ -10,6 +11,108 @@ declare_args() {
   paragraph_gms_enabled = true
   paragraph_tests_enabled = true
   paragraph_bench_enabled = false
+}
+
+ohos_shared_library("skia_paragraph_ohos") {
+  part_name = "skia"
+  subsystem_name = "thirdparty"
+
+  deps = []
+  sources = []
+  external_deps = []
+  defines = [ "OHOS_SUPPORT" ]
+  cflags_cc = [ "-std=c++17" ]
+
+  include_dirs = [
+    "../skunicode",
+    "../skshaper",
+    "./",
+    "$skia_root_dir",
+  ]
+
+  # skunicode
+  defines += [
+    "SKUNICODE_IMPLEMENTATION=1",
+    "SK_UNICODE_AVAILABLE",
+    "SK_UNICODE_ICU_IMPLEMENTATION",
+  ]
+
+  if (!is_arkui_x) {
+    sources += [
+      "../skunicode/src/SkUnicode.cpp",
+      "../skunicode/src/SkUnicode_icu.cpp",
+      "../skunicode/src/SkUnicode_icu_bidi.cpp",
+      "../skunicode/src/SkUnicode_icu_builtin.cpp",
+    ]
+  }
+
+  # skshaper
+  defines += [ "SKSHAPER_IMPLEMENTATION=1" ]
+  sources += [
+    "../skshaper/src/SkShaper.cpp",
+    "../skshaper/src/SkShaper_harfbuzz.cpp",
+    "../skshaper/src/SkShaper_primitive.cpp",
+  ]
+
+  # skparagraph
+  sources += [
+    "./src/Decorations.cpp",
+    "./src/FontArguments.cpp",
+    "./src/FontCollection.cpp",
+    "./src/OneLineShaper.cpp",
+    "./src/ParagraphBuilderImpl.cpp",
+    "./src/ParagraphCache.cpp",
+    "./src/ParagraphImpl.cpp",
+    "./src/ParagraphLineFetcherImpl.cpp",
+    "./src/ParagraphPainterImpl.cpp",
+    "./src/ParagraphStyle.cpp",
+    "./src/Run.cpp",
+    "./src/RunBaseImpl.cpp",
+    "./src/TextLine.cpp",
+    "./src/TextLineBaseImpl.cpp",
+    "./src/TextShadow.cpp",
+    "./src/TextStyle.cpp",
+    "./src/TextTabAlign.cpp",
+    "./src/TextWrapper.cpp",
+    "./src/TypefaceFontProvider.cpp",
+  ]
+
+  if (defined(use_rosen_drawing) && use_rosen_drawing) {
+    defines += [
+      "USE_ROSEN_DRAWING",
+      "USE_SKIA_TXT",
+    ]
+  }
+
+  platform = current_os
+  if (platform == "mingw") {
+    platform = "windows"
+  }
+
+  if (is_arkui_x) {
+    deps += [
+      "../..skia:skia_$platform",
+      "bounds_checking_function:libsec_static",
+      "hilog:libhilog_${target_os}",
+    ]
+  } else {
+    deps += [ "../..:skia_canvaskit" ]
+
+    external_deps = [
+      "bounds_checking_function:libsec_shared",
+      "graphic_2d:drawing",
+      "hilog:libhilog",
+      "icu:shared_icuuc",
+    ]
+  }
+
+  if (current_os == "ohos") {
+    defines += [ "OHOS_TEXT_ENABLE" ]
+    external_deps += [
+      "hitrace:hitrace_meter",
+      "init:libbegetutil",
+    ]
+  }
 }
 
 if (skia_enable_skparagraph && skia_enable_skshaper && skia_enable_skunicode &&
