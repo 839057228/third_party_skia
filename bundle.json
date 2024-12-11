@@ -34,7 +34,10 @@
                 "zlib",
                 "jsoncpp",
                 "egl",
-                "opengles"
+                "opengles",
+                "resource_schedule_service",
+                "graphic_2d",
+                "icu"
             ],
             "third_party": [
                 "vulkan-headers"
@@ -62,8 +65,10 @@
                 },
                 {
                     "name": "//third_party/skia/third_party/expat:expat"
+                },
+                {
+                    "name": "//third_party/skia/modules/skparagraph:skia_paragraph_ohos"
                 }
-
             ],
             "test": []
         }
