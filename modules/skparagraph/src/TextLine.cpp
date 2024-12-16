@@ -44,6 +44,7 @@ namespace textlayout {
 #define MAX_INT_VALUE 0x7FFFFFFF
 #define EMOJI_UNICODE_START 0x1F300
 #define EMOJI_UNICODE_END 0x1F9EF
+#define EMOJI_WIDTH 4
 
 namespace {
 
@@ -2109,7 +2110,15 @@ PositionWithAffinity TextLine::getGlyphPositionAtCoordinate(SkScalar dx) {
                         result = { SkToS32(utf16Index), kDownstream};
                         keepLooking = false;
                     } else {
+#ifdef OHOS_SUPPORT
+                        result = { SkToS32(utf16Index + context.run->clusterRange().end), kUpstream};
+                        size_t glyphCnt = context.run->glyphs().size();
+                        if ((glyphCnt != 0) && ((context.run->fUtf8Range.size() / glyphCnt) == EMOJI_WIDTH)) {
+                            result = { SkToS32(utf16Index + 2), kUpstream};
+                        }
+#else
                         result = { SkToS32(utf16Index + 1), kUpstream};
+#endif
                         // If we haven't reached the end of the run we need to keep looking
                         keepLooking = context.pos != 0;
                     }
