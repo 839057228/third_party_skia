@@ -513,7 +513,7 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
             }
 
             // should do this only if hyphenation is enabled
-            if (/*wordBreakType == WordBreakType::HYPHEN &&*/ !attemptedHyphenate && !fClusters.empty()) {
+            if (wordBreakType == WordBreakType::HYPHEN && !attemptedHyphenate && !fClusters.empty()) {
                 attemptedHyphenate = true;
                 auto startCluster = fClusters.startCluster();
                 while (startCluster != endOfClusters && startCluster->isWhitespaceBreak()) {
