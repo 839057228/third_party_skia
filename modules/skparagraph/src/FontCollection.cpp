@@ -1,13 +1,17 @@
 // Copyright 2019 Google LLC.
+#ifdef OHOS_SUPPORT
+#include <sys/mman.h>
+#include <sys/stat.h>
+#endif
+
 #include "include/core/SkTypeface.h"
+#ifdef OHOS_SUPPORT
+#include "log.h"
+#endif
 #include "modules/skparagraph/include/FontCollection.h"
 #include "modules/skparagraph/include/Paragraph.h"
 #include "modules/skparagraph/src/ParagraphImpl.h"
 #include "modules/skshaper/include/SkShaper.h"
-
-#include <sys/mman.h>
-#include <sys/stat.h>
-#include "log.h"
 
 namespace skia {
 namespace textlayout {
@@ -63,6 +67,7 @@ size_t FontCollection::FamilyKey::Hasher::operator()(const FontCollection::Famil
 #endif
 }
 
+#ifdef OHOS_SUPPORT
 std::vector<uint8_t> readWholeFile(const std::string& filePath) {
     LOGE("Attempt to read '%{public}s'", filePath.c_str());
     FILE* fp = fopen(filePath.c_str(), "r");
@@ -83,12 +88,11 @@ std::vector<uint8_t> readWholeFile(const std::string& filePath) {
     fclose(fp);
     return result;
 }
+#endif
 
 FontCollection::FontCollection()
     : fEnableFontFallback(true),
-    fDefaultFamilyNames({SkString(DEFAULT_FONT_FAMILY)}) {
-        LOGE("## FONT COLLECTION");
-    }
+    fDefaultFamilyNames({SkString(DEFAULT_FONT_FAMILY)}) {}
 
 size_t FontCollection::getFontManagersCount() const {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
@@ -491,6 +495,7 @@ void FontCollection::clearCaches() {
     SkShaper::PurgeCaches();
 }
 
+#ifdef OHOS_SUPPORT
 const uint8_t* mmapFile(const std::string& filePath, size_t& length, FILE*& filePointer) {
     LOGE("Attempt to mmap '%{public}s'", filePath.c_str());
     filePointer = fopen(filePath.c_str(), "r");
@@ -606,6 +611,7 @@ const uint8_t* FontCollection::getHyphenatorData(const std::string& locale) {
 FontCollection::HyphenatorData::~HyphenatorData() {
     //    unmapFile(address, length, filePointer);
 }
+#endif
 
 }  // namespace textlayout
 }  // namespace skia

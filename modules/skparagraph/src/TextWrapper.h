@@ -199,7 +199,9 @@ public:
     SkScalar minIntrinsicWidth() const { return fMinIntrinsicWidth; }
     SkScalar maxIntrinsicWidth() const { return fMaxIntrinsicWidth; }
     bool exceededMaxLines() const { return fExceededMaxLines; }
+#ifdef OHOS_SUPPORT
     bool brokeLineWithHyphen() const { return fBrokeLineWithHyphen; }
+#endif
 
 private:
 #ifdef OHOS_SUPPORT
@@ -227,7 +229,9 @@ private:
         fTooLongCluster = false;
         fTooLongWord = false;
         fHardLineBreak = false;
+#ifdef OHOS_SUPPORT
         fBrokeLineWithHyphen = false;
+#endif
     }
 
 #ifdef OHOS_SUPPORT

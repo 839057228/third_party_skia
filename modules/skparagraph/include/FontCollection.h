@@ -21,7 +21,6 @@ namespace textlayout {
 
 class TextStyle;
 class Paragraph;
-
 class FontCollection : public SkRefCnt {
 public:
     FontCollection();
@@ -172,6 +171,7 @@ private:
     ParagraphCache fParagraphCache;
     mutable std::shared_mutex mutex_;
 
+#ifdef OHOS_SUPPORT
     struct HyphenatorData {
         const uint8_t* address{nullptr};
         FILE* filePointer{nullptr};
@@ -180,6 +180,7 @@ private:
     };
 
     std::unordered_map<std::string, HyphenatorData> hyphMap;
+#endif
 };
 }  // namespace textlayout
 }  // namespace skia

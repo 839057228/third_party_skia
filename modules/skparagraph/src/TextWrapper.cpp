@@ -1,4 +1,10 @@
 // Copyright 2019 Google LLC.
+#ifdef OHOS_SUPPORT
+#include <ucase.h>
+#include <unicode/utf.h>
+#include <unicode/utf8.h>
+#endif
+
 #include "modules/skparagraph/src/ParagraphImpl.h"
 #include "modules/skparagraph/src/TextWrapper.h"
 
@@ -7,10 +13,6 @@
 #include "modules/skparagraph/src/TextTabAlign.h"
 #include "TextParameter.h"
 #endif
-
-#include <ucase.h>
-#include <unicode/utf.h>
-#include <unicode/utf8.h>
 
 namespace skia {
 namespace textlayout {
@@ -58,6 +60,7 @@ struct LineBreakerWithLittleRounding {
     const bool fApplyRoundingHack;
 };
 
+#ifdef OHOS_SUPPORT
 void DebugOutputHyphResults(const std::string& word, std::vector<uint8_t> result) {
     // DEBUG: output hyphenation results
     LOGE("### Hyphenation results: %{public}s", word.c_str());
@@ -390,6 +393,7 @@ std::vector<uint8_t> findBreakPositions(const uint8_t* hyphenatorData,
     }
     return result;
 }
+#endif
 }  // namespace
 
 #ifdef OHOS_SUPPORT
