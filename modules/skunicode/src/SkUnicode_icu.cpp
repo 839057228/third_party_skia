@@ -23,6 +23,7 @@
 #include <string>
 #include <utility>
 #include <vector>
+#include <set>
 
 #if defined(SK_USING_THIRD_PARTY_ICU)
 #include "SkLoadICU.h"
@@ -288,6 +289,11 @@ class SkUnicode_icu : public SkUnicode {
         return true;
     }
 
+    static bool canBreakAfter(SkUnichar utf8) {
+        const std::set<SkUnichar> set{'-', ':', ';', '.', ','};
+        return set.count(utf8);
+    }
+
     static bool isControl(SkUnichar utf8) {
         return sk_u_iscntrl(utf8);
     }
@@ -417,6 +423,11 @@ public:
                     utf8[before] = ' ';
                 }
             }
+
+            if (SkUnicode_icu::canBreakAfter(utf8[before])) {
+                results->at(after) |= SkUnicode::kSoftLineBreakBefore;
+            }
+
             for (auto i = before; i < after; ++i) {
                 if (SkUnicode_icu::isSpace(unichar)) {
                     results->at(i) |= SkUnicode::kPartOfIntraWordBreak;
