@@ -235,9 +235,12 @@ private:
     void moveForward(bool hasEllipsis, bool breakAll); // breakAll = true, break occurs after each character
     uint64_t CalculateBestScore(std::vector<SkScalar>& widthOut,
         SkScalar maxWidth, ParagraphImpl* parent, size_t maxLines);
-    static size_t tryBreakWord(Cluster* startCluster, Cluster* endOfClusters, SkScalar widthBeforeCluster, SkScalar maxWidth);
+    static size_t tryBreakWord(Cluster* startCluster,
+                               Cluster* endOfClusters,
+                               SkScalar widthBeforeCluster,
+                               SkScalar maxWidth);
 
-    bool fBrokeLineWithHyphen { false };
+    bool fBrokeLineWithHyphen{false};
 #else
     void lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool applyRoundingHack);
     void moveForward(bool hasEllipsis);

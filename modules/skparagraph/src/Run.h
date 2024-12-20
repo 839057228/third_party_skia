@@ -516,7 +516,7 @@ private:
 #ifdef OHOS_SUPPORT
     bool fIsTabulation;
     bool fNeedAutoSpacing; // depend on last cluster flag
-    bool fHyphenBreak {false};
+    bool fHyphenBreak{false};
 #endif
 };
 

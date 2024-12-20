@@ -173,14 +173,13 @@ private:
     mutable std::shared_mutex mutex_;
 
     struct HyphenatorData {
-        const uint8_t* address {nullptr};
-        FILE* filePointer {nullptr};
-        size_t length {0};
+        const uint8_t* address{nullptr};
+        FILE* filePointer{nullptr};
+        size_t length{0};
         ~HyphenatorData();
     };
 
     std::unordered_map<std::string, HyphenatorData> hyphMap;
-
 };
 }  // namespace textlayout
 }  // namespace skia
