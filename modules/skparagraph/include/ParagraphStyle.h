@@ -34,7 +34,7 @@ enum class WordBreakType {
     BREAK_ALL,  // break occur after any characters.
     BREAK_WORD, // break only occur after word.
 #ifdef OHOS_SUPPORT
-    HYPHEN,
+    BREAK_HYPHEN,
 #endif
 };
 
