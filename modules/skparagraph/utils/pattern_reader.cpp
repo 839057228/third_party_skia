@@ -14,7 +14,6 @@
 #include <unistd.h>
 #include <cstdio>
 
-
 #include <codecvt>
 #include <fstream>
 #include <iostream>
@@ -29,7 +28,8 @@ using namespace std;
 
 enum class PathType : uint8_t { PATTERN = 0, LINEAR = 1, PAIRS = 2, DIRECT = 3 };
 
-int main(int argc, char** argv) {
+int main(int argc, char **argv)
+{
     if (argc != 3) {
         cout << "usage: './hyphen hyph-en-us.pat.hib <mytestword>' " << endl;
         return 0;
@@ -56,7 +56,7 @@ int main(int argc, char** argv) {
     }
     // const std::string target = "";
     size_t length{0};
-    FILE* file{};
+    FILE *file{};
     cout << "Attempt to mmap " << filePath << endl;
     file = fopen(filePath.c_str(), "r");
     if (!file) {
@@ -71,8 +71,8 @@ int main(int argc, char** argv) {
         return -1;
     }
     length = st.st_size;
-    const uint8_t* address = static_cast<const uint8_t*>(
-            mmap(NULL, length, PROT_READ, MAP_PRIVATE, fileno(file), 0u));
+    const uint8_t *address =
+        static_cast<const uint8_t *>(mmap(NULL, length, PROT_READ, MAP_PRIVATE, fileno(file), 0u));
 
     if (address == MAP_FAILED) {
         cerr << "FATAL: mmap" << endl;
@@ -80,17 +80,17 @@ int main(int argc, char** argv) {
         return -1;
     }
 
-    cout << "Magic: " << hex << *(uint32_t*)address << dec << endl;
+    cout << "Magic: " << hex << *(uint32_t *)address << dec << endl;
 
     struct Pattern {
         uint16_t code;
         uint16_t count;
-        uint8_t patterns[4];  // dynamic
+        uint8_t patterns[4]; // dynamic
     };
 
     struct ArrayOf16bits {
         uint16_t count;
-        uint16_t codes[3];  // dynamic
+        uint16_t codes[3]; // dynamic
     };
 
     struct Header {
@@ -102,7 +102,8 @@ int main(int argc, char** argv) {
         uint32_t mappings;
         uint32_t version;
 
-        inline uint16_t codeOffset(uint16_t code, const ArrayOf16bits* maps = 0) const {
+        inline uint16_t codeOffset(uint16_t code, const ArrayOf16bits *maps = 0) const
+        {
             if (maps && (code < minCp || code > maxCp)) {
                 for (size_t i = maps->count; i != 0;) {
                     i -= 2;
@@ -125,33 +126,35 @@ int main(int argc, char** argv) {
                 return (code - minCp);
             }
         }
-        inline static void toLower(uint16_t& code) {
-            code = tolower(code);  // todo, should use tabled value or rather something from icu
+        inline static void toLower(uint16_t &code)
+        {
+            code = tolower(code); // todo, should use tabled value or rather something from icu
             cout << "tolower: " << hex << (int)code << endl;
         }
-        inline uint16_t maxCount(const ArrayOf16bits* maps) const {
+        inline uint16_t maxCount(const ArrayOf16bits *maps) const
+        {
             // need to write this in binary provider !!
             return (maxCp - minCp) * 2 + maps->count;
         }
     };
 
-    for (auto& code : target) {
+    for (auto &code : target) {
         Header::toLower(code);
     }
 
     vector<uint8_t> result;
     result.resize(target.size(), 0);
 
-    auto header = reinterpret_cast<const Header*>(address);
+    auto header = reinterpret_cast<const Header *>(address);
 
     uint16_t minCp = header->minCp;
     uint16_t maxCp = header->maxCp;
     uint32_t toc_offset = header->toc;
 
     // get master table, it always is in direct mode
-    const uint32_t* maindict = (uint32_t*)(address + toc_offset);
-    const uint32_t* pMappings = (uint32_t*)(address + header->mappings);
-    const ArrayOf16bits* mappings = reinterpret_cast<const ArrayOf16bits*>(pMappings);
+    const uint32_t *maindict = (uint32_t *)(address + toc_offset);
+    const uint32_t *pMappings = (uint32_t *)(address + header->mappings);
+    const ArrayOf16bits *mappings = reinterpret_cast<const ArrayOf16bits *>(pMappings);
     // this is actually beyond the real 32 bit address, but just to have an offset that
     // is clearly out of bounds without recalculating it again
     const uint16_t maxcount = header->maxCount(mappings);
@@ -175,14 +178,14 @@ int main(int argc, char** argv) {
             continue;
         }
 
-        uint32_t baseOffset = *(maindict + offset - 1);  // previous entry end
+        uint32_t baseOffset = *(maindict + offset - 1); // previous entry end
         uint32_t initialValue = *(maindict + offset);
-        if (initialValue == 0) {  // 0 is never valid offset from maindict
+        if (initialValue == 0) { // 0 is never valid offset from maindict
             cout << char(code) << " is not in main dict, contiue straight" << endl;
             continue;
         }
         // base offset is 16 bit
-        auto staticOffset = (uint16_t*)(address + 2 * baseOffset);
+        auto staticOffset = (uint16_t *)(address + 2 * baseOffset);
 
         // get a subtable according character
         // once: read as 32bit, the rest of the access will be 16bit (13bit for offsets)
@@ -207,7 +210,7 @@ int main(int argc, char** argv) {
 
             if (type == PathType::PATTERN) {
                 //   if we have reached pattern, apply it to result
-                auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
+                auto p = reinterpret_cast<const Pattern *>(staticOffset + nextOffset);
                 uint16_t code = p->code;
                 // if the code point is defined, the sub index refers to code next to this node
                 if (code) {
@@ -237,7 +240,7 @@ int main(int argc, char** argv) {
                 //   else if we can directly point to next entry
             } else if (type == PathType::DIRECT) {
                 // resolve new code point
-                if (ix == i) {  // should never be the case
+                if (ix == i) { // should never be the case
                     cout << "# break loop on direct" << endl;
                     break;
                 }
@@ -257,7 +260,7 @@ int main(int argc, char** argv) {
                      << " with offset: " << nextOffset << endl;
                 // continue looping;
             } else if (type == PathType::LINEAR) {
-                auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
+                auto p = reinterpret_cast<const ArrayOf16bits *>(staticOffset + nextOffset);
                 auto count = p->count;
                 auto origPos = ix;
                 ix++;
@@ -284,7 +287,7 @@ int main(int argc, char** argv) {
                 //     if we reach the end, apply pattern
                 if (match) {
                     nextOffset += count + (count & 0x1);
-                    auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
+                    auto p = reinterpret_cast<const Pattern *>(staticOffset + nextOffset);
                     cout << "    found match, needed to pad " << (int)(count & 0x1)
                          << " pat count: " << (int)p->count << endl;
                     size_t i{0};
@@ -300,11 +303,11 @@ int main(int argc, char** argv) {
                 break;
             } else {
                 // resolve new code point
-                if (ix == i) {  // should detect this sooner
+                if (ix == i) { // should detect this sooner
                     cout << "# break loop on pairs" << endl;
                     break;
                 }
-                auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
+                auto p = reinterpret_cast<const ArrayOf16bits *>(staticOffset + nextOffset);
                 uint16_t count = p->count;
                 ix++;
                 cout << "  continue to value pairs with size: " << count << " and code '"
