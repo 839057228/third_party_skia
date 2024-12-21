@@ -224,8 +224,8 @@ int main(int argc, char** argv) {
                 size_t i{0};
                 // when we reach pattern node (leaf), we need to increase ix by one because of our
                 // own code offset
-                for (size_t jj = ii - ix; jj <= ii && i < count;
-                     jj++) {  // Todo: don't place markers to two last slots
+                // Todo: don't place markers to two last slots
+                for (size_t jj = ii - ix; jj <= ii && i < count; jj++) {
                     cout << "    pattern index: " << i << " value: 0x" << hex
                          << (int)(p->patterns[i]) << endl;
                     result[jj] = std::max(result[jj], (p->patterns[i]));

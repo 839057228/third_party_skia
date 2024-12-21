@@ -1855,7 +1855,6 @@ bool TextLine::endsWithHardLineBreak() const {
            fEllipsis != nullptr ||
            fGhostClusterRange.end == fOwner->clusters().size() - 1;
 #endif
-
 }
 
 void TextLine::getRectsForRange(TextRange textRange0,

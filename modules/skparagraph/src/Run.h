@@ -449,7 +449,7 @@ public:
 #ifdef OHOS_SUPPORT
     bool isTabulation() const { return fIsTabulation; }
     bool needAutoSpacing() const { return fNeedAutoSpacing; }
-    void setHyphenBreak() { fHyphenBreak = true; }
+    void enableHyphenBreak() { fHyphenBreak = true; }
     bool isHyphenBreak() const { return fHyphenBreak; }
 #endif
 

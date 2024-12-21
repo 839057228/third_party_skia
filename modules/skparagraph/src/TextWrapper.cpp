@@ -61,19 +61,6 @@ struct LineBreakerWithLittleRounding {
 };
 
 #ifdef OHOS_SUPPORT
-void DebugOutputHyphResults(const std::string& word, std::vector<uint8_t> result) {
-    // DEBUG: output hyphenation results
-    LOGE("### Hyphenation results: %{public}s", word.c_str());
-
-    for (auto type : result) {
-        std::string s = "No Break";
-        if (type & 0x1) {
-            s = "Break Before";
-        }
-        LOGE("### HYPH RESULT: %{public}s", s.c_str());
-    }
-}
-
 enum class PathType : uint8_t { PATTERN = 0, LINEAR = 1, PAIRS = 2, DIRECT = 3 };
 
 struct Pattern {
@@ -103,7 +90,6 @@ struct Header {
             for (size_t ii = maps->count; ii != 0;) {
                 ii -= 2;
                 if (maps->codes[ii] == code) {
-                    // cout << "resolved mapping ix: " << (int)m->codes[ii + 1] << endl;
                     auto offset = maps->codes[ii + 1];
                     return (maxCp - minCp) * 2 + (offset - maxCp) * 2 + 1;
                 }
@@ -111,9 +97,9 @@ struct Header {
             return maxCount(maps);
         }
         if (maps) {
-            return (code - minCp) * 2 + 1;
             // + 1 because previous end is before next start
             // 2x because every second value to beginning addres
+            return (code - minCp) * 2 + 1;
         } else {
             if (code < minCp || code > maxCp) {
                 return maxCp + 1;
@@ -124,7 +110,6 @@ struct Header {
     inline static void toLower(uint16_t& code) {
         // Open Harmony seems to have this even before C++20
         code = ucase_tolower(code);
-        // cout << "tolower: " << hex << (int)code << endl;
     }
     inline uint16_t maxCount(const ArrayOf16bits* maps) const {
         // need to write this in binary provider !!
@@ -139,8 +124,6 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
     if (!address) {
         return result;
     }
-
-    LOGE("### Magic: %{public}x ", *(uint32_t*)address);
 
     for (auto& code : target) {
         Header::toLower(code);
@@ -164,12 +147,8 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
     // is clearly out of bounds without recalculating it again
     const uint16_t maxcount = header->maxCount(mappings);
 
-    // cout << "min/max: " << minCp << "/" << maxCp << " count " << (int)maxcount << endl;
-
-    // cout << "size of top level mappings: " << (int)mappings->count << endl;
-
     if (minCp == maxCp && mappings->count == 0) {
-        LOGE("### unexpected min/max in input file-> exit");
+        TEXT_LOGE("unexpected min/max in input file-> exit");
         return result;
     }
 
@@ -178,15 +157,14 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
 
         auto offset = header->codeOffset(code, mappings);
         if (offset == maxcount) {
-            // cout << hex << char(code) << " unable to map, contiue straight" << endl;
             result[ii] = 0;
             continue;
         }
 
         uint32_t baseOffset = *(maindict + offset - 1);  // previous entry end
         uint32_t initialValue = *(maindict + offset);
-        if (initialValue == 0) {  // 0 is never valid offset from maindict
-            // cout << char(code) << " is not in main dict, contiue straight" << endl;
+        if (initialValue == 0) {
+            // 0 is never valid offset from maindict
             continue;
         }
         // base offset is 16 bit
@@ -197,27 +175,19 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
         auto nextOffset = (initialValue & 0x3fffffff);
         PathType type = (PathType)(initialValue >> 30);
 
-        // cout << hex << baseOffset << " top level code: '" << code << "' starting with offset: 0x"
-        // << hex << offset << " table-offset 0x" << nextOffset << endl;
-
         uint32_t ix = 0;
         // enter cycle, we break when we find something that either matches or conflicts with a code
         // point
         while (true) {
             //   read access type (header) or null (break)
             //   move (remove mask bits and add static offset)
-
-            // cout << "#loop c: '" << code << "' starting with offset: 0x" << hex << offset << "
-            // table-offset 0x" << nextOffset << " ix: " << ix << endl;
-
             if (type == PathType::PATTERN) {
-                //   if we have reached pattern, apply it to result
+                // if we have reached pattern, apply it to result
                 auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
                 uint16_t code = p->code;
                 // if the code point is defined, the sub index refers to code next to this node
                 if (code) {
                     if (code != target[ii - ix]) {
-                        // cout << "break on pattern: " << hex << (int)code << endl;
                         break;
                     }
                 } else {
@@ -225,26 +195,21 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
                     ix--;
                 }
                 uint16_t count = p->count;
-                // cout << "  found pattern with size: " << count << " ix: " << ix << endl;
                 size_t i{0};
                 // when we reach pattern node (leaf), we need to increase ix by one because of our
                 // own code offset
                 for (size_t jj = ii - ix; jj <= ii && i < count; jj++) {
                     // Todo: don't place markers to two last slots
-                    // cout << "    pattern index: " << i << " value: 0x" << hex <<
-                    // (int)(p->patterns[i]) << endl;
                     result[jj] = std::max(result[jj], (p->patterns[i]));
                     i++;
                 }
                 // loop breaks
-                // cout << "break on pattern" << endl;
                 break;
                 // else if we can directly point to next entry
             } else if (type == PathType::DIRECT) {
                 // resolve new code point
                 if (ix == ii) {  
                     // should never be the case
-                    // cout << "# break loop on direct" << endl;
                     break;
                 }
 
@@ -252,33 +217,23 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
                 code = target[ii - ix];
                 offset = header->codeOffset(code);
                 if (offset > maxCp) {
-                    // cout << "# break loop on direct" << endl;
                     break;
                 }
                 auto nextValue = *(staticOffset + nextOffset + offset);
                 nextOffset = nextValue & 0x3fff;
                 type = (PathType)(nextValue >> 14);
-                // cout << "  found direct: " << char(code) << " : " << hex << nextValue << " with
-                // offset: " << nextOffset << endl; continue looping;
             } else if (type == PathType::LINEAR) {
                 auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
                 auto count = p->count;
                 auto origPos = ix;
                 ix++;
-                // cout << "  found linear with size: " << count << " looking next " <<
-                // (int)target[ii - ix] << endl;
                 if (count > ii - ix + 1) {
                     // the pattern is longer than the remaining word
-                    // cout << "# break loop on linear " << ii << " " << ix << endl;
                     break;
                 }
-                // cout << "  found linear with size: " << count << " looking next " <<
-                // (int)target[ii - ix] << endl;
                 bool match = true;
-                //     check the rest of the string
+                // check the rest of the string
                 for (auto jj = 0; jj < count; jj++) {
-                    // cout << "    linear index: " << jj << " value: " << hex << (int)p->codes[jj]
-                    // << " vs " << (int)target[ii - ix] << endl;
                     if (p->codes[jj] != target[ii - ix]) {
                         match = false;
                         break;
@@ -287,45 +242,32 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
                     }
                 }
 
-                //     if we reach the end, apply pattern
+                // if we reach the end, apply pattern
                 if (match) {
                     nextOffset += count + (count & 0x1);
                     auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
-                    // cout << "    found match, needed to pad " << (int)(count & 0x1) << " pat
-                    // count: " << (int)p->count << endl;
                     size_t i{0};
                     for (size_t jj = ii - origPos - count; jj <= ii && i < p->count; jj++) {
-                        // cout << "       pattern index: " << i << " value: " << hex <<
-                        // (int)p->patterns[i] << endl;
                         result[jj] = std::max(result[jj], p->patterns[i]);
                         i++;
                     }
                 }
                 // either way, break
-                // cout << "# break loop on linear" << endl;
                 break;
             } else {
                 // resolve new code point
                 if (ix == ii) {
                     // should detect this sooner
-                    // cout << "# break loop on pairs" << endl;
                     break;
                 }
                 auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
                 uint16_t count = p->count;
                 ix++;
-                // cout << "  continue to value pairs with size: " << count << " and code '" <<
-                // (int)target[ii - ix] << "'" << endl;
-
-                //     check pairs, array is sorted (but small)
+                // check pairs, array is sorted (but small)
                 bool match = false;
                 for (size_t jj = 0; jj < count; jj += 2) {
-                    // cout << "    checking pair: " << jj << " value: " << hex << (int)p->codes[jj]
-                    // << " vs " << (int)target[ii - ix] << endl;
                     if (p->codes[jj] == target[ii - ix]) {
                         code = target[ii - ix];
-                        // cout << "      new value pair in : 0x" << jj << " with code 0x" << hex <<
-                        // (int)code << "'" << endl;
                         offset = header->codeOffset(code);
                         if (offset > maxCp) {
                             break;
@@ -339,7 +281,6 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
                     }
                 }
                 if (!match) {
-                    // cout << "# break loop on pairs" << endl;
                     break;
                 }
             }
@@ -355,11 +296,6 @@ std::vector<uint8_t> findBreakPositions(const uint8_t* hyphenatorData,
                                         size_t startPos,
                                         size_t endPos) {
     const auto lastword = std::string(text.c_str() + startPos, text.c_str() + endPos);
-    LOGE("### %{public}p, %{public}s, %{public}zu, %{public}zu",
-         hyphenatorData,
-         lastword.c_str(),
-         startPos,
-         endPos);
     std::vector<uint8_t> result;
     // resolve potential break positions
     if (hyphenatorData && startPos + 4 < endPos) {
@@ -372,7 +308,6 @@ std::vector<uint8_t> findBreakPositions(const uint8_t* hyphenatorData,
         // owner->fUnicodeText.begin() + endPos + magic);
         // const auto word = std::vector<uint16_t>(owner->fUnicodeText.begin() + startPos + magic,
         // owner->fUnicodeText.begin() + endPos + magic);
-
         std::vector<uint16_t> word;
         int32_t i = 0;
         const int32_t textLength = endPos - startPos;
@@ -388,8 +323,6 @@ std::vector<uint8_t> findBreakPositions(const uint8_t* hyphenatorData,
         }
 
         result = findBreaks(hyphenatorData, word);
-        // hyphenator->hyphenate(word.data(), word.size(), result.data());
-        DebugOutputHyphResults(lastword, result);
     }
     return result;
 }
@@ -403,15 +336,12 @@ size_t TextWrapper::tryBreakWord(Cluster* startCluster,
                                  SkScalar widthBeforeCluster,
                                  SkScalar maxWidth) {
     auto startPos = startCluster->textRange().start;
-
-    LOGE("### need to search a break: %{public}zu", startPos);
-
     auto endPos = startPos;
     auto owner = startCluster->getOwner();
     for (auto next = startCluster + 1; next != endOfClusters; next++) {
         // find the end boundary of current word (hard/soft/whitespace break)
         if (next->isWhitespaceBreak() || next->isHardBreak() /* || next->isSoftBreak()*/) {
-            LOGE("### found word break: %{public}zu", endPos);
+            TEXT_LOGE("found word break: %{public}zu", endPos);
             break;
         } else {
             endPos = next->textRange().end;
@@ -424,7 +354,7 @@ size_t TextWrapper::tryBreakWord(Cluster* startCluster,
     auto mappedEnd = owner->fClustersIndexFromCodeUnit[endPos];
     auto len = widthBeforeCluster + owner->cluster(mappedEnd > 0 ? mappedEnd - 1 : 0).height();
     if (std::isnan(len)) {
-        LOGE("### could not define available lenght");
+        TEXT_LOGE("could not define available lenght");
         len = 0.f;
     }
     // ToDo: We can stop here based on hyhpenation frequency setting
@@ -434,7 +364,7 @@ size_t TextWrapper::tryBreakWord(Cluster* startCluster,
     }
 
     auto locale = owner->paragraphStyle().getTextStyle().getLocale();
-    LOGE("### trying to hyphen in '%{public}s', space available: %{public}f/%{public}f",
+    TEXT_LOGE("trying to hyphen in '%{public}s', space available: %{public}f/%{public}f",
          locale.c_str(),
          len,
          maxWidth);
@@ -537,7 +467,7 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
             }
 
             // should do this only if hyphenation is enabled
-            if (wordBreakType == WordBreakType::HYPHEN && !attemptedHyphenate &&
+            if (wordBreakType == WordBreakType::BREAK_HYPHEN && !attemptedHyphenate &&
                 !fClusters.empty()) {
                 attemptedHyphenate = true;
                 auto startCluster = fClusters.startCluster();
@@ -554,7 +484,7 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
                                            breaker.fUpper);
                 // if break position found, set fClusters and fWords accrodingly and break
                 if (endPos > startCluster->textRange().start) {
-                    LOGE("### breaking with hyphen: %{public}zu %{public}zu",
+                    TEXT_LOGE("### breaking with hyphen: %{public}zu %{public}zu",
                          startCluster->textRange().start,
                          endPos);
                     // need to break before the mapped end cluster
@@ -811,7 +741,7 @@ struct TextWrapScorer {
         : maxWidth_(maxWidth), currentTarget_(maxWidth), maxLines_(maxLines), parent_(parent)
     {
         bool prevWasWhitespace = false;
-        const bool hyphenEnabled = parent.getWordBreakType() == WordBreakType::HYPHEN;
+        const bool hyphenEnabled = parent.getWordBreakType() == WordBreakType::BREAK_HYPHEN;
         auto startCluster = &parent.cluster(0);
         auto endCluster = &parent.cluster(0);
         auto locale = parent.paragraphStyle().getTextStyle().getLocale();
@@ -834,7 +764,7 @@ struct TextWrapScorer {
                         auto clusterPos =
                                 parent.clusterIndex(startCluster->textRange().start + resultIx);
                         if (clusterPos != prevClusterIx) {
-                            parent.cluster(clusterPos).setHyphenBreak();
+                            parent.cluster(clusterPos).enableHyphenBreak();
                             prevClusterIx = clusterPos;
                         }
                     }
