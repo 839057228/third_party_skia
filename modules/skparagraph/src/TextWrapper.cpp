@@ -61,7 +61,12 @@ struct LineBreakerWithLittleRounding {
 };
 
 #ifdef OHOS_SUPPORT
-enum class PathType : uint8_t { PATTERN = 0, LINEAR = 1, PAIRS = 2, DIRECT = 3 };
+enum class PathType : uint8_t {
+    PATTERN = 0,
+    LINEAR = 1,
+    PAIRS = 2,
+    DIRECT = 3
+};
 
 struct Pattern {
     uint16_t code;
@@ -75,13 +80,13 @@ struct ArrayOf16bits {
 };
 
 struct Header {
-    uint8_t magic1;
-    uint8_t magic2;
-    uint8_t minCp;
-    uint8_t maxCp;
-    uint32_t toc;
-    uint32_t mappings;
-    uint32_t version;
+    uint8_t magic1{0};
+    uint8_t magic2{0};
+    uint8_t minCp{0};
+    uint8_t maxCp{0};
+    uint32_t toc{0};
+    uint32_t mappings{0};
+    uint32_t version{0};
 
     inline uint16_t codeOffset(uint16_t code, const ArrayOf16bits* maps = 0) const {
         // need still reconsider what we want to do with a nodes in the middle of graph
@@ -119,7 +124,6 @@ struct Header {
 
 std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& target) {
     std::vector<uint8_t> result;
-    result.resize(target.size());
 
     if (!address) {
         return result;
@@ -148,7 +152,6 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
     const uint16_t maxcount = header->maxCount(mappings);
 
     if (minCp == maxCp && mappings->count == 0) {
-        TEXT_LOGE("unexpected min/max in input file-> exit");
         return result;
     }
 
@@ -304,10 +307,6 @@ std::vector<uint8_t> findBreakPositions(const uint8_t* hyphenatorData,
         // unicode in fUnicodeText Best match currently is obtained running a conversion from utf8
         // toutf16 but it wastes a bit of memory & cpu clean this up once the dust settles a bit
         const auto lastword = std::string(text.c_str() + startPos, text.c_str() + endPos);
-        // const auto lastword = std::string(owner->fUnicodeText.begin() + startPos + magic,
-        // owner->fUnicodeText.begin() + endPos + magic);
-        // const auto word = std::vector<uint16_t>(owner->fUnicodeText.begin() + startPos + magic,
-        // owner->fUnicodeText.begin() + endPos + magic);
         std::vector<uint16_t> word;
         int32_t i = 0;
         const int32_t textLength = endPos - startPos;
@@ -340,8 +339,7 @@ size_t TextWrapper::tryBreakWord(Cluster* startCluster,
     auto owner = startCluster->getOwner();
     for (auto next = startCluster + 1; next != endOfClusters; next++) {
         // find the end boundary of current word (hard/soft/whitespace break)
-        if (next->isWhitespaceBreak() || next->isHardBreak() /* || next->isSoftBreak()*/) {
-            TEXT_LOGE("found word break: %{public}zu", endPos);
+        if (next->isWhitespaceBreak() || next->isHardBreak()) {
             break;
         } else {
             endPos = next->textRange().end;
@@ -354,7 +352,6 @@ size_t TextWrapper::tryBreakWord(Cluster* startCluster,
     auto mappedEnd = owner->fClustersIndexFromCodeUnit[endPos];
     auto len = widthBeforeCluster + owner->cluster(mappedEnd > 0 ? mappedEnd - 1 : 0).height();
     if (std::isnan(len)) {
-        TEXT_LOGE("could not define available lenght");
         len = 0.f;
     }
     // ToDo: We can stop here based on hyhpenation frequency setting
@@ -364,10 +361,6 @@ size_t TextWrapper::tryBreakWord(Cluster* startCluster,
     }
 
     auto locale = owner->paragraphStyle().getTextStyle().getLocale();
-    TEXT_LOGE("trying to hyphen in '%{public}s', space available: %{public}f/%{public}f",
-         locale.c_str(),
-         len,
-         maxWidth);
     auto hyphenatorData = owner->fontCollection()->getHyphenatorData(locale.c_str());
     auto result = findBreakPositions(hyphenatorData, owner->fText, startPos, endPos);
 
@@ -387,6 +380,31 @@ size_t TextWrapper::tryBreakWord(Cluster* startCluster,
         }
     }
     return endPos;
+}
+
+void TextWrapper::lookAheadByHyphen(Cluster* endOfClusters, SkScalar widthBeforeCluster, SkScalar maxWidth)
+{
+    auto startCluster = fClusters.startCluster();
+    while (startCluster != endOfClusters && startCluster->isWhitespaceBreak()) {
+        ++startCluster;
+    }
+    if (startCluster == endOfClusters) {
+        break;
+    }
+    auto endPos = tryBreakWord(startCluster, endOfClusters, widthBeforeCluster - fClusters.width(), maxWidth);
+    // if break position found, set fClusters and fWords accrodingly and break
+    if (endPos > startCluster->textRange().start) {
+        // need to break before the mapped end cluster
+        auto owner = startCluster->getOwner();
+        fClusters = TextStretch(startCluster,
+                &owner->cluster(owner->fClustersIndexFromCodeUnit[endPos]) - 1,
+                fClusters.metrics().getForceStrut());
+        fWords.extend(fClusters);
+        fBrokeLineWithHyphen = true;
+        // TODO: Should we mind tabulation !!
+        break;
+    }
+    // else let the existing implementation do its best efforts
 }
 
 // Since we allow cluster clipping when they don't fit
@@ -467,38 +485,9 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
             }
 
             // should do this only if hyphenation is enabled
-            if (wordBreakType == WordBreakType::BREAK_HYPHEN && !attemptedHyphenate &&
-                !fClusters.empty()) {
+            if (wordBreakType == WordBreakType::BREAK_HYPHEN && !attemptedHyphenate && !fClusters.empty()) {
                 attemptedHyphenate = true;
-                auto startCluster = fClusters.startCluster();
-                while (startCluster != endOfClusters && startCluster->isWhitespaceBreak()) {
-                    ++startCluster;
-                }
-                if (startCluster == endOfClusters) {
-                    break;
-                }
-
-                auto endPos = tryBreakWord(startCluster,
-                                           endOfClusters,
-                                           widthBeforeCluster - fClusters.width(),
-                                           breaker.fUpper);
-                // if break position found, set fClusters and fWords accrodingly and break
-                if (endPos > startCluster->textRange().start) {
-                    TEXT_LOGE("### breaking with hyphen: %{public}zu %{public}zu",
-                         startCluster->textRange().start,
-                         endPos);
-                    // need to break before the mapped end cluster
-                    auto owner = startCluster->getOwner();
-                    fClusters = TextStretch(
-                            startCluster,
-                            &owner->cluster(owner->fClustersIndexFromCodeUnit[endPos]) - 1,
-                            fClusters.metrics().getForceStrut());
-                    fWords.extend(fClusters);
-                    fBrokeLineWithHyphen = true;
-                    // TODO: Should we mind tabulation !!
-                    break;
-                }
-                // else let the existing implementation do its best efforts
+                lookAheadByHyphen(endOfClusters, widthBeforeCluster, breaker.fUpper);
             }
 
             textTabAlign.processEndofLine(fWords, fClusters, cluster, totalFakeSpacing);
@@ -737,46 +726,48 @@ constexpr int64_t PARAM_10000 = 10000;
 // mkay, this makes an assumption that we do the scoring runs in a single thread and holds the variables during
 // recursion
 struct TextWrapScorer {
+    void CalcuHyphenPos(Cluster*& startCluster, Cluster*& endCluster, Cluster& cluster,
+        ParagraphImpl& parent, bool& prevWasWhitespace)
+    {
+        const bool hyphenEnabled = parent.getWordBreakType() == WordBreakType::BREAK_HYPHEN;
+        auto locale = parent.paragraphStyle().getTextStyle().getLocale();
+        bool isWhitespace = (cluster.isHardBreak() || cluster.isWhitespaceBreak());
+        if (hyphenEnabled && !prevWasWhitespace && isWhitespace && endCluster != startCluster) {
+            prevWasWhitespace = true;
+            auto* hyphenator = parent.fontCollection()->getHyphenatorData(locale.c_str());
+            auto results = findBreakPositions(hyphenator, parent.fText, startCluster->textRange().start,
+                                              endCluster->textRange().end);
+            size_t prevClusterIx = 0;
+            for (size_t resultIx = 0; resultIx < results.size(); resultIx++) {
+                if (results[resultIx] & 0x1) {
+                    auto clusterPos = parent.clusterIndex(startCluster->textRange().start + resultIx);
+                    if (clusterPos != prevClusterIx) {
+                        parent.cluster(clusterPos).enableHyphenBreak();
+                        prevClusterIx = clusterPos;
+                    }
+                }
+            }
+            if (clusterIx + 1 < parent.clusters().size()) {
+                startCluster = &cluster + 1;
+            }
+        } else if (!isWhitespace) {
+            prevWasWhitespace = false;
+            endCluster = &cluster;
+        }
+    }
+
     TextWrapScorer(SkScalar maxWidth, ParagraphImpl& parent, size_t maxLines)
         : maxWidth_(maxWidth), currentTarget_(maxWidth), maxLines_(maxLines), parent_(parent)
     {
         bool prevWasWhitespace = false;
-        const bool hyphenEnabled = parent.getWordBreakType() == WordBreakType::BREAK_HYPHEN;
         auto startCluster = &parent.cluster(0);
         auto endCluster = &parent.cluster(0);
-        auto locale = parent.paragraphStyle().getTextStyle().getLocale();
+
         for (size_t clusterIx = 0; clusterIx < parent.clusters().size(); clusterIx++) {
             auto& cluster = parent.cluster(clusterIx);
             auto len = cluster.width();
             cumulativeLen_ += len;
-            bool isWhitespace = (cluster.isHardBreak() || cluster.isWhitespaceBreak());
-            if (hyphenEnabled && !prevWasWhitespace && isWhitespace && endCluster != startCluster) {
-                LOGD("### Preparing hyphens, found word");
-                prevWasWhitespace = true;
-                auto* hyphenator = parent.fontCollection()->getHyphenatorData(locale.c_str());
-                auto results = findBreakPositions(hyphenator,
-                                                  parent.fText,
-                                                  startCluster->textRange().start,
-                                                  endCluster->textRange().end);
-                size_t prevClusterIx = 0;
-                for (size_t resultIx = 0; resultIx < results.size(); resultIx++) {
-                    if (results[resultIx] & 0x1) {
-                        auto clusterPos =
-                                parent.clusterIndex(startCluster->textRange().start + resultIx);
-                        if (clusterPos != prevClusterIx) {
-                            parent.cluster(clusterPos).enableHyphenBreak();
-                            prevClusterIx = clusterPos;
-                        }
-                    }
-                }
-                if (clusterIx + 1 < parent.clusters().size()) {
-                    startCluster = &cluster + 1;
-                }
-            } else if (!isWhitespace) {
-                // LOGD("### found part of word");
-                prevWasWhitespace = false;
-                endCluster = &cluster;
-            }
+            CalcuHyphenPos(startCluster, endCluster, cluster, parent, prevWasWhitespace);
         }
 
         if (parent_.getLineBreakStrategy() == LineBreakStrategy::BALANCED) {
@@ -953,7 +944,7 @@ struct TextWrapScorer {
             overallScore = score;
 
             // Handle last line
-            if ( breaks_[param.breakPos].type == Break::BreakType::BREAKTYPE_HYPHEN ) {
+            if (breaks_[param.breakPos].type == Break::BreakType::BREAKTYPE_HYPHEN) {
                 auto copy = currentWidth - breaks_[param.breakPos].reservedSpace;
                 // name is bit confusing as the method enters also recursion
                 // with hyphen break this never is the last line

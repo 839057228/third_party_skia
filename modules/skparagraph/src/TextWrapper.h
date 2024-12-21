@@ -237,6 +237,7 @@ private:
 #ifdef OHOS_SUPPORT
     void lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool applyRoundingHack, WordBreakType wordBreakType);
     void moveForward(bool hasEllipsis, bool breakAll); // breakAll = true, break occurs after each character
+    void lookAheadByHyphen(Cluster* endOfClusters, SkScalar widthBeforeCluster, SkScalar maxWidth);
     uint64_t CalculateBestScore(std::vector<SkScalar>& widthOut,
         SkScalar maxWidth, ParagraphImpl* parent, size_t maxLines);
     static size_t tryBreakWord(Cluster* startCluster,
