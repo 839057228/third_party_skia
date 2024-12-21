@@ -17,12 +17,11 @@ using namespace std;
 #define MAXIMUM_DIRECT_CODE_POINT 0x7a
 
 // print all leafs and patterns (in 16bit hex), lots of information
-//#define VERBOSE_PATTERNS
+// #define VERBOSE_PATTERNS
 
 namespace {
 // convert utf8 string to utf16
-vector<uint16_t> convertToUTF16(const string& target_u8)
-{
+vector<uint16_t> convertToUTF16(const string& target_u8) {
     vector<uint16_t> target;
     int32_t i = 0;
     const int32_t textLength = target_u8.size();
@@ -38,14 +37,13 @@ vector<uint16_t> convertToUTF16(const string& target_u8)
     }
     return target;
 }
-}
+}  // namespace
 
 // Recursive path implementation.
 // Collects static information and the leafs that provide access to patterns
 // The implementation is reversed to pattern code point order; end to beginning of pattern;
 struct Path {
-    explicit Path(const vector<uint16_t>& path, const vector<uint8_t>* pat)
-    {
+    explicit Path(const vector<uint16_t>& path, const vector<uint8_t>* pat) {
         count++;
         size_t ii = path.size();
         if (ii > 0) {
@@ -68,8 +66,7 @@ struct Path {
         }
     }
 
-    void process(const vector<uint16_t>& path, size_t ii, const vector<uint8_t>* pat)
-    {
+    void process(const vector<uint16_t>& path, size_t ii, const vector<uint8_t>* pat) {
         if (ii > 0) {
             uint16_t key = path[--ii];
             if (auto ite = paths.find(key); ite != paths.end()) {
@@ -89,16 +86,12 @@ struct Path {
 
     // Once this node is reached, we can access pattern
     // instead traversing further
-    bool isLeaf() const
-    {
-        return pattern != nullptr;
-    }
+    bool isLeaf() const { return pattern != nullptr; }
 
     // This instance of Path and its children implement a straight path without ambquity
     // No need to traverse through tables to reach pattern.
     // Calculate the depth of the graph.
-    bool isLinear(size_t& count) const
-    {
+    bool isLinear(size_t& count) const {
         count++;
         if (paths.size() == 0) {
             return true;
@@ -109,18 +102,18 @@ struct Path {
     }
 
     // debug print misc info
-    void print(size_t indent) const
-    {
+    void print(size_t indent) const {
 #ifdef VERBOSE_PATTERNS
         indent += 2;
-        for (size_t ii = 0; ii < indent; ii++)
+        for (size_t ii = 0; ii < indent; ii++) {
             cout << " ";
+        }
         if (indent == 12) {
             cout << char(code) << "rootsize***: " << paths.size();
         } else {
             cout << char(code) << "***: " << paths.size();
         }
-        size_t dummy { 0 };
+        size_t dummy{0};
         if (paths.size() >= 8)
             cout << " ###";
         else if (isLinear(dummy)) {
@@ -130,17 +123,18 @@ struct Path {
         }
 
         cout << endl;
-        if (paths.size() == 0)
+        if (paths.size() == 0) {
             return;
-        for (auto path : paths)
+        }
+        for (auto path : paths) {
             path.second.print(indent);
+        }
         cout << endl;
 #endif
     }
 
     // todo use template
-    static void writePacked(vector<uint16_t>& data, ostream& out, bool writeCount = true)
-    {
+    static void writePacked(vector<uint16_t>& data, ostream& out, bool writeCount = true) {
         uint16_t size = data.size();
         if (writeCount) {
             out.write((const char*)&size, sizeof(size));
@@ -156,8 +150,7 @@ struct Path {
         }
     }
 
-    static void writePacked(const vector<uint8_t>& data, ostream& out)
-    {
+    static void writePacked(const vector<uint8_t>& data, ostream& out) {
         uint16_t size = data.size();
         out.write((const char*)&size, sizeof(size));
 
@@ -166,14 +159,14 @@ struct Path {
         }
 
         for (size_t ii = 0; ii < size / 4; ii++) {
-            uint32_t bytes = data[ii * 4] | data[ii * 4 + 1] << 8 | data[ii * 4 + 2] << 16 | data[ii * 4 + 3] << 24;
+            uint32_t bytes = data[ii * 4] | data[ii * 4 + 1] << 8 | data[ii * 4 + 2] << 16 |
+                             data[ii * 4 + 3] << 24;
             out.write((const char*)&bytes, sizeof(bytes));
         }
     }
 
     // no need to twiddle the bytes or words currently
-    static void writePacked(uint32_t word, ostream& out)
-    {
+    static void writePacked(uint32_t word, ostream& out) {
         out.write((const char*)&word, sizeof(word));
     }
 
@@ -181,21 +174,18 @@ struct Path {
     // so we get two first bits in the array for path type
     // we have two bytes on the offset arrays
     // for these
-    enum class PathType : uint8_t {
-        PATTERN = 0,
-        LINEAR = 1,
-        PAIRS = 2,
-        DIRECT = 3
-    };
+    enum class PathType : uint8_t { PATTERN = 0, LINEAR = 1, PAIRS = 2, DIRECT = 3 };
 
-    uint16_t write(ostream& out, uint32_t offset = 0, uint16_t* endPos = 0, bool breakForCheck = false) const
-    {
+    uint16_t write(ostream& out,
+                   uint32_t offset = 0,
+                   uint16_t* endPos = 0,
+                   bool breakForCheck = false) const {
         if (minimumCP > maximumCP) {
             cerr << "Minimum code point cannot be smaller than maximum, bailing out" << endl;
             return 0;
         }
 
-        PathType type { PathType::DIRECT };
+        PathType type{PathType::DIRECT};
 
         // kind of laymans conditional breakpoint, could be removed completely
         if (breakForCheck) {
@@ -247,7 +237,8 @@ struct Path {
             } else {
                 cerr << "Could not resolve pattern on the linear path !!!" << endl;
             }
-        } else if ((paths.size() < (size_t)(maximumCP - minimumCP) / 2) || haveNoncontiguousChildren) {
+        } else if ((paths.size() < (size_t)(maximumCP - minimumCP) / 2) ||
+                   haveNoncontiguousChildren) {
             // Using dense table, i.e. value pairs
             // we need to use this also when the code is larger than ff
             vector<uint16_t> output;
@@ -255,7 +246,7 @@ struct Path {
                 output.push_back(path.first);
                 output.push_back(path.second.write(out, offset));
             }
-            pos = out.tellp(); // our header is after children data
+            pos = out.tellp();  // our header is after children data
             type = PathType::PAIRS;
             writePacked(output, out);
         } else {
@@ -263,7 +254,7 @@ struct Path {
             vector<uint16_t> output;
             output.resize(maximumCP - minimumCP, 0);
             if (output.size() & 0x1) {
-                output.push_back(0); // pad
+                output.push_back(0);  // pad
             }
 
             // traverse children recursively (dfs)
@@ -272,16 +263,18 @@ struct Path {
                 if (path.first >= minimumCP && path.first <= maximumCP) {
                     output[path.first - minimumCP] = path.second.write(out, offset);
                 } else {
-                    cerr << " ### Encountered distinct code point 0x'" << hex << (int)path.first << " when writing direct array" << endl;
+                    cerr << " ### Encountered distinct code point 0x'" << hex << (int)path.first
+                         << " when writing direct array" << endl;
                 }
             }
-            pos = out.tellp(); // children first
+            pos = out.tellp();  // children first
             writePacked(output, out, false);
         }
 
         // return overall offset
         if ((pos / 2 - offset) > 0x3fff) {
-            cerr << " ### Cannot fit offset " << pos << ":" << (pos / 2 - offset) << " into 14 bits, need to redesign !!!!" << endl;
+            cerr << " ### Cannot fit offset " << pos << ":" << (pos / 2 - offset)
+                 << " into 14 bits, need to redesign !!!!" << endl;
             pos = offset;
         }
 
@@ -297,10 +290,10 @@ struct Path {
     static uint16_t minimumCP;
     static uint16_t maximumCP;
 
-    uint16_t code { 0 };
+    uint16_t code{0};
     map<uint16_t, Path> paths;
-    const vector<uint8_t>* pattern { nullptr };
-    bool haveNoncontiguousChildren { false };
+    const vector<uint8_t>* pattern{nullptr};
+    bool haveNoncontiguousChildren{false};
 };
 
 // declare global data for paths
@@ -311,13 +304,12 @@ uint16_t Path::maximumCP = 'j';
 
 // Struct to hold all the patterns that end with the code.
 struct PatternHolder {
-    uint16_t code { 0 };
+    uint16_t code{0};
     map<vector<uint16_t>, vector<uint8_t>> patterns;
     map<uint16_t, Path> paths;
 };
 
-int main(int argc, char** argv)
-{
+int main(int argc, char** argv) {
     if (argc != 2) {
         cout << "usage: './transform hyph-en-us.pat'" << endl;
         return 0;
@@ -406,7 +398,7 @@ int main(int argc, char** argv)
 
     // collect leaves and split the rules and patterns to separate arrays
     for (auto& pattern : utf16_patterns) {
-        uint16_t ix { 0 };
+        uint16_t ix{0};
         size_t endPos = pattern.size();
         for (size_t ii = pattern.size(); ii > 0;) {
             if (!isdigit(pattern[--ii])) {
@@ -420,7 +412,7 @@ int main(int argc, char** argv)
 
         auto ite = leaves.find(ix);
         if (ite == leaves.end()) {
-            leaves[ix] = { PatternHolder() };
+            leaves[ix] = {PatternHolder()};
         }
         vector<uint16_t> codepoints;
         vector<uint8_t> rules;
@@ -440,7 +432,8 @@ int main(int argc, char** argv)
         }
         leaves[ix].code = ix;
         if (leaves[ix].patterns.find(codepoints) != leaves[ix].patterns.cend()) {
-            cerr << "### Multiple definitions for pattrern with size: " << codepoints.size() << endl;
+            cerr << "### Multiple definitions for pattrern with size: " << codepoints.size()
+                 << endl;
             cerr << "###";
             for (auto codepoint : codepoints) {
                 cerr << " 0x" << hex << (int)codepoint;
@@ -469,16 +462,19 @@ int main(int argc, char** argv)
     cout << "leaves: " << leaves.size() << endl;
     int countPat = 0;
     bool printCounts = true;
-    uint16_t minimumCp {};
-    uint16_t maximumCp {};
+    uint16_t minimumCp{};
+    uint16_t maximumCp{};
     // break leave information to Path instances
     for (auto& leave : leaves) {
-        cout << "  '" << char(leave.first) << "' rootsize: " << leave.second.patterns.size() << endl;
+        cout << "  '" << char(leave.first) << "' rootsize: " << leave.second.patterns.size()
+             << endl;
         for (const auto& pat : leave.second.patterns) {
-            if (auto ite = leave.second.paths.find(pat.first[pat.first.size() - 1]); ite != leave.second.paths.end()) {
+            if (auto ite = leave.second.paths.find(pat.first[pat.first.size() - 1]);
+                ite != leave.second.paths.end()) {
                 ite->second.process(pat.first, pat.first.size() - 1, &pat.second);
             } else {
-                leave.second.paths.emplace(pat.first[pat.first.size() - 1], Path(pat.first, &pat.second));
+                leave.second.paths.emplace(pat.first[pat.first.size() - 1],
+                                           Path(pat.first, &pat.second));
             }
 #ifdef VERBOSE_PATTERNS
             cout << "    '";
@@ -503,8 +499,10 @@ int main(int argc, char** argv)
         // collect some stats
         for (auto path : leave.second.paths) {
             if (printCounts) {
-                cout << "leafs-nodes: " << path.second.leafCount << " / " << path.second.count << endl;
-                cout << "min-max: " << path.second.minimumCP << " / " << path.second.maximumCP << endl;
+                cout << "leafs-nodes: " << path.second.leafCount << " / " << path.second.count
+                     << endl;
+                cout << "min-max: " << path.second.minimumCP << " / " << path.second.maximumCP
+                     << endl;
                 minimumCp = path.second.minimumCP;
                 maximumCp = path.second.maximumCP;
                 break;
@@ -530,7 +528,7 @@ int main(int argc, char** argv)
     size_t fulltable = 4;
 
     for (size_t ii = fulltable; ii != 0; ii--) {
-        uint32_t bytes { 0 };
+        uint32_t bytes{0};
         out.write((const char*)&bytes, sizeof(bytes));
     }
 
@@ -538,12 +536,7 @@ int main(int argc, char** argv)
     uint32_t offset_table = fulltable * 2;
     struct PathOffset {
         PathOffset(uint32_t o, uint32_t e, uint16_t t, uint16_t c)
-            : offset(o)
-            , end(e)
-            , type(t)
-            , code(c)
-        {
-        }
+                : offset(o), end(e), type(t), code(c) {}
         int32_t offset;
         int32_t end;
         uint32_t type;
@@ -558,12 +551,13 @@ int main(int argc, char** argv)
                 bigOnes.push_back(&path.second);
                 continue;
             }
-            uint16_t end { 0 };
+            uint16_t end{0};
             uint16_t value = path.second.write(out, offset_table, &end, path.first == 'a');
             uint16_t offset = value & 0x3fff;
             uint32_t type = value & 0x0000c000;
             uint16_t code = path.first;
-            cout << "direct:" << hex << (int)code << ": " << offset_table << " : " << end << " type " << type << endl;
+            cout << "direct:" << hex << (int)code << ": " << offset_table << " : " << end
+                 << " type " << type << endl;
             offset_table = end;
             offsets.push_back(PathOffset(offset, end, type, code));
         }
@@ -572,12 +566,13 @@ int main(int argc, char** argv)
     // write distinc code points array after the direct ones
     // ToDo: this loop is same as above so add a util function for this instead copy-paste
     for (auto path : bigOnes) {
-        uint16_t end { 0 };
+        uint16_t end{0};
         uint16_t value = path->write(out, offset_table, &end);
         uint16_t offset = value & 0x3fff;
         uint32_t type = value & 0x0000c000;
         uint16_t code = path->code;
-        cout << "distinct: 0x" << hex << (int)code << ": " << hex << offset_table << " : " << end << " type " << type << dec << endl;
+        cout << "distinct: 0x" << hex << (int)code << ": " << hex << offset_table << " : " << end
+             << " type " << type << dec << endl;
         offset_table = end;
         offsets.push_back(PathOffset(offset, end, type, code));
     }
@@ -585,7 +580,7 @@ int main(int argc, char** argv)
     uint32_t toc = out.tellp();
     // and main table offsets
     cout << "Produced " << offsets.size() << " paths with offset: " << toc << endl;
-    uint32_t currentEnd = fulltable * 2; // initial offset (in 16 bites)
+    uint32_t currentEnd = fulltable * 2;  // initial offset (in 16 bites)
 
     auto lastEffectiveIterator = offsets.cbegin();
     Path::writePacked(currentEnd, out);
@@ -602,7 +597,7 @@ int main(int argc, char** argv)
                 iterator++;
             }
             if (iterator == offsets.cend()) {
-                uint32_t dummy { 0 };
+                uint32_t dummy{0};
                 Path::writePacked(dummy, out);
                 Path::writePacked(currentEnd, out);
                 cout << "Direct: padded " << endl;
@@ -612,7 +607,8 @@ int main(int argc, char** argv)
             uint32_t type = (uint32_t)iterator->type;
             uint32_t bytes = iterator->offset | type << 16;
             currentEnd = iterator->end;
-            cout << "Direct: " << hex << "o: 0x" << iterator->offset << " e: 0x" << iterator->end << " t: 0x" << type << " c: 0x" << bytes << endl;
+            cout << "Direct: " << hex << "o: 0x" << iterator->offset << " e: 0x" << iterator->end
+                 << " t: 0x" << type << " c: 0x" << bytes << endl;
             Path::writePacked(bytes, out);
             Path::writePacked(currentEnd, out);
         }
@@ -625,7 +621,9 @@ int main(int argc, char** argv)
             uint32_t type = (uint32_t)lastEffectiveIterator->type;
             uint32_t bytes = lastEffectiveIterator->offset | type << 16;
             currentEnd = lastEffectiveIterator->end;
-            cout << "Distinct: " << hex << "code: 0x" << (int)lastEffectiveIterator->code << " o: 0x" << lastEffectiveIterator->offset << " e: 0x" << lastEffectiveIterator->end << " t: " << type << " c: 0x" << bytes << endl;
+            cout << "Distinct: " << hex << "code: 0x" << (int)lastEffectiveIterator->code
+                 << " o: 0x" << lastEffectiveIterator->offset << " e: 0x"
+                 << lastEffectiveIterator->end << " t: " << type << " c: 0x" << bytes << endl;
             Path::writePacked(bytes, out);
             Path::writePacked(currentEnd, out);
         }
@@ -635,11 +633,11 @@ int main(int argc, char** argv)
     if (!mappings.empty()) {
         Path::writePacked(mappings, out);
     } else {
-        uint32_t dummy { 0 };
+        uint32_t dummy{0};
         Path::writePacked(dummy, out);
     }
 
-    out.seekp(ios::beg); // roll back to the beginning
+    out.seekp(ios::beg);  // roll back to the beginning
     if (!out.good()) {
         cerr << "failed to write toc" << endl;
         return -1;

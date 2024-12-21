@@ -1,13 +1,17 @@
 // Copyright 2019 Google LLC.
+#ifdef OHOS_SUPPORT
+#include <sys/mman.h>
+#include <sys/stat.h>
+#endif
+
 #include "include/core/SkTypeface.h"
+#ifdef OHOS_SUPPORT
+#include "log.h"
+#endif
 #include "modules/skparagraph/include/FontCollection.h"
 #include "modules/skparagraph/include/Paragraph.h"
 #include "modules/skparagraph/src/ParagraphImpl.h"
 #include "modules/skshaper/include/SkShaper.h"
-
-#include <sys/mman.h>
-#include <sys/stat.h>
-#include "log.h"
 
 namespace skia {
 namespace textlayout {
@@ -63,31 +67,34 @@ size_t FontCollection::FamilyKey::Hasher::operator()(const FontCollection::Famil
 #endif
 }
 
+#ifdef OHOS_SUPPORT
 std::vector<uint8_t> readWholeFile(const std::string& filePath) {
-    LOGE("Attempt to read '%{public}s'", filePath.c_str());
     FILE* fp = fopen(filePath.c_str(), "r");
-    if(fp == nullptr) {
-        LOGE("FATAL: %{public}d: %{public}s", errno, strerror(errno));
+    if (fp == nullptr) {
+        TEXT_LOGE("FATAL: %{public}d: %{public}s", errno, strerror(errno));
+        fclose(fp);
         return std::vector<uint8_t>(0);
     }
     struct stat st;
-    if(fstat(fileno(fp), &st) != 0) {
-        LOGE("FATAL: fstat");
+    if (fstat(fileno(fp), &st) != 0) {
+        TEXT_LOGE("FATAL: fstat");
+        fclose(fp);
         return std::vector<uint8_t>(0);
     }
     std::vector<uint8_t> result(st.st_size);
-    if(fread(result.data(), 1, st.st_size, fp) != static_cast<size_t>(st.st_size)) {
-        LOGE("FATAL: fread");
+    if (fread(result.data(), 1, st.st_size, fp) != static_cast<size_t>(st.st_size)) {
+        TEXT_LOGE("FATAL: fread");
+        fclose(fp);
         return std::vector<uint8_t>(0);
     }
     fclose(fp);
     return result;
 }
+#endif
+
 FontCollection::FontCollection()
     : fEnableFontFallback(true),
-    fDefaultFamilyNames({SkString(DEFAULT_FONT_FAMILY)}) {
-        LOGE("## FONT COLLECTION");
-    }
+    fDefaultFamilyNames({SkString(DEFAULT_FONT_FAMILY)}) {}
 
 size_t FontCollection::getFontManagersCount() const {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
@@ -490,126 +497,112 @@ void FontCollection::clearCaches() {
     SkShaper::PurgeCaches();
 }
 
+#ifdef OHOS_SUPPORT
 const uint8_t* mmapFile(const std::string& filePath, size_t& length, FILE*& filePointer) {
-    LOGE("Attempt to mmap '%{public}s'", filePath.c_str());
     filePointer = fopen(filePath.c_str(), "r");
-    if(filePointer == nullptr) {
-        LOGE("FATAL: %{public}d: %{public}s", errno, strerror(errno));
+    if (filePointer == nullptr) {
+        fclose(filePointer);
+        TEXT_LOGE("FATAL: %{public}d: %{public}s", errno, strerror(errno));
         return nullptr;
     }
     struct stat st;
-    if(fstat(fileno(filePointer), &st) != 0) {
-        LOGE("FATAL: fstat");
+    if (fstat(fileno(filePointer), &st) != 0) {
         fclose(filePointer);
+        TEXT_LOGE("FATAL: fstat");
         return nullptr;
     }
     length = st.st_size;
-    const uint8_t* address = static_cast<const uint8_t*>(mmap(NULL, length, PROT_READ, MAP_PRIVATE, fileno(filePointer), 0u));
+    const uint8_t* address = static_cast<const uint8_t*>(
+            mmap(NULL, length, PROT_READ, MAP_PRIVATE, fileno(filePointer), 0u));
 
-    if( address == MAP_FAILED) {
-        LOGE("FATAL: mmap");
+    if (address == MAP_FAILED) {
+        fclose(filePointer);
+        TEXT_LOGE("FATAL: mmap");
         return nullptr;
     }
-    LOGE("OK: mmap");
     return address;
 }
 
 int unmapFile(const uint8_t* address, size_t len, FILE* filePointer) {
-
     int result = munmap(((void*)address), len);
-
-    if(result != 0) {
-        LOGE("FATAL: %{public}d: %{public}s", errno, strerror(errno));
+    if (result != 0) {
+        TEXT_LOGE("FATAL: %{public}d: %{public}s", errno, strerror(errno));
     }
-    else {
-        LOGE("OK: munmap");
-    }
-    if(fclose(filePointer) != 0) {
-        LOGE("FATAL: close");
+    if (fclose(filePointer) != 0) {
+        TEXT_LOGE("FATAL: close");
     }
     return result;
-
 }
 
-struct HibNamePair {
+struct HpbNamePair {
     const std::string filename;
     const std::string locale;
 };
 
-const HibNamePair HibFilenames[] = {
-    {"hyph-en-us.tex.hib", "en-us"}, // default
-    {"hyph-ar.tex.hib", "ar"},
-    {"hyph-bg.tex.hib", "bg"},
-    {"hyph-bn.tex.hib", "bn"},
-    {"hyph-cs.tex.hib", "cs"},
-    {"hyph-da.tex.hib", "da"},
-    {"hyph-de-1901.tex.hib", "de-1901"},
-    {"hyph-el-monoton.tex.hib", "el-monoton"},
-    {"hyph-en-gb.tex.hib", "en-gb"},
-    {"hyph-es.tex.hib", "es"},
-    {"hyph-et.tex.hib", "et"},
-    {"hyph-fa.tex.hib", "fa"},
-    {"hyph-fr.tex.hib", "fr"},
-    {"hyph-hi.tex.hib", "hi"},
-    {"hyph-hr.tex.hib", "hr"},
-    {"hyph-hu.tex.hib", "hu"},
-    {"hyph-id.tex.hib", "id"},
-    {"hyph-it.tex.hib", "it"},
-    {"hyph-lt.tex.hib", "lt"},
-    {"hyph-lv.tex.hib", "lv"},
-    {"hyph-mk.tex.hib", "unknown"},
-    {"hyph-nb.tex.hib", "nb"},
-    {"hyph-nl.tex.hib", "nl"},
-    {"hyph-pl.tex.hib", "pl"},
-    {"hyph-ru.tex.hib", "ru"},
-    {"hyph-sh-latn.tex.hib", "unknonw2"},
-    {"hyph-sk.tex.hib", "sk"},
-    {"hyph-sl.tex.hib", "sl"},
-    {"hyph-sv.tex.hib", "sv"},
-    {"hyph-th.tex.hib", "th"},
-    {"hyph-tr.tex.hib", "tr"},
-    {"hyph-uk.tex.hib", "uk"},
+const HpbNamePair HPB_FILE_NAMES[] = {
+        {"hyph-en-us.hpb", "en-us"},  // default
+        {"hyph-ar.hpb", "ar"},
+        {"hyph-bg.hpb", "bg"},
+        {"hyph-bn.hpb", "bn"},
+        {"hyph-cs.hpb", "cs"},
+        {"hyph-da.hpb", "da"},
+        {"hyph-de-1901.hpb", "de-1901"},
+        {"hyph-el-monoton.hpb", "el-monoton"},
+        {"hyph-en-gb.hpb", "en-gb"},
+        {"hyph-es.hpb", "es"},
+        {"hyph-et.hpb", "et"},
+        {"hyph-fa.hpb", "fa"},
+        {"hyph-fr.hpb", "fr"},
+        {"hyph-hi.hpb", "hi"},
+        {"hyph-hr.hpb", "hr"},
+        {"hyph-hu.hpb", "hu"},
+        {"hyph-id.hpb", "id"},
+        {"hyph-it.hpb", "it"},
+        {"hyph-lt.hpb", "lt"},
+        {"hyph-lv.hpb", "lv"},
+        {"hyph-mk.hpb", "mk"},
+        {"hyph-nb.hpb", "nb"},
+        {"hyph-nl.hpb", "nl"},
+        {"hyph-pl.hpb", "pl"},
+        {"hyph-ru.hpb", "ru"},
+        {"hyph-sh-latn.hpb", "sh-latn"},
+        {"hyph-sk.hpb", "sk"},
+        {"hyph-sl.hpb", "sl"},
+        {"hyph-sv.hpb", "sv"},
+        {"hyph-th.hpb", "th"},
+        {"hyph-tr.hpb", "tr"},
+        {"hyph-uk.hpb", "uk"},
 };
 
 const std::string& resolveHibFile(const std::string& locale) {
-    for (auto& val : HibFilenames) {
-       if (locale == val.locale) {
-          return val.filename;
-       }
+    for (auto& val : HPB_FILE_NAMES) {
+        if (locale == val.locale) {
+            return val.filename;
+        }
     }
-    return HibFilenames[0].filename;
+    return HPB_FILE_NAMES[0].filename;
 }
 
 const uint8_t* FontCollection::getHyphenatorData(const std::string& locale) {
-
-    LOGE("###");
     std::shared_lock<std::shared_mutex> readLock(mutex_);
     if (auto search = hyphMap.find(locale); search != hyphMap.end()) {
-        LOGE("## got hyphenator data for locale '%{public}s'", locale.c_str());
+        TEXT_LOGE("## got hyphenator data for locale '%{public}s'", locale.c_str());
         return search->second.address;
     }
-
-    LOGE("## try to load hyb file");
-
-    std::string filename = "/system/fonts/" + resolveHibFile(locale);;
-
+    std::string filename = "/system/usr/ohos_hyphen_data/" + resolveHibFile(locale);
     HyphenatorData data;
-
-    LOGE("## try to mmap");
     data.length = 0;
     data.address = mmapFile(filename.c_str(), data.length, data.filePointer);
-
-    if(data.address != nullptr && data.length > 0 ) {
+    if (data.address != nullptr && data.length > 0) {
         hyphMap.emplace(locale, std::move(data));
     }
-
     return data.address;
 }
 
-FontCollection::HyphenatorData::~HyphenatorData()
-{
-//    unmapFile(address, length, filePointer);
+FontCollection::HyphenatorData::~HyphenatorData() {
+    //    unmapFile(address, length, filePointer);
 }
+#endif
 
 }  // namespace textlayout
 }  // namespace skia

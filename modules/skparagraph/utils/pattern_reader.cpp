@@ -2,7 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include <cstdio>
 #include <errno.h>
 #include <fcntl.h>
 #include <inttypes.h>
@@ -13,6 +12,8 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
+#include <cstdio>
+
 
 #include <codecvt>
 #include <fstream>
@@ -26,22 +27,17 @@
 
 using namespace std;
 
-enum class PathType : uint8_t {
-    PATTERN = 0,
-    LINEAR = 1,
-    PAIRS = 2,
-    DIRECT = 3
-};
+enum class PathType : uint8_t { PATTERN = 0, LINEAR = 1, PAIRS = 2, DIRECT = 3 };
 
-int main(int argc, char** argv)
-{
+int main(int argc, char** argv) {
     if (argc != 3) {
         cout << "usage: './hyphen hyph-en-us.pat.hib <mytestword>' " << endl;
         return 0;
     }
 
     const std::string filePath = argv[1];
-    // begin and end markers could be optimized further for sure, but have them just supported as of now
+    // begin and end markers could be optimized further for sure, but have them just supported as of
+    // now
     const std::string target_u8 = "." + std::string(argv[2]) + ".";
     // const std::string target_u8 = argv[2];
 
@@ -59,8 +55,8 @@ int main(int argc, char** argv)
         }
     }
     // const std::string target = "";
-    size_t length { 0 };
-    FILE* file {};
+    size_t length{0};
+    FILE* file{};
     cout << "Attempt to mmap " << filePath << endl;
     file = fopen(filePath.c_str(), "r");
     if (!file) {
@@ -75,7 +71,8 @@ int main(int argc, char** argv)
         return -1;
     }
     length = st.st_size;
-    const uint8_t* address = static_cast<const uint8_t*>(mmap(NULL, length, PROT_READ, MAP_PRIVATE, fileno(file), 0u));
+    const uint8_t* address = static_cast<const uint8_t*>(
+            mmap(NULL, length, PROT_READ, MAP_PRIVATE, fileno(file), 0u));
 
     if (address == MAP_FAILED) {
         cerr << "FATAL: mmap" << endl;
@@ -88,12 +85,12 @@ int main(int argc, char** argv)
     struct Pattern {
         uint16_t code;
         uint16_t count;
-        uint8_t patterns[4]; // dynamic
+        uint8_t patterns[4];  // dynamic
     };
 
     struct ArrayOf16bits {
         uint16_t count;
-        uint16_t codes[3]; // dynamic
+        uint16_t codes[3];  // dynamic
     };
 
     struct Header {
@@ -105,8 +102,7 @@ int main(int argc, char** argv)
         uint32_t mappings;
         uint32_t version;
 
-        inline uint16_t codeOffset(uint16_t code, const ArrayOf16bits* maps = 0) const
-        {
+        inline uint16_t codeOffset(uint16_t code, const ArrayOf16bits* maps = 0) const {
             if (maps && (code < minCp || code > maxCp)) {
                 for (size_t ii = maps->count; ii != 0;) {
                     ii -= 2;
@@ -129,20 +125,18 @@ int main(int argc, char** argv)
                 return (code - minCp);
             }
         }
-        inline static void toLower(uint16_t& code)
-        {
-            code = tolower(code); // todo, should use tabled value or rather something from icu
+        inline static void toLower(uint16_t& code) {
+            code = tolower(code);  // todo, should use tabled value or rather something from icu
             cout << "tolower: " << hex << (int)code << endl;
         }
-        inline uint16_t maxCount(const ArrayOf16bits* maps) const
-        {
+        inline uint16_t maxCount(const ArrayOf16bits* maps) const {
             // need to write this in binary provider !!
             return (maxCp - minCp) * 2 + maps->count;
         }
     };
 
-    for(auto& code : target) {
-           Header::toLower(code);
+    for (auto& code : target) {
+        Header::toLower(code);
     }
 
     vector<uint8_t> result;
@@ -181,9 +175,9 @@ int main(int argc, char** argv)
             continue;
         }
 
-        uint32_t baseOffset = *(maindict + offset - 1); // previous entry end
+        uint32_t baseOffset = *(maindict + offset - 1);  // previous entry end
         uint32_t initialValue = *(maindict + offset);
-        if (initialValue == 0) { // 0 is never valid offset from maindict
+        if (initialValue == 0) {  // 0 is never valid offset from maindict
             cout << char(code) << " is not in main dict, contiue straight" << endl;
             continue;
         }
@@ -195,16 +189,21 @@ int main(int argc, char** argv)
         auto nextOffset = (initialValue & 0x3fffffff);
         PathType type = (PathType)(initialValue >> 30);
 
-        cout << hex << baseOffset << " top level code: 0x" << hex << (int)code << " starting with offset: 0x" << hex << offset << " table-offset 0x" << nextOffset << endl;
+        cout << hex << baseOffset << " top level code: 0x" << hex << (int)code
+             << " starting with offset: 0x" << hex << offset << " table-offset 0x" << nextOffset
+             << endl;
 
         uint32_t ix = 0;
-        // enter cycle, we break when we find something that either matches or conflicts with a code point
+        // enter cycle, we break when we find something that either matches or conflicts with a code
+        // point
         while (true) {
             //   read access type (header) or null (break)
             //   move (remove mask bits and add offset)
             // uint16_t next = *(staticOffset + nextOffset);
-            // cout << "next offset: " << nextOffset << " value: " << hex << (uint32_t)next << dec << endl;
-            cout << "#loop c: '" << code << "' starting with offset: 0x" << hex << offset << " table-offset 0x" << nextOffset << " ix: " << ix << endl;
+            // cout << "next offset: " << nextOffset << " value: " << hex << (uint32_t)next << dec
+            // << endl;
+            cout << "#loop c: '" << code << "' starting with offset: 0x" << hex << offset
+                 << " table-offset 0x" << nextOffset << " ix: " << ix << endl;
 
             if (type == PathType::PATTERN) {
                 //   if we have reached pattern, apply it to result
@@ -222,10 +221,13 @@ int main(int argc, char** argv)
                 }
                 uint16_t count = p->count;
                 cout << "  found pattern with size: " << count << " ix: " << ix << endl;
-                size_t i { 0 };
-                // when we reach pattern node (leaf), we need to increase ix by one because of our own code offset
-                for (size_t jj = ii - ix; jj <= ii && i < count; jj++) { // Todo: don't place markers to two last slots
-                    cout << "    pattern index: " << i << " value: 0x" << hex << (int)(p->patterns[i]) << endl;
+                size_t i{0};
+                // when we reach pattern node (leaf), we need to increase ix by one because of our
+                // own code offset
+                // Todo: don't place markers to two last slots
+                for (size_t jj = ii - ix; jj <= ii && i < count; jj++) {
+                    cout << "    pattern index: " << i << " value: 0x" << hex
+                         << (int)(p->patterns[i]) << endl;
                     result[jj] = std::max(result[jj], (p->patterns[i]));
                     i++;
                 }
@@ -235,7 +237,7 @@ int main(int argc, char** argv)
                 //   else if we can directly point to next entry
             } else if (type == PathType::DIRECT) {
                 // resolve new code point
-                if (ix == ii) { // should never be the case
+                if (ix == ii) {  // should never be the case
                     cout << "# break loop on direct" << endl;
                     break;
                 }
@@ -251,14 +253,16 @@ int main(int argc, char** argv)
                 auto nextValue = *(staticOffset + nextOffset + offset);
                 nextOffset = nextValue & 0x3fff;
                 type = (PathType)(nextValue >> 14);
-                cout << "  found direct: " << char(code) << " : " << hex << nextValue << " with offset: " << nextOffset << endl;
+                cout << "  found direct: " << char(code) << " : " << hex << nextValue
+                     << " with offset: " << nextOffset << endl;
                 // continue looping;
             } else if (type == PathType::LINEAR) {
                 auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
                 auto count = p->count;
                 auto origPos = ix;
                 ix++;
-                cout << "  found linear with size: " << count << " looking next " << (int)target[ii - ix] << endl;
+                cout << "  found linear with size: " << count << " looking next "
+                     << (int)target[ii - ix] << endl;
                 if (count > ii - ix + 1) {
                     // the pattern is longer than the remaining word
                     cout << "# break loop on linear " << ii << " " << ix << endl;
@@ -267,7 +271,8 @@ int main(int argc, char** argv)
                 bool match = true;
                 //     check the rest of the string
                 for (auto jj = 0; jj < count; jj++) {
-                    cout << "    linear index: " << jj << " value: " << hex << (int)p->codes[jj] << " vs " << (int)target[ii - ix] << endl;
+                    cout << "    linear index: " << jj << " value: " << hex << (int)p->codes[jj]
+                         << " vs " << (int)target[ii - ix] << endl;
                     if (p->codes[jj] != target[ii - ix]) {
                         match = false;
                         break;
@@ -280,10 +285,12 @@ int main(int argc, char** argv)
                 if (match) {
                     nextOffset += count + (count & 0x1);
                     auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
-                    cout << "    found match, needed to pad " << (int)(count & 0x1) << " pat count: " << (int)p->count << endl;
-                    size_t i { 0 };
+                    cout << "    found match, needed to pad " << (int)(count & 0x1)
+                         << " pat count: " << (int)p->count << endl;
+                    size_t i{0};
                     for (size_t jj = ii - origPos - count; jj <= ii && i < p->count; jj++) {
-                        cout << "       pattern index: " << i << " value: " << hex << (int)p->patterns[i] << endl;
+                        cout << "       pattern index: " << i << " value: " << hex
+                             << (int)p->patterns[i] << endl;
                         result[jj] = std::max(result[jj], p->patterns[i]);
                         i++;
                     }
@@ -293,22 +300,25 @@ int main(int argc, char** argv)
                 break;
             } else {
                 // resolve new code point
-                if (ix == ii) { // should detect this sooner
+                if (ix == ii) {  // should detect this sooner
                     cout << "# break loop on pairs" << endl;
                     break;
                 }
                 auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
                 uint16_t count = p->count;
                 ix++;
-                cout << "  continue to value pairs with size: " << count << " and code '" << (int)target[ii - ix] << "'" << endl;
+                cout << "  continue to value pairs with size: " << count << " and code '"
+                     << (int)target[ii - ix] << "'" << endl;
 
                 //     check pairs, array is sorted (but small)
                 bool match = false;
                 for (size_t jj = 0; jj < count; jj += 2) {
-                    cout << "    checking pair: " << jj << " value: " << hex << (int)p->codes[jj] << " vs " << (int)target[ii - ix] << endl;
+                    cout << "    checking pair: " << jj << " value: " << hex << (int)p->codes[jj]
+                         << " vs " << (int)target[ii - ix] << endl;
                     if (p->codes[jj] == target[ii - ix]) {
                         code = target[ii - ix];
-                        cout << "      new value pair in : 0x" << jj << " with code 0x" << hex << (int)code << "'" << endl;
+                        cout << "      new value pair in : 0x" << jj << " with code 0x" << hex
+                             << (int)code << "'" << endl;
                         offset = header->codeOffset(code);
                         if (offset > maxCp) {
                             cout << "# break loop on pairs" << endl;
