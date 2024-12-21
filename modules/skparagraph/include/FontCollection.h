@@ -107,9 +107,6 @@ public:
     {
         return fIsAdpaterTextHeightEnabled;
     }
-
-    const uint8_t* getHyphenatorData(const std::string& locale);
-
 #endif
 private:
 #ifndef USE_SKIA_TXT
@@ -170,17 +167,6 @@ private:
     std::vector<SkString> fDefaultFamilyNames;
     ParagraphCache fParagraphCache;
     mutable std::shared_mutex mutex_;
-
-#ifdef OHOS_SUPPORT
-    struct HyphenatorData {
-        const uint8_t* address{nullptr};
-        FILE* filePointer{nullptr};
-        size_t length{0};
-        ~HyphenatorData();
-    };
-
-    std::unordered_map<std::string, HyphenatorData> hyphMap;
-#endif
 };
 }  // namespace textlayout
 }  // namespace skia

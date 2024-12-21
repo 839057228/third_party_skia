@@ -208,7 +208,7 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
                 // else if we can directly point to next entry
             } else if (type == PathType::DIRECT) {
                 // resolve new code point
-                if (ix == ii) {  
+                if (ix == ii) {
                     // should never be the case
                     break;
                 }
