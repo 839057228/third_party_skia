@@ -104,11 +104,11 @@ int main(int argc, char** argv) {
 
         inline uint16_t codeOffset(uint16_t code, const ArrayOf16bits* maps = 0) const {
             if (maps && (code < minCp || code > maxCp)) {
-                for (size_t ii = maps->count; ii != 0;) {
-                    ii -= 2;
-                    if (maps->codes[ii] == code) {
-                        // cout << "resolved mapping ix: " << (int)m->codes[ii + 1] << endl;
-                        auto offset = maps->codes[ii + 1];
+                for (size_t i = maps->count; i != 0;) {
+                    i -= 2;
+                    if (maps->codes[i] == code) {
+                        // cout << "resolved mapping ix: " << (int)m->codes[i + 1] << endl;
+                        auto offset = maps->codes[i + 1];
                         return (maxCp - minCp) * 2 + (offset - maxCp) * 2 + 1;
                     }
                 }
@@ -165,13 +165,13 @@ int main(int argc, char** argv) {
         return -1;
     }
 
-    for (size_t ii = target.size(); ii != 1; --ii) {
-        auto code = target[ii];
+    for (size_t i = target.size(); i != 1; --i) {
+        auto code = target[i];
 
         auto offset = header->codeOffset(code, mappings);
         if (offset == maxcount) {
             cout << hex << char(code) << " unable to map, contiue straight" << endl;
-            result[ii] = 0;
+            result[i] = 0;
             continue;
         }
 
@@ -211,7 +211,7 @@ int main(int argc, char** argv) {
                 uint16_t code = p->code;
                 // if the code point is defined, the sub index refers to code next to this node
                 if (code) {
-                    if (code != target[ii - ix]) {
+                    if (code != target[i - ix]) {
                         cout << "break on pattern: " << hex << (int)code << endl;
                         break;
                     }
@@ -225,10 +225,10 @@ int main(int argc, char** argv) {
                 // when we reach pattern node (leaf), we need to increase ix by one because of our
                 // own code offset
                 // Todo: don't place markers to two last slots
-                for (size_t jj = ii - ix; jj <= ii && i < count; jj++) {
+                for (size_t j = i - ix; j <= i && i < count; j++) {
                     cout << "    pattern index: " << i << " value: 0x" << hex
                          << (int)(p->patterns[i]) << endl;
-                    result[jj] = std::max(result[jj], (p->patterns[i]));
+                    result[j] = std::max(result[j], (p->patterns[i]));
                     i++;
                 }
                 // loop breaks
@@ -237,13 +237,13 @@ int main(int argc, char** argv) {
                 //   else if we can directly point to next entry
             } else if (type == PathType::DIRECT) {
                 // resolve new code point
-                if (ix == ii) {  // should never be the case
+                if (ix == i) {  // should never be the case
                     cout << "# break loop on direct" << endl;
                     break;
                 }
 
                 ix++;
-                code = target[ii - ix];
+                code = target[i - ix];
                 offset = header->codeOffset(code);
                 if (offset > maxCp) {
                     cout << "# break loop on direct" << endl;
@@ -262,18 +262,18 @@ int main(int argc, char** argv) {
                 auto origPos = ix;
                 ix++;
                 cout << "  found linear with size: " << count << " looking next "
-                     << (int)target[ii - ix] << endl;
-                if (count > ii - ix + 1) {
+                     << (int)target[i - ix] << endl;
+                if (count > i - ix + 1) {
                     // the pattern is longer than the remaining word
-                    cout << "# break loop on linear " << ii << " " << ix << endl;
+                    cout << "# break loop on linear " << i << " " << ix << endl;
                     break;
                 }
                 bool match = true;
                 //     check the rest of the string
-                for (auto jj = 0; jj < count; jj++) {
-                    cout << "    linear index: " << jj << " value: " << hex << (int)p->codes[jj]
-                         << " vs " << (int)target[ii - ix] << endl;
-                    if (p->codes[jj] != target[ii - ix]) {
+                for (auto j = 0; j < count; j++) {
+                    cout << "    linear index: " << j << " value: " << hex << (int)p->codes[j]
+                         << " vs " << (int)target[i - ix] << endl;
+                    if (p->codes[j] != target[i - ix]) {
                         match = false;
                         break;
                     } else {
@@ -288,10 +288,10 @@ int main(int argc, char** argv) {
                     cout << "    found match, needed to pad " << (int)(count & 0x1)
                          << " pat count: " << (int)p->count << endl;
                     size_t i{0};
-                    for (size_t jj = ii - origPos - count; jj <= ii && i < p->count; jj++) {
+                    for (size_t j = i - origPos - count; j <= i && i < p->count; j++) {
                         cout << "       pattern index: " << i << " value: " << hex
                              << (int)p->patterns[i] << endl;
-                        result[jj] = std::max(result[jj], p->patterns[i]);
+                        result[j] = std::max(result[j], p->patterns[i]);
                         i++;
                     }
                 }
@@ -300,7 +300,7 @@ int main(int argc, char** argv) {
                 break;
             } else {
                 // resolve new code point
-                if (ix == ii) {  // should detect this sooner
+                if (ix == i) {  // should detect this sooner
                     cout << "# break loop on pairs" << endl;
                     break;
                 }
@@ -308,16 +308,16 @@ int main(int argc, char** argv) {
                 uint16_t count = p->count;
                 ix++;
                 cout << "  continue to value pairs with size: " << count << " and code '"
-                     << (int)target[ii - ix] << "'" << endl;
+                     << (int)target[i - ix] << "'" << endl;
 
                 //     check pairs, array is sorted (but small)
                 bool match = false;
-                for (size_t jj = 0; jj < count; jj += 2) {
-                    cout << "    checking pair: " << jj << " value: " << hex << (int)p->codes[jj]
-                         << " vs " << (int)target[ii - ix] << endl;
-                    if (p->codes[jj] == target[ii - ix]) {
-                        code = target[ii - ix];
-                        cout << "      new value pair in : 0x" << jj << " with code 0x" << hex
+                for (size_t j = 0; j < count; j += 2) {
+                    cout << "    checking pair: " << j << " value: " << hex << (int)p->codes[j]
+                         << " vs " << (int)target[i - ix] << endl;
+                    if (p->codes[j] == target[i - ix]) {
+                        code = target[i - ix];
+                        cout << "      new value pair in : 0x" << j << " with code 0x" << hex
                              << (int)code << "'" << endl;
                         offset = header->codeOffset(code);
                         if (offset > maxCp) {
@@ -325,11 +325,11 @@ int main(int argc, char** argv) {
                             break;
                         }
 
-                        nextOffset = p->codes[jj + 1] & 0x3fff;
-                        type = (PathType)(p->codes[jj + 1] >> 14);
+                        nextOffset = p->codes[j + 1] & 0x3fff;
+                        type = (PathType)(p->codes[j + 1] >> 14);
                         match = true;
                         break;
-                    } else if (p->codes[jj] > target[ii - ix]) {
+                    } else if (p->codes[j] > target[i - ix]) {
                         break;
                     }
                 }
@@ -343,9 +343,9 @@ int main(int argc, char** argv) {
     fclose(file);
     cout << "result size: " << result.size() << " while expecting " << target.size() << endl;
     if (result.size() <= target.size() + 1) {
-        size_t ii = 0;
+        size_t i = 0;
         for (auto bp : result) {
-            cout << hex << (int)target[ii++] << ": " << to_string(bp) << endl;
+            cout << hex << (int)target[i++] << ": " << to_string(bp) << endl;
         }
     }
     return 0;
