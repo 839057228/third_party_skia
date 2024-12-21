@@ -66,12 +66,12 @@ enum class PathType : uint8_t { PATTERN = 0, LINEAR = 1, PAIRS = 2, DIRECT = 3 }
 struct Pattern {
     uint16_t code;
     uint16_t count;
-    uint8_t patterns[4];  // dynamic
+    uint8_t patterns[4]; // dynamic
 };
 
 struct ArrayOf16bits {
     uint16_t count;
-    uint16_t codes[3];  // dynamic
+    uint16_t codes[3]; // dynamic
 };
 
 struct Header {
@@ -83,7 +83,8 @@ struct Header {
     uint32_t mappings;
     uint32_t version;
 
-    inline uint16_t codeOffset(uint16_t code, const ArrayOf16bits* maps = 0) const {
+    inline uint16_t codeOffset(uint16_t code, const ArrayOf16bits *maps = 0) const
+    {
         // need still reconsider what we want to do with a nodes in the middle of graph
         if (maps && (code < minCp || code > maxCp)) {
             // we could assert that count is even
@@ -107,17 +108,20 @@ struct Header {
             return (code - minCp);
         }
     }
-    inline static void toLower(uint16_t& code) {
+    inline static void toLower(uint16_t &code)
+    {
         // Open Harmony seems to have this even before C++20
         code = ucase_tolower(code);
     }
-    inline uint16_t maxCount(const ArrayOf16bits* maps) const {
+    inline uint16_t maxCount(const ArrayOf16bits *maps) const
+    {
         // need to write this in binary provider !!
         return (maxCp - minCp) * 2 + maps->count;
     }
 };
 
-std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& target) {
+std::vector<uint8_t> findBreaks(const uint8_t *address, std::vector<uint16_t> &target)
+{
     std::vector<uint8_t> result;
     result.resize(target.size());
 
@@ -125,7 +129,7 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
         return result;
     }
 
-    for (auto& code : target) {
+    for (auto &code : target) {
         Header::toLower(code);
     }
 
@@ -133,16 +137,16 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
     target.push_back('.');
     result.resize(target.size(), 0);
 
-    auto header = reinterpret_cast<const Header*>(address);
+    auto header = reinterpret_cast<const Header *>(address);
 
     uint16_t minCp = header->minCp;
     uint16_t maxCp = header->maxCp;
     uint32_t toc_offset = header->toc;
 
     // get master table, it always is in direct mode
-    const uint32_t* maindict = (uint32_t*)(address + toc_offset);
-    const uint32_t* pMappings = (uint32_t*)(address + header->mappings);
-    const ArrayOf16bits* mappings = reinterpret_cast<const ArrayOf16bits*>(pMappings);
+    const uint32_t *maindict = (uint32_t *)(address + toc_offset);
+    const uint32_t *pMappings = (uint32_t *)(address + header->mappings);
+    const ArrayOf16bits *mappings = reinterpret_cast<const ArrayOf16bits *>(pMappings);
     // this is actually beyond the real 32 bit address, but just to have an offset that
     // is clearly out of bounds without recalculating it again
     const uint16_t maxcount = header->maxCount(mappings);
@@ -161,14 +165,14 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
             continue;
         }
 
-        uint32_t baseOffset = *(maindict + offset - 1);  // previous entry end
+        uint32_t baseOffset = *(maindict + offset - 1); // previous entry end
         uint32_t initialValue = *(maindict + offset);
         if (initialValue == 0) {
             // 0 is never valid offset from maindict
             continue;
         }
         // base offset is 16 bit
-        auto staticOffset = (uint16_t*)(address + 2 * baseOffset);
+        auto staticOffset = (uint16_t *)(address + 2 * baseOffset);
 
         // get a subtable according character
         // once: read as 32bit, the rest of the access will be 16bit (13bit for offsets)
@@ -183,7 +187,7 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
             //   move (remove mask bits and add static offset)
             if (type == PathType::PATTERN) {
                 // if we have reached pattern, apply it to result
-                auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
+                auto p = reinterpret_cast<const Pattern *>(staticOffset + nextOffset);
                 uint16_t code = p->code;
                 // if the code point is defined, the sub index refers to code next to this node
                 if (code) {
@@ -223,7 +227,7 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
                 nextOffset = nextValue & 0x3fff;
                 type = (PathType)(nextValue >> 14);
             } else if (type == PathType::LINEAR) {
-                auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
+                auto p = reinterpret_cast<const ArrayOf16bits *>(staticOffset + nextOffset);
                 auto count = p->count;
                 auto origPos = ix;
                 ix++;
@@ -245,7 +249,7 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
                 // if we reach the end, apply pattern
                 if (match) {
                     nextOffset += count + (count & 0x1);
-                    auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
+                    auto p = reinterpret_cast<const Pattern *>(staticOffset + nextOffset);
                     size_t i{0};
                     for (size_t jj = ii - origPos - count; jj <= ii && i < p->count; jj++) {
                         result[jj] = std::max(result[jj], p->patterns[i]);
@@ -260,7 +264,7 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
                     // should detect this sooner
                     break;
                 }
-                auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
+                auto p = reinterpret_cast<const ArrayOf16bits *>(staticOffset + nextOffset);
                 uint16_t count = p->count;
                 ix++;
                 // check pairs, array is sorted (but small)
@@ -291,10 +295,9 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
     return result;
 }
 
-std::vector<uint8_t> findBreakPositions(const uint8_t* hyphenatorData,
-                                        const SkString& text,
-                                        size_t startPos,
-                                        size_t endPos) {
+std::vector<uint8_t> findBreakPositions(const uint8_t *hyphenatorData, const SkString &text,
+                                        size_t startPos, size_t endPos)
+{
     const auto lastword = std::string(text.c_str() + startPos, text.c_str() + endPos);
     std::vector<uint8_t> result;
     // resolve potential break positions
@@ -327,14 +330,12 @@ std::vector<uint8_t> findBreakPositions(const uint8_t* hyphenatorData,
     return result;
 }
 #endif
-}  // namespace
+} // namespace
 
 #ifdef OHOS_SUPPORT
-
-size_t TextWrapper::tryBreakWord(Cluster* startCluster,
-                                 Cluster* endOfClusters,
-                                 SkScalar widthBeforeCluster,
-                                 SkScalar maxWidth) {
+size_t TextWrapper::tryBreakWord(Cluster *startCluster, Cluster *endOfClusters,
+                                 SkScalar widthBeforeCluster, SkScalar maxWidth)
+{
     auto startPos = startCluster->textRange().start;
     auto endPos = startPos;
     auto owner = startCluster->getOwner();
@@ -365,9 +366,7 @@ size_t TextWrapper::tryBreakWord(Cluster* startCluster,
 
     auto locale = owner->paragraphStyle().getTextStyle().getLocale();
     TEXT_LOGE("trying to hyphen in '%{public}s', space available: %{public}f/%{public}f",
-         locale.c_str(),
-         len,
-         maxWidth);
+              locale.c_str(), len, maxWidth);
     auto hyphenatorData = owner->fontCollection()->getHyphenatorData(locale.c_str());
     auto result = findBreakPositions(hyphenatorData, owner->fText, startPos, endPos);
 
@@ -467,8 +466,8 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
             }
 
             // should do this only if hyphenation is enabled
-            if (wordBreakType == WordBreakType::BREAK_HYPHEN && !attemptedHyphenate &&
-                !fClusters.empty()) {
+            if (wordBreakType == WordBreakType::BREAK_HYPHEN && !attemptedHyphenate
+                && !fClusters.empty()) {
                 attemptedHyphenate = true;
                 auto startCluster = fClusters.startCluster();
                 while (startCluster != endOfClusters && startCluster->isWhitespaceBreak()) {
@@ -478,21 +477,18 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
                     break;
                 }
 
-                auto endPos = tryBreakWord(startCluster,
-                                           endOfClusters,
-                                           widthBeforeCluster - fClusters.width(),
-                                           breaker.fUpper);
+                auto endPos = tryBreakWord(startCluster, endOfClusters,
+                                           widthBeforeCluster - fClusters.width(), breaker.fUpper);
                 // if break position found, set fClusters and fWords accrodingly and break
                 if (endPos > startCluster->textRange().start) {
                     TEXT_LOGE("### breaking with hyphen: %{public}zu %{public}zu",
-                         startCluster->textRange().start,
-                         endPos);
+                              startCluster->textRange().start, endPos);
                     // need to break before the mapped end cluster
                     auto owner = startCluster->getOwner();
-                    fClusters = TextStretch(
-                            startCluster,
-                            &owner->cluster(owner->fClustersIndexFromCodeUnit[endPos]) - 1,
-                            fClusters.metrics().getForceStrut());
+                    fClusters =
+                        TextStretch(startCluster,
+                                    &owner->cluster(owner->fClustersIndexFromCodeUnit[endPos]) - 1,
+                                    fClusters.metrics().getForceStrut());
                     fWords.extend(fClusters);
                     fBrokeLineWithHyphen = true;
                     // TODO: Should we mind tabulation !!
@@ -737,7 +733,7 @@ constexpr int64_t PARAM_10000 = 10000;
 // mkay, this makes an assumption that we do the scoring runs in a single thread and holds the variables during
 // recursion
 struct TextWrapScorer {
-    TextWrapScorer(SkScalar maxWidth, ParagraphImpl& parent, size_t maxLines)
+    TextWrapScorer(SkScalar maxWidth, ParagraphImpl &parent, size_t maxLines)
         : maxWidth_(maxWidth), currentTarget_(maxWidth), maxLines_(maxLines), parent_(parent)
     {
         bool prevWasWhitespace = false;
@@ -746,23 +742,22 @@ struct TextWrapScorer {
         auto endCluster = &parent.cluster(0);
         auto locale = parent.paragraphStyle().getTextStyle().getLocale();
         for (size_t clusterIx = 0; clusterIx < parent.clusters().size(); clusterIx++) {
-            auto& cluster = parent.cluster(clusterIx);
+            auto &cluster = parent.cluster(clusterIx);
             auto len = cluster.width();
             cumulativeLen_ += len;
             bool isWhitespace = (cluster.isHardBreak() || cluster.isWhitespaceBreak());
             if (hyphenEnabled && !prevWasWhitespace && isWhitespace && endCluster != startCluster) {
                 LOGD("### Preparing hyphens, found word");
                 prevWasWhitespace = true;
-                auto* hyphenator = parent.fontCollection()->getHyphenatorData(locale.c_str());
-                auto results = findBreakPositions(hyphenator,
-                                                  parent.fText,
-                                                  startCluster->textRange().start,
-                                                  endCluster->textRange().end);
+                auto *hyphenator = parent.fontCollection()->getHyphenatorData(locale.c_str());
+                auto results =
+                    findBreakPositions(hyphenator, parent.fText, startCluster->textRange().start,
+                                       endCluster->textRange().end);
                 size_t prevClusterIx = 0;
                 for (size_t resultIx = 0; resultIx < results.size(); resultIx++) {
                     if (results[resultIx] & 0x1) {
                         auto clusterPos =
-                                parent.clusterIndex(startCluster->textRange().start + resultIx);
+                            parent.clusterIndex(startCluster->textRange().start + resultIx);
                         if (clusterPos != prevClusterIx) {
                             parent.cluster(clusterPos).enableHyphenBreak();
                             prevClusterIx = clusterPos;
@@ -791,14 +786,15 @@ struct TextWrapScorer {
         SkScalar currentCount = 0; // in principle currentWidth != 0 should provide same result
         SkScalar cumulativeLen = 0;
         for (size_t ix = 0; ix < parent.clusters().size(); ix++) {
-            auto& cluster = parent.clusters()[ix];
+            auto &cluster = parent.clusters()[ix];
             auto len = cluster.width();
             cumulativeLen += len;
             currentWidth += len;
             currentCount++;
 
             if (cluster.isWhitespaceBreak()) {
-                breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_WHITE_SPACE, prevWasWhitespace);
+                breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_WHITE_SPACE,
+                                     prevWasWhitespace);
                 prevWasWhitespace = true;
                 currentWidth = 0;
                 currentCount = 0;
@@ -809,7 +805,8 @@ struct TextWrapScorer {
                     currentWidth = 0;
                     currentCount = 0;
                 } else if (cluster.isHyphenBreak()) {
-                    breaks_.emplace_back(cumulativeLen + cluster.height(), Break::BreakType::BREAKTYPE_HYPHEN, false);
+                    breaks_.emplace_back(cumulativeLen + cluster.height(),
+                                         Break::BreakType::BREAKTYPE_HYPHEN, false);
                     breaks_.back().reservedSpace = cluster.height();
                     currentWidth = 0;
                     currentCount = 0;
