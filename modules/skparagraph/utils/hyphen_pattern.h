@@ -15,7 +15,7 @@
 #ifndef HYPHENATE_PATTERN_H
 #define HYPHENATE_PATTERN_H
 
-#include <inttypes.h>
+#include <cinttypes>
 
 namespace OHOS::Hyphenate {
 #define SUCCEED 0

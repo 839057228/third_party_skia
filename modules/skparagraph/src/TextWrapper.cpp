@@ -385,7 +385,7 @@ size_t TextWrapper::tryBreakWord(Cluster *startCluster, Cluster *endOfClusters,
     return endPos;
 }
 
-bool TextWrapper::lookAheadByHyphen(Cluster* endOfClusters, SkScalar widthBeforeCluster, SkScalar maxWidth)
+bool TextWrapper::lookAheadByHyphen(Cluster *endOfClusters, SkScalar widthBeforeCluster, SkScalar maxWidth)
 {
     auto startCluster = fClusters.startCluster();
     while (startCluster != endOfClusters && startCluster->isWhitespaceBreak()) {
@@ -399,9 +399,8 @@ bool TextWrapper::lookAheadByHyphen(Cluster* endOfClusters, SkScalar widthBefore
     if (endPos > startCluster->textRange().start) {
         // need to break before the mapped end cluster
         auto owner = startCluster->getOwner();
-        fClusters = TextStretch(startCluster,
-                &owner->cluster(owner->fClustersIndexFromCodeUnit[endPos]) - 1,
-                fClusters.metrics().getForceStrut());
+        fClusters = TextStretch(startCluster, &owner->cluster(owner->fClustersIndexFromCodeUnit[endPos]) - 1,
+                                fClusters.metrics().getForceStrut());
         fWords.extend(fClusters);
         fBrokeLineWithHyphen = true;
         // TODO: Should we mind tabulation !!

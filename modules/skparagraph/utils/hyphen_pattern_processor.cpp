@@ -295,7 +295,7 @@ struct Path {
         }
 
         // return overall offset
-        if ((pos>>1 - offset) > 0x3fff) {
+        if (((pos >> 1) - offset) > 0x3fff) {
             cerr << " ### Cannot fit offset " << pos << ":" << (pos / 2 - offset)
                  << " into 14 bits, need to redesign !!!!" << endl;
             pos = offset;
@@ -305,7 +305,7 @@ struct Path {
             *endPos = out.tellp()>>1;
         }
 
-        return ((pos>>1 - offset) | (static_cast<uint32_t>(type) << 14));
+        return (((pos >> 1) - offset) | (static_cast<uint32_t>(type) << 14));
     }
 
     static size_t count;
