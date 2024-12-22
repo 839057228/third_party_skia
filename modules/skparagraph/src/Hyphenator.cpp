@@ -8,12 +8,11 @@
 #include "log.h"
 #include "modules/skparagraph/include/Hyphenator.h"
 
-namespace skia
-{
-namespace textlayout
-{
+namespace skia {
+namespace textlayout {
 
-    struct HpbNamePair {
+    struct HpbNamePair
+    {
         const std::string filename;
         const std::string locale;
     };
@@ -53,7 +52,7 @@ namespace textlayout
         {"hyph-uk.hpb", "uk"},
     };
 
-    const uint8_t *mmapFile(const std::string &filePath, size_t &length, FILE *&filePointer)
+    const uint8_t* mmapFile(const std::string& filePath, size_t& length, FILE*& filePointer)
     {
         filePointer = fopen(filePath.c_str(), "r");
         if (filePointer == nullptr) {
@@ -68,8 +67,8 @@ namespace textlayout
             return nullptr;
         }
         length = st.st_size;
-        const uint8_t *address = static_cast<const uint8_t *>(
-            mmap(NULL, length, PROT_READ, MAP_PRIVATE, fileno(filePointer), 0u));
+        const uint8_t* address =
+            static_cast<const uint8_t*>(mmap(NULL, length, PROT_READ, MAP_PRIVATE, fileno(filePointer), 0u));
 
         if (address == MAP_FAILED) {
             fclose(filePointer);
@@ -79,9 +78,9 @@ namespace textlayout
         return address;
     }
 
-    int unmapFile(const uint8_t *address, size_t len, FILE *filePointer)
+    int unmapFile(const uint8_t* address, size_t len, FILE* filePointer)
     {
-        int result = munmap(((void *)address), len);
+        int result = munmap(((void*)address), len);
         if (result != 0) {
             TEXT_LOGE("FATAL: %{public}d: %{public}s", errno, strerror(errno));
         }
@@ -91,9 +90,9 @@ namespace textlayout
         return result;
     }
 
-    const std::string &resolveHibFile(const std::string &locale)
+    const std::string& resolveHibFile(const std::string& locale)
     {
-        for (auto &val : HPB_FILE_NAMES) {
+        for (auto& val : HPB_FILE_NAMES) {
             if (locale == val.locale) {
                 return val.filename;
             }
@@ -101,7 +100,7 @@ namespace textlayout
         return HPB_FILE_NAMES[0].filename;
     }
 
-    const uint8_t *Hyphenator::getHyphenatorData(const std::string &locale)
+    const uint8_t* Hyphenator::getHyphenatorData(const std::string& locale)
     {
         std::shared_lock<std::shared_mutex> readLock(mutex_);
         if (auto search = hyphMap.find(locale); search != hyphMap.end()) {

@@ -440,9 +440,8 @@ bool TextWrapper::lookAheadByHyphen(Cluster* endOfClusters, SkScalar widthBefore
     if (endPos > startCluster->textRange().start) {
         // need to break before the mapped end cluster
         auto owner = startCluster->getOwner();
-        fClusters = TextStretch(startCluster,
-                &owner->cluster(owner->fClustersIndexFromCodeUnit[endPos]) - 1,
-                fClusters.metrics().getForceStrut());
+        fClusters = TextStretch(startCluster, &owner->cluster(owner->fClustersIndexFromCodeUnit[endPos]) - 1,
+                                fClusters.metrics().getForceStrut());
         fWords.extend(fClusters);
         fBrokeLineWithHyphen = true;
         // TODO: Should we mind tabulation !!
@@ -533,7 +532,7 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
             if (wordBreakType == WordBreakType::BREAK_HYPHEN && !attemptedHyphenate && !fClusters.empty()) {
                 attemptedHyphenate = true;
                 if (!lookAheadByHyphen(endOfClusters, widthBeforeCluster, breaker.fUpper)) {
-                    break
+                    break;
                 }
             }
 

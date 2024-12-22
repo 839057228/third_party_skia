@@ -15,11 +15,15 @@
 #ifndef HYPHENATE_PATTERN_H
 #define HYPHENATE_PATTERN_H
 
-#include <inttypes.h>
+#include <cinttypes>
+#include <string>
+#include <vector>
+
+using namespace std;
 
 namespace OHOS::Hyphenate {
-#define SUCCEED 0
-#define FAILED -1
+#define SUCCEED (0)
+#define FAILED (-1)
 
 // We make assumption that 14 bytes is enough to represent offset
 // so we get two first bits in the array for path type
@@ -29,7 +33,7 @@ enum class PathType : uint8_t {
     PATTERN = 0,
     LINEAR = 1,
     PAIRS = 2,
-    DIRECT = 3 
+    DIRECT = 3
 };
 
 vector<uint16_t> ConvertToUtf16(const string& utf8Str);
