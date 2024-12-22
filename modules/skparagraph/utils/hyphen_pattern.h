@@ -16,6 +16,10 @@
 #define HYPHENATE_PATTERN_H
 
 #include <cinttypes>
+#include <string>
+#include <vector>
+
+using namespace std;
 
 namespace OHOS::Hyphenate {
 #define SUCCEED 0

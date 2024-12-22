@@ -385,7 +385,7 @@ size_t TextWrapper::tryBreakWord(Cluster *startCluster, Cluster *endOfClusters,
     return endPos;
 }
 
-bool TextWrapper::lookAheadByHyphen(Cluster *endOfClusters, SkScalar widthBeforeCluster, SkScalar maxWidth)
+bool TextWrapper::lookAheadByHyphen(Cluster* endOfClusters, SkScalar widthBeforeCluster, SkScalar maxWidth)
 {
     auto startCluster = fClusters.startCluster();
     while (startCluster != endOfClusters && startCluster->isWhitespaceBreak()) {
@@ -491,7 +491,7 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
             if (wordBreakType == WordBreakType::BREAK_HYPHEN && !attemptedHyphenate && !fClusters.empty()) {
                 attemptedHyphenate = true;
                 if (!lookAheadByHyphen(endOfClusters, widthBeforeCluster, breaker.fUpper)) {
-                    break
+                    break;
                 }
             }
 

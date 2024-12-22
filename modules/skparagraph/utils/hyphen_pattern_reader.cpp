@@ -12,31 +12,28 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include "hyphenate_pattern.h"
+#include "hyphen_pattern.h"
 
 #include <codecvt>
 #include <cstdio>
 #include <cerrno>
 #include <fcntl.h>
 #include <fstream>
-#include <cinttypes>
 #include <iostream>
 #include <map>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
-#include <string>
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unicode/utf.h>
 #include <unicode/utf8.h>
 #include <unistd.h>
-#include <vector>
 
 using namespace std;
 
-namespace {
+namespace OHOS::Hyphenate {
 struct Pattern {
     uint16_t code;
     uint16_t count;
@@ -111,7 +108,7 @@ struct CodeInfo {
     uint16_t maxCount{0};
     PathType type{PathType::PATTERN};
     uint16_t offset{0};
-    uint16_t code{0};
+    uint16_t code_{0};
     uint32_t index{0};
     uint32_t nextOffset;
     uint16_t *staticOffset{nullptr};
@@ -190,7 +187,7 @@ void CodeInfo::ClearResource()
 int32_t CodeInfo::GetCodeInfo(uint16_t code)
 {
     type = PathType::PATTERN;
-    this->code = code;
+    this->code_ = code;
     this->index = 0;
     offset = header_->CodeOffset(code, mappings);
     if (offset == maxCount) {
@@ -198,9 +195,11 @@ int32_t CodeInfo::GetCodeInfo(uint16_t code)
         return FAILED;
     }
 
-    uint32_t baseOffset = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint32_t*>(address_ + header_->toc) + offset - 1);  // previous entry end
+    // previous entry end
+    uint32_t baseOffset =
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint32_t*>(address_ + header_->toc) + offset - 1);
     uint32_t initialValue = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint32_t*>(address_ + header_->toc) + offset);
-    if (initialValue == 0) {  // 0 is never valid offset from maindict
+    if (initialValue == 0) { // 0 is never valid offset from maindict
         cout << char(code) << " is not in main dict, contiue straight" << endl;
         return FAILED;
     }
@@ -212,9 +211,8 @@ int32_t CodeInfo::GetCodeInfo(uint16_t code)
     nextOffset = (initialValue & 0x3fffffff);
     type = static_cast<PathType>(initialValue >> 30);
 
-    cout << hex << baseOffset << " top level code: 0x" << hex << static_cast<int>(code)
-         << " starting with offset: 0x" << hex << offset << " table-offset 0x" << nextOffset
-         << endl;
+    cout << hex << baseOffset << " top level code: 0x" << hex << static_cast<int>(code) << " starting with offset: 0x"
+         << hex << offset << " table-offset 0x" << nextOffset << endl;
     return SUCCEED;
 }
 
@@ -259,8 +257,8 @@ bool CodeInfo::ProcessDirect(const std::vector<uint16_t> &target, size_t &offset
     }
 
     index++;
-    code = target[offset - index];
-    offset = header_->CodeOffset(code);
+    code_ = target[offset - index];
+    offset = header_->CodeOffset(code_);
     if (offset > header_->maxCp) {
         cout << "# break loop on direct" << endl;
         return true;
@@ -269,7 +267,7 @@ bool CodeInfo::ProcessDirect(const std::vector<uint16_t> &target, size_t &offset
     auto nextValue = *(staticOffset + nextOffset + offset);
     nextOffset = nextValue & 0x3fff;
     type = (PathType)(nextValue >> 14);
-    cout << "  found direct: " << char(code) << " : " << hex << nextValue
+    cout << "  found direct: " << char(code_) << " : " << hex << nextValue
             << " with offset: " << nextOffset << endl;
     return false;
 }
@@ -338,10 +336,10 @@ bool CodeInfo::ProcessNextCode(const std::vector<uint16_t> &target, size_t &offs
         cout << "    checking pair: " << j << " value: " << hex << static_cast<int>(p->codes[j])
                 << " vs " << static_cast<int>(target[offset - index]) << endl;
         if (p->codes[j] == target[offset - index]) {
-            code = target[offset - index];
+            code_ = target[offset - index];
             cout << "      new value pair in : 0x" << j << " with code 0x" << hex
-                    << static_cast<int>(code) << "'" << endl;
-            offset = header_->CodeOffset(code);
+                    << static_cast<int>(code_) << "'" << endl;
+            offset = header_->CodeOffset(code_);
             if (offset > header_->maxCp) {
                 cout << "# break loop on pairs" << endl;
                 break;
@@ -380,13 +378,13 @@ int main(int argc, char **argv)
         cout << "usage: './hyphen hyph-en-us.pat.hib <mytestword>' " << endl;
         return FAILED;
     }
-    std::vector<uint16_t> target = GetInputWord(argv[2]);
+    std::vector<uint16_t> target = OHOS::Hyphenate::GetInputWord(argv[2]);
     if (target.empty()) {
         cout << "usage: './hyphen hyph-en-us.pat.hib <mytestword>' " << endl;
         return FAILED;
     }
 
-    CodeInfo codeInfo;
+    OHOS::Hyphenate::CodeInfo codeInfo;
     if (codeInfo.OpenPatFile(argv[1], codeInfo) != SUCCEED) {
         return FAILED;
     }
@@ -411,27 +409,35 @@ int main(int argc, char **argv)
             // uint16_t next = *(staticOffset + nextOffset);
             // cout << "next offset: " << nextOffset << " value: " << hex << (uint32_t)next << dec
             // << endl;
-            cout << "#loop c: '" << codeInfo.code << "' starting with offset: 0x" << hex << codeInfo.offset
+            cout << "#loop c: '" << codeInfo.code_ << "' starting with offset: 0x" << hex << codeInfo.offset
                  << " table-offset 0x" << codeInfo.nextOffset << " index: " << codeInfo.index << endl;
 
-            if (codeInfo.type == PathType::PATTERN) {
+            if (codeInfo.type == OHOS::Hyphenate::PathType::PATTERN) {
                 codeInfo.ProcessPattern(target, i, result);
                 break;
                 //   else if we can directly point to next entry
-            } else if (codeInfo.type == PathType::DIRECT) {
+            } else if (codeInfo.type == OHOS::Hyphenate::PathType::DIRECT) {
                 bool isBreak = codeInfo.ProcessDirect(target, i);
-                isBreak ? break : continue;
+                if (isBreak){
+                    break;
+                } else {
+                    continue;
+                }
                 // continue looping;
-            } else if (codeInfo.type == PathType::LINEAR) {
+            } else if (codeInfo.type == OHOS::Hyphenate::PathType::LINEAR) {
                 ProcessLinear(target, i, result);
                 break;
             } else {
                 bool isBreak = codeInfo.ProcessNextCode(target, i);
-                isBreak ? break : continue;
+                if (isBreak){
+                    break;
+                } else {
+                    continue;
+                }
             }
         }
     }
     codeInfo.ClearResource();
-    PrintResult(result, target);
+    OHOS::Hyphenate::PrintResult(result, target);
     return SUCCEED;
 }

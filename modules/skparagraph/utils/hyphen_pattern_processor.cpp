@@ -18,10 +18,8 @@
 #include <fstream>
 #include <iostream>
 #include <map>
-#include <string>
 #include <unicode/utf.h>
 #include <unicode/utf8.h>
-#include <vector>
 
 using namespace std;
 
@@ -702,14 +700,14 @@ int main(int argc, char** argv)
     }
 
     map<string, vector<string>> sections;
-    if (ResolveSectionsFromFile(argv[1], sections)) {
+    if (OHOS::Hyphenate::ResolveSectionsFromFile(argv[1], sections)) {
         return FAILED;
     }
 
     vector<vector<uint16_t>> utf16Patterns;
-    ResolvePatternsFromSections(sections, utf16Patterns);
+    OHOS::Hyphenate::ResolvePatternsFromSections(sections, utf16Patterns);
 
-    map<uint16_t, PatternHolder> leaves;
+    map<uint16_t, OHOS::Hyphenate::PatternHolder> leaves;
     ResolveLeavesFromPatterns(utf16Patterns, leaves);
 
     uint16_t minimumCp = 0;
@@ -722,16 +720,16 @@ int main(int argc, char** argv)
     ofName += ".hib";
     ofstream out(ofName, ios::binary);
     // Todo: think if is possible to prioritize the paths before writing
-    uint32_t tableOffset = InitOutFileHead(out);
-    vector<PathOffset> offsets;
+    uint32_t tableOffset = OHOS::Hyphenate::InitOutFileHead(out);
+    vector<OHOS::Hyphenate::PathOffset> offsets;
     uint32_t toc = 0;
     WriteLeavePathsToOutFile(leaves, out, tableOffset, offsets, toc, minimumCp, maximumCp);
-    uint32_t currentEnd = FULL_TALBLE * 2; // initial offset (in 16 bites)
-    Path::WritePacked(currentEnd, out);
+    uint32_t currentEnd = OHOS::Hyphenate::FULL_TALBLE * 2; // initial offset (in 16 bites)
+    OHOS::Hyphenate::Path::WritePacked(currentEnd, out);
 
     uint32_t mappingsPos = 0;
     WriteOffestsToOutFile(out, offsets, mappingsPos, minimumCp, maximumCp, currentEnd);
-    if (FormatOutFileHead(out, mappingsPos, minimumCp, maximumCp, toc) != SUCCEED) {
+    if (OHOS::Hyphenate::FormatOutFileHead(out, mappingsPos, minimumCp, maximumCp, toc) != SUCCEED) {
         cout << "DONE: With " << to_string(countPat) << "patterns (8bit)" << endl;
     }
     return SUCCEED;

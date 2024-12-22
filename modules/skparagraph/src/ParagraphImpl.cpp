@@ -1238,15 +1238,14 @@ void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
                     line.createTailEllipsis(noIndentWidth, this->getEllipsis(), true, this->getWordBreakType());
                 } else if (addEllipsis && this->paragraphStyle().getEllipsisMod() == EllipsisModal::HEAD) {
                     line.createHeadEllipsis(noIndentWidth, this->getEllipsis(), true);
+                }
 #ifdef OHOS_SUPPORT
-                } else if (textWrapper.brokeLineWithHyphen()
-                           || ((clusters.end == clustersWithGhosts.end) && (clusters.end >= 1)
-                               && (clusters.end < this->fUnicodeText.size())
-                               && (this->fUnicodeText[clusters.end - 1] == 0xad))) {
+                else if (textWrapper.brokeLineWithHyphen()
+                         || ((clusters.end == clustersWithGhosts.end) && (clusters.end >= 1)
+                             && (clusters.end < this->fUnicodeText.size())
+                             && (this->fUnicodeText[clusters.end - 1] == 0xad))) {
                     const SkString dash("-");
                     line.createTailEllipsis(noIndentWidth, dash, true, this->getWordBreakType());
-                }
-#else
                 }
 #endif
                 auto spacing = line.autoSpacing();
