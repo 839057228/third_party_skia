@@ -1,6 +1,19 @@
-// Copyright (c) 2024 Huawei Device Co., Ltd. All rights reserved
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "hyphen_pattern.h"
 
 #include <fstream>
 #include <iostream>
@@ -12,13 +25,11 @@
 
 using namespace std;
 
-namespace {
+namespace OHOS::Hyphenate {
 // upper limit for direct pointing arrays
 #define MAXIMUM_DIRECT_CODE_POINT 0x7a
-#define SUCCEED 0
-#define ERROR -1
 
-static vector<uint16_t> ConvertToUtf16(const string& utf8Str)
+vector<uint16_t> ConvertToUtf16(const string& utf8Str)
 {
     int32_t i = 0;
     uint32_t c = 0;
@@ -227,17 +238,6 @@ struct Path {
         }
     }
 
-    // We make assumption that 14 bytes is enough to represent offset
-    // so we get two first bits in the array for path type
-    // we have two bytes on the offset arrays
-    // for these
-    enum class PathType : uint8_t {
-        PATTERN = 0,
-        LINEAR = 1,
-        PAIRS = 2,
-        DIRECT = 3
-    };
-
     uint16_t write(ostream& out, uint32_t offset = 0,
         uint16_t* endPos = 0, bool breakForCheck = false) const
     {
@@ -331,7 +331,7 @@ static int32_t ResolveSectionsFromFile(const char* fileName, map<string, vector<
     ifstream input(fileName);
     if (!input.good()) {
         cerr << "could not open '" << fileName << "' for reading" << endl;
-        return ERROR;
+        return FAILED;
     }
 
     string line;
@@ -566,7 +566,7 @@ static int32_t FormatOutFileHead(ofstream &out,
     out.seekp(ios::beg);  // roll back to the beginning
     if (!out.good()) {
         cerr << "failed to write toc" << endl;
-        return ERROR;
+        return FAILED;
     }
 
     // very minimalistic magic, perhaps more would be in order including
@@ -687,16 +687,16 @@ static void WriteOffestsToOutFile(
 }
 } // namespace
 
-void main(int argc, char** argv)
+int main(int argc, char** argv)
 {
-    if (argc != 2) {
+    if (argc != 2) { // 2: valid argument number
         cout << "usage: './transform hyph-en-us.pat'" << endl;
-        return;
+        return FAILED;
     }
 
     map<string, vector<string>> sections;
     if (ResolveSectionsFromFile(argv[1], sections)) {
-        return;
+        return FAILED;
     }
 
     vector<vector<uint16_t>> utf16Patterns;
@@ -727,4 +727,5 @@ void main(int argc, char** argv)
     if (FormatOutFileHead(out, mappingsPos, minimumCp, maximumCp, toc) != SUCCEED) {
         cout << "DONE: With " << to_string(countPat) << "patterns (8bit)" << endl;
     }
+    return SUCCEED;
 }
