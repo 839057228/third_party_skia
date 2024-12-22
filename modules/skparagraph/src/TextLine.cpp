@@ -99,14 +99,12 @@ int compareRound(SkScalar a, SkScalar b, bool applyRoundingHack) {
 
 #ifdef USE_SKIA_TXT
 bool IsRSFontEquals(const RSFont& font0, const RSFont& font1) {
-    auto f0 = const_cast<RSFont&>(font0);
-    auto f1 = const_cast<RSFont&>(font1);
-    return f0.GetTypeface().get() == f1.GetTypeface().get() &&
-        f0.GetSize() == f1.GetSize() &&
-        f0.GetScaleX() == f1.GetScaleX() &&
-        f0.GetSkewX() == f1.GetSkewX() &&
-        f0.GetEdging() == f1.GetEdging() &&
-        f0.GetHinting() == f1.GetHinting();
+    return font0.GetTypeface().get() == font1.GetTypeface().get() &&
+        font0.GetSize() == font1.GetSize() &&
+        font0.GetScaleX() == font1.GetScaleX() &&
+        font0.GetSkewX() == font1.GetSkewX() &&
+        font0.GetEdging() == font1.GetEdging() &&
+        font0.GetHinting() == font1.GetHinting();
 }
 #endif
 
