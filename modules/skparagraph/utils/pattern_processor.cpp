@@ -142,7 +142,7 @@ struct Path {
     {
         uint16_t size = data.size();
         if (writeCount) {
-            out.write((const char *)&size, sizeof(size));
+            out.write(reinterpret_cast<const char *>(&size), sizeof(size));
         }
 
         if (data.size() & 0x1) {
@@ -150,8 +150,8 @@ struct Path {
         }
 
         for (size_t i = 0; i < data.size() / 2; i++) {
-            uint32_t bytes = data[i * 2] | data[i * 2 + 1] << 16;
-            out.write((const char *)&bytes, sizeof(bytes));
+            uint32_t bytes = data[i * 2] | (data[i * 2 + 1] << 16);
+            out.write(reinterpret_cast<const char *>(&bytes), sizeof(bytes));
         }
     }
 
@@ -159,7 +159,7 @@ struct Path {
     {
         const size_t ALIGN_4BYTES = 0x03;
         size_t size = data.size();
-        out.write((const char *)&size, sizeof(size));
+        out.write(reinterpret_cast<const char *>(&size), sizeof(size));
 
         if (data.size() & ALIGN_4BYTES) {
             cerr << "### uint8_t vectors should be aligned in 4 bytes !!!" << endl;
@@ -168,15 +168,15 @@ struct Path {
 
         /* convert uint8 to uint32 */
         for (size_t i = 0; i < size; i += 4) {
-            uint32_t bytes = data[i] | data[i + 1] << 8 | data[i + 2] << 16 | data[i + 3] << 24;
-            out.write((const char *)&bytes, sizeof(bytes));
+            uint32_t bytes = data[i] | (data[i + 1] << 8) | (data[i + 2] << 16) | (data[i + 3] << 24);
+            out.write(reinterpret_cast<const char *>(&bytes), sizeof(bytes));
         }
     }
 
     // no need to twiddle the bytes or words currently
     static void WritePacked(uint32_t word, ostream &out)
     {
-        out.write((const char *)&word, sizeof(word));
+        out.write(reinterpret_cast<const char *>(&word), sizeof(word));
     }
 
     // We make assumption that 14 bytes is enough to represent offset
@@ -219,7 +219,7 @@ struct Path {
             if (output.empty()) {
                 output.push_back(0);
             }
-            out.write((const char *)&output[0], sizeof(output[0]));
+            out.write(reinterpret_cast<const char *>(&output[0]), sizeof(output[0]));
         }
         if (localPattern) {
             WritePacked(*localPattern, out);
@@ -295,7 +295,7 @@ struct Path {
             *endPos = out.tellp() / 2;
         }
 
-        return ((pos / 2 - offset) | (uint32_t)type << 14);
+        return ((pos / 2 - offset) | (static_cast<uint32_t>(type) << 14));
     }
 
     static size_t count;
@@ -310,9 +310,9 @@ struct Path {
 };
 
 size_t Path::count{0};
-size_t Path::countleafCount{0};
-uint16_t Path::countminimumCP{'j'};
-uint16_t Path::countmaximumCP{'j'};
+size_t Path::leafCount{0};
+uint16_t Path::minimumCP = 'j';
+uint16_t Path::maximumCP = 'j';
 
 // Struct to hold all the patterns that end with the code.
 struct PatternHolder {
@@ -548,7 +548,7 @@ static uint32_t InitOutFileHead(ofstream &out)
     // - version
     for (size_t i = FULL_TALBLE; i != 0; i--) {
         uint32_t bytes{0};
-        out.write((const char *)&bytes, sizeof(bytes));
+        out.write(reinterpret_cast<const char *>(&bytes), sizeof(bytes));
     }
     // todo check this number
     return FULL_TALBLE * 2;
@@ -566,16 +566,16 @@ static int32_t FormatOutFileHead(ofstream &out, const uint32_t mappingsPos,
 
     // very minimalistic magic, perhaps more would be in order including
     // possible version number
-    uint32_t header = ('H' | 'H' << 8 | minimumCp << 16 | maximumCp << 24);
+    uint32_t header = ('H' | ('H' << 8) | (minimumCp << 16) | (maximumCp << 24));
     // write header
-    out.write((const char *)&header, sizeof(header));
+    out.write(reinterpret_cast<const char *>(&header), sizeof(header));
     // write toc
-    out.write((const char *)&toc, sizeof(toc));
+    out.write(reinterpret_cast<const char *>(&toc), sizeof(toc));
     // write mappings
-    out.write((const char *)&mappingsPos, sizeof(mappingsPos));
+    out.write(reinterpret_cast<const char *>(&mappingsPos), sizeof(mappingsPos));
     // write binary version
     const uint32_t version = 0x1 << 24;
-    out.write((const char *)&version, sizeof(version));
+    out.write(reinterpret_cast<const char *>(&version), sizeof(version));
     return SUCCEED;
 }
 

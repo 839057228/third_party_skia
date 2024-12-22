@@ -80,7 +80,7 @@ int main(int argc, char **argv)
         return -1;
     }
 
-    cout << "Magic: " << hex << *(uint32_t *)address << dec << endl;
+    cout << "Magic: " << hex << *reinterpret_cast<uint32_t*>(address) << dec << endl;
 
     struct Pattern {
         uint16_t code;
@@ -200,16 +200,13 @@ int main(int argc, char **argv)
         // enter cycle, we break when we find something that either matches or conflicts with a code
         // point
         while (true) {
-            //   read access type (header) or null (break)
-            //   move (remove mask bits and add offset)
-            // uint16_t next = *(staticOffset + nextOffset);
-            // cout << "next offset: " << nextOffset << " value: " << hex << (uint32_t)next << dec
-            // << endl;
+            // read access type (header) or null (break)
+            // move (remove mask bits and add offset)
             cout << "#loop c: '" << code << "' starting with offset: 0x" << hex << offset
                  << " table-offset 0x" << nextOffset << " ix: " << ix << endl;
 
             if (type == PathType::PATTERN) {
-                //   if we have reached pattern, apply it to result
+                // if we have reached pattern, apply it to result
                 auto p = reinterpret_cast<const Pattern *>(staticOffset + nextOffset);
                 uint16_t code = p->code;
                 // if the code point is defined, the sub index refers to code next to this node
@@ -237,7 +234,7 @@ int main(int argc, char **argv)
                 // loop breaks
                 cout << "break on pattern" << endl;
                 break;
-                //   else if we can directly point to next entry
+                // else if we can directly point to next entry
             } else if (type == PathType::DIRECT) {
                 // resolve new code point
                 if (ix == i) { // should never be the case
@@ -272,7 +269,7 @@ int main(int argc, char **argv)
                     break;
                 }
                 bool match = true;
-                //     check the rest of the string
+                // check the rest of the string
                 for (auto j = 0; j < count; j++) {
                     cout << "    linear index: " << j << " value: " << hex << (int)p->codes[j]
                          << " vs " << (int)target[i - ix] << endl;
@@ -284,7 +281,7 @@ int main(int argc, char **argv)
                     }
                 }
 
-                //     if we reach the end, apply pattern
+                // if we reach the end, apply pattern
                 if (match) {
                     nextOffset += count + (count & 0x1);
                     auto p = reinterpret_cast<const Pattern *>(staticOffset + nextOffset);
@@ -313,7 +310,7 @@ int main(int argc, char **argv)
                 cout << "  continue to value pairs with size: " << count << " and code '"
                      << (int)target[i - ix] << "'" << endl;
 
-                //     check pairs, array is sorted (but small)
+                // check pairs, array is sorted (but small)
                 bool match = false;
                 for (size_t j = 0; j < count; j += 2) {
                     cout << "    checking pair: " << j << " value: " << hex << (int)p->codes[j]
@@ -346,9 +343,9 @@ int main(int argc, char **argv)
     fclose(file);
     cout << "result size: " << result.size() << " while expecting " << target.size() << endl;
     if (result.size() <= target.size() + 1) {
-        size_t i = 0;
+        size_t targetIndex = 0;
         for (auto bp : result) {
-            cout << hex << (int)target[i++] << ": " << to_string(bp) << endl;
+            cout << hex << (int)target[targetIndex++] << ": " << to_string(bp) << endl;
         }
     }
     return 0;
