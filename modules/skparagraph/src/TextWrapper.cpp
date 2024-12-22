@@ -89,7 +89,7 @@ struct HyphenatorHeader {
     uint32_t mappings{0};
     uint32_t version{0};
 
-    inline uint16_t codeOffset(uint16_t code, const ArrayOf16bits *maps = 0) const
+    inline uint16_t codeOffset(uint16_t code, const ArrayOf16bits* maps = 0) const
     {
         // need still reconsider what we want to do with a nodes in the middle of graph
         if (maps && (code < minCp || code > maxCp)) {
@@ -114,21 +114,21 @@ struct HyphenatorHeader {
             return (code - minCp);
         }
     }
-    inline static void toLower(uint16_t &code)
+    inline static void toLower(uint16_t& code)
     {
         // Open Harmony seems to have this even before C++20
         code = ucase_tolower(code);
     }
-    inline uint16_t maxCount(const ArrayOf16bits *maps) const
+    inline uint16_t maxCount(const ArrayOf16bits* maps) const
     {
         // need to write this in binary provider !!
         return (maxCp - minCp) * 2 + maps->count;
     }
 };
 
-void formatTarget(std::vector<uint16_t> &target)
+void formatTarget(std::vector<uint16_t>& target)
 {
-    for (auto &code : target) {
+    for (auto& code : target) {
         HyphenatorHeader::toLower(code);
     }
 
@@ -136,7 +136,7 @@ void formatTarget(std::vector<uint16_t> &target)
     target.push_back('.');
 }
 
-void processPattern(const Pattern *p, size_t ii, size_t& ix, std::vector<uint16_t> &word, std::vector<uint8_t> &res)
+void processPattern(const Pattern* p, size_t ii, uint32_t& ix, std::vector<uint16_t>& word, std::vector<uint8_t>& res)
 {
     uint16_t code = p->code;
     // if the code point is defined, the sub index refers to code next to this node
@@ -159,9 +159,9 @@ void processPattern(const Pattern *p, size_t ii, size_t& ix, std::vector<uint16_
     }
 }
 
-void processLinear(uint16_t *data, size_t ii, size_t &ix, std::vector<uint16_t> &word, std::vector<uint8_t> &res)
+void processLinear(uint16_t* data, size_t ii, uint32_t& ix, std::vector<uint16_t>& word, std::vector<uint8_t>& res)
 {
-    auto p = reinterpret_cast<const ArrayOf16bits *>(data);
+    auto p = reinterpret_cast<const ArrayOf16bits*>(data);
     auto count = p->count;
     auto origPos = ix;
     ix++;
@@ -178,12 +178,12 @@ void processLinear(uint16_t *data, size_t ii, size_t &ix, std::vector<uint16_t> 
         } else {
             ix++;
         }
-    
+    }
     // if we reach the end, apply pattern
     uint32_t offset = 0;
     if (match) {
         offset += count + (count & 0x1);
-        auto p = reinterpret_cast<const Pattern *>(data + offset);
+        auto p = reinterpret_cast<const Pattern*>(data + offset);
         size_t i{0};
         for (size_t jj = ii - origPos - count; jj <= ii && i < p->count; jj++) {
             res[jj] = std::max(res[jj], p->patterns[i]);
@@ -192,10 +192,10 @@ void processLinear(uint16_t *data, size_t ii, size_t &ix, std::vector<uint16_t> 
     }
 }
 
-bool processDirect(uint16_t *data, const HyphenatorHeader *header, uint16_t subWord,
-    uint32_t &nextOffset, PathType &type)
+bool processDirect(uint16_t* data, const HyphenatorHeader* header, uint16_t subWord, uint16_t& offset,
+                   uint32_t& nextOffset, PathType& type)
 {
-    uint16_t offset = header->codeOffset(subWord);
+    offset = header->codeOffset(subWord);
     if (offset > header->maxCp) {
         return false;
     }
@@ -205,15 +205,15 @@ bool processDirect(uint16_t *data, const HyphenatorHeader *header, uint16_t subW
     return true;
 }
 
-bool processOtherType(const ArrayOf16bits *data, const HyphenatorHeader *header, uint16_t subWord,
-    uint32_t &nextOffset, PathType &type)
+bool processOtherType(const ArrayOf16bits* data, const HyphenatorHeader* header, uint16_t subWord, uint16_t& code,
+                      uint16_t& offset, uint32_t& nextOffset, PathType& type)
 {
     uint16_t count = data->count;
     bool match = false;
     for (size_t jj = 0; jj < count; jj += 2) {
         if (data->codes[jj] == subWord) {
             code = subWord;
-            offset = header->codeOffset(code);
+            offset = header->codeOffset(subWord);
             if (offset > header->maxCp) {
                 break;
             }
@@ -228,18 +228,16 @@ bool processOtherType(const ArrayOf16bits *data, const HyphenatorHeader *header,
     return match;
 }
 
-struct HyphenTableInfo
-{
-    HyphenatorHeader *header{nullptr};
-    uint32_t *maindict{nullptr};
-    ArrayOf16bits *mappings{nullptr};
-    bool initHyphenTableInfo(const uint8_t *address)
+struct HyphenTableInfo {
+    const HyphenatorHeader* header{nullptr};
+    const uint32_t* maindict{nullptr};
+    const ArrayOf16bits* mappings{nullptr};
+    bool initHyphenTableInfo(const uint8_t* address)
     {
-        auto header = reinterpret_cast<const HyphenatorHeader *>(address);
+        header = reinterpret_cast<const HyphenatorHeader*>(address);
         // get master table, it always is in direct mode
-        const uint32_t *maindict = (uint32_t *)(address + header->toc);
-        const uint32_t *pMappings = (uint32_t *)(address + header->mappings);
-        const ArrayOf16bits *mappings = reinterpret_cast<const ArrayOf16bits *>(pMappings);
+        maindict = (uint32_t*)(address + header->toc);
+        mappings = reinterpret_cast<const ArrayOf16bits*>(address + header->mappings);
         // this is actually beyond the real 32 bit address, but just to have an offset that
         // is clearly out of bounds without recalculating it again
         const uint16_t maxcount = header->maxCount(mappings);
@@ -247,16 +245,14 @@ struct HyphenTableInfo
     }
 };
 
-struct HyphenSubTable
-{
+struct HyphenSubTable {
     uint16_t* staticOffset{nullptr};
     uint32_t nextOffset{0};
     PathType type{PathType::PATTERN};
-    bool initHyphenTableInfo(uint16_t &code, HyphenTableInfo& hyphenInfo)
+    bool initHyphenSubTableInfo(uint16_t& code, uint16_t& offset, HyphenTableInfo& hyphenInfo)
     {
         auto header = hyphenInfo.header;
-        auto offset = header->codeOffset(code, hyphenInfo.mappings);
-        if (offset == maxcount) {
+        if (offset == header->maxCount(hyphenInfo.mappings)) {
             code = 0;
             return false;
         }
@@ -268,8 +264,8 @@ struct HyphenSubTable
             return false;
         }
         // base offset is 16 bit
-        auto address = reinterpret_cast<const uint8_t *>(header);
-        this->staticOffset = (uint16_t *)(address + 2 * baseOffset);
+        auto address = reinterpret_cast<const uint8_t*>(header);
+        this->staticOffset = (uint16_t*)(address + 2 * baseOffset);
 
         // get a subtable according character
         // once: read as 32bit, the rest of the access will be 16bit (13bit for offsets)
@@ -279,8 +275,7 @@ struct HyphenSubTable
     }
 };
 
-
-std::vector<uint8_t> findBreaks(const uint8_t *address, std::vector<uint16_t> &target)
+std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& target)
 {
     std::vector<uint8_t> result;
     result.resize(target.size());
@@ -297,10 +292,13 @@ std::vector<uint8_t> findBreaks(const uint8_t *address, std::vector<uint16_t> &t
         return result;
     }
 
-    for (size_t ii = target.size(); ii != 1; --ii) {
+    for (size_t i = target.size(); i != 1; --i) {
         HyphenSubTable hyphenSubInfo;
-        if (!hyphenSubInfo.initHyphenTableInfo(target[ii]), hyphenInfo) {
-            continue;
+        auto header = hyphenInfo.header;
+        auto code = target[i];
+        auto offset = header->codeOffset(code, hyphenInfo.mappings);
+        if (!hyphenSubInfo.initHyphenTableInfo(code, offset, hyphenInfo) {
+                    continue;
         }
         auto [staticOffset, nextOffset, type] = hyphenSubInfo;
         uint32_t ix = 0;
@@ -311,26 +309,33 @@ std::vector<uint8_t> findBreaks(const uint8_t *address, std::vector<uint16_t> &t
             //   move (remove mask bits and add static offset)
             if (type == PathType::PATTERN) {
                 // if we have reached pattern, apply it to result
-                auto p = reinterpret_cast<const Pattern *>(staticOffset + nextOffset);
-                processPattern(p, ii, ix, target, result);
+                auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
+                processPattern(p, i, ix, target, result);
                 // loop breaks
                 break;
                 // else if we can directly point to next entry
             } else if (type == PathType::DIRECT) {
                 // resolve new code point
-                (ix == ii) ? break : ix++;
-                if(!processDirect(staticOffset, header, target[ii - ix], nextOffset, type)){
+                if (ix == i) {
                     break;
                 }
-            } else if (type == PathType::LINEAR) {  
-                processLinear((staticOffset + nextOffset), ii, ix, target, result);
+                ix++;
+                code = target[i - ix];
+                if (!processDirect(staticOffset, header, code, offset, nextOffset, type)) {
+                    break;
+                }
+            } else if (type == PathType::LINEAR) {
+                processLinear((staticOffset + nextOffset), i, ix, target, result);
                 // either way, break
                 break;
             } else {
                 // resolve new code point
-                (ix == ii) ? break : ix++;
-                auto p = reinterpret_cast<const ArrayOf16bits *>(staticOffset + nextOffset);
-                if (!processOtherType(p, header, target[ii - ix], nextOffset, type)) {
+                if (ix == i) {
+                    break;
+                }
+                ix++;
+                auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
+                if (!processOtherType(p, header, target[i - ix], code, offset, nextOffset, type)) {
                     break;
                 }
             }
