@@ -295,17 +295,17 @@ struct Path {
         }
 
         // return overall offset
-        if ((pos / 2 - offset) > 0x3fff) {
+        if ((pos>>1 - offset) > 0x3fff) {
             cerr << " ### Cannot fit offset " << pos << ":" << (pos / 2 - offset)
                  << " into 14 bits, need to redesign !!!!" << endl;
             pos = offset;
         }
 
         if (endPos) {
-            *endPos = out.tellp() / 2;
+            *endPos = out.tellp()>>1;
         }
 
-        return ((pos / 2 - offset) | (uint32_t)type << 14);
+        return ((pos>>1 - offset) | (uint32_t)type << 14);
     }
 
     static size_t count{0};
@@ -385,6 +385,8 @@ static int32_t ResolveSectionsFromFile(const char* fileName, map<string, vector<
 static void ResolvePatternsFromSections(
     const map<string, vector<string>>& sections, vector<vector<uint16_t>> &utf16Patterns)
 {
+    constexpr int32_t BREAK_FLAG = 9;
+    constexpr int32_t NO_BREAK_FLAG = 8;
     for (auto& pattern : sections["patterns"]) {
         utf16Patterns.push_back(ConvertToUtf16(pattern));
     }
@@ -396,11 +398,11 @@ static void ResolvePatternsFromSections(
         bool addedBreak = false;
         for (const auto code : word) {
             if (code == '-') {
-                result += to_string(9);
+                result += to_string(BREAK_FLAG);
                 addedBreak = true;
             } else {
                 if (!addedBreak) {
-                    result += to_string(8);
+                    result += to_string(NO_BREAK_FLAG);
                 }
                 result += code;
                 addedBreak = false;

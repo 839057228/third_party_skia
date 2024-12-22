@@ -435,5 +435,5 @@ int main(int argc, char** argv)
     }
     codeInfo.ClearResource();
     PrintResult(result, target);
-    return 0;
+    return SUCCEED;
 }
