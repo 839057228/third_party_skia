@@ -101,7 +101,7 @@ namespace textlayout
         return HPB_FILE_NAMES[0].filename;
     }
 
-    const uint8_t *FontCollection::getHyphenatorData(const std::string &locale)
+    const uint8_t *Hyphenator::getHyphenatorData(const std::string &locale)
     {
         std::shared_lock<std::shared_mutex> readLock(mutex_);
         if (auto search = hyphMap.find(locale); search != hyphMap.end()) {
