@@ -28,8 +28,7 @@ namespace textlayout {
         Hyphenator(const Hyphenator&) = delete;
         Hyphenator& operator=(const Hyphenator&) = delete;
 
-        struct HyphenatorData
-        {
+        struct HyphenatorData {
             const uint8_t* address{nullptr};
             FILE* filePointer{nullptr};
             size_t length{0};

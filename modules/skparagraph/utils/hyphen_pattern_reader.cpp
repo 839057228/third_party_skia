@@ -31,21 +31,45 @@
 #include <unicode/utf8.h>
 #include <unistd.h>
 
-using namespace std;
-
 namespace OHOS::Hyphenate {
-struct Pattern {
+constexpr size_t SHIFT_BITS_14 = 14;
+constexpr size_t SHIFT_BITS_30 = 30;
+constexpr size_t PADDING_SIZE = 4;
+
+vector<uint16_t> ConvertToUtf16(const string& utf8Str)
+{
+    int32_t i = 0;
+    uint32_t c = 0;
+    vector<uint16_t> target;
+    const int32_t textLength = utf8Str.size();
+
+    while (i < textLength) {
+        U8_NEXT(utf8Str.c_str(), i, textLength, c);
+        if (U16_LENGTH(c) == 1) {
+            target.push_back(c);
+        } else {
+            target.push_back(U16_LEAD(c));
+            target.push_back(U16_TRAIL(c));
+        }
+    }
+    return target;
+}
+
+struct Pattern
+{
     uint16_t code;
     uint16_t count;
-    uint8_t patterns[4];  // dynamic
+    uint8_t patterns[4]; // dynamic
 };
 
-struct ArrayOf16bits {
+struct ArrayOf16bits
+{
     uint16_t count;
-    uint16_t codes[3];  // dynamic
+    uint16_t codes[3]; // dynamic
 };
 
-struct Header {
+struct Header
+{
     uint8_t magic1;
     uint8_t magic2;
     uint8_t minCp;
@@ -81,7 +105,7 @@ struct Header {
 
     inline static void ToLower(uint16_t& code)
     {
-        code = tolower(code);  // todo, should use tabled value or rather something from icu
+        code = tolower(code); // todo, should use tabled value or rather something from icu
         cout << "tolower: " << hex << static_cast<int>(code) << endl;
     }
 
@@ -92,26 +116,27 @@ struct Header {
     }
 };
 
-struct CodeInfo {
+struct CodeInfo
+{
     int32_t OpenPatFile(const char* filePath);
     int32_t GetHeader();
     int32_t GetCodeInfo(uint16_t code);
-    void ProcessPattern(const std::vector<uint16_t> &target, size_t offset, vector<uint8_t> &result);
-    bool ProcessDirect(const std::vector<uint16_t> &target, size_t &offset);
-    void ProcessLinear(const std::vector<uint16_t> &target, size_t offset, vector<uint8_t> &result);
-    bool ProcessNextCode(const std::vector<uint16_t> &target, size_t &offset);
+    void ProcessPattern(const std::vector<uint16_t>& target, size_t offset, vector<uint8_t>& result);
+    bool ProcessDirect(const std::vector<uint16_t>& target, size_t& offset);
+    void ProcessLinear(const std::vector<uint16_t>& target, size_t offset, vector<uint8_t>& result);
+    bool ProcessNextCode(const std::vector<uint16_t>& target, size_t& offset);
     void ClearResource();
-    Header *header_{nullptr};
-    uint8_t *address_{nullptr};
-    FILE *file_{nullptr};
+    Header* header_{nullptr};
+    uint8_t* address_{nullptr};
+    FILE* file_{nullptr};
     size_t fileSize{0};
     uint16_t maxCount{0};
     PathType type{PathType::PATTERN};
-    uint16_t offset{0};
+    uint16_t offset_{0};
     uint16_t code_{0};
-    uint32_t index{0};
-    uint32_t nextOffset;
-    uint16_t *staticOffset{nullptr};
+    uint32_t index_{0};
+    uint32_t nextOffset_;
+    uint16_t* staticOffset_{nullptr};
     ArrayOf16bits* mappings{nullptr};
 };
 
@@ -158,15 +183,15 @@ static std::vector<uint16_t> GetInputWord(const char* input)
 
 int32_t CodeInfo::GetHeader()
 {
-    header_ = reinterpret_cast<const Header*>(address_);
+    header_ = reinterpret_cast<Header*>(address_);
     uint16_t minCp = header_->minCp;
     uint16_t maxCp = header_->maxCp;
     // get master table, it always is in direct mode
-    mappings = reinterpret_cast<const ArrayOf16bits*>(reinterpret_cast<uint32_t*>(address_ + header_->mappings));
+    mappings = reinterpret_cast<ArrayOf16bits*>(reinterpret_cast<uint32_t*>(address_ + header_->mappings));
     // this is actually beyond the real 32 bit address, but just to have an offset that
     // is clearly out of bounds without recalculating it again
     maxCount = header_->MaxCount(mappings);
-    cout << "min/max: " << minCp << "/" << maxCp << " count " << static_cast<int>(maxcount) << endl;
+    cout << "min/max: " << minCp << "/" << maxCp << " count " << static_cast<int>(maxCount) << endl;
     cout << "size of top level mappings: " << static_cast<int>(mappings->count) << endl;
     if (minCp == maxCp && mappings->count == 0) {
         cerr << "### unexpected min/max in input file-> exit" << endl;
@@ -179,8 +204,8 @@ void CodeInfo::ClearResource()
 {
     (void)munmap(address_, fileSize);
     address_ = nullptr;
-    (void)fclose(file);
-    file = nullptr;
+    (void)fclose(file_);
+    file_ = nullptr;
     fileSize = 0;
 }
 
@@ -188,58 +213,57 @@ int32_t CodeInfo::GetCodeInfo(uint16_t code)
 {
     type = PathType::PATTERN;
     this->code_ = code;
-    this->index = 0;
-    offset = header_->CodeOffset(code, mappings);
-    if (offset == maxCount) {
+    this->index_ = 0;
+    offset_ = header_->CodeOffset(code, mappings);
+    if (offset_ == maxCount) {
         cout << hex << char(code) << " unable to map, contiue straight" << endl;
         return FAILED;
     }
 
     // previous entry end
     uint32_t baseOffset =
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint32_t*>(address_ + header_->toc) + offset - 1);
-    uint32_t initialValue = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint32_t*>(address_ + header_->toc) + offset);
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint32_t*>(address_ + header_->toc) + offset_ - 1);
+    uint32_t initialValue = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint32_t*>(address_ + header_->toc) + offset_);
     if (initialValue == 0) { // 0 is never valid offset from maindict
         cout << char(code) << " is not in main dict, contiue straight" << endl;
         return FAILED;
     }
     // base offset is 16 bit
-    staticOffset = reinterpret_cast<uint16_t*>(address_ + 2 * baseOffset);
+    staticOffset_ = reinterpret_cast<uint16_t*>(address_ + 2 * baseOffset);
 
     // get a subtable according character
     // once: read as 32bit, the rest of the access will be 16bit (13bit for offsets)
-    nextOffset = (initialValue & 0x3fffffff);
-    type = static_cast<PathType>(initialValue >> 30);
+    nextOffset_ = (initialValue & 0x3fffffff);
+    type = static_cast<PathType>(initialValue >> SHIFT_BITS_30);
 
     cout << hex << baseOffset << " top level code: 0x" << hex << static_cast<int>(code) << " starting with offset: 0x"
-         << hex << offset << " table-offset 0x" << nextOffset << endl;
+         << hex << offset_ << " table-offset 0x" << nextOffset_ << endl;
     return SUCCEED;
 }
 
-void CodeInfo::ProcessPattern(const std::vector<uint16_t> &target, size_t offset, vector<uint8_t> &result)
+void CodeInfo::ProcessPattern(const std::vector<uint16_t>& target, size_t offset, vector<uint8_t>& result)
 {
     //   if we have reached pattern, apply it to result
-    auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
+    auto p = reinterpret_cast<const Pattern*>(staticOffset_ + nextOffset_);
     uint16_t codeValue = p->code;
     // if the code point is defined, the sub index refers to code next to this node
     if (codeValue) {
-        if (codeValue != target[offset - index]) {
+        if (codeValue != target[offset - index_]) {
             cout << "break on pattern: " << hex << codeValue << endl;
             return;
         }
     } else {
         // so qe need to substract if this is the direct ref
-        index--;
+        index_--;
     }
     uint16_t count = p->count;
-    cout << "  found pattern with size: " << count << " ix: " << index << endl;
+    cout << "  found pattern with size: " << count << " ix: " << index_ << endl;
     size_t i = 0;
     // when we reach pattern node (leaf), we need to increase ix by one because of our
     // own code offset
     // Todo: don't place markers to two last slots
-    for (size_t j = offset - index; j <= offset && i < count; j++) {
-        cout << "    pattern index: " << i << " value: 0x" << hex
-                << static_cast<int>(p->patterns[i]) << endl;
+    for (size_t j = offset - index_; j <= offset && i < count; j++) {
+        cout << "    pattern index: " << i << " value: 0x" << hex << static_cast<int>(p->patterns[i]) << endl;
         result[j] = std::max(result[j], (p->patterns[i]));
         i++;
     }
@@ -248,68 +272,67 @@ void CodeInfo::ProcessPattern(const std::vector<uint16_t> &target, size_t offset
     //   else if we can directly point to next entry
 }
 
-bool CodeInfo::ProcessDirect(const std::vector<uint16_t> &target, size_t &offset)
+bool CodeInfo::ProcessDirect(const std::vector<uint16_t>& target, size_t& offset)
 {
     // resolve new code point
-    if (index == offset) {  // should never be the case
+    if (index_ == offset) { // should never be the case
         cout << "# break loop on direct" << endl;
         return true;
     }
 
-    index++;
-    code_ = target[offset - index];
+    index_++;
+    code_ = target[offset - index_];
     offset = header_->CodeOffset(code_);
     if (offset > header_->maxCp) {
         cout << "# break loop on direct" << endl;
         return true;
     }
 
-    auto nextValue = *(staticOffset + nextOffset + offset);
-    nextOffset = nextValue & 0x3fff;
-    type = (PathType)(nextValue >> 14);
-    cout << "  found direct: " << char(code_) << " : " << hex << nextValue
-            << " with offset: " << nextOffset << endl;
+    auto nextValue = *(staticOffset_ + nextOffset_ + offset);
+    nextOffset_ = nextValue & 0x3fff;
+    type = static_cast<PathType>(nextValue >> SHIFT_BITS_14);
+    cout << "  found direct: " << char(code_) << " : " << hex << nextValue << " with offset: " << nextOffset_ << endl;
     return false;
 }
 
-void CodeInfo::ProcessLinear(const std::vector<uint16_t> &target, size_t offset, vector<uint8_t> &result)
+void CodeInfo::ProcessLinear(const std::vector<uint16_t>& target, size_t offset, vector<uint8_t>& result)
 {
-    auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
+    auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset_ + nextOffset_);
     auto count = p->count;
-    auto origPos = index;
+    auto origPos = index_;
 
-    index++;
-    cout << "  found linear with size: " << count << " looking next "
-            << static_cast<int>(target[offset - index]) << endl;
-    if (count > (offset - index + 1)) {
+    index_++;
+    cout << "  found linear with size: " << count << " looking next " << static_cast<int>(target[offset - index_])
+         << endl;
+    if (count > (offset - index_ + 1)) {
         // the pattern is longer than the remaining word
-        cout << "# break loop on linear " << offset << " " << index << endl;
+        cout << "# break loop on linear " << offset << " " << index_ << endl;
         return;
     }
     bool match = true;
     //     check the rest of the string
     for (auto j = 0; j < count; j++) {
-        cout << "    linear index: " << j << " value: " << hex << static_cast<int>(p->codes[j])
-                << " vs " << static_cast<int>(target[i - index]) << endl;
-        if (p->codes[j] != target[offset - index]) {
+        cout << "    linear index: " << j << " value: " << hex << static_cast<int>(p->codes[j]) << " vs "
+             << static_cast<int>(target[offset - index_]) << endl;
+        if (p->codes[j] != target[offset - index_]) {
             match = false;
             return;
         } else {
-            index++;
+            index_++;
         }
     }
 
-    //     if we reach the end, apply pattern
+    //  if we reach the end, apply pattern
     if (match) {
-        nextOffset += count + (count & 0x1);
-        auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
+        nextOffset_ += count + (count & 0x1);
+        auto matchPattern = reinterpret_cast<const Pattern*>(staticOffset_ + nextOffset_);
         cout << "    found match, needed to pad " << static_cast<int>(count & 0x1)
-                << " pat count: " << static_cast<int>(p->count) << endl;
+             << " pat count: " << static_cast<int>(matchPattern->count) << endl;
         size_t i = 0;
-        for (size_t j = offset - origPos - count; j <= offset && i < p->count; j++) {
-            cout << "       pattern index: " << i << " value: " << hex
-                    << static_cast<int>(p->patterns[i]) << endl;
-            result[j] = std::max(result[j], p->patterns[i]);
+        for (size_t j = offset - origPos - count; j <= offset && i < matchPattern->count; j++) {
+            cout << "       pattern index: " << i << " value: " << hex << static_cast<int>(matchPattern->patterns[i])
+                 << endl;
+            result[j] = std::max(result[j], matchPattern->patterns[i]);
             i++;
         }
     }
@@ -317,39 +340,39 @@ void CodeInfo::ProcessLinear(const std::vector<uint16_t> &target, size_t offset,
     cout << "# break loop on linear" << endl;
 }
 
-bool CodeInfo::ProcessNextCode(const std::vector<uint16_t> &target, size_t &offset)
+bool CodeInfo::ProcessNextCode(const std::vector<uint16_t>& target, size_t& offset)
 {
     // resolve new code point
-    if (index == offset) {  // should detect this sooner
+    if (index_ == offset) { // should detect this sooner
         cout << "# break loop on pairs" << endl;
         return true;
     }
-    auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
+    auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset_ + nextOffset_);
     uint16_t count = p->count;
-    index++;
+    index_++;
     cout << "  continue to value pairs with size: " << count << " and code '"
-            << static_cast<int>(target[offset - index]) << "'" << endl;
+         << static_cast<int>(target[offset - index_]) << "'" << endl;
 
     //     check pairs, array is sorted (but small)
     bool match = false;
     for (size_t j = 0; j < count; j += 2) {
-        cout << "    checking pair: " << j << " value: " << hex << static_cast<int>(p->codes[j])
-                << " vs " << static_cast<int>(target[offset - index]) << endl;
-        if (p->codes[j] == target[offset - index]) {
-            code_ = target[offset - index];
-            cout << "      new value pair in : 0x" << j << " with code 0x" << hex
-                    << static_cast<int>(code_) << "'" << endl;
+        cout << "    checking pair: " << j << " value: " << hex << static_cast<int>(p->codes[j]) << " vs "
+             << static_cast<int>(target[offset - index_]) << endl;
+        if (p->codes[j] == target[offset - index_]) {
+            code_ = target[offset - index_];
+            cout << "      new value pair in : 0x" << j << " with code 0x" << hex << static_cast<int>(code_) << "'"
+                 << endl;
             offset = header_->CodeOffset(code_);
             if (offset > header_->maxCp) {
                 cout << "# break loop on pairs" << endl;
                 break;
             }
 
-            nextOffset = p->codes[j + 1] & 0x3fff;
-            type = (PathType)(p->codes[j + 1] >> 14);
+            nextOffset_ = p->codes[j + 1] & 0x3fff;
+            type = static_cast<PathType>(p->codes[j + 1] >> SHIFT_BITS_14);
             match = true;
             break;
-        } else if (p->codes[j] > target[offset - index]) {
+        } else if (p->codes[j] > target[offset - index_]) {
             break;
         }
     }
@@ -360,7 +383,7 @@ bool CodeInfo::ProcessNextCode(const std::vector<uint16_t> &target, size_t &offs
     return false;
 }
 
-void PrintResult(const vector<uint8_t> &result, const vector<uint16_t> &target)
+void PrintResult(const vector<uint8_t>& result, const vector<uint16_t>& target)
 {
     cout << "result size: " << result.size() << " while expecting " << target.size() << endl;
     if (result.size() <= target.size() + 1) {
@@ -370,73 +393,83 @@ void PrintResult(const vector<uint8_t> &result, const vector<uint16_t> &target)
         }
     }
 }
-}
+} // namespace OHOS::Hyphenate
 
-int main(int argc, char **argv)
+constexpr size_t ARG_NUM = 2;
+
+std::vector<uint16_t> CheckArgs(int argc, char** argv)
 {
+    std::vector<uint16_t> target;
     if (argc != 3) { // 3: valid argument number
         cout << "usage: './hyphen hyph-en-us.pat.hib <mytestword>' " << endl;
-        return FAILED;
+        return target;
     }
-    std::vector<uint16_t> target = OHOS::Hyphenate::GetInputWord(argv[2]);
+    target = OHOS::Hyphenate::GetInputWord(argv[ARG_NUM]);
     if (target.empty()) {
         cout << "usage: './hyphen hyph-en-us.pat.hib <mytestword>' " << endl;
-        return FAILED;
     }
+    return target;
+}
 
-    OHOS::Hyphenate::CodeInfo codeInfo;
-    if (codeInfo.OpenPatFile(argv[1], codeInfo) != SUCCEED) {
-        return FAILED;
+bool InitializeCodeInfo(OHOS::Hyphenate::CodeInfo& codeInfo, char* filePath)
+{
+    if (codeInfo.OpenPatFile(filePath) != SUCCEED) {
+        return false;
     }
     if (codeInfo.GetHeader() != SUCCEED) {
         codeInfo.ClearResource();
-        return FAILED;
+        return false;
     }
+    return true;
+}
 
-    vector<uint8_t> result;
-    result.resize(target.size(), 0);
+void ProcessCodeInfo(OHOS::Hyphenate::CodeInfo& codeInfo, const std::vector<uint16_t>& target,
+                     std::vector<uint8_t>& result)
+{
     for (size_t i = target.size() - 1; i != 0; --i) {
         if (codeInfo.GetCodeInfo(target[i]) != SUCCEED) {
             result[i] = 0;
             continue;
         }
 
-        // enter cycle, we break when we find something that either matches or conflicts with a code
-        // point
         while (true) {
-            //   read access type (header) or null (break)
-            //   move (remove mask bits and add offset)
-            // uint16_t next = *(staticOffset + nextOffset);
-            // cout << "next offset: " << nextOffset << " value: " << hex << (uint32_t)next << dec
-            // << endl;
-            cout << "#loop c: '" << codeInfo.code_ << "' starting with offset: 0x" << hex << codeInfo.offset
-                 << " table-offset 0x" << codeInfo.nextOffset << " index: " << codeInfo.index << endl;
+            std::cout << "#loop c: '" << codeInfo.code_ << "' starting with offset: 0x" << std::hex << codeInfo.offset
+                      << " table-offset 0x" << codeInfo.nextOffset_ << " index: " << codeInfo.index_ << std::endl;
 
             if (codeInfo.type == OHOS::Hyphenate::PathType::PATTERN) {
                 codeInfo.ProcessPattern(target, i, result);
                 break;
-                //   else if we can directly point to next entry
             } else if (codeInfo.type == OHOS::Hyphenate::PathType::DIRECT) {
-                bool isBreak = codeInfo.ProcessDirect(target, i);
-                if (isBreak){
+                if (codeInfo.ProcessDirect(target, i)) {
                     break;
-                } else {
-                    continue;
                 }
-                // continue looping;
             } else if (codeInfo.type == OHOS::Hyphenate::PathType::LINEAR) {
-                ProcessLinear(target, i, result);
+                codeInfo.ProcessLinear(target, i, result);
                 break;
             } else {
-                bool isBreak = codeInfo.ProcessNextCode(target, i);
-                if (isBreak){
+                if (codeInfo.ProcessNextCode(target, i)) {
                     break;
-                } else {
-                    continue;
                 }
             }
         }
     }
+}
+
+int main(int argc, char** argv)
+{
+    std::vector<uint16_t> target = CheckArgs(argc, argv);
+    if (target.empty()) {
+        return FAILED;
+    }
+
+    OHOS::Hyphenate::CodeInfo codeInfo;
+    if (!InitializeCodeInfo(codeInfo, argv[1])) {
+        return FAILED;
+    }
+
+    std::vector<uint8_t> result(target.size(), 0);
+    ProcessCodeInfo(codeInfo, target, result);
+
     codeInfo.ClearResource();
     OHOS::Hyphenate::PrintResult(result, target);
     return SUCCEED;
