@@ -80,7 +80,7 @@ struct ArrayOf16bits {
     uint16_t codes[3]; // dynamic
 };
 
-struct Header {
+struct HyphenatorHeader {
     uint8_t magic1{0};
     uint8_t magic2{0};
     uint8_t minCp{0};
@@ -126,6 +126,160 @@ struct Header {
     }
 };
 
+void formatTarget(std::vector<uint16_t> &target)
+{
+    for (auto &code : target) {
+        HyphenatorHeader::toLower(code);
+    }
+
+    target.insert(target.cbegin(), '.');
+    target.push_back('.');
+}
+
+void processPattern(const Pattern *p, size_t ii, size_t& ix, std::vector<uint16_t> &word, std::vector<uint8_t> &res)
+{
+    uint16_t code = p->code;
+    // if the code point is defined, the sub index refers to code next to this node
+    if (code) {
+        if (code != word[ii - ix]) {
+            return;
+        }
+    } else {
+        // so qe need to substract if this is the direct ref
+        ix--;
+    }
+    uint16_t count = p->count;
+    size_t i{0};
+    // when we reach pattern node (leaf), we need to increase ix by one because of our
+    // own code offset
+    for (size_t jj = ii - ix; jj <= ii && i < count; jj++) {
+        // Todo: don't place markers to two last slots
+        res[jj] = std::max(res[jj], (p->patterns[i]));
+        i++;
+    }
+}
+
+void processLinear(uint16_t *data, size_t ii, size_t &ix, std::vector<uint16_t> &word, std::vector<uint8_t> &res)
+{
+    auto p = reinterpret_cast<const ArrayOf16bits *>(data);
+    auto count = p->count;
+    auto origPos = ix;
+    ix++;
+    if (count > ii - ix + 1) {
+        // the pattern is longer than the remaining word
+        return;
+    }
+    bool match = true;
+    // check the rest of the string
+    for (auto jj = 0; jj < count; jj++) {
+        if (p->codes[jj] != word[ii - ix]) {
+            match = false;
+            break;
+        } else {
+            ix++;
+        }
+    
+    // if we reach the end, apply pattern
+    uint32_t offset = 0;
+    if (match) {
+        offset += count + (count & 0x1);
+        auto p = reinterpret_cast<const Pattern *>(data + offset);
+        size_t i{0};
+        for (size_t jj = ii - origPos - count; jj <= ii && i < p->count; jj++) {
+            res[jj] = std::max(res[jj], p->patterns[i]);
+            i++;
+        }
+    }
+}
+
+bool processDirect(uint16_t *data, const HyphenatorHeader *header, uint16_t subWord,
+    uint32_t &nextOffset, PathType &type)
+{
+    uint16_t offset = header->codeOffset(subWord);
+    if (offset > header->maxCp) {
+        return false;
+    }
+    auto nextValue = *(data + nextOffset + offset);
+    nextOffset = nextValue & 0x3fff;
+    type = (PathType)(nextValue >> 14);
+    return true;
+}
+
+bool processOtherType(const ArrayOf16bits *data, const HyphenatorHeader *header, uint16_t subWord,
+    uint32_t &nextOffset, PathType &type)
+{
+    uint16_t count = data->count;
+    bool match = false;
+    for (size_t jj = 0; jj < count; jj += 2) {
+        if (data->codes[jj] == subWord) {
+            code = subWord;
+            offset = header->codeOffset(code);
+            if (offset > header->maxCp) {
+                break;
+            }
+            nextOffset = data->codes[jj + 1] & 0x3fff;
+            type = (PathType)(data->codes[jj + 1] >> 14);
+            match = true;
+            break;
+        } else if (data->codes[jj] > subWord) {
+            break;
+        }
+    }
+    return match;
+}
+
+struct HyphenTableInfo
+{
+    HyphenatorHeader *header{nullptr};
+    uint32_t *maindict{nullptr};
+    ArrayOf16bits *mappings{nullptr};
+    bool initHyphenTableInfo(const uint8_t *address)
+    {
+        auto header = reinterpret_cast<const HyphenatorHeader *>(address);
+        // get master table, it always is in direct mode
+        const uint32_t *maindict = (uint32_t *)(address + header->toc);
+        const uint32_t *pMappings = (uint32_t *)(address + header->mappings);
+        const ArrayOf16bits *mappings = reinterpret_cast<const ArrayOf16bits *>(pMappings);
+        // this is actually beyond the real 32 bit address, but just to have an offset that
+        // is clearly out of bounds without recalculating it again
+        const uint16_t maxcount = header->maxCount(mappings);
+        return !(header->minCp == header->maxCp && mappings->count == 0);
+    }
+};
+
+struct HyphenSubTable
+{
+    uint16_t* staticOffset{nullptr};
+    uint32_t nextOffset{0};
+    PathType type{PathType::PATTERN};
+    bool initHyphenTableInfo(uint16_t &code, HyphenTableInfo& hyphenInfo)
+    {
+        auto header = hyphenInfo.header;
+        auto offset = header->codeOffset(code, hyphenInfo.mappings);
+        if (offset == maxcount) {
+            code = 0;
+            return false;
+        }
+
+        uint32_t baseOffset = *(hyphenInfo.maindict + offset - 1); // previous entry end
+        uint32_t initialValue = *(hyphenInfo.maindict + offset);
+        if (initialValue == 0) {
+            // 0 is never valid offset from maindict
+            return false;
+        }
+        // base offset is 16 bit
+        auto address = reinterpret_cast<const uint8_t *>(header);
+        this->staticOffset = (uint16_t *)(address + 2 * baseOffset);
+
+        // get a subtable according character
+        // once: read as 32bit, the rest of the access will be 16bit (13bit for offsets)
+        this->nextOffset = (initialValue & 0x3fffffff);
+        this->type = (PathType)(initialValue >> 30);
+        return true;
+    }
+};
+
+
 std::vector<uint8_t> findBreaks(const uint8_t *address, std::vector<uint16_t> &target)
 {
     std::vector<uint8_t> result;
@@ -135,55 +289,20 @@ std::vector<uint8_t> findBreaks(const uint8_t *address, std::vector<uint16_t> &t
         return result;
     }
 
-    for (auto &code : target) {
-        Header::toLower(code);
-    }
-
-    target.insert(target.cbegin(), '.');
-    target.push_back('.');
+    formatTarget(target);
     result.resize(target.size(), 0);
 
-    auto header = reinterpret_cast<const Header *>(address);
-
-    uint16_t minCp = header->minCp;
-    uint16_t maxCp = header->maxCp;
-    uint32_t toc_offset = header->toc;
-
-    // get master table, it always is in direct mode
-    const uint32_t *maindict = (uint32_t *)(address + toc_offset);
-    const uint32_t *pMappings = (uint32_t *)(address + header->mappings);
-    const ArrayOf16bits *mappings = reinterpret_cast<const ArrayOf16bits *>(pMappings);
-    // this is actually beyond the real 32 bit address, but just to have an offset that
-    // is clearly out of bounds without recalculating it again
-    const uint16_t maxcount = header->maxCount(mappings);
-
-    if (minCp == maxCp && mappings->count == 0) {
+    HyphenTableInfo hyphenInfo;
+    if (!hyphenInfo.initHyphenTableInfo(address)) {
         return result;
     }
 
     for (size_t ii = target.size(); ii != 1; --ii) {
-        auto code = target[ii];
-
-        auto offset = header->codeOffset(code, mappings);
-        if (offset == maxcount) {
-            result[ii] = 0;
+        HyphenSubTable hyphenSubInfo;
+        if (!hyphenSubInfo.initHyphenTableInfo(target[ii]), hyphenInfo) {
             continue;
         }
-
-        uint32_t baseOffset = *(maindict + offset - 1); // previous entry end
-        uint32_t initialValue = *(maindict + offset);
-        if (initialValue == 0) {
-            // 0 is never valid offset from maindict
-            continue;
-        }
-        // base offset is 16 bit
-        auto staticOffset = (uint16_t *)(address + 2 * baseOffset);
-
-        // get a subtable according character
-        // once: read as 32bit, the rest of the access will be 16bit (13bit for offsets)
-        auto nextOffset = (initialValue & 0x3fffffff);
-        PathType type = (PathType)(initialValue >> 30);
-
+        auto [staticOffset, nextOffset, type] = hyphenSubInfo;
         uint32_t ix = 0;
         // enter cycle, we break when we find something that either matches or conflicts with a code
         // point
@@ -193,103 +312,25 @@ std::vector<uint8_t> findBreaks(const uint8_t *address, std::vector<uint16_t> &t
             if (type == PathType::PATTERN) {
                 // if we have reached pattern, apply it to result
                 auto p = reinterpret_cast<const Pattern *>(staticOffset + nextOffset);
-                uint16_t code = p->code;
-                // if the code point is defined, the sub index refers to code next to this node
-                if (code) {
-                    if (code != target[ii - ix]) {
-                        break;
-                    }
-                } else {
-                    // so qe need to substract if this is the direct ref
-                    ix--;
-                }
-                uint16_t count = p->count;
-                size_t i{0};
-                // when we reach pattern node (leaf), we need to increase ix by one because of our
-                // own code offset
-                for (size_t jj = ii - ix; jj <= ii && i < count; jj++) {
-                    // Todo: don't place markers to two last slots
-                    result[jj] = std::max(result[jj], (p->patterns[i]));
-                    i++;
-                }
+                processPattern(p, ii, ix, target, result);
                 // loop breaks
                 break;
                 // else if we can directly point to next entry
             } else if (type == PathType::DIRECT) {
                 // resolve new code point
-                if (ix == ii) {
-                    // should never be the case
+                (ix == ii) ? break : ix++;
+                if(!processDirect(staticOffset, header, target[ii - ix], nextOffset, type)){
                     break;
                 }
-
-                ix++;
-                code = target[ii - ix];
-                offset = header->codeOffset(code);
-                if (offset > maxCp) {
-                    break;
-                }
-                auto nextValue = *(staticOffset + nextOffset + offset);
-                nextOffset = nextValue & 0x3fff;
-                type = (PathType)(nextValue >> 14);
-            } else if (type == PathType::LINEAR) {
-                auto p = reinterpret_cast<const ArrayOf16bits *>(staticOffset + nextOffset);
-                auto count = p->count;
-                auto origPos = ix;
-                ix++;
-                if (count > ii - ix + 1) {
-                    // the pattern is longer than the remaining word
-                    break;
-                }
-                bool match = true;
-                // check the rest of the string
-                for (auto jj = 0; jj < count; jj++) {
-                    if (p->codes[jj] != target[ii - ix]) {
-                        match = false;
-                        break;
-                    } else {
-                        ix++;
-                    }
-                }
-
-                // if we reach the end, apply pattern
-                if (match) {
-                    nextOffset += count + (count & 0x1);
-                    auto p = reinterpret_cast<const Pattern *>(staticOffset + nextOffset);
-                    size_t i{0};
-                    for (size_t jj = ii - origPos - count; jj <= ii && i < p->count; jj++) {
-                        result[jj] = std::max(result[jj], p->patterns[i]);
-                        i++;
-                    }
-                }
+            } else if (type == PathType::LINEAR) {  
+                processLinear((staticOffset + nextOffset), ii, ix, target, result);
                 // either way, break
                 break;
             } else {
                 // resolve new code point
-                if (ix == ii) {
-                    // should detect this sooner
-                    break;
-                }
+                (ix == ii) ? break : ix++;
                 auto p = reinterpret_cast<const ArrayOf16bits *>(staticOffset + nextOffset);
-                uint16_t count = p->count;
-                ix++;
-                // check pairs, array is sorted (but small)
-                bool match = false;
-                for (size_t jj = 0; jj < count; jj += 2) {
-                    if (p->codes[jj] == target[ii - ix]) {
-                        code = target[ii - ix];
-                        offset = header->codeOffset(code);
-                        if (offset > maxCp) {
-                            break;
-                        }
-                        nextOffset = p->codes[jj + 1] & 0x3fff;
-                        type = (PathType)(p->codes[jj + 1] >> 14);
-                        match = true;
-                        break;
-                    } else if (p->codes[jj] > target[ii - ix]) {
-                        break;
-                    }
-                }
-                if (!match) {
+                if (!processOtherType(p, header, target[ii - ix], nextOffset, type)) {
                     break;
                 }
             }
