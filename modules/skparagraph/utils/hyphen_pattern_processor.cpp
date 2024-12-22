@@ -57,8 +57,7 @@ vector<uint16_t> ConvertToUtf16(const string& utf8Str)
 // Recursive path implementation.
 // Collects static information and the leafs that provide access to patterns
 // The implementation is reversed to pattern code point order; end to beginning of pattern;
-struct Path
-{
+struct Path {
     explicit Path(const vector<uint16_t>& path, const vector<uint8_t>* pat)
     {
         count++;
@@ -200,8 +199,7 @@ struct Path
     // so we get two first bits in the array for path type
     // we have two bytes on the offset arrays
     // for these
-    enum class PathType : uint8_t
-    {
+    enum class PathType : uint8_t {
         PATTERN = 0,
         LINEAR = 1,
         PAIRS = 2,
@@ -336,8 +334,7 @@ uint16_t Path::minimumCP = 'j';
 uint16_t Path::maximumCP = 'j';
 
 // Struct to hold all the patterns that end with the code.
-struct PatternHolder
-{
+struct PatternHolder {
     uint16_t code{0};
     map<vector<uint16_t>, vector<uint8_t>> patterns;
     map<uint16_t, Path> paths;
@@ -564,8 +561,7 @@ static void BreakLeavesIntoPaths(map<uint16_t, PatternHolder>& leaves, uint16_t&
     }
 }
 
-struct PathOffset
-{
+struct PathOffset {
     PathOffset(uint32_t o, uint32_t e, uint16_t t, uint16_t c) : offset(o), end(e), type(t), code(c) {}
     int32_t offset;
     int32_t end;

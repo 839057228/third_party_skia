@@ -55,21 +55,18 @@ vector<uint16_t> ConvertToUtf16(const string& utf8Str)
     return target;
 }
 
-struct Pattern
-{
+struct Pattern {
     uint16_t code;
     uint16_t count;
     uint8_t patterns[4]; // dynamic
 };
 
-struct ArrayOf16bits
-{
+struct ArrayOf16bits {
     uint16_t count;
     uint16_t codes[3]; // dynamic
 };
 
-struct Header
-{
+struct Header {
     uint8_t magic1;
     uint8_t magic2;
     uint8_t minCp;
@@ -116,8 +113,7 @@ struct Header
     }
 };
 
-struct CodeInfo
-{
+struct CodeInfo {
     int32_t OpenPatFile(const char* filePath);
     int32_t GetHeader();
     int32_t GetCodeInfo(uint16_t code);
@@ -223,7 +219,7 @@ int32_t CodeInfo::GetCodeInfo(uint16_t code)
     // previous entry end
     uint32_t baseOffset =
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint32_t*>(address_ + header_->toc) + offset_ - 1);
-    uint32_t initialValue = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint32_t*>(address_ + header_->toc) + offset_);
+    uint32_t initialValue = *(reinterpret_cast<uint32_t*>(address_ + header_->toc) + offset_);
     if (initialValue == 0) { // 0 is never valid offset from maindict
         cout << char(code) << " is not in main dict, contiue straight" << endl;
         return FAILED;
