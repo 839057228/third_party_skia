@@ -842,7 +842,8 @@ struct TextWrapScorer {
                 currentWidth = 0;
                 currentCount = 0;
             } else if (cluster.isHyphenBreak()) {
-                breaks_.emplace_back(cumulativeLen - cluster.width() + cluster.height(), Break::BreakType::BREAKTYPE_HYPHEN, false);
+                breaks_.emplace_back(cumulativeLen - cluster.width() + cluster.height(),
+                                     Break::BreakType::BREAKTYPE_HYPHEN, false);
                 breaks_.back().reservedSpace = cluster.height();
                 prevWasWhitespace = true;
                 currentWidth = 0;
