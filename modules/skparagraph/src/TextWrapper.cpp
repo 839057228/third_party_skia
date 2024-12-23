@@ -444,8 +444,15 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
                 SkScalar width = cluster->width() + widthBeforeCluster;
                 (!isFirstWord || wordBreakType != WordBreakType::NORMAL) &&
                 breaker.breakLine(width)) {
-            // if the hyphenator has already run as balancing algorithm, use the cluster
+            // if the hyphenator has already run as balancing algorithm, use the cluster information
             if (cluster->isHyphenBreak()) {
+                // we dont want to add the current cluster as the hyphenation algorithm marks breaks before a cluster
+                // however, if we cannot fit anything to a line, we need to break out here
+                if (fWords.empty() && fClusters.empty()) {
+                    fClusters.extend(cluster);
+                    fTooLongCluster = true;
+                    break;
+                }
                 fWords.extend(fClusters);
                 fBrokeLineWithHyphen = true;
                 break;
@@ -810,7 +817,7 @@ struct TextWrapScorer {
                     currentWidth = 0;
                     currentCount = 0;
                 } else if (cluster.isHyphenBreak()) {
-                    breaks_.emplace_back(cumulativeLen + cluster.height(),
+                    breaks_.emplace_back(cumulativeLen - cluster.width() + cluster.height(),
                                          Break::BreakType::BREAKTYPE_HYPHEN, false);
                     breaks_.back().reservedSpace = cluster.height();
                     currentWidth = 0;
