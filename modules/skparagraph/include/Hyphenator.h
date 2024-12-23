@@ -8,7 +8,7 @@
 #ifdef OHOS_SUPPORT
 #include <memory>
 #include <shared_mutex>
-#include <string>
+#include <cstring>
 #include <unordered_map>
 
 namespace skia {
