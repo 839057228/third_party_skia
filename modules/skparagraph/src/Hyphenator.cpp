@@ -104,7 +104,7 @@ namespace textlayout {
         std::shared_lock<std::shared_mutex> readLock(mutex_);
         if (auto search = hyphMap.find(locale); search != hyphMap.end()) {
             TEXT_LOGE("## got hyphenator data for locale '%{public}s'", locale.c_str());
-            return search->second.address;
+            return search->second;
         }
         std::string filename = "/system/usr/ohos_hyphen_data/" + resolveHibFile(locale);
         HyphenatorData data;
@@ -113,7 +113,7 @@ namespace textlayout {
         if (data.address != nullptr && data.length > 0) {
             hyphMap.emplace(locale, data);
         }
-        return data.address;
+        return data;
     }
 
 } // namespace textlayout
