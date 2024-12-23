@@ -34,12 +34,6 @@ namespace textlayout {
         Hyphenator(const Hyphenator&) = delete;
         Hyphenator& operator=(const Hyphenator&) = delete;
 
-        struct HyphenatorData {
-            const uint8_t* address{nullptr};
-            FILE* filePointer{nullptr};
-            size_t length{0};
-        };
-
         mutable std::shared_mutex mutex_;
         std::unordered_map<std::string, HyphenatorData> hyphMap;
     };
