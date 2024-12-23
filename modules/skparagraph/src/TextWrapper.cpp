@@ -780,6 +780,67 @@ constexpr int64_t PARAM_10000 = 10000;
 // mkay, this makes an assumption that we do the scoring runs in a single thread and holds the variables during
 // recursion
 struct TextWrapScorer {
+    TextWrapScorer(SkScalar maxWidth, ParagraphImpl& parent, size_t maxLines)
+        : maxWidth_(maxWidth), currentTarget_(maxWidth), maxLines_(maxLines), parent_(parent)
+    {
+        bool prevWasWhitespace = false;
+
+        CalculateCumulativeLen(parent, prevWasWhitespace);
+
+        if (parent_.getLineBreakStrategy() == LineBreakStrategy::BALANCED) {
+            // calculate target width before breaks
+            int64_t targetLines = 1 + cumulativeLen_ / maxWidth_;
+            currentTarget_ = cumulativeLen_ / targetLines;
+        }
+
+        // we trust that clusters are sorted on parent
+        prevWasWhitespace = false;0
+        SkScalar currentWidth = 0;
+        size_t currentCount = 0; // in principle currentWidth != 0 should provide same result
+        SkScalar cumulativeLen = 0;
+        for (size_t ix = 0; ix < parent.clusters().size(); ix++) {
+            auto& cluster = parent.clusters()[ix];
+            auto len = cluster.width();
+            cumulativeLen += len;
+            currentWidth += len;
+            currentCount++;
+
+            if (cluster.isWhitespaceBreak()) {
+                breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_WHITE_SPACE, prevWasWhitespace);
+                prevWasWhitespace = true;
+                currentWidth = 0;
+                currentCount = 0;
+            } else if (cluster.isHardBreak()) {
+                breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_HARD, false);
+                prevWasWhitespace = true;
+                currentWidth = 0;
+                currentCount = 0;
+            } else if (cluster.isHyphenBreak()) {
+                breaks_.emplace_back(cumulativeLen + cluster.height(), Break::BreakType::BREAKTYPE_HYPHEN, false);
+                breaks_.back().reservedSpace = cluster.height();
+                prevWasWhitespace = true;
+                currentWidth = 0;
+                currentCount = 0;
+            } else if (cluster.isIntraWordBreak()) {
+                breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_INTRA, false);
+                prevWasWhitespace = true;
+                currentWidth = 0;
+                currentCount = 0;
+            } else if (currentWidth > currentTarget_) {
+                if (currentCount > 1) {
+                    cumulativeLen -= cluster.width();
+                    ix--;
+                }
+                breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_FORCED, false);
+                prevWasWhitespace = false;
+                currentWidth = 0;
+                currentCount = 0;
+            } else {
+                prevWasWhitespace = false;
+            }
+        }
+    }
+
     void CalculateCumulativeLen(ParagraphImpl& parent, bool& prevWasWhitespace)
     {
         auto startCluster = &parent.cluster(0);
@@ -804,16 +865,7 @@ struct TextWrapScorer {
             auto* hyphenator = Hyphenator::getInstance().getHyphenatorData(locale.c_str());
             auto results = findBreakPositions(hyphenator, parent.fText, startCluster->textRange().start,
                                               endCluster->textRange().end);
-            size_t prevClusterIx = 0;
-            for (size_t resultIx = 0; resultIx < results.size(); resultIx++) {
-                if (results[resultIx] & 0x1) {
-                    auto clusterPos = parent.clusterIndex(startCluster->textRange().start + resultIx);
-                    if (clusterPos != prevClusterIx) {
-                        parent.cluster(clusterPos).enableHyphenBreak();
-                        prevClusterIx = clusterPos;
-                    }
-                }
-            }
+            checkHyphenBreak(results, parent, startCluster);
             if (clusterIx + 1 < parent.clusters().size()) {
                 startCluster = &cluster + 1;
             }
@@ -823,59 +875,15 @@ struct TextWrapScorer {
         }
     }
 
-    TextWrapScorer(SkScalar maxWidth, ParagraphImpl& parent, size_t maxLines)
-        : maxWidth_(maxWidth), currentTarget_(maxWidth), maxLines_(maxLines), parent_(parent)
+    void checkHyphenBreak(std::vector<uint8_t> results, ParagraphImpl& parent, Cluster*& startCluster)
     {
-        bool prevWasWhitespace = false;
-
-        CalculateCumulativeLen(parent, prevWasWhitespace);
-
-        if (parent_.getLineBreakStrategy() == LineBreakStrategy::BALANCED) {
-            // calculate target width before breaks
-            int64_t targetLines = 1 + cumulativeLen_ / maxWidth_;
-            currentTarget_ = cumulativeLen_ / targetLines;
-        }
-
-        // we trust that clusters are sorted on parent
-        prevWasWhitespace = false;
-        SkScalar currentWidth = 0;
-        size_t currentCount = 0; // in principle currentWidth != 0 should provide same result
-        SkScalar cumulativeLen = 0;
-        for (size_t ix = 0; ix < parent.clusters().size(); ix++) {
-            auto& cluster = parent.clusters()[ix];
-            auto len = cluster.width();
-            cumulativeLen += len;
-            currentWidth += len;
-            currentCount++;
-
-            if (cluster.isWhitespaceBreak()) {
-                breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_WHITE_SPACE, prevWasWhitespace);
-                prevWasWhitespace = true;
-                currentWidth = 0;
-                currentCount = 0;
-            } else {
-                prevWasWhitespace = true;
-                if (cluster.isHardBreak()) {
-                    breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_HARD, false);
-                    currentWidth = 0;
-                    currentCount = 0;
-                } else if (cluster.isHyphenBreak()) {
-                    breaks_.emplace_back(cumulativeLen + cluster.height(), Break::BreakType::BREAKTYPE_HYPHEN, false);
-                    breaks_.back().reservedSpace = cluster.height();
-                    currentWidth = 0;
-                    currentCount = 0;
-                } else if (cluster.isIntraWordBreak()) {
-                    breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_INTRA, false);
-                    currentWidth = 0;
-                    currentCount = 0;
-                } else if (currentWidth > currentTarget_) {
-                    if (currentCount > 1) {
-                        cumulativeLen -= cluster.width();
-                        ix--;
-                    }
-                    breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_FORCED, false);
-                    currentWidth = 0;
-                    currentCount = 0;
+        size_t prevClusterIx = 0;
+        for (size_t resultIx = 0; resultIx < results.size(); resultIx++) {
+            if (results[resultIx] & 0x1) {
+                auto clusterPos = parent.clusterIndex(startCluster->textRange().start + resultIx);
+                if (clusterPos != prevClusterIx) {
+                    parent.cluster(clusterPos).enableHyphenBreak();
+                    prevClusterIx = clusterPos;
                 }
             }
         }
