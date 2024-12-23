@@ -11,29 +11,26 @@
 #include <string>
 #include <unordered_map>
 
-namespace skia
-{
-namespace textlayout
-{
-    class Hyphenator
-    {
+namespace skia {
+namespace textlayout {
+    class Hyphenator {
     public:
-        static Hyphenator &getInstance()
+        static Hyphenator& getInstance()
         {
             static Hyphenator instance;
             return instance;
         }
-        const uint8_t *getHyphenatorData(const std::string &locale);
+        const uint8_t* getHyphenatorData(const std::string& locale);
 
     private:
         Hyphenator() = default;
         ~Hyphenator() = default;
-        Hyphenator(const Hyphenator &) = delete;
-        Hyphenator &operator=(const Hyphenator &) = delete;
+        Hyphenator(const Hyphenator&) = delete;
+        Hyphenator& operator=(const Hyphenator&) = delete;
 
         struct HyphenatorData {
-            const uint8_t *address{nullptr};
-            FILE *filePointer{nullptr};
+            const uint8_t* address{nullptr};
+            FILE* filePointer{nullptr};
             size_t length{0};
         };
 

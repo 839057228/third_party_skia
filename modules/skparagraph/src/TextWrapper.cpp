@@ -20,6 +20,10 @@ namespace textlayout {
 
 namespace {
 const size_t BREAK_NUM_TWO = 2;
+constexpr size_t HYPHEN_WORD_SHIFT = 4;
+constexpr size_t HYPHEN_BASE_CODE_SHIFT = 2;
+constexpr size_t HYPHEN_SHIFT_BITS_14 = 14;
+constexpr size_t HYPHEN_SHIFT_BITS_30 = 30;
 
 struct LineBreakerWithLittleRounding {
     LineBreakerWithLittleRounding(SkScalar maxWidth, bool applyRoundingHack)
@@ -80,7 +84,7 @@ struct ArrayOf16bits {
     uint16_t codes[3]; // dynamic
 };
 
-struct Header {
+struct HyphenatorHeader {
     uint8_t magic1{0};
     uint8_t magic2{0};
     uint8_t minCp{0};
@@ -89,16 +93,16 @@ struct Header {
     uint32_t mappings{0};
     uint32_t version{0};
 
-    inline uint16_t codeOffset(uint16_t code, const ArrayOf16bits *maps = 0) const
+    inline uint16_t codeOffset(uint16_t code, const ArrayOf16bits* maps = 0) const
     {
         // need still reconsider what we want to do with a nodes in the middle of graph
         if (maps && (code < minCp || code > maxCp)) {
             // we could assert that count is even
-            for (size_t ii = maps->count; ii != 0;) {
-                ii -= 2;
-                if (maps->codes[ii] == code) {
-                    auto offset = maps->codes[ii + 1];
-                    return (maxCp - minCp) * 2 + (offset - maxCp) * 2 + 1;
+            for (size_t i = maps->count; i != 0;) {
+                i -= HYPHEN_BASE_CODE_SHIFT;
+                if (maps->codes[i] == code) {
+                    auto offset = maps->codes[i + 1];
+                    return (maxCp - minCp) * HYPHEN_BASE_CODE_SHIFT + (offset - maxCp) * HYPHEN_BASE_CODE_SHIFT + 1;
                 }
             }
             return maxCount(maps);
@@ -106,7 +110,7 @@ struct Header {
         if (maps) {
             // + 1 because previous end is before next start
             // 2x because every second value to beginning addres
-            return (code - minCp) * 2 + 1;
+            return (code - minCp) * HYPHEN_BASE_CODE_SHIFT + 1;
         } else {
             if (code < minCp || code > maxCp) {
                 return maxCp + 1;
@@ -114,19 +118,218 @@ struct Header {
             return (code - minCp);
         }
     }
-    inline static void toLower(uint16_t &code)
+    inline static void toLower(uint16_t& code)
     {
         // Open Harmony seems to have this even before C++20
         code = ucase_tolower(code);
     }
-    inline uint16_t maxCount(const ArrayOf16bits *maps) const
+    inline uint16_t maxCount(const ArrayOf16bits* maps) const
     {
         // need to write this in binary provider !!
-        return (maxCp - minCp) * 2 + maps->count;
+        return (maxCp - minCp) * HYPHEN_BASE_CODE_SHIFT + maps->count;
     }
 };
 
-std::vector<uint8_t> findBreaks(const uint8_t *address, std::vector<uint16_t> &target)
+void formatTarget(std::vector<uint16_t>& target)
+{
+    for (auto& code : target) {
+        HyphenatorHeader::toLower(code);
+    }
+
+    target.insert(target.cbegin(), '.');
+    target.push_back('.');
+}
+
+void processPattern(const Pattern* p, size_t ii, uint32_t& ix, std::vector<uint16_t>& word, std::vector<uint8_t>& res)
+{
+    uint16_t code = p->code;
+    // if the code point is defined, the sub index refers to code next to this node
+    if (code) {
+        if (code != word[ii - ix]) {
+            return;
+        }
+    } else {
+        // so qe need to substract if this is the direct ref
+        ix--;
+    }
+    uint16_t count = p->count;
+    size_t i{0};
+    // when we reach pattern node (leaf), we need to increase ix by one because of our
+    // own code offset
+    for (size_t jj = ii - ix; jj <= ii && i < count; jj++) {
+        // Todo: don't place markers to two last slots
+        res[jj] = std::max(res[jj], (p->patterns[i]));
+        i++;
+    }
+}
+
+void processLinear(uint16_t* data, size_t ii, uint32_t& ix, std::vector<uint16_t>& word, std::vector<uint8_t>& res)
+{
+    auto p = reinterpret_cast<const ArrayOf16bits*>(data);
+    auto count = p->count;
+    auto origPos = ix;
+    ix++;
+    if (count > ii - ix + 1) {
+        // the pattern is longer than the remaining word
+        return;
+    }
+    bool match = true;
+    // check the rest of the string
+    for (auto jj = 0; jj < count; jj++) {
+        if (p->codes[jj] != word[ii - ix]) {
+            match = false;
+            break;
+        } else {
+            ix++;
+        }
+    }
+    // if we reach the end, apply pattern
+    uint32_t offset = 0;
+    if (match) {
+        offset += count + (count & 0x1);
+        auto p = reinterpret_cast<const Pattern*>(data + offset);
+        size_t i{0};
+        for (size_t jj = ii - origPos - count; jj <= ii && i < p->count; jj++) {
+            res[jj] = std::max(res[jj], p->patterns[i]);
+            i++;
+        }
+    }
+}
+
+bool processDirect(uint16_t* data, const HyphenatorHeader* header, uint16_t subWord, uint16_t& offset,
+                   uint32_t& nextOffset, PathType& type)
+{
+    offset = header->codeOffset(subWord);
+    if (offset > header->maxCp) {
+        return false;
+    }
+    auto nextValue = *(data + nextOffset + offset);
+    nextOffset = nextValue & 0x3fff;
+    type = (PathType)(nextValue >> HYPHEN_SHIFT_BITS_14);
+    return true;
+}
+
+bool processOtherType(const ArrayOf16bits* data, const HyphenatorHeader* header, uint16_t subWord, uint16_t& code,
+                      uint16_t& offset, uint32_t& nextOffset, PathType& type)
+{
+    uint16_t count = data->count;
+    bool match = false;
+    for (size_t jj = 0; jj < count; jj += HYPHEN_BASE_CODE_SHIFT) {
+        if (data->codes[jj] == subWord) {
+            code = subWord;
+            offset = header->codeOffset(subWord);
+            if (offset > header->maxCp) {
+                break;
+            }
+            nextOffset = data->codes[jj + 1] & 0x3fff;
+            type = (PathType)(data->codes[jj + 1] >> HYPHEN_SHIFT_BITS_14);
+            match = true;
+            break;
+        } else if (data->codes[jj] > subWord) {
+            break;
+        }
+    }
+    return match;
+}
+
+struct HyphenTableInfo {
+    const HyphenatorHeader* header{nullptr};
+    const uint32_t* maindict{nullptr};
+    const ArrayOf16bits* mappings{nullptr};
+    bool initHyphenTableInfo(const uint8_t* address)
+    {
+        header = reinterpret_cast<const HyphenatorHeader*>(address);
+        // get master table, it always is in direct mode
+        maindict = (uint32_t*)(address + header->toc);
+        mappings = reinterpret_cast<const ArrayOf16bits*>(address + header->mappings);
+        // this is actually beyond the real 32 bit address, but just to have an offset that
+        // is clearly out of bounds without recalculating it again
+        return !(header->minCp == header->maxCp && mappings->count == 0);
+    }
+};
+
+struct HyphenSubTable {
+    uint16_t* staticOffset{nullptr};
+    uint32_t nextOffset{0};
+    PathType type{PathType::PATTERN};
+    bool initHyphenSubTableInfo(uint16_t& code, uint16_t& offset, HyphenTableInfo& hyphenInfo)
+    {
+        auto header = hyphenInfo.header;
+        if (offset == header->maxCount(hyphenInfo.mappings)) {
+            code = 0;
+            return false;
+        }
+
+        uint32_t baseOffset = *(hyphenInfo.maindict + offset - 1); // previous entry end
+        uint32_t initialValue = *(hyphenInfo.maindict + offset);
+        if (initialValue == 0) {
+            // 0 is never valid offset from maindict
+            return false;
+        }
+        // base offset is 16 bit
+        auto address = reinterpret_cast<const uint8_t*>(header);
+        this->staticOffset = (uint16_t*)(address + HYPHEN_BASE_CODE_SHIFT * baseOffset);
+
+        // get a subtable according character
+        // once: read as 32bit, the rest of the access will be 16bit (13bit for offsets)
+        this->nextOffset = (initialValue & 0x3fffffff);
+        this->type = (PathType)(initialValue >> HYPHEN_SHIFT_BITS_30);
+        return true;
+    }
+};
+
+struct HyphenFindBreakParam {
+    const HyphenatorHeader* header{nullptr};
+    HyphenSubTable hyphenSubTable;
+    uint16_t code;
+    uint16_t offset;
+}
+
+void findBreakByType(HyphenFindBreakParam& param,size_t& index,std::vector<uint16_t>& target,std::vector<uint8_t>& result)
+{
+    auto [staticOffset, nextOffset, type] = param.hyphenSubTable;
+    uint32_t ix = 0;
+    // enter cycle, we break when we find something that either matches or conflicts with a code
+    // point
+    while (true) {
+        //   read access type (header) or null (break)
+        //   move (remove mask bits and add static offset)
+        if (type == PathType::PATTERN) {
+            // if we have reached pattern, apply it to result
+            auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
+            processPattern(p, index, ix, target, result);
+            // loop breaks
+            break;
+            // else if we can directly point to next entry
+        } else if (type == PathType::DIRECT) {
+            // resolve new code point
+            if (ix == index) {
+                break;
+            }
+            ix++;
+            param.code = target[index - ix];
+            if (!processDirect(staticOffset, param.header, param.code, param.offset, nextOffset, type)) {
+                break;
+            }
+        } else if (type == PathType::LINEAR) {
+            processLinear((staticOffset + nextOffset), index, ix, target, result);
+            // either way, break
+            break;
+        } else {
+            // resolve new code point
+            if (ix == index) {
+                break;
+            }
+            ix++;
+            auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
+            if (!processOtherType(p, param.header, target[index - ix], param.code, param.offset, nextOffset, type)) {
+                break;
+            }
+        }
+    }
+}
+
+std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& target)
 {
     std::vector<uint8_t> result;
     result.resize(target.size());
@@ -135,165 +338,24 @@ std::vector<uint8_t> findBreaks(const uint8_t *address, std::vector<uint16_t> &t
         return result;
     }
 
-    for (auto &code : target) {
-        Header::toLower(code);
-    }
-
-    target.insert(target.cbegin(), '.');
-    target.push_back('.');
+    formatTarget(target);
     result.resize(target.size(), 0);
 
-    auto header = reinterpret_cast<const Header *>(address);
-
-    uint16_t minCp = header->minCp;
-    uint16_t maxCp = header->maxCp;
-    uint32_t toc_offset = header->toc;
-
-    // get master table, it always is in direct mode
-    const uint32_t *maindict = (uint32_t *)(address + toc_offset);
-    const uint32_t *pMappings = (uint32_t *)(address + header->mappings);
-    const ArrayOf16bits *mappings = reinterpret_cast<const ArrayOf16bits *>(pMappings);
-    // this is actually beyond the real 32 bit address, but just to have an offset that
-    // is clearly out of bounds without recalculating it again
-    const uint16_t maxcount = header->maxCount(mappings);
-
-    if (minCp == maxCp && mappings->count == 0) {
+    HyphenTableInfo hyphenInfo;
+    if (!hyphenInfo.initHyphenTableInfo(address)) {
         return result;
     }
 
-    for (size_t ii = target.size(); ii != 1; --ii) {
-        auto code = target[ii];
-
-        auto offset = header->codeOffset(code, mappings);
-        if (offset == maxcount) {
-            result[ii] = 0;
+    for (size_t i = target.size(); i != 1; --i) {
+        HyphenSubTable hyphenSubTable;
+        auto header = hyphenInfo.header;
+        auto code = target[i];
+        auto offset = header->codeOffset(code, hyphenInfo.mappings);
+        if (!hyphenSubTable.initHyphenSubTableInfo(code, offset, hyphenInfo)) {
             continue;
         }
-
-        uint32_t baseOffset = *(maindict + offset - 1); // previous entry end
-        uint32_t initialValue = *(maindict + offset);
-        if (initialValue == 0) {
-            // 0 is never valid offset from maindict
-            continue;
-        }
-        // base offset is 16 bit
-        auto staticOffset = (uint16_t *)(address + 2 * baseOffset);
-
-        // get a subtable according character
-        // once: read as 32bit, the rest of the access will be 16bit (13bit for offsets)
-        auto nextOffset = (initialValue & 0x3fffffff);
-        PathType type = (PathType)(initialValue >> 30);
-
-        uint32_t ix = 0;
-        // enter cycle, we break when we find something that either matches or conflicts with a code
-        // point
-        while (true) {
-            //   read access type (header) or null (break)
-            //   move (remove mask bits and add static offset)
-            if (type == PathType::PATTERN) {
-                // if we have reached pattern, apply it to result
-                auto p = reinterpret_cast<const Pattern *>(staticOffset + nextOffset);
-                uint16_t code = p->code;
-                // if the code point is defined, the sub index refers to code next to this node
-                if (code) {
-                    if (code != target[ii - ix]) {
-                        break;
-                    }
-                } else {
-                    // so qe need to substract if this is the direct ref
-                    ix--;
-                }
-                uint16_t count = p->count;
-                size_t i{0};
-                // when we reach pattern node (leaf), we need to increase ix by one because of our
-                // own code offset
-                for (size_t jj = ii - ix; jj <= ii && i < count; jj++) {
-                    // Todo: don't place markers to two last slots
-                    result[jj] = std::max(result[jj], (p->patterns[i]));
-                    i++;
-                }
-                // loop breaks
-                break;
-                // else if we can directly point to next entry
-            } else if (type == PathType::DIRECT) {
-                // resolve new code point
-                if (ix == ii) {
-                    // should never be the case
-                    break;
-                }
-
-                ix++;
-                code = target[ii - ix];
-                offset = header->codeOffset(code);
-                if (offset > maxCp) {
-                    break;
-                }
-                auto nextValue = *(staticOffset + nextOffset + offset);
-                nextOffset = nextValue & 0x3fff;
-                type = (PathType)(nextValue >> 14);
-            } else if (type == PathType::LINEAR) {
-                auto p = reinterpret_cast<const ArrayOf16bits *>(staticOffset + nextOffset);
-                auto count = p->count;
-                auto origPos = ix;
-                ix++;
-                if (count > ii - ix + 1) {
-                    // the pattern is longer than the remaining word
-                    break;
-                }
-                bool match = true;
-                // check the rest of the string
-                for (auto jj = 0; jj < count; jj++) {
-                    if (p->codes[jj] != target[ii - ix]) {
-                        match = false;
-                        break;
-                    } else {
-                        ix++;
-                    }
-                }
-
-                // if we reach the end, apply pattern
-                if (match) {
-                    nextOffset += count + (count & 0x1);
-                    auto p = reinterpret_cast<const Pattern *>(staticOffset + nextOffset);
-                    size_t i{0};
-                    for (size_t jj = ii - origPos - count; jj <= ii && i < p->count; jj++) {
-                        result[jj] = std::max(result[jj], p->patterns[i]);
-                        i++;
-                    }
-                }
-                // either way, break
-                break;
-            } else {
-                // resolve new code point
-                if (ix == ii) {
-                    // should detect this sooner
-                    break;
-                }
-                auto p = reinterpret_cast<const ArrayOf16bits *>(staticOffset + nextOffset);
-                uint16_t count = p->count;
-                ix++;
-                // check pairs, array is sorted (but small)
-                bool match = false;
-                for (size_t jj = 0; jj < count; jj += 2) {
-                    if (p->codes[jj] == target[ii - ix]) {
-                        code = target[ii - ix];
-                        offset = header->codeOffset(code);
-                        if (offset > maxCp) {
-                            break;
-                        }
-                        nextOffset = p->codes[jj + 1] & 0x3fff;
-                        type = (PathType)(p->codes[jj + 1] >> 14);
-                        match = true;
-                        break;
-                    } else if (p->codes[jj] > target[ii - ix]) {
-                        break;
-                    }
-                }
-                if (!match) {
-                    break;
-                }
-            }
-        }
+        HyphenFindBreakParam param{header, hyphenSubTable, code, offset};
+        findBreakByType(param, i, target, result);
     }
     result.erase(result.cbegin());
     result.pop_back();
@@ -306,7 +368,7 @@ std::vector<uint8_t> findBreakPositions(const uint8_t *hyphenatorData, const SkS
     const auto lastword = std::string(text.c_str() + startPos, text.c_str() + endPos);
     std::vector<uint8_t> result;
     // resolve potential break positions
-    if (hyphenatorData && startPos + 4 < endPos) {
+    if (hyphenatorData && startPos + HYPHEN_WORD_SHIFT < endPos) {
         // need to have at least 4 characters for hyphenator to process
         // This a tricky bit, hyphenator expetcs an array of utf16, we have utf8 in fText and
         // unicode in fUnicodeText Best match currently is obtained running a conversion from utf8
@@ -399,12 +461,10 @@ bool TextWrapper::lookAheadByHyphen(Cluster* endOfClusters, SkScalar widthBefore
     if (endPos > startCluster->textRange().start) {
         // need to break before the mapped end cluster
         auto owner = startCluster->getOwner();
-        fClusters = TextStretch(startCluster,
-                &owner->cluster(owner->fClustersIndexFromCodeUnit[endPos]) - 1,
-                fClusters.metrics().getForceStrut());
+        fClusters = TextStretch(startCluster, &owner->cluster(owner->fClustersIndexFromCodeUnit[endPos]) - 1,
+                                fClusters.metrics().getForceStrut());
         fWords.extend(fClusters);
         fBrokeLineWithHyphen = true;
-        // TODO: Should we mind tabulation !!
         return false;
     }
     // else let the existing implementation do its best efforts
@@ -499,7 +559,7 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
             if (wordBreakType == WordBreakType::BREAK_HYPHEN && !attemptedHyphenate && !fClusters.empty()) {
                 attemptedHyphenate = true;
                 if (!lookAheadByHyphen(endOfClusters, widthBeforeCluster, breaker.fUpper)) {
-                    break
+                    break;
                 }
             }
 
@@ -739,30 +799,92 @@ constexpr int64_t PARAM_10000 = 10000;
 // mkay, this makes an assumption that we do the scoring runs in a single thread and holds the variables during
 // recursion
 struct TextWrapScorer {
-    void CalcuHyphenPos(size_t clusterIx, Cluster *&startCluster, Cluster *&endCluster,
-                        ParagraphImpl &parent, bool &prevWasWhitespace)
+    TextWrapScorer(SkScalar maxWidth, ParagraphImpl& parent, size_t maxLines)
+        : maxWidth_(maxWidth), currentTarget_(maxWidth), maxLines_(maxLines), parent_(parent)
     {
-        auto &cluster = parent.cluster(clusterIx);
+        bool prevWasWhitespace = false;
+
+        CalculateCumulativeLen(parent, prevWasWhitespace);
+
+        if (parent_.getLineBreakStrategy() == LineBreakStrategy::BALANCED) {
+            // calculate target width before breaks
+            int64_t targetLines = 1 + cumulativeLen_ / maxWidth_;
+            currentTarget_ = cumulativeLen_ / targetLines;
+        }
+
+        // we trust that clusters are sorted on parent
+        prevWasWhitespace = false;0
+        SkScalar currentWidth = 0;
+        size_t currentCount = 0; // in principle currentWidth != 0 should provide same result
+        SkScalar cumulativeLen = 0;
+        for (size_t ix = 0; ix < parent.clusters().size(); ix++) {
+            auto& cluster = parent.clusters()[ix];
+            auto len = cluster.width();
+            cumulativeLen += len;
+            currentWidth += len;
+            currentCount++;
+
+            if (cluster.isWhitespaceBreak()) {
+                breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_WHITE_SPACE, prevWasWhitespace);
+                prevWasWhitespace = true;
+                currentWidth = 0;
+                currentCount = 0;
+            } else if (cluster.isHardBreak()) {
+                breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_HARD, false);
+                prevWasWhitespace = true;
+                currentWidth = 0;
+                currentCount = 0;
+            } else if (cluster.isHyphenBreak()) {
+                breaks_.emplace_back(cumulativeLen - cluster.width() + cluster.height(), Break::BreakType::BREAKTYPE_HYPHEN, false);
+                breaks_.back().reservedSpace = cluster.height();
+                prevWasWhitespace = true;
+                currentWidth = 0;
+                currentCount = 0;
+            } else if (cluster.isIntraWordBreak()) {
+                breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_INTRA, false);
+                prevWasWhitespace = true;
+                currentWidth = 0;
+                currentCount = 0;
+            } else if (currentWidth > currentTarget_) {
+                if (currentCount > 1) {
+                    cumulativeLen -= cluster.width();
+                    ix--;
+                }
+                breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_FORCED, false);
+                prevWasWhitespace = false;
+                currentWidth = 0;
+                currentCount = 0;
+            } else {
+                prevWasWhitespace = false;
+            }
+        }
+    }
+
+    void CalculateCumulativeLen(ParagraphImpl& parent, bool& prevWasWhitespace)
+    {
+        auto startCluster = &parent.cluster(0);
+        auto endCluster = &parent.cluster(0);
+        for (size_t clusterIx = 0; clusterIx < parent.clusters().size(); clusterIx++) {
+            auto& cluster = parent.cluster(clusterIx);
+            auto len = cluster.width();
+            cumulativeLen_ += len;
+            CalculateHyphenPos(clusterIx, startCluster, endCluster, parent, prevWasWhitespace);
+        }
+    }
+
+    void CalculateHyphenPos(size_t clusterIx, Cluster*& startCluster, Cluster*& endCluster, ParagraphImpl& parent,
+                            bool& prevWasWhitespace)
+    {
+        auto& cluster = parent.cluster(clusterIx);
         const bool hyphenEnabled = parent.getWordBreakType() == WordBreakType::BREAK_HYPHEN;
         auto locale = parent.paragraphStyle().getTextStyle().getLocale();
         bool isWhitespace = (cluster.isHardBreak() || cluster.isWhitespaceBreak());
         if (hyphenEnabled && !prevWasWhitespace && isWhitespace && endCluster != startCluster) {
             prevWasWhitespace = true;
-            auto *hyphenator = Hyphenator::getInstance().getHyphenatorData(locale.c_str());
-            auto results =
-                findBreakPositions(hyphenator, parent.fText, startCluster->textRange().start,
-                                   endCluster->textRange().end);
-            size_t prevClusterIx = 0;
-            for (size_t resultIx = 0; resultIx < results.size(); resultIx++) {
-                if (results[resultIx] & 0x1) {
-                    auto clusterPos =
-                        parent.clusterIndex(startCluster->textRange().start + resultIx);
-                    if (clusterPos != prevClusterIx) {
-                        parent.cluster(clusterPos).enableHyphenBreak();
-                        prevClusterIx = clusterPos;
-                    }
-                }
-            }
+            auto* hyphenator = Hyphenator::getInstance().getHyphenatorData(locale.c_str());
+            auto results = findBreakPositions(hyphenator, parent.fText, startCluster->textRange().start,
+                                              endCluster->textRange().end);
+            checkHyphenBreak(results, parent, startCluster);
             if (clusterIx + 1 < parent.clusters().size()) {
                 startCluster = &cluster + 1;
             }
@@ -772,68 +894,15 @@ struct TextWrapScorer {
         }
     }
 
-    TextWrapScorer(SkScalar maxWidth, ParagraphImpl& parent, size_t maxLines)
-        : maxWidth_(maxWidth), currentTarget_(maxWidth), maxLines_(maxLines), parent_(parent)
+    void checkHyphenBreak(std::vector<uint8_t> results, ParagraphImpl& parent, Cluster*& startCluster)
     {
-        bool prevWasWhitespace = false;
-        auto startCluster = &parent.cluster(0);
-        auto endCluster = &parent.cluster(0);
-
-        for (size_t clusterIx = 0; clusterIx < parent.clusters().size(); clusterIx++) {
-            auto &cluster = parent.cluster(clusterIx);
-            auto len = cluster.width();
-            cumulativeLen_ += len;
-            CalcuHyphenPos(clusterIx, startCluster, endCluster, parent, prevWasWhitespace);
-        }
-
-        if (parent_.getLineBreakStrategy() == LineBreakStrategy::BALANCED) {
-            // calculate target width before breaks
-            int64_t targetLines = 1 + cumulativeLen_ / maxWidth_;
-            currentTarget_ = cumulativeLen_ / targetLines;
-        }
-
-        // we trust that clusters are sorted on parent
-        prevWasWhitespace = false;
-        SkScalar currentWidth = 0;
-        SkScalar currentCount = 0; // in principle currentWidth != 0 should provide same result
-        SkScalar cumulativeLen = 0;
-        for (size_t ix = 0; ix < parent.clusters().size(); ix++) {
-            auto &cluster = parent.clusters()[ix];
-            auto len = cluster.width();
-            cumulativeLen += len;
-            currentWidth += len;
-            currentCount++;
-
-            if (cluster.isWhitespaceBreak()) {
-                breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_WHITE_SPACE,
-                                     prevWasWhitespace);
-                prevWasWhitespace = true;
-                currentWidth = 0;
-                currentCount = 0;
-            } else {
-                prevWasWhitespace = true;
-                if (cluster.isHardBreak()) {
-                    breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_HARD, false);
-                    currentWidth = 0;
-                    currentCount = 0;
-                } else if (cluster.isHyphenBreak()) {
-                    breaks_.emplace_back(cumulativeLen - cluster.width() + cluster.height(),
-                                         Break::BreakType::BREAKTYPE_HYPHEN, false);
-                    breaks_.back().reservedSpace = cluster.height();
-                    currentWidth = 0;
-                    currentCount = 0;
-                } else if (cluster.isIntraWordBreak()) {
-                    breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_INTRA, false);
-                    currentWidth = 0;
-                    currentCount = 0;
-                } else if (currentWidth > currentTarget_) {
-                    if (currentCount > 1) {
-                        cumulativeLen -= cluster.width();
-                        ix--;
-                    }
-                    breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_FORCED, false);
-                    currentWidth = 0;
-                    currentCount = 0;
+        size_t prevClusterIx = 0;
+        for (size_t resultIx = 0; resultIx < results.size(); resultIx++) {
+            if (results[resultIx] & 0x1) {
+                auto clusterPos = parent.clusterIndex(startCluster->textRange().start + resultIx);
+                if (clusterPos != prevClusterIx) {
+                    parent.cluster(clusterPos).enableHyphenBreak();
+                    prevClusterIx = clusterPos;
                 }
             }
         }
