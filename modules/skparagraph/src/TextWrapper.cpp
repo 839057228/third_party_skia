@@ -986,6 +986,28 @@ struct TextWrapScorer {
         return current_;
     }
 
+    SkScalar calculateCurrentWidth(RecursiveParam& param, bool looped)
+    {
+        SkScalar newWidth = param.currentMax;
+
+        if (param.breakPos > 0 && param.begin < breaks_[param.breakPos - 1].width) {
+            newWidth = std::min(breaks_[--param.breakPos].width - param.begin, param.currentMax);
+        }
+
+        if (looped
+            && ((lastBreakPos_ == param.breakPos)
+                || (newWidth / param.currentMax * UNDERFLOW_SCORE < MINIMUM_FILL_RATIO))) {
+            LOGD("line %{public}lu breaking %{public}f, %{public}lu, %{public}f/%{public}f",
+                 static_cast<unsigned long>(param.lineNumber), param.begin, static_cast<unsigned long>(param.breakPos),
+                 newWidth, maxWidth_);
+            return 0;
+        }
+
+        lastBreakPos_ = param.breakPos;
+
+        return std::min(newWidth, param.remainingTextWidth);
+    }
+
     int64_t FindOptimalSolutionForCurrentLine(RecursiveParam& param)
     {
         // have this in reversed order to avoid extra insertions
@@ -997,23 +1019,10 @@ struct TextWrapScorer {
         do {
             // until the given threshold is crossed (minimum line fill rate)
             // re-break this line, if a result is different, calculate score
-            SkScalar newWidth = param.currentMax;
-
-            if (param.breakPos > 0 && param.begin < breaks_[param.breakPos - 1].width) {
-                newWidth = std::min(breaks_[--param.breakPos].width - param.begin, param.currentMax);
-            }
-
-            if (looped && ((lastBreakPos_ == param.breakPos) ||
-                (newWidth/param.currentMax*UNDERFLOW_SCORE < MINIMUM_FILL_RATIO))) {
-                LOGD("line %{public}lu breaking %{public}f, %{public}lu, %{public}f/%{public}f",
-                    static_cast<unsigned long>(param.lineNumber), param.begin,
-                        static_cast<unsigned long>(param.breakPos), newWidth, maxWidth_);
+            SkScalar currentWidth = calculateCurrentWidth(param, looped);
+            if (currentWidth == 0) {
                 break;
             }
-
-            lastBreakPos_ = param.breakPos;
-
-            SkScalar currentWidth = std::min(newWidth, param.remainingTextWidth);
             Index index { param.lineNumber, param.begin, currentWidth };
 
             // check cache
