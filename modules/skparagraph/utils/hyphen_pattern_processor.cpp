@@ -332,6 +332,11 @@ struct PatternHolder {
     map<uint16_t, Path> paths;
 };
 
+struct CpRange {
+    uint16_t minimumCp{0};
+    uint16_t maximumCp{0};
+};
+
 static void ProcessPattern(const string& line, vector<string>* current)
 {
     string pat;
@@ -505,8 +510,7 @@ void ResolveLeavesFromPatterns(const vector<vector<uint16_t>>& utf16Patterns, ma
     cout << "leaves: " << leaves.size() << endl;
 }
 
-static void BreakLeavesIntoPaths(map<uint16_t, PatternHolder>& leaves, uint16_t& minimumCp, uint16_t& maximumCp,
-                                 int& countPat)
+static void BreakLeavesIntoPaths(map<uint16_t, PatternHolder>& leaves, CpRange& range, int& countPat)
 {
     bool printCounts = true;
     // break leave information to Path instances
@@ -543,8 +547,8 @@ static void BreakLeavesIntoPaths(map<uint16_t, PatternHolder>& leaves, uint16_t&
             if (printCounts) {
                 cout << "leafs-nodes: " << path.second.leafCount << " / " << path.second.count << endl;
                 cout << "min-max: " << path.second.minimumCP << " / " << path.second.maximumCP << endl;
-                minimumCp = path.second.minimumCP;
-                maximumCp = path.second.maximumCP;
+                range.minimumCp = path.second.minimumCP;
+                range.maximumCp = path.second.maximumCP;
                 break;
             }
             path.second.Print(HYPHEN_DEFAULT_INDENT);
@@ -576,8 +580,7 @@ static uint32_t InitOutFileHead(ofstream& out)
     return FULL_TALBLE * 2; // return 2 multiple talble size, check this number
 }
 
-static int32_t FormatOutFileHead(ofstream& out, const uint32_t mappingsPos, const uint32_t minimumCp,
-                                 const uint32_t maximumCp, const uint32_t toc)
+static int32_t FormatOutFileHead(ofstream& out, const uint32_t mappingsPos, CpRange range, const uint32_t toc)
 {
     out.seekp(ios::beg); // roll back to the beginning
     if (!out.good()) {
@@ -587,7 +590,7 @@ static int32_t FormatOutFileHead(ofstream& out, const uint32_t mappingsPos, cons
 
     // very minimalistic magic, perhaps more would be in order including
     // possible version number
-    uint32_t header = ('H' | ('H' << 8) | (minimumCp << 16) | (maximumCp << 24));
+    uint32_t header = ('H' | ('H' << 8) | (range.minimumCp << 16) | (range.maximumCp << 24));
     // write header
     out.write(reinterpret_cast<const char*>(&header), sizeof(header));
     // write toc
@@ -600,13 +603,13 @@ static int32_t FormatOutFileHead(ofstream& out, const uint32_t mappingsPos, cons
     return SUCCEED;
 }
 
-static void WriteLeavePathsToOutFile(map<uint16_t, PatternHolder>& leaves, ofstream& out, uint32_t& tableOffset,
-                                     vector<PathOffset>& offsets, uint32_t& toc, uint16_t minimumCp, uint16_t maximumCp)
+static void WriteLeavePathsToOutFile(map<uint16_t, PatternHolder>& leaves, CpRange& range, ofstream& out,
+                                     uint32_t& tableOffset, vector<PathOffset>& offsets, uint32_t& toc)
 {
     vector<Path*> bigOnes;
     for (auto& leave : leaves) {
         for (auto& path : leave.second.paths) {
-            if (path.first < minimumCp || path.first > maximumCp) {
+            if (path.first < range.minimumCp || path.first > range.maximumCp) {
                 bigOnes.push_back(&path.second);
                 continue;
             }
@@ -640,10 +643,10 @@ static void WriteLeavePathsToOutFile(map<uint16_t, PatternHolder>& leaves, ofstr
 }
 
 void ProcessDirectPointingValues(std::ofstream& out, const std::vector<PathOffset>& offsets, uint32_t& currentEnd,
-                                 uint16_t minimumCp, uint16_t maximumCp)
+                                 CpRange range)
 {
     auto lastEffectiveIterator = offsets.cbegin();
-    for (size_t i = minimumCp; i <= maximumCp; i++) {
+    for (size_t i = range.minimumCp; i <= range.maximumCp; i++) {
         auto iterator = offsets.cbegin();
         while (iterator != offsets.cend()) {
             if (iterator->code == i) {
@@ -688,18 +691,18 @@ void ProcessDistinctCodepoints(std::ofstream& out, const std::vector<PathOffset>
     }
 }
 
-static void WriteOffestsToOutFile(ofstream& out, vector<PathOffset>& offsets, uint32_t& mappingsPos,
-                                  const uint16_t minimumCp, const uint16_t maximumCp, uint32_t currentEnd)
+static void WriteOffestsToOutFile(ofstream& out, vector<PathOffset>& offsets, uint32_t& mappingsPos, CpRange& range,
+                                  uint32_t currentEnd)
 {
     auto lastEffectiveIterator = offsets.cbegin();
     vector<uint16_t> mappings;
 
     if (lastEffectiveIterator != offsets.cend()) {
         // Process direct pointing values with holes (to pad the missing entries)
-        ProcessDirectPointingValues(out, offsets, currentEnd, minimumCp, maximumCp);
+        ProcessDirectPointingValues(out, offsets, currentEnd, range);
 
         // distinct codepoints that cannot be addressed by flat array index
-        ProcessDistinctCodepoints(out, offsets, mappings, currentEnd, maximumCp);
+        ProcessDistinctCodepoints(out, offsets, mappings, currentEnd, range.maximumCp);
     }
 
     mappingsPos = out.tellp();
@@ -731,10 +734,9 @@ int main(int argc, char** argv)
     map<uint16_t, OHOS::Hyphenate::PatternHolder> leaves;
     ResolveLeavesFromPatterns(utf16Patterns, leaves);
 
-    uint16_t minimumCp = 0;
-    uint16_t maximumCp = 0;
+    OHOS::Hyphenate::CpRange range = {0, 0};
     int countPat = 0;
-    BreakLeavesIntoPaths(leaves, minimumCp, maximumCp, countPat);
+    BreakLeavesIntoPaths(leaves, range, countPat);
 
     // open output
     string ofName = argv[1];
@@ -743,13 +745,14 @@ int main(int argc, char** argv)
     uint32_t tableOffset = OHOS::Hyphenate::InitOutFileHead(out);
     vector<OHOS::Hyphenate::PathOffset> offsets;
     uint32_t toc = 0;
-    WriteLeavePathsToOutFile(leaves, out, tableOffset, offsets, toc, minimumCp, maximumCp);
+
+    WriteLeavePathsToOutFile(leaves, range, out, tableOffset, offsets, toc);
     uint32_t currentEnd = OHOS::Hyphenate::FULL_TALBLE * 2; // initial offset (in 16 bites)
     OHOS::Hyphenate::Path::WritePacked(currentEnd, out);
 
     uint32_t mappingsPos = 0;
-    WriteOffestsToOutFile(out, offsets, mappingsPos, minimumCp, maximumCp, currentEnd);
-    if (OHOS::Hyphenate::FormatOutFileHead(out, mappingsPos, minimumCp, maximumCp, toc) != SUCCEED) {
+    WriteOffestsToOutFile(out, offsets, mappingsPos, range, currentEnd);
+    if (OHOS::Hyphenate::FormatOutFileHead(out, mappingsPos, range, toc) != SUCCEED) {
         cout << "DONE: With " << to_string(countPat) << "patterns (8bit)" << endl;
     }
     return SUCCEED;

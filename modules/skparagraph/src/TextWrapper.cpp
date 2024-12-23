@@ -244,7 +244,6 @@ struct HyphenTableInfo {
         mappings = reinterpret_cast<const ArrayOf16bits*>(address + header->mappings);
         // this is actually beyond the real 32 bit address, but just to have an offset that
         // is clearly out of bounds without recalculating it again
-        const uint16_t maxcount = header->maxCount(mappings);
         return !(header->minCp == header->maxCp && mappings->count == 0);
     }
 };
@@ -301,8 +300,8 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
         auto header = hyphenInfo.header;
         auto code = target[i];
         auto offset = header->codeOffset(code, hyphenInfo.mappings);
-        if (!hyphenSubInfo.initHyphenSubTableInfo(code, offset, hyphenInfo) {
-                    continue;
+        if (!hyphenSubInfo.initHyphenSubTableInfo(code, offset, hyphenInfo)) {
+            continue;
         }
         auto [staticOffset, nextOffset, type] = hyphenSubInfo;
         uint32_t ix = 0;
@@ -793,24 +792,22 @@ struct TextWrapScorer {
         }
     }
 
-    void CalculateHyphenPos(size_t clusterIx, Cluster *&startCluster, Cluster *&endCluster,
-                        ParagraphImpl &parent, bool &prevWasWhitespace)
+    void CalculateHyphenPos(size_t clusterIx, Cluster*& startCluster, Cluster*& endCluster, ParagraphImpl& parent,
+                            bool& prevWasWhitespace)
     {
-        auto &cluster = parent.cluster(clusterIx);
+        auto& cluster = parent.cluster(clusterIx);
         const bool hyphenEnabled = parent.getWordBreakType() == WordBreakType::BREAK_HYPHEN;
         auto locale = parent.paragraphStyle().getTextStyle().getLocale();
         bool isWhitespace = (cluster.isHardBreak() || cluster.isWhitespaceBreak());
         if (hyphenEnabled && !prevWasWhitespace && isWhitespace && endCluster != startCluster) {
             prevWasWhitespace = true;
-            auto *hyphenator = Hyphenator::getInstance().getHyphenatorData(locale.c_str());
-            auto results =
-                findBreakPositions(hyphenator, parent.fText, startCluster->textRange().start,
-                                   endCluster->textRange().end);
+            auto* hyphenator = Hyphenator::getInstance().getHyphenatorData(locale.c_str());
+            auto results = findBreakPositions(hyphenator, parent.fText, startCluster->textRange().start,
+                                              endCluster->textRange().end);
             size_t prevClusterIx = 0;
             for (size_t resultIx = 0; resultIx < results.size(); resultIx++) {
                 if (results[resultIx] & 0x1) {
-                    auto clusterPos =
-                        parent.clusterIndex(startCluster->textRange().start + resultIx);
+                    auto clusterPos = parent.clusterIndex(startCluster->textRange().start + resultIx);
                     if (clusterPos != prevClusterIx) {
                         parent.cluster(clusterPos).enableHyphenBreak();
                         prevClusterIx = clusterPos;
@@ -845,7 +842,7 @@ struct TextWrapScorer {
         size_t currentCount = 0; // in principle currentWidth != 0 should provide same result
         SkScalar cumulativeLen = 0;
         for (size_t ix = 0; ix < parent.clusters().size(); ix++) {
-            auto &cluster = parent.clusters()[ix];
+            auto& cluster = parent.clusters()[ix];
             auto len = cluster.width();
             cumulativeLen += len;
             currentWidth += len;
