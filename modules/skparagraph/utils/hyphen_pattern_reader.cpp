@@ -79,7 +79,7 @@ struct Header {
     {
         if (maps && (code < minCp || code > maxCp)) {
             for (size_t i = maps->count; i != 0;) {
-                i -= 2;
+                i -= HYPHEN_BASE_CODE_SHIFT;
                 if (maps->codes[i] == code) {
                     // cout << "resolved mapping ix: " << static_cast<int>(m->codes[i + 1]) << endl;
                     auto offset = maps->codes[i + 1];
@@ -102,7 +102,7 @@ struct Header {
 
     inline static void ToLower(uint16_t& code)
     {
-        code = tolower(code); // todo, should use tabled value or rather something from icu
+        code = tolower(code);
         cout << "tolower: " << hex << static_cast<int>(code) << endl;
     }
 
@@ -257,7 +257,6 @@ void CodeInfo::ProcessPattern(const std::vector<uint16_t>& target, size_t offset
     size_t i = 0;
     // when we reach pattern node (leaf), we need to increase ix by one because of our
     // own code offset
-    // Todo: don't place markers to two last slots
     for (size_t j = offset - index_; j <= offset && i < count; j++) {
         cout << "    pattern index: " << i << " value: 0x" << hex << static_cast<int>(p->patterns[i]) << endl;
         result[j] = std::max(result[j], (p->patterns[i]));
@@ -435,17 +434,13 @@ void ProcessCodeInfo(OHOS::Hyphenate::CodeInfo& codeInfo, const std::vector<uint
             if (codeInfo.type == OHOS::Hyphenate::PathType::PATTERN) {
                 codeInfo.ProcessPattern(target, i, result);
                 break;
-            } else if (codeInfo.type == OHOS::Hyphenate::PathType::DIRECT) {
-                if (codeInfo.ProcessDirect(target, i)) {
-                    break;
-                }
+            } else if (codeInfo.type == OHOS::Hyphenate::PathType::DIRECT && codeInfo.ProcessDirect(target, i)) {
+                break;
             } else if (codeInfo.type == OHOS::Hyphenate::PathType::LINEAR) {
                 codeInfo.ProcessLinear(target, i, result);
                 break;
-            } else {
-                if (codeInfo.ProcessNextCode(target, i)) {
-                    break;
-                }
+            } else if (codeInfo.ProcessNextCode(target, i)) {
+                break;
             }
         }
     }

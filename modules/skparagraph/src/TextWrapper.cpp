@@ -301,7 +301,7 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
         auto header = hyphenInfo.header;
         auto code = target[i];
         auto offset = header->codeOffset(code, hyphenInfo.mappings);
-        if (!hyphenSubInfo.initHyphenTableInfo(code, offset, hyphenInfo) {
+        if (!hyphenSubInfo.initHyphenSubTableInfo(code, offset, hyphenInfo) {
                     continue;
         }
         auto [staticOffset, nextOffset, type] = hyphenSubInfo;

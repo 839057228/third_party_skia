@@ -116,7 +116,7 @@ struct Path {
     void Print(size_t indent) const
     {
 #ifdef VERBOSE_PATTERNS
-        indent += INDENT_INCREMENT;
+        indent += HYPHEN_INDENT_INCREMENT;
         for (size_t i = 0; i < indent; i++) {
             cout << " ";
         }
@@ -261,7 +261,8 @@ struct Path {
         size_t count = 0;
         if (IsLinear(count)) {
             WritePackedLine(*this, out, type);
-        } else if ((paths.size() < (size_t)(maximumCP - minimumCP) / HYPHEN_BASE_CODE_SHIFT) || haveNoncontiguousChildren) {
+        } else if ((paths.size() < (size_t)(maximumCP - minimumCP) / HYPHEN_BASE_CODE_SHIFT)
+                   || haveNoncontiguousChildren) {
             // Using dense table, i.e. value pairs
             // we need to use this also when the code is larger than ff
             vector<uint16_t> output;
@@ -401,7 +402,6 @@ static int32_t ResolveSectionsFromFile(const char* fileName, map<string, vector<
 
 static string ProcessWord(const string& word)
 {
-    // todo, add begin and end markup
     string result;
     bool addedBreak = false;
     for (const auto code : word) {
@@ -547,7 +547,7 @@ static void BreakLeavesIntoPaths(map<uint16_t, PatternHolder>& leaves, uint16_t&
                 maximumCp = path.second.maximumCP;
                 break;
             }
-            path.second.Print(10);
+            path.second.Print(HYPHEN_DEFAULT_INDENT);
         }
     }
 }
@@ -573,8 +573,7 @@ static uint32_t InitOutFileHead(ofstream& out)
         uint32_t bytes{0};
         out.write(reinterpret_cast<const char*>(&bytes), sizeof(bytes));
     }
-    // todo check this number
-    return FULL_TALBLE * 2;
+    return FULL_TALBLE * 2; // return 2 multiple talble size, check this number
 }
 
 static int32_t FormatOutFileHead(ofstream& out, const uint32_t mappingsPos, const uint32_t minimumCp,
@@ -623,7 +622,6 @@ static void WriteLeavePathsToOutFile(map<uint16_t, PatternHolder>& leaves, ofstr
     }
 
     // write distinc code points array after the direct ones
-    // ToDo: this loop is same as above so add a util function for this instead copy-paste
     for (auto path : bigOnes) {
         uint16_t end{0};
         uint16_t value = path->write(out, tableOffset, &end);
@@ -742,7 +740,6 @@ int main(int argc, char** argv)
     string ofName = argv[1];
     ofName += ".hib";
     ofstream out(ofName, ios::binary);
-    // Todo: think if is possible to prioritize the paths before writing
     uint32_t tableOffset = OHOS::Hyphenate::InitOutFileHead(out);
     vector<OHOS::Hyphenate::PathOffset> offsets;
     uint32_t toc = 0;

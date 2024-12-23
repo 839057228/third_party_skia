@@ -25,7 +25,8 @@ namespace OHOS::Hyphenate {
 #define SUCCEED (0)
 #define FAILED (-1)
 
-constexpr size_t INDENT_INCREMENT = 2;
+constexpr size_t HYPHEN_DEFAULT_INDENT = 10;
+constexpr size_t HYPHEN_INDENT_INCREMENT = 2;
 constexpr size_t HYPHEN_BASE_CODE_SHIFT = 2;
 constexpr size_t ROOT_INDENT = 12;
 constexpr size_t LARGE_PATH_SIZE = 8;
