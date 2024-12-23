@@ -278,6 +278,57 @@ struct HyphenSubTable {
     }
 };
 
+struct HyphenFindBreakParam {
+    const HyphenatorHeader* header{nullptr};
+    HyphenSubTable hyphenSubTable;
+    uint16_t code;
+    uint16_t offset;
+}
+
+void findBreakByType(HyphenFindBreakParam& param,size_t& index,std::vector<uint16_t>& target,std::vector<uint8_t>& result)
+{
+    auto [staticOffset, nextOffset, type] = param.hyphenSubTable;
+    uint32_t ix = 0;
+    // enter cycle, we break when we find something that either matches or conflicts with a code
+    // point
+    while (true) {
+        //   read access type (header) or null (break)
+        //   move (remove mask bits and add static offset)
+        if (type == PathType::PATTERN) {
+            // if we have reached pattern, apply it to result
+            auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
+            processPattern(p, index, ix, target, result);
+            // loop breaks
+            break;
+            // else if we can directly point to next entry
+        } else if (type == PathType::DIRECT) {
+            // resolve new code point
+            if (ix == index) {
+                break;
+            }
+            ix++;
+            param.code = target[index - ix];
+            if (!processDirect(staticOffset, param.header, param.code, param.offset, nextOffset, type)) {
+                break;
+            }
+        } else if (type == PathType::LINEAR) {
+            processLinear((staticOffset + nextOffset), index, ix, target, result);
+            // either way, break
+            break;
+        } else {
+            // resolve new code point
+            if (ix == index) {
+                break;
+            }
+            ix++;
+            auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
+            if (!processOtherType(p, param.header, target[index - ix], param.code, param.offset, nextOffset, type)) {
+                break;
+            }
+        }
+    }
+}
+
 std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& target)
 {
     std::vector<uint8_t> result;
@@ -296,53 +347,15 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
     }
 
     for (size_t i = target.size(); i != 1; --i) {
-        HyphenSubTable hyphenSubInfo;
+        HyphenSubTable hyphenSubTable;
         auto header = hyphenInfo.header;
         auto code = target[i];
         auto offset = header->codeOffset(code, hyphenInfo.mappings);
-        if (!hyphenSubInfo.initHyphenSubTableInfo(code, offset, hyphenInfo)) {
+        if (!hyphenSubTable.initHyphenSubTableInfo(code, offset, hyphenInfo)) {
             continue;
         }
-        auto [staticOffset, nextOffset, type] = hyphenSubInfo;
-        uint32_t ix = 0;
-        // enter cycle, we break when we find something that either matches or conflicts with a code
-        // point
-        while (true) {
-            //   read access type (header) or null (break)
-            //   move (remove mask bits and add static offset)
-            if (type == PathType::PATTERN) {
-                // if we have reached pattern, apply it to result
-                auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
-                processPattern(p, i, ix, target, result);
-                // loop breaks
-                break;
-                // else if we can directly point to next entry
-            } else if (type == PathType::DIRECT) {
-                // resolve new code point
-                if (ix == i) {
-                    break;
-                }
-                ix++;
-                code = target[i - ix];
-                if (!processDirect(staticOffset, header, code, offset, nextOffset, type)) {
-                    break;
-                }
-            } else if (type == PathType::LINEAR) {
-                processLinear((staticOffset + nextOffset), i, ix, target, result);
-                // either way, break
-                break;
-            } else {
-                // resolve new code point
-                if (ix == i) {
-                    break;
-                }
-                ix++;
-                auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
-                if (!processOtherType(p, header, target[i - ix], code, offset, nextOffset, type)) {
-                    break;
-                }
-            }
-        }
+        HyphenFindBreakParam param{header, hyphenSubTable, code, offset};
+        findBreakByType(param, i, target, result);
     }
     result.erase(result.cbegin());
     result.pop_back();
@@ -452,7 +465,6 @@ bool TextWrapper::lookAheadByHyphen(Cluster* endOfClusters, SkScalar widthBefore
                                 fClusters.metrics().getForceStrut());
         fWords.extend(fClusters);
         fBrokeLineWithHyphen = true;
-        // TODO: Should we mind tabulation !!
         return false;
     }
     // else let the existing implementation do its best efforts
