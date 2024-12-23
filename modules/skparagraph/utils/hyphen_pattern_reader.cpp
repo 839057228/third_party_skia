@@ -83,7 +83,7 @@ struct Header {
                 if (maps->codes[i] == code) {
                     // cout << "resolved mapping ix: " << static_cast<int>(m->codes[i + 1]) << endl;
                     auto offset = maps->codes[i + 1];
-                    return (maxCp - minCp) * 2 + (offset - maxCp) * 2 + 1;
+                    return (maxCp - minCp) * HYPHEN_BASE_CODE_SHIFT + (offset - maxCp) * HYPHEN_BASE_CODE_SHIFT + 1;
                 }
             }
             return MaxCount(maps);
@@ -91,7 +91,7 @@ struct Header {
         if (maps) {
             // + 1 because previous end is before next start
             // 2x because every second value to beginning addres
-            return (code - minCp) * 2 + 1;
+            return (code - minCp) * HYPHEN_BASE_CODE_SHIFT + 1;
         } else {
             if (code < minCp || code > maxCp) {
                 return maxCp + 1;
@@ -109,7 +109,7 @@ struct Header {
     inline uint16_t MaxCount(const ArrayOf16bits* maps) const
     {
         // need to write this in binary provider !!
-        return (maxCp - minCp) * 2 + maps->count;
+        return (maxCp - minCp) * HYPHEN_BASE_CODE_SHIFT + maps->count;
     }
 };
 
@@ -225,7 +225,7 @@ int32_t CodeInfo::GetCodeInfo(uint16_t code)
         return FAILED;
     }
     // base offset is 16 bit
-    staticOffset_ = reinterpret_cast<uint16_t*>(address_ + 2 * baseOffset);
+    staticOffset_ = reinterpret_cast<uint16_t*>(address_ + HYPHEN_BASE_CODE_SHIFT * baseOffset);
 
     // get a subtable according character
     // once: read as 32bit, the rest of the access will be 16bit (13bit for offsets)
@@ -351,7 +351,7 @@ bool CodeInfo::ProcessNextCode(const std::vector<uint16_t>& target, size_t& offs
 
     //     check pairs, array is sorted (but small)
     bool match = false;
-    for (size_t j = 0; j < count; j += 2) {
+    for (size_t j = 0; j < count; j += HYPHEN_BASE_CODE_SHIFT) {
         cout << "    checking pair: " << j << " value: " << hex << static_cast<int>(p->codes[j]) << " vs "
              << static_cast<int>(target[offset - index_]) << endl;
         if (p->codes[j] == target[offset - index_]) {

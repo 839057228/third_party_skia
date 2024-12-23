@@ -25,15 +25,6 @@ namespace OHOS::Hyphenate {
 // upper limit for direct pointing arrays
 #define MAXIMUM_DIRECT_CODE_POINT 0x7a
 
-constexpr size_t INDENT_INCREMENT = 2;
-constexpr size_t ROOT_INDENT = 12;
-constexpr size_t LARGE_PATH_SIZE = 8;
-constexpr size_t BYTES_PRE_WORD = 4;
-constexpr size_t SHIFT_BITS_14 = 14;
-constexpr size_t SHIFT_BITS_16 = 16;
-constexpr size_t PADDING_SIZE = 4;
-constexpr int32_t BREAK_FLAG = 9;
-constexpr int32_t NO_BREAK_FLAG = 8;
 
 vector<uint16_t> ConvertToUtf16(const string& utf8Str)
 {
@@ -165,8 +156,8 @@ struct Path {
             data.push_back(0);
         }
 
-        for (size_t i = 0; i < data.size() / 2; i++) {
-            uint32_t bytes = data[i * 2] | (data[i * 2 + 1] << SHIFT_BITS_16);
+        for (size_t i = 0; i < data.size() / HYPHEN_BASE_CODE_SHIFT; i++) {
+            uint32_t bytes = data[i * HYPHEN_BASE_CODE_SHIFT] | (data[i * HYPHEN_BASE_CODE_SHIFT + 1] << SHIFT_BITS_16);
             out.write(reinterpret_cast<const char*>(&bytes), sizeof(bytes));
         }
     }
@@ -270,7 +261,7 @@ struct Path {
         size_t count = 0;
         if (IsLinear(count)) {
             WritePackedLine(*this, out, type);
-        } else if ((paths.size() < (size_t)(maximumCP - minimumCP) / 2) || haveNoncontiguousChildren) {
+        } else if ((paths.size() < (size_t)(maximumCP - minimumCP) / HYPHEN_BASE_CODE_SHIFT) || haveNoncontiguousChildren) {
             // Using dense table, i.e. value pairs
             // we need to use this also when the code is larger than ff
             vector<uint16_t> output;
@@ -305,7 +296,7 @@ struct Path {
 
         // return overall offset
         if (((pos >> 1) - offset) > 0x3fff) {
-            cerr << " ### Cannot fit offset " << pos << ":" << (pos / 2 - offset)
+            cerr << " ### Cannot fit offset " << pos << ":" << (pos / HYPHEN_BASE_CODE_SHIFT - offset)
                  << " into 14 bits, need to redesign !!!!" << endl;
             pos = offset;
         }

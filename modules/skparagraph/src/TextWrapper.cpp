@@ -20,6 +20,10 @@ namespace textlayout {
 
 namespace {
 const size_t BREAK_NUM_TWO = 2;
+constexpr size_t HYPHEN_WORD_SHIFT = 4;
+constexpr size_t HYPHEN_BASE_CODE_SHIFT = 2;
+constexpr size_t HYPHEN_SHIFT_BITS_14 = 14;
+constexpr size_t HYPHEN_SHIFT_BITS_30 = 30;
 
 struct LineBreakerWithLittleRounding {
     LineBreakerWithLittleRounding(SkScalar maxWidth, bool applyRoundingHack)
@@ -94,11 +98,11 @@ struct HyphenatorHeader {
         // need still reconsider what we want to do with a nodes in the middle of graph
         if (maps && (code < minCp || code > maxCp)) {
             // we could assert that count is even
-            for (size_t ii = maps->count; ii != 0;) {
-                ii -= 2;
-                if (maps->codes[ii] == code) {
-                    auto offset = maps->codes[ii + 1];
-                    return (maxCp - minCp) * 2 + (offset - maxCp) * 2 + 1;
+            for (size_t i = maps->count; i != 0;) {
+                i -= HYPHEN_BASE_CODE_SHIFT;
+                if (maps->codes[i] == code) {
+                    auto offset = maps->codes[i + 1];
+                    return (maxCp - minCp) * HYPHEN_BASE_CODE_SHIFT + (offset - maxCp) * HYPHEN_BASE_CODE_SHIFT + 1;
                 }
             }
             return maxCount(maps);
@@ -106,7 +110,7 @@ struct HyphenatorHeader {
         if (maps) {
             // + 1 because previous end is before next start
             // 2x because every second value to beginning addres
-            return (code - minCp) * 2 + 1;
+            return (code - minCp) * HYPHEN_BASE_CODE_SHIFT + 1;
         } else {
             if (code < minCp || code > maxCp) {
                 return maxCp + 1;
@@ -122,7 +126,7 @@ struct HyphenatorHeader {
     inline uint16_t maxCount(const ArrayOf16bits* maps) const
     {
         // need to write this in binary provider !!
-        return (maxCp - minCp) * 2 + maps->count;
+        return (maxCp - minCp) * HYPHEN_BASE_CODE_SHIFT + maps->count;
     }
 };
 
@@ -201,7 +205,7 @@ bool processDirect(uint16_t* data, const HyphenatorHeader* header, uint16_t subW
     }
     auto nextValue = *(data + nextOffset + offset);
     nextOffset = nextValue & 0x3fff;
-    type = (PathType)(nextValue >> 14);
+    type = (PathType)(nextValue >> HYPHEN_SHIFT_BITS_14);
     return true;
 }
 
@@ -210,7 +214,7 @@ bool processOtherType(const ArrayOf16bits* data, const HyphenatorHeader* header,
 {
     uint16_t count = data->count;
     bool match = false;
-    for (size_t jj = 0; jj < count; jj += 2) {
+    for (size_t jj = 0; jj < count; jj += HYPHEN_BASE_CODE_SHIFT) {
         if (data->codes[jj] == subWord) {
             code = subWord;
             offset = header->codeOffset(subWord);
@@ -218,7 +222,7 @@ bool processOtherType(const ArrayOf16bits* data, const HyphenatorHeader* header,
                 break;
             }
             nextOffset = data->codes[jj + 1] & 0x3fff;
-            type = (PathType)(data->codes[jj + 1] >> 14);
+            type = (PathType)(data->codes[jj + 1] >> HYPHEN_SHIFT_BITS_14);
             match = true;
             break;
         } else if (data->codes[jj] > subWord) {
@@ -265,12 +269,12 @@ struct HyphenSubTable {
         }
         // base offset is 16 bit
         auto address = reinterpret_cast<const uint8_t*>(header);
-        this->staticOffset = (uint16_t*)(address + 2 * baseOffset);
+        this->staticOffset = (uint16_t*)(address + HYPHEN_BASE_CODE_SHIFT * baseOffset);
 
         // get a subtable according character
         // once: read as 32bit, the rest of the access will be 16bit (13bit for offsets)
         this->nextOffset = (initialValue & 0x3fffffff);
-        this->type = (PathType)(initialValue >> 30);
+        this->type = (PathType)(initialValue >> HYPHEN_SHIFT_BITS_30);
         return true;
     }
 };
@@ -352,7 +356,7 @@ std::vector<uint8_t> findBreakPositions(const uint8_t *hyphenatorData, const SkS
     const auto lastword = std::string(text.c_str() + startPos, text.c_str() + endPos);
     std::vector<uint8_t> result;
     // resolve potential break positions
-    if (hyphenatorData && startPos + 4 < endPos) {
+    if (hyphenatorData && startPos + HYPHEN_WORD_SHIFT < endPos) {
         // need to have at least 4 characters for hyphenator to process
         // This a tricky bit, hyphenator expetcs an array of utf16, we have utf8 in fText and
         // unicode in fUnicodeText Best match currently is obtained running a conversion from utf8

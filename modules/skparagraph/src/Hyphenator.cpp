@@ -11,8 +11,7 @@
 namespace skia {
 namespace textlayout {
 
-    struct HpbNamePair
-    {
+    struct HpbNamePair {
         const std::string filename;
         const std::string locale;
     };
