@@ -13,6 +13,12 @@
 
 namespace skia {
 namespace textlayout {
+    struct HyphenatorData {
+        const uint8_t* address{nullptr};
+        FILE* filePointer{nullptr};
+        size_t length{0};
+    };
+
     class Hyphenator {
     public:
         static Hyphenator& getInstance()
@@ -20,7 +26,7 @@ namespace textlayout {
             static Hyphenator instance;
             return instance;
         }
-        const uint8_t* getHyphenatorData(const std::string& locale);
+        HyphenatorData getHyphenatorData(const std::string& locale);
 
     private:
         Hyphenator() = default;

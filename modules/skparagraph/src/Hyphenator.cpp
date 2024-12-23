@@ -99,7 +99,7 @@ namespace textlayout {
         return HPB_FILE_NAMES[0].filename;
     }
 
-    const uint8_t* Hyphenator::getHyphenatorData(const std::string& locale)
+    HyphenatorData Hyphenator::getHyphenatorData(const std::string& locale)
     {
         std::shared_lock<std::shared_mutex> readLock(mutex_);
         if (auto search = hyphMap.find(locale); search != hyphMap.end()) {
