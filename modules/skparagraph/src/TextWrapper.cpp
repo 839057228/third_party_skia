@@ -781,7 +781,19 @@ constexpr int64_t PARAM_10000 = 10000;
 // mkay, this makes an assumption that we do the scoring runs in a single thread and holds the variables during
 // recursion
 struct TextWrapScorer {
-    void CalcuHyphenPos(size_t clusterIx, Cluster *&startCluster, Cluster *&endCluster,
+    void CalculateCumulativeLen(ParagraphImpl& parent, bool& prevWasWhitespace)
+    {
+        auto startCluster = &parent.cluster(0);
+        auto endCluster = &parent.cluster(0);
+        for (size_t clusterIx = 0; clusterIx < parent.clusters().size(); clusterIx++) {
+            auto& cluster = parent.cluster(clusterIx);
+            auto len = cluster.width();
+            cumulativeLen_ += len;
+            CalculateHyphenPos(clusterIx, startCluster, endCluster, parent, prevWasWhitespace);
+        }
+    }
+
+    void CalculateHyphenPos(size_t clusterIx, Cluster *&startCluster, Cluster *&endCluster,
                         ParagraphImpl &parent, bool &prevWasWhitespace)
     {
         auto &cluster = parent.cluster(clusterIx);
@@ -818,15 +830,8 @@ struct TextWrapScorer {
         : maxWidth_(maxWidth), currentTarget_(maxWidth), maxLines_(maxLines), parent_(parent)
     {
         bool prevWasWhitespace = false;
-        auto startCluster = &parent.cluster(0);
-        auto endCluster = &parent.cluster(0);
 
-        for (size_t clusterIx = 0; clusterIx < parent.clusters().size(); clusterIx++) {
-            auto &cluster = parent.cluster(clusterIx);
-            auto len = cluster.width();
-            cumulativeLen_ += len;
-            CalcuHyphenPos(clusterIx, startCluster, endCluster, parent, prevWasWhitespace);
-        }
+        CalculateCumulativeLen(parent, prevWasWhitespace);
 
         if (parent_.getLineBreakStrategy() == LineBreakStrategy::BALANCED) {
             // calculate target width before breaks
@@ -837,7 +842,7 @@ struct TextWrapScorer {
         // we trust that clusters are sorted on parent
         prevWasWhitespace = false;
         SkScalar currentWidth = 0;
-        SkScalar currentCount = 0; // in principle currentWidth != 0 should provide same result
+        size_t currentCount = 0; // in principle currentWidth != 0 should provide same result
         SkScalar cumulativeLen = 0;
         for (size_t ix = 0; ix < parent.clusters().size(); ix++) {
             auto &cluster = parent.clusters()[ix];
@@ -847,8 +852,7 @@ struct TextWrapScorer {
             currentCount++;
 
             if (cluster.isWhitespaceBreak()) {
-                breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_WHITE_SPACE,
-                                     prevWasWhitespace);
+                breaks_.emplace_back(cumulativeLen, Break::BreakType::BREAKTYPE_WHITE_SPACE, prevWasWhitespace);
                 prevWasWhitespace = true;
                 currentWidth = 0;
                 currentCount = 0;
@@ -859,8 +863,7 @@ struct TextWrapScorer {
                     currentWidth = 0;
                     currentCount = 0;
                 } else if (cluster.isHyphenBreak()) {
-                    breaks_.emplace_back(cumulativeLen + cluster.height(),
-                                         Break::BreakType::BREAKTYPE_HYPHEN, false);
+                    breaks_.emplace_back(cumulativeLen + cluster.height(), Break::BreakType::BREAKTYPE_HYPHEN, false);
                     breaks_.back().reservedSpace = cluster.height();
                     currentWidth = 0;
                     currentCount = 0;
