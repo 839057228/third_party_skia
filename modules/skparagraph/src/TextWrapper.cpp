@@ -283,7 +283,7 @@ struct HyphenFindBreakParam {
     HyphenSubTable hyphenSubTable;
     uint16_t code;
     uint16_t offset;
-}
+};
 
 void findBreakByType(HyphenFindBreakParam& param,size_t& index,std::vector<uint16_t>& target,std::vector<uint8_t>& result)
 {
@@ -345,18 +345,21 @@ std::vector<uint8_t> findBreaks(const uint8_t* address, std::vector<uint16_t>& t
     if (!hyphenInfo.initHyphenTableInfo(address)) {
         return result;
     }
-
-    for (size_t i = target.size(); i != 1; --i) {
-        HyphenSubTable hyphenSubTable;
-        auto header = hyphenInfo.header;
-        auto code = target[i];
-        auto offset = header->codeOffset(code, hyphenInfo.mappings);
-        if (!hyphenSubTable.initHyphenSubTableInfo(code, offset, hyphenInfo)) {
-            continue;
+    
+    if (target.size() > 0) {
+        for (size_t i = target.size() - 1; i >= 1; --i) {
+            HyphenSubTable hyphenSubTable;
+            auto header = hyphenInfo.header;
+            auto code = target[i];
+            auto offset = header->codeOffset(code, hyphenInfo.mappings);
+            if (!hyphenSubTable.initHyphenSubTableInfo(code, offset, hyphenInfo)) {
+                continue;
+            }
+            HyphenFindBreakParam param{header, hyphenSubTable, code, offset};
+            findBreakByType(param, i, target, result);
         }
-        HyphenFindBreakParam param{header, hyphenSubTable, code, offset};
-        findBreakByType(param, i, target, result);
     }
+
     result.erase(result.cbegin());
     result.pop_back();
     return result;
@@ -1293,7 +1296,7 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
             fEndLine.restoreBreak();
             widthWithSpaces = fEndLine.widthWithGhostSpaces();
         } else if (fBrokeLineWithHyphen) {
-            fEndLine.shiftWidth(fEndLine.endCluster()->height());
+            fEndLine.shiftWidth(fEndLine.endCluster()->width());
         }
 
         // If the line is empty with the hard line break, let's take the paragraph font (flutter???)
