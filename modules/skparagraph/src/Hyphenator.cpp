@@ -48,7 +48,7 @@ namespace textlayout {
 
     void ReadBinaryFile(const std::string filePath, std::vector<uint8_t>& buffer)
     {
-        sdt::ifstream file(filePath, std::ifstream::binary);
+        std::ifstream file(filePath, std::ifstream::binary);
         if (!file) {
             TEXT_LOGE("Hyphen,create stream fail:%{public}s", filePath.c_str());
             file.close();
