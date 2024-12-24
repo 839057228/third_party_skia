@@ -236,15 +236,15 @@ struct HyphenTableInfo {
     const HyphenatorHeader* header{nullptr};
     const uint32_t* maindict{nullptr};
     const ArrayOf16bits* mappings{nullptr};
-    bool initHyphenTableInfo(HyphenatorData hyphenatorData)
+    bool initHyphenTableInfo(const std::vector<uint8_t>& hyphenatorData)
     {
-        if (hyphenatorData.length < sizeof(HyphenatorHeader)) {
+        if (hyphenatorData.size() < sizeof(HyphenatorHeader)) {
             return false;
         }
-        header = reinterpret_cast<const HyphenatorHeader*>(hyphenatorData.address);
+        header = reinterpret_cast<const HyphenatorHeader*>(hyphenatorData.data());
         // get master table, it always is in direct mode
-        maindict = (uint32_t*)(hyphenatorData.address + header->toc);
-        mappings = reinterpret_cast<const ArrayOf16bits*>(hyphenatorData.address + header->mappings);
+        maindict = (uint32_t*)(hyphenatorData.data() + header->toc);
+        mappings = reinterpret_cast<const ArrayOf16bits*>(hyphenatorData.data() + header->mappings);
         // this is actually beyond the real 32 bit address, but just to have an offset that
         // is clearly out of bounds without recalculating it again
         return !(header->minCp == header->maxCp && mappings->count == 0);
@@ -333,12 +333,12 @@ void findBreakByType(HyphenFindBreakParam& param, size_t& index, std::vector<uin
     }
 }
 
-std::vector<uint8_t> findBreaks(HyphenatorData hyphenatorData, std::vector<uint16_t>& target)
+std::vector<uint8_t> findBreaks(const std::vector<uint8_t>& hyphenatorData, std::vector<uint16_t>& target)
 {
     std::vector<uint8_t> result;
     result.resize(target.size());
 
-    if (!hyphenatorData.address) {
+    if (hyphenatorData.empty()) {
         return result;
     }
 
@@ -369,13 +369,13 @@ std::vector<uint8_t> findBreaks(HyphenatorData hyphenatorData, std::vector<uint1
     return result;
 }
 
-std::vector<uint8_t> findBreakPositions(HyphenatorData hyphenatorData, const SkString &text,
+std::vector<uint8_t> FindBreakPositions(const std::vector<uint8_t>& hyphenatorData, const SkString &text,
                                         size_t startPos, size_t endPos)
 {
     const auto lastword = std::string(text.c_str() + startPos, text.c_str() + endPos);
     std::vector<uint8_t> result;
     // resolve potential break positions
-    if (hyphenatorData.address && startPos + HYPHEN_WORD_SHIFT < endPos) {
+    if (!hyphenatorData.empty() && startPos + HYPHEN_WORD_SHIFT < endPos) {
         // need to have at least 4 characters for hyphenator to process
         // This a tricky bit, hyphenator expetcs an array of utf16, we have utf8 in fText and
         // unicode in fUnicodeText Best match currently is obtained running a conversion from utf8
@@ -433,8 +433,8 @@ size_t TextWrapper::tryBreakWord(Cluster *startCluster, Cluster *endOfClusters,
     }
 
     auto locale = owner->paragraphStyle().getTextStyle().getLocale();
-    auto hyphenatorData = Hyphenator::getInstance().getHyphenatorData(locale.c_str());
-    auto result = findBreakPositions(hyphenatorData, owner->fText, startPos, endPos);
+    auto hyphenatorData = Hyphenator::GetInstance().GetHyphenatorData(locale.c_str());
+    auto result = FindBreakPositions(hyphenatorData, owner->fText, startPos, endPos);
 
     endPos = startPos;
     size_t ix = 0;
@@ -892,10 +892,10 @@ struct TextWrapScorer {
         bool isWhitespace = (cluster.isHardBreak() || cluster.isWhitespaceBreak());
         if (hyphenEnabled && !prevWasWhitespace && isWhitespace && endCluster != startCluster) {
             prevWasWhitespace = true;
-            auto hyphenatorData = Hyphenator::getInstance().getHyphenatorData(locale.c_str());
-            auto results = findBreakPositions(hyphenatorData, parent.fText, startCluster->textRange().start,
+            auto hyphenatorData = Hyphenator::GetInstance().GetHyphenatorData(locale.c_str());
+            auto results = FindBreakPositions(hyphenatorData, parent.fText, startCluster->textRange().start,
                                               endCluster->textRange().end);
-            checkHyphenBreak(results, parent, startCluster);
+            CheckHyphenBreak(results, parent, startCluster);
             if (clusterIx + 1 < parent.clusters().size()) {
                 startCluster = &cluster + 1;
             }
@@ -905,7 +905,7 @@ struct TextWrapScorer {
         }
     }
 
-    void checkHyphenBreak(std::vector<uint8_t> results, ParagraphImpl& parent, Cluster*& startCluster)
+    void CheckHyphenBreak(std::vector<uint8_t> results, ParagraphImpl& parent, Cluster*& startCluster)
     {
         size_t prevClusterIx = 0;
         for (size_t resultIx = 0; resultIx < results.size(); resultIx++) {

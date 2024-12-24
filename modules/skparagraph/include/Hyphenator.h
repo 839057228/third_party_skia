@@ -6,27 +6,23 @@
 #define THIRD_PARTY_SKIA_HYPHENATOR_H
 
 #ifdef OHOS_SUPPORT
+#include <cstring>
 #include <memory>
 #include <shared_mutex>
-#include <cstring>
 #include <unordered_map>
+#include <vector>
 
 namespace skia {
 namespace textlayout {
-    struct HyphenatorData {
-        const uint8_t* address{nullptr};
-        FILE* filePointer{nullptr};
-        size_t length{0};
-    };
 
     class Hyphenator {
     public:
-        static Hyphenator& getInstance()
+        static Hyphenator& GetInstance()
         {
             static Hyphenator instance;
             return instance;
         }
-        HyphenatorData getHyphenatorData(const std::string& locale);
+        const std::vector<uint8_t>& GetHyphenatorData(const std::string& locale);
 
     private:
         Hyphenator() = default;
@@ -35,7 +31,7 @@ namespace textlayout {
         Hyphenator& operator=(const Hyphenator&) = delete;
 
         mutable std::shared_mutex mutex_;
-        std::unordered_map<std::string, HyphenatorData> hyphMap;
+        std::unordered_map<std::string, std::vector<uint8_t>> hyphMap;
     };
 
 } // namespace textlayout
