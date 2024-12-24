@@ -809,9 +809,7 @@ struct TextWrapScorer {
     TextWrapScorer(SkScalar maxWidth, ParagraphImpl& parent, size_t maxLines)
         : maxWidth_(maxWidth), currentTarget_(maxWidth), maxLines_(maxLines), parent_(parent)
     {
-        bool prevWasWhitespace = false;
-
-        CalculateCumulativeLen(parent, prevWasWhitespace);
+        CalculateCumulativeLen(parent);
 
         if (parent_.getLineBreakStrategy() == LineBreakStrategy::BALANCED) {
             // calculate target width before breaks
@@ -819,8 +817,13 @@ struct TextWrapScorer {
             currentTarget_ = cumulativeLen_ / targetLines;
         }
 
+        GenerateBreaks(parent);
+    }
+
+    void GenerateBreaks(ParagraphImpl& parent)
+    {
         // we trust that clusters are sorted on parent
-        prevWasWhitespace = false;
+        bool prevWasWhitespace = false;
         SkScalar currentWidth = 0;
         size_t currentCount = 0; // in principle currentWidth != 0 should provide same result
         SkScalar cumulativeLen = 0;
@@ -868,7 +871,7 @@ struct TextWrapScorer {
         }
     }
 
-    void CalculateCumulativeLen(ParagraphImpl& parent, bool& prevWasWhitespace)
+    void CalculateCumulativeLen(ParagraphImpl& parent)
     {
         auto startCluster = &parent.cluster(0);
         auto endCluster = &parent.cluster(0);
@@ -876,13 +879,13 @@ struct TextWrapScorer {
             auto& cluster = parent.cluster(clusterIx);
             auto len = cluster.width();
             cumulativeLen_ += len;
-            CalculateHyphenPos(clusterIx, startCluster, endCluster, parent, prevWasWhitespace);
+            CalculateHyphenPos(clusterIx, startCluster, endCluster, parent);
         }
     }
 
-    void CalculateHyphenPos(size_t clusterIx, Cluster*& startCluster, Cluster*& endCluster, ParagraphImpl& parent,
-                            bool& prevWasWhitespace)
+    void CalculateHyphenPos(size_t clusterIx, Cluster*& startCluster, Cluster*& endCluster, ParagraphImpl& parent)
     {
+        bool prevWasWhitespace = false;
         auto& cluster = parent.cluster(clusterIx);
         const bool hyphenEnabled = parent.getWordBreakType() == WordBreakType::BREAK_HYPHEN;
         auto locale = parent.paragraphStyle().getTextStyle().getLocale();
