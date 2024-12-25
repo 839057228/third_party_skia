@@ -557,6 +557,7 @@ optional("fontmgr_symbol_load") {
   }
 
   deps += [
+    ":ohos_font_file_map.json",
     ":ohos_fontconfig.json",
     ":ohos_fontconfig_old.json",
   ]
@@ -807,6 +808,12 @@ if (use_oh_skia && !is_arkui_x) {
     subsystem_name = "thirdparty"
   }
 
+  ohos_prebuilt_etc("ohos_font_file_map.json") {
+    source = "//third_party/skia/src/ports/skia_ohos/config/font_file_map.json"
+    part_name = "skia"
+    subsystem_name = "thirdparty"
+  }
+
   optional("fontmgr_ohos") {
     enabled = skia_enable_fontmgr_ohos
 
@@ -846,6 +853,7 @@ if (use_oh_skia && !is_arkui_x) {
     }
 
     deps += [
+      ":ohos_font_file_map.json",
       ":ohos_fontconfig.json",
       ":ohos_fontconfig_old.json",
     ]
