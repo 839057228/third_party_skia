@@ -25,6 +25,9 @@
         "adapted_system_type": [ "standard" ],
         "rom": "",
         "ram": "",
+        "hisysevent_config": [
+            "//third_party/skia/hisysevent.yaml"
+        ],
         "deps": {
             "components": [
                 "hilog",
@@ -34,7 +37,8 @@
                 "zlib",
                 "jsoncpp",
                 "egl",
-                "opengles"
+                "opengles",
+                "hisysevent"
             ],
             "third_party": [
                 "vulkan-headers"
