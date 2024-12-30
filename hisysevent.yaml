@@ -1,0 +1,57 @@
+# Copyright (c) 2024 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+domain: GRAPHIC
+
+RS_NODE_BLUR:
+  __BASE: {type: FAULT, level: CRITICAL, desc: RS NODE BLUR, preserve: true}
+  PID: {type: INT32, desc: pid}
+  NODE_NAME: {type: STRING, desc: node name}
+  BUNDLE_NAME: {type: STRING, desc: bundlename}
+  BLUR_TIME: {type: INT64, desc: BLUR TIME}
+  FILTER_TYPE: {type: UINT16, desc: FILTER TYPE}
+  BLUR_RADIUS: {type: FLOAT, desc: BLUR RADIUS}
+  BLUR_WIDTH: {type: INT32, desc: BLUR WIDTH}
+  BLUR_HEIGHT: {type: INT32, desc: BLUR HEIGHT}
+  BLUR_STATUS: {type: STRING, desc: BLUR STATUS}
+
+RS_STATS_BLUR:
+  __BASE: {type: STATISTIC, level: CRITICAL, desc: RS STATS BLUR, preserve: true}
+  NODE_NAME: {type: STRING, desc: node name}
+  BUNDLE_NAME: {type: STRING, desc: BUNDLE NAME}
+  BLUR_TIME: {type: UINT16, arrsize: 4, desc: BLUR TIME STATS}
+  BLUR_STATUS: {type: STRING, desc: BLUR STATUS}
+
+RS_STATS_CAHCHE:
+  __BASE: {type: STATISTIC, level: CRITICAL, desc: blur cache clear reason, preserve: true}
+  BUNDLE_NAME: {type: STRING, desc: bundlename}
+  NODE_NAME: {type: STRING, desc: node name}
+  CACHE_REASON: {type: INT16, desc: clear cahche reason}
+
+ RS_NODE_TEXTURE:
+  __BASE: {type: FAULT, level: CRITICAL, desc: RS NODE TEXTURE, preserve: true}
+  PID: {type: INT32, desc: pid}
+  NODE_NAME: {type: STRING, desc: node name}
+  BUNDLE_NAME: {type: STRING, desc: bundlename}
+  TEXTURE_TIME: {type: INT64, desc: texture time}
+  FMAX_BYTES: {type: INT32, desc: max skia cache}
+  FBUDGETED_BYTES: {type: INT32, desc: current skia cache}
+  CLEAR_CACHE: {type: BOOL, desc: clear cache lasttime}
+  TEXTURE_STATUS: {type: STRING, desc: TEXTURE STATUS}
+
+RS_STATS_TEXTURE:
+  __BASE: {type: STATISTIC, level: CRITICAL, desc: RS STATS TEXTURE, preserve: true}
+  BUNDLE_NAME: {type: STRING, desc: bundlename}
+  NODE_NAME: {type: STRING, desc: node name}
+  TEXTURE_TIME: {type: UINT16, arrsize: 4, desc: texture time stats}
+  TEXTURE_STATUS: {type: STRING, desc: TEXTURE STATUS}

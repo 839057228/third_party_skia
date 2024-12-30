@@ -332,6 +332,10 @@ public:
     const GrCaps* caps() const { return fCaps.get(); }
     bool overBudget() const { return fCache->overBudget(); }
 
+    size_t getMaxResourceBytes() const { return fCache->getMaxResourceBytes(); }
+    
+    size_t getBudgetedResourceBytes() const { return fCache->getBudgetedResourceBytes(); }
+
     static SkISize MakeApprox(SkISize);
 
     inline GrResourceProviderPriv priv();
