@@ -23,6 +23,7 @@
 #include "src/gpu/GrTexture.h"
 #include "src/gpu/GrTextureRenderTargetProxy.h"
 #include "src/gpu/SurfaceFillContext.h"
+#include "src/gpu/GrPerfMonitorReporter.h"
 
 #ifdef SK_DEBUG
 #include "include/gpu/GrDirectContext.h"
@@ -148,7 +149,7 @@ sk_sp<GrSurface> GrSurfaceProxy::createSurfaceImpl(GrResourceProvider* resourceP
     SkASSERT(mipMapped == GrMipmapped::kNo || fFit == SkBackingFit::kExact);
     SkASSERT(!this->isLazy());
     SkASSERT(!fTarget);
-
+    int64_t currentTime = GrPerfMonitorReporter::getCurrentTime();
     sk_sp<GrSurface> surface;
     if (SkBackingFit::kApprox == fFit) {
         surface = resourceProvider->createApproxTexture(fDimensions,
@@ -173,6 +174,11 @@ sk_sp<GrSurface> GrSurfaceProxy::createSurfaceImpl(GrResourceProvider* resourceP
 
     if (fGrProxyTag.isGrTagValid()) {
         surface->setResourceTag(fGrProxyTag);
+        int64_t allocTime = GrPerfMonitorReporter::getCurrentTime() - currentTime;
+        GrPerfMonitorReporter::GetInstance().updateTextureNode(fGrProxyTag.fName, allocTime);
+        GrPerfMonitorReporter::GetInstance().reportTexturePerfEvent(fGrProxyTag.fName,
+            fGrProxyTag.fPid, static_cast<int32_t>(resourceProvider->getMaxResourceBytes()),
+            static_cast<int32_t>(resourceProvider->getBudgetedResourceBytes()), allocTime);
     }
     return surface;
 }
