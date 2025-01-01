@@ -506,7 +506,7 @@ void TextLine::ensureTextBlobCachePopulated() {
 }
 
 void TextLine::format(TextAlign align, SkScalar maxWidth, EllipsisModal ellipsisModal) {
-    SkScalar delta = maxWidth - this->widthWithEllipsisSpaces();
+    SkScalar delta = maxWidth - this->width();
     if (delta <= 0) {
         return;
     }
