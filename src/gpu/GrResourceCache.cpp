@@ -1202,7 +1202,7 @@ void GrResourceCache::purgeAsNeeded(const std::function<bool(void)>& nextFrameHa
     fInvalidUniqueKeyInbox.poll(&invalidKeyMsgs);
     if (invalidKeyMsgs.count()) {
         SkASSERT(fProxyProvider);
-
+        HITRACE_OHOS_NAME_FMT_ALWAYS("%s Stage_1 invalidKeyMsgs count[%d]", __func__, invalidKeyMsgs.count());
         for (int i = 0; i < invalidKeyMsgs.count(); ++i) {
             if (invalidKeyMsgs[i].inThreadSafeCache()) {
                 fThreadSafeCache->remove(invalidKeyMsgs[i].key());
@@ -1219,16 +1219,19 @@ void GrResourceCache::purgeAsNeeded(const std::function<bool(void)>& nextFrameHa
     this->processFreedGpuResources();
 
     bool stillOverbudget = this->overBudget(nextFrameHasArrived);
-    while (stillOverbudget && fPurgeableQueue.count() && this->allowToPurge(nextFrameHasArrived)) {
-        GrGpuResource* resource = fPurgeableQueue.peek();
-        SkASSERT(resource->resourcePriv().isPurgeable());
-        resource->cacheAccess().release();
-        stillOverbudget = this->overBudget(nextFrameHasArrived);
+    {
+        HITRACE_OHOS_NAME_FMT_ALWAYS("%s Stage_2 fPurgeableQueue count[%d]", __func__, fPurgeableQueue.count());
+        while (stillOverbudget && fPurgeableQueue.count() &&
+               this->allowToPurge(nextFrameHasArrived)) {
+            GrGpuResource* resource = fPurgeableQueue.peek();
+            SkASSERT(resource->resourcePriv().isPurgeable());
+            resource->cacheAccess().release();
+            stillOverbudget = this->overBudget(nextFrameHasArrived);
+        }
     }
-
     if (stillOverbudget) {
         fThreadSafeCache->dropUniqueRefs(this);
-
+        HITRACE_OHOS_NAME_FMT_ALWAYS("%s Stage_3 fPurgeableQueue count[%d]", __func__, fPurgeableQueue.count());
         stillOverbudget = this->overBudget(nextFrameHasArrived);
         while (stillOverbudget && fPurgeableQueue.count() && this->allowToPurge(nextFrameHasArrived)) {
             GrGpuResource* resource = fPurgeableQueue.peek();
@@ -1420,7 +1423,9 @@ void GrResourceCache::purgeUnlockedResourcesByPid(bool scratchResourceOnly, cons
             *scratchResources.append() = resource;
         }
     }
-
+    HITRACE_OHOS_NAME_FMT_ALWAYS(
+            "%s Stage_2 fPurgeableQueue count[%d], exitPidResources count[%d], scratchResources count[%d]",
+            __func__,fPurgeableQueue.count(), exitPidResources.count(), scratchResources.count());
     //Delete the exited pid and scatch resource. This must be done as a separate pass
     //to avoid messing up the sorted order of the queue
     for (int i = 0; i <exitPidResources.count(); i++) {
