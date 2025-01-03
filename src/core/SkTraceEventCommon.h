@@ -231,7 +231,7 @@ public:
             FinishTrace(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL);
         }
     }
-}
+};
 
 // print ohos trace without SKIA_OHOS_DEBUG macro
 #define SKIA_OHOS_TRACE_PRIV(category_group, name) \
