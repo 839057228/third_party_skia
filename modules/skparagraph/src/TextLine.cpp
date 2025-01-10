@@ -996,8 +996,7 @@ void TextLine::createTailEllipsis(SkScalar maxWidth, const SkString& ellipsis, b
     countWord(wordCount, inWord);
 
     bool iterForWord = false;
-
-    for (auto clusterIndex = fGhostClusterRange.end; clusterIndex > fGhostClusterRange.start; --clusterIndex) {
+    for (auto clusterIndex = fClustersExcludingShiftBreak.end; clusterIndex > fClustersExcludingShiftBreak.start; --clusterIndex) {
         auto& cluster = fOwner->cluster(clusterIndex - 1);
         // Shape the ellipsis if the run has changed
         if (lastRun != cluster.runIndex()) {
@@ -1062,9 +1061,7 @@ void TextLine::createTailEllipsis(SkScalar maxWidth, const SkString& ellipsis, b
 
     ellipsisNotFitProcess(EllipsisModal::TAIL);
 }
-#endif
 
-#ifdef OHOS_SUPPORT
 void TextLine::createHeadEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool) {
     if (fAdvance.fX <= maxWidth) {
         return;
@@ -2677,6 +2674,11 @@ SkRect TextLine::generatePaintRegion(SkScalar x, SkScalar y)
     }
 
     return paintRegion;
+}
+
+void TextLine::setClustersExcludingShiftBreakRange(ClusterRange clusterRange)
+{
+    fClustersExcludingShiftBreak = clusterRange;
 }
 #endif
 

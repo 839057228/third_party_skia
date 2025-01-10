@@ -408,6 +408,7 @@ std::tuple<Cluster*, size_t, SkScalar> TextWrapper::trimStartSpaces(Cluster* end
         auto width = fEndLine.width();
         auto cluster = fEndLine.endCluster() + 1;
         while (cluster < fEndLine.breakCluster() && cluster->isWhitespaceBreak())  {
+            // 换行符前面是空格
             width += cluster->width();
             ++cluster;
         }
@@ -419,6 +420,7 @@ std::tuple<Cluster*, size_t, SkScalar> TextWrapper::trimStartSpaces(Cluster* end
     auto width = fEndLine.widthWithGhostSpaces();
     auto cluster = fEndLine.breakCluster() + 1;
     while (cluster < endOfClusters && cluster->isWhitespaceBreak() && !cluster->isTabulation()) {
+        // 换行之后的行首为空格
         width += cluster->width();
         ++cluster;
     }
@@ -427,7 +429,9 @@ std::tuple<Cluster*, size_t, SkScalar> TextWrapper::trimStartSpaces(Cluster* end
         // In case of a soft line break by the whitespace
         // fBreak should point to the beginning of the next line
         // (it only matters when there are trailing spaces)
+        // 空格处换行
         fEndLine.shiftBreak();
+        fShiftBreak = true;
     }
 
     return std::make_tuple(cluster, 0, width);
@@ -996,6 +1000,11 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
             text.end = parent->text().size();
         }
         ClusterRange clusters(fEndLine.startCluster() - start, fEndLine.endCluster() - start + 1);
+        if (fShiftBreak) {
+            fClustersExcludingShiftBreak = ClusterRange(fEndLine.startCluster() - start, fEndLine.endCluster() - start);
+        }else {
+            fClustersExcludingShiftBreak = ClusterRange(fEndLine.startCluster() - start, fEndLine.endCluster() - start + 1);
+        }
         ClusterRange clustersWithGhosts(fEndLine.startCluster() - start, startLine - start);
 
         if (disableFirstAscent && firstLine) {
@@ -1158,6 +1167,17 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
     if (disableLastDescent) {
         parent->lines().back().setDescentStyle(LineMetricStyle::Typographic);
     }
+}
+
+ClusterRange TextWrapper::getClustersExcludingShiftBreakRange()
+{
+    return fClustersExcludingShiftBreak;
+}
+
+void TextWrapper::clearClustersExcludingShiftBreakRange()
+{
+    fShiftBreak = false;
+    fClustersExcludingShiftBreak = ClusterRange(0, 0);
 }
 #else
 // Since we allow cluster clipping when they don't fit

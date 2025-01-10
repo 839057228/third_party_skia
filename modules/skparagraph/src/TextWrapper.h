@@ -201,11 +201,15 @@ public:
     bool exceededMaxLines() const { return fExceededMaxLines; }
 #ifdef OHOS_SUPPORT
     bool brokeLineWithHyphen() const { return fBrokeLineWithHyphen; }
+    ClusterRange getClustersExcludingShiftBreakRange();
+    void clearClustersExcludingShiftBreakRange();
 #endif
 
 private:
 #ifdef OHOS_SUPPORT
     friend TextTabAlign;
+    bool fShiftBreak = false;
+    ClusterRange fClustersExcludingShiftBreak{0, 0};
 #endif
     TextStretch fWords;
     TextStretch fClusters;
