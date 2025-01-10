@@ -33,6 +33,8 @@
 #include <utility>
 
 #ifdef OHOS_SUPPORT
+#include <cstddef>
+#include <numeric>
 #include "log.h"
 #include "modules/skparagraph/src/RunBaseImpl.h"
 #include "modules/skparagraph/src/TextLineBaseImpl.h"
@@ -514,7 +516,12 @@ void TextLine::format(TextAlign align, SkScalar maxWidth, EllipsisModal ellipsis
     // We do nothing for left align
     if (align == TextAlign::kJustify) {
         if (!this->endsWithHardLineBreak()) {
+#ifdef OHOS_SUPPORT
+            this->justifyUpdate(maxWidth);
+            this->fOwner->setLongestLine(maxWidth);
+#else
             this->justify(maxWidth);
+#endif
         } else if (fOwner->paragraphStyle().getTextDirection() == TextDirection::kRtl) {
             // Justify -> Right align
             fShift = delta;
@@ -793,6 +800,303 @@ void TextLine::paintDecorations(ParagraphPainter* painter, SkScalar x, SkScalar 
     decorations.paint(painter, style, context, correctedBaseline);
 }
 
+#ifdef OHOS_SUPPORT
+void TextLine::allocateLevelOneOffsets(ClusterLevelsIndices& clusterLevels,
+                                       SkScalar& allocatedWidth,
+                                       SkScalar ideographicMaxLen)
+{
+    // Level-1 allocation: punctuation
+    // Pre-calculate the punctuation width to obtain the maximum width increment of each punctuation character.
+    SkScalar lastPunctStretch = 0.0f;   // Extrusion width to the left of the previous punctuation.
+    constexpr size_t scaleFactor1 = 6;  // Defines the maximum width of 1 / 6 ideographs.
+    for (auto& index1 : clusterLevels.levelOneIndices) {
+        if (index1.isClusterPunct) {
+            SkScalar curPunctWidth = index1.punctWidths;
+            SkScalar stretchWidth =
+                    std::max(0.0f, (1.0f * ideographicMaxLen - curPunctWidth) / scaleFactor1);
+            index1.LevelOneOffset = stretchWidth + lastPunctStretch;
+            lastPunctStretch = stretchWidth;
+        } else {
+            index1.LevelOneOffset = lastPunctStretch;
+            lastPunctStretch = 0.0f;
+        }
+    }
+    SkScalar maxLevel1Width = std::accumulate(
+            clusterLevels.levelOneIndices.begin(),
+            clusterLevels.levelOneIndices.end(),
+            0.0f,
+            [&](const SkScalar& a, const IndexOneData& b) { return a + b.LevelOneOffset; });
+    if (maxLevel1Width >= allocatedWidth) {
+        std::for_each(clusterLevels.levelOneIndices.begin(),
+                      clusterLevels.levelOneIndices.end(),
+                      [maxLevel1Width, allocatedWidth](IndexOneData& val) {
+                          val.LevelOneOffset = val.LevelOneOffset * allocatedWidth / maxLevel1Width;
+                      });
+        allocatedWidth = 0;
+    } else {
+        allocatedWidth -= maxLevel1Width;
+    }
+}
+void TextLine::allocateLevelTwoOffsets(ClusterLevelsIndices& clusterLevels,
+                                       SkScalar& allocatedWidth,
+                                       SkScalar ideographicMaxLen,
+                                       size_t prevClusterNotSpaceCount)
+{
+    // Level-2 allocation: WhitespaceBreak, between ideographic and non-ideographic characters
+    if (allocatedWidth <= 0) {
+        return;
+    }
+    constexpr size_t scaleFactor2 = 12;  // Defines the maximum width of 1 / 12 ideographs.
+    size_t N2 = prevClusterNotSpaceCount + clusterLevels.levelTwoIndices.size();
+
+    SkScalar maxLevel2Width = N2 * 1.0f * ideographicMaxLen / scaleFactor2;
+    if (maxLevel2Width >= allocatedWidth) {
+        clusterLevels.levelTwoOffset = allocatedWidth / N2;
+        allocatedWidth = 0;
+    } else {
+        clusterLevels.levelTwoOffset = 1.0f * ideographicMaxLen / scaleFactor2;
+        allocatedWidth -= maxLevel2Width;
+    }
+}
+void TextLine::allocateLevelThreeOffsets(ClusterLevelsIndices& clusterLevels,
+                                         SkScalar& allocatedWidth,
+                                         SkScalar ideographicMaxLen)
+{
+    // Level-3 allocation: Between ideographic characters
+    if (allocatedWidth <= 0) {
+        return;
+    }
+    constexpr size_t scaleFactor3 = 6;  // Defines the maximum width of 1 / 6 ideographs.
+
+    SkScalar maxLevel3Width =
+            clusterLevels.levelThreeIndices.size() * 1.0f * ideographicMaxLen / scaleFactor3;
+    if (maxLevel3Width >= allocatedWidth) {
+        clusterLevels.levelThreeOffset = allocatedWidth / clusterLevels.levelThreeIndices.size();
+        allocatedWidth = 0;
+    } else {
+        clusterLevels.levelThreeOffset = 1.0f * ideographicMaxLen / scaleFactor3;
+        allocatedWidth -= maxLevel3Width;
+    }
+}
+void TextLine::allocateRemainingWidth(ClusterLevelsIndices& clusterLevels,
+                                      SkScalar& allocatedWidth,
+                                      size_t prevClusterNotSpaceCount)
+{
+    // Bottom-up allocation: If the upper limit is reached, the remaining width is evenly allocated.
+    if (allocatedWidth <= 0) {
+        return;
+    }
+    const size_t totalPatches = clusterLevels.levelOneIndices.size() +
+                                clusterLevels.levelTwoIndices.size() +
+                                clusterLevels.levelThreeIndices.size();
+    const SkScalar remainingOffset = allocatedWidth / (totalPatches + prevClusterNotSpaceCount);
+    std::for_each(clusterLevels.levelOneIndices.begin(),
+                  clusterLevels.levelOneIndices.end(),
+                  [remainingOffset](IndexOneData& val) { val.LevelOneOffset += remainingOffset; });
+    clusterLevels.levelTwoOffset += remainingOffset;
+    clusterLevels.levelThreeOffset += remainingOffset;
+}
+SkScalar TextLine::usingAutoSpaceWidth(const Cluster* cluster)
+{
+    auto& run = cluster->run();
+    auto start = cluster->startPos();
+    auto end = cluster->endPos();
+    auto correction = 0.0f;
+    if (end > start && !run.fAutoSpacings.empty()) {
+        correction = run.fAutoSpacings[end - 1].fX - run.fAutoSpacings[start].fY;
+    }
+    return cluster->width() + correction;
+}
+TextLine::ShiftLevel TextLine::determineShiftLevelForIdeographic(const Cluster* prevCluster,
+                                                                 IndexTwoData& indexTwoData)
+{
+    if (prevCluster->isIdeographic()) {
+        return ShiftLevel::LevelThree;
+    } else if (prevCluster->isPunctuation()) {
+        return ShiftLevel::LevelOne;
+    } else if (prevCluster->isWhitespaceBreak()) {
+        return ShiftLevel::LevelTwo;
+    } else {
+        indexTwoData.isPrevClusterSpace = false;
+        return ShiftLevel::LevelTwo;
+    }
+}
+TextLine::ShiftLevel TextLine::determineShiftLevelForPunctuation(const Cluster* cluster,
+                                                                 const Cluster* prevCluster,
+                                                                 IndexOneData& indexOneData)
+{
+    // Prevents stretching between ellipsis unicode
+    if (cluster->isEllipsis() && prevCluster->isEllipsis()) {
+        return ShiftLevel::Undefined;
+    }
+    indexOneData.isClusterPunct = true;
+    indexOneData.punctWidths = usingAutoSpaceWidth(cluster);
+    return ShiftLevel::LevelOne;
+}
+
+TextLine::ShiftLevel TextLine::determineShiftLevelForWhitespaceBreak(const Cluster* prevCluster)
+{
+    if (prevCluster->isPunctuation()) {
+        return ShiftLevel::LevelOne;
+    }
+    return ShiftLevel::LevelTwo;
+}
+
+TextLine::ShiftLevel TextLine::determineShiftLevelForOtherCases(const Cluster* prevCluster,
+                                                                IndexTwoData& indexTwoData)
+{
+    if (prevCluster->isIdeographic()) {
+        indexTwoData.isPrevClusterSpace = false;
+        return ShiftLevel::LevelTwo;
+    } else if (prevCluster->isWhitespaceBreak()) {
+        return ShiftLevel::LevelTwo;
+    } else if (prevCluster->isPunctuation()) {
+        return ShiftLevel::LevelOne;
+    }
+    return ShiftLevel::Undefined;
+}
+TextLine::ShiftLevel TextLine::determineShiftLevel(const Cluster* cluster,
+                                                   const Cluster* prevCluster,
+                                                   IndexOneData& indexOneData,
+                                                   IndexTwoData& indexTwoData,
+                                                   SkScalar& ideographicMaxLen)
+{
+    ShiftLevel shiftLevel = ShiftLevel::Undefined;
+    if (cluster->isIdeographic()) {
+        ideographicMaxLen = std::max(ideographicMaxLen, cluster->width());
+        shiftLevel = determineShiftLevelForIdeographic(prevCluster, indexTwoData);
+    } else if (cluster->isPunctuation()) {
+        shiftLevel = determineShiftLevelForPunctuation(cluster, prevCluster, indexOneData);
+    } else if (cluster->isWhitespaceBreak()) {
+        shiftLevel = determineShiftLevelForWhitespaceBreak(prevCluster);
+    } else {
+        shiftLevel = determineShiftLevelForOtherCases(prevCluster, indexTwoData);
+    }
+    return shiftLevel;
+}
+
+SkScalar TextLine::calculateClusterShift(const Cluster* cluster,
+                                         ClusterIndex index,
+                                         const ClusterLevelsIndices& clusterLevels)
+{
+    SkScalar step = 0.0f;
+    auto it =
+            std::find_if(clusterLevels.levelOneIndices.begin(),
+                         clusterLevels.levelOneIndices.end(),
+                         [index](const IndexOneData& data) { return data.clusterIndex == index; });
+    auto it2 =
+            std::find_if(clusterLevels.levelTwoIndices.begin(),
+                         clusterLevels.levelTwoIndices.end(),
+                         [index](const IndexTwoData& data) { return data.clusterIndex == index; });
+    if (it != clusterLevels.levelOneIndices.end()) {
+        size_t idx = std::distance(clusterLevels.levelOneIndices.begin(), it);
+        step = clusterLevels.levelOneIndices[idx].LevelOneOffset;
+    } else if (it2 != clusterLevels.levelTwoIndices.end()) {
+        // Because both sides of the WhitespaceBreak are equally widened, the
+        // ideographic and non-ideographic characters are only widened once.
+        // So the front is not WhitespaceBreak, and the count increases by 1.
+        step = it2->isPrevClusterSpace ? clusterLevels.levelTwoOffset
+                                       : clusterLevels.levelTwoOffset * (1 + 1);
+    } else if (std::find(clusterLevels.levelThreeIndices.begin(),
+                         clusterLevels.levelThreeIndices.end(),
+                         index) != clusterLevels.levelThreeIndices.end()) {
+        step = clusterLevels.levelThreeOffset;
+    }
+    return step;
+}
+void TextLine::justifyUpdate(SkScalar maxWidth)
+{
+    SkScalar textLen = 0;
+    SkScalar ideographicMaxLen = 0.0f;
+    ClusterLevelsIndices clusterLevels;
+    size_t prevClusterNotSpaceCount = 0;
+    const Cluster* prevCluster = nullptr;
+    bool isFirstCluster = true;
+    // Calculate text length and define three types of labels to trace cluster stretch level.
+    this->iterateThroughClustersInGlyphsOrder(
+            false, false, [&](const Cluster* cluster, ClusterIndex index, bool ghost) {
+                if (isFirstCluster) {
+                    isFirstCluster = false;
+                    prevCluster = cluster;
+                    textLen += usingAutoSpaceWidth(cluster);
+                    ideographicMaxLen = (cluster->isIdeographic())
+                                                ? std::max(ideographicMaxLen, cluster->width())
+                                                : ideographicMaxLen;
+                    return true;
+                }
+                IndexOneData indexOneData;
+                IndexTwoData indexTwoData;
+                ShiftLevel shiftLevel = determineShiftLevel(
+                        cluster, prevCluster, indexOneData, indexTwoData, ideographicMaxLen);
+
+                switch (shiftLevel) {
+                    case ShiftLevel::LevelOne:
+                        indexOneData.clusterIndex = index;
+                        clusterLevels.levelOneIndices.push_back(indexOneData);
+                        break;
+                    case ShiftLevel::LevelTwo:
+                        // Because both sides of the WhitespaceBreak are equally widened, the
+                        // ideographic and non-ideographic characters are only widened once.
+                        // So the front is not WhitespaceBreak, and the count increases by 1.
+                        prevClusterNotSpaceCount += indexTwoData.isPrevClusterSpace ? 0 : 1;
+                        indexTwoData.clusterIndex = index;
+                        clusterLevels.levelTwoIndices.push_back(indexTwoData);
+                        break;
+                    case ShiftLevel::LevelThree:
+                        clusterLevels.levelThreeIndices.push_back(index);
+                        break;
+                    default:
+                        break;
+                }
+                textLen += usingAutoSpaceWidth(cluster);
+                prevCluster = cluster;
+                return true;
+            });
+    const size_t totalPatches = clusterLevels.levelOneIndices.size() +
+                                clusterLevels.levelTwoIndices.size() +
+                                clusterLevels.levelThreeIndices.size();
+    if (totalPatches == 0) {
+        if (fOwner->paragraphStyle().getTextDirection() == TextDirection::kRtl) {
+            // Justify -> Right align
+            fShift = maxWidth - textLen;
+        }
+        return;
+    }
+    SkScalar allocatedWidth = maxWidth - textLen;
+    // Allocate offsets for each level
+    this->allocateLevelOneOffsets(clusterLevels, allocatedWidth, ideographicMaxLen);
+    this->allocateLevelTwoOffsets(clusterLevels,
+                                  allocatedWidth,
+                                  ideographicMaxLen,
+                                  prevClusterNotSpaceCount);
+    this->allocateLevelThreeOffsets(clusterLevels, allocatedWidth, ideographicMaxLen);
+    this->allocateRemainingWidth(clusterLevels, allocatedWidth, prevClusterNotSpaceCount);
+    // Deal with the ghost spaces
+    auto ghostShift = maxWidth - this->fAdvance.fX;
+    // Reallocate the width of each cluster: Clusters of different levels use different offsets.
+    SkScalar shift = 0.0f;
+    SkScalar prevShift = 0.0f;
+    this->iterateThroughClustersInGlyphsOrder(
+            false, true, [&](const Cluster* cluster, ClusterIndex index, bool ghost) {
+                if (ghost) {
+                    if (cluster->run().leftToRight()) {
+                        this->shiftCluster(cluster, ghostShift, ghostShift);
+                    }
+                    return true;
+                }
+                SkScalar step = calculateClusterShift(cluster, index, clusterLevels);
+                shift += step;
+                this->shiftCluster(cluster, shift, prevShift);
+                prevShift = shift;
+                prevCluster = cluster;
+                return true;
+            });
+    SkAssertResult(nearlyEqual(shift, maxWidth - textLen));
+
+    this->fWidthWithSpaces += ghostShift;
+    this->fAdvance.fX = maxWidth;
+}
+#else
 void TextLine::justify(SkScalar maxWidth) {
     int whitespacePatches = 0;
     SkScalar textLen = 0;
@@ -901,7 +1205,7 @@ void TextLine::justify(SkScalar maxWidth) {
     this->fWidthWithSpaces += ghostShift;
     this->fAdvance.fX = maxWidth;
 }
-
+#endif
 void TextLine::shiftCluster(const Cluster* cluster, SkScalar shift, SkScalar prevShift) {
 
     auto& run = cluster->run();
