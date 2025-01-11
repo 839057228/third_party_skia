@@ -418,6 +418,7 @@ public:
     }
 
     bool operator==(const SkTArray<T, MEM_MOVE>& right) const {
+        __builtin_prefetch(fItemArray, 0, 2);
         int leftCount = this->count();
         if (leftCount != right.count()) {
             return false;

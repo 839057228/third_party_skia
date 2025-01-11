@@ -46,6 +46,7 @@ config("skia_wno") {
     "-Wno-c++17-extensions",
   ]
   if (is_ohos && is_clang && (target_cpu == "arm" || target_cpu == "arm64")) {
+    cflags += [ "-ffp-contract=on" ]
     cflags += [ "-flto=thin" ]
     if (enhanced_opt) {
       cflags += [ "-fwhole-program-vtables" ]
