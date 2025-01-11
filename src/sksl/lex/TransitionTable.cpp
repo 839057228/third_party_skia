@@ -15,6 +15,9 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
+#ifdef SKSL_EXT
+#include <algorithm>
+#endif
 
 namespace {
 

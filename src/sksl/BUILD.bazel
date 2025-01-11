@@ -27,6 +27,8 @@ filegroup(
         "SkSLIntrinsicMap.h",
         "SkSLLexer.cpp",
         "SkSLLexer.h",
+        "SkSLLexerExt.cpp",
+        "SkSLLexerExt.h",
         "SkSLMangler.cpp",
         "SkSLMangler.h",
         "SkSLMemoryLayout.h",

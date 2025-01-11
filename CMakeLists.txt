@@ -1,0 +1,320 @@
+cmake_minimum_required(VERSION 3.10)
+project(sksl_ext)
+
+set(CMAKE_CXX_STANDARD 17)
+
+if(WIN32)
+    set(CMAKE_OBJECT_PATH_MAX 300)
+endif()
+
+add_compile_options(-Wno-unqualified-std-cast-call)
+
+set(SPIRV-Headers_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/externals/spirv-headers)
+add_subdirectory(third_party/externals/spirv-tools)
+add_subdirectory(third_party/externals/spirv-cross)
+
+add_definitions(
+    -DSKSL_STANDALONE
+    -DSK_DISABLE_TRACING
+    -DSK_ENABLE_SPIRV_CROSS
+    -DSK_ENABLE_SPIRV_VALIDATION
+    -DSKSL_EXT
+)
+
+set(sksllex_sources
+    src/sksl/lex/DFA.h
+    src/sksl/lex/DFAState.h
+    src/sksl/lex/LexUtil.h
+    src/sksl/lex/Main.cpp
+    src/sksl/lex/NFA.cpp
+    src/sksl/lex/NFA.h
+    src/sksl/lex/NFAState.h
+    src/sksl/lex/NFAtoDFA.h
+    src/sksl/lex/RegexNode.cpp
+    src/sksl/lex/RegexNode.h
+    src/sksl/lex/RegexParser.cpp
+    src/sksl/lex/RegexParser.h
+    src/sksl/lex/TransitionTable.cpp
+    src/sksl/lex/TransitionTable.h
+)
+
+add_executable(sksllex
+    ${sksllex_sources}
+)
+
+target_include_directories(sksllex
+    PRIVATE ./
+)
+
+set(skslc_deps
+    src/core/SkArenaAlloc.cpp
+    src/core/SkBlockAllocator.cpp
+    src/core/SkCpu.cpp
+    src/core/SkData.cpp
+    src/core/SkHalf.cpp
+    src/core/SkMalloc.cpp
+    src/core/SkMath.cpp
+    src/core/SkMatrixInvert.cpp
+    src/core/SkSemaphore.cpp
+    src/core/SkStream.cpp
+    src/core/SkString.cpp
+    src/core/SkStringUtils.cpp
+    src/core/SkStringView.cpp
+    src/core/SkThreadID.cpp
+    src/core/SkUtils.cpp
+    src/core/SkVM.cpp
+    src/gpu/GrMemoryPool.cpp
+    src/gpu/GrShaderUtils.cpp
+    src/ports/SkMemory_malloc.cpp
+    src/ports/SkOSFile_stdio.cpp
+    src/utils/SkJSON.cpp
+    src/utils/SkJSONWriter.cpp
+    src/utils/SkParse.cpp
+    src/utils/SkUTF.cpp
+)
+
+set(sksl_core_sources
+    include/private/SkSLDefines.h
+    include/private/SkSLIRNode.h
+    include/private/SkSLLayout.h
+    include/private/SkSLModifiers.h
+    include/private/SkSLProgramElement.h
+    include/private/SkSLProgramKind.h
+    include/private/SkSLSampleUsage.h
+    include/private/SkSLStatement.h
+    include/private/SkSLString.h
+    include/private/SkSLSymbol.h
+    include/sksl/DSL.h
+    include/sksl/DSLBlock.h
+    include/sksl/DSLCase.h
+    include/sksl/DSLCore.h
+    include/sksl/DSLExpression.h
+    include/sksl/DSLFunction.h
+    include/sksl/DSLLayout.h
+    include/sksl/DSLModifiers.h
+    include/sksl/DSLRuntimeEffects.h
+    include/sksl/DSLStatement.h
+    include/sksl/DSLSymbols.h
+    include/sksl/DSLType.h
+    include/sksl/DSLVar.h
+    include/sksl/SkSLErrorReporter.h
+    src/sksl/SkSLAnalysis.cpp
+    src/sksl/SkSLAnalysis.h
+    src/sksl/SkSLBuiltinTypes.cpp
+    src/sksl/SkSLBuiltinTypes.h
+    src/sksl/SkSLCompiler.cpp
+    src/sksl/SkSLCompiler.h
+    src/sksl/SkSLConstantFolder.cpp
+    src/sksl/SkSLConstantFolder.h
+    src/sksl/SkSLContext.cpp
+    src/sksl/SkSLContext.h
+    src/sksl/SkSLDSLParser.cpp
+    src/sksl/SkSLDSLParser.h
+    src/sksl/SkSLDehydrator.cpp
+    src/sksl/SkSLDehydrator.h
+    src/sksl/SkSLErrorReporter.cpp
+    src/sksl/SkSLFileOutputStream.h
+    src/sksl/SkSLInliner.cpp
+    src/sksl/SkSLInliner.h
+    src/sksl/SkSLIntrinsicList.h
+    src/sksl/SkSLIntrinsicMap.cpp
+    src/sksl/SkSLIntrinsicMap.h
+    src/sksl/SkSLLexerExt.cpp
+    src/sksl/SkSLLexerExt.h
+    src/sksl/SkSLMangler.cpp
+    src/sksl/SkSLMangler.h
+    src/sksl/SkSLMemoryLayout.h
+    src/sksl/SkSLMemoryPool.h
+    src/sksl/SkSLModifiersPool.h
+    src/sksl/SkSLOperators.cpp
+    src/sksl/SkSLOperators.h
+    src/sksl/SkSLOutputStream.cpp
+    src/sksl/SkSLOutputStream.h
+    src/sksl/SkSLParsedModule.h
+    src/sksl/SkSLPool.cpp
+    src/sksl/SkSLPool.h
+    src/sksl/SkSLProgramSettings.h
+    src/sksl/SkSLRehydrator.cpp
+    src/sksl/SkSLRehydrator.h
+    src/sksl/SkSLSampleUsage.cpp
+    src/sksl/SkSLString.cpp
+    src/sksl/SkSLStringStream.h
+    src/sksl/SkSLThreadContext.cpp
+    src/sksl/SkSLThreadContext.h
+    src/sksl/SkSLUtil.cpp
+    src/sksl/SkSLUtil.h
+    src/sksl/analysis/SkSLCanExitWithoutReturningValue.cpp
+    src/sksl/analysis/SkSLCheckProgramUnrolledSize.cpp
+    src/sksl/analysis/SkSLGetLoopUnrollInfo.cpp
+    src/sksl/analysis/SkSLIsConstantExpression.cpp
+    src/sksl/analysis/SkSLProgramUsage.cpp
+    src/sksl/analysis/SkSLProgramVisitor.h
+    src/sksl/analysis/SkSLSwitchCaseContainsExit.cpp
+    src/sksl/codegen/SkSLVMCodeGenerator.cpp
+    src/sksl/codegen/SkSLVMCodeGenerator.h
+    src/sksl/dsl/DSLBlock.cpp
+    src/sksl/dsl/DSLCase.cpp
+    src/sksl/dsl/DSLCore.cpp
+    src/sksl/dsl/DSLExpression.cpp
+    src/sksl/dsl/DSLFunction.cpp
+    src/sksl/dsl/DSLLayout.cpp
+    src/sksl/dsl/DSLRuntimeEffects.cpp
+    src/sksl/dsl/DSLStatement.cpp
+    src/sksl/dsl/DSLSymbols.cpp
+    src/sksl/dsl/DSLType.cpp
+    src/sksl/dsl/DSLVar.cpp
+    src/sksl/dsl/priv/DSLFPs.cpp
+    src/sksl/dsl/priv/DSLWriter.cpp
+    src/sksl/dsl/priv/DSLWriter.h
+    src/sksl/ir/SkSLBinaryExpression.cpp
+    src/sksl/ir/SkSLBinaryExpression.h
+    src/sksl/ir/SkSLBlock.cpp
+    src/sksl/ir/SkSLBlock.h
+    src/sksl/ir/SkSLBreakStatement.h
+    src/sksl/ir/SkSLChildCall.cpp
+    src/sksl/ir/SkSLChildCall.h
+    src/sksl/ir/SkSLConstructor.cpp
+    src/sksl/ir/SkSLConstructor.h
+    src/sksl/ir/SkSLConstructorArray.cpp
+    src/sksl/ir/SkSLConstructorArray.h
+    src/sksl/ir/SkSLConstructorArrayCast.cpp
+    src/sksl/ir/SkSLConstructorArrayCast.h
+    src/sksl/ir/SkSLConstructorCompound.cpp
+    src/sksl/ir/SkSLConstructorCompound.h
+    src/sksl/ir/SkSLConstructorCompoundCast.cpp
+    src/sksl/ir/SkSLConstructorCompoundCast.h
+    src/sksl/ir/SkSLConstructorDiagonalMatrix.cpp
+    src/sksl/ir/SkSLConstructorDiagonalMatrix.h
+    src/sksl/ir/SkSLConstructorMatrixResize.cpp
+    src/sksl/ir/SkSLConstructorMatrixResize.h
+    src/sksl/ir/SkSLConstructorScalarCast.cpp
+    src/sksl/ir/SkSLConstructorScalarCast.h
+    src/sksl/ir/SkSLConstructorSplat.cpp
+    src/sksl/ir/SkSLConstructorSplat.h
+    src/sksl/ir/SkSLConstructorStruct.cpp
+    src/sksl/ir/SkSLConstructorStruct.h
+    src/sksl/ir/SkSLContinueStatement.h
+    src/sksl/ir/SkSLDiscardStatement.h
+    src/sksl/ir/SkSLDoStatement.cpp
+    src/sksl/ir/SkSLDoStatement.h
+    src/sksl/ir/SkSLExpression.cpp
+    src/sksl/ir/SkSLExpression.h
+    src/sksl/ir/SkSLExpressionStatement.cpp
+    src/sksl/ir/SkSLExpressionStatement.h
+    src/sksl/ir/SkSLExtension.h
+    src/sksl/ir/SkSLExternalFunction.h
+    src/sksl/ir/SkSLExternalFunctionCall.h
+    src/sksl/ir/SkSLExternalFunctionReference.h
+    src/sksl/ir/SkSLField.h
+    src/sksl/ir/SkSLFieldAccess.cpp
+    src/sksl/ir/SkSLFieldAccess.h
+    src/sksl/ir/SkSLForStatement.cpp
+    src/sksl/ir/SkSLForStatement.h
+    src/sksl/ir/SkSLFunctionCall.cpp
+    src/sksl/ir/SkSLFunctionCall.h
+    src/sksl/ir/SkSLFunctionDeclaration.cpp
+    src/sksl/ir/SkSLFunctionDeclaration.h
+    src/sksl/ir/SkSLFunctionDefinition.cpp
+    src/sksl/ir/SkSLFunctionDefinition.h
+    src/sksl/ir/SkSLFunctionPrototype.h
+    src/sksl/ir/SkSLFunctionReference.h
+    src/sksl/ir/SkSLIfStatement.cpp
+    src/sksl/ir/SkSLIfStatement.h
+    src/sksl/ir/SkSLIndexExpression.cpp
+    src/sksl/ir/SkSLIndexExpression.h
+    src/sksl/ir/SkSLInlineMarker.h
+    src/sksl/ir/SkSLInterfaceBlock.h
+    src/sksl/ir/SkSLLiteral.h
+    src/sksl/ir/SkSLMethodReference.h
+    src/sksl/ir/SkSLModifiers.cpp
+    src/sksl/ir/SkSLModifiersDeclaration.h
+    src/sksl/ir/SkSLNop.h
+    src/sksl/ir/SkSLPoison.h
+    src/sksl/ir/SkSLPostfixExpression.cpp
+    src/sksl/ir/SkSLPostfixExpression.h
+    src/sksl/ir/SkSLPrefixExpression.cpp
+    src/sksl/ir/SkSLPrefixExpression.h
+    src/sksl/ir/SkSLProgram.h
+    src/sksl/ir/SkSLReturnStatement.h
+    src/sksl/ir/SkSLSetting.cpp
+    src/sksl/ir/SkSLSetting.h
+    src/sksl/ir/SkSLStructDefinition.h
+    src/sksl/ir/SkSLSwitchCase.h
+    src/sksl/ir/SkSLSwitchStatement.cpp
+    src/sksl/ir/SkSLSwitchStatement.h
+    src/sksl/ir/SkSLSwizzle.cpp
+    src/sksl/ir/SkSLSwizzle.h
+    src/sksl/ir/SkSLSymbolAlias.h
+    src/sksl/ir/SkSLSymbolTable.cpp
+    src/sksl/ir/SkSLSymbolTable.h
+    src/sksl/ir/SkSLTernaryExpression.cpp
+    src/sksl/ir/SkSLTernaryExpression.h
+    src/sksl/ir/SkSLType.cpp
+    src/sksl/ir/SkSLType.h
+    src/sksl/ir/SkSLTypeReference.cpp
+    src/sksl/ir/SkSLTypeReference.h
+    src/sksl/ir/SkSLUnresolvedFunction.h
+    src/sksl/ir/SkSLVarDeclarations.cpp
+    src/sksl/ir/SkSLVarDeclarations.h
+    src/sksl/ir/SkSLVariable.cpp
+    src/sksl/ir/SkSLVariable.h
+    src/sksl/ir/SkSLVariableReference.cpp
+    src/sksl/ir/SkSLVariableReference.h
+    src/sksl/spirv.h
+    src/sksl/transform/SkSLBuiltinVariableScanner.cpp
+    src/sksl/transform/SkSLEliminateDeadFunctions.cpp
+    src/sksl/transform/SkSLEliminateDeadGlobalVariables.cpp
+    src/sksl/transform/SkSLEliminateDeadLocalVariables.cpp
+    src/sksl/transform/SkSLEliminateUnreachableCode.cpp
+    src/sksl/transform/SkSLTransform.h
+)
+
+set(sksl_codegen_sources
+    src/sksl/codegen/SkSLCodeGenerator.h
+    src/sksl/codegen/SkSLGLSLCodeGenerator.cpp
+    src/sksl/codegen/SkSLGLSLCodeGenerator.h
+    src/sksl/codegen/SkSLMetalCodeGenerator.cpp
+    src/sksl/codegen/SkSLMetalCodeGenerator.h
+    src/sksl/codegen/SkSLPipelineStageCodeGenerator.cpp
+    src/sksl/codegen/SkSLPipelineStageCodeGenerator.h
+    src/sksl/codegen/SkSLSPIRVCodeGenerator.cpp
+    src/sksl/codegen/SkSLSPIRVCodeGenerator.h
+    src/sksl/codegen/SkSLSPIRVtoHLSL.cpp
+    src/sksl/codegen/SkSLSPIRVtoHLSL.h
+)
+
+set(sksl_platform_sources)
+if(WIN32)
+    set(sksl_platform_sources
+        ${sksl_platform_sources}
+        src/ports/SkOSFile_win.cpp
+        src/ports/SkDebug_win.cpp
+    )
+else()
+    set(sksl_platform_sources
+        ${sksl_platform_sources}
+        src/ports/SkOSFile_posix.cpp
+        src/ports/SkDebug_stdio.cpp
+    )
+endif()
+
+add_library(libsksl STATIC
+    ${sksl_core_sources}
+    ${sksl_codegen_sources}
+    ${sksl_platform_sources}
+)
+
+target_include_directories(libsksl
+    PUBLIC ./
+    PUBLIC third_party/externals/spirv-tools/include
+)
+
+add_executable(skslc
+    src/sksl/SkSLMain.cpp
+    ${skslc_deps}
+)
+
+target_link_libraries(skslc
+    libsksl
+    SPIRV-Tools-opt
+)

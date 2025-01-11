@@ -47,6 +47,10 @@
 #include "src/gpu/vk/GrVkCaps.h"
 #endif
 
+#ifdef SKSL_EXT
+#include "src/sksl/SkSLConstantFolder.h"
+#endif
+
 #define kLast_Capability SpvCapabilityMultiViewport
 
 constexpr int DEVICE_FRAGCOORDS_BUILTIN = -1000;
@@ -57,7 +61,11 @@ namespace SkSL {
 // Skia's magic number is 31 and goes in the top 16 bits. We can use the lower bits to version the
 // sksl generator if we want.
 // https://github.com/KhronosGroup/SPIRV-Headers/blob/master/include/spirv/spir-v.xml#L84
+#ifdef SKSL_EXT
+static const int32_t SKSL_MAGIC  = (8 << 16) | 11;
+#else
 static const int32_t SKSL_MAGIC  = 0x001F0000;
+#endif
 
 void SPIRVCodeGenerator::setupIntrinsics() {
 #define ALL_GLSL(x) std::make_tuple(kGLSL_STD_450_IntrinsicOpcodeKind, GLSLstd450 ## x, \
@@ -196,6 +204,10 @@ void SPIRVCodeGenerator::setupIntrinsics() {
                                                                       SpvOpSGreaterThanEqual,
                                                                       SpvOpUGreaterThanEqual,
                                                                       SpvOpUndef);
+#ifdef SKSL_EXT
+    fIntrinsicMap[k_textureSize_IntrinsicKind] = SPECIAL(TextureSize);
+    fIntrinsicMap[k_nonuniformEXT_IntrinsicKind] = SPECIAL(NonuniformEXT);
+#endif
 // interpolateAt* not yet supported...
 }
 
@@ -288,6 +300,10 @@ void SPIRVCodeGenerator::writeOpCode(SpvOp_ opCode, int length, OutputStream& ou
         case SpvOpMemberName:        // fall through
         case SpvOpDecorate:          // fall through
         case SpvOpMemberDecorate:
+#ifdef SKSL_EXT
+        case SpvOpSpecConstant:
+        case SpvOpSpecConstantOp:
+#endif
             break;
         default:
             // We may find ourselves with dead code--instructions that don't have an associated
@@ -431,6 +447,24 @@ void SPIRVCodeGenerator::writeInstruction(SpvOp_ opCode, int32_t word1, int32_t 
     this->writeWord(word8, out);
 }
 
+#ifdef SKSL_EXT
+SpvId SPIRVCodeGenerator::writeOpLoad(SpvId type,
+                                      Precision precision,
+                                      SpvId pointer,
+                                      OutputStream& out) {
+    // write the requested OpLoad instruction.
+    SpvId result = -1;
+    if (fNonUniformSpvId.find(pointer) != fNonUniformSpvId.end()) {
+        result = this->nextId(nullptr);
+        this->writeInstruction(SpvOpDecorate, result, SpvDecorationNonUniform, fDecorationBuffer);
+    } else {
+        result = this->nextId(precision);
+    }
+    this->writeInstruction(SpvOpLoad, type, result, pointer, out);
+    return result;
+}
+#endif
+
 void SPIRVCodeGenerator::writeCapabilities(OutputStream& out) {
     for (uint64_t i = 0, bit = 1; i <= kLast_Capability; i++, bit <<= 1) {
         if (fCapabilities & bit) {
@@ -438,6 +472,11 @@ void SPIRVCodeGenerator::writeCapabilities(OutputStream& out) {
         }
     }
     this->writeInstruction(SpvOpCapability, SpvCapabilityShader, out);
+#ifdef SKSL_EXT
+    for (auto i : fCapabilitiesExt) {
+        this->writeInstruction(SpvOpCapability, (SpvId) i, out);
+    }
+#endif
 }
 
 SpvId SPIRVCodeGenerator::nextId(const Type* type) {
@@ -510,6 +549,17 @@ void SPIRVCodeGenerator::writeStruct(const Type& type, const MemoryLayout& memor
                                    (SpvId) memoryLayout.stride(*field.fType),
                                    fDecorationBuffer);
         }
+#ifdef SKSL_EXT
+        if (field.fType->isArray()) {
+            if (field.fType->componentType().isMatrix()) {
+                this->writeInstruction(SpvOpMemberDecorate, resultId, i, SpvDecorationColMajor,
+                                       fDecorationBuffer);
+                this->writeInstruction(SpvOpMemberDecorate, resultId, i, SpvDecorationMatrixStride,
+                                       (SpvId) memoryLayout.stride(field.fType->componentType()),
+                                       fDecorationBuffer);
+            }
+        }
+#endif
         if (!field.fType->highPrecision()) {
             this->writeInstruction(SpvOpMemberDecorate, resultId, (SpvId) i,
                                    SpvDecorationRelaxedPrecision, fDecorationBuffer);
@@ -628,9 +678,15 @@ SpvId SPIRVCodeGenerator::getType(const Type& rawType, const MemoryLayout& layou
                                            (int32_t) layout.stride(*type),
                                            fDecorationBuffer);
                 } else {
+#ifdef SKSL_EXT
+                    if (type->componentType().typeKind() == Type::TypeKind::kSampler) {
+                        fCapabilitiesExt.insert(SpvCapabilityRuntimeDescriptorArray);
+                    }
+#else
                     // We shouldn't have any runtime-sized arrays right now
                     fContext.fErrors->error(type->fLine,
                                             "runtime-sized arrays are not supported in SPIR-V");
+#endif
                     this->writeInstruction(SpvOpTypeRuntimeArray, result,
                                            this->getType(type->componentType(), layout),
                                            fConstantBuffer);
@@ -1111,6 +1167,11 @@ SpvId SPIRVCodeGenerator::writeSpecialIntrinsic(const FunctionCall& c, SpecialIn
             this->writeWord(this->getType(callType), out);
             this->writeWord(result, out);
             this->writeWord(fn, out);
+#ifdef SKSL_EXT
+            if (fProgram.fConfig->fSettings.fForceNoRTFlip) {
+                break;
+            }
+#endif
             this->addRTFlipUniform(c.fLine);
             using namespace dsl;
             DSLExpression rtFlip(ThreadContext::Compiler().convertIdentifier(/*line=*/-1,
@@ -1192,6 +1253,31 @@ SpvId SPIRVCodeGenerator::writeSpecialIntrinsic(const FunctionCall& c, SpecialIn
             result = this->writeComponentwiseMatrixBinary(callType, lhs, rhs, SpvOpFMul, out);
             break;
         }
+#ifdef SKSL_EXT
+        case kTextureSize_SpecialIntrinsic: {
+            SkASSERT(arguments[0]->type().dimensions() == SpvDim2D);
+
+            fCapabilities |= 1ULL << SpvCapabilityImageQuery;
+
+            SpvId dimsType = this->getType(*fContext.fTypes.fInt2);
+            SpvId sampledImage = this->writeExpression(*arguments[0], out);
+            SpvId image = this->nextId(nullptr);
+            SpvId imageType = this->getType(arguments[0]->type().textureType());
+            SpvId lod = this->writeExpression(*arguments[1], out);
+            this->writeInstruction(SpvOpImage, imageType, image, sampledImage, out);
+            this->writeInstruction(SpvOpImageQuerySizeLod, dimsType, result, image, lod, out);
+            break;
+        }
+        case kNonuniformEXT_SpecialIntrinsic: {
+            fCapabilitiesExt.insert(SpvCapabilityShaderNonUniform);
+            SpvId dimsType = this->getType(*fContext.fTypes.fUInt);
+            this->writeInstruction(SpvOpDecorate, result, SpvDecorationNonUniform, fDecorationBuffer);
+            SpvId lod = this->writeExpression(*arguments[0], out);
+            fNonUniformSpvId.insert(result);
+            this->writeInstruction(SpvOpCopyObject, dimsType, result, lod, out);
+            break;
+        }
+#endif
     }
     return result;
 }
@@ -1401,6 +1487,12 @@ SpvId SPIRVCodeGenerator::castScalarToSignedInt(SpvId inputId, const Type& input
                      inputType.description().c_str());
         return (SpvId)-1;
     }
+#ifdef SKSL_EXT
+    if (fNonUniformSpvId.find(inputId) != fNonUniformSpvId.end()) {
+        fNonUniformSpvId.insert(result);
+        this->writeInstruction(SpvOpDecorate, result, SpvDecorationNonUniform, fDecorationBuffer);
+    }
+#endif
     return result;
 }
 
@@ -1436,6 +1528,12 @@ SpvId SPIRVCodeGenerator::castScalarToUnsignedInt(SpvId inputId, const Type& inp
                      inputType.description().c_str());
         return (SpvId)-1;
     }
+#ifdef SKSL_EXT
+    if (fNonUniformSpvId.find(inputId) != fNonUniformSpvId.end()) {
+        fNonUniformSpvId.insert(result);
+        this->writeInstruction(SpvOpDecorate, result, SpvDecorationNonUniform, fDecorationBuffer);
+    }
+#endif
     return result;
 }
 
@@ -1821,6 +1919,18 @@ SpvId SPIRVCodeGenerator::writeConstructorMatrixResize(const ConstructorMatrixRe
 static SpvStorageClass_ get_storage_class(const Variable& var,
                                           SpvStorageClass_ fallbackStorageClass) {
     const Modifiers& modifiers = var.modifiers();
+#ifdef SKSL_EXT
+    if (var.type().typeKind() == Type::TypeKind::kSampler ||
+        var.type().typeKind() == Type::TypeKind::kSeparateSampler ||
+        var.type().typeKind() == Type::TypeKind::kTexture ||
+        (var.type().typeKind() == Type::TypeKind::kArray &&
+            var.type().componentType().typeKind() == Type::TypeKind::kSampler)) {
+        return SpvStorageClassUniformConstant;
+    }
+    if (modifiers.fFlags & Modifiers::kBuffer_Flag) {
+        return SpvStorageClassStorageBuffer;
+    }
+#endif
     if (modifiers.fFlags & Modifiers::kIn_Flag) {
         SkASSERT(!(modifiers.fLayout.fFlags & Layout::kPushConstant_Flag));
         return SpvStorageClassInput;
@@ -1905,6 +2015,9 @@ public:
     }
 
     SpvId load(OutputStream& out) override {
+#ifdef SKSL_EXT
+        return fGen.writeOpLoad(fType, fPrecision, fPointer, out);
+#endif
         SpvId result = fGen.nextId(fPrecision);
         fGen.writeInstruction(SpvOpLoad, fType, result, fPointer, out);
         return result;
@@ -2044,9 +2157,21 @@ std::unique_ptr<SPIRVCodeGenerator::LValue> SPIRVCodeGenerator::getLValue(const 
             this->writeOpCode(SpvOpAccessChain, (SpvId) (3 + chain.size()), out);
             this->writeWord(this->getPointerType(type, get_storage_class(expr)), out);
             this->writeWord(member, out);
+#ifdef SKSL_EXT
+            bool needDecorate = false;
+            for (SpvId idx : chain) {
+                this->writeWord(idx, out);
+                needDecorate |= fNonUniformSpvId.find(idx) != fNonUniformSpvId.end();
+            }
+            if (needDecorate) {
+                fNonUniformSpvId.insert(member);
+                this->writeInstruction(SpvOpDecorate, member, SpvDecorationNonUniform, fDecorationBuffer);
+            }
+#else
             for (SpvId idx : chain) {
                 this->writeWord(idx, out);
             }
+#endif
             return std::make_unique<PointerLValue>(*this, member, /*isMemoryObjectPointer=*/false,
                                                    this->getType(type), precision);
         }
@@ -2110,6 +2235,14 @@ SpvId SPIRVCodeGenerator::writeVariableReference(const VariableReference& ref, O
 
     // Handle inserting use of uniform to flip y when referencing sk_FragCoord.
     if (variable->modifiers().fLayout.fBuiltin == SK_FRAGCOORD_BUILTIN) {
+#ifdef SKSL_EXT
+        if (fProgram.fConfig->fSettings.fForceNoRTFlip) {
+            const Symbol* symbol = (*ThreadContext::SymbolTable())["sk_FragCoord"];
+            const Variable& var = symbol->as<Variable>();
+            auto varRef = VariableReference::Make(-1, &var);
+            return this->getLValue(*varRef, out)->load(out);
+        }
+#endif
         this->addRTFlipUniform(ref.fLine);
         // Use sk_RTAdjust to compute the flipped coordinate
         using namespace dsl;
@@ -2146,6 +2279,14 @@ SpvId SPIRVCodeGenerator::writeVariableReference(const VariableReference& ref, O
 
     // Handle flipping sk_Clockwise.
     if (variable->modifiers().fLayout.fBuiltin == SK_CLOCKWISE_BUILTIN) {
+#ifdef SKSL_EXT
+        if (fProgram.fConfig->fSettings.fForceNoRTFlip) {
+            const Symbol* symbol = (*ThreadContext::SymbolTable())["sk_Clockwise"];
+            const Variable& var = symbol->as<Variable>();
+            auto varRef = VariableReference::Make(-1, &var);
+            return this->getLValue(*varRef, out)->load(out);
+        }
+#endif
         this->addRTFlipUniform(ref.fLine);
         using namespace dsl;
         const char* DEVICE_CLOCKWISE_NAME = "__device_Clockwise";
@@ -2176,7 +2317,12 @@ SpvId SPIRVCodeGenerator::writeVariableReference(const VariableReference& ref, O
                                                        deviceClockwise)).release(),
                                      out);
     }
-
+#ifdef SKSL_EXT
+    const Variable* var = ref.as<VariableReference>().variable();
+    if (var && (var->modifiers().fLayout.fFlags & Layout::Flag::kConstantId_Flag)) {
+        return fVariableMap[var];
+    }
+#endif
     return this->getLValue(ref, out)->load(out);
 }
 
@@ -2713,6 +2859,63 @@ SpvId SPIRVCodeGenerator::writeBinaryExpression(const BinaryExpression& b, Outpu
         rhs = this->writeExpression(*right, out);
     }
 
+#ifdef SKSL_EXT
+    if (left->kind() == Expression::Kind::kVariableReference) {
+        VariableReference* rightRef = (VariableReference*) right;
+        const Expression* expr = ConstantFolder::GetConstantValueForVariable(*rightRef);
+        if (expr != rightRef) {
+            VariableReference* ref = (VariableReference*) left;
+            const Variable* var = ref->variable();
+            if (var && (var->modifiers().fLayout.fFlags & Layout::Flag::kConstantId_Flag)) {
+                SpvId result = this->nextId(&(b.type()));
+                switch (op.removeAssignment().kind()) {
+                    case Token::Kind::TK_EQEQ:
+                        this->writeInstruction(SpvOpSpecConstantOp, this->getType(b.type()), result,
+                                               SpvOpIEqual, lhs, rhs, fConstantBuffer);
+                        break;
+                    case Token::Kind::TK_NEQ:
+                        this->writeInstruction(SpvOpSpecConstantOp, this->getType(b.type()), result,
+                                               SpvOpINotEqual, lhs, rhs, fConstantBuffer);
+                        break;
+                    default:
+                        fContext.fErrors->error(b.fLine, "spec constant only supports '==' and '!=' operators");
+                        return -1;
+                }
+                return result;
+            }
+        }
+    }
+    if (right->kind() == Expression::Kind::kVariableReference) {
+        VariableReference* leftRef = (VariableReference*) left;
+        const Expression* expr = ConstantFolder::GetConstantValueForVariable(*leftRef);
+        if (expr != leftRef) {
+            VariableReference* ref = (VariableReference*) right;
+            const Variable* var = ref->variable();
+            if (var && (var->modifiers().fLayout.fFlags & Layout::Flag::kConstantId_Flag)) {
+                SpvId result = this->nextId(&(b.type()));
+                switch (op.removeAssignment().kind()) {
+                    case Token::Kind::TK_EQEQ:
+                        this->writeInstruction(SpvOpSpecConstantOp, this->getType(b.type()), result,
+                                               SpvOpIEqual, lhs, rhs, fConstantBuffer);
+                        break;
+                    case Token::Kind::TK_NEQ:
+                        this->writeInstruction(SpvOpSpecConstantOp, this->getType(b.type()), result,
+                                               SpvOpINotEqual, lhs, rhs, fConstantBuffer);
+                        break;
+                    case Token::Kind::TK_LT:
+                        this->writeInstruction(SpvOpSpecConstantOp, this->getType(b.type()), result,
+                                               SpvOpULessThan, lhs, rhs, fConstantBuffer);
+                        break;
+                    default:
+                        fContext.fErrors->error(b.fLine, "spec constant only supports '==' and '!=' operators");
+                        return -1;
+                }
+                return result;
+            }
+        }
+    }
+#endif
+
     SpvId result = this->writeBinaryExpression(left->type(), lhs, op.removeAssignment(),
                                                right->type(), rhs, b.type(), out);
     if (lvalue) {
@@ -3075,6 +3278,11 @@ SpvId SPIRVCodeGenerator::writeInterfaceBlock(const InterfaceBlock& intf, bool a
     if (intfModifiers.fFlags & Modifiers::kUniform_Flag && layout.fSet == -1) {
         layout.fSet = 0;
     }
+#ifdef SKSL_EXT
+    if (intfModifiers.fFlags & Modifiers::kBuffer_Flag && layout.fSet == -1) {
+        layout.fSet = 0;
+    }
+#endif
     this->writeLayout(layout, result);
     fVariableMap[&intfVar] = result;
     return result;
@@ -3115,6 +3323,27 @@ void SPIRVCodeGenerator::writeGlobalVar(ProgramKind kind, const VarDeclaration& 
         fTopLevelUniforms.push_back(&varDecl);
         return;
     }
+#ifdef SKSL_EXT
+    if (var.modifiers().fLayout.fFlags & Layout::Flag::kConstantId_Flag) {
+        Layout layout = var.modifiers().fLayout;
+        const Type& type = var.type();
+        SpvId id = this->nextId(&type);
+        fVariableMap[&var] = id;
+        SpvId typeId = this->getType(type);
+        if (type.isInteger() && varDecl.value()) {
+            int tmp = (*varDecl.value()).as<Literal>().intValue();
+            this->writeInstruction(SpvOpSpecConstant, typeId, id, tmp, fConstantBuffer);
+        } else {
+            fContext.fErrors->error(var.fLine, "spec const '" + var.name() +
+                "' must be an integer literal");
+            return;
+        }
+        this->writeInstruction(SpvOpName, id, var.name(), fNameBuffer);
+        this->writeInstruction(SpvOpDecorate, id, SpvDecorationSpecId, layout.fConstantId,
+                               fDecorationBuffer);
+        return;
+    }
+#endif
     const Type& type = var.type();
     Layout layout = var.modifiers().fLayout;
     if (layout.fSet < 0 && storageClass == SpvStorageClassUniformConstant) {
@@ -3598,7 +3827,18 @@ void SPIRVCodeGenerator::writeInstructions(const Program& program, OutputStream&
     for (auto entry : fVariableMap) {
         const Variable* var = entry.first;
         if (var->storage() == Variable::Storage::kGlobal &&
+#ifdef SKSL_EXT
+            !(var->modifiers().fLayout.fFlags & Layout::Flag::kConstantId_Flag) &&
+            ((var->modifiers().fFlags == Modifiers::Flag::kNo_Flag) || 
+                (var->modifiers().fFlags & (
+                    Modifiers::Flag::kIn_Flag |
+                    Modifiers::Flag::kOut_Flag |
+                    Modifiers::Flag::kUniform_Flag |
+                    Modifiers::Flag::kConst_Flag |
+                    Modifiers::Flag::kBuffer_Flag))) &&
+#else
             (var->modifiers().fFlags & (Modifiers::kIn_Flag | Modifiers::kOut_Flag)) &&
+#endif
             !this->isDead(*var)) {
             interfaceVars.insert(entry.second);
         }
