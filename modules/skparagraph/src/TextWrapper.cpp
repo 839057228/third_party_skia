@@ -1003,7 +1003,8 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
         if (fShiftBreak) {
             fClustersExcludingShiftBreak = ClusterRange(fEndLine.startCluster() - start, fEndLine.endCluster() - start);
         } else {
-            fClustersExcludingShiftBreak = ClusterRange(fEndLine.startCluster() - start, fEndLine.endCluster() - start + 1);
+            fClustersExcludingShiftBreak = ClusterRange(fEndLine.startCluster() - start,
+                fEndLine.endCluster() - start + 1);
         }
         ClusterRange clustersWithGhosts(fEndLine.startCluster() - start, startLine - start);
 

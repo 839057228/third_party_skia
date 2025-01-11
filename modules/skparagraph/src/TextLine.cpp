@@ -996,7 +996,8 @@ void TextLine::createTailEllipsis(SkScalar maxWidth, const SkString& ellipsis, b
     countWord(wordCount, inWord);
 
     bool iterForWord = false;
-    for (auto clusterIndex = fClustersExcludingShiftBreak.end; clusterIndex > fClustersExcludingShiftBreak.start; --clusterIndex) {
+    for (auto clusterIndex = fClustersExcludingShiftBreak.end;
+        clusterIndex > fClustersExcludingShiftBreak.start; --clusterIndex) {
         auto& cluster = fOwner->cluster(clusterIndex - 1);
         // Shape the ellipsis if the run has changed
         if (lastRun != cluster.runIndex()) {
