@@ -30,7 +30,9 @@
 #include "src/core/SkDraw.h"
 #include "src/core/SkMaskFilterBase.h"
 #include "src/core/SkMatrixProvider.h"
+#ifdef SKIA_OHOS
 #include "src/core/SkSDFFilter.h"
+#endif
 #include "src/core/SkTLazy.h"
 #include "src/gpu/SkGr.h"
 
