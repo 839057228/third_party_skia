@@ -190,8 +190,10 @@ public:
     void setBlockRange(const BlockRange& blockRange) { fBlockRange = blockRange; }
     void countWord(int& wordCount, bool& inWord);
     void ellipsisNotFitProcess(EllipsisModal ellipsisModal);
+#ifdef OHOS_SUPPORT
     void createTailEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool ltr, WordBreakType wordBreakType);
     void createHeadEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool ltr);
+#endif
     // For testing internal structures
     void scanStyles(StyleType style, const RunStyleVisitor& visitor);
 
@@ -246,6 +248,7 @@ public:
     std::map<int32_t, double> getIndexAndOffsets(bool& isHardBreak) const;
     double getAlignmentOffset(double alignmentFactor, double alignmentWidth) const;
     SkRect generatePaintRegion(SkScalar x, SkScalar y);
+    void setClustersExcludingShiftBreakRange(ClusterRange clusterRange);
 #endif
 
 private:
@@ -386,6 +389,7 @@ private:
     std::vector<RoundRectAttr> roundRectAttrs = {};
 #ifdef OHOS_SUPPORT
     bool fIsTextLineEllipsisHeadModal = false;
+    ClusterRange fClustersExcludingShiftBreak{0, 0};
 #endif
 public:
     std::vector<TextBlobRecord> fTextBlobCache;
