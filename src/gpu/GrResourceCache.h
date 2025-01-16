@@ -205,7 +205,7 @@ public:
     }
 
     void purgeUnlockedResourcesByTag(bool scratchResourceOnly, const GrGpuResourceTag& tag);
-    void purgeUnlockedResourcesByPid(bool scratchResourceOnly, const std::set<int>& exitedPidSet);
+    bool purgeUnlockedResourcesByPid(bool scratchResourceOnly, const std::set<int>& exitedPidSet);
     void purgeCacheBetweenFrames(bool scratchResourcesOnly, const std::set<int>& exitedPidSet,
         const std::set<int>& protectedPidSet);
     void purgeUnlockAndSafeCacheGpuResources();
@@ -339,6 +339,8 @@ public:
 
     // OH ISSUE: allow access to release interface
     bool allowToPurge(const std::function<bool(void)>& nextFrameHasArrived);
+    
+    bool caculatePurgeTime(timespec startTime);
 
     // OH ISSUE: intra frame and inter frame identification
     void beginFrame() {

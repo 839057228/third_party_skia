@@ -1402,7 +1402,9 @@ void GrResourceCache::purgeCacheBetweenFrames(bool scratchResourcesOnly, const s
     }
 }
 
-void GrResourceCache::purgeUnlockedResourcesByPid(bool scratchResourceOnly, const std::set<int>& exitedPidSet) {
+static constexpr int timeInterval = 2;
+static constexpr int countInterval = 1000;
+bool GrResourceCache::purgeUnlockedResourcesByPid(bool scratchResourceOnly, const std::set<int>& exitedPidSet) {
 #if defined (SKIA_OHOS_FOR_OHOS_TRACE) && defined (SKIA_DFX_FOR_OHOS)
     SimpleCacheInfo simpleCacheInfo;
     traceBeforePurgeUnlockRes("purgeUnlockedResourcesByPid", simpleCacheInfo);
@@ -1429,21 +1431,48 @@ void GrResourceCache::purgeUnlockedResourcesByPid(bool scratchResourceOnly, cons
 
     //Delete the exited pid and scatch resource. This must be done as a separate pass
     //to avoid messing up the sorted order of the queue
-    for (int i = 0; i <exitPidResources.count(); i++) {
+    struct timespec startTime = {0, 0};
+    clock_gettime(CLOCK_REALTIME, &startTime);
+    bool timeLimit = true;
+    for (int i = 0; timeLimit && i <exitPidResources.count(); i++) {
+        if ((i + 1) % countInterval == 0 && !caculatePurgeTime(startTime)) {
+            timeLimit = false;
+        }
         exitPidResources.getAt(i)->cacheAccess().release();
     }
     for (int i = 0; i <scratchResources.count(); i++) {
+        if ((i + 1) % countInterval == 0 && !caculatePurgeTime(startTime)) {
+            timeLimit = false;
+        }
         scratchResources.getAt(i)->cacheAccess().release();
     }
 
-    for (auto pid : exitedPidSet) {
-        fExitedPid_.erase(pid);
+    if (!timeLimit) {
+        for (auto pid : exitedPidSet) {
+            fExitedPid_.erase(pid);
+        }
     }
 
     this->validate();
 #if defined (SKIA_OHOS_FOR_OHOS_TRACE) && defined (SKIA_DFX_FOR_OHOS)
     traceAfterPurgeUnlockRes("purgeUnlockedResourcesByPid", simpleCacheInfo);
 #endif
+    return timeLimit;
+}
+
+bool GrResourceCache::caculatePurgeTime(timespec startTime) {
+    if (startTime.tv_sec == 0) {
+        return true;
+    }
+    struct timespec endTime = {0, 0};
+    if (clock_gettime(CLOCK_REALTIME, &endTime) == -1) {
+        return true;
+    }
+    if (endTime.tv_sec - startTime.tv_sec >= timeInterval) {
+        return false;
+    }
+    return true;
+    
 }
 
 void GrResourceCache::purgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GrGpuResourceTag& tag) {

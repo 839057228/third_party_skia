@@ -359,9 +359,9 @@ void GrDirectContext::purgeUnlockedResourcesByTag(bool scratchResourceseOnly, co
     this->getTextBlobCache()->purgeStaleBlobs();
 }
 
-void GrDirectContext::purgeUnlockedResourcesByPid(bool scratchResourcesOnly, const std::set<int>& exitedPidSet) {
+bool GrDirectContext::purgeUnlockedResourcesByPid(bool scratchResourcesOnly, const std::set<int>& exitedPidSet) {
     ASSERT_SINGLE_OWNER
-    fResourceCache->purgeUnlockedResourcesByPid(scratchResourcesOnly, exitedPidSet);
+    bool res = fResourceCache->purgeUnlockedResourcesByPid(scratchResourcesOnly, exitedPidSet);
     fResourceCache->purgeAsNeeded();
 
     // The TextBlobCache doesn't actually hold any GPU resource but this is a convenient
@@ -370,6 +370,7 @@ void GrDirectContext::purgeUnlockedResourcesByPid(bool scratchResourcesOnly, con
     // The StrikeCache indirectly references typeface, and in order to dereference the typeface,
     // it is necessary to clear the StrikeCache when the application exits.
     fStrikeCache->freeAll();
+    return res;
 }
 
 void GrDirectContext::purgeCacheBetweenFrames(bool scratchResourcesOnly, const std::set<int>& exitedPidSet,
