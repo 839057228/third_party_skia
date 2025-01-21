@@ -539,7 +539,10 @@ optional("fontmgr_symbol_load") {
   ]
   deps = [
     ":typeface_freetype",
-    "${skia_third_party_dir}/expat",
+    #"${skia_third_party_dir}/expat",
+  ]
+  external = [
+    "expat:expat",
   ]
   if (is_arkui_x) {
     deps += [
@@ -547,7 +550,7 @@ optional("fontmgr_symbol_load") {
       "//third_party/jsoncpp:jsoncpp_static",
     ]
   } else {
-    external_deps = [ "jsoncpp:jsoncpp" ]
+    external_deps += [ "jsoncpp:jsoncpp" ]
     if (is_component_build) {
       external_deps += [ "bounds_checking_function:libsec_shared" ]
     } else {
@@ -852,9 +855,12 @@ if (use_oh_skia && !is_arkui_x) {
     deps = [
       ":fontmgr_symbol_load",
       ":typeface_freetype",
-      "${skia_third_party_dir}/expat",
+      #"${skia_third_party_dir}/expat",
     ]
-    external_deps = [ "jsoncpp:jsoncpp" ]
+    external_deps = [ 
+      "jsoncpp:jsoncpp",
+      "expat:expat"
+    ]
     if (is_component_build) {
       external_deps += [ "bounds_checking_function:libsec_shared" ]
     } else {
@@ -1409,7 +1415,10 @@ optional("jpeg_decode") {
   enabled = skia_use_libjpeg_turbo_decode
   public_defines = [ "SK_CODEC_DECODES_JPEG" ]
 
-  deps = [ "${skia_third_party_dir}/libjpeg-turbo:libjpeg" ]
+  #deps = [ "${skia_third_party_dir}/libjpeg-turbo:libjpeg" ]
+  external_deps = [
+    "libjpeg-turbo:turbojpeg_static",
+  ]
   sources = [
     "src/codec/SkJpegCodec.cpp",
     "src/codec/SkJpegDecoderMgr.cpp",
@@ -1490,8 +1499,11 @@ optional("pdf") {
   sources = skia_pdf_sources
   sources_when_disabled = [ "src/pdf/SkDocument_PDF_None.cpp" ]
   if (skia_use_icu && skia_use_harfbuzz && skia_pdf_subset_harfbuzz) {
-    deps += [ "${skia_third_party_dir}/harfbuzz" ]
+    #deps += [ "${skia_third_party_dir}/harfbuzz" ]
     defines = [ "SK_PDF_USE_HARFBUZZ_SUBSET" ]
+    external_deps += [
+      "harfbuzz:harfbuzz_static",
+    ]
   } else if (skia_use_icu && skia_use_sfntly) {
     deps += [ "${skia_third_party_dir}/sfntly" ]
     defines = [ "SK_PDF_USE_SFNTLY" ]
@@ -1509,7 +1521,8 @@ optional("png_decode") {
   enabled = skia_use_libpng_decode
   public_defines = [ "SK_CODEC_DECODES_PNG" ]
 
-  deps = [ "${skia_third_party_dir}/libpng" ]
+  #deps = [ "${skia_third_party_dir}/libpng" ]
+  external_deps = [ "libpng/libpng" ]
   sources = [
     "src/codec/SkIcoCodec.cpp",
     "src/codec/SkPngCodec.cpp",
@@ -1531,9 +1544,15 @@ optional("raw") {
   public_defines = [ "SK_CODEC_DECODES_RAW" ]
 
   deps = [
-    "${skia_third_party_dir}/dng_sdk",
-    "${skia_third_party_dir}/libjpeg-turbo:libjpeg",
-    "${skia_third_party_dir}/piex",
+    #"${skia_third_party_dir}/dng_sdk",
+    #"${skia_third_party_dir}/libjpeg-turbo:libjpeg",
+    #"${skia_third_party_dir}/piex",
+  ]
+
+  external_deps = [
+    "dng_sdk:dng_sdk",
+    "libjpeg-turbo:turbojpeg_static",
+    "piex:piex",
   ]
 
   # SkRawCodec catches any exceptions thrown by dng_sdk, insulating the rest of
@@ -1565,7 +1584,10 @@ optional("typeface_freetype") {
     enabled = skia_use_freetype
   }
 
-  deps = [ "${skia_third_party_dir}/freetype2" ]
+  #deps = [ "${skia_third_party_dir}/freetype2" ]
+  external_deps = [
+    "freetype:freetype_static",
+  ]
   if (defined(external_deps)) {
     external_deps += [ "bounds_checking_function:libsec_shared" ]
   } else {
@@ -1583,7 +1605,8 @@ optional("webp_decode") {
   enabled = skia_use_libwebp_decode
   public_defines = [ "SK_CODEC_DECODES_WEBP" ]
 
-  deps = [ "${skia_third_party_dir}/libwebp" ]
+  #deps = [ "${skia_third_party_dir}/libwebp" ]
+  external_deps = [ "libwebp:libwebp" ]
   sources = [ "src/codec/SkWebpCodec.cpp" ]
 }
 
@@ -1591,7 +1614,8 @@ optional("webp_encode") {
   enabled = skia_use_libwebp_encode
   public_defines = [ "SK_ENCODE_WEBP" ]
 
-  deps = [ "${skia_third_party_dir}/libwebp" ]
+  #deps = [ "${skia_third_party_dir}/libwebp" ]
+  external_deps = [ "libwebp:libwebp" ]
   sources = [ "src/images/SkWebpEncoder.cpp" ]
 }
 
@@ -1607,7 +1631,8 @@ optional("xml") {
   enabled = skia_use_expat
   public_defines = [ "SK_XML" ]
 
-  deps = [ "${skia_third_party_dir}/expat" ]
+  #deps = [ "${skia_third_party_dir}/expat" ]
+  external_deps = [ "expat:expat" ]
   sources = [
     "src/svg/SkSVGCanvas.cpp",
     "src/svg/SkSVGDevice.cpp",
@@ -1666,7 +1691,7 @@ if (use_oh_skia) {
   }
 
   config("harfbuzz_config") {
-    include_dirs = [ "//third_party/skia/third_party/externals/harfbuzz/src" ]
+    #include_dirs = [ "//third_party/skia/third_party/externals/harfbuzz/src" ]
 
     defines = [
       "HAVE_ICU",
@@ -1679,7 +1704,7 @@ if (use_oh_skia) {
   }
 
   config("icu_config") {
-    include_dirs = [ "${skia_third_party_dir}/externals/icu/source/common" ]
+    #include_dirs = [ "${skia_third_party_dir}/externals/icu/source/common" ]
     if (is_arkui_x) {
       include_dirs = []
       include_dirs = [ "//third_party/icu/icu4c/source/common" ]
@@ -1941,7 +1966,7 @@ if (use_oh_skia) {
       ":fontmgr_ohos",
       ":fontmgr_win",
       ":fontmgr_win_gdi",
-      ":pdf",
+      #":pdf",
       ":skcms",
       ":xps",
     ]
@@ -2893,9 +2918,9 @@ if (skia_enable_tools) {
       ":skia",
       ":test",
       ":tool_utils",
-      "${skia_third_party_dir}/libpng",
-      "${skia_third_party_dir}/libwebp",
-      "${skia_third_party_dir}/zlib",
+      #"${skia_third_party_dir}/libpng",
+      #"${ohos_skia_third_party_dir}/libwebp",
+      #"${skia_third_party_dir}/zlib",
       "experimental/skrive:tests",
       "experimental/sktext:tests",
       "modules/skottie:tests",
@@ -2903,6 +2928,9 @@ if (skia_enable_tools) {
       "modules/sksg:tests",
       "modules/skshaper",
       "modules/svg:tests",
+    ]
+    external_deps = [
+      "libpng:libpng"
     ]
     if (use_oh_skia) {
       deps -= [
@@ -2985,8 +3013,9 @@ if (skia_enable_tools) {
     deps = [
       ":flags",
       ":skia",
-      "${skia_third_party_dir}/libpng",
+      #"${skia_third_party_dir}/libpng",
     ]
+    external_deps = [ "libpng:libpng" ]
     if (use_oh_skia) {
       deps -= [ ":skia" ]
       deps += [ ":skia_canvaskit" ]
@@ -3938,9 +3967,10 @@ if (skia_enable_tools) {
         "tools/fonts/TestTypeface.cpp",
       ]
       deps = [
-        "${skia_third_party_dir}/libpng",
+        #"${skia_third_party_dir}/libpng",
         "modules/svg",
       ]
+      external_deps = [ "libpng:libpng" ]
     }
 
     libfuzzer_app("api_draw_functions") {
@@ -3981,7 +4011,8 @@ if (skia_enable_tools) {
         "tools/debugger/DrawCommand.cpp",
         "tools/debugger/JsonWriteBuffer.cpp",
       ]
-      deps = [ "${skia_third_party_dir}/libpng" ]
+      #deps = [ "${skia_third_party_dir}/libpng" ]
+      external_deps = [ "libpng:libpng" ]
     }
 
     libfuzzer_app("api_path_measure") {
@@ -4028,9 +4059,10 @@ if (skia_enable_tools) {
         "tools/fonts/TestTypeface.cpp",
       ]
       deps = [
-        "${skia_third_party_dir}/libpng",
+        #"${skia_third_party_dir}/libpng",
         "modules/svg",
       ]
+      external_deps = [ "libpng:libpng" ]
     }
 
     libfuzzer_app("api_regionop") {
@@ -4063,9 +4095,10 @@ if (skia_enable_tools) {
           "tools/fonts/TestTypeface.cpp",
         ]
         deps = [
-          "${skia_third_party_dir}/libpng",
+          #"${skia_third_party_dir}/libpng",
           "modules/svg",
         ]
+        external_deps = [ "libpng:libpng" ]
       }
     }
 
@@ -4089,9 +4122,10 @@ if (skia_enable_tools) {
         "tools/fonts/TestTypeface.cpp",
       ]
       deps = [
-        "${skia_third_party_dir}/libpng",
+        #"${skia_third_party_dir}/libpng",
         "modules/svg",
       ]
+      external_deps = [ "libpng:libpng" ]
     }
 
     libfuzzer_app("api_skparagraph") {
@@ -4122,9 +4156,10 @@ if (skia_enable_tools) {
         "tools/fonts/TestTypeface.cpp",
       ]
       deps = [
-        "${skia_third_party_dir}/libpng",
+        #"${skia_third_party_dir}/libpng",
         "modules/svg",
       ]
+      external_deps = [ "libpng:libpng" ]
     }
 
     libfuzzer_app("png_encoder") {

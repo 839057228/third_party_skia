@@ -13,4 +13,5 @@
 
 skia_root_dir = "//third_party/skia"
 skia_third_party_dir = "//third_party/skia/third_party"
+ohos_skia_third_party_dir = "//third_party/"
 skia_modules_dir = "//third_party/skia/modules"
