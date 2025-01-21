@@ -150,7 +150,9 @@ public:
     SkRect clip() const {
         return SkRect::MakeXYWH(fOffset.fX, fOffset.fY, fAdvance.fX, fAdvance.fY);
     }
-
+    const SkSTArray<PARAM_64, SkPoint, true>& getAutoSpacings() const {
+        return fAutoSpacings;
+    }
     void addSpacesAtTheEnd(SkScalar space, Cluster* cluster);
     SkScalar addSpacesEvenly(SkScalar space, Cluster* cluster);
     SkScalar addSpacesEvenly(SkScalar space);
@@ -448,6 +450,8 @@ public:
     bool isWordBreak() const { return isWhitespaceBreak() || isHardBreak() || isSoftBreak() || run().isPlaceholder(); }
 #ifdef OHOS_SUPPORT
     bool isTabulation() const { return fIsTabulation; }
+    bool isPunctuation() const { return fIsPunctuation; }
+    bool isEllipsis() const { return fIsEllipsis; }
     bool needAutoSpacing() const { return fNeedAutoSpacing; }
     void enableHyphenBreak() { fHyphenBreak = true; }
     bool isHyphenBreak() const { return fHyphenBreak; }
@@ -515,6 +519,8 @@ private:
     bool fIsIdeographic;
 #ifdef OHOS_SUPPORT
     bool fIsTabulation;
+    bool fIsPunctuation{false};
+    bool fIsEllipsis{false};
     bool fNeedAutoSpacing; // depend on last cluster flag
     bool fHyphenBreak{false};
 #endif

@@ -36,7 +36,6 @@ struct DecorationContext {
 };
 class TextLine {
 public:
-
     struct ClipContext {
       const Run* run;
       size_t pos;
@@ -65,6 +64,38 @@ public:
         DEFAULT = 0,            // default
         READ_REPLACED_WORD = 1,  // read replaced word
         READ_ELLIPSIS_WORD = 2, // read ellipsis word
+    };
+
+    struct HighLevelInfo {
+        ClusterIndex clusterIndex{SIZE_MAX};
+        bool isClusterPunct{false};
+        SkScalar punctWidths{0.0f};
+        SkScalar highLevelOffset{0.0f};
+    };
+
+    struct MiddleLevelInfo {
+        ClusterIndex clusterIndex{SIZE_MAX};
+        bool isPrevClusterSpace{true};
+    };
+
+    struct ClusterLevelsIndices {
+        std::vector<HighLevelInfo> highLevelIndices;
+        std::vector<MiddleLevelInfo> middleLevelIndices;
+        std::vector<ClusterIndex> LowLevelIndices;
+        SkScalar middleLevelOffset{0.0f};
+        SkScalar lowLevelOffset{0.0f};
+
+        bool empty()
+        {
+            return highLevelIndices.empty() && middleLevelIndices.empty() && LowLevelIndices.empty();
+        }
+    };
+
+    enum class ShiftLevel {
+        Undefined,
+        HighLevel, // Level 1 Label: Punctuation
+        MiddleLevel, // Level-2 label: WhitespaceBreak, between ideographic and non-ideographic characters
+        LowLevel // Level-3 label: Between ideographic characters
     };
 #endif
 
@@ -218,6 +249,8 @@ public:
     std::map<int32_t, double> getIndexAndOffsets(bool& isHardBreak) const;
     double getAlignmentOffset(double alignmentFactor, double alignmentWidth) const;
     SkRect generatePaintRegion(SkScalar x, SkScalar y);
+    void updateClusterOffsets(const Cluster* cluster, SkScalar shift, SkScalar prevShift);
+    void justifyUpdateRtlWidth(const SkScalar maxWidth, const SkScalar textLen);
     void setBreakWithHyphen(bool breakWithHyphen) { this->fBreakWithHyphen = breakWithHyphen; }
     bool getBreakWithHyphen() { return this->fBreakWithHyphen; }
 #endif
@@ -228,9 +261,7 @@ private:
         RectStyle roundRectStyle;
         SkRect rect;
     };
-
     void justify(SkScalar maxWidth);
-
     void buildTextBlob(TextRange textRange, const TextStyle& style, const ClipContext& context);
     void paintBackground(ParagraphPainter* painter,
                          SkScalar x,
