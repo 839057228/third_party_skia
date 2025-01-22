@@ -134,6 +134,7 @@ public:
 
 #ifdef OHOS_SUPPORT
     TextRange getEllipsisTextRange() override;
+    std::vector<size_t> getLineHyphenPos() override;
 #endif
 
     TextLine& addLine(SkVector offset, SkVector advance,

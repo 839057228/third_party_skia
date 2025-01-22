@@ -694,6 +694,25 @@ TextRange ParagraphImpl::getEllipsisTextRange() {
     }
     return EMPTY_RANGE;
 }
+
+std::vector<size_t> ParagraphImpl::getLineHyphenPos()
+{
+    std::vector<size_t> result;
+    if (fState < kLineBroken) {
+        return result;
+    }
+
+    for(auto & line:fLines){
+        size_t num =0;
+        if(line.getBreakWithHyphen()){
+            if(line.ellipsis() != nullptr){
+                num = line.text().end;
+            }
+        }
+        result.emplace_back(num);
+    }
+    return result;
+}
 #endif
 
 void ParagraphImpl::resetContext() {
