@@ -256,7 +256,7 @@ void processPattern(const Pattern* p, size_t i, uint32_t& ix, std::vector<uint16
         size_t currentIndex{0};
         // when we reach pattern node (leaf), we need to increase ix by one because of our
         // own code offset
-        for (size_t j = i - ix; j <= i && currentIndex < count; j++) {
+        for (size_t j = i - ix; j < res.size() && currentIndex < count; j++) {
             res[j] = std::max(res[j], (p->patterns[currentIndex]));
             currentIndex++;
         }
@@ -290,14 +290,13 @@ void processLinear(uint16_t* data, size_t i, uint32_t& ix, std::vector<uint16_t>
     }
     uint32_t offset = count + (count & 0x1) + 1; // need to deal with end marker (+1)
     const Pattern* matchPattern = reinterpret_cast<const Pattern*>(data + offset);
-    // with linear, pattern has extra byte for the node on front of pattern
-    size_t index{1};
-    for (size_t j = i - origPos - count; j <= i && index < matchPattern->count; j++) {
+    size_t index{0};
+    for (size_t j = i - origPos - count; j < res.size() && index < matchPattern->count; j++) {
         res[j] = std::max(res[j], matchPattern->patterns[index]);
         index++;
     }
     // linear pattern may consists on several patterns so peek if there is next one to recurse
-    offset += matchPattern->count / 2 + 1;
+    offset += (matchPattern->count >> 1) + 1;
     if (*(data + offset) != 0) { // peek if there is more to come
         ix--; // because of recursion
         return processLinear(data + offset, i + count, ix, word, res);
@@ -353,7 +352,7 @@ void findBreakByType(HyphenFindBreakParam& param, const size_t& index, std::vect
         nextOffset++;
         if (p->count != 0) {
             processPattern(p, index, ix, target, result);
-            nextOffset += p->count / 2;
+            nextOffset += p->count >> 1;
         }
 
         if (type == PathType::PATTERN) {
