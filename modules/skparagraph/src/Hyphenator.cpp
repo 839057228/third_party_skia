@@ -252,23 +252,14 @@ void formatTarget(std::vector<uint16_t>& target)
 
 void processPattern(const Pattern* p, size_t i, uint32_t& ix, std::vector<uint16_t>& word, std::vector<uint8_t>& res)
 {
-    uint16_t code = p->code;
-    // if the code point is defined, the sub index refers to code next to this node
-    if (code) {
-        if (code != word[i - ix]) {
-            return;
+    if (uint16_t count = p->count) {
+        size_t currentIndex{0};
+        // when we reach pattern node (leaf), we need to increase ix by one because of our
+        // own code offset
+        for (size_t j = i - ix; j <= i && currentIndex < count; j++) {
+            res[j] = std::max(res[j], (p->patterns[currentIndex]));
+            currentIndex++;
         }
-    } else {
-        // so qe need to substract if this is the direct ref
-        ix--;
-    }
-    uint16_t count = p->count;
-    size_t currentIndex{0};
-    // when we reach pattern node (leaf), we need to increase ix by one because of our
-    // own code offset
-    for (size_t j = i - ix; j <= i && currentIndex < count; j++) {
-        res[j] = std::max(res[j], (p->patterns[currentIndex]));
-        currentIndex++;
     }
 }
 
@@ -297,12 +288,19 @@ void processLinear(uint16_t* data, size_t i, uint32_t& ix, std::vector<uint16_t>
     if (!match) {
         return;
     }
-    uint32_t offset = count + (count & 0x1);
+    uint32_t offset = count + (count & 0x1) + 1; // need to deal with end marker (+1)
     const Pattern* matchPattern = reinterpret_cast<const Pattern*>(data + offset);
-    size_t index{0};
+    // with linear, pattern has extra byte for the node on front of pattern
+    size_t index{1};
     for (size_t j = i - origPos - count; j <= i && index < matchPattern->count; j++) {
         res[j] = std::max(res[j], matchPattern->patterns[index]);
         index++;
+    }
+    // linear pattern may consists on several patterns so peek if there is next one to recurse
+    offset += matchPattern->count / 2 + 1;
+    if (*(data + offset) != 0) { // peek if there is more to come
+        ix--; // because of recursion
+        return processLinear(data + offset, i + count, ix, word, res);
     }
 }
 
@@ -351,10 +349,15 @@ void findBreakByType(HyphenFindBreakParam& param, const size_t& index, std::vect
     while (true) {
         //   read access type (header) or null (break)
         //   move (remove mask bits and add static offset)
+        auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
+        nextOffset++;
+        if (p->count != 0) {
+            processPattern(p, index, ix, target, result);
+            nextOffset += p->count / 2;
+        }
+
         if (type == PathType::PATTERN) {
             // if we have reached pattern, apply it to result
-            auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
-            processPattern(p, index, ix, target, result);
             // loop breaks
             break;
             // else if we can directly point to next entry
@@ -386,21 +389,11 @@ void findBreakByType(HyphenFindBreakParam& param, const size_t& index, std::vect
     }
 }
 
-std::vector<uint8_t> findBreaks(const std::vector<uint8_t>& hyphenatorData, std::vector<uint16_t>& target)
+void findBreaks(const std::vector<uint8_t>& hyphenatorData, std::vector<uint16_t>& target, std::vector<uint8_t>& result)
 {
-    std::vector<uint8_t> result;
-    result.resize(target.size());
-
-    if (hyphenatorData.empty()) {
-        return result;
-    }
-
-    formatTarget(target);
-    result.resize(target.size(), 0);
-
     HyphenTableInfo hyphenInfo;
     if (!hyphenInfo.initHyphenTableInfo(hyphenatorData)) {
-        return result;
+        return;
     }
 
     if (target.size() > 0) {
@@ -416,24 +409,45 @@ std::vector<uint8_t> findBreaks(const std::vector<uint8_t>& hyphenatorData, std:
             findBreakByType(param, i, target, result);
         }
     }
-
-    result.erase(result.cbegin());
-    result.pop_back();
-    return result;
 }
 
-std::vector<uint8_t> Hyphenator::findBreakPositions(const std::vector<uint8_t>& hyphenatorData, const SkString& text,
+size_t getLanguagespecificLeadingBounds(const std::string& locale)
+{
+    size_t lead = 2; // hardcoded for the most of the language pattern files
+    if (locale == "ka" || locale == "hy" || locale == "zh-ph" || locale == "el-monoton" || locale == "el-polyton") {
+        lead = 1;
+    }
+    return lead + 1; // we pad the target with surrounding marks ('.'), thus +1
+ }
+
+size_t getLanguagespecificTrailingBounds(const std::string& locale)
+{
+    size_t trail = 2; // hardcoded for the most of the language pattern files
+    if (locale == "en-gb" || locale == "et" || locale == "th" || locale == "pt" || locale == "ga" || locale == "cs"
+        || locale == "cy" || locale == "sk" || locale == "en-us") {
+        trail = 3;
+    } else if (locale == "el-monoton" || locale == "el-polyton") {
+        trail = 1;
+    }
+    return trail + 1; // we pad the target with surrounding marks ('.'), thus +1
+}
+
+std::vector<uint8_t> Hyphenator::findBreakPositions(const SkString& locale, const SkString& text,
                                                     size_t startPos, size_t endPos)
 {
+    const std::string dummy(locale.c_str());
+    auto hyphenatorData = getHyphenatorData(dummy);
     std::vector<uint8_t> result;
+
     if (startPos > text.size() || endPos > text.size() || startPos > endPos) {
         TEXT_LOGE("hyphen error pos %{public}zu %{public}zu %{public}zu", text.size(), startPos, endPos);
         return result;
     }
-    const auto lastword = std::string(text.c_str() + startPos, text.c_str() + endPos);
+    const auto leadingHyphmins = getLanguagespecificLeadingBounds(dummy);
+    const auto trailingHyphmins = getLanguagespecificTrailingBounds(dummy);
     // resolve potential break positions
-    if (!hyphenatorData.empty() && startPos + HYPHEN_WORD_SHIFT < endPos) {
-        // need to have at least 4 characters for hyphenator to process
+    if (!hyphenatorData.empty() && startPos + leadingHyphmins + trailingHyphmins < endPos) {
+        // typically need to have at least 4 characters for hyphenator to process
         // This a tricky bit, hyphenator expetcs an array of utf16, we have utf8 in fText and
         // unicode in fUnicodeText Best match currently is obtained running a conversion from utf8
         // toutf16 but it wastes a bit of memory & cpu clean this up once the dust settles a bit
@@ -451,8 +465,20 @@ std::vector<uint8_t> Hyphenator::findBreakPositions(const std::vector<uint8_t>& 
                 word.push_back(U16_TRAIL(c));
             }
         }
+        formatTarget(word);
+        // Bulgarian pattern file tells only the positions where
+        // breaking is not allowed, need to default allowing break
+        const uint8_t defaultValue = locale == SkString("bg") ? 1 : 0;
+        result.resize(word.size(), defaultValue);
 
-        result = findBreaks(hyphenatorData, word);
+        findBreaks(hyphenatorData, word, result);
+
+        for (size_t ii = 0 ; ii < leadingHyphmins ; ii++) {
+            result[ii] = 0;
+        }
+        // remove markers
+        result.erase(result.cbegin());
+        result.erase(result.cbegin() + result.size() - trailingHyphmins, result.cend());
     }
     return result;
 }
