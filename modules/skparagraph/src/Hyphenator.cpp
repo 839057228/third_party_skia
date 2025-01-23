@@ -121,8 +121,9 @@ struct HyphenSubTable {
 
         uint32_t baseOffset = *(hyphenInfo.maindict + offset - 1); // previous entry end
         uint32_t initialValue = *(hyphenInfo.maindict + offset);
-        if (initialValue == 0) {
-            // 0 is never valid offset from maindict
+        this->type = (PathType)(initialValue >> HYPHEN_SHIFT_BITS_30);
+        // direct and pairs need to have offset different from zero
+        if (initialValue == 0 && (type == PathType::DIRECT || type == PathType::PAIRS)) {
             return false;
         }
         // base offset is 16 bit
@@ -132,7 +133,6 @@ struct HyphenSubTable {
         // get a subtable according character
         // once: read as 32bit, the rest of the access will be 16bit (13bit for offsets)
         this->nextOffset = (initialValue & 0x3fffffff);
-        this->type = (PathType)(initialValue >> HYPHEN_SHIFT_BITS_30);
         return true;
     }
 };
