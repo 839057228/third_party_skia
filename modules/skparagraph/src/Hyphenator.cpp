@@ -445,11 +445,8 @@ std::vector<uint8_t> Hyphenator::findBreakPositions(const SkString& locale, cons
     const auto leadingHyphmins = getLanguagespecificLeadingBounds(dummy);
     const auto trailingHyphmins = getLanguagespecificTrailingBounds(dummy);
     // resolve potential break positions
-    if (!hyphenatorData.empty() && startPos + leadingHyphmins + trailingHyphmins < endPos) {
+    if (!hyphenatorData.empty() && startPos + std::max(leadingHyphmins, trailingHyphmins) <= endPos) {
         // typically need to have at least 4 characters for hyphenator to process
-        // This a tricky bit, hyphenator expetcs an array of utf16, we have utf8 in fText and
-        // unicode in fUnicodeText Best match currently is obtained running a conversion from utf8
-        // toutf16 but it wastes a bit of memory & cpu clean this up once the dust settles a bit
         const auto lastword = std::string(text.c_str() + startPos, text.c_str() + endPos);
         std::vector<uint16_t> word;
         int32_t i = 0;
@@ -477,7 +474,9 @@ std::vector<uint8_t> Hyphenator::findBreakPositions(const SkString& locale, cons
         }
         // remove markers
         result.erase(result.cbegin());
-        result.erase(result.cbegin() + result.size() - trailingHyphmins, result.cend());
+        // it is ont completely clear if hyphmins should be applied break before or after
+        // if we give it bit more space we get e.g. 'king*dom' to work properly with en-gb
+        result.erase(result.cbegin() + result.size() - trailingHyphmins + 1, result.cend());
     }
     return result;
 }
