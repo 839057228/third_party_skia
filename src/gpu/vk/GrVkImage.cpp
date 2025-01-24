@@ -8,6 +8,9 @@
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
 #include "include/gpu/vk/GrVulkanTracker.h"
 #endif
+#ifdef SKIA_DFX_FOR_VKIMAGE_CORETRACE
+#include "include/gpu/vk/GrVkGraphicCoreTrace.h"
+#endif
 #include "src/gpu/vk/GrVkImage.h"
 
 #include "src/gpu/vk/GrVkGpu.h"
@@ -23,6 +26,8 @@ sk_sp<GrVkImage> GrVkImage::MakeStencil(GrVkGpu* gpu,
                                         SkISize dimensions,
                                         int sampleCnt,
                                         VkFormat format) {
+    RECORD_VKIMAGE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRVKIMAGE_MAKESTENCIL);
     VkImageUsageFlags vkUsageFlags =
             VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
     return GrVkImage::Make(gpu,
@@ -71,6 +76,8 @@ sk_sp<GrVkImage> GrVkImage::MakeTexture(GrVkGpu* gpu,
                                         int numSamples,
                                         SkBudgeted budgeted,
                                         GrProtected isProtected) {
+    RECORD_VKIMAGE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRVKIMAGE_MAKETEXTURE);
     UsageFlags usageFlags = UsageFlags::kTexture;
     VkImageUsageFlags vkUsageFlags = VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT |
                                      VK_IMAGE_USAGE_TRANSFER_DST_BIT;
@@ -141,6 +148,8 @@ sk_sp<GrVkImage> GrVkImage::Make(GrVkGpu* gpu,
                                  GrProtected isProtected,
                                  GrMemoryless memoryless,
                                  SkBudgeted budgeted) {
+    RECORD_VKIMAGE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRVKIMAGE_MAKE);
     GrVkImage::ImageDesc imageDesc;
     imageDesc.fImageType = VK_IMAGE_TYPE_2D;
     imageDesc.fFormat = format;
@@ -184,6 +193,8 @@ sk_sp<GrVkImage> GrVkImage::MakeWrapped(GrVkGpu* gpu,
                                         GrWrapOwnership ownership,
                                         GrWrapCacheable cacheable,
                                         bool forSecondaryCB) {
+    RECORD_VKIMAGE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRVKIMAGE_MAKEWRAPPED);
     sk_sp<const GrVkImageView> framebufferView;
     sk_sp<const GrVkImageView> textureView;
     if (!forSecondaryCB) {
@@ -268,11 +279,15 @@ GrVkImage::GrVkImage(GrVkGpu* gpu,
         , fFramebufferView(std::move(framebufferView))
         , fTextureView(std::move(textureView))
         , fIsBorrowed(GrBackendObjectOwnership::kBorrowed == ownership) {
+    RECORD_VKIMAGE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRVKIMAGE_GRVKIMAGE);
     this->init(gpu, forSecondaryCB);
     this->registerWithCacheWrapped(cacheable);
 }
 
 void GrVkImage::init(GrVkGpu* gpu, bool forSecondaryCB) {
+    RECORD_VKIMAGE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_DEVICE_DRAWTEXTURE_DRAW_IMAGE);
     SkASSERT(fMutableState->getImageLayout() == fInfo.fImageLayout);
     SkASSERT(fMutableState->getQueueFamilyIndex() == fInfo.fCurrentQueueFamily);
 #ifdef SK_DEBUG
@@ -632,6 +647,23 @@ void GrVkImage::Resource::dumpVkImageResource(std::stringstream& dump) {
 
 void GrVkimage::Resource::RecordFreeVkImage(bool isBorrowed) const {
     ParallelDebug::VkImageDestroyRecord::Record(fImage, isBorrowed, fCaller, fAlloc.fMemory);
+}
+#endif
+
+#ifdef SKIA_DFX_FOR_VKIMAGE_CORETRACE
+void GrVkImage::dumpVkImageCoreTrace(std::stringstream& dump) const {
+    VkMemoryRequirements memRequirements;
+    VK_CALL(getVkGpu(), GetImageMemoryRequirements(getVkGpu()->device(), image(), &memRequirements));
+    VkDeviceSize imageSize = memRequirements.size;
+
+    fResource->dumpVkImageAddress(dump);
+    dump << "Borrowed: " << isBorrowed() << ", " << "ImageSize: " << imageSize << ", ";
+    fResource->vCaller->Dump(dump);
+    dump << "\n";
+}
+
+void GrVkImage::Resource::dumpVkImageAddress(std::stringstream& dump) {
+    dump << "Address: " << fResource->fImage << ", ";
 }
 #endif
 

@@ -9,6 +9,7 @@
 #include "src/gpu/GrSurfaceProxyPriv.h"
 
 #include "include/gpu/GrRecordingContext.h"
+#include "include/gpu/vk/GrVkGraphicCoreTrace.h"
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
 #include "include/gpu/vk/GrVulkanTrackerInterface.h"
 #endif
@@ -145,6 +146,8 @@ sk_sp<GrSurface> GrSurfaceProxy::createSurfaceImpl(GrResourceProvider* resourceP
                                                    int sampleCnt,
                                                    GrRenderable renderable,
                                                    GrMipmapped mipMapped) const {
+    RECORD_VKIMAGE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRSURFACEPROXY_CREATESURFACEIMPL);
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
     NodeIdHelper helper(fNodeId);
 #endif
@@ -229,6 +232,8 @@ void GrSurfaceProxy::assign(sk_sp<GrSurface> surface) {
 bool GrSurfaceProxy::instantiateImpl(GrResourceProvider* resourceProvider, int sampleCnt,
                                      GrRenderable renderable, GrMipmapped mipMapped,
                                      const GrUniqueKey* uniqueKey) {
+    RECORD_VKIMAGE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRSURFACEPROXY_INSTANTIATEIMPL);
     SkASSERT(!this->isLazy());
     if (fTarget) {
         if (uniqueKey && uniqueKey->isValid()) {
@@ -466,6 +471,8 @@ void GrSurfaceProxyPriv::exactify(bool allocatedCaseOnly) {
 }
 
 bool GrSurfaceProxyPriv::doLazyInstantiation(GrResourceProvider* resourceProvider) {
+    RECORD_VKIMAGE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRSURFACEPROXYPRIV_DOLAZYINSTANTIATION);
     SkASSERT(fProxy->isLazy());
 
     sk_sp<GrSurface> surface;
