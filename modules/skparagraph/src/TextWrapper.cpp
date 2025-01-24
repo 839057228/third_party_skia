@@ -87,8 +87,7 @@ size_t TextWrapper::tryBreakWord(Cluster *startCluster, Cluster *endOfClusters,
     }
 
     auto locale = owner->paragraphStyle().getTextStyle().getLocale();
-    auto hyphenatorData = Hyphenator::getInstance().getHyphenatorData(locale.c_str());
-    auto result = Hyphenator::getInstance().findBreakPositions(hyphenatorData, owner->fText, startPos, endPos);
+    auto result = Hyphenator::getInstance().findBreakPositions(locale, owner->fText, startPos, endPos);
 
     endPos = startPos;
     size_t ix = 0;
@@ -543,9 +542,8 @@ struct TextWrapScorer {
         if (hyphenEnabled && !prevWasWhitespace && isWhitespace && endCluster != startCluster &&
             endCluster > startCluster) {
             prevWasWhitespace = true;
-            auto hyphenatorData = Hyphenator::getInstance().getHyphenatorData(locale.c_str());
             auto results = Hyphenator::getInstance().findBreakPositions(
-                hyphenatorData, parent.fText, startCluster->textRange().start, endCluster->textRange().end);
+                locale, parent.fText, startCluster->textRange().start, endCluster->textRange().end);
             CheckHyphenBreak(results, parent, startCluster);
             if (clusterIx + 1 < parent.clusters().size()) {
                 startCluster = &cluster + 1;
