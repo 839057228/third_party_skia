@@ -1911,7 +1911,7 @@ void TextLine::getRectsForRange(TextRange textRange0,
 
             auto intersect = textRange * textRange0;
 #ifdef OHOS_SUPPORT
-            if (intersect.empty() && !this->fBreakWithHyphen) {
+            if (intersect.empty() && !(this->fBreakWithHyphen && textRange0.end == fText.end && run->isEllipsis())) {
 #else
             if (intersect.empty()) {
 #endif

@@ -87,6 +87,9 @@ public:
     virtual size_t lineNumber() = 0;
 
     virtual TextRange getEllipsisTextRange() = 0;
+#ifdef OHOS_SUPPORT
+    virtual std::vector<size_t> getLineHyphenPos() = 0;
+#endif
 
     virtual void markDirty() = 0;
 
