@@ -911,7 +911,7 @@ bool GrResourceCache::isPidAbnormal() const
 }
 
 // OH ISSUE: change the fbyte when the resource tag changes.
-void GrResourceCache::changeByteOfPid(int32_t beforePid, int32_t afterPid, size_t bytes)
+void GrResourceCache::changeByteOfPid(int32_t beforePid, int32_t afterPid, size_t bytes, bool beforeReAlloc, bool afterReAlloc)
 {
     if (beforePid) {
         auto& pidSize = fBytesOfPid[beforePid];

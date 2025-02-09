@@ -35,4 +35,11 @@ VkImageInvokeRecord* GenerateVkImageInvokeRecord();
 uint64_t GetNodeId();
 }
 
+// OH ISSUE if real alloc status is setted to true, vulkan memory will be accounted for MemorySnapshot
+// Supported interfaces: makeImageSnapshot, MakeFromBackendTexture
+// Constraint: Only effective in the current thread context.
+namespace ReAllocConfig {
+SK_API bool GetReAllocStatus();
+SK_API void SetReAllocStatus(bool ret);
+}
 #endif

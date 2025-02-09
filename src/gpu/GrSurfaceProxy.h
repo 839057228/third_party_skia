@@ -468,6 +468,8 @@ private:
 #endif
 
     GrProtected            fIsProtected;
+    // OH ISSUE: proxy resources real alloc status
+    bool                   fRealAllocProxy = false;
 
     int                     fTaskTargetCount = 0;
 

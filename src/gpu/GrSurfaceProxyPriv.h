@@ -9,9 +9,7 @@
 #define GrSurfaceProxyPriv_DEFINED
 
 #include "src/gpu/GrSurfaceProxy.h"
-#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
 #include "include/gpu/vk/GrVulkanTrackerInterface.h"
-#endif
 
 class GrResourceProvider;
 
@@ -49,9 +47,11 @@ public:
 
 private:
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
-    explicit GrSurfaceProxyPriv(GrSurfaceProxy* proxy) : fProxy(proxy), nodeId(ParallelDebug::GetNodeId()) {};
+    explicit GrSurfaceProxyPriv(GrSurfaceProxy* proxy) :
+        fProxy(proxy), nodeId(ParallelDebug::GetNodeId()), fRealAllocProxy(ReAllocConfig::GetReAllocStatus()) {};
 #else
-    explicit GrSurfaceProxyPriv(GrSurfaceProxy* proxy) : fProxy(proxy) {};
+    explicit GrSurfaceProxyPriv(GrSurfaceProxy* proxy) :
+        fProxy(proxy), fRealAllocProxy(ReAllocConfig::GetReAllocStatus()) {};
 #endif
     // Required until C++17 copy elision
     GrSurfaceProxyPriv(const GrSurfaceProxyPriv&) = default;
@@ -65,6 +65,8 @@ private:
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
     uint64_t nodeId;
 #endif
+    // OH ISSUE: proxy resources real alloc status
+    bool fRealAllocProxy = false;
 
     friend class GrSurfaceProxy; // to construct/copy this type.
 };

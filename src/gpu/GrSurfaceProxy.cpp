@@ -73,7 +73,8 @@ GrSurfaceProxy::GrSurfaceProxy(const GrBackendFormat& format,
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
         , fNodeId(ParallelDebug::GetNodeId())
 #endif
-        , fIsProtected(isProtected) {
+        , fIsProtected(isProtected)
+        , fRealAllocProxy(ReAllocConfig::GetReAllocStatus()) {
     SkASSERT(fFormat.isValid());
     SkASSERT(is_valid_non_lazy(dimensions));
 }
@@ -97,7 +98,8 @@ GrSurfaceProxy::GrSurfaceProxy(LazyInstantiateCallback&& callback,
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
         , fNodeId(ParallelDebug::GetNodeId())
 #endif
-        , fIsProtected(isProtected) {
+        , fIsProtected(isProtected)
+        , fRealAllocProxy(ReAllocConfig::GetReAllocStatus()) {
     SkASSERT(fFormat.isValid());
     SkASSERT(fLazyInstantiateCallback);
     SkASSERT(is_valid_lazy(dimensions, fit));
@@ -120,7 +122,8 @@ GrSurfaceProxy::GrSurfaceProxy(sk_sp<GrSurface> surface,
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
         , fNodeId(ParallelDebug::GetNodeId())
 #endif
-        , fIsProtected(fTarget->isProtected() ? GrProtected::kYes : GrProtected::kNo) {
+        , fIsProtected(fTarget->isProtected() ? GrProtected::kYes : GrProtected::kNo)
+        , fRealAllocProxy(ReAllocConfig::GetReAllocStatus()) {
     SkASSERT(fFormat.isValid());
 }
 
@@ -177,7 +180,7 @@ sk_sp<GrSurface> GrSurfaceProxy::createSurfaceImpl(GrResourceProvider* resourceP
     }
 
     if (fGrProxyTag.isGrTagValid()) {
-        surface->setResourceTag(fGrProxyTag);
+        surface->setResourceTag(fGrProxyTag, fRealAllocProxy);
 #ifdef SKIA_OHOS
         int64_t allocTime = GrPerfMonitorReporter::getCurrentTime() - currentTime;
         GrPerfMonitorReporter::GetInstance().recordTextureNode(fGrProxyTag.fName, allocTime);

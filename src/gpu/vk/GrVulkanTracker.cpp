@@ -94,3 +94,19 @@ void ParallelDebug::VkImageDestroyRecord::Dump(std::stringstream& ss)
     ss << timeStr << "VkImage: " << image_ << ", " << borrowed_ << ", " << memory_ << " ";
     caller_.Dump(ss);
 }
+
+namespace ReAllocConfig {
+// OH ISSUE: isReAlloc indicates whether the Vulkan memory(external and proxy)
+// in the current thread context should be calculated. 
+static thread_local bool isReAlloc = false ;
+
+bool GetReAllocStatus()
+{
+    return isReAlloc;
+}
+
+void SetReAllocStatus(bool ret)
+{
+    isReAlloc = ret;
+}
+}
