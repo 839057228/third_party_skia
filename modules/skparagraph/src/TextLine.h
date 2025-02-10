@@ -257,8 +257,8 @@ public:
     SkRect generatePaintRegion(SkScalar x, SkScalar y);
     void updateClusterOffsets(const Cluster* cluster, SkScalar shift, SkScalar prevShift);
     void justifyUpdateRtlWidth(const SkScalar maxWidth, const SkScalar textLen);
-    void setBreakWithHyphen(bool breakWithHyphen) { this->fBreakWithHyphen = breakWithHyphen; }
-    bool getBreakWithHyphen() { return this->fBreakWithHyphen; }
+    void setBreakWithHyphen(bool breakWithHyphen);
+    bool getBreakWithHyphen() const;
 #endif
 
 private:
