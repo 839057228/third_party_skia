@@ -944,9 +944,14 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
         } else {
             newWidth = maxWidth - parent->detectIndents(fLineNumber - 1);
         }
-        this->lookAhead(newWidth, end, parent->getApplyRoundingHack(), parent->getWordBreakType());
-
         auto lastLine = (hasEllipsis && unlimitedLines) || fLineNumber >= maxLines;
+        this->lookAhead(newWidth,
+                        end,
+                        parent->getApplyRoundingHack(),
+                        (lastLine && (parent->getWordBreakType() == WordBreakType::BREAK_HYPHEN))
+                                ? WordBreakType::NORMAL //lastLine does not need hyphenation, use NORMAL for ellipsis
+                                : parent->getWordBreakType());
+
         needEllipsis = hasEllipsis && !endlessLine && lastLine;
 
         this->moveForward(needEllipsis, parent->getWordBreakType() == WordBreakType::BREAK_ALL);
