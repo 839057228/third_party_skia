@@ -526,7 +526,7 @@ int FontConfig_OHOS::loadFont(const char* fname, FontJson& info, sk_sp<SkTypefac
         return ERROR_FONT_INVALID_STREAM;
     }
 
-    if (info.lang.find(fScript) != std::string::npos) {
+    if (!fScript.empty() && info.lang.find(fScript) != std::string::npos) {
         font.stream = std::move(stream);
     }
 
