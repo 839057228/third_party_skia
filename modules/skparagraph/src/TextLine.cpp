@@ -1715,7 +1715,8 @@ void TextLine::iterateThroughVisualRuns(EllipsisReadStrategy ellipsisReadStrateg
                 return;
             }
             totalWidth += width;
-        } else if(fHyphenRun != nullptr) { // not sure if this is basically valid in real life
+        }
+        if(fHyphenRun != nullptr) { // not sure if this is basically valid in real life
             if (!processInsertedRun(fHyphenRun.get(), runOffset, ellipsisReadStrategy, visitor, width)) {
                 return;
             }
@@ -1767,7 +1768,8 @@ void TextLine::iterateThroughVisualRuns(EllipsisReadStrategy ellipsisReadStrateg
             }
             runOffset += width;
             totalWidth += width;
-        } else if (runIndex == fHyphenIndex){
+        }
+        if (runIndex == fHyphenIndex){
             if (!processInsertedRun(fHyphenRun.get(), runOffset, ellipsisReadStrategy, visitor, width)) {
                 return;
             }
@@ -2821,9 +2823,9 @@ void TextLine::setBreakWithHyphen(bool breakWithHyphen)
         fHyphenRun->fTextRange = TextRange(cluster.textRange().end, cluster.textRange().end + 1);
         fHyphenRun->fClusterStart = cluster.textRange().end;
 
-        fWidthWithSpaces += fHyphenRun->fAdvance.fX;
-        fAdvance.fX = fWidthWithSpaces;
-        fGhostClusterRange.end = endIx;
+        fAdvance.fX += fHyphenRun->fAdvance.fX;
+        fWidthWithSpaces = fAdvance.fX;
+        fGhostClusterRange.end = fClusterRange.end;
         fHyphenIndex = cluster.runIndex();
         fText.end = cluster.textRange().end;
         fTextIncludingNewlines.end = cluster.textRange().end;
