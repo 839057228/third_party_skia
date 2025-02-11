@@ -490,6 +490,12 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
     // TODO: This rounding is done to match Flutter tests. Must be removed...
     auto floorWidth = rawWidth;
 
+#ifdef OHOS_SUPPORT
+    if (fState != kUnknown && !nearlyEqual(fOldWidth, rawWidth)) {
+        fState = kIndexed;
+    }
+#endif
+
     if (fParagraphStyle.getMaxLines() == 1 &&
         fParagraphStyle.getEllipsisMod() == EllipsisModal::MIDDLE) {
         fOldMaxWidth = rawWidth;
