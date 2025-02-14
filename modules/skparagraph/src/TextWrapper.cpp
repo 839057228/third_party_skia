@@ -180,8 +180,8 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
                     break;
                 }
                 // let hyphenator try before this if it is enabled
-            } else if ((wordBreakType == WordBreakType::BREAK_HYPHEN && attemptedHyphenate) ||
-                       cluster->isWhitespaceBreak() && !needEllipsis) {
+            } else if (cluster->isWhitespaceBreak() && ((wordBreakType != WordBreakType::BREAK_HYPHEN) ||
+                       (wordBreakType == WordBreakType::BREAK_HYPHEN && attemptedHyphenate && !needEllipsis))) {
                 // It's the end of the word
                 isFirstWord = false;
                 fClusters.extend(cluster);
