@@ -1724,7 +1724,7 @@ void TextLine::iterateThroughVisualRuns(EllipsisReadStrategy ellipsisReadStrateg
             }
             totalWidth += width;
         }
-        if(fHyphenRun != nullptr) { // not sure if this is basically valid in real life
+        if (fHyphenRun != nullptr) { // not sure if this is basically valid in real life
             if (!processInsertedRun(fHyphenRun.get(), runOffset, ellipsisReadStrategy, visitor, width)) {
                 return;
             }
@@ -1777,7 +1777,7 @@ void TextLine::iterateThroughVisualRuns(EllipsisReadStrategy ellipsisReadStrateg
             runOffset += width;
             totalWidth += width;
         }
-        if (runIndex == fHyphenIndex){
+        if (runIndex == fHyphenIndex) {
             if (!processInsertedRun(fHyphenRun.get(), runOffset, ellipsisReadStrategy, visitor, width)) {
                 return;
             }
