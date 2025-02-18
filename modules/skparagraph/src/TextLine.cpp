@@ -535,7 +535,15 @@ void TextLine::format(TextAlign align, SkScalar maxWidth, EllipsisModal ellipsis
             fShift = delta;
         }
     } else if (align == TextAlign::kRight) {
+#if OHOS_SUPPORT
+        if (fOwner->paragraphStyle().getTextDirection() == TextDirection::kRtl) {
+            fShift = maxWidth - this->width();
+        } else {
+            fShift = delta;
+        }
+#else
         fShift = delta;
+#endif
     } else if (align == TextAlign::kCenter) {
         fShift = delta / 2;
     }
@@ -2152,12 +2160,12 @@ void TextLine::extendCoordinateRange(PositionWithAffinity& positionWithAffinity)
     if (ellipsisModal == EllipsisModal::TAIL) {
         if (static_cast<size_t>(positionWithAffinity.position) > fOwner->getEllipsisTextRange().start &&
             static_cast<size_t>(positionWithAffinity.position) <= fOwner->getEllipsisTextRange().end) {
-            positionWithAffinity.position = fOwner->getEllipsisTextRange().end;
+            positionWithAffinity.position = static_cast<int32_t>(fOwner->getEllipsisTextRange().end);
         }
     } else if (ellipsisModal == EllipsisModal::HEAD) {
         if (static_cast<size_t>(positionWithAffinity.position) >= fOwner->getEllipsisTextRange().start &&
             static_cast<size_t>(positionWithAffinity.position) < fOwner->getEllipsisTextRange().end) {
-            positionWithAffinity.position = fOwner->getEllipsisTextRange().start;
+            positionWithAffinity.position = static_cast<int32_t>(fOwner->getEllipsisTextRange().start);
         }
     }
 }
@@ -2561,7 +2569,7 @@ RSRect TextLine::getImageBounds() const
 
     // The first space width of the line needs to be added to the x value.
     SkScalar startWhitespaceAdvance = 0.0;
-    int startWhitespaceCount = 0;
+    size_t startWhitespaceCount = 0;
     for (auto clusterIndex = fGhostClusterRange.start; clusterIndex < fGhostClusterRange.end; clusterIndex++) {
         if (fOwner->cluster(clusterIndex).isWhitespaceBreak()) {
             startWhitespaceAdvance += fOwner->cluster(clusterIndex).width();
