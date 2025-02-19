@@ -169,6 +169,7 @@ private:
 
     std::vector<std::string> fFontDir; // the directories where the fonts are
     const SkTypeface_FreeType::Scanner& fFontScanner;
+    std::string fScript;
     mutable std::mutex fFontMutex;
 
     int parseConfig(const char* fname);

@@ -24,6 +24,7 @@
 #include <parameters.h>
 #endif
 
+#include "loclikelysubtags.h"
 #include "SkFontStyle.h"
 #include "SkString.h"
 #include "securec.h"
@@ -34,6 +35,10 @@ static const char* PRODUCT_DEFAULT_CONFIG = "/system/etc/productfontconfig.json"
 #ifdef SK_BUILD_FONT_MGR_FOR_OHOS
 static const bool G_IS_HMSYMBOL_ENABLE =
     (std::atoi(OHOS::system::GetParameter("persist.sys.graphic.hmsymbolcfg.enable", "1").c_str()) != 0);
+const char* G_LOCALE_KEY = "persist.global.locale";
+const char* G_DEFAULT_LOCALE_KEY = "const.global.locale";
+const std::string G_LOCALE = OHOS::system::GetParameter(
+        G_LOCALE_KEY, OHOS::system::GetParameter(G_DEFAULT_LOCALE_KEY, "en-Latn-CN"));
 #else
 static const bool G_IS_HMSYMBOL_ENABLE = true;
 #endif
@@ -64,6 +69,12 @@ static const char* OHOS_DEFAULT_CONFIG = "/system/etc/fontconfig_ohos.json";
 FontConfig_OHOS::FontConfig_OHOS(const SkTypeface_FreeType::Scanner& fontScanner, const char* fname)
     : fFontScanner(fontScanner)
 {
+    UErrorCode error = U_ZERO_ERROR;
+    auto util = icu::XLikelySubtags::getSingleton(error);
+    if (error == U_ZERO_ERROR) {
+        auto res = util->makeMaximizedLsrFrom(icu::Locale::createFromName(G_LOCALE.c_str()), error);
+        fScript = res.script;
+    }
     int err = checkProductFile(fname);
     if (err != NO_ERROR) {
         return;
@@ -515,6 +526,10 @@ int FontConfig_OHOS::loadFont(
     SkTypeface_FreeType::Scanner::FontInfo fontInfo{ info.index, font.familyName, font.style, font.isFixedWidth };
     if (!fFontScanner.scanFont(stream.get(), fontInfo, range)) {
         return ERROR_FONT_INVALID_STREAM;
+    }
+
+    if (!fScript.empty() && info.lang.find(fScript) != std::string::npos) {
+        font.stream = std::move(stream);
     }
 
     const char* temp = (info.type == FontType::Generic) ? info.alias.c_str() : "";
