@@ -121,8 +121,9 @@ struct HyphenSubTable {
 
         uint32_t baseOffset = *(hyphenInfo.maindict + offset - 1); // previous entry end
         uint32_t initialValue = *(hyphenInfo.maindict + offset);
-        if (initialValue == 0) {
-            // 0 is never valid offset from maindict
+        this->type = (PathType)(initialValue >> HYPHEN_SHIFT_BITS_30);
+        // direct and pairs need to have offset different from zero
+        if (initialValue == 0 && (type == PathType::DIRECT || type == PathType::PAIRS)) {
             return false;
         }
         // base offset is 16 bit
@@ -132,7 +133,6 @@ struct HyphenSubTable {
         // get a subtable according character
         // once: read as 32bit, the rest of the access will be 16bit (13bit for offsets)
         this->nextOffset = (initialValue & 0x3fffffff);
-        this->type = (PathType)(initialValue >> HYPHEN_SHIFT_BITS_30);
         return true;
     }
 };
@@ -241,72 +241,69 @@ const std::vector<uint8_t>& Hyphenator::loadPatternFile(const std::string& langC
 
 void formatTarget(std::vector<uint16_t>& target)
 {
+    target.insert(target.cbegin(), '.');
+    target.push_back('.');
+
     for (auto& code : target) {
         HyphenatorHeader::toLower(code);
     }
-
-    target.insert(target.cbegin(), '.');
-    target.push_back('.');
 }
 
-void processPattern(const Pattern* p, size_t i, uint32_t& ix, std::vector<uint16_t>& word, std::vector<uint8_t>& res)
+void processPattern(const Pattern* p, size_t count, uint32_t ix, std::vector<uint16_t>& word, std::vector<uint8_t>& res)
 {
-    uint16_t code = p->code;
-    // if the code point is defined, the sub index refers to code next to this node
-    if (code) {
-        if (code != word[i - ix]) {
-            return;
+    TEXT_LOGD("### %{public}u", ix);
+    if (count) {
+        count *= 0x4; // patterns are padded to 4 byte arrays
+        size_t currentIndex{0};
+        // when we reach pattern node (leaf), we need to increase ix by one because of our
+        // own code offset
+        for (; ix < res.size() && currentIndex < count; ix++) {
+            TEXT_LOGD("### %{public}zu, %{public}u, 0x%{public}x", count, ix, p->patterns[currentIndex]);
+            res[ix] = std::max(res[ix], (p->patterns[currentIndex]));
+            currentIndex++;
         }
-    } else {
-        // so qe need to substract if this is the direct ref
-        ix--;
-    }
-    uint16_t count = p->count;
-    size_t currentIndex{0};
-    // when we reach pattern node (leaf), we need to increase ix by one because of our
-    // own code offset
-    for (size_t j = i - ix; j <= i && currentIndex < count; j++) {
-        res[j] = std::max(res[j], (p->patterns[currentIndex]));
-        currentIndex++;
     }
 }
 
-void processLinear(uint16_t* data, size_t i, uint32_t& ix, std::vector<uint16_t>& word, std::vector<uint8_t>& res)
+void processLinear(uint16_t* data, size_t ix, HyphenFindBreakParam& param, std::vector<uint16_t>& word,
+                   std::vector<uint8_t>& res)
 {
+    TEXT_LOGD("### %{public}zu", ix);
     const ArrayOf16bits* p = reinterpret_cast<const ArrayOf16bits*>(data);
     uint16_t count = p->count;
-    uint32_t origPos = ix;
-    ix++;
-    if (count > i - ix + 1) {
+    if (count > ix + 1) {
         // the pattern is longer than the remaining word
         return;
     }
+    ix--;
 
-    bool match = true;
     // check the rest of the string
     for (auto j = 0; j < count; j++) {
-        if (p->codes[j] != word[i - ix]) {
-            match = false;
-            break;
+        if (p->codes[j] != word[ix]) {
+            return;
         } else {
-            ix++;
+            ix--;
         }
     }
-    // if we reach the end, apply pattern
-    if (!match) {
+    uint32_t offset = 1 + count; // array size, code points, no padding for 16 bit
+    uint16_t pOffset = *(data + offset);
+    offset++; // move forward, after pattern
+    if (!pOffset) {
         return;
     }
-    uint32_t offset = count + (count & 0x1);
-    const Pattern* matchPattern = reinterpret_cast<const Pattern*>(data + offset);
-    size_t index{0};
-    for (size_t j = i - origPos - count; j <= i && index < matchPattern->count; j++) {
-        res[j] = std::max(res[j], matchPattern->patterns[index]);
-        index++;
+
+    const Pattern* matchPattern =
+        reinterpret_cast<const Pattern*>(reinterpret_cast<const uint8_t*>(param.header) + (pOffset & 0xfff));
+    ix++; // matching peeks ahead
+    processPattern(matchPattern, (pOffset >> 0xc), ix, word, res);
+    if (*(data + offset) != 0) { // peek if there is more to come
+        return processLinear(data + offset, ix, param, word, res);
     }
 }
 
 bool processDirect(uint16_t* data, HyphenFindBreakParam& param, uint32_t& nextOffset, PathType& type)
 {
+    TEXT_LOGD("###");
     param.offset = param.header->codeOffset(param.code);
     if (param.header->minCp != param.header->maxCp && param.offset > param.header->maxCp) {
         return false;
@@ -317,23 +314,19 @@ bool processDirect(uint16_t* data, HyphenFindBreakParam& param, uint32_t& nextOf
     return true;
 }
 
-bool processOtherType(const ArrayOf16bits* data, HyphenFindBreakParam& param, uint16_t subWord, uint32_t& nextOffset,
-                      PathType& type)
+bool processPairs(const ArrayOf16bits* data, HyphenFindBreakParam& param, uint16_t code, uint32_t& nextOffset,
+                  PathType& type)
 {
+    TEXT_LOGD("### 0x%{public}x", code);
     uint16_t count = data->count;
     bool match = false;
     for (size_t j = 0; j < count; j += HYPHEN_BASE_CODE_SHIFT) {
-        if (data->codes[j] == subWord) {
-            param.code = subWord;
-            param.offset = param.header->codeOffset(subWord);
-            if (param.header->minCp != param.header->maxCp && param.offset > param.header->maxCp) {
-                break;
-            }
+        if (data->codes[j] == code) {
             nextOffset = data->codes[j + 1] & 0x3fff;
             type = (PathType)(data->codes[j + 1] >> HYPHEN_SHIFT_BITS_14);
             match = true;
             break;
-        } else if (data->codes[j] > subWord) {
+        } else if (data->codes[j] > code) {
             break;
         }
     }
@@ -343,63 +336,60 @@ bool processOtherType(const ArrayOf16bits* data, HyphenFindBreakParam& param, ui
 void findBreakByType(HyphenFindBreakParam& param, const size_t& index, std::vector<uint16_t>& target,
                      std::vector<uint8_t>& result)
 {
+    TEXT_LOGD("### Toplevel %{public}zu", index);
     auto [staticOffset, nextOffset, type] = param.hyphenSubTable;
-    uint32_t ix = 0;
-    // enter cycle, we break when we find something that either matches or conflicts with a code
-    // point
+    uint32_t ix = 0; // used in inner loop to traverse path further (backwards)
     while (true) {
-        //   read access type (header) or null (break)
-        //   move (remove mask bits and add static offset)
-        if (type == PathType::PATTERN) {
+        TEXT_LOGD("  ### loop %{public}zu %{public}u", index, ix);
+        // there is always at 16bit of pattern address before next node data
+        uint16_t pOffset = *(staticOffset + nextOffset);
+        // from binary version 2 onwards, we have common nodes with 16bit offset (not bound to code points)
+        if (type == PathType::PATTERN && (param.header->version >> 0x18) > 1) {
+            pOffset =
+                *(reinterpret_cast<const uint16_t*>(param.header) + nextOffset + (param.header->version & 0xffff));
+        }
+        nextOffset++;
+        if (pOffset) {
             // if we have reached pattern, apply it to result
-            auto p = reinterpret_cast<const Pattern*>(staticOffset + nextOffset);
-            processPattern(p, index, ix, target, result);
-            // loop breaks
+            uint16_t count = (pOffset >> 0xc);
+            pOffset = 0xfff & pOffset;
+            auto p = reinterpret_cast<const Pattern*>(reinterpret_cast<const uint8_t*>(param.header) + pOffset);
+            processPattern(p, count, index - ix, target, result);
+        }
+        if (type == PathType::PATTERN) {
+            // just break the loop
             break;
-            // else if we can directly point to next entry
         } else if (type == PathType::DIRECT) {
-            // resolve new code point
             if (ix == index) {
                 break;
             }
-            ix++;
+            ix++; // resolve new code point (on the left)
             param.code = target[index - ix];
             if (!processDirect(staticOffset, param, nextOffset, type)) {
                 break;
             }
         } else if (type == PathType::LINEAR) {
-            processLinear((staticOffset + nextOffset), index, ix, target, result);
-            // either way, break
+            processLinear((staticOffset + nextOffset), index - ix, param, target, result);
+            // when a linear element has been processed, we always break and move to next top level index
             break;
         } else {
-            // resolve new code point
             if (ix == index) {
                 break;
             }
             ix++;
             auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
-            if (!processOtherType(p, param, target[index - ix], nextOffset, type)) {
+            if (!processPairs(p, param, target[index - ix], nextOffset, type)) {
                 break;
             }
         }
     }
 }
 
-std::vector<uint8_t> findBreaks(const std::vector<uint8_t>& hyphenatorData, std::vector<uint16_t>& target)
+void findBreaks(const std::vector<uint8_t>& hyphenatorData, std::vector<uint16_t>& target, std::vector<uint8_t>& result)
 {
-    std::vector<uint8_t> result;
-    result.resize(target.size());
-
-    if (hyphenatorData.empty()) {
-        return result;
-    }
-
-    formatTarget(target);
-    result.resize(target.size(), 0);
-
     HyphenTableInfo hyphenInfo;
     if (!hyphenInfo.initHyphenTableInfo(hyphenatorData)) {
-        return result;
+        return;
     }
 
     if (target.size() > 0) {
@@ -415,43 +405,117 @@ std::vector<uint8_t> findBreaks(const std::vector<uint8_t>& hyphenatorData, std:
             findBreakByType(param, i, target, result);
         }
     }
-
-    result.erase(result.cbegin());
-    result.pop_back();
-    return result;
 }
 
-std::vector<uint8_t> Hyphenator::findBreakPositions(const std::vector<uint8_t>& hyphenatorData, const SkString& text,
-                                                    size_t startPos, size_t endPos)
+size_t getLanguagespecificLeadingBounds(const std::string& locale)
 {
+    size_t lead = 2; // hardcoded for the most of the language pattern files
+    if (locale == "ka" || locale == "hy" || locale == "pinyin" || locale == "el-monoton" || locale == "el-polyton") {
+        lead = 1;
+    }
+    return lead + 1; // we pad the target with surrounding marks ('.'), thus +1
+}
+
+size_t getLanguagespecificTrailingBounds(const std::string& locale)
+{
+    size_t trail = 2; // hardcoded for the most of the language pattern files
+    if (locale == "en-gb" || locale == "et" || locale == "th" || locale == "pt" || locale == "ga" || locale == "cs"
+        || locale == "cy" || locale == "sk" || locale == "en-us") {
+        trail = 3; // 3: At least three characters
+    } else if (locale == "el-monoton" || locale == "el-polyton") {
+        trail = 1;
+    }
+    return trail; // we break before, so we don't add extra for end marker
+}
+
+void debugTraceResult(const std::vector<uint16_t>& word, const std::vector<uint8_t>& result)
+{
+    size_t ix{0};
+    for (auto res : result) {
+        TEXT_LOGD("### %{public}zu: 0x%{public}x 0x%{public}x", ix, word[ix], res);
+        ix++;
+    }
+}
+
+void debugTraceInput(const SkString& word, const std::vector<uint8_t>& result, size_t startpos)
+{
+    size_t ix{0};
+    for (auto res : result) {
+        TEXT_LOGD("### %{public}zu: 0x%{public}x 0x%{public}x", ix, word[ix + startpos], res);
+        ix++;
+    }
+}
+
+inline void formatResult(std::vector<uint8_t>& result, const size_t& leadingHyphmins, const size_t& trailingHyphmins,
+                         std::vector<uint8_t>& offsets)
+{
+    for (size_t ii = 0; ii < leadingHyphmins; ii++) {
+        result[ii] = 0;
+    }
+
+    // remove front marker
+    result.erase(result.cbegin());
+
+    // move indices to match input multi chars
+    size_t pad = 0;
+    for (size_t ii = 0; ii < offsets.size(); ii++) {
+        while (offsets[ii] != 0) {
+            result.insert(result.begin() + ii + pad, result[ii + pad]);
+            TEXT_LOGD("### padding %{public}zu", ii + pad);
+            offsets[ii]--;
+            pad++;
+        }
+    }
+    // remove end marker and uncertain results
+    result.erase(result.cbegin() + result.size() - trailingHyphmins, result.cend());
+}
+
+std::vector<uint8_t> Hyphenator::findBreakPositions(const SkString& locale, const SkString& text, size_t startPos,
+                                                    size_t endPos)
+{
+    TEXT_LOGD("### %{public}zu %{public}zu %{public}zu", text.size(), startPos, endPos);
+    const std::string dummy(locale.c_str());
+    auto hyphenatorData = getHyphenatorData(dummy);
     std::vector<uint8_t> result;
+
     if (startPos > text.size() || endPos > text.size() || startPos > endPos) {
         TEXT_LOGE("hyphen error pos %{public}zu %{public}zu %{public}zu", text.size(), startPos, endPos);
         return result;
     }
-    const auto lastword = std::string(text.c_str() + startPos, text.c_str() + endPos);
+    const auto leadingHyphmins = getLanguagespecificLeadingBounds(dummy);
+    const auto trailingHyphmins = getLanguagespecificTrailingBounds(dummy);
     // resolve potential break positions
-    if (!hyphenatorData.empty() && startPos + HYPHEN_WORD_SHIFT < endPos) {
-        // need to have at least 4 characters for hyphenator to process
-        // This a tricky bit, hyphenator expetcs an array of utf16, we have utf8 in fText and
-        // unicode in fUnicodeText Best match currently is obtained running a conversion from utf8
-        // toutf16 but it wastes a bit of memory & cpu clean this up once the dust settles a bit
+    if (!hyphenatorData.empty() && startPos + std::max(leadingHyphmins, trailingHyphmins) <= endPos) {
+        // typically need to have at least 4 characters for hyphenator to process
         const auto lastword = std::string(text.c_str() + startPos, text.c_str() + endPos);
         std::vector<uint16_t> word;
+        std::vector<uint8_t> offsets;
         int32_t i = 0;
         const int32_t textLength = static_cast<int32_t>(endPos - startPos);
         uint32_t c = 0;
+        int32_t prev = i;
+
         while (i < textLength) {
             U8_NEXT(reinterpret_cast<const uint8_t*>(lastword.c_str()), i, textLength, c);
+            offsets.push_back(i - prev - U16_LENGTH(c));
             if (U16_LENGTH(c) == 1) {
                 word.push_back(c);
             } else {
                 word.push_back(U16_LEAD(c));
                 word.push_back(U16_TRAIL(c));
             }
+            prev = i;
         }
 
-        result = findBreaks(hyphenatorData, word);
+        formatTarget(word);
+        // Bulgarian pattern file tells only the positions where
+        // breaking is not allowed, we need to initialize defaults to allow breaking
+        const uint8_t defaultValue = (dummy == "bg") ? 1 : 0;
+        result.resize(word.size(), defaultValue);
+        findBreaks(hyphenatorData, word, result);
+        debugTraceResult(word, result);
+        formatResult(result, leadingHyphmins, trailingHyphmins, offsets);
+        debugTraceInput(text, result, startPos);
     }
     return result;
 }
