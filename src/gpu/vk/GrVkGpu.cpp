@@ -2738,6 +2738,19 @@ bool GrVkGpu::checkVkResult(VkResult result) {
                 getContext()->dumpAllResource(dump);
             }
 #endif
+            {
+                auto context = getContext();
+                if (context) {
+                    if (context->LeashWindowCallback_) {
+                        context->LeashWindowCallback_();
+                    } else {
+                        SK_LOGE("checkVkResult LeashWindowCallback nullptr");
+                    }
+                } else {
+                    SK_LOGE("checkVkResult context nullptr");
+                }
+                usleep(100);
+            }
             return false;
         case VK_ERROR_OUT_OF_DEVICE_MEMORY:
         case VK_ERROR_OUT_OF_HOST_MEMORY:
