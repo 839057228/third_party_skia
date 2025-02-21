@@ -102,6 +102,7 @@ GrVkPipelineState* GrVkResourceProvider::PipelineStateCache::findOrCreatePipelin
     } else {
         fStats.incNumInlineProgramCacheResult(stat);
     }
+    
     fStats.setPipelineCountMax(fMap.count());
     return tmp;
 }
