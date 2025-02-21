@@ -42,7 +42,7 @@ struct GrVkResourceProvider::PipelineStateCache::Entry {
 GrVkResourceProvider::PipelineStateCache::PipelineStateCache(GrVkGpu* gpu)
     : fMap(gpu->getContext()->priv().options().fRuntimeProgramCacheSize)
     , fGpu(gpu) {
-    fStats.setPipelineCountMax(gpu->getContext()->priv().options().sRuntimeProgramCacheSize);
+    fStats.setPipelineCountMax(gpu->getContext()->priv().options().fRuntimeProgramCacheSize);
 }
 
 GrVkResourceProvider::PipelineStateCache::~PipelineStateCache() {
