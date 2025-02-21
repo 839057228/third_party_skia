@@ -372,6 +372,13 @@ void GrDirectContext::purgeUnlockedResourcesByPid(bool scratchResourcesOnly, con
     fStrikeCache->freeAll();
 }
 
+void GrDirectContext::registerLeashWindowCallback(const std::function<void()>& LeashWindowCallback)
+{
+    if (LeashWindowCallback_ == nullptr) {
+        LeashWindowCallback_ = LeashWindowCallback;
+    }
+}
+
 void GrDirectContext::purgeCacheBetweenFrames(bool scratchResourcesOnly, const std::set<int>& exitedPidSet,
         const std::set<int>& protectedPidSet)
 {
