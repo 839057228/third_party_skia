@@ -18,6 +18,7 @@
 #include <fstream>
 #include <unicode/utf.h>
 #include <unicode/utf8.h>
+#include <unordered_set>
 
 #include "include/Hyphenator.h"
 #include "log.h"
