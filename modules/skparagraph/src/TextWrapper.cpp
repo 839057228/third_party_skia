@@ -73,7 +73,8 @@ void TextWrapper::matchHyphenResult(const std::vector<uint8_t>& result, Paragrap
             continue;
         }
         prevIx = clusterIx;
-        TEXT_LOGD("### %{public}f / %{public}f  : %{public}f", len, maxWidth, owner->cluster(clusterIx).width());
+        TEXT_LOGD("hyphen break width:%{public}f / %{public}f : %{public}f", len, maxWidth,
+                  owner->cluster(clusterIx).width());
         len += owner->cluster(clusterIx).width();
         auto shouldBreak = (len > maxWidth);
         if (breakPos & 0x1) {
