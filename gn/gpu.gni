@@ -600,6 +600,7 @@ skia_vk_sources = [
   "$_include/gpu/vk/GrVkTypes.h",
   "$_include/gpu/vk/GrVkVulkan.h",
   "$_include/gpu/vk/GrVulkanTracker.h",
+  "$_include/gpu/vk/GrVkGraphicCoreTrace.h",
   "$_include/private/GrVkTypesPriv.h",
   "$_src/gpu/vk/GrVkAMDMemoryAllocator.cpp",
   "$_src/gpu/vk/GrVkAMDMemoryAllocator.h",
@@ -673,6 +674,7 @@ skia_vk_sources = [
   "$_src/gpu/vk/GrVkVaryingHandler.cpp",
   "$_src/gpu/vk/GrVkVaryingHandler.h",
   "$_src/gpu/vk/GrVulkanTracker.cpp",
+  "$_src/gpu/vk/GrVkGraphicCoreTrace.cpp"
 ]
 
 if (skia_vk_enable_partialrender) {
