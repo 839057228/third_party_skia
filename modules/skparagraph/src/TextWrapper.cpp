@@ -66,7 +66,7 @@ void TextWrapper::matchHyphenResult(const std::vector<uint8_t>& result, Paragrap
     // Result array may have more code points than we have visible clusters
     int32_t prevIx = -1;
     // cumulatively iterate width vs breaks
-    for (auto breakPos : result) {
+    for (const auto& breakPos : result) {
         int32_t clusterIx = owner->fClustersIndexFromCodeUnit[startPos + ix];
         if (clusterIx == prevIx) {
             ++ix;
