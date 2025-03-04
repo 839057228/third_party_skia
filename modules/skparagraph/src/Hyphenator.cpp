@@ -87,6 +87,31 @@ const std::map<std::string, std::string> HPB_FILE_NAMES = {
     {"pinyin", "hyph-zh-latn-pinyin.hpb"}, // Chinese,Pinyin. language code ‘pinyin’ is not right,will be repair later
 };
 
+// in hyphenation, when a word ends with below chars, the char(s) is stripped during hyphenation.
+const std::unordered_set<uint16_t> EXCLUDED_WORD_ENDING_CHARS = {
+    0x21, // !
+    0x22, // "
+    0x23, // #
+    0x24, // $
+    0x25, // %
+    0x26, // &
+    0x27, // '
+    0x28, // (
+    0x29, // )
+    0x2A, // *
+    0x2B, // +
+    0x2C, // ,
+    0x2D, // -
+    0x2e, // .
+    0x2f, // /
+    0x3A, // :
+    0x3b, // ;
+    0x3C, // <
+    0x3D, // =
+    0x3E, // >
+    0x3F  // ?
+};
+
 struct HyphenTableInfo {
     const HyphenatorHeader* header{nullptr};
     const uint32_t* maindict{nullptr};
@@ -242,6 +267,9 @@ const std::vector<uint8_t>& Hyphenator::loadPatternFile(const std::string& langC
 
 void formatTarget(std::vector<uint16_t>& target)
 {
+    while (EXCLUDED_WORD_ENDING_CHARS.find(target.back()) != EXCLUDED_WORD_ENDING_CHARS.end()) {
+        target.pop_back();
+    }
     target.insert(target.cbegin(), '.');
     target.push_back('.');
 
