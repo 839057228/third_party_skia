@@ -278,40 +278,40 @@ void formatTarget(std::vector<uint16_t>& target)
     }
 }
 
-void processPattern(const Pattern* p, size_t count, uint32_t ix, std::vector<uint16_t>& word, std::vector<uint8_t>& res)
+void processPattern(const Pattern* p, size_t count, uint32_t index, std::vector<uint16_t>& word, std::vector<uint8_t>& res)
 {
-    TEXT_LOGD("processPattern index:%{public}u", ix);
+    TEXT_LOGD("[Pattern] index:%{public}u", index);
     if (count > 0) {
         count *= 0x4; // patterns are padded to 4 byte arrays
-        // when we reach pattern node (leaf), we need to increase ix by one because of our
+        // when we reach pattern node (leaf), we need to increase index by one because of our
         // own code offset
-        for (size_t currentIndex = 0; ix < res.size() && currentIndex < count; ix++) {
-            TEXT_LOGD("processPattern pattern:%{public}zu, %{public}u, 0x%{public}x", count, ix,
+        for (size_t currentIndex = 0; index < res.size() && currentIndex < count; index++) {
+            TEXT_LOGD("pattern info:%{public}zu, %{public}u, 0x%{public}x", count, index,
                       p->patterns[currentIndex]);
-            res[ix] = std::max(res[ix], (p->patterns[currentIndex]));
+            res[index] = std::max(res[index], (p->patterns[currentIndex]));
             currentIndex++;
         }
     }
 }
 
-void processLinear(uint16_t* data, size_t ix, HyphenFindBreakParam& param, std::vector<uint16_t>& word,
+void processLinear(uint16_t* data, size_t index, HyphenFindBreakParam& param, std::vector<uint16_t>& word,
                    std::vector<uint8_t>& res)
 {
-    TEXT_LOGD("processLinear index:%{public}zu", ix);
+    TEXT_LOGD("[Linear] index:%{public}zu", index);
     const ArrayOf16bits* p = reinterpret_cast<const ArrayOf16bits*>(data);
     uint16_t count = p->count;
-    if (count > ix + 1) {
+    if (count > index + 1) {
         // the pattern is longer than the remaining word
         return;
     }
-    ix--;
+    index--;
 
     // check the rest of the string
     for (auto j = 0; j < count; j++) {
-        if (p->codes[j] != word[ix]) {
+        if (p->codes[j] != word[index]) {
             return;
         } else {
-            ix--;
+            index--;
         }
     }
     uint32_t offset = 1 + count; // array size, code points, no padding for 16 bit
@@ -323,16 +323,16 @@ void processLinear(uint16_t* data, size_t ix, HyphenFindBreakParam& param, std::
 
     const Pattern* matchPattern =
         reinterpret_cast<const Pattern*>(reinterpret_cast<const uint8_t*>(param.header) + (pOffset & 0xfff));
-    ix++; // matching peeks ahead
-    processPattern(matchPattern, (pOffset >> 0xc), ix, word, res);
+    index++; // matching peeks ahead
+    processPattern(matchPattern, (pOffset >> 0xc), index, word, res);
     if (*(data + offset) != 0) { // peek if there is more to come
-        return processLinear(data + offset, ix, param, word, res);
+        return processLinear(data + offset, index, param, word, res);
     }
 }
 
 bool processDirect(uint16_t* data, HyphenFindBreakParam& param, uint32_t& nextOffset, PathType& type)
 {
-    TEXT_LOGD("processDirect");
+    TEXT_LOGD("[Linear]");
     param.offset = param.header->codeOffset(param.code);
     if (param.header->minCp != param.header->maxCp && param.offset > param.header->maxCp) {
         return false;
@@ -346,7 +346,7 @@ bool processDirect(uint16_t* data, HyphenFindBreakParam& param, uint32_t& nextOf
 bool processPairs(const ArrayOf16bits* data, HyphenFindBreakParam& param, uint16_t code, uint32_t& nextOffset,
                   PathType& type)
 {
-    TEXT_LOGD("processPairs code:0x%{public}x", code);
+    TEXT_LOGD("[Pairs] code:0x%{public}x", code);
     uint16_t count = data->count;
     bool match = false;
     for (size_t j = 0; j < count; j += HYPHEN_BASE_CODE_SHIFT) {
@@ -362,14 +362,14 @@ bool processPairs(const ArrayOf16bits* data, HyphenFindBreakParam& param, uint16
     return match;
 }
 
-void findBreakByType(HyphenFindBreakParam& param, const size_t& index, std::vector<uint16_t>& target,
+void findBreakByType(HyphenFindBreakParam& param, const size_t& targetIndex, std::vector<uint16_t>& target,
                      std::vector<uint8_t>& result)
 {
-    TEXT_LOGD("findBreakByType TopLevel:%{public}zu", index);
+    TEXT_LOGD("TopLevel:%{public}zu", targetIndex);
     auto [staticOffset, nextOffset, type] = param.hyphenSubTable;
-    uint32_t ix = 0; // used in inner loop to traverse path further (backwards)
+    uint32_t index = 0; // used in inner loop to traverse path further (backwards)
     while (true) {
-        TEXT_LOGD("findBreakByType loop:%{public}zu %{public}u", index, ix);
+        TEXT_LOGD("loop:%{public}zu %{public}u", targetIndex, index);
         // there is always at 16bit of pattern address before next node data
         uint16_t pOffset = *(staticOffset + nextOffset);
         // from binary version 2 onwards, we have common nodes with 16bit offset (not bound to code points)
@@ -383,31 +383,31 @@ void findBreakByType(HyphenFindBreakParam& param, const size_t& index, std::vect
             uint16_t count = (pOffset >> 0xc);
             pOffset = 0xfff & pOffset;
             auto p = reinterpret_cast<const Pattern*>(reinterpret_cast<const uint8_t*>(param.header) + pOffset);
-            processPattern(p, count, index - ix, target, result);
+            processPattern(p, count, targetIndex - index, target, result);
         }
         if (type == PathType::PATTERN) {
             // just break the loop
             break;
         } else if (type == PathType::DIRECT) {
-            if (ix == index) {
+            if (index == targetIndex) {
                 break;
             }
-            ix++; // resolve new code point (on the left)
-            param.code = target[index - ix];
+            index++; // resolve new code point (on the left)
+            param.code = target[targetIndex - index];
             if (!processDirect(staticOffset, param, nextOffset, type)) {
                 break;
             }
         } else if (type == PathType::LINEAR) {
-            processLinear((staticOffset + nextOffset), index - ix, param, target, result);
+            processLinear((staticOffset + nextOffset), targetIndex - index, param, target, result);
             // when a linear element has been processed, we always break and move to next top level index
             break;
         } else {
-            if (ix == index) {
+            if (index == targetIndex) {
                 break;
             }
-            ix++;
+            index++;
             auto p = reinterpret_cast<const ArrayOf16bits*>(staticOffset + nextOffset);
-            if (!processPairs(p, param, target[index - ix], nextOffset, type)) {
+            if (!processPairs(p, param, target[targetIndex - index], nextOffset, type)) {
                 break;
             }
         }
@@ -488,7 +488,7 @@ inline void formatResult(std::vector<uint8_t>& result, const size_t& leadingHyph
 std::vector<uint8_t> Hyphenator::findBreakPositions(const SkString& locale, const SkString& text, size_t startPos,
                                                     size_t endPos)
 {
-    TEXT_LOGD("findBreakPositions:%{public}zu %{public}zu %{public}zu", text.size(), startPos, endPos);
+    TEXT_LOGD("find break pos:%{public}zu %{public}zu %{public}zu", text.size(), startPos, endPos);
     const std::string dummy(locale.c_str());
     auto hyphenatorData = getHyphenatorData(dummy);
     std::vector<uint8_t> result;
