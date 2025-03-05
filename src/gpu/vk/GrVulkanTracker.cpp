@@ -12,14 +12,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
-#include "include/gpu/vk/GrVulkanTracker.h"
+#include "include/gpu/vk/GrVkVulkan.h"
 #include "include/gpu/vk/GrVulkanTrackerInterface.h"
 #include "src/gpu/vk/GrVkImage.h"
 
 namespace RealAllocConfig {
-// OH ISSUE: isReAlloc indicates whether the Vulkan memory(external and proxy)
-// in the current thread context should be calculated. 
+// OH ISSUE: isRealAlloc indicates whether the Vulkan memory(external and proxy)
+// in the current thread context should be calculated.
 static thread_local bool isRealAlloc = false;
 
 bool GetRealAllocStatus()
