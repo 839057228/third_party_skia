@@ -49,7 +49,7 @@ GrVkResourceProvider::PipelineStateCache::PipelineStateCache(GrVkGpu* gpu)
     : fMap(skiapipelinelimit)
     , fGpu(gpu) {
 #ifdef SKIA_DFX_FOR_OHOS
-    fStats.setPipelineCountMax(gpu->getContext()->priv().options().fRuntimeProgramCacheSize);
+    fStats.setPipelineCountMax(skiapipelinelimit);
 #endif
 }
 
