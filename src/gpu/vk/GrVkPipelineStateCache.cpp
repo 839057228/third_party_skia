@@ -24,6 +24,12 @@
 static const bool c_DisplayVkPipelineCache{false};
 #endif
 
+#ifdef NOT_BUILD_FOR_OHOS_SDK
+static const int skiapipelinelimit = OHOS::system::GetIntParameter("persist.sys.graphics.skiapipelinelimit",  512);
+#else
+static const int skiapipelinelimit = 512;
+#endif
+
 struct GrVkResourceProvider::PipelineStateCache::Entry {
     Entry(GrVkGpu* gpu, GrVkPipelineState* pipelineState)
     : fGpu(gpu)
@@ -40,7 +46,7 @@ struct GrVkResourceProvider::PipelineStateCache::Entry {
 };
 
 GrVkResourceProvider::PipelineStateCache::PipelineStateCache(GrVkGpu* gpu)
-    : fMap(gpu->getContext()->priv().options().fRuntimeProgramCacheSize)
+    : fMap(skiapipelinelimit)
     , fGpu(gpu) {
 #ifdef SKIA_DFX_FOR_OHOS
     fStats.setPipelineCountMax(gpu->getContext()->priv().options().fRuntimeProgramCacheSize);
