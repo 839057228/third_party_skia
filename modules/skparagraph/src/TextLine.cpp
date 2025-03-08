@@ -2267,6 +2267,7 @@ PositionWithAffinity TextLine::getGlyphPositionAtCoordinate(SkScalar dx) {
                     size_t utf16Index = 0;
                     size_t globalClusterIndex = context.run->globalClusterIndex(context.pos + context.size);
                     if (globalClusterIndex >= fOwner->fUTF16IndexForUTF8Index.size()) {
+                        // This branch is entered only if the ellipsis is triggered by a blank line caused by \n\n 
                         utf16Index = fOwner->getUTF16Index(fOwner->fUTF16IndexForUTF8Index.size() - 1);
                     } else {
                         utf16Index = fOwner->getUTF16Index(globalClusterIndex);
