@@ -343,6 +343,7 @@ private:
     friend class ParagraphCache;
 #ifdef OHOS_SUPPORT
     friend struct TextWrapScorer;
+    friend class TextLine;
 #endif
     friend class TextWrapper;
     friend class OneLineShaper;

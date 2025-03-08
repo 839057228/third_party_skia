@@ -2264,7 +2264,13 @@ PositionWithAffinity TextLine::getGlyphPositionAtCoordinate(SkScalar dx) {
 
                 if (dx >= context.clip.fRight) {
                     // We have to keep looking ; just in case keep the last one as the closest
-                    auto utf16Index = fOwner->getUTF16Index(context.run->globalClusterIndex(context.pos + context.size));
+                    size_t utf16Index = 0;
+                    size_t globalClusterIndex = context.run->globalClusterIndex(context.pos + context.size);
+                    if (globalClusterIndex >= fOwner->fUTF16IndexForUTF8Index.size()) {
+                        utf16Index = fOwner->getUTF16Index(fOwner->fUTF16IndexForUTF8Index.size() - 1);
+                    } else {
+                        utf16Index = fOwner->getUTF16Index(globalClusterIndex);
+                    }
                     if (run->leftToRight()) {
                         result = {SkToS32(utf16Index), kUpstream};
                     } else {
