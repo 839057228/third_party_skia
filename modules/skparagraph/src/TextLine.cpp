@@ -2264,7 +2264,18 @@ PositionWithAffinity TextLine::getGlyphPositionAtCoordinate(SkScalar dx) {
 
                 if (dx >= context.clip.fRight) {
                     // We have to keep looking ; just in case keep the last one as the closest
+#ifdef OHOS_SUPPORT
+                    size_t utf16Index = 0;
+                    size_t globalClusterIndex = context.run->globalClusterIndex(context.pos + context.size);
+                    if (globalClusterIndex >= fOwner->fUTF16IndexForUTF8Index.size()) {
+                        // This branch is entered only if the index of the ellipsis exceeds the size of the fUTF16IndexForUTF8Index 
+                        utf16Index = fOwner->getUTF16Index(fOwner->fUTF16IndexForUTF8Index.size() - 1);
+                    } else {
+                        utf16Index = fOwner->getUTF16Index(globalClusterIndex);
+                    }
+#else
                     auto utf16Index = fOwner->getUTF16Index(context.run->globalClusterIndex(context.pos + context.size));
+#endif
                     if (run->leftToRight()) {
                         result = {SkToS32(utf16Index), kUpstream};
                     } else {
