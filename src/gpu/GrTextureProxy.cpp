@@ -97,9 +97,6 @@ GrTextureProxy::~GrTextureProxy() {
     // proxy provider has gone away. In that case there is noone to send the invalid key
     // message to (Note: in this case we don't want to remove its cached resource).
     if (fUniqueKey.isValid() && fProxyProvider) {
-#if defined(ZHR_TEST_LOG_FOR_RK)
-    TRACE_EVENT0("skia", "zhr debug");
-#endif
         sk_sp<GrGpuResource> invalidGpuResource;
         auto context = fProxyProvider->getfImageContext();
         bool clearSmallTexture = true;
