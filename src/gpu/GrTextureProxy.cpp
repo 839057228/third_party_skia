@@ -16,6 +16,7 @@
 #include "src/gpu/GrResourceProvider.h"
 #include "src/gpu/GrSurface.h"
 #include "src/gpu/GrTexture.h"
+#include "src/core/SkTraceEvent.h"
 
 // Deferred version - no data
 GrTextureProxy::GrTextureProxy(const GrBackendFormat& format,
@@ -97,15 +98,20 @@ GrTextureProxy::~GrTextureProxy() {
     // message to (Note: in this case we don't want to remove its cached resource).
     if (fUniqueKey.isValid() && fProxyProvider) {
         sk_sp<GrGpuResource> invalidGpuResource;
-        auto direct = fProxyProvider->getfImageContext()->asDirectContext();
-        if (direct) {
-            GrResourceProvider* resourceProvider = direct->priv().resourceProvider();
-            if (resourceProvider) {
-                invalidGpuResource = resourceProvider->findByUniqueKey<GrGpuResource>(fUniqueKey);
+        auto context = fProxyProvider->getfImageContext();
+        bool clearSmallTexture = true;
+        if (context) {
+            clearSmallTexture = context->priv().options().clearSmallTexture;
+            auto direct = context->asDirectContext();
+            if (direct) {
+                GrResourceProvider* resourceProvider = direct->priv().resourceProvider();
+                if (resourceProvider) {
+                    invalidGpuResource = resourceProvider->findByUniqueKey<GrGpuResource>(fUniqueKey);
+                }
             }
         }
         // less than 1024 Bytes resources will be delated
-        if (invalidGpuResource && invalidGpuResource->gpuMemorySize() < 1024) {
+        if (invalidGpuResource && clearSmallTexture && invalidGpuResource->gpuMemorySize() < 1024) {
             fProxyProvider->processInvalidUniqueKey(
                 fUniqueKey, this, GrProxyProvider::InvalidateGPUResource::kYes);
         } else {
