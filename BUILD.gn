@@ -94,7 +94,6 @@ config("skia_public") {
       "SKIA_DFX_FOR_OHOS",
       "SKIA_DFX_FOR_RECORD_VKIMAGE",
       "SKIA_DFX_FOR_GPURESOURCE_CORETRACE",
-      "ZHR_TEST_LOG_FOR_RK",
     ]
     if (skia_feature_product != "wearable") {
       defines += [ "SKIA_OHOS_SINGLE_OWNER" ]
