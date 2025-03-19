@@ -553,7 +553,10 @@ optional("fontmgr_symbol_load") {
       "//third_party/jsoncpp:jsoncpp_static",
     ]
   } else {
-    external_deps = [ "jsoncpp:jsoncpp" ]
+    external_deps = [
+      "json:nlohmann_json_static",
+      "jsoncpp:jsoncpp",
+    ]
     if (is_component_build) {
       external_deps += [ "bounds_checking_function:libsec_shared" ]
     } else {
@@ -860,7 +863,10 @@ if (use_oh_skia && !is_arkui_x) {
       ":typeface_freetype",
       "${skia_third_party_dir}/expat",
     ]
-    external_deps = [ "jsoncpp:jsoncpp" ]
+    external_deps = [
+      "json:nlohmann_json_static",
+      "jsoncpp:jsoncpp",
+    ]
     if (is_component_build) {
       external_deps += [ "bounds_checking_function:libsec_shared" ]
     } else {
@@ -2081,7 +2087,10 @@ if (use_oh_skia) {
       ]
       defines -= [ "SK_GL" ]
     }
-    cflags_cc = [ "-Wno-unknown-pragmas" ]
+    cflags_cc = [
+      "-Wno-unknown-pragmas",
+      "-flto",
+    ]
     libs = []
 
     if (skia_enable_sksl) {

@@ -5,8 +5,8 @@
 #ifndef FONTCONFIG_OHOS_H
 #define FONTCONFIG_OHOS_H
 
-#include <json/json.h>
 #include <mutex>
+#include <nlohmann/json.hpp>
 #include <vector>
 
 #include "FontInfo_ohos.h"
@@ -63,7 +63,11 @@ public:
         std::string lang;
         std::string file;
         UnicodeRange range { UINT64_MAX, UINT64_MAX, UINT64_MAX, UINT64_MAX, UINT64_MAX, UINT64_MAX };
+        FontJson() = default;
+        NLOHMANN_DEFINE_TYPE_INTRUSIVE_WITH_DEFAULT(
+            FontJson, type, slant, index, weight, alias, family, lang, file, range);
     };
+
 
     struct Font {
         FontType type = FontType::Generic;
@@ -127,9 +131,9 @@ private:
     static const std::map<std::pair<uint32_t, uint32_t>, int16_t> gRangeMap;
 
     int parseConfig(const char* fname);
-    int checkConfigFile(const char* fname, Json::Value& root);
-    int parseFontDir(const char* fname, const Json::Value& root);
-    int parseFonts(const Json::Value& root);
+    int checkConfigFile(const char* fname, nlohmann::json& root);
+    int parseFontDir(const char* fname, const nlohmann::json& root);
+    int parseFonts(const nlohmann::json& root);
 
     int loadFont(const char* fname, FontJson& font, sk_sp<SkTypeface_OHOS>& typeface);
     void loadHMSymbol();

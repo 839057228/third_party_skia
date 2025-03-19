@@ -17,8 +17,8 @@
 #define LIB_HW_SYMBOL_CONFIG_H_
 
 #include <unordered_map>
+#include <nlohmann/json.hpp>
 #include <mutex>
-#include <json/json.h>
 
 #include "include/core/SkStream.h"
 #include "include/core/SkString.h"
@@ -84,43 +84,43 @@ private:
     const uint32_t twoBytesBitsLen = 16;
     const uint32_t oneByteBitsLen = 8;
 
-    int CheckConfigFile(const char* fname, Json::Value& root);
+    int CheckConfigFile(const char* fname, nlohmann::json& root);
 
     uint32_t EncodeAnimationAttribute(uint16_t groupSum, uint16_t animationMode, CommonSubType commonSubType);
 
-    void ParseSymbolAnimations(const Json::Value& root,
+    void ParseSymbolAnimations(const nlohmann::json& root,
         std::unordered_map<AnimationType, AnimationInfo>* animationInfos);
-    void ParseSymbolAnimationParas(const Json::Value& root,
+    void ParseSymbolAnimationParas(const nlohmann::json& root,
         std::map<uint32_t, AnimationPara>& animationParas);
-    void ParseSymbolAnimationPara(const Json::Value& root, AnimationPara& animationPara);
-    void ParseSymbolGroupParas(const Json::Value& root, std::vector<std::vector<PiecewiseParameter>>& groupParameters);
-    void ParseSymbolPiecewisePara(const Json::Value& root, PiecewiseParameter& piecewiseParameter);
-    void ParseSymbolCurveArgs(const Json::Value& root, std::map<std::string, float>& curveArgs);
-    void ParseSymbolProperties(const Json::Value& root, std::map<std::string, std::vector<float>>& properties);
+    void ParseSymbolAnimationPara(const nlohmann::json& root, AnimationPara& animationPara);
+    void ParseSymbolGroupParas(const nlohmann::json& root, std::vector<std::vector<PiecewiseParameter>>& groupParameters);
+    void ParseSymbolPiecewisePara(const nlohmann::json& root, PiecewiseParameter& piecewiseParameter);
+    void ParseSymbolCurveArgs(const nlohmann::json& root, std::map<std::string, float>& curveArgs);
+    void ParseSymbolProperties(const nlohmann::json& root, std::map<std::string, std::vector<float>>& properties);
 
-    void ParseSymbolLayersGrouping(const Json::Value& root);
-    void ParseOneSymbol(const Json::Value& root, std::unordered_map<uint16_t, SymbolLayersGroups>* hmSymbolConfig);
-    void ParseLayers(const Json::Value& root, std::vector<std::vector<size_t>>& layers);
-    void ParseRenderModes(const Json::Value& root, std::map<SymbolRenderingStrategy,
+    void ParseSymbolLayersGrouping(const nlohmann::json& root);
+    void ParseOneSymbol(const nlohmann::json& root, std::unordered_map<uint16_t, SymbolLayersGroups>* hmSymbolConfig);
+    void ParseLayers(const nlohmann::json& root, std::vector<std::vector<size_t>>& layers);
+    void ParseRenderModes(const nlohmann::json& root, std::map<SymbolRenderingStrategy,
         std::vector<RenderGroup>>& renderModesGroups);
-    void ParseComponets(const Json::Value& root, std::vector<size_t>& components);
-    void ParseRenderGroups(const Json::Value& root, std::vector<RenderGroup>& renderGroups);
-    void ParseGroupIndexes(const Json::Value& root, std::vector<GroupInfo>& groupInfos);
-    void ParseLayerOrMaskIndexes(const Json::Value& root, std::vector<size_t>& indexes);
-    void ParseDefaultColor(const std::string& defaultColorStr, RenderGroup& renderGroup);
-    void ParseAnimationSettings(const Json::Value& root, std::vector<AnimationSetting>& animationSettings);
-    void ParseAnimationSetting(const Json::Value& root, AnimationSetting& animationSetting);
+    void ParseComponets(const nlohmann::json& root, std::vector<size_t>& components);
+    void ParseRenderGroups(const nlohmann::json& root, std::vector<RenderGroup>& renderGroups);
+    void ParseGroupIndexes(const nlohmann::json& root, std::vector<GroupInfo>& groupInfos);
+    void ParseLayerOrMaskIndexes(const nlohmann::json& root, std::vector<size_t>& indexes);
+    void ParseDefaultColor(const char* defaultColorStr, RenderGroup& renderGroup);
+    void ParseAnimationSettings(const nlohmann::json& root, std::vector<AnimationSetting>& animationSettings);
+    void ParseAnimationSetting(const nlohmann::json& root, AnimationSetting& animationSetting);
     void ParseAnimationType(const std::string& animationTypeStr, AnimationType& animationType);
-    void ParseAnimationTypes(const Json::Value& root, std::vector<AnimationType>& animationTypes);
-    void ParseGroupSettings(const Json::Value& root, std::vector<GroupSetting>& groupSettings);
-    void ParseGroupSetting(const Json::Value& root, GroupSetting& groupSetting);
-    void ParseSymbolCommonSubType(const std::string& subTypeStr, CommonSubType& commonSubType);
+    void ParseAnimationTypes(const nlohmann::json& root, std::vector<AnimationType>& animationTypes);
+    void ParseGroupSettings(const nlohmann::json& root, std::vector<GroupSetting>& groupSettings);
+    void ParseGroupSetting(const nlohmann::json& root, GroupSetting& groupSetting);
+    void ParseSymbolCommonSubType(const char* subTypeStr, CommonSubType& commonSubType);
 
-    void ParseOneSymbolNativeCase(const char* key, const Json::Value& root, SymbolLayersGroups& symbolLayersGroups,
+    void ParseOneSymbolNativeCase(const char* key, const nlohmann::json& root, SymbolLayersGroups& symbolLayersGroups,
         uint16_t& nativeGlyphId);
-    void ParseOneSymbolLayerCase(const char* key, const Json::Value& root, SymbolLayersGroups& symbolLayersGroups);
-    void ParseOneSymbolRenderCase(const char* key, const Json::Value& root, SymbolLayersGroups& symbolLayersGroups);
-    void ParseOneSymbolAnimateCase(const char* key, const Json::Value& root, SymbolLayersGroups& symbolLayersGroups);
+    void ParseOneSymbolLayerCase(const char* key, const nlohmann::json& root, SymbolLayersGroups& symbolLayersGroups);
+    void ParseOneSymbolRenderCase(const char* key, const nlohmann::json& root, SymbolLayersGroups& symbolLayersGroups);
+    void ParseOneSymbolAnimateCase(const char* key, const nlohmann::json& root, SymbolLayersGroups& symbolLayersGroups);
 };
 
 #endif

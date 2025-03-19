@@ -35,7 +35,8 @@
                 "jsoncpp",
                 "egl",
                 "opengles",
-                "faultloggerd"
+                "faultloggerd",
+                "json"
             ],
             "third_party": [
                 "vulkan-headers"

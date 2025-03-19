@@ -360,86 +360,36 @@ int FontConfig_OHOS::parseConfig(const char* fname)
     if (fname == nullptr) {
         fname = OHOS_DEFAULT_CONFIG;
     }
-    Json::Value root;
+    nlohmann::json root;
     int err = checkConfigFile(fname, root);
     if (err != NO_ERROR) {
         return err;
     }
 
-    for (const auto& key : root.getMemberNames()) {
-        if (root[key].isArray() && key == "font_dir") {
-            parseFontDir(fname, root[key]);
-        } else if (root[key].isArray() && key == "fonts") {
-            parseFonts(root[key]);
-        }
+    if (root["font_dir"].is_array()) {
+        parseFontDir(fname, root["font_dir"]);
+    } else if (root["fonts"].is_array()) {
+        parseFonts(root["fonts"]);
     }
 
     return NO_ERROR;
 }
 
 
-template<>
-bool Json::Value::is<UnicodeRange>() const
-{
-    if (!isArray() || size() != RANGE_SIZE) {
-        return false;
-    }
-    for (const auto& item : *this) {
-        if (!item.isUInt64()) {
-            return false;
-        }
-    }
-    return true;
-}
-
-
-template<>
-UnicodeRange Json::Value::as<UnicodeRange>() const
-{
-    UnicodeRange res;
-    size_t index = 0;
-    for (const auto& item : *this) {
-        res[index++] = item.asUInt64();
-    }
-    return res;
-}
-
-template<class T>
-void GetValue(T& v, const Json::Value& root)
-{
-    if (root.is<T>()) {
-        v = std::move(root.as<T>());
-    }
-}
-
-#define GEN_GET_FONT_FUNC(f, member) ([](FontJson&(f), const Json::Value& value) { GetValue((f).member, value); })
-
 /*! parse the font item from the json document
  * \param array the font array from the json document
  * \return NO_ERROR successful
  */
-int FontConfig_OHOS::parseFonts(const Json::Value& array)
+int FontConfig_OHOS::parseFonts(const nlohmann::json& array)
 {
-    const std::unordered_map<std::string, std::function<void(FontConfig_OHOS::FontJson&, const Json::Value&)>>
-        funcMap = { { "type", GEN_GET_FONT_FUNC(f, type) }, { "family", GEN_GET_FONT_FUNC(f, family) },
-            { "index", GEN_GET_FONT_FUNC(f, index) }, { "weight", GEN_GET_FONT_FUNC(f, weight) },
-            { "lang", GEN_GET_FONT_FUNC(f, lang) }, { "file", GEN_GET_FONT_FUNC(f, file) },
-            { "alias", GEN_GET_FONT_FUNC(f, alias) }, { "range", GEN_GET_FONT_FUNC(f, range)} };
-
     std::vector<FontJson> fonts;
 
     for (const auto& font : array) {
-        if (!font.isObject()) {
+        if (!font.is_object()) {
             continue;
         }
 
-        FontJson f;
-        for (const auto& key : font.getMemberNames()) {
-            if (funcMap.count(key)) {
-                funcMap.at(key)(f, font[key]);
-            }
-        }
-
+        auto f = font.get<FontJson>();
         sk_sp<SkTypeface_OHOS> typeface = nullptr;
         for (auto& dir : fFontDir) {
             std::string path = dir + f.file;
@@ -459,7 +409,7 @@ int FontConfig_OHOS::parseFonts(const Json::Value& array)
  * \return ERROR_CONFIG_NOT_FOUND config document is not found
  * \return ERROR_CONFIG_FORMAT_NOT_SUPPORTED config document format is not supported
  */
-int FontConfig_OHOS::checkConfigFile(const char* fname, Json::Value& root)
+int FontConfig_OHOS::checkConfigFile(const char* fname, nlohmann::json& root)
 {
     std::ifstream fstream(fname);
 
@@ -467,9 +417,8 @@ int FontConfig_OHOS::checkConfigFile(const char* fname, Json::Value& root)
         return ERROR_CONFIG_NOT_FOUND;
     }
 
-    Json::Reader reader;
-    bool isJson = reader.parse(fstream, root, false);
-    if (!isJson) {
+    root = nlohmann::json::parse(fstream, nullptr, false, true);
+    if (root.empty()) {
         return ERROR_CONFIG_FORMAT_NOT_SUPPORTED;
     }
     return NO_ERROR;
@@ -479,10 +428,10 @@ int FontConfig_OHOS::checkConfigFile(const char* fname, Json::Value& root)
  * \param root the root node of 'fontdir'
  * \return NO_ERROR successful
  */
-int FontConfig_OHOS::parseFontDir(const char* fname, const Json::Value& root)
+int FontConfig_OHOS::parseFontDir(const char* fname, const nlohmann::json& root)
 {
-    for (auto& path : root) {
-        if (!path.isString()) {
+    for (const auto& path : root) {
+        if (!path.is_string()) {
             continue;
         }
         std::string dir;
@@ -494,7 +443,7 @@ int FontConfig_OHOS::parseFontDir(const char* fname, const Json::Value& root)
                 ? path.asString() : "../../../../hms/previewer/resources/fonts/";
         }
 #else
-        dir = path.asString();
+        dir = path.get<std::string>();
 #endif
         fFontDir.push_back(std::move(dir));
     }
