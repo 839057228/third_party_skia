@@ -252,7 +252,7 @@ GrVkImage::GrVkImage(GrVkGpu* gpu,
 #endif
         , fIsBorrowed(false) {
     RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
-        SKIA_GRVKIMAGE_GRVKIMAGE_1);
+        SKIA_GRVKIMAGE_GRVKIMAGE);
     this->init(gpu, false);
     this->setRealAlloc(true); // OH ISSUE: set real alloc flag
     this->setRealAllocSize(dimensions.height() * dimensions.width() * 4); // OH ISSUE: set real alloc size
@@ -281,8 +281,6 @@ GrVkImage::GrVkImage(GrVkGpu* gpu,
         , fFramebufferView(std::move(framebufferView))
         , fTextureView(std::move(textureView))
         , fIsBorrowed(GrBackendObjectOwnership::kBorrowed == ownership) {
-    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
-        SKIA_GRVKIMAGE_GRVKIMAGE_2);
     this->init(gpu, forSecondaryCB);
 #ifdef SKIA_DFX_FOR_OHOS
     if (RealAllocConfig::GetRealAllocStatus()) {
@@ -667,14 +665,19 @@ void GrVkImage::dumpVkImageCoreTrace(std::stringstream& dump) const {
     VK_CALL(getVkGpu(), GetImageMemoryRequirements(getVkGpu()->device(), image(), &memRequirements));
     VkDeviceSize imageSize = memRequirements.size;
 
-    dump << isBorrowed() << " "<< imageSize << " " << fResource->vCaller->nodeId_;
-    fResource->vCaller->Dump(dump);
+    dump << isBorrowed() << " "<< imageSize << " ";
+    if (fResource->vCaller) {
+        dump << fResource->vCaller->nodeId_;
+        fResource->vCaller->Dump(dump);
+    }
     dump << "\n";
 }
 #endif
 
 GrVkImage::Resource::~Resource() {
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
     GraphicCoreTrace::DestroyGpuResourceDfx(vCaller);
+#endif
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
     ParallelDebug::DestroyVkImageInvokeRecord(fCaller);
 #endif

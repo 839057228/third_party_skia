@@ -318,7 +318,7 @@ private:
     void RecordFreeVkImage(bool isBorrowed) const;
 #endif
 #ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
-    GraphicCoreTrace::GpuResourceDfx* vCaller = GraphicCoreTrace::GenerateGpuResourceDfx();
+        GraphicCoreTrace::GpuResourceDfx* vCaller = GraphicCoreTrace::GenerateGpuResourceDfx();
 #endif
 #ifdef SK_DEBUG
         const GrManagedResource* asVkImageResource() const override { return this; }
