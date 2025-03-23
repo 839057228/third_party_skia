@@ -57,6 +57,13 @@ std::string GpuResourceDfx::BitsetToHex()
     return hexStr;
 }
 
+bool IsRecordCoreTraceEnabled()
+{
+    static const bool recordCoreTraceEnabled =
+        std::atoi((OHOS::system::GetParameter("persist.sys.graphic.openRecordCoreTrace", "0").c_str())) != 0;
+    return recordCoreTraceEnabled;
+}
+
 void RecordCoreTrace(int functionType)
 {
     VkImageCaller_.coreTrace_.set(functionType);
@@ -70,11 +77,14 @@ void RecordCoreTrace(int functionType, uint64_t nodeId)
 
 GpuResourceDfx* GenerateGpuResourceDfx()
 {
-    auto caller = new GpuResourceDfx();
-    caller->coreTrace_ = VkImageCaller_.coreTrace_;
-    caller->nodeId_ = VkImageCaller_.nodeId_;
-    VkImageCaller_.Reset();
-    return caller;
+    if (UNLIKELY(IsRecordCoreTraceEnabled())) {
+        auto caller = new GpuResourceDfx();
+        caller->coreTrace_ = VkImageCaller_.coreTrace_;
+        caller->nodeId_ = VkImageCaller_.nodeId_;
+        VkImageCaller_.Reset();
+        return caller;
+    }
+    return nullptr;
 }
 
 uint64_t GetNodeId()
@@ -95,7 +105,10 @@ void RecordEntireCoreTrace(CoreTrace coretrace, uint64_t nodeId)
 
 void DestroyGpuResourceDfx(GpuResourceDfx* gpuResourceDfx)
 {
-    delete gpuResourceDfx;
+    if (gpuResourceDfx) {
+        delete gpuResourceDfx;
+        gpuResourceDfx = nullptr;
+    }
 }
 
 }

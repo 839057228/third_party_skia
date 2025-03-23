@@ -205,8 +205,6 @@ sk_sp<GrSurface> GrSurfaceProxy::createSurfaceImpl(GrResourceProvider* resourceP
                                                    int sampleCnt,
                                                    GrRenderable renderable,
                                                    GrMipmapped mipMapped) const {
-    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
-        SKIA_GRSURFACEPROXY_CREATESURFACEIMPL);
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
     NodeIdHelper helper(fNodeId);
 #endif

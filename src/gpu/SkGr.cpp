@@ -150,8 +150,6 @@ static sk_sp<GrTextureProxy> make_bmp_proxy(GrProxyProvider* proxyProvider,
                                             GrMipmapped mipmapped,
                                             SkBackingFit fit,
                                             SkBudgeted budgeted) {
-    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
-        SKIA_SKGR_MAKE_BMP_PROXY);
     SkBitmap bmpToUpload;
     if (ct != SkColorTypeToGrColorType(bitmap.info().colorType())) {
         SkColorType skCT = GrColorTypeToSkColorType(ct);
@@ -369,8 +367,6 @@ static std::unique_ptr<GrFragmentProcessor> make_dither_effect(
         float range,
         const GrCaps* caps) {
 #endif // SKIA_OHOS
-    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
-        SKIA_SKGR_MAKE_DITHER_EFFECT);
     if (range == 0 || inputFP == nullptr) {
         return inputFP;
     }
