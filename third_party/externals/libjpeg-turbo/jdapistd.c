@@ -26,6 +26,7 @@
 #include "jdsample.h"
 #include "jmemsys.h"
 
+#define MAX_PIXELS 15000 * 15000
 /* Forward declarations */
 LOCAL(boolean) output_pass_setup(j_decompress_ptr cinfo);
 
@@ -45,8 +46,7 @@ GLOBAL(boolean)
 jpeg_start_decompress(j_decompress_ptr cinfo)
 {
   /* Avoid memory limit exceeded */
-  long max_pixels = 15000 * 15000;
-  if (cinfo->image_height * cinfo->image_width >= max_pixels) {
+  if (cinfo->image_height * cinfo->image_width >= MAX_PIXELS) {
     cinfo->inputctl->has_multiple_scans = 0;;
     cinfo->buffered_image = 0;
   }
