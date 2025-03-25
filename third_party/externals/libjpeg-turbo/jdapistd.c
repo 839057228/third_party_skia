@@ -27,7 +27,7 @@
 #include "jmemsys.h"
 
 #ifdef JPEG_DISABLE_PROGRESSIVE_FOR_LARGE_IMAGES
-#define MAX_PIXELS_FOR_PROGRESSIVE 15000 * 15000
+#define MAX_PIXELS_FOR_PROGRESSIVE 18000 * 18000
 #endif
 
 /* Forward declarations */
