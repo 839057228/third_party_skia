@@ -26,7 +26,10 @@
 #include "jdsample.h"
 #include "jmemsys.h"
 
-#define MAX_PIXELS 15000 * 15000
+#ifdef JPEG_DISABLE_PROGRESSIVE_FOR_LARGE_IMAGES
+#define MAX_PIXELS_FOR_PROGRESSIVE 15000 * 15000
+#endif
+
 /* Forward declarations */
 LOCAL(boolean) output_pass_setup(j_decompress_ptr cinfo);
 
@@ -45,11 +48,13 @@ LOCAL(boolean) output_pass_setup(j_decompress_ptr cinfo);
 GLOBAL(boolean)
 jpeg_start_decompress(j_decompress_ptr cinfo)
 {
-  /* Avoid memory limit exceeded */
-  if (cinfo->image_height * cinfo->image_width >= MAX_PIXELS) {
-    cinfo->inputctl->has_multiple_scans = 0;;
+  /* Disable progressive scanning for large images to avoid excessive memory usage */
+#ifdef JPEG_DISABLE_PROGRESSIVE_FOR_LARGE_IMAGES
+  if (cinfo->image_height * cinfo->image_width >= MAX_PIXELS_FOR_PROGRESSIVE) {
+    cinfo->inputctl->has_multiple_scans = 0;
     cinfo->buffered_image = 0;
   }
+#endif
 
   if (cinfo->global_state == DSTATE_READY) {
     /* First call: initialize master control, select active modules */

@@ -247,6 +247,7 @@ static_library("libjpeg") {
   defines = [
     "WITH_SIMD",
     "NO_GETENV",
+    "JPEG_DISABLE_PROGRESSIVE_FOR_LARGE_IMAGES",
   ]
 
   if (build_with_chromium) {
