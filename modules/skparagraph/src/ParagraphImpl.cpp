@@ -2313,6 +2313,17 @@ std::unique_ptr<Paragraph> ParagraphImpl::createCroppedCopy(size_t startIndex, s
         paragraph->resetTextStyleRange(secodeDeleteRange);
         paragraph->resetPlaceholderRange(secodeDeleteRange);
     }
+    // trim hard line break
+    const char* ch = paragraph->fText.c_str();
+    SkString text;
+    while (ch != paragraph->fText.c_str() + paragraph->fText.size()) {
+        auto unicode = SkUTF::NextUTF8(&ch, paragraph->fText.c_str() + paragraph->fText.size());
+        if (unicode == '\n') {
+            continue;
+        }
+        text.appendUnichar(unicode);
+    }
+    paragraph->fText = text;
     return paragraph;
 }
 
