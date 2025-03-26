@@ -2319,15 +2319,20 @@ std::unique_ptr<Paragraph> ParagraphImpl::createCroppedCopy(size_t startIndex, s
     const char* ch = paragraph->fText.c_str();
     SkString newText;
     std::vector<size_t> charMapping(paragraph->fText.size(), std::numeric_limits<size_t>::max()); // 用于存储字符的新索引
-    size_t newIndex = 0;
+    size_t oldIndex = 0;  // 记录原始文本索引
+    size_t newIndex = 0;  // 记录去除 `\n` 后的新索引
 
-    for (size_t i = 0; ch != paragraph->fText.c_str() + paragraph->fText.size(); i++) {
+    while (ch != paragraph->fText.c_str() + paragraph->fText.size()) {
         auto unicode = SkUTF::NextUTF8(&ch, paragraph->fText.c_str() + paragraph->fText.size());
+    
         if (unicode == '\n') {
-            continue;
+            charMapping[oldIndex] = (oldIndex == 0) ? 0 : charMapping[oldIndex - 1];  // 映射到前一个字符
+        } else {
+            charMapping[oldIndex] = newIndex++;  // 记录有效映射
+            newText.appendUnichar(unicode);
         }
-        charMapping[i] = newIndex++; // 记录原始索引到新索引的映射
-        newText.appendUnichar(unicode);
+    
+        oldIndex++;  // 移动原始索引
     }
 
     paragraph->fText = newText;
