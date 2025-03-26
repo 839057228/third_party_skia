@@ -2318,7 +2318,7 @@ std::unique_ptr<Paragraph> ParagraphImpl::createCroppedCopy(size_t startIndex, s
     // trim hard line break
     const char* ch = paragraph->fText.c_str();
     SkString newText;
-    std::vector<size_t> charMapping(paragraph->fText.size(), 0); // 记录每个字符的偏移量
+    std::vector<size_t> charMapping(paragraph->fText.size(), std::numeric_limits<size_t>::max()); // 用于存储字符的新索引
     size_t newIndex = 0;
 
     for (size_t i = 0; ch != paragraph->fText.c_str() + paragraph->fText.size(); i++) {
@@ -2332,14 +2332,24 @@ std::unique_ptr<Paragraph> ParagraphImpl::createCroppedCopy(size_t startIndex, s
 
     paragraph->fText = newText;
 
-    // 调整 `fTextStyles` 的 `fRange`
+    // **调整 `fTextStyles` 的 `fRange`**
     for (auto& fs : paragraph->fTextStyles) {
+        if (fs.fRange.start >= charMapping.size() || fs.fRange.end > charMapping.size() || 
+            charMapping[fs.fRange.start] == std::numeric_limits<size_t>::max() ||
+            charMapping[fs.fRange.end - 1] == std::numeric_limits<size_t>::max()) {
+            continue; // 跳过无效的范围
+        }
         fs.fRange.start = charMapping[fs.fRange.start];
         fs.fRange.end = charMapping[fs.fRange.end - 1] + 1;
     }
 
-    // 调整 `fPlaceholders` 的 `fRange`
+    // **调整 `fPlaceholders` 的 `fRange`**
     for (auto& ph : paragraph->fPlaceholders) {
+        if (ph.fRange.start >= charMapping.size() || ph.fRange.end > charMapping.size() || 
+            charMapping[ph.fRange.start] == std::numeric_limits<size_t>::max() ||
+            charMapping[ph.fRange.end - 1] == std::numeric_limits<size_t>::max()) {
+            continue; // 跳过无效的范围
+        }
         ph.fRange.start = charMapping[ph.fRange.start];
         ph.fRange.end = charMapping[ph.fRange.end - 1] + 1;
     }
