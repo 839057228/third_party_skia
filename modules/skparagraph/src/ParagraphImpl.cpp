@@ -2326,8 +2326,7 @@ std::unique_ptr<Paragraph> ParagraphImpl::createCroppedCopy(size_t startIndex, s
         auto unicode = SkUTF::NextUTF8(&ch, paragraph->fText.c_str() + paragraph->fText.size());
     
         if (unicode == '\n') {
-            charMapping[oldIndex] = (oldIndex > 0 && charMapping[oldIndex - 1] != std::numeric_limits<size_t>::max())
-                ? charMapping[oldIndex - 1] : newIndex;  // 映射到前一个字符
+            charMapping[oldIndex] = (oldIndex > 0) ? charMapping[oldIndex - 1] : 0;  // 映射到前一个字符
         } else {
             charMapping[oldIndex] = newIndex++;  // 记录有效映射
             newText.appendUnichar(unicode);
@@ -2338,28 +2337,17 @@ std::unique_ptr<Paragraph> ParagraphImpl::createCroppedCopy(size_t startIndex, s
 
     paragraph->fText = newText;
 
-    // ✅ 修正 `fTextStyles`，避免无效索引
+    // **调整 `fTextStyles` 的 `fRange`**
+    // 🎯 **修正 `fTextStyles` 的 `fRange`**
     for (auto& fs : paragraph->fTextStyles) {
-        if (fs.fRange.start < charMapping.size() &&
-            charMapping[fs.fRange.start] != std::numeric_limits<size_t>::max()) {
-            fs.fRange.start = charMapping[fs.fRange.start];
-        }
-        if (fs.fRange.end > 0 && fs.fRange.end - 1 < charMapping.size() &&
-            charMapping[fs.fRange.end - 1] != std::numeric_limits<size_t>::max()) {
-            fs.fRange.end = charMapping[fs.fRange.end - 1] + 1;
-        }
+        fs.fRange.start = charMapping[fs.fRange.start];
+        fs.fRange.end = (fs.fRange.end > 0) ? charMapping[fs.fRange.end - 1] + 1 : 0;
     }
 
-    // ✅ 修正 `fPlaceholders`，避免无效索引
+    // 🎯 **修正 `fPlaceholders` 的 `fRange`**
     for (auto& ph : paragraph->fPlaceholders) {
-        if (ph.fRange.start < charMapping.size() &&
-            charMapping[ph.fRange.start] != std::numeric_limits<size_t>::max()) {
-            ph.fRange.start = charMapping[ph.fRange.start];
-        }
-        if (ph.fRange.end > 0 && ph.fRange.end - 1 < charMapping.size() &&
-            charMapping[ph.fRange.end - 1] != std::numeric_limits<size_t>::max()) {
-            ph.fRange.end = charMapping[ph.fRange.end - 1] + 1;
-        }
+        ph.fRange.start = charMapping[ph.fRange.start];
+        ph.fRange.end = (ph.fRange.end > 0) ? charMapping[ph.fRange.end - 1] + 1 : 0;
     }
 
     return paragraph;
