@@ -2255,8 +2255,9 @@ std::vector<std::unique_ptr<TextLineBase>> ParagraphImpl::GetTextLines() {
     std::vector<std::unique_ptr<TextLineBase>> textLineBases;
     for (auto& line: fLines) {
 #ifdef OHOS_SUPPORT
+        auto tmpLine = line.CloneSelf();
         std::unique_ptr<TextLineBaseImpl> textLineBaseImplPtr =
-            std::make_unique<TextLineBaseImpl>(std::make_unique<TextLine>(std::move(line)));
+            std::make_unique<TextLineBaseImpl>(std::make_unique<TextLine>(std::move(tmpLine)));
 #else
         std::unique_ptr<TextLineBaseImpl> textLineBaseImplPtr = std::make_unique<TextLineBaseImpl>(&line);
 #endif
