@@ -103,7 +103,7 @@ void RecordEntireCoreTrace(CoreTrace coretrace, uint64_t nodeId)
     VkImageCaller_.nodeId_ = nodeId;
 }
 
-void DestroyGpuResourceDfx(GpuResourceDfx* gpuResourceDfx)
+void DestroyGpuResourceDfx(GpuResourceDfx*& gpuResourceDfx)
 {
     if (gpuResourceDfx) {
         delete gpuResourceDfx;
