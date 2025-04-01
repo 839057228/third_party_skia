@@ -1486,6 +1486,11 @@ optional("pdf") {
       "init:libbegetutil",
     ]
   }
+  if (is_component_build) {
+    external_deps += [ "bounds_checking_function:libsec_shared" ]
+  } else {
+    external_deps += [ "bounds_checking_function:libsec_static" ]
+  }
   if (skia_use_libjpeg_turbo_decode) {
     deps += [ ":jpeg_decode" ]
   }
