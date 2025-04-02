@@ -289,6 +289,67 @@ void ParagraphImpl::resetPlaceholderRange(const TextRange& deletedRange)
 }
 
 #ifdef OHOS_SUPPORT
+TextRange ParagraphImpl::resetRangeWithDeletedTextRange(const TextRange& sourceRange,
+    const TextRange& deletedRange)
+{
+    if (sourceRange.end <= deletedRange.start) {
+        return sourceRange;
+    }
+
+    if (sourceRange.start >= deletedRange.end) {
+        return TextRange(sourceRange.start - deletedRange.width(), sourceRange.end - deletedRange.width());
+    }
+
+    TextRange target;
+    target.start = sourceRange.start <= deletedRange.start ? sourceRange.start : deletedRange.start;
+    target.end = sourceRange.end <= deletedRange.end ? deletedRange.start : sourceRange.end - deletedRange.width();
+    return target.start <= target.end ? target : EMPTY_RANGE;
+}
+
+void ParagraphImpl::resetTextStyleRangeWithDeletedTextRange(const TextRange& deletedRange)
+{
+    auto tmpTextStyle = fTextStyles;
+    fTextStyles.reset();
+    for (auto fs : tmpTextStyle) {
+        auto newTextRange = resetRangeWithDeletedTextRange(fs.fRange, deletedRange);
+        LOGD("ParagraphImpl::resetTextStyleRangeWithDeletedTextRange old = [%{public}lu,%{public}lu),
+            new = [%{public}lu,%{public}lu)",
+            static_cast<unsigned long>(fs.fRange.start), static_cast<unsigned long>(fs.fRange.end),
+            static_cast<unsigned long>(newTextRange.start), static_cast<unsigned long>(newTextRange.end));
+        if (newTextRange.width() == 0) {
+            continue;
+        }
+        fs.fRange = newTextRange;
+        fTextStyles.emplace_back(fs);
+    }
+}
+
+void ParagraphImpl::resetPlaceholderRangeWithDeletedTextRange(const TextRange& deletedRange)
+{
+    // reset fRange && fTextBefore && fBlockBefore
+    auto tmpPlaceholders = fPlaceholders;
+    fPlaceholders.reset();
+    for (auto ph : tmpPlaceholders) {
+        auto newTextRange = resetRangeWithDeletedRange(ph.fRange, deletedRange);
+        LOGD("ParagraphImpl::resetPlaceholderRangeWithDeletedTextRange old = [%{public}lu,%{public}lu),
+            new = [%{public}lu,%{public}lu)",
+            static_cast<unsigned long>(ph.fRange.start), static_cast<unsigned long>(ph.fRange.end),
+            static_cast<unsigned long>(newTextRange.start), static_cast<unsigned long>(newTextRange.end));
+        if (newTextRange.empty()) {
+            continue;
+        }
+        ph.fRange = newTextRange;
+        newTextRange = ph.fTextBefore;
+        newTextRange.start = fPlaceholders.empty() ? 0 : fPlaceholders.back().fRange.end;
+        if (newTextRange.end > deletedRange.start) {
+            newTextRange.end = newTextRange.end <= deletedRange.end ?
+                deletedRange.start : newTextRange.end - deletedRange.width();
+        }
+        ph.fTextBefore = newTextRange;
+        fPlaceholders.emplace_back(ph);
+    }
+}
+
 bool ParagraphImpl::middleEllipsisDeal()
 {
     if (fRuns.empty()) {
@@ -2313,8 +2374,8 @@ std::unique_ptr<Paragraph> ParagraphImpl::createCroppedCopy(size_t startIndex, s
     // When startIndex=3 and count=3, crop the generated string str3 to "456"
     TextRange firstDeleteRange(0, validStart);
     paragraph->fText.remove(0, validStart);
-    paragraph->resetTextStyleRange(firstDeleteRange);
-    paragraph->resetPlaceholderRange(firstDeleteRange);
+    paragraph->resetTextStyleRangeWithDeletedTextRange(firstDeleteRange);
+    paragraph->resetPlaceholderRangeWithDeletedTextRange(firstDeleteRange);
 
     if (count != std::numeric_limits<size_t>::max()) {
         auto invalidStart = paragraph->prefixByteCountUntilChar(count);
@@ -2324,8 +2385,8 @@ std::unique_ptr<Paragraph> ParagraphImpl::createCroppedCopy(size_t startIndex, s
         auto invalidEnd = paragraph->fText.size();
         TextRange secodeDeleteRange(invalidStart, invalidEnd);
         paragraph->fText.remove(invalidStart, invalidEnd - invalidStart);
-        paragraph->resetTextStyleRange(secodeDeleteRange);
-        paragraph->resetPlaceholderRange(secodeDeleteRange);
+        paragraph->resetTextStyleRangeWithDeletedTextRange(secodeDeleteRange);
+        paragraph->resetPlaceholderRangeWithDeletedTextRange(secodeDeleteRange);
     }
     return paragraph;
 }

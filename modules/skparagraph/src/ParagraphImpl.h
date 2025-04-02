@@ -389,8 +389,12 @@ private:
 #endif
     TextRange resetRangeWithDeletedRange(const TextRange& sourceRange,
         const TextRange& deletedRange, const size_t& ellSize);
+    TextRange resetRangeWithDeletedTextRange(const TextRange& sourceRange,
+        const TextRange& deletedRange);
     void resetTextStyleRange(const TextRange& deletedRange);
     void resetPlaceholderRange(const TextRange& deletedRange);
+    void resetTextStyleRangeWithDeletedTextRange(const TextRange& deletedRange);
+    void resetPlaceholderRangeWithDeletedTextRange(const TextRange& deletedRange);
     void setSize(SkScalar height, SkScalar width, SkScalar longestLine) {
         fHeight = height;
         fWidth = width;
