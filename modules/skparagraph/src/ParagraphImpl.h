@@ -386,15 +386,15 @@ private:
     void scanLTRTextCutPoint(const std::vector<TextCutRecord>& rawTextSize, size_t& start, size_t& end);
     void prepareForMiddleEllipsis(SkScalar rawWidth);
     bool shapeForMiddleEllipsis(SkScalar rawWidth);
+    TextRange resetRangeWithDeletedTextRange(const TextRange& sourceRange,
+        const TextRange& deletedRange);
+    void resetTextStyleRangeWithDeletedTextRange(const TextRange& deletedRange);
+    void resetPlaceholderRangeWithDeletedTextRange(const TextRange& deletedRange);
 #endif
     TextRange resetRangeWithDeletedRange(const TextRange& sourceRange,
         const TextRange& deletedRange, const size_t& ellSize);
-    TextRange resetRangeWithDeletedTextRange(const TextRange& sourceRange,
-        const TextRange& deletedRange);
     void resetTextStyleRange(const TextRange& deletedRange);
     void resetPlaceholderRange(const TextRange& deletedRange);
-    void resetTextStyleRangeWithDeletedTextRange(const TextRange& deletedRange);
-    void resetPlaceholderRangeWithDeletedTextRange(const TextRange& deletedRange);
     void setSize(SkScalar height, SkScalar width, SkScalar longestLine) {
         fHeight = height;
         fWidth = width;
