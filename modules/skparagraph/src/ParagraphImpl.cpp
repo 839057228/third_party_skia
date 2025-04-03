@@ -29,6 +29,7 @@
 
 #ifdef OHOS_SUPPORT
 #include "log.h"
+#include "include/TextGlobalConfig.h"
 #include "modules/skparagraph/src/TextLineBaseImpl.h"
 #include "TextParameter.h"
 #endif
@@ -85,6 +86,21 @@ std::vector<SkUnichar> ParagraphImpl::convertUtf8ToUnicode(const SkString& utf8)
     fUnicodeIndexForUTF8Index.emplace_back(result.size());
     return result;
 }
+
+#ifdef OHOS_SUPPORT
+MiddleEllipsisVersion ParagraphImpl::getMiddleEllipsisVersionState()
+{
+    if (fParagraphStyle.getMaxLines() == 1 && fParagraphStyle.getEllipsisMod() == EllipsisModal::MIDDLE &&
+        fParagraphStyle.ellipsized()) {
+        if (TextGlobalConfig::IsTargetApiVersion(SINCE_API18_VERSION)) {
+            return MiddleEllipsisVersion::API_VERSION_GE_18;
+        } else {
+            return MiddleEllipsisVersion::API_VERSION_LT_18;
+        }
+    }
+    return MiddleEllipsisVersion::NONE;
+}
+#endif
 
 Paragraph::Paragraph(ParagraphStyle style, sk_sp<FontCollection> fonts)
             : fFontCollection(std::move(fonts))
@@ -278,7 +294,7 @@ bool ParagraphImpl::middleEllipsisDeal()
     if (fRuns.empty()) {
         return false;
     }
-    isMiddleEllipsis = false;
+    isMiddleEllipsisShaped = true;
 
     size_t end = 0;
     size_t charbegin = 0;
@@ -305,7 +321,7 @@ void ParagraphImpl::middleEllipsisLtrDeal(size_t& end,
     const SkString& ell = this->getEllipsis();
     const char *ellStr = ell.c_str();
     size_t start = 0;
-    if (ltrTextSize[0].phraseWidth >= fOldMaxWidth) {
+    if (ltrTextSize.empty() || ltrTextSize[0].phraseWidth >= fOldMaxWidth) {
         fText.reset();
         fText.set(ellStr);
         end = 1;
@@ -345,6 +361,7 @@ void ParagraphImpl::middleEllipsisRtlDeal(size_t& end,
 }
 #endif
 
+#ifdef OHOS_SUPPORT
 SkScalar ParagraphImpl::resetEllipsisWidth(SkScalar ellipsisWidth, size_t& lastRunIndex, const size_t textIndex)
 {
     auto targetCluster = cluster(clusterIndex(textIndex));
@@ -444,12 +461,7 @@ void ParagraphImpl::scanTextCutPoint(const std::vector<TextCutRecord>& rawTextSi
 
 bool ParagraphImpl::shapeForMiddleEllipsis(SkScalar rawWidth)
 {
-    if (fParagraphStyle.getMaxLines() != 1 || fParagraphStyle.getEllipsisMod() != EllipsisModal::MIDDLE ||
-        !fParagraphStyle.ellipsized()) {
-        return true;
-    }
     fOldMaxWidth = rawWidth;
-    isMiddleEllipsis = true;
     allTextWidth = 0;
     this->computeCodeUnitProperties();
     this->fRuns.reset();
@@ -464,21 +476,20 @@ bool ParagraphImpl::shapeForMiddleEllipsis(SkScalar rawWidth)
 
 void ParagraphImpl::prepareForMiddleEllipsis(SkScalar rawWidth)
 {
-    if (fParagraphStyle.getMaxLines() != 1 || fParagraphStyle.getEllipsisMod() != EllipsisModal::MIDDLE ||
-        !fParagraphStyle.ellipsized()) {
+    if (getMiddleEllipsisVersionState() != MiddleEllipsisVersion::API_VERSION_LT_18) {
         return;
     }
+
     std::shared_ptr<ParagraphImpl> tmpParagraph = std::make_shared<ParagraphImpl>(fText, fParagraphStyle, fTextStyles,
         fPlaceholders, fFontCollection, fUnicode);
     if (tmpParagraph->shapeForMiddleEllipsis(rawWidth)) {
         fText = tmpParagraph->fText;
         fTextStyles = tmpParagraph->fTextStyles;
         fPlaceholders = tmpParagraph->fPlaceholders;
-#ifdef OHOS_SUPPORT
         fEllipsisRange = tmpParagraph->fEllipsisRange;
-#endif
     }
 }
+#endif
 
 void ParagraphImpl::layout(SkScalar rawWidth) {
 #ifdef OHOS_SUPPORT
@@ -490,11 +501,6 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
     // TODO: This rounding is done to match Flutter tests. Must be removed...
     auto floorWidth = rawWidth;
 
-    if (fParagraphStyle.getMaxLines() == 1 &&
-        fParagraphStyle.getEllipsisMod() == EllipsisModal::MIDDLE) {
-        fOldMaxWidth = rawWidth;
-        isMiddleEllipsis = true;
-    }
     if (getApplyRoundingHack()) {
         floorWidth = SkScalarFloorToScalar(floorWidth);
     }
@@ -506,7 +512,6 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
         if (fText.size() != 0) {
             isMaxLinesZero = true;
         }
-        fText.reset();
     }
 #endif
 
@@ -523,8 +528,9 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
     } else {
         // Nothing changed case: we can reuse the data from the last layout
     }
-
+#ifdef OHOS_SUPPORT
     this->prepareForMiddleEllipsis(rawWidth);
+#endif
     this->fUnicodeText = convertUtf8ToUnicode(fText);
     auto paragraphCache = fFontCollection->getParagraphCache();
 
@@ -615,6 +621,9 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
 
     if (fParagraphStyle.getMaxLines() == 0) {
         fHeight = 0;
+#ifdef OHOS_SUPPORT
+        fLines.reset();
+#endif
     }
 
     this->fOldWidth = floorWidth;
@@ -626,11 +635,13 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
         fMaxIntrinsicWidth = littleRound(fMaxIntrinsicWidth);
     }
 
+#ifndef OHOS_SUPPORT
     // TODO: This is strictly Flutter thing. Must be factored out into some flutter code
     if (fParagraphStyle.getMaxLines() == 1 ||
         (fParagraphStyle.unlimited_lines() && fParagraphStyle.ellipsized())) {
         fMinIntrinsicWidth = fMaxIntrinsicWidth;
     }
+#endif
 
     // TODO: Since min and max are calculated differently it's possible to get a rounding error
     //  that would make min > max. Sort it out later, make it the same for now
@@ -790,56 +801,77 @@ static bool is_ascii_7bit_space(int c) {
 }
 
 #ifdef OHOS_SUPPORT
-static std::vector<SkRange<SkUnichar>> CJK_UNICODE_SET = {
-    SkRange<SkUnichar>(0x4E00, 0x9FFF),
-    SkRange<SkUnichar>(0x3400, 0x4DBF),
-    SkRange<SkUnichar>(0x20000, 0x2A6DF),
-    SkRange<SkUnichar>(0x2A700, 0x2B73F),
-    SkRange<SkUnichar>(0x2B740, 0x2B81F),
-    SkRange<SkUnichar>(0x2B820, 0x2CEAF),
-    SkRange<SkUnichar>(0x2CEB0, 0x2EBEF),
-    SkRange<SkUnichar>(0x30000, 0x3134F),
-    SkRange<SkUnichar>(0xF900, 0xFAFF),
-    SkRange<SkUnichar>(0x3040, 0x309F),
-    SkRange<SkUnichar>(0x30A0, 0x30FF),
-    SkRange<SkUnichar>(0x31F0, 0x31FF),
+static const std::vector<SkRange<SkUnichar>> CJK_UNICODE_SET = {
     SkRange<SkUnichar>(0x1100, 0x11FF),
-    SkRange<SkUnichar>(0x3130, 0x318F),
-    SkRange<SkUnichar>(0xAC00, 0xD7AF),
-    SkRange<SkUnichar>(0x31C0, 0x31EF),
     SkRange<SkUnichar>(0x2E80, 0x2EFF),
+    // [0x3040, 0x309F](Hiragana) + [0x30A0, 0x30FF](Katakana)
+    SkRange<SkUnichar>(0x3040, 0x30FF),
+    SkRange<SkUnichar>(0x3130, 0x318F),
+    // [0x31C0, 0x31EF](CJK Strokes) + [0x31F0, 0x31FF](Katakana Phonetic Extensions)
+    SkRange<SkUnichar>(0x31C0, 0x31FF),
+    SkRange<SkUnichar>(0x3400, 0x4DBF),
+    SkRange<SkUnichar>(0x4E00, 0x9FFF),
+    SkRange<SkUnichar>(0xAC00, 0xD7AF),
+    SkRange<SkUnichar>(0xF900, 0xFAFF),
+    SkRange<SkUnichar>(0x20000, 0x2A6DF),
+/*
+    [0x2A700, 0x2B73F](CJK Unified Ideographs Extension C) +
+    [0x2B740, 0x2B81F](CJK Unified Ideographs Extension D) +
+    [0x2B820, 0x2CEAF](CJK Unified Ideographs Extension E) +
+    [0x2CEB0, 0x2EBEF](CJK Unified Ideographs Extension F)
+*/
+    SkRange<SkUnichar>(0x2A700, 0x2EBEF),
     SkRange<SkUnichar>(0x2F800, 0x2FA1F),
+    SkRange<SkUnichar>(0x30000, 0x3134F),
 };
 
-static std::vector<SkRange<SkUnichar>> WESTERN_UNICODE_SET = {
+static const std::vector<SkRange<SkUnichar>> WESTERN_UNICODE_SET = {
+    SkRange<SkUnichar>(0x0030, 0x0039),
     SkRange<SkUnichar>(0x0041, 0x005A),
     SkRange<SkUnichar>(0x0061, 0x007A),
-    SkRange<SkUnichar>(0x0030, 0x0039),
 };
 
 constexpr SkUnichar COPYRIGHT_UNICODE = 0x00A9;
 
-struct UnicodeSet {
-    std::unordered_set<SkUnichar> set_;
-    explicit UnicodeSet(const std::vector<SkRange<SkUnichar>>& unicodeSet) {
-        if (!TextParameter::GetAutoSpacingEnable()) {
-            return;
-        }
-        for (auto unicodeSetRange : unicodeSet) {
-            for (auto i = unicodeSetRange.start; i <= unicodeSetRange.end; ++i) {
-                set_.insert(i);
-            }
-        }
+struct UnicodeIdentifier {
+    static bool cmp(SkRange<SkUnichar> a, SkRange<SkUnichar> b) {
+        return a.start < b.start;
     }
+    const std::vector<SkRange<SkUnichar>>& fUnicodeSet;
+    explicit UnicodeIdentifier(const std::vector<SkRange<SkUnichar>>& unicodeSet) : fUnicodeSet(unicodeSet) {}
     bool exist(SkUnichar c) const {
-        return set_.find(c) != set_.end();
+        if (!TextParameter::GetAutoSpacingEnable()) {
+            return false;
+        }
+        auto pos = std::upper_bound(fUnicodeSet.begin(), fUnicodeSet.end(), SkRange<SkUnichar>(c, c), cmp);
+        if (pos == fUnicodeSet.begin()) {
+            return false;
+        }
+        --pos;
+        return pos->end >= c;
     }
 };
 
-static const UnicodeSet CJK_SET(CJK_UNICODE_SET);
-static const UnicodeSet WESTERN_SET(WESTERN_UNICODE_SET);
-#endif
+static const UnicodeIdentifier CJK_IDENTIFIER(CJK_UNICODE_SET);
+static const UnicodeIdentifier WESTERN_IDENTIFIER(WESTERN_UNICODE_SET);
 
+static Cluster::AutoSpacingFlag recognizeUnicodeAutoSpacingFlag(SkUnichar unicode)
+{
+    if (WESTERN_IDENTIFIER.exist(unicode)) {
+        return Cluster::AutoSpacingFlag::Western;
+    }
+
+    if (CJK_IDENTIFIER.exist(unicode)) {
+        return Cluster::AutoSpacingFlag::CJK;
+    }
+
+    if (unicode == COPYRIGHT_UNICODE) {
+        return Cluster::AutoSpacingFlag::Copyright;
+    }
+
+    return Cluster::AutoSpacingFlag::NoFlag;
+}
+#endif
 Cluster::Cluster(ParagraphImpl* owner,
                  RunIndex runIndex,
                  size_t start,
@@ -866,6 +898,10 @@ Cluster::Cluster(ParagraphImpl* owner,
         if (is_ascii_7bit_space(*ch)) {
             ++whiteSpacesBreakLen;
         }
+#ifdef OHOS_SUPPORT
+        fIsPunctuation = fOwner->codeUnitHasProperty(fTextRange.start, SkUnicode::CodeUnitFlags::kPunctuation);
+        fIsEllipsis = fOwner->codeUnitHasProperty(fTextRange.start, SkUnicode::CodeUnitFlags::kEllipsis);
+#endif
     } else {
         for (auto i = fTextRange.start; i < fTextRange.end; ++i) {
             if (fOwner->codeUnitHasProperty(i, SkUnicode::CodeUnitFlags::kPartOfWhiteSpaceBreak)) {
@@ -877,6 +913,10 @@ Cluster::Cluster(ParagraphImpl* owner,
             if (fOwner->codeUnitHasProperty(i, SkUnicode::CodeUnitFlags::kIdeographic)) {
                 fIsIdeographic = true;
             }
+#ifdef OHOS_SUPPORT
+            fIsPunctuation = fOwner->codeUnitHasProperty(i, SkUnicode::CodeUnitFlags::kPunctuation) | fIsPunctuation;
+            fIsEllipsis = fOwner->codeUnitHasProperty(i, SkUnicode::CodeUnitFlags::kEllipsis) | fIsEllipsis;
+#endif
         }
     }
 
@@ -887,16 +927,19 @@ Cluster::Cluster(ParagraphImpl* owner,
 #ifdef OHOS_SUPPORT
     fIsTabulation = fOwner->codeUnitHasProperty(fTextRange.start,
                                                 SkUnicode::CodeUnitFlags::kTabulation);
-#endif
     auto unicodeStart = fOwner->getUnicodeIndex(fTextRange.start);
     auto unicodeEnd = fOwner->getUnicodeIndex(fTextRange.end);
     SkUnichar unicode = 0;
     if (unicodeEnd - unicodeStart == 1 && unicodeStart < fOwner->unicodeText().size()) {
         unicode = fOwner->unicodeText()[unicodeStart];
     }
-    fIsCopyright = unicode == COPYRIGHT_UNICODE;
-    fIsCJK = CJK_SET.exist(unicode);
-    fIsWestern = WESTERN_SET.exist(unicode);
+
+    auto curAutoSpacingFlag = recognizeUnicodeAutoSpacingFlag(unicode);
+    auto lastAutoSpacingFlag = fOwner->getLastAutoSpacingFlag();
+    fNeedAutoSpacing = curAutoSpacingFlag != Cluster::AutoSpacingFlag::NoFlag &&
+        curAutoSpacingFlag != lastAutoSpacingFlag && lastAutoSpacingFlag != Cluster::AutoSpacingFlag::NoFlag;
+    fOwner->setLastAutoSpacingFlag(curAutoSpacingFlag);
+#endif
 }
 
 SkScalar Run::calculateWidth(size_t start, size_t end, bool clip) const {
@@ -1008,12 +1051,13 @@ void ParagraphImpl::applySpacingAndBuildClusterTable() {
     }
 }
 
+#ifdef OHOS_SUPPORT
 void ParagraphImpl::middleEllipsisAddText(size_t charStart,
                                           size_t charEnd,
                                           SkScalar& allTextWidth,
                                           SkScalar width,
                                           bool isLeftToRight) {
-    if (isMiddleEllipsis) {
+    if (getMiddleEllipsisVersionState() == MiddleEllipsisVersion::API_VERSION_LT_18) {
         TextCutRecord textCount;
         textCount.charbegin = charStart;
         textCount.charOver = charEnd;
@@ -1026,6 +1070,7 @@ void ParagraphImpl::middleEllipsisAddText(size_t charStart,
         }
     }
 }
+#endif
 
 // Clusters in the order of the input text
 void ParagraphImpl::buildClusterTable() {
@@ -1070,8 +1115,9 @@ void ParagraphImpl::buildClusterTable() {
                 for (auto i = charStart; i < charEnd; ++i) {
                   fClustersIndexFromCodeUnit[i] = fClusters.size();
                 }
-
+#ifdef OHOS_SUPPORT
                 middleEllipsisAddText(charStart, charEnd, allTextWidth, width, run.leftToRight());
+#endif
                 SkSpan<const char> text(fText.c_str() + charStart, charEnd - charStart);
                 fClusters.emplace_back(this, runIndex, glyphStart, glyphEnd, text, width, height);
                 fCodeUnitProperties[charStart] |= SkUnicode::CodeUnitFlags::kGlyphClusterStart;
@@ -1139,12 +1185,10 @@ void ParagraphImpl::positionShapedTextIntoLine(SkScalar maxWidth) {
     auto advance = run.advance();
     auto textRange = TextRange(0, this->text().size());
     auto textExcludingSpaces = TextRange(0, fTrailingSpaces);
-    InternalLineMetrics metrics(this->strutForceHeight());
+    InternalLineMetrics metrics(strutForceHeight() && strutEnabled());
     metrics.add(&run);
-    auto disableFirstAscent = this->paragraphStyle().getTextHeightBehavior() &
-                              TextHeightBehavior::kDisableFirstAscent;
-    auto disableLastDescent = this->paragraphStyle().getTextHeightBehavior() &
-                              TextHeightBehavior::kDisableLastDescent;
+    auto disableFirstAscent = this->paragraphStyle().getTextHeightBehavior() & TextHeightBehavior::kDisableFirstAscent;
+    auto disableLastDescent = this->paragraphStyle().getTextHeightBehavior() & TextHeightBehavior::kDisableLastDescent;
     if (disableFirstAscent) {
         metrics.fAscent = metrics.fRawAscent;
     }
@@ -1166,16 +1210,19 @@ void ParagraphImpl::positionShapedTextIntoLine(SkScalar maxWidth) {
     } while (trailingSpaces != 0);
 
     advance.fY = metrics.height();
+    SkScalar heightWithParagraphSpacing = advance.fY;
+    if (this->paragraphStyle().getIsEndAddParagraphSpacing() &&
+        this->paragraphStyle().getParagraphSpacing() > 0) {
+        heightWithParagraphSpacing += this->paragraphStyle().getParagraphSpacing();
+    }
     auto clusterRange = ClusterRange(0, trailingSpaces);
     auto clusterRangeWithGhosts = ClusterRange(0, this->clusters().size() - 1);
     SkScalar offsetX = this->detectIndents(0);
-    auto &line = this->addLine(SkPoint::Make(offsetX, 0), advance,
-        textExcludingSpaces, textRange, textRange,
-        clusterRange, clusterRangeWithGhosts, run.advance().x(),
-        metrics);
+    auto& line = this->addLine(SkPoint::Make(offsetX, 0), advance, textExcludingSpaces, textRange, textRange,
+        clusterRange, clusterRangeWithGhosts, run.advance().x(), metrics);
     auto spacing = line.autoSpacing();
     auto longestLine = std::max(run.advance().fX, advance.fX) + spacing;
-    setSize(advance.fY, maxWidth, longestLine);
+    setSize(heightWithParagraphSpacing, maxWidth, longestLine);
     setLongestLineWithIndent(longestLine + offsetX);
     setIntrinsicSize(run.advance().fX, advance.fX,
         fLines.empty() ? fEmptyMetrics.alphabeticBaseline() : fLines.front().alphabeticBaseline(),
@@ -1214,6 +1261,16 @@ void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
                 } else if (addEllipsis && this->paragraphStyle().getEllipsisMod() == EllipsisModal::HEAD) {
                     line.createHeadEllipsis(noIndentWidth, this->getEllipsis(), true);
                 }
+#ifdef OHOS_SUPPORT
+                else if (getMiddleEllipsisVersionState() == MiddleEllipsisVersion::API_VERSION_GE_18) {
+                    line.createMiddleEllipsis(noIndentWidth, this->getEllipsis());
+                } else if (textWrapper.brokeLineWithHyphen()
+                           || ((clusters.end == clustersWithGhosts.end) && (clusters.end >= 1)
+                               && (clusters.end < this->fUnicodeText.size())
+                               && (this->fUnicodeText[clusters.end - 1] == 0xad))) { // 0xad represents a soft hyphen
+                    line.setBreakWithHyphen(true);
+                }
+#endif
                 auto spacing = line.autoSpacing();
                 auto longestLine = std::max(line.width(), line.widthWithEllipsisSpaces()) + spacing;
                 fLongestLine = std::max(fLongestLine, longestLine);
@@ -1876,14 +1933,20 @@ ParagraphPainter::PaintID ParagraphImpl::updateTextStyleColorAndForeground(TextS
     return INVALID_PAINT_ID;
 }
 
-std::vector<ParagraphPainter::PaintID> ParagraphImpl::updateColor(size_t from, size_t to, SkColor color) {
+std::vector<ParagraphPainter::PaintID> ParagraphImpl::updateColor(size_t from, size_t to, SkColor color,
+    bool isUtf16Index) {
     std::vector<ParagraphPainter::PaintID> unresolvedPaintID;
     if (from >= to) {
         return unresolvedPaintID;
     }
     this->ensureUTF16Mapping();
-    from = (from < SkToSizeT(fUTF8IndexForUTF16Index.size())) ? fUTF8IndexForUTF16Index[from] : fText.size();
-    to = (to < SkToSizeT(fUTF8IndexForUTF16Index.size())) ? fUTF8IndexForUTF16Index[to] : fText.size();
+    if (isUtf16Index) {
+        from = (from < SkToSizeT(fUTF8IndexForUTF16Index.size())) ? from : fText.size();
+        to = (to < SkToSizeT(fUTF8IndexForUTF16Index.size())) ? to : fText.size();
+    } else {
+        from = (from < SkToSizeT(fUTF8IndexForUTF16Index.size())) ? fUTF8IndexForUTF16Index[from] : fText.size();
+        to = (to < SkToSizeT(fUTF8IndexForUTF16Index.size())) ? fUTF8IndexForUTF16Index[to] : fText.size();
+    }
     if (from == 0 && to == fText.size()) {
         auto defaultStyle = fParagraphStyle.getTextStyle();
         auto paintID = updateTextStyleColorAndForeground(defaultStyle, color);
@@ -2345,7 +2408,7 @@ std::unique_ptr<Paragraph> ParagraphImpl::CloneSelf()
     paragraph->fUTF8IndexForUTF16Index = this->fUTF8IndexForUTF16Index;
     paragraph->fUTF16IndexForUTF8Index = this->fUTF16IndexForUTF8Index;
     paragraph->fUnresolvedGlyphs = this->fUnresolvedGlyphs;
-    paragraph->isMiddleEllipsis = this->isMiddleEllipsis;
+    paragraph->isMiddleEllipsisShaped = this->isMiddleEllipsisShaped;
     paragraph->fUnresolvedCodepoints = this->fUnresolvedCodepoints;
 
     for (auto& line : this->fLines) {

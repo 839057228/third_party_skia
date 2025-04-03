@@ -16,6 +16,7 @@
 #endif
 #include "include/core/SkString.h"
 #include "include/gpu/GrDirectContext.h"
+#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
 #include "include/private/GrSingleOwner.h"
 #include "include/private/SkTo.h"
 #include "include/utils/SkRandom.h"
@@ -27,6 +28,9 @@
 #include "src/gpu/GrDirectContextPriv.h"
 #include "src/gpu/GrGpuResourceCacheAccess.h"
 #include "src/gpu/GrProxyProvider.h"
+#ifdef SKIA_OHOS
+#include "src/gpu/GrPerfMonitorReporter.h"
+#endif
 #include "src/gpu/GrTexture.h"
 #include "src/gpu/GrTextureProxyCacheAccess.h"
 #include "src/gpu/GrThreadSafeCache.h"
@@ -153,7 +157,7 @@ void GrResourceCache::setLimit(size_t bytes) {
 #ifdef SKIA_DFX_FOR_OHOS
 static constexpr int MB = 1024 * 1024;
 
-#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+#ifdef SKIA_OHOS
 bool GrResourceCache::purgeUnlocakedResTraceEnabled_ =
     std::atoi((OHOS::system::GetParameter("sys.graphic.skia.cache.debug", "0").c_str())) == 1;
 #endif
@@ -204,7 +208,7 @@ std::string GrResourceCache::cacheInfo()
     return cacheInfoStream.str();
 }
 
-#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+#ifdef SKIA_OHOS
 void GrResourceCache::traceBeforePurgeUnlockRes(const std::string& method, SimpleCacheInfo& simpleCacheInfo)
 {
     if (purgeUnlocakedResTraceEnabled_) {
@@ -245,28 +249,31 @@ std::string GrResourceCache::cacheInfoComparison(const SimpleCacheInfo& simpleCa
         << "; AllocBufferBytes : " << simpleCacheInfo.fAllocBufferBytes << " / " << fAllocBufferBytes;
     return cacheInfoComparison.str();
 }
-#endif // SKIA_OHOS_FOR_OHOS_TRACE
+#endif // SKIA_OHOS
 
 std::string GrResourceCache::cacheInfoPurgeableQueue()
 {
-    std::map<uint32_t, int> purgSizeInfoWid;
-    std::map<uint32_t, int> purgCountInfoWid;
-    std::map<uint32_t, std::string> purgNameInfoWid;
-    std::map<uint32_t, int> purgPidInfoWid;
+    std::map<uint64_t, size_t> purgSizeInfoWid;
+    std::map<uint64_t, int> purgCountInfoWid;
+    std::map<uint64_t, std::string> purgNameInfoWid;
+    std::map<uint64_t, int> purgPidInfoWid;
 
-    std::map<uint32_t, int> purgSizeInfoPid;
+    std::map<uint32_t, size_t> purgSizeInfoPid;
     std::map<uint32_t, int> purgCountInfoPid;
     std::map<uint32_t, std::string> purgNameInfoPid;
 
-    std::map<uint32_t, int> purgSizeInfoFid;
+    std::map<uint32_t, size_t> purgSizeInfoFid;
     std::map<uint32_t, int> purgCountInfoFid;
     std::map<uint32_t, std::string> purgNameInfoFid;
 
     int purgCountUnknown = 0;
-    int purgSizeUnknown = 0;
+    size_t purgSizeUnknown = 0;
 
     for (int i = 0; i < fPurgeableQueue.count(); i++) {
         auto resource = fPurgeableQueue.at(i);
+        if (!IsValidAddress(resource)) {
+            continue;
+        }
         auto resourceTag = resource->getResourceTag();
         if (resourceTag.fWid != 0) {
             updatePurgeableWidMap(resource, purgNameInfoWid, purgSizeInfoWid, purgPidInfoWid, purgCountInfoWid);
@@ -287,7 +294,7 @@ std::string GrResourceCache::cacheInfoPurgeableQueue()
     }
     if (purgSizeInfoPid.size() > 0) {
         infoStr += ";PurgeableInfo_Pid:[";
-        updatePurgeablePidInfo(infoStr, purgNameInfoWid, purgSizeInfoWid, purgCountInfoWid);
+        updatePurgeablePidInfo(infoStr, purgNameInfoPid, purgSizeInfoPid, purgCountInfoPid);
     }
     if (purgSizeInfoFid.size() > 0) {
         infoStr += ";PurgeableInfo_Fid:[";
@@ -299,21 +306,21 @@ std::string GrResourceCache::cacheInfoPurgeableQueue()
 
 std::string GrResourceCache::cacheInfoNoPurgeableQueue()
 {
-    std::map<uint32_t, int> noPurgSizeInfoWid;
-    std::map<uint32_t, int> noPurgCountInfoWid;
-    std::map<uint32_t, std::string> noPurgNameInfoWid;
-    std::map<uint32_t, int> noPurgPidInfoWid;
+    std::map<uint64_t, size_t> noPurgSizeInfoWid;
+    std::map<uint64_t, int> noPurgCountInfoWid;
+    std::map<uint64_t, std::string> noPurgNameInfoWid;
+    std::map<uint64_t, int> noPurgPidInfoWid;
 
-    std::map<uint32_t, int> noPurgSizeInfoPid;
+    std::map<uint32_t, size_t> noPurgSizeInfoPid;
     std::map<uint32_t, int> noPurgCountInfoPid;
     std::map<uint32_t, std::string> noPurgNameInfoPid;
 
-    std::map<uint32_t, int> noPurgSizeInfoFid;
+    std::map<uint32_t, size_t> noPurgSizeInfoFid;
     std::map<uint32_t, int> noPurgCountInfoFid;
     std::map<uint32_t, std::string> noPurgNameInfoFid;
 
     int noPurgCountUnknown = 0;
-    int noPurgSizeUnknown = 0;
+    size_t noPurgSizeUnknown = 0;
 
     for (int i = 0; i < fNonpurgeableResources.count(); i++) {
         auto resource = fNonpurgeableResources[i];
@@ -355,7 +362,7 @@ size_t GrResourceCache::cacheInfoRealAllocSize()
     size_t realAllocImageSize = 0;
     for (int i = 0; i < fPurgeableQueue.count(); i++) {
         auto resource = fPurgeableQueue.at(i);
-        if (resource == nullptr || !resource->isRealAlloc()) {
+        if (resource == nullptr || !IsValidAddress(resource) || !resource->isRealAlloc()) {
             continue;
         }
         realAllocImageSize += resource->getRealAllocSize();
@@ -372,21 +379,21 @@ size_t GrResourceCache::cacheInfoRealAllocSize()
 
 std::string GrResourceCache::cacheInfoRealAllocQueue()
 {
-    std::map<uint32_t, std::string> realAllocNameInfoWid;
-    std::map<uint32_t, int> realAllocSizeInfoWid;
-    std::map<uint32_t, int> realAllocPidInfoWid;
-    std::map<uint32_t, int> realAllocCountInfoWid;
+    std::map<uint64_t, std::string> realAllocNameInfoWid;
+    std::map<uint64_t, size_t> realAllocSizeInfoWid;
+    std::map<uint64_t, int> realAllocPidInfoWid;
+    std::map<uint64_t, int> realAllocCountInfoWid;
 
     std::map<uint32_t, std::string> realAllocNameInfoPid;
-    std::map<uint32_t, int> realAllocSizeInfoPid;
+    std::map<uint32_t, size_t> realAllocSizeInfoPid;
     std::map<uint32_t, int> realAllocCountInfoPid;
 
     std::map<uint32_t, std::string> realAllocNameInfoFid;
-    std::map<uint32_t, int> realAllocSizeInfoFid;
+    std::map<uint32_t, size_t> realAllocSizeInfoFid;
     std::map<uint32_t, int> realAllocCountInfoFid;
 
     int realAllocCountUnknown = 0;
-    int realAllocSizeUnknown = 0;
+    size_t realAllocSizeUnknown = 0;
 
     for (int i = 0; i < fNonpurgeableResources.count(); i++) {
         auto resource = fNonpurgeableResources[i];
@@ -408,7 +415,7 @@ std::string GrResourceCache::cacheInfoRealAllocQueue()
 
     for (int i = 0; i < fPurgeableQueue.count(); i++) {
         auto resource = fPurgeableQueue.at(i);
-        if (resource == nullptr || !resource->isRealAlloc()) {
+        if (resource == nullptr || !IsValidAddress(resource) || !resource->isRealAlloc()) {
             continue;
         }
         auto resourceTag = resource->getResourceTag();
@@ -455,10 +462,10 @@ std::string GrResourceCache::realBytesOfPid()
 }
 
 void GrResourceCache::updatePurgeableWidMap(GrGpuResource* resource,
-                                            std::map<uint32_t, std::string>& nameInfoWid,
-                                            std::map<uint32_t, int>& sizeInfoWid,
-                                            std::map<uint32_t, int>& pidInfoWid,
-                                            std::map<uint32_t, int>& countInfoWid)
+                                            std::map<uint64_t, std::string>& nameInfoWid,
+                                            std::map<uint64_t, size_t>& sizeInfoWid,
+                                            std::map<uint64_t, int>& pidInfoWid,
+                                            std::map<uint64_t, int>& countInfoWid)
 {
     auto resourceTag = resource->getResourceTag();
     auto it = sizeInfoWid.find(resourceTag.fWid);
@@ -475,7 +482,7 @@ void GrResourceCache::updatePurgeableWidMap(GrGpuResource* resource,
 
 void GrResourceCache::updatePurgeablePidMap(GrGpuResource* resource,
                                             std::map<uint32_t, std::string>& nameInfoPid,
-                                            std::map<uint32_t, int>& sizeInfoPid,
+                                            std::map<uint32_t, size_t>& sizeInfoPid,
                                             std::map<uint32_t, int>& countInfoPid)
 {
     auto resourceTag = resource->getResourceTag();
@@ -492,7 +499,7 @@ void GrResourceCache::updatePurgeablePidMap(GrGpuResource* resource,
 
 void GrResourceCache::updatePurgeableFidMap(GrGpuResource* resource,
                                             std::map<uint32_t, std::string>& nameInfoFid,
-                                            std::map<uint32_t, int>& sizeInfoFid,
+                                            std::map<uint32_t, size_t>& sizeInfoFid,
                                             std::map<uint32_t, int>& countInfoFid)
 {
     auto resourceTag = resource->getResourceTag();
@@ -508,10 +515,10 @@ void GrResourceCache::updatePurgeableFidMap(GrGpuResource* resource,
 }
 
 void GrResourceCache::updateRealAllocWidMap(GrGpuResource* resource,
-                                            std::map<uint32_t, std::string>& nameInfoWid,
-                                            std::map<uint32_t, int>& sizeInfoWid,
-                                            std::map<uint32_t, int>& pidInfoWid,
-                                            std::map<uint32_t, int>& countInfoWid)
+                                            std::map<uint64_t, std::string>& nameInfoWid,
+                                            std::map<uint64_t, size_t>& sizeInfoWid,
+                                            std::map<uint64_t, int>& pidInfoWid,
+                                            std::map<uint64_t, int>& countInfoWid)
 {
     size_t size = resource->getRealAllocSize();
     auto resourceTag = resource->getResourceTag();
@@ -529,7 +536,7 @@ void GrResourceCache::updateRealAllocWidMap(GrGpuResource* resource,
 
 void GrResourceCache::updateRealAllocPidMap(GrGpuResource* resource,
                                             std::map<uint32_t, std::string>& nameInfoPid,
-                                            std::map<uint32_t, int>& sizeInfoPid,
+                                            std::map<uint32_t, size_t>& sizeInfoPid,
                                             std::map<uint32_t, int>& countInfoPid)
 {
     size_t size = resource->getRealAllocSize();
@@ -547,7 +554,7 @@ void GrResourceCache::updateRealAllocPidMap(GrGpuResource* resource,
 
 void GrResourceCache::updateRealAllocFidMap(GrGpuResource* resource,
                                             std::map<uint32_t, std::string>& nameInfoFid,
-                                            std::map<uint32_t, int>& sizeInfoFid,
+                                            std::map<uint32_t, size_t>& sizeInfoFid,
                                             std::map<uint32_t, int>& countInfoFid)
 {
     size_t size = resource->getRealAllocSize();
@@ -564,15 +571,15 @@ void GrResourceCache::updateRealAllocFidMap(GrGpuResource* resource,
 }
 
 void GrResourceCache::updatePurgeableWidInfo(std::string& infoStr,
-                                             std::map<uint32_t, std::string>& nameInfoWid,
-                                             std::map<uint32_t, int>& sizeInfoWid,
-                                             std::map<uint32_t, int>& pidInfoWid,
-                                             std::map<uint32_t, int>& countInfoWid)
+                                             std::map<uint64_t, std::string>& nameInfoWid,
+                                             std::map<uint64_t, size_t>& sizeInfoWid,
+                                             std::map<uint64_t, int>& pidInfoWid,
+                                             std::map<uint64_t, int>& countInfoWid)
 {
     for (auto it = sizeInfoWid.begin(); it != sizeInfoWid.end(); it++) {
         infoStr += "[" + nameInfoWid[it->first] +
             ",pid=" + std::to_string(pidInfoWid[it->first]) +
-            ",NodeId=" + std::to_string(it->first & 0xFFFFFFFF) +
+            ",NodeId=" + std::to_string(it->first) +
             ",count=" + std::to_string(countInfoWid[it->first]) +
             ",size=" + std::to_string(it->second) +
             "(" + std::to_string(it->second / MB) + " MB)],";
@@ -582,7 +589,7 @@ void GrResourceCache::updatePurgeableWidInfo(std::string& infoStr,
 
 void GrResourceCache::updatePurgeablePidInfo(std::string& infoStr,
                                              std::map<uint32_t, std::string>& nameInfoPid,
-                                             std::map<uint32_t, int>& sizeInfoPid,
+                                             std::map<uint32_t, size_t>& sizeInfoPid,
                                              std::map<uint32_t, int>& countInfoPid)
 {
     for (auto it = sizeInfoPid.begin(); it != sizeInfoPid.end(); it++) {
@@ -597,7 +604,7 @@ void GrResourceCache::updatePurgeablePidInfo(std::string& infoStr,
 
 void GrResourceCache::updatePurgeableFidInfo(std::string& infoStr,
                                              std::map<uint32_t, std::string>& nameInfoFid,
-                                             std::map<uint32_t, int>& sizeInfoFid,
+                                             std::map<uint32_t, size_t>& sizeInfoFid,
                                              std::map<uint32_t, int>& countInfoFid)
 {
     for (auto it = sizeInfoFid.begin(); it != sizeInfoFid.end(); it++) {
@@ -611,7 +618,7 @@ void GrResourceCache::updatePurgeableFidInfo(std::string& infoStr,
 }
 
 void GrResourceCache::updatePurgeableUnknownInfo(
-    std::string& infoStr, const std::string& unknownPrefix, const int countUnknown, const int sizeUnknown)
+    std::string& infoStr, const std::string& unknownPrefix, const int countUnknown, const size_t sizeUnknown)
 {
     if (countUnknown > 0) {
         infoStr += unknownPrefix +
@@ -629,10 +636,7 @@ void GrResourceCache::insertResource(GrGpuResource* resource)
     SkASSERT(!this->isInCache(resource));
     SkASSERT(!resource->wasDestroyed());
     SkASSERT(!resource->resourcePriv().isPurgeable());
-    if (!resource || this->isInCache(resource) || resource->wasDestroyed() || resource->resourcePriv().isPurgeable()) {
-        SkDebugf("OHOS GrResourceCache::insertResource resource is invalid!!!");
-        return;
-    }
+
     // We must set the timestamp before adding to the array in case the timestamp wraps and we wind
     // up iterating over all the resources that already have timestamps.
     resource->cacheAccess().setTimestamp(this->getNextTimestamp());
@@ -653,7 +657,7 @@ void GrResourceCache::insertResource(GrGpuResource* resource)
             fMemoryOverflowCallback_(pid, pidSize, true);
             fExitedPid_.insert(pid);
             SkDebugf("OHOS resource overflow! pid[%{public}d], size[%{public}zu]", pid, pidSize);
-#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+#ifdef SKIA_OHOS
             HITRACE_OHOS_NAME_FMT_ALWAYS("OHOS gpu resource overflow: pid(%u), size:(%u)", pid, pidSize);
 #endif
         }
@@ -674,7 +678,7 @@ void GrResourceCache::insertResource(GrGpuResource* resource)
 #endif
     }
     SkASSERT(!resource->cacheAccess().isUsableAsScratch());
-#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+#ifdef SKIA_OHOS
     if (fBudgetedBytes >= fMaxBytes) {
         HITRACE_OHOS_NAME_FMT_ALWAYS("cache over fBudgetedBytes:(%u), fMaxBytes:(%u)", fBudgetedBytes, fMaxBytes);
 #ifdef SKIA_DFX_FOR_OHOS
@@ -699,10 +703,13 @@ void GrResourceCache::removeResource(GrGpuResource* resource) {
     SkASSERT(this->isInCache(resource));
 
     size_t size = resource->gpuMemorySize();
-    if (resource->resourcePriv().isPurgeable() && this->isInPurgeableCache(resource)) {
+    if (!IsValidAddress(resource)) {
+        return;
+    }
+    if (resource->resourcePriv().isPurgeable()) {
         fPurgeableQueue.remove(resource);
         fPurgeableBytes -= size;
-    } else if (this->isInNonpurgeableCache(resource)) {
+    } else {
         this->removeFromNonpurgeableArray(resource);
     }
 
@@ -752,7 +759,11 @@ void GrResourceCache::abandonAll() {
     while (fPurgeableQueue.count()) {
         GrGpuResource* top = fPurgeableQueue.peek();
         SkASSERT(!top->wasDestroyed());
-        top->cacheAccess().abandon();
+        if (IsValidAddress(top)) {
+            top->cacheAccess().abandon();
+        } else {
+            fPurgeableQueue.pop();
+        }
     }
 
     fThreadSafeCache->dropAllRefs();
@@ -795,7 +806,11 @@ void GrResourceCache::releaseAll() {
     while (fPurgeableQueue.count()) {
         GrGpuResource* top = fPurgeableQueue.peek();
         SkASSERT(!top->wasDestroyed());
-        top->cacheAccess().release();
+        if (IsValidAddress(top)) {
+            top->cacheAccess().release();
+        } else {
+            fPurgeableQueue.pop();
+        }
     }
 
     SkASSERT(!fScratchMap.count());
@@ -827,7 +842,7 @@ void GrResourceCache::releaseByTag(const GrGpuResourceTag& tag) {
 
     for (int i = 0; i < fPurgeableQueue.count(); i++) {
         GrGpuResource* resource = fPurgeableQueue.at(i);
-        if (tag.filter(resource->getResourceTag())) {
+        if (IsValidAddress(resource) && tag.filter(resource->getResourceTag())) {
             recycleVector.emplace_back(resource);
             if (resource->getUniqueKey().isValid()) {
                 fProxyProvider->processInvalidUniqueKey(resource->getUniqueKey(), nullptr,
@@ -875,6 +890,14 @@ std::set<GrGpuResourceTag> GrResourceCache::getAllGrGpuResourceTags() const {
     return result;
 }
 
+#ifdef SKIA_OHOS
+// OH ISSUE: set purgeable resource max count limit.
+void GrResourceCache::setPurgeableResourceLimit(int purgeableMaxCount)
+{
+    fPurgeableMaxCount = purgeableMaxCount;
+}
+#endif
+
 // OH ISSUE: get the memory information of the updated pid.
 void GrResourceCache::getUpdatedMemoryMap(std::unordered_map<int32_t, size_t> &out)
 {
@@ -897,9 +920,10 @@ bool GrResourceCache::isPidAbnormal() const
 }
 
 // OH ISSUE: change the fbyte when the resource tag changes.
-void GrResourceCache::changeByteOfPid(int32_t beforePid, int32_t afterPid, size_t bytes)
+void GrResourceCache::changeByteOfPid(int32_t beforePid, int32_t afterPid,
+    size_t bytes, bool beforeRealAlloc, bool afterRealAlloc)
 {
-    if (beforePid) {
+    if (beforePid && beforeRealAlloc) {
         auto& pidSize = fBytesOfPid[beforePid];
         pidSize -= bytes;
         fUpdatedBytesOfPid[beforePid] = pidSize;
@@ -907,7 +931,7 @@ void GrResourceCache::changeByteOfPid(int32_t beforePid, int32_t afterPid, size_
             fBytesOfPid.erase(beforePid);
         }
     }
-    if (afterPid) {
+    if (afterPid && afterRealAlloc) {
         auto& size = fBytesOfPid[afterPid];
         size += bytes;
         fUpdatedBytesOfPid[afterPid] = size;
@@ -942,10 +966,6 @@ GrGpuResource* GrResourceCache::findAndRefScratchResource(const GrScratchKey& sc
     GrGpuResource* resource = fScratchMap.find(scratchKey, AvailableForScratchUse());
     if (resource) {
         fScratchMap.remove(scratchKey, resource);
-        if (!this->isInCache(resource)) {
-            SkDebugf("OHOS GrResourceCache::findAndRefScratchResource not in cache, return!!!");
-            return nullptr;
-        }
         this->refAndMakeResourceMRU(resource);
         this->validate();
     }
@@ -1026,18 +1046,14 @@ void GrResourceCache::refAndMakeResourceMRU(GrGpuResource* resource) {
     ASSERT_SINGLE_OWNER
     SkASSERT(resource);
     SkASSERT(this->isInCache(resource));
-
+    if (!IsValidAddress(resource)) {
+        return;
+    }
     if (resource->resourcePriv().isPurgeable()) {
         // It's about to become unpurgeable.
-        if (this->isInPurgeableCache(resource)) {
-            fPurgeableBytes -= resource->gpuMemorySize();
-            fPurgeableQueue.remove(resource);
-        }
-        if (!this->isInNonpurgeableCache(resource)) {
-            this->addToNonpurgeableArray(resource);
-        } else {
-            SkDebugf("OHOS resource in isInNonpurgeableCache, do not add again!");
-        }
+        fPurgeableBytes -= resource->gpuMemorySize();
+        fPurgeableQueue.remove(resource);
+        this->addToNonpurgeableArray(resource);
     } else if (!resource->cacheAccess().hasRefOrCommandBufferUsage() &&
                resource->resourcePriv().budgetedType() == GrBudgetedType::kBudgeted) {
         SkASSERT(fNumBudgetedResourcesFlushWillMakePurgeable > 0);
@@ -1058,11 +1074,7 @@ void GrResourceCache::notifyARefCntReachedZero(GrGpuResource* resource,
     // This resource should always be in the nonpurgeable array when this function is called. It
     // will be moved to the queue if it is newly purgeable.
     SkASSERT(fNonpurgeableResources[*resource->cacheAccess().accessCacheIndex()] == resource);
-    if (!resource || resource->wasDestroyed() || this->isInPurgeableCache(resource) ||
-        !this->isInNonpurgeableCache(resource)) {
-        SkDebugf("OHOS GrResourceCache::notifyARefCntReachedZero return!");
-        return;
-    }
+
     if (removedRef == GrGpuResource::LastRemovedRef::kMainRef) {
         if (resource->cacheAccess().isUsableAsScratch()) {
             fScratchMap.insert(resource->resourcePriv().getScratchKey(), resource);
@@ -1163,6 +1175,9 @@ void GrResourceCache::didChangeBudgetStatus(GrGpuResource* resource) {
         this->purgeAsNeeded();
     } else {
         SkASSERT(resource->resourcePriv().budgetedType() != GrBudgetedType::kUnbudgetedCacheable);
+#ifdef SKIA_OHOS
+        GrPerfMonitorReporter::GetInstance().recordTextureCache(resource->getResourceTag().fName);
+#endif
         --fBudgetedCount;
         fBudgetedBytes -= size;
         if (!resource->resourcePriv().isPurgeable() &&
@@ -1238,13 +1253,13 @@ void GrResourceCache::purgeAsNeeded(const std::function<bool(void)>& nextFrameHa
     bool stillOverbudget = this->overBudget(nextFrameHasArrived);
     while (stillOverbudget && fPurgeableQueue.count() && this->allowToPurge(nextFrameHasArrived)) {
         GrGpuResource* resource = fPurgeableQueue.peek();
-        if (!resource->resourcePriv().isPurgeable()) {
-            SkDebugf("OHOS GrResourceCache::purgeAsNeeded() resource is nonPurgeable");
-            continue;
-        }
         SkASSERT(resource->resourcePriv().isPurgeable());
-        resource->cacheAccess().release();
-        stillOverbudget = this->overBudget(nextFrameHasArrived);
+        if (IsValidAddress(resource)) {
+            resource->cacheAccess().release();
+            stillOverbudget = this->overBudget(nextFrameHasArrived);
+        } else {
+            fPurgeableQueue.pop();
+        }
     }
 
     if (stillOverbudget) {
@@ -1253,13 +1268,13 @@ void GrResourceCache::purgeAsNeeded(const std::function<bool(void)>& nextFrameHa
         stillOverbudget = this->overBudget(nextFrameHasArrived);
         while (stillOverbudget && fPurgeableQueue.count() && this->allowToPurge(nextFrameHasArrived)) {
             GrGpuResource* resource = fPurgeableQueue.peek();
-            if (!resource->resourcePriv().isPurgeable()) {
-                SkDebugf("OHOS GrResourceCache::purgeAsNeeded() resource is nonPurgeable after dropUniqueRefs");
-                continue;
-            }
             SkASSERT(resource->resourcePriv().isPurgeable());
-            resource->cacheAccess().release();
-            stillOverbudget = this->overBudget(nextFrameHasArrived);
+            if (IsValidAddress(resource)) {
+                resource->cacheAccess().release();
+                stillOverbudget = this->overBudget(nextFrameHasArrived);
+            } else {
+                fPurgeableQueue.pop();
+            }
         }
     }
 
@@ -1268,7 +1283,7 @@ void GrResourceCache::purgeAsNeeded(const std::function<bool(void)>& nextFrameHa
 
 void GrResourceCache::purgeUnlockedResources(const GrStdSteadyClock::time_point* purgeTime,
                                              bool scratchResourcesOnly) {
-#if defined (SKIA_OHOS_FOR_OHOS_TRACE) && defined (SKIA_DFX_FOR_OHOS)
+#if defined (SKIA_OHOS) && defined (SKIA_DFX_FOR_OHOS)
     SimpleCacheInfo simpleCacheInfo;
     traceBeforePurgeUnlockRes("purgeUnlockedResources", simpleCacheInfo);
 #endif
@@ -1283,27 +1298,30 @@ void GrResourceCache::purgeUnlockedResources(const GrStdSteadyClock::time_point*
         // complexity. Moreover, this is rarely called.
         while (fPurgeableQueue.count()) {
             GrGpuResource* resource = fPurgeableQueue.peek();
+            if (IsValidAddress(resource)) {
+                const GrStdSteadyClock::time_point resourceTime =
+                        resource->cacheAccess().timeWhenResourceBecamePurgeable();
+                if (purgeTime && resourceTime >= *purgeTime) {
+                    // Resources were given both LRU timestamps and tagged with a frame number when
+                    // they first became purgeable. The LRU timestamp won't change again until the
+                    // resource is made non-purgeable again. So, at this point all the remaining
+                    // resources in the timestamp-sorted queue will have a frame number >= to this
+                    // one.
+                    break;
+                }
 
-            const GrStdSteadyClock::time_point resourceTime =
-                    resource->cacheAccess().timeWhenResourceBecamePurgeable();
-            if (purgeTime && resourceTime >= *purgeTime) {
-                // Resources were given both LRU timestamps and tagged with a frame number when
-                // they first became purgeable. The LRU timestamp won't change again until the
-                // resource is made non-purgeable again. So, at this point all the remaining
-                // resources in the timestamp-sorted queue will have a frame number >= to this
-                // one.
-                break;
+                SkASSERT(resource->resourcePriv().isPurgeable());
+                resource->cacheAccess().release();
+            } else {
+                fPurgeableQueue.pop();
             }
-
-            SkASSERT(resource->resourcePriv().isPurgeable());
-            resource->cacheAccess().release();
         }
     } else {
         // Early out if the very first item is too new to purge to avoid sorting the queue when
         // nothing will be deleted.
         if (purgeTime && fPurgeableQueue.count() &&
             fPurgeableQueue.peek()->cacheAccess().timeWhenResourceBecamePurgeable() >= *purgeTime) {
-#if defined (SKIA_OHOS_FOR_OHOS_TRACE) && defined (SKIA_DFX_FOR_OHOS)
+#if defined (SKIA_OHOS) && defined (SKIA_DFX_FOR_OHOS)
             traceAfterPurgeUnlockRes("purgeUnlockedResources", simpleCacheInfo);
 #endif
             return;
@@ -1316,6 +1334,9 @@ void GrResourceCache::purgeUnlockedResources(const GrStdSteadyClock::time_point*
         SkTDArray<GrGpuResource*> scratchResources;
         for (int i = 0; i < fPurgeableQueue.count(); i++) {
             GrGpuResource* resource = fPurgeableQueue.at(i);
+            if (!IsValidAddress(resource)) {
+                continue;
+            }
 
             const GrStdSteadyClock::time_point resourceTime =
                     resource->cacheAccess().timeWhenResourceBecamePurgeable();
@@ -1337,13 +1358,13 @@ void GrResourceCache::purgeUnlockedResources(const GrStdSteadyClock::time_point*
     }
 
     this->validate();
-#if defined (SKIA_OHOS_FOR_OHOS_TRACE) && defined (SKIA_DFX_FOR_OHOS)
+#if defined (SKIA_OHOS) && defined (SKIA_DFX_FOR_OHOS)
     traceAfterPurgeUnlockRes("purgeUnlockedResources", simpleCacheInfo);
 #endif
 }
 
 void GrResourceCache::purgeUnlockAndSafeCacheGpuResources() {
-#if defined (SKIA_OHOS_FOR_OHOS_TRACE) && defined (SKIA_DFX_FOR_OHOS)
+#if defined (SKIA_OHOS) && defined (SKIA_DFX_FOR_OHOS)
     SimpleCacheInfo simpleCacheInfo;
     traceBeforePurgeUnlockRes("purgeUnlockAndSafeCacheGpuResources", simpleCacheInfo);
 #endif
@@ -1355,7 +1376,7 @@ void GrResourceCache::purgeUnlockAndSafeCacheGpuResources() {
     SkTDArray<GrGpuResource*> scratchResources;
     for (int i = 0; i < fPurgeableQueue.count(); i++) {
         GrGpuResource* resource = fPurgeableQueue.at(i);
-        if (!resource) {
+        if (!resource || !IsValidAddress(resource)) {
             continue;
         }
         SkASSERT(resource->resourcePriv().isPurgeable());
@@ -1371,7 +1392,7 @@ void GrResourceCache::purgeUnlockAndSafeCacheGpuResources() {
     }
 
     this->validate();
-#if defined (SKIA_OHOS_FOR_OHOS_TRACE) && defined (SKIA_DFX_FOR_OHOS)
+#if defined (SKIA_OHOS) && defined (SKIA_DFX_FOR_OHOS)
     traceAfterPurgeUnlockRes("purgeUnlockAndSafeCacheGpuResources", simpleCacheInfo);
 #endif
 }
@@ -1391,7 +1412,7 @@ void GrResourceCache::purgeCacheBetweenFrames(bool scratchResourcesOnly, const s
         for (int i = 1; i < fPurgeableQueue.count(); i++) {
             GrGpuResource* resource = fPurgeableQueue.at(i);
             SkASSERT(resource->resourcePriv().isPurgeable());
-            if (exitedPidSet.find(resource->getResourceTag().fPid) != exitedPidSet.end()) {
+            if (IsValidAddress(resource) && exitedPidSet.find(resource->getResourceTag().fPid) != exitedPidSet.end()) {
                 resource->cacheAccess().release();
                 this->validate();
                 return;
@@ -1411,8 +1432,9 @@ void GrResourceCache::purgeCacheBetweenFrames(bool scratchResourcesOnly, const s
         for (int i=0; i < fPurgeableQueue.count(); i++) {
             GrGpuResource* resource = fPurgeableQueue.at(i);
             SkASSERT(resource->resourcePriv().isPurgeable());
-            if (protectedPidSet.find(resource->getResourceTag().fPid) == protectedPidSet.end()
-                && (!scratchResourcesOnly || !resource->getUniqueKey().isValid())) {
+            if (IsValidAddress(resource) &&
+                protectedPidSet.find(resource->getResourceTag().fPid) == protectedPidSet.end() &&
+                (!scratchResourcesOnly || !resource->getUniqueKey().isValid())) {
                 resource->cacheAccess().release();
                 this->validate();
                 return;
@@ -1422,7 +1444,7 @@ void GrResourceCache::purgeCacheBetweenFrames(bool scratchResourcesOnly, const s
 }
 
 void GrResourceCache::purgeUnlockedResourcesByPid(bool scratchResourceOnly, const std::set<int>& exitedPidSet) {
-#if defined (SKIA_OHOS_FOR_OHOS_TRACE) && defined (SKIA_DFX_FOR_OHOS)
+#if defined (SKIA_OHOS) && defined (SKIA_DFX_FOR_OHOS)
     SimpleCacheInfo simpleCacheInfo;
     traceBeforePurgeUnlockRes("purgeUnlockedResourcesByPid", simpleCacheInfo);
 #endif
@@ -1435,7 +1457,7 @@ void GrResourceCache::purgeUnlockedResourcesByPid(bool scratchResourceOnly, cons
     SkTDArray<GrGpuResource*> scratchResources;
     for (int i = 0; i < fPurgeableQueue.count(); i++) {
         GrGpuResource* resource = fPurgeableQueue.at(i);
-        if (!resource) {
+        if (!resource || !IsValidAddress(resource)) {
             continue;
         }
         SkASSERT(resource->resourcePriv().isPurgeable());
@@ -1460,7 +1482,7 @@ void GrResourceCache::purgeUnlockedResourcesByPid(bool scratchResourceOnly, cons
     }
 
     this->validate();
-#if defined (SKIA_OHOS_FOR_OHOS_TRACE) && defined (SKIA_DFX_FOR_OHOS)
+#if defined (SKIA_OHOS) && defined (SKIA_DFX_FOR_OHOS)
     traceAfterPurgeUnlockRes("purgeUnlockedResourcesByPid", simpleCacheInfo);
 #endif
 }
@@ -1474,7 +1496,8 @@ void GrResourceCache::purgeUnlockedResourcesByTag(bool scratchResourcesOnly, con
     for (int i = 0; i < fPurgeableQueue.count(); i++) {
         GrGpuResource* resource = fPurgeableQueue.at(i);
         SkASSERT(resource->resourcePriv().isPurgeable());
-        if (tag.filter(resource->getResourceTag()) && (!scratchResourcesOnly || !resource->getUniqueKey().isValid())) {
+        if (IsValidAddress(resource) && tag.filter(resource->getResourceTag()) &&
+            (!scratchResourcesOnly || !resource->getUniqueKey().isValid())) {
             *scratchResources.append() = resource;
         }
     }
@@ -1502,7 +1525,7 @@ bool GrResourceCache::purgeToMakeHeadroom(size_t desiredHeadroomBytes) {
     int purgeCnt = 0;
     for (int i = 0; i < fPurgeableQueue.count(); i++) {
         GrGpuResource* resource = fPurgeableQueue.at(i);
-        if (GrBudgetedType::kBudgeted == resource->resourcePriv().budgetedType()) {
+        if (IsValidAddress(resource) && GrBudgetedType::kBudgeted == resource->resourcePriv().budgetedType()) {
             projectedBudget -= resource->gpuMemorySize();
         }
         if (projectedBudget + desiredHeadroomBytes <= fMaxBytes) {
@@ -1542,7 +1565,7 @@ void GrResourceCache::purgeUnlockedResources(size_t bytesToPurge, bool preferScr
         for (int i = 0; i < fPurgeableQueue.count() && stillOverbudget; i++) {
             GrGpuResource* resource = fPurgeableQueue.at(i);
             SkASSERT(resource->resourcePriv().isPurgeable());
-            if (!resource->getUniqueKey().isValid()) {
+            if (IsValidAddress(resource) && !resource->getUniqueKey().isValid()) {
                 *scratchResources.append() = resource;
                 scratchByteCount += resource->gpuMemorySize();
                 stillOverbudget = tmpByteBudget < fBytes - scratchByteCount;
@@ -1685,6 +1708,53 @@ uint32_t GrResourceCache::getNextTimestamp() {
     return fTimestamp++;
 }
 
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+void GrResourceCache::dumpAllResource(std::stringstream &dump) const {
+    if (getResourceCount() == 0) {
+        return;
+    }
+    dump << "Purgeable: " << fPurgeableQueue.count() << std::endl;
+    for (int i = 0; i < fPurgeableQueue.count(); ++i) {
+        GrGpuResource* resource = fPurgeableQueue.at(i);
+        if (strcmp(resource->getResourceType(), "VkImage") != 0) continue;
+        dump << i << " " << resource->getResourceType() << " ";
+        resource->dumpVkImageInfo(dump);
+    }
+    dump << "Non-Purgeable: " << fNonpurgeableResources.count() << std::endl;
+    for (int i = 0; i < fNonpurgeableResources.count(); ++i) {
+        GrGpuResource* resource = fNonpurgeableResources[i];
+        if (strcmp(resource->getResourceType(), "VkImage") != 0) continue;
+        dump << i << " " << resource->getResourceType() << " ";
+        resource->dumpVkImageInfo(dump);
+    }
+#ifdef SK_VULKAN
+    dump << "Destroy Record: " << std::endl;
+    ParallelDebug::DumpAllDestroyVkImage(dump);
+#endif
+}
+#endif
+
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+void GrResourceCache::dumpAllCoreTrace(std::stringstream &dump) const {
+    if (getResourceCount() == 0) {
+        return;
+    }
+    dump << "Borrowed       ImageSize       NodeId       CoreTrace" << std::endl;
+    dump << "Purgeable: " << fPurgeableQueue.count() << std::endl;
+    for (int i = 0; i < fPurgeableQueue.count(); ++i) {
+        GrGpuResource* resource = fPurgeableQueue.at(i);
+        if (strcmp(resource->getResourceType(), "VkImage") != 0) continue;
+        resource->dumpVkImageCoreTrace(dump);
+    }
+    dump << "Non-Purgeable: " << fNonpurgeableResources.count() << std::endl;
+    for (int i = 0; i < fNonpurgeableResources.count(); ++i) {
+        GrGpuResource* resource = fNonpurgeableResources[i];
+        if (strcmp(resource->getResourceType(), "VkImage") != 0) continue;
+        resource->dumpVkImageCoreTrace(dump);
+    }
+}
+#endif
+
 void GrResourceCache::dumpMemoryStatistics(SkTraceMemoryDump* traceMemoryDump) const {
     SkTDArray<GrGpuResource*> resources;
     for (int i = 0; i < fNonpurgeableResources.count(); ++i) {
@@ -1695,7 +1765,7 @@ void GrResourceCache::dumpMemoryStatistics(SkTraceMemoryDump* traceMemoryDump) c
     }
     for (int i = 0; i < resources.count(); i++) {
         auto resource = resources.getAt(i);
-        if (!resource || resource->wasDestroyed()) {
+        if (!resource || !IsValidAddress(resource) || resource->wasDestroyed()) {
             continue;
         }
         resource->dumpMemoryStatistics(traceMemoryDump);
@@ -1709,7 +1779,7 @@ void GrResourceCache::dumpMemoryStatistics(SkTraceMemoryDump* traceMemoryDump, c
         }
     }
     for (int i = 0; i < fPurgeableQueue.count(); ++i) {
-        if (tag.filter(fPurgeableQueue.at(i)->getResourceTag())) {
+        if (IsValidAddress(fPurgeableQueue.at(i)) && tag.filter(fPurgeableQueue.at(i)->getResourceTag())) {
             fPurgeableQueue.at(i)->dumpMemoryStatistics(traceMemoryDump);
         }
     }
@@ -1884,7 +1954,6 @@ void GrResourceCache::validate() const {
     // bool overBudget = budgetedBytes > fMaxBytes || budgetedCount > fMaxCount;
     // SkASSERT(!overBudget || locked == count || fPurging);
 }
-#endif // SK_DEBUG
 
 bool GrResourceCache::isInCache(const GrGpuResource* resource) const {
     int index = *resource->cacheAccess().accessCacheIndex();
@@ -1901,29 +1970,7 @@ bool GrResourceCache::isInCache(const GrGpuResource* resource) const {
     return false;
 }
 
-bool GrResourceCache::isInPurgeableCache(const GrGpuResource* resource) const {
-    int index = *resource->cacheAccess().accessCacheIndex();
-    if (index < 0) {
-        return false;
-    }
-    if (index < fPurgeableQueue.count() && fPurgeableQueue.at(index) == resource) {
-        return true;
-    }
-    SkDEBUGFAIL("OHOS Resource index should be -1 or the resource should be in the cache.");
-    return false;
-}
-
-bool GrResourceCache::isInNonpurgeableCache(const GrGpuResource* resource) const {
-    int index = *resource->cacheAccess().accessCacheIndex();
-    if (index < 0) {
-        return false;
-    }
-    if (index < fNonpurgeableResources.count() && fNonpurgeableResources[index] == resource) {
-        return true;
-    }
-    SkDEBUGFAIL("OHOS Resource index should be -1 or the resource should be in the cache.");
-    return false;
-}
+#endif // SK_DEBUG
 
 #if GR_TEST_UTILS
 

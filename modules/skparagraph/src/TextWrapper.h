@@ -199,6 +199,9 @@ public:
     SkScalar minIntrinsicWidth() const { return fMinIntrinsicWidth; }
     SkScalar maxIntrinsicWidth() const { return fMaxIntrinsicWidth; }
     bool exceededMaxLines() const { return fExceededMaxLines; }
+#ifdef OHOS_SUPPORT
+    bool brokeLineWithHyphen() const { return fBrokeLineWithHyphen; }
+#endif
 
 private:
 #ifdef OHOS_SUPPORT
@@ -226,17 +229,33 @@ private:
         fTooLongCluster = false;
         fTooLongWord = false;
         fHardLineBreak = false;
+#ifdef OHOS_SUPPORT
+        fBrokeLineWithHyphen = false;
+#endif
     }
 
-    SkScalar calculateFakeSpacing(Cluster* cluster, bool autoSpacingEnable);
+#ifdef OHOS_SUPPORT
     void lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool applyRoundingHack, WordBreakType wordBreakType,
-        bool autoSpacingEnable);
+                   bool needEllipsis);
     void moveForward(bool hasEllipsis, bool breakAll); // breakAll = true, break occurs after each character
+    bool lookAheadByHyphen(Cluster* endOfClusters, SkScalar widthBeforeCluster, SkScalar maxWidth);
+    uint64_t CalculateBestScore(std::vector<SkScalar>& widthOut,
+        SkScalar maxWidth, ParagraphImpl* parent, size_t maxLines);
+    static size_t tryBreakWord(Cluster* startCluster,
+                               Cluster* endOfClusters,
+                               SkScalar widthBeforeCluster,
+                               SkScalar maxWidth);
+
+    bool fBrokeLineWithHyphen{false};
+    static void matchHyphenResult(const std::vector<uint8_t>& result, ParagraphImpl* owner, size_t& pos,
+                                  SkScalar maxWidth, SkScalar length);
+#else
+    void lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool applyRoundingHack);
+    void moveForward(bool hasEllipsis);
+#endif
     void trimEndSpaces(TextAlign align);
     std::tuple<Cluster*, size_t, SkScalar> trimStartSpaces(Cluster* endOfClusters);
     SkScalar getClustersTrimmedWidth();
-    uint64_t CalculateBestScore(std::vector<SkScalar>& widthOut,
-        SkScalar maxWidth, ParagraphImpl* parent, size_t maxLines);
 };
 }  // namespace textlayout
 }  // namespace skia

@@ -239,6 +239,12 @@ void SkTypeface::serialize(SkWStream* wstream, SerializeBehavior behavior) const
     this->onGetFontDescriptor(&desc, &isLocalData);
 
     bool shouldSerializeData = false;
+
+#ifdef ARKUI_X_ENABLE
+    // Prohibiting serializes typeface when arkui-x use custom's font
+    isLocalData = false;
+#endif
+
     switch (behavior) {
         case SerializeBehavior::kDoIncludeData:      shouldSerializeData = true;        break;
         case SerializeBehavior::kDontIncludeData:    shouldSerializeData = false;       break;
@@ -310,6 +316,18 @@ bool SkTypeface::isCustomTypeface() const {
 void SkTypeface::setIsCustomTypeface(bool isCustom) {
     fIsCustom = isCustom;
 }
+
+#ifdef OHOS_SUPPORT
+bool SkTypeface::isThemeTypeface() const
+{
+    return fIsTheme;
+}
+
+void SkTypeface::setIsThemeTypeface(bool isTheme)
+{
+    fIsTheme = isTheme;
+}
+#endif
 
 std::unique_ptr<SkStreamAsset> SkTypeface::openExistingStream(int* ttcIndex) const {
     int ttcIndexStorage;

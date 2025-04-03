@@ -9,6 +9,12 @@
 #define GrSurfaceProxyPriv_DEFINED
 
 #include "src/gpu/GrSurfaceProxy.h"
+#if defined(SKIA_DFX_FOR_RECORD_VKIMAGE) || defined(SKIA_DFX_FOR_OHOS)
+#include "include/gpu/vk/GrVulkanTrackerInterface.h"
+#endif
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+#include "include/gpu/vk/GrVkGraphicCoreTrace.h"
+#endif
 
 class GrResourceProvider;
 
@@ -45,7 +51,24 @@ public:
     void setIsPromiseProxy() { fProxy->fIsPromiseProxy = true; }
 
 private:
-    explicit GrSurfaceProxyPriv(GrSurfaceProxy* proxy) : fProxy(proxy) {}
+#if defined(SKIA_DFX_FOR_RECORD_VKIMAGE) || defined(SKIA_DFX_FOR_OHOS)
+    explicit GrSurfaceProxyPriv(GrSurfaceProxy* proxy) :
+        fProxy(proxy)
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+        , nodeId(ParallelDebug::GetNodeId())
+#endif
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+        , coreTrace(GraphicCoreTrace::GetCoreTrace())
+        , nodeIdCheck(GraphicCoreTrace::GetNodeId())
+#endif
+#ifdef SKIA_DFX_FOR_OHOS
+        , fRealAllocProxy(RealAllocConfig::GetRealAllocStatus())
+#endif
+        {};
+#else
+    explicit GrSurfaceProxyPriv(GrSurfaceProxy* proxy) : fProxy(proxy) {};
+#endif
+
     // Required until C++17 copy elision
     GrSurfaceProxyPriv(const GrSurfaceProxyPriv&) = default;
     GrSurfaceProxyPriv& operator=(const GrSurfaceProxyPriv&) = delete;
@@ -55,6 +78,17 @@ private:
     GrSurfaceProxyPriv* operator&();
 
     GrSurfaceProxy* fProxy;
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+    uint64_t nodeId;
+#endif
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+    GraphicCoreTrace::CoreTrace coreTrace;
+    uint64_t nodeIdCheck;
+#endif
+#ifdef SKIA_DFX_FOR_OHOS
+    // OH ISSUE: proxy resources real alloc status
+    bool fRealAllocProxy = false;
+#endif
 
     friend class GrSurfaceProxy; // to construct/copy this type.
 };

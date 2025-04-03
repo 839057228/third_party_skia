@@ -50,6 +50,7 @@
 
 #include "include/gpu/vk/GrVkExtensions.h"
 #include "include/gpu/vk/GrVkTypes.h"
+#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
 
 #include <utility>
 
@@ -1001,7 +1002,7 @@ bool GrVkGpu::uploadTexDataOptimal(GrVkImage* texImage,
             // copy data into the buffer, skipping the trailing bytes
             char* dst = buffer + individualMipOffsets[currentMipLevel];
             const char* src = (const char*)texelsShallowCopy[currentMipLevel].fPixels;
-#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+#ifdef SKIA_OHOS
             int memStartTimestamp = 0;
             int memEndTimestamp = 0;
             if (UNLIKELY(isTagEnabled)) {
@@ -1009,7 +1010,7 @@ bool GrVkGpu::uploadTexDataOptimal(GrVkImage* texImage,
             }
 #endif
             SkRectMemcpy(dst, trimRowBytes, src, rowBytes, trimRowBytes, currentHeight);
-#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+#ifdef SKIA_OHOS
             if (UNLIKELY(isTagEnabled)) {
                 memEndTimestamp = get_current_time();
                 int duration = memEndTimestamp - memStartTimestamp;
@@ -1048,7 +1049,7 @@ bool GrVkGpu::uploadTexDataOptimal(GrVkImage* texImage,
     // command buffer has a ref on the buffer. This avoids having to add and remove a ref for ever
     // upload in the frame.
     GrVkBuffer* vkBuffer = static_cast<GrVkBuffer*>(slice.fBuffer);
-#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+#ifdef SKIA_OHOS
     int copyStartTimestamp = 0;
     int copyEndTimestamp = 0;
     if (UNLIKELY(isTagEnabled)) {
@@ -1061,7 +1062,7 @@ bool GrVkGpu::uploadTexDataOptimal(GrVkImage* texImage,
                                                     VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                                                     regions.count(),
                                                     regions.begin());
-#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+#ifdef SKIA_OHOS
     if (UNLIKELY(isTagEnabled)) {
         copyEndTimestamp = get_current_time();
         int duration = copyEndTimestamp - copyStartTimestamp;
@@ -1200,6 +1201,8 @@ sk_sp<GrTexture> GrVkGpu::onCreateTexture(SkISize dimensions,
                                           GrProtected isProtected,
                                           int mipLevelCount,
                                           uint32_t levelClearMask) {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRVKGPU_ONCREATETEXTURE);
     VkFormat pixelFormat;
     SkAssertResult(format.asVkFormat(&pixelFormat));
     SkASSERT(!GrVkFormatIsCompressed(pixelFormat));
@@ -1264,6 +1267,8 @@ sk_sp<GrTexture> GrVkGpu::onCreateCompressedTexture(SkISize dimensions,
                                                     GrMipmapped mipMapped,
                                                     GrProtected isProtected,
                                                     const void* data, size_t dataSize) {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRVKGPU_ONCREATECOMPRESSEDTEXTURE_1);
     VkFormat pixelFormat;
     SkAssertResult(format.asVkFormat(&pixelFormat));
     SkASSERT(GrVkFormatIsCompressed(pixelFormat));
@@ -1298,6 +1303,8 @@ sk_sp<GrTexture> GrVkGpu::onCreateCompressedTexture(SkISize dimensions,
                                                     GrProtected isProtected,
                                                     OH_NativeBuffer* nativeBuffer,
                                                     size_t bufferSize) {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRVKGPU_ONCREATECOMPRESSEDTEXTURE_2);
     VkFormat pixelFormat;
     SkAssertResult(format.asVkFormat(&pixelFormat));
     SkASSERT(GrVkFormatIsCompressed(pixelFormat));
@@ -1457,6 +1464,8 @@ sk_sp<GrTexture> GrVkGpu::onWrapBackendTexture(const GrBackendTexture& backendTe
                                                GrWrapOwnership ownership,
                                                GrWrapCacheable cacheable,
                                                GrIOType ioType) {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRVKGPU_ONWRAPBACKENDTEXTURE);
     GrVkImageInfo imageInfo;
     if (!backendTex.getVkImageInfo(&imageInfo)) {
         return nullptr;
@@ -1491,6 +1500,8 @@ sk_sp<GrTexture> GrVkGpu::onWrapRenderableBackendTexture(const GrBackendTexture&
                                                          int sampleCnt,
                                                          GrWrapOwnership ownership,
                                                          GrWrapCacheable cacheable) {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRVKGPU_ONWRAPRENDERABLEBACKENDTEXTURE);
     GrVkImageInfo imageInfo;
     if (!backendTex.getVkImageInfo(&imageInfo)) {
         return nullptr;
@@ -2732,6 +2743,34 @@ bool GrVkGpu::checkVkResult(VkResult result) {
             }
 #endif
             fDeviceIsLost = true;
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+            {
+                std::stringstream dump;
+                getContext()->dumpAllResource(dump);
+            }
+#endif
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+            {
+                std::stringstream dump;
+                getContext()->dumpAllCoreTrace(dump);
+                std::string s;
+                while (std::getline(dump, s, '\n')) {
+                    SK_LOGE("%{public}s", s.c_str());
+                }
+            }
+#endif
+            {
+                auto context = getContext();
+                if (context) {
+                    if (context->vulkanErrorCallback_) {
+                        context->vulkanErrorCallback_();
+                    } else {
+                        SK_LOGE("checkVkResult vulkanErrorCallback_ nullptr");
+                    }
+                } else {
+                    SK_LOGE("checkVkResult context nullptr");
+                }
+            }
             return false;
         case VK_ERROR_OUT_OF_DEVICE_MEMORY:
         case VK_ERROR_OUT_OF_HOST_MEMORY:
@@ -2747,18 +2786,20 @@ std::array<int, 2> GrVkGpu::GetHpsDimension(const SkBlurArg& blurArg) const
     int width = 0;
     int height = 0;
     VkRect2D srcRegion;
-    srcRegion.offset = { blurArg.srcRect.fLeft, blurArg.srcRect.fTop };
+    srcRegion.offset = {blurArg.srcRect.fLeft, blurArg.srcRect.fTop};
     srcRegion.extent = {
-    static_cast<uint32_t>(std::clamp(blurArg.srcRect.width(), 0.0f, static_cast<float>(UINT32_MAX))),
-    static_cast<uint32_t>(std::clamp(blurArg.srcRect.height(), 0.0f, static_cast<float>(UINT32_MAX)))
-    };
+        static_cast<uint32_t>(std::clamp(
+            blurArg.srcRect.width(), 0.0f, static_cast<float>(UINT32_MAX))),
+        static_cast<uint32_t>(std::clamp(
+            blurArg.srcRect.height(), 0.0f, static_cast<float>(UINT32_MAX)))};
 
     VkRect2D dstRegion;
     dstRegion.offset = { blurArg.dstRect.fLeft, blurArg.dstRect.fTop };
     dstRegion.extent = {
-    static_cast<uint32_t>(std::clamp(blurArg.dstRect.width(), 0.0f, static_cast<float>(UINT32_MAX))),
-    static_cast<uint32_t>(std::clamp(blurArg.dstRect.height(), 0.0f, static_cast<float>(UINT32_MAX)))
-    };
+        static_cast<uint32_t>(std::clamp(
+            blurArg.dstRect.width(), 0.0f, static_cast<float>(UINT32_MAX))),
+        static_cast<uint32_t>(std::clamp(
+            blurArg.dstRect.height(), 0.0f, static_cast<float>(UINT32_MAX)))};
 
     VkDrawBlurImageInfoHUAWEI drawBlurImageInfo {};
     drawBlurImageInfo.sType = VkStructureTypeHUAWEI::VK_STRUCTURE_TYPE_DRAW_BLUR_IMAGE_INFO_HUAWEI;

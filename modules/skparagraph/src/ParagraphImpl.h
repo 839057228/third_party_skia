@@ -38,6 +38,14 @@ class SkCanvas;
 namespace skia {
 namespace textlayout {
 
+#ifdef OHOS_SUPPORT
+enum class MiddleEllipsisVersion {
+    NONE,                  // Will not trigger the middle ellipsis
+    API_VERSION_LT_18,     // API verison < 18
+    API_VERSION_GE_18,     // API verison >= 18
+};
+#endif
+
 class LineMetrics;
 class TextLine;
 
@@ -76,6 +84,7 @@ struct ResolvedFontDescriptor {
     TextIndex fTextStart;
 };
 
+#ifndef OHOS_SUPPORT
 enum InternalState {
   kUnknown = 0,
   kIndexed = 1,     // Text is indexed
@@ -84,6 +93,7 @@ enum InternalState {
   kFormatted = 6,
   kDrawn = 7
 };
+#endif
 
 /*
 struct BidiRegion {
@@ -186,6 +196,17 @@ public:
         return fUTF16IndexForUTF8Index[index];
     }
 
+#ifdef OHOS_SUPPORT
+    size_t getUTF16IndexWithOverflowCheck(TextIndex index) const {
+        if (index >= fUTF16IndexForUTF8Index.size()) {
+            // This branch is entered only if the index of the ellipsis exceeds the size of the fUTF16IndexForUTF8Index
+            return fUTF16IndexForUTF8Index.back();
+        }
+        return fUTF16IndexForUTF8Index[index];
+    }
+    const SkString& getText() const { return fText; }
+#endif
+
     bool strutEnabled() const { return paragraphStyle().getStrutStyle().getStrutEnabled(); }
     bool strutForceHeight() const {
         return paragraphStyle().getStrutStyle().getForceStrutHeight();
@@ -227,7 +248,13 @@ public:
     std::unordered_set<SkUnichar> unresolvedCodepoints() override;
     void addUnresolvedCodepoints(TextRange textRange);
 
+#ifdef OHOS_SUPPORT
+    void setState(InternalState state) override;
+    InternalState getState() const override { return state(); }
+#else
     void setState(InternalState state);
+#endif
+
     sk_sp<SkPicture> getPicture() { return fPicture; }
 
     SkScalar widthWithTrailingSpaces() { return fMaxWidthWithTrailingSpaces; }
@@ -248,8 +275,10 @@ public:
     void updateForegroundPaint(size_t from, size_t to, SkPaint paint) override;
     void updateBackgroundPaint(size_t from, size_t to, SkPaint paint) override;
 #ifdef OHOS_SUPPORT
-    std::vector<ParagraphPainter::PaintID> updateColor(size_t from, size_t to, SkColor color) override;
+    std::vector<ParagraphPainter::PaintID> updateColor(size_t from, size_t to, SkColor color,
+        bool isUtf16Index) override;
     SkIRect generatePaintRegion(SkScalar x, SkScalar y) override;
+    SkTArray<Block, true>& exportTextStyles() override { return fTextStyles; }
 #endif
 
     void visit(const Visitor&) override;
@@ -286,8 +315,10 @@ public:
         }
     }
 
+#ifdef OHOS_SUPPORT
     void scanTextCutPoint(const std::vector<TextCutRecord>& rawTextSize, size_t& start, size_t& end);
     bool middleEllipsisDeal();
+#endif
     bool codeUnitHasProperty(size_t index, SkUnicode::CodeUnitFlags property) const {
         return (fCodeUnitProperties[index] & property) == property;
     }
@@ -304,8 +335,11 @@ public:
     RSFontMetrics measureText() override;
 #endif
 
-    bool &getEllipsisState() { return isMiddleEllipsis; }
+    bool isSetMiddleEllipsisShaped() { return isMiddleEllipsisShaped; }
 
+#ifdef OHOS_SUPPORT
+    MiddleEllipsisVersion getMiddleEllipsisVersionState();
+#endif
 #ifndef USE_SKIA_TXT
     bool GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
         std::vector<SkFontMetrics>& fontMetrics) override;
@@ -323,6 +357,8 @@ public:
 
 #ifdef OHOS_SUPPORT
     size_t GetMaxLines() const override { return fParagraphStyle.getMaxLines(); }
+    void setLastAutoSpacingFlag(Cluster::AutoSpacingFlag flag) { fLastAutoSpacingFlag = flag; }
+    const Cluster::AutoSpacingFlag& getLastAutoSpacingFlag() const { return fLastAutoSpacingFlag; }
 #endif
 
 private:
@@ -330,7 +366,9 @@ private:
     friend class ParagraphCacheKey;
     friend class ParagraphCacheValue;
     friend class ParagraphCache;
-
+#ifdef OHOS_SUPPORT
+    friend struct TextWrapScorer;
+#endif
     friend class TextWrapper;
     friend class OneLineShaper;
 #ifdef OHOS_SUPPORT
@@ -338,6 +376,8 @@ private:
     void middleEllipsisRtlDeal(size_t& end, size_t& charbegin, size_t& charend);
 #endif
     void computeEmptyMetrics();
+
+#ifdef OHOS_SUPPORT
     void middleEllipsisAddText(size_t charStart,
                                size_t charEnd,
                                SkScalar& allTextWidth,
@@ -348,6 +388,7 @@ private:
     void scanLTRTextCutPoint(const std::vector<TextCutRecord>& rawTextSize, size_t& start, size_t& end);
     void prepareForMiddleEllipsis(SkScalar rawWidth);
     bool shapeForMiddleEllipsis(SkScalar rawWidth);
+#endif
     TextRange resetRangeWithDeletedRange(const TextRange& sourceRange,
         const TextRange& deletedRange, const size_t& ellSize);
     void resetTextStyleRange(const TextRange& deletedRange);
@@ -416,7 +457,7 @@ private:
     SkTArray<size_t, true> fUnicodeIndexForUTF8Index;
     SkOnce fillUTF16MappingOnce;
     size_t fUnresolvedGlyphs;
-    bool isMiddleEllipsis;
+    bool isMiddleEllipsisShaped{false};
     std::unordered_set<SkUnichar> fUnresolvedCodepoints;
 
     SkTArray<TextLine, false> fLines;   // kFormatted   (cached: width, max lines, ellipsis, text align)
@@ -438,12 +479,14 @@ private:
     TextIndex fTrailingSpaces;
     SkScalar fLayoutRawWidth {0};
 
-    size_t fLineNumber;
+    size_t fLineNumber { 0 };
     uint32_t hash_{0u};
 
 #ifdef OHOS_SUPPORT
     TextRange fEllipsisRange{EMPTY_RANGE};
     std::optional<SkRect> fPaintRegion;
+    // just for building cluster table, record the last built unicode autospacing flag;
+    Cluster::AutoSpacingFlag fLastAutoSpacingFlag;
 #endif
 };
 }  // namespace textlayout

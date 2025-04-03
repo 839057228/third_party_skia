@@ -372,6 +372,11 @@ void GrDirectContext::purgeUnlockedResourcesByPid(bool scratchResourcesOnly, con
     fStrikeCache->freeAll();
 }
 
+void GrDirectContext::registerVulkanErrorCallback(const std::function<void()>& vulkanErrorCallback)
+{
+    vulkanErrorCallback_ = vulkanErrorCallback;
+}
+
 void GrDirectContext::purgeCacheBetweenFrames(bool scratchResourcesOnly, const std::set<int>& exitedPidSet,
         const std::set<int>& protectedPidSet)
 {
@@ -513,6 +518,17 @@ bool GrDirectContext::supportsDistanceFieldText() const {
 }
 
 //////////////////////////////////////////////////////////////////////////////
+void GrDirectContext::dumpAllResource(std::stringstream &dump) const {
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+    fResourceCache->dumpAllResource(dump);
+#endif
+}
+
+void GrDirectContext::dumpAllCoreTrace(std::stringstream &dump) const {
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+    fResourceCache->dumpAllCoreTrace(dump);
+#endif
+}
 
 void GrDirectContext::dumpMemoryStatistics(SkTraceMemoryDump* traceMemoryDump) const {
     ASSERT_SINGLE_OWNER
@@ -558,6 +574,17 @@ std::set<GrGpuResourceTag> GrDirectContext::getAllGrGpuResourceTags() const {
     }
     return {};
 }
+
+#ifdef SKIA_OHOS
+// OH ISSUE: set purgeable resource max count limit.
+void GrDirectContext::setPurgeableResourceLimit(int purgeableMaxCount)
+{
+    ASSERT_SINGLE_OWNER
+    if (fResourceCache) {
+        fResourceCache->setPurgeableResourceLimit(purgeableMaxCount);
+    }
+}
+#endif
 
 // OH ISSUE: get the memory information of the updated pid.
 void GrDirectContext::getUpdatedMemoryMap(std::unordered_map<int32_t, size_t> &out)

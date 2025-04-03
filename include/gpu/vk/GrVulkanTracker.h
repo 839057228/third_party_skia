@@ -13,21 +13,28 @@
  * limitations under the License.
  */
 
-#ifndef GR_SDF_BLUR_EFFECT_DEFINED
-#define GR_SDF_BLUR_EFFECT_DEFINED
+#ifndef GrVulkanTracker_DEFINED
+#define GrVulkanTracker_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "src/core/SkRuntimeEffectPriv.h"
-#include "src/gpu/effects/GrSkSLFP.h"
-#include "src/gpu/effects/GrMatrixEffect.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "include/effects/SkRuntimeEffect.h"
+#include <sstream>
+#include "GrVkVulkan.h"
 
-class GrSDFBlurEffect : public GrFragmentProcessor {
-public:
-    inline static constexpr float kHalfFactor = 2.f;
+namespace ParallelDebug {
+struct VkImageInvokeRecord {
+    void Dump(std::stringstream& ss);
 
-    static std::unique_ptr<GrFragmentProcessor> Make(GrRecordingContext* context, float noxFormedSigma,
-        const SkRRect& srcRRect);
+    uint64_t nodeId_;
 };
+
+struct VkImageDestroyRecord {
+    static void Record(VkImage image, bool borrow, const VkImageInvokeRecord* call, VkDeviceMemory memory_);
+    void Dump(std::stringstream& ss);
+
+    VkImage image_;
+    bool borrowed_;
+    VkImageInvokeRecord caller_;
+    VkDeviceMemory memory_;
+    int64_t timeStamp;
+};
+}
 #endif

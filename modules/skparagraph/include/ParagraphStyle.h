@@ -33,6 +33,9 @@ enum class WordBreakType {
     NORMAL,     // to be done.
     BREAK_ALL,  // break occur after any characters.
     BREAK_WORD, // break only occur after word.
+#ifdef OHOS_SUPPORT
+    BREAK_HYPHEN,
+#endif
 };
 
 enum class LineBreakStrategy {
@@ -131,9 +134,16 @@ struct ParagraphStyle {
                this->fReplaceTabCharacters == rhs.fReplaceTabCharacters &&
 #ifdef OHOS_SUPPORT
                this->fTextTab == rhs.fTextTab &&
+               this->fParagraphSpacing == rhs.fParagraphSpacing &&
+               this->fIsEndAddParagraphSpacing == rhs.fIsEndAddParagraphSpacing &&
 #endif
                nearlyEqual(this->fTextSplitRatio, rhs.fTextSplitRatio);
     }
+
+#ifdef OHOS_SUPPORT
+    StrutStyle& exportStrutStyle() { return fStrutStyle; }
+    TextStyle& exportTextStyle() { return fDefaultTextStyle; }
+#endif
 
     const StrutStyle& getStrutStyle() const { return fStrutStyle; }
     void setStrutStyle(StrutStyle strutStyle) { fStrutStyle = std::move(strutStyle); }
@@ -183,6 +193,16 @@ struct ParagraphStyle {
 #ifdef OHOS_SUPPORT
     const TextTabs& getTextTab() const { return fTextTab; }
     void setTextTab(const TextTabs& textTab) { fTextTab = textTab; }
+    SkScalar getParagraphSpacing() const { return fParagraphSpacing; }
+    void setParagraphSpacing(SkScalar paragraphSpacing)
+    {
+        fParagraphSpacing = paragraphSpacing;
+    }
+    bool getIsEndAddParagraphSpacing() const { return fIsEndAddParagraphSpacing; }
+    void setIsEndAddParagraphSpacing(bool isEndAddParagraphSpacing)
+    {
+        fIsEndAddParagraphSpacing = isEndAddParagraphSpacing;
+    }
 #endif
 private:
     StrutStyle fStrutStyle;
@@ -201,6 +221,8 @@ private:
     SkScalar fTextSplitRatio = 0.5f;
 #ifdef OHOS_SUPPORT
     TextTabs fTextTab;
+    SkScalar fParagraphSpacing { 0.0f };
+    bool fIsEndAddParagraphSpacing { false };
 #endif
 };
 }  // namespace textlayout

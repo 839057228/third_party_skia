@@ -9,6 +9,10 @@
 #include "src/gpu/GrSurfaceProxyPriv.h"
 
 #include "include/gpu/GrRecordingContext.h"
+#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+#include "include/gpu/vk/GrVulkanTrackerInterface.h"
+#endif
 #include "src/core/SkMathPriv.h"
 #include "src/gpu/GrAttachment.h"
 #include "src/gpu/GrCaps.h"
@@ -20,6 +24,9 @@
 #include "src/gpu/GrTexture.h"
 #include "src/gpu/GrTextureRenderTargetProxy.h"
 #include "src/gpu/SurfaceFillContext.h"
+#ifdef SKIA_OHOS
+#include "src/gpu/GrPerfMonitorReporter.h"
+#endif
 
 #ifdef SK_DEBUG
 #include "include/gpu/GrDirectContext.h"
@@ -40,6 +47,37 @@ static bool is_valid_non_lazy(SkISize dimensions) {
 }
 #endif
 
+// emulator mock
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+#ifndef SK_VULKAN
+namespace ParallelDebug {
+void RecordNodeId(uint64_t nodeId) {}
+uint64_t GetNodeId() {return 0;}
+};
+#endif
+#endif
+
+// emulator mock
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+#ifndef SK_VULKAN
+namespace GraphicCoreTrace {
+void RecordEntireCoreTrace(CoreTrace coretrace, uint64_t nodeId) {}
+CoreTrace GetCoreTrace() {return CoreTrace();}
+uint64_t GetNodeId() {return 0;}
+};
+#endif
+#endif
+
+// OH ISSUE: emulator mock
+#ifdef SKIA_DFX_FOR_OHOS
+#ifndef SK_VULKAN
+namespace RealAllocConfig {
+bool GetRealAllocStatus() { return false; }
+void SetRealAllocStatus(bool ret) { static_cast<void>(ret); }
+};
+#endif
+#endif
+
 // Deferred version
 GrSurfaceProxy::GrSurfaceProxy(const GrBackendFormat& format,
                                SkISize dimensions,
@@ -54,6 +92,16 @@ GrSurfaceProxy::GrSurfaceProxy(const GrBackendFormat& format,
         , fFit(fit)
         , fBudgeted(budgeted)
         , fUseAllocator(useAllocator)
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+        , fNodeId(ParallelDebug::GetNodeId())
+#endif
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+        , fCoreTrace(GraphicCoreTrace::GetCoreTrace())
+        , fNodeIdCheck(GraphicCoreTrace::GetNodeId())
+#endif
+#ifdef SKIA_DFX_FOR_OHOS
+        , fRealAllocProxy(RealAllocConfig::GetRealAllocStatus())
+#endif
         , fIsProtected(isProtected) {
     SkASSERT(fFormat.isValid());
     SkASSERT(is_valid_non_lazy(dimensions));
@@ -75,6 +123,16 @@ GrSurfaceProxy::GrSurfaceProxy(LazyInstantiateCallback&& callback,
         , fBudgeted(budgeted)
         , fUseAllocator(useAllocator)
         , fLazyInstantiateCallback(std::move(callback))
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+        , fNodeId(ParallelDebug::GetNodeId())
+#endif
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+        , fCoreTrace(GraphicCoreTrace::GetCoreTrace())
+        , fNodeIdCheck(GraphicCoreTrace::GetNodeId())
+#endif
+#ifdef SKIA_DFX_FOR_OHOS
+        , fRealAllocProxy(RealAllocConfig::GetRealAllocStatus())
+#endif
         , fIsProtected(isProtected) {
     SkASSERT(fFormat.isValid());
     SkASSERT(fLazyInstantiateCallback);
@@ -95,6 +153,16 @@ GrSurfaceProxy::GrSurfaceProxy(sk_sp<GrSurface> surface,
                             : SkBudgeted::kNo)
         , fUseAllocator(useAllocator)
         , fUniqueID(fTarget->uniqueID())  // Note: converting from unique resource ID to a proxy ID!
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+        , fNodeId(ParallelDebug::GetNodeId())
+#endif
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+        , fCoreTrace(GraphicCoreTrace::GetCoreTrace())
+        , fNodeIdCheck(GraphicCoreTrace::GetNodeId())
+#endif
+#ifdef SKIA_DFX_FOR_OHOS
+        , fRealAllocProxy(RealAllocConfig::GetRealAllocStatus())
+#endif
         , fIsProtected(fTarget->isProtected() ? GrProtected::kYes : GrProtected::kNo) {
     SkASSERT(fFormat.isValid());
 }
@@ -102,14 +170,55 @@ GrSurfaceProxy::GrSurfaceProxy(sk_sp<GrSurface> surface,
 GrSurfaceProxy::~GrSurfaceProxy() {
 }
 
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+struct NodeIdHelper {
+    explicit inline NodeIdHelper(uint64_t nodeId): initNodeId_(ParallelDebug::GetNodeId())
+    {
+        ParallelDebug::RecordNodeId(nodeId);
+    }
+    inline ~NodeIdHelper()
+    {
+        ParallelDebug::RecordNodeId(initNodeId_);
+    }
+    uint64_t initNodeId_;
+};
+#endif
+
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+struct CoreTraceHelper {
+    inline CoreTraceHelper(GraphicCoreTrace::CoreTrace coreTrace, uint64_t nodeId)
+        : initCoreTrace_(GraphicCoreTrace::GetCoreTrace())
+        , initNodeId_(GraphicCoreTrace::GetNodeId())
+    {
+        GraphicCoreTrace::RecordEntireCoreTrace(coreTrace, nodeId);
+    }
+    inline ~CoreTraceHelper()
+    {
+        GraphicCoreTrace::RecordEntireCoreTrace(initCoreTrace_, initNodeId_);
+    }
+    GraphicCoreTrace::CoreTrace initCoreTrace_;
+    uint64_t initNodeId_;
+};
+#endif
+
 sk_sp<GrSurface> GrSurfaceProxy::createSurfaceImpl(GrResourceProvider* resourceProvider,
                                                    int sampleCnt,
                                                    GrRenderable renderable,
                                                    GrMipmapped mipMapped) const {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRSURFACEPROXY_CREATESURFACEIMPL);
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+    NodeIdHelper helper(fNodeId);
+#endif
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+    CoreTraceHelper traceHelper(fCoreTrace, fNodeIdCheck);
+#endif
     SkASSERT(mipMapped == GrMipmapped::kNo || fFit == SkBackingFit::kExact);
     SkASSERT(!this->isLazy());
     SkASSERT(!fTarget);
-
+#ifdef SKIA_OHOS
+    int64_t currentTime = GrPerfMonitorReporter::getCurrentTime();
+#endif
     sk_sp<GrSurface> surface;
     if (SkBackingFit::kApprox == fFit) {
         surface = resourceProvider->createApproxTexture(fDimensions,
@@ -133,7 +242,18 @@ sk_sp<GrSurface> GrSurfaceProxy::createSurfaceImpl(GrResourceProvider* resourceP
     }
 
     if (fGrProxyTag.isGrTagValid()) {
+#ifdef SKIA_DFX_FOR_OHOS
+        surface->setResourceTag(fGrProxyTag, fRealAllocProxy);
+#else
         surface->setResourceTag(fGrProxyTag);
+#endif
+#ifdef SKIA_OHOS
+        int64_t allocTime = GrPerfMonitorReporter::getCurrentTime() - currentTime;
+        GrPerfMonitorReporter::GetInstance().recordTextureNode(fGrProxyTag.fName, allocTime);
+        GrPerfMonitorReporter::GetInstance().recordTexturePerfEvent(fGrProxyTag.fName,
+            fGrProxyTag.fPid, static_cast<int32_t>(resourceProvider->getMaxResourceBytes()),
+            static_cast<int32_t>(resourceProvider->getBudgetedResourceBytes()), allocTime);
+#endif
     }
     return surface;
 }
@@ -178,6 +298,8 @@ void GrSurfaceProxy::assign(sk_sp<GrSurface> surface) {
 bool GrSurfaceProxy::instantiateImpl(GrResourceProvider* resourceProvider, int sampleCnt,
                                      GrRenderable renderable, GrMipmapped mipMapped,
                                      const GrUniqueKey* uniqueKey) {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRSURFACEPROXY_INSTANTIATEIMPL);
     SkASSERT(!this->isLazy());
     if (fTarget) {
         if (uniqueKey && uniqueKey->isValid()) {
@@ -415,6 +537,8 @@ void GrSurfaceProxyPriv::exactify(bool allocatedCaseOnly) {
 }
 
 bool GrSurfaceProxyPriv::doLazyInstantiation(GrResourceProvider* resourceProvider) {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_GRSURFACEPROXYPRIV_DOLAZYINSTANTIATION);
     SkASSERT(fProxy->isLazy());
 
     sk_sp<GrSurface> surface;
@@ -426,6 +550,12 @@ bool GrSurfaceProxyPriv::doLazyInstantiation(GrResourceProvider* resourceProvide
     bool syncKey = true;
     bool releaseCallback = false;
     if (!surface) {
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+        NodeIdHelper helper(nodeId);
+#endif
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+        CoreTraceHelper traceHelper(coreTrace, nodeIdCheck);
+#endif
         auto result = fProxy->fLazyInstantiateCallback(resourceProvider, fProxy->callbackDesc());
         surface = std::move(result.fSurface);
         syncKey = result.fKeyMode == GrSurfaceProxy::LazyInstantiationKeyMode::kSynced;

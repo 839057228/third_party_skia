@@ -20,6 +20,7 @@
 #include "include/core/SkTextBlob.h"
 #include "include/core/SkVertices.h"
 #include "include/effects/SkRuntimeEffect.h"
+#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
 #include "include/private/SkTOptional.h"
 #include "include/private/SkTo.h"
 #include "include/utils/SkNoDrawCanvas.h"
@@ -508,6 +509,8 @@ void SkCanvas::flush() {
 }
 
 void SkCanvas::onFlush() {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_SKCANVAS_ONFLUSH);
 #if SK_SUPPORT_GPU
     auto dContext = GrAsDirectContext(this->recordingContext());
 
@@ -1827,12 +1830,29 @@ void SkCanvas::drawVertices(const SkVertices* vertices, SkBlendMode mode, const 
 }
 
 void SkCanvas::drawPath(const SkPath& path, const SkPaint& paint) {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_SKCANVAS_DRAWPATH);
     TRACE_EVENT0("skia", TRACE_FUNC);
     this->onDrawPath(path, paint);
 #ifdef SK_ENABLE_PATH_COMPLEXITY_DFX
     SkPathComplexityDfx::ShowPathComplexityDfx(this, path);
 #endif
 }
+
+#ifdef SK_ENABLE_STENCIL_CULLING_OHOS
+void SkCanvas::clearStencil(const SkIRect& rect, uint32_t stencilVal) {
+    TRACE_EVENT0("skia", TRACE_FUNC);
+    this->topDevice()->clearStencil(rect, stencilVal);
+}
+
+void SkCanvas::drawPathWithStencil(const SkPath& path, const SkPaint& paint, uint32_t stencilRef) {
+    TRACE_EVENT0("skia", TRACE_FUNC);
+    this->onDrawPathWithStencil(path, paint, stencilRef);
+#ifdef SK_ENABLE_PATH_COMPLEXITY_DFX
+    SkPathComplexityDfx::ShowPathComplexityDfx(this, path);
+#endif
+}
+#endif
 
 // Returns true if the rect can be "filled" : non-empty and finite
 static bool fillable(const SkRect& r) {
@@ -1853,6 +1873,8 @@ static SkPaint clean_paint_for_lattice(const SkPaint* paint) {
 
 void SkCanvas::drawImageNine(const SkImage* image, const SkIRect& center, const SkRect& dst,
                              SkFilterMode filter, const SkPaint* paint) {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_SKCANVAS_DRAWIMAGENINE);
     RETURN_ON_NULL(image);
 
     const int xdivs[] = {center.fLeft, center.fRight};
@@ -1870,6 +1892,8 @@ void SkCanvas::drawImageNine(const SkImage* image, const SkIRect& center, const 
 
 void SkCanvas::drawImageLattice(const SkImage* image, const Lattice& lattice, const SkRect& dst,
                                 SkFilterMode filter, const SkPaint* paint) {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_SKCANVAS_DRAWIMAGELATTICE);
     TRACE_EVENT0("skia", TRACE_FUNC);
     RETURN_ON_NULL(image);
     if (dst.isEmpty()) {
@@ -2132,6 +2156,16 @@ void SkCanvas::onDrawDRRect(const SkRRect& outer, const SkRRect& inner, const Sk
 }
 
 void SkCanvas::onDrawPath(const SkPath& path, const SkPaint& paint) {
+#ifdef SK_ENABLE_STENCIL_CULLING_OHOS
+    onDrawPathCommon(path, paint, false);
+}
+
+void SkCanvas::onDrawPathWithStencil(const SkPath& path, const SkPaint& paint, uint32_t stencilRef) {
+    onDrawPathCommon(path, paint, true, stencilRef);
+}
+
+void SkCanvas::onDrawPathCommon(const SkPath& path, const SkPaint& paint, bool useStencil, uint32_t stencilRef) {
+#endif
     if (!path.isFinite()) {
         return;
     }
@@ -2147,7 +2181,15 @@ void SkCanvas::onDrawPath(const SkPath& path, const SkPaint& paint) {
 
     auto layer = this->aboutToDraw(this, paint, &pathBounds);
     if (layer) {
+#ifdef SK_ENABLE_STENCIL_CULLING_OHOS
+        if (useStencil) {
+            this->topDevice()->drawPathWithStencil(path, layer->paint(), stencilRef);
+        } else {
+            this->topDevice()->drawPath(path, layer->paint());
+        }
+#else
         this->topDevice()->drawPath(path, layer->paint());
+#endif
     }
 }
 
@@ -2203,6 +2245,18 @@ static SkPaint clean_paint_for_drawVertices(SkPaint paint) {
 
 void SkCanvas::onDrawImage2(const SkImage* image, SkScalar x, SkScalar y,
                             const SkSamplingOptions& sampling, const SkPaint* paint) {
+#ifdef SK_ENABLE_STENCIL_CULLING_OHOS
+    drawImageCommon(image, x, y, sampling, paint, false);
+}
+void SkCanvas::onDrawImage2WithStencil(const SkImage* image, SkScalar x, SkScalar y,
+                                       const SkSamplingOptions& sampling, const SkPaint* paint, uint32_t stencilRef) {
+    TRACE_EVENT0("skia", TRACE_FUNC);
+    drawImageCommon(image, x, y, sampling, paint, true, stencilRef);
+}
+void SkCanvas::drawImageCommon(const SkImage* image, SkScalar x, SkScalar y,
+                               const SkSamplingOptions& sampling, const SkPaint* paint, bool useStencil,
+                               uint32_t stencilRef) {
+#endif
     SkPaint realPaint = clean_paint_for_drawImage(paint);
 
     SkRect bounds = SkRect::MakeXYWH(x, y, image->width(), image->height());
@@ -2240,8 +2294,18 @@ void SkCanvas::onDrawImage2(const SkImage* image, SkScalar x, SkScalar y,
 
     auto layer = this->aboutToDraw(this, realPaint, &bounds);
     if (layer) {
+#ifdef SK_ENABLE_STENCIL_CULLING_OHOS
+        if (useStencil) {
+            this->topDevice()->drawImageRectWithStencil(image, nullptr, bounds, sampling,
+                                                        layer->paint(), kStrict_SrcRectConstraint, stencilRef);
+        } else {
+            this->topDevice()->drawImageRect(image, nullptr, bounds, sampling,
+                                             layer->paint(), kStrict_SrcRectConstraint);
+        }
+#else
         this->topDevice()->drawImageRect(image, nullptr, bounds, sampling,
                                          layer->paint(), kStrict_SrcRectConstraint);
+#endif
     }
 }
 
@@ -2286,6 +2350,8 @@ void SkCanvas::drawImage(const SkImage* image, SkScalar x, SkScalar y,
 void SkCanvas::drawImageRect(const SkImage* image, const SkRect& src, const SkRect& dst,
                              const SkSamplingOptions& sampling, const SkPaint* paint,
                              SrcRectConstraint constraint) {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_SKCANVAS_DRAWIMAGERECT);
     RETURN_ON_NULL(image);
     if (!fillable(dst) || !fillable(src)) {
         return;

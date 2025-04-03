@@ -15,6 +15,9 @@
 #include "src/gpu/GrBackendUtils.h"
 #include "src/gpu/GrDirectContextPriv.h"
 #include "src/gpu/GrOpFlushState.h"
+#ifdef SKIA_OHOS
+#include "src/gpu/GrPerfMonitorReporter.h"
+#endif
 #include "src/gpu/GrPipeline.h"
 #include "src/gpu/GrRenderTarget.h"
 #include "src/gpu/effects/GrTextureEffect.h"
@@ -476,6 +479,49 @@ void GrVkOpsRenderPass::onClearStencilClip(const GrScissorState& scissor, bool i
     fCurrentCBIsEmpty = false;
 }
 
+#ifdef SK_ENABLE_STENCIL_CULLING_OHOS
+void GrVkOpsRenderPass::onClearStencil(const GrScissorState& scissor, uint32_t stencilVal) {
+    if (!fCurrentRenderPass) {
+        SkASSERT(fGpu->isDeviceLost());
+        return;
+    }
+
+    GrAttachment* sb = fFramebuffer->stencilAttachment();
+    // this should only be called internally when we know we have a
+    // stencil buffer.
+    SkASSERT(sb);
+    int stencilBitCount = GrBackendFormatStencilBits(sb->backendFormat());
+
+    // The contract with the callers does not guarantee that we preserve all bits in the stencil
+    // during this clear. Thus we will clear the entire stencil to the desired value.
+
+    VkClearDepthStencilValue vkStencilColor;
+    memset(&vkStencilColor, 0, sizeof(VkClearDepthStencilValue));
+
+    vkStencilColor.stencil = stencilVal;
+
+    VkClearRect clearRect;
+
+    const SkIRect& vkRect = scissor.stencilRect();
+    clearRect.rect.offset = { vkRect.fLeft, vkRect.fTop };
+    clearRect.rect.extent = { (uint32_t)vkRect.width(), (uint32_t)vkRect.height() };
+
+    clearRect.baseArrayLayer = 0;
+    clearRect.layerCount = 1;
+
+    uint32_t stencilIndex;
+    SkAssertResult(fCurrentRenderPass->stencilAttachmentIndex(&stencilIndex));
+
+    VkClearAttachment attachment;
+    attachment.aspectMask = VK_IMAGE_ASPECT_STENCIL_BIT;
+    attachment.colorAttachment = 0; // this value shouldn't matter
+    attachment.clearValue.depthStencil = vkStencilColor;
+
+    this->currentCommandBuffer()->clearAttachments(fGpu, 1, &attachment, 1, &clearRect);
+    fCurrentCBIsEmpty = false;
+}
+#endif
+
 void GrVkOpsRenderPass::onClear(const GrScissorState& scissor, std::array<float, 4> color) {
     if (!fCurrentRenderPass) {
         SkASSERT(fGpu->isDeviceLost());
@@ -895,6 +941,10 @@ void GrVkOpsRenderPass::onDrawBlurImage(const GrSurfaceProxyView& proxyView, con
     if (!image) {
         return;
     }
+#ifdef SKIA_OHOS
+    // observer drawBlurImage start
+    int64_t startTime = GrPerfMonitorReporter::getCurrentTime();
+#endif
 
     HITRACE_OHOS_NAME_ALWAYS("DrawBlurImage");
     // reference textureop, resource's refcount should add.
@@ -907,5 +957,18 @@ void GrVkOpsRenderPass::onDrawBlurImage(const GrSurfaceProxyView& proxyView, con
     originInfo.rtOrigin = fOrigin;
     fGpu->currentCommandBuffer()->drawBlurImage(fGpu, image, fFramebuffer->colorAttachment()->dimensions(),
                                                 originInfo, blurArg);
+#ifdef SKIA_OHOS
+    // observer drawBlurImage end
+    int64_t blurTime = GrPerfMonitorReporter::getCurrentTime() - startTime;
+    GrGpuResourceTag tag = proxyView.proxy()->getGrProxyTag();
+    if (tag.isGrTagValid()) {
+        // observer material type
+        const uint16_t filterType = 2;
+        GrPerfMonitorReporter::GetInstance().recordBlurNode(tag.fName, blurTime);
+        GrPerfMonitorReporter::GetInstance().recordBlurPerfEvent(tag.fName, tag.fPid, filterType,
+            static_cast<float>(blurArg.sigma), static_cast<int32_t>(proxyView.width()),
+            static_cast<int32_t>(proxyView.height()), blurTime);
+    }
+#endif
     return;
 }

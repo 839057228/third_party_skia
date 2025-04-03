@@ -115,6 +115,13 @@ public:
      */
     size_t getResourceBytes() const { return fBytes; }
 
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+    void dumpAllResource(std::stringstream& dump) const;
+#endif
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+    void dumpAllCoreTrace(std::stringstream& dump) const;
+#endif
+
 #ifdef SKIA_DFX_FOR_OHOS
     void addAllocImageBytes(size_t bytes) { fAllocImageBytes += bytes; }
     void removeAllocImageBytes(size_t bytes) { fAllocImageBytes -= bytes; }
@@ -175,12 +182,10 @@ public:
      */
     GrGpuResource* findAndRefUniqueResource(const GrUniqueKey& key) {
         GrGpuResource* resource = fUniqueHash.find(key);
-        if (resource && this->isInCache(resource)) {
+        if (resource) {
             this->refAndMakeResourceMRU(resource);
-            return resource;
         }
-        SK_LOGD("OHOS resource is not in cache, return nullptr!");
-        return nullptr;
+        return resource;
     }
 
     /**
@@ -224,7 +229,12 @@ public:
     // OH ISSUE: adjust the value when there is an interrupt
     bool overBudget(const std::function<bool(void)>& nextFrameHasArrived = nullptr) const 
     {
-        return fBudgetedBytes > (nextFrameHasArrived ? size_t(fMaxBytesRate * fMaxBytes) : fMaxBytes);
+#ifdef SKIA_OHOS
+        return (fBudgetedBytes > (nextFrameHasArrived ? size_t(fMaxBytesRate * fMaxBytes) : fMaxBytes)) ||
+            (fPurgeableQueue.count() > fPurgeableMaxCount); // OH ISSUE: purgeable resources count limit.
+#else
+        return (fBudgetedBytes > (nextFrameHasArrived ? size_t(fMaxBytesRate * fMaxBytes) : fMaxBytes));
+#endif
     }
 
     /**
@@ -307,6 +317,11 @@ public:
 
     std::set<GrGpuResourceTag> getAllGrGpuResourceTags() const; // Get the tag of all GPU resources
 
+#ifdef SKIA_OHOS
+    // OH ISSUE: set purgeable resource max count limit.
+    void setPurgeableResourceLimit(int purgeableMaxCount);
+#endif
+
     // OH ISSUE: get the memory information of the updated pid.
     void getUpdatedMemoryMap(std::unordered_map<int32_t, size_t> &out);
     // OH ISSUE: init gpu memory limit.
@@ -315,13 +330,14 @@ public:
     // OH ISSUE: check whether the PID is abnormal.
     bool isPidAbnormal() const;
     // OH ISSUE: change the fbyte when the resource tag changes.
-    void changeByteOfPid(int32_t beforePid, int32_t afterPid, size_t bytes);
+    void changeByteOfPid(int32_t beforePid, int32_t afterPid,
+        size_t bytes, bool beforeRealAlloc, bool afterRealAlloc);
 
 #ifdef SKIA_DFX_FOR_OHOS
     void dumpInfo(SkString* out);
     std::string cacheInfo();
 
-#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+#ifdef SKIA_OHOS
     static bool purgeUnlocakedResTraceEnabled_;
     struct SimpleCacheInfo {
         int fPurgeableQueueCount;
@@ -382,17 +398,15 @@ private:
 
     void purgeUnlockedResources(const GrStdSteadyClock::time_point* purgeTime,
                                 bool scratchResourcesOnly);
-    bool isInCache(const GrGpuResource* r) const;
-    bool isInPurgeableCache(const GrGpuResource* r) const;
-    bool isInNonpurgeableCache(const GrGpuResource* r) const;
 #ifdef SK_DEBUG
+    bool isInCache(const GrGpuResource* r) const;
     void validate() const;
 #else
     void validate() const {}
 #endif
 
 #ifdef SKIA_DFX_FOR_OHOS
-#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+#ifdef SKIA_OHOS
     void traceBeforePurgeUnlockRes(const std::string& method, SimpleCacheInfo& simpleCacheInfo);
     void traceAfterPurgeUnlockRes(const std::string& method, const SimpleCacheInfo& simpleCacheInfo);
     std::string cacheInfoComparison(const SimpleCacheInfo& simpleCacheInfo);
@@ -403,46 +417,46 @@ private:
     std::string cacheInfoRealAllocQueue();
     std::string realBytesOfPid();
     void updatePurgeableWidMap(GrGpuResource* resource,
-                     std::map<uint32_t, std::string>& nameInfoWid,
-                     std::map<uint32_t, int>& sizeInfoWid,
-                     std::map<uint32_t, int>& pidInfoWid,
-                     std::map<uint32_t, int>& countInfoWid);
+                     std::map<uint64_t, std::string>& nameInfoWid,
+                     std::map<uint64_t, size_t>& sizeInfoWid,
+                     std::map<uint64_t, int>& pidInfoWid,
+                     std::map<uint64_t, int>& countInfoWid);
     void updatePurgeablePidMap(GrGpuResource* resource,
                      std::map<uint32_t, std::string>& nameInfoPid,
-                     std::map<uint32_t, int>& sizeInfoPid,
+                     std::map<uint32_t, size_t>& sizeInfoPid,
                      std::map<uint32_t, int>& countInfoPid);
     void updatePurgeableFidMap(GrGpuResource* resource,
                      std::map<uint32_t, std::string>& nameInfoFid,
-                     std::map<uint32_t, int>& sizeInfoFid,
+                     std::map<uint32_t, size_t>& sizeInfoFid,
                      std::map<uint32_t, int>& countInfoFid);
     void updateRealAllocWidMap(GrGpuResource* resource,
-                     std::map<uint32_t, std::string>& nameInfoWid,
-                     std::map<uint32_t, int>& sizeInfoWid,
-                     std::map<uint32_t, int>& pidInfoWid,
-                     std::map<uint32_t, int>& countInfoWid);
+                     std::map<uint64_t, std::string>& nameInfoWid,
+                     std::map<uint64_t, size_t>& sizeInfoWid,
+                     std::map<uint64_t, int>& pidInfoWid,
+                     std::map<uint64_t, int>& countInfoWid);
     void updateRealAllocPidMap(GrGpuResource* resource,
                      std::map<uint32_t, std::string>& nameInfoPid,
-                     std::map<uint32_t, int>& sizeInfoPid,
+                     std::map<uint32_t, size_t>& sizeInfoPid,
                      std::map<uint32_t, int>& countInfoPid);
     void updateRealAllocFidMap(GrGpuResource* resource,
                      std::map<uint32_t, std::string>& nameInfoFid,
-                     std::map<uint32_t, int>& sizeInfoFid,
+                     std::map<uint32_t, size_t>& sizeInfoFid,
                      std::map<uint32_t, int>& countInfoFid);
     void updatePurgeableWidInfo(std::string& infoStr,
-                     std::map<uint32_t, std::string>& nameInfoWid,
-                     std::map<uint32_t, int>& sizeInfoWid,
-                     std::map<uint32_t, int>& pidInfoWid,
-                     std::map<uint32_t, int>& countInfoWid);
+                     std::map<uint64_t, std::string>& nameInfoWid,
+                     std::map<uint64_t, size_t>& sizeInfoWid,
+                     std::map<uint64_t, int>& pidInfoWid,
+                     std::map<uint64_t, int>& countInfoWid);
     void updatePurgeablePidInfo(std::string& infoStr,
                      std::map<uint32_t, std::string>& nameInfoPid,
-                     std::map<uint32_t, int>& sizeInfoPid,
+                     std::map<uint32_t, size_t>& sizeInfoPid,
                      std::map<uint32_t, int>& countInfoPid);
     void updatePurgeableFidInfo(std::string& infoStr,
                      std::map<uint32_t, std::string>& nameInfoFid,
-                     std::map<uint32_t, int>& sizeInfoFid,
+                     std::map<uint32_t, size_t>& sizeInfoFid,
                      std::map<uint32_t, int>& countInfoFid);
     void updatePurgeableUnknownInfo(std::string& infoStr, const std::string& unknownPrefix,
-        const int countUnknown, const int sizeUnknown);
+        const int countUnknown, const size_t sizeUnknown);
 #endif
 
     class AutoValidate;
@@ -518,6 +532,11 @@ private:
     // our budget, used in purgeAsNeeded()
     size_t                              fMaxBytes = kDefaultMaxSize;
     double                              fMaxBytesRate = kDefaultMaxBytesRate;
+
+#ifdef SKIA_OHOS
+    // OH ISSUE: purgeable queue max count limit, used in purgeAsNeeded()
+    int                                 fPurgeableMaxCount = INT32_MAX;
+#endif
 
 #if GR_CACHE_STATS
     int                                 fHighWaterCount = 0;
@@ -650,9 +669,10 @@ private:
     void didChangeBudgetStatus(GrGpuResource* resource) { fCache->didChangeBudgetStatus(resource); }
 
     // OH ISSUE: change the fbyte when the resource tag changes.
-    void changeByteOfPid(int32_t beforePid, int32_t afterPid, size_t bytes)
+    void changeByteOfPid(int32_t beforePid, int32_t afterPid,
+        size_t bytes, bool beforeRealAlloc, bool afterRealAlloc)
     {
-        fCache->changeByteOfPid(beforePid, afterPid, bytes);
+        fCache->changeByteOfPid(beforePid, afterPid, bytes, beforeRealAlloc, afterRealAlloc);
     }
 
     // No taking addresses of this type.

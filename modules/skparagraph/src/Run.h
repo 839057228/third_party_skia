@@ -150,7 +150,9 @@ public:
     SkRect clip() const {
         return SkRect::MakeXYWH(fOffset.fX, fOffset.fY, fAdvance.fX, fAdvance.fY);
     }
-
+    const SkSTArray<PARAM_64, SkPoint, true>& getAutoSpacings() const {
+        return fAutoSpacings;
+    }
     void addSpacesAtTheEnd(SkScalar space, Cluster* cluster);
     SkScalar addSpacesEvenly(SkScalar space, Cluster* cluster);
     SkScalar addSpacesEvenly(SkScalar space);
@@ -219,9 +221,6 @@ public:
     }
 
     bool isResolved() const;
-
-    RoundRectType getRoundRectType() const { return fRoundRectType; }
-    void setRoundRectType(RoundRectType type) { fRoundRectType = type; }
 
     SkScalar getTopInGroup() const { return fTopInGroup; }
     void setTopInGroup(SkScalar top) { fTopInGroup = top; }
@@ -293,7 +292,6 @@ private:
     bool fEllipsis;
     uint8_t fBidiLevel;
 
-    RoundRectType fRoundRectType = RoundRectType::NONE;
     SkScalar fTopInGroup = 0.0f;
     SkScalar fBottomInGroup = 0.0f;
     SkScalar fMaxRoundRectRadius = 0.0f;
@@ -388,6 +386,16 @@ void Run::iterateGlyphRangeInTextOrder(const GlyphRange& glyphRange, Visitor vis
 
 class Cluster {
 public:
+
+#ifdef OHOS_SUPPORT
+    enum AutoSpacingFlag {
+        NoFlag = 0,
+        CJK,
+        Western,
+        Copyright
+    };
+#endif
+
     enum BreakType {
         None,
         GraphemeBreak,  // calculated for all clusters (UBRK_CHARACTER)
@@ -436,11 +444,15 @@ public:
     bool isHardBreak() const { return fIsHardBreak; }
     bool isIdeographic() const { return fIsIdeographic; }
     bool isWordBreak() const { return isWhitespaceBreak() || isHardBreak() || isSoftBreak() || run().isPlaceholder(); }
-    bool isCJK() const { return fIsCJK; }
-    bool isCopyright() const { return fIsCopyright; }
-    bool isWestern() const { return fIsWestern; }
 #ifdef OHOS_SUPPORT
     bool isTabulation() const { return fIsTabulation; }
+    bool isPunctuation() const { return fIsPunctuation; }
+    bool isEllipsis() const { return fIsEllipsis; }
+    bool needAutoSpacing() const { return fNeedAutoSpacing; }
+    void enableHyphenBreak() { fHyphenBreak = true; }
+    bool isHyphenBreak() const { return fHyphenBreak; }
+    bool isStartCombineBreak() const;
+    bool isEndCombineBreak() const;
 #endif
 
     bool isSoftBreak() const;
@@ -503,11 +515,12 @@ private:
     bool fIsIntraWordBreak;
     bool fIsHardBreak;
     bool fIsIdeographic;
-    bool fIsCJK;
-    bool fIsCopyright;
-    bool fIsWestern;
 #ifdef OHOS_SUPPORT
     bool fIsTabulation;
+    bool fIsPunctuation{false};
+    bool fIsEllipsis{false};
+    bool fNeedAutoSpacing; // depend on last cluster flag
+    bool fHyphenBreak{false};
 #endif
 };
 

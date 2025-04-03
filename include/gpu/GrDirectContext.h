@@ -300,6 +300,7 @@ public:
     void purgeCacheBetweenFrames(bool scratchResourcesOnly, const std::set<int>& exitedPidSet,
         const std::set<int>& protectedPidSet);
     void purgeUnlockAndSafeCacheGpuResources();
+    void registerVulkanErrorCallback(const std::function<void()>& vulkanErrorCallback);
 
     std::array<int, 2> CalcHpsBluredImageDimension(const SkBlurArg& blurArg);
     /**
@@ -877,7 +878,13 @@ public:
 
     void vmaDefragment();
     void dumpVmaStats(SkString *out);
+    void dumpAllResource(std::stringstream& dump) const;
+    void dumpAllCoreTrace(std::stringstream& dump) const;
 
+#ifdef SKIA_OHOS
+    // OH ISSUE: set purgeable resource max count limit.
+    void setPurgeableResourceLimit(int purgeableMaxCount);
+#endif
     // OH ISSUE: get the memory information of the updated pid.
     void getUpdatedMemoryMap(std::unordered_map<int32_t, size_t> &out);
     // OH ISSUE: init gpu memory limit.
@@ -896,6 +903,7 @@ public:
     // OH ISSUE: suppress release window
     void setGpuCacheSuppressWindowSwitch(bool enabled);
     void suppressGpuCacheBelowCertainRatio(const std::function<bool(void)>& nextFrameHasArrived);
+    std::function<void()> vulkanErrorCallback_;
 
 protected:
     GrDirectContext(GrBackendApi backend, const GrContextOptions& options);

@@ -16,6 +16,7 @@
 #include "include/effects/SkRuntimeEffect.h"
 #include "include/gpu/GrDirectContext.h"
 #include "include/gpu/GrRecordingContext.h"
+#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
 #include "include/private/SkShadowFlags.h"
 #include "include/private/SkTo.h"
 #include "src/core/SkCanvasPriv.h"
@@ -256,6 +257,13 @@ void Device::onClipPath(const SkPath& path, SkClipOp op, bool aa) {
     SkASSERT(op == SkClipOp::kIntersect || op == SkClipOp::kDifference);
     fClip.clipPath(this->localToDevice(), path, GrAA(aa), op);
 }
+
+#ifdef SK_ENABLE_STENCIL_CULLING_OHOS
+void Device::clearStencil(const SkIRect& rect, uint32_t stencilVal) {
+    GR_CREATE_TRACE_MARKER_CONTEXT("skgpu::v1::Device", "clearStencil", fContext.get());
+    fSurfaceDrawContext->clearStencil(rect, stencilVal);
+}
+#endif
 
 void Device::onClipRegion(const SkRegion& globalRgn, SkClipOp op) {
     SkASSERT(op == SkClipOp::kIntersect || op == SkClipOp::kDifference);
@@ -616,6 +624,8 @@ void Device::drawArc(const SkRect& oval,
 ///////////////////////////////////////////////////////////////////////////////
 
 void Device::drawPath(const SkPath& origSrcPath, const SkPaint& paint, bool pathIsMutable) {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_V1_DEVICE_DRAWPATH);
 #if GR_TEST_UTILS
     if (fContext->priv().options().fAllPathsVolatile && !origSrcPath.isVolatile()) {
         this->drawPath(SkPath(origSrcPath).setIsVolatile(true), paint, true);
@@ -642,6 +652,15 @@ void Device::drawPath(const SkPath& origSrcPath, const SkPaint& paint, bool path
     GrBlurUtils::drawShapeWithMaskFilter(fContext.get(), fSurfaceDrawContext.get(), this->clip(),
                                          paint, this->asMatrixProvider(), shape);
 }
+
+#ifdef SK_ENABLE_STENCIL_CULLING_OHOS
+void Device::drawPathWithStencil(const SkPath& origSrcPath, const SkPaint& paint, uint32_t stencilRef,
+                                 bool pathIsMutable) {
+    fSurfaceDrawContext->setStencilRef(stencilRef);
+    this->drawPath(origSrcPath, paint, false);
+    fSurfaceDrawContext->resetStencilRef();
+}
+#endif
 
 sk_sp<SkSpecialImage> Device::makeSpecial(const SkBitmap& bitmap) {
     ASSERT_SINGLE_OWNER
@@ -745,6 +764,20 @@ void Device::drawDevice(SkBaseDevice* device,
     this->INHERITED::drawDevice(device, sampling, paint);
 }
 
+#ifdef SK_ENABLE_STENCIL_CULLING_OHOS
+void Device::drawImageRectWithStencil(const SkImage* image,
+                                      const SkRect* src,
+                                      const SkRect& dst,
+                                      const SkSamplingOptions& sampling,
+                                      const SkPaint& paint,
+                                      SkCanvas::SrcRectConstraint constraint,
+                                      uint32_t stencilRef) {
+    fSurfaceDrawContext->setStencilRef(stencilRef);
+    this->drawImageRect(image, src, dst, sampling, paint, constraint);
+    fSurfaceDrawContext->resetStencilRef();
+}
+#endif
+
 void Device::drawImageRect(const SkImage* image,
                            const SkRect* src,
                            const SkRect& dst,
@@ -831,6 +864,8 @@ void Device::drawVertices(const SkVertices* vertices, SkBlendMode mode, const Sk
 ///////////////////////////////////////////////////////////////////////////////
 
 void Device::drawShadow(const SkPath& path, const SkDrawShadowRec& rec) {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_V1_DEVICE_DRAWSHADOW);
 #if GR_TEST_UTILS
     if (fContext->priv().options().fAllPathsVolatile && !path.isVolatile()) {
         this->drawShadow(SkPath(path).setIsVolatile(true), rec);

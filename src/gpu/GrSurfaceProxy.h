@@ -14,6 +14,9 @@
 #include "src/gpu/GrGpuResource.h"
 #include "src/gpu/GrSurface.h"
 #include "src/gpu/GrTexture.h"
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+#include "include/gpu/vk/GrVkGraphicCoreTrace.h"
+#endif
 
 class GrCaps;
 class GrContext_Base;
@@ -358,8 +361,13 @@ public:
 
     bool isPromiseProxy() { return fIsPromiseProxy; }
 
-    // Get the proxy tag.
+    // Set the proxy tag.
     void setGrProxyTag(const GrGpuResourceTag& tag) { fGrProxyTag = tag; }
+
+#ifdef SKIA_OHOS
+    // Get the proxy tag.
+    GrGpuResourceTag& getGrProxyTag() { return fGrProxyTag; }
+#endif
 
 protected:
     // Deferred version - takes a new UniqueID from the shared resource/proxy pool.
@@ -458,6 +466,17 @@ private:
     bool                   fIgnoredByResourceAllocator = false;
     bool                   fIsDDLTarget = false;
     bool                   fIsPromiseProxy = false;
+#ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
+    uint64_t fNodeId;
+#endif
+#ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
+    GraphicCoreTrace::CoreTrace fCoreTrace;
+    uint64_t fNodeIdCheck;
+#endif
+#ifdef SKIA_DFX_FOR_OHOS
+    // OH ISSUE: proxy resources real alloc status
+    bool                   fRealAllocProxy = false;
+#endif
     GrProtected            fIsProtected;
 
     int                     fTaskTargetCount = 0;

@@ -5,6 +5,7 @@
 #include "src/Run.h"
 #include "src/utils/SkUTF.h"
 #ifdef OHOS_SUPPORT
+#include "include/TextGlobalConfig.h"
 #include "utils/text_trace.h"
 #endif
 
@@ -424,7 +425,6 @@ void OneLineShaper::addUnresolvedWithRun(GlyphRange glyphRange) {
 // Glue whitespaces to the next/prev unresolved blocks
 // (so we don't have chinese text with english whitespaces broken into millions of tiny runs)
 void OneLineShaper::sortOutGlyphs(std::function<void(GlyphRange)>&& sortOutUnresolvedBLock) {
-
     GlyphRange block = EMPTY_RANGE;
     bool graphemeResolved = false;
     TextIndex graphemeStart = EMPTY_INDEX;
@@ -481,11 +481,12 @@ BlockRange OneLineShaper::generateBlockRange(const Block& block, const TextRange
 {
     size_t start = std::max(block.fRange.start, textRange.start);
     size_t end = std::min(block.fRange.end, textRange.end);
-    if (fParagraph->fParagraphStyle.getMaxLines() == 1 &&
-        fParagraph->fParagraphStyle.getEllipsisMod() == EllipsisModal::MIDDLE &&
-        !fParagraph->getEllipsisState()) {
+#ifdef OHOS_SUPPORT
+    if (fParagraph->isSetMiddleEllipsisShaped() &&
+        fParagraph->getMiddleEllipsisVersionState() == MiddleEllipsisVersion::API_VERSION_LT_18) {
         end = fParagraph->fText.size();
     }
+#endif
     return BlockRange(start, end);
 }
 
@@ -682,11 +683,12 @@ bool OneLineShaper::iterateThroughShapingRegions(const ShapeVisitor& shape) {
                 SkUnicode::BidiRegion& bidiRegion = fParagraph->fBidiRegions[bidiIndex];
                 auto start = std::max(bidiRegion.start, placeholder.fTextBefore.start);
                 auto end = std::min(bidiRegion.end, placeholder.fTextBefore.end);
-                if (fParagraph->fParagraphStyle.getMaxLines() == 1
-                    && fParagraph->fParagraphStyle.getEllipsisMod() == EllipsisModal::MIDDLE
-                    && !fParagraph->getEllipsisState()) {
+#ifdef OHOS_SUPPORT
+                if (fParagraph->isSetMiddleEllipsisShaped() &&
+                    fParagraph->getMiddleEllipsisVersionState() == MiddleEllipsisVersion::API_VERSION_LT_18) {
                     end = fParagraph->fText.size();
                 }
+#endif
 
                 // Set up the iterators (the style iterator points to a bigger region that it could
                 TextRange textRange(start, end);
@@ -830,8 +832,9 @@ bool OneLineShaper::shape() {
                 font.setSkewX(fakeItalic ? -SK_Scalar1 / 4 : 0);
 #else
                 int wantedWeight = block.fStyle.getFontStyle().GetWeight();
+                bool isCustomSymbol = block.fStyle.isCustomSymbol();
                 bool fakeBold =
-                    wantedWeight >= RSFontStyle::SEMI_BOLD_WEIGHT &&
+                    wantedWeight >= RSFontStyle::SEMI_BOLD_WEIGHT && !isCustomSymbol &&
                     wantedWeight - font.GetTypeface()->GetFontStyle().GetWeight() >= 200;
                 bool fakeItalic =
                     block.fStyle.getFontStyle().GetSlant() == RSFontStyle::ITALIC_SLANT &&
@@ -907,6 +910,45 @@ bool OneLineShaper::shape() {
     return result;
 }
 
+#ifdef OHOS_SUPPORT
+void OneLineShaper::adjustRange(GlyphRange& glyphs, TextRange& textRange) {
+    if (fCurrentRun->leftToRight()) {
+        while (glyphs.start > 0 && clusterIndex(glyphs.start) > textRange.start) {
+            glyphs.start--;
+            ClusterIndex currentIndex = clusterIndex(glyphs.start);
+            if (currentIndex < textRange.start) {
+                textRange.start = currentIndex;
+            }
+        }
+        while (glyphs.end < fCurrentRun->size() && clusterIndex(glyphs.end) < textRange.end) {
+            glyphs.end++;
+            ClusterIndex currentIndex = clusterIndex(glyphs.end);
+            if (currentIndex > textRange.end) {
+                textRange.end = currentIndex;
+            }
+        }
+    } else {
+        while (glyphs.start > 0 && clusterIndex(glyphs.start - 1) < textRange.end) {
+            glyphs.start--;
+            if (glyphs.start == 0) {
+                break;
+            }
+            ClusterIndex currentIndex = clusterIndex(glyphs.start - 1);
+            if (currentIndex > textRange.end) {
+                textRange.end = currentIndex;
+            }
+        }
+        while (glyphs.end < fCurrentRun->size() && clusterIndex(glyphs.end) > textRange.start) {
+            glyphs.end++;
+            ClusterIndex currentIndex = clusterIndex(glyphs.end);
+            if (currentIndex < textRange.start) {
+                textRange.start = currentIndex;
+            }
+        }
+    }
+}
+#endif
+
 // When we extend TextRange to the grapheme edges, we also extend glyphs range
 TextRange OneLineShaper::clusteredText(GlyphRange& glyphs) {
 
@@ -943,22 +985,25 @@ TextRange OneLineShaper::clusteredText(GlyphRange& glyphs) {
 
     // Correct the glyphRange in case we extended the text to the grapheme edges
     // TODO: code it without if (as a part of LTR/RTL refactoring)
+#ifdef OHOS_SUPPORT
+    adjustRange(glyphs, textRange);
+#else
     if (fCurrentRun->leftToRight()) {
         while (glyphs.start > 0 && clusterIndex(glyphs.start) > textRange.start) {
-          glyphs.start--;
+            glyphs.start--;
         }
         while (glyphs.end < fCurrentRun->size() && clusterIndex(glyphs.end) < textRange.end) {
-          glyphs.end++;
+            glyphs.end++;
         }
     } else {
         while (glyphs.start > 0 && clusterIndex(glyphs.start - 1) < textRange.end) {
-          glyphs.start--;
+            glyphs.start--;
         }
         while (glyphs.end < fCurrentRun->size() && clusterIndex(glyphs.end) > textRange.start) {
-          glyphs.end++;
+            glyphs.end++;
         }
     }
-
+#endif
     return { textRange.start, textRange.end };
 }
 

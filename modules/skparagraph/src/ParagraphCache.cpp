@@ -168,6 +168,14 @@ uint32_t hash = 0;
         hash = mix(hash, SkGoodHash()(ts.fStyle.getFontStyle()));
         hash = mix(hash, SkGoodHash()(relax(ts.fStyle.getFontSize())));
         hash = mix(hash, SkGoodHash()(ts.fRange));
+
+#ifdef OHOS_SUPPORT
+        hash = mix(hash, SkGoodHash()(relax(ts.fStyle.getDecorationType())));
+        hash = mix(hash, SkGoodHash()(relax(ts.fStyle.getDecorationColor())));
+        hash = mix(hash, SkGoodHash()(relax(ts.fStyle.getDecorationStyle())));
+        hash = mix(hash, SkGoodHash()(relax(ts.fStyle.getDecorationThicknessMultiplier())));
+        hash = mix(hash, SkGoodHash()(relax(ts.fStyle.getDecorationMode())));
+#endif
     }
 
     hash = mix(hash, SkGoodHash()(relax(fParagraphStyle.getHeight())));
@@ -363,6 +371,7 @@ void ParagraphCache::SetStoredLayoutImpl(ParagraphImpl& paragraph, ParagraphCach
     if (paragraph.fRuns.size() == value->fRuns.size()) {
         // update PlaceholderRun metrics cache value for placeholder alignment
         for (size_t idx = 0; idx < value->fRuns.size(); ++idx) {
+            value->fRuns[idx].fAutoSpacings = paragraph.fRuns[idx].fAutoSpacings;
             if (!value->fRuns[idx].isPlaceholder()) {
                 continue;
             }
@@ -420,6 +429,7 @@ bool ParagraphCache::GetStoredLayout(ParagraphImpl& paragraph) {
     if (paragraph.fRuns.size() == value->fRuns.size()) {
         // get PlaceholderRun metrics for placeholder alignment
         for (size_t idx = 0; idx < value->fRuns.size(); ++idx) {
+            paragraph.fRuns[idx].fAutoSpacings = value->fRuns[idx].fAutoSpacings;
             if (!value->fRuns[idx].isPlaceholder()) {
                 continue;
             }

@@ -34,9 +34,21 @@ struct DecorationContext {
     SkScalar underlinePosition = 0.0f;
     SkScalar textBlobTop = 0.0f;
 };
+
+#ifdef OHOS_SUPPORT
+struct IterateRunsContext {
+    size_t runIndex{0};
+    SkScalar width{0};
+    SkScalar runOffset{0};
+    SkScalar totalWidth{0};
+    bool isAlreadyUseEllipsis{false};
+    TextRange lineIntersection;
+    EllipsisModal ellipsisMode{EllipsisModal::NONE};
+};
+#endif
+
 class TextLine {
 public:
-
     struct ClipContext {
       const Run* run;
       size_t pos;
@@ -65,6 +77,38 @@ public:
         DEFAULT = 0,            // default
         READ_REPLACED_WORD = 1,  // read replaced word
         READ_ELLIPSIS_WORD = 2, // read ellipsis word
+    };
+
+    struct HighLevelInfo {
+        ClusterIndex clusterIndex{SIZE_MAX};
+        bool isClusterPunct{false};
+        SkScalar punctWidths{0.0f};
+        SkScalar highLevelOffset{0.0f};
+    };
+
+    struct MiddleLevelInfo {
+        ClusterIndex clusterIndex{SIZE_MAX};
+        bool isPrevClusterSpace{true};
+    };
+
+    struct ClusterLevelsIndices {
+        std::vector<HighLevelInfo> highLevelIndices;
+        std::vector<MiddleLevelInfo> middleLevelIndices;
+        std::vector<ClusterIndex> LowLevelIndices;
+        SkScalar middleLevelOffset{0.0f};
+        SkScalar lowLevelOffset{0.0f};
+
+        bool empty()
+        {
+            return highLevelIndices.empty() && middleLevelIndices.empty() && LowLevelIndices.empty();
+        }
+    };
+
+    enum class ShiftLevel {
+        Undefined,
+        HighLevel, // Level 1 Label: Punctuation
+        MiddleLevel, // Level-2 label: WhitespaceBreak, between ideographic and non-ideographic characters
+        LowLevel // Level-3 label: Between ideographic characters
     };
 #endif
 
@@ -121,7 +165,11 @@ public:
             const Run* run, SkScalar runOffset, TextRange textRange, SkScalar* width)>;
 
 #ifdef OHOS_SUPPORT
-    bool processEllipsisRun(bool& isAlreadyUseEllipsis,
+    bool processEllipsisRun(IterateRunsContext& context,
+                            EllipsisReadStrategy ellipsisReadStrategy,
+                            const RunVisitor& visitor,
+                            SkScalar& runWidthInLine) const;
+    bool processInsertedRun(const Run* run,
                             SkScalar& runOffset,
                             EllipsisReadStrategy ellipsisReadStrategy,
                             const RunVisitor& visitor,
@@ -132,6 +180,8 @@ public:
     void iterateThroughVisualRuns(EllipsisReadStrategy ellipsisReadStrategy,
                                   bool includingGhostSpaces,
                                   const RunVisitor& runVisitor) const;
+    void handleMiddleEllipsisMode(const Run* run, IterateRunsContext& context,
+                                  EllipsisReadStrategy& ellipsisReadStrategy, const RunVisitor& runVisitor) const;
 #else
     void iterateThroughVisualRuns(bool includingGhostSpaces, const RunVisitor& runVisitor) const;
 #endif
@@ -150,7 +200,6 @@ public:
                                              const ClustersVisitor& visitor) const;
 
     void format(TextAlign align, SkScalar maxWidth, EllipsisModal ellipsisModal);
-    SkScalar calculateSpacing(const Cluster prevCluster, const Cluster curCluster);
     SkScalar autoSpacing();
     void paint(ParagraphPainter* painter, SkScalar x, SkScalar y);
     void paint(ParagraphPainter* painter, const RSPath* path, SkScalar hOffset, SkScalar vOffset);
@@ -160,8 +209,15 @@ public:
     void setBlockRange(const BlockRange& blockRange) { fBlockRange = blockRange; }
     void countWord(int& wordCount, bool& inWord);
     void ellipsisNotFitProcess(EllipsisModal ellipsisModal);
+#ifdef OHOS_SUPPORT
     void createTailEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool ltr, WordBreakType wordBreakType);
+    void handleTailEllipsisInEmptyLine(std::unique_ptr<Run>& ellipsisRun, const SkString& ellipsis,
+        SkScalar width, WordBreakType wordBreakType);
+    void TailEllipsisUpdateLine(Cluster& cluster, float width, size_t clusterIndex, WordBreakType wordBreakType);
     void createHeadEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool ltr);
+    void createMiddleEllipsis(SkScalar maxWidth, const SkString& ellipsis);
+    void middleEllipsisUpdateLine(ClusterIndex& indexS, ClusterIndex& indexE, SkScalar width);
+#endif
     // For testing internal structures
     void scanStyles(StyleType style, const RunStyleVisitor& visitor);
 
@@ -194,6 +250,10 @@ public:
     void setDescentStyle(LineMetricStyle style) { fDescentStyle = style; }
 
     bool endsWithHardLineBreak() const;
+#ifdef OHOS_SUPPORT
+    bool endsWithOnlyHardBreak() const;
+#endif
+    std::unique_ptr<Run> shapeString(const SkString& string, const Cluster* cluster);
     std::unique_ptr<Run> shapeEllipsis(const SkString& ellipsis, const Cluster* cluster);
     SkSTArray<1, size_t, true> getLineAllRuns() const { return fRunsInVisualOrder; };
 
@@ -216,17 +276,23 @@ public:
     std::map<int32_t, double> getIndexAndOffsets(bool& isHardBreak) const;
     double getAlignmentOffset(double alignmentFactor, double alignmentWidth) const;
     SkRect generatePaintRegion(SkScalar x, SkScalar y);
+    void updateClusterOffsets(const Cluster* cluster, SkScalar shift, SkScalar prevShift);
+    void justifyUpdateRtlWidth(const SkScalar maxWidth, const SkScalar textLen);
+    void setBreakWithHyphen(bool breakWithHyphen);
+    bool getBreakWithHyphen() const;
 #endif
 
 private:
+#ifdef OHOS_SUPPORT
     struct RoundRectAttr {
         int styleId;
         RectStyle roundRectStyle;
         SkRect rect;
+        const Run* run;
+        RoundRectType fRoundRectType = RoundRectType::NONE;
     };
-
+#endif
     void justify(SkScalar maxWidth);
-
     void buildTextBlob(TextRange textRange, const TextStyle& style, const ClipContext& context);
     void paintBackground(ParagraphPainter* painter,
                          SkScalar x,
@@ -234,7 +300,9 @@ private:
                          TextRange textRange,
                          const TextStyle& style,
                          const ClipContext& context) const;
-    void paintRoundRect(ParagraphPainter* painter, SkScalar x, SkScalar y, const Run* run) const;
+#ifdef OHOS_SUPPORT
+    void paintRoundRect(ParagraphPainter* painter, SkScalar x, SkScalar y) const;
+#endif
     void paintShadow(ParagraphPainter* painter,
                      SkScalar x,
                      SkScalar y,
@@ -250,11 +318,11 @@ private:
 
     void shiftCluster(const Cluster* cluster, SkScalar shift, SkScalar prevShift);
     void spacingCluster(const Cluster* cluster, SkScalar spacing, SkScalar prevSpacing);
-    bool hasBackgroundRect(const RoundRectAttr& attr);
-    void computeRoundRect(int& index, int& preIndex, std::vector<Run*>& groupRuns, Run* run);
-    void prepareRoundRect();
     SkScalar calculateThickness(const TextStyle& style, const ClipContext& context);
 #ifdef OHOS_SUPPORT
+    void computeRoundRect(int& index, int& preIndex, std::vector<Run*>& groupRuns, Run* run);
+    void prepareRoundRect();
+    bool hasBackgroundRect(const RoundRectAttr& attr);
     void measureTextWithSpacesAtTheEnd(ClipContext& context, bool includeGhostSpaces) const;
     void computeNextPaintGlyphRange(ClipContext& context, const TextRange& lastGlyphRange, StyleType styleType) const;
     SkRect computeShadowRect(SkScalar x, SkScalar y, const TextStyle& style, const ClipContext& context) const;
@@ -312,12 +380,18 @@ private:
     };
     bool fTextBlobCachePopulated;
     DecorationContext fDecorationContext;
-    std::vector<RoundRectAttr> roundRectAttrs = {};
 #ifdef OHOS_SUPPORT
+    std::vector<RoundRectAttr> fRoundRectAttrs = {};
     bool fIsTextLineEllipsisHeadModal = false;
 #endif
 public:
     std::vector<TextBlobRecord> fTextBlobCache;
+#ifdef OHOS_SUPPORT
+    SkString fEllipsisString;
+    bool fBreakWithHyphen{false};
+    std::unique_ptr<Run> fHyphenRun;
+    size_t fHyphenIndex = EMPTY_INDEX;
+#endif
 };
 }  // namespace textlayout
 }  // namespace skia

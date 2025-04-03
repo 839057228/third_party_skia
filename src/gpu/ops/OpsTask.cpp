@@ -8,6 +8,7 @@
 #include "src/gpu/ops/OpsTask.h"
 
 #include "include/gpu/GrRecordingContext.h"
+#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
 #include "src/core/SkRectPriv.h"
 #include "src/core/SkScopeExit.h"
 #include "src/core/SkTraceEvent.h"
@@ -502,7 +503,10 @@ void OpsTask::onPrepare(GrOpFlushState* flushState) {
         return;
     }
     TRACE_EVENT0("skia.gpu", TRACE_FUNC);
-
+#ifdef SK_ENABLE_STENCIL_CULLING_OHOS
+    fDisableStencilCulling = flushState->fDisableStencilCulling;
+    fHasStencilCullingOp = flushState->fHasStencilCullingOp;
+#endif
     flushState->setSampledProxyArray(&fSampledProxies);
     GrSurfaceProxyView dstView(sk_ref_sp(this->target(0)), fTargetOrigin, fTargetSwizzle);
     auto grGpu = flushState->gpu();
@@ -547,6 +551,8 @@ void OpsTask::onPrepare(GrOpFlushState* flushState) {
 // is at flush time). However, we need to store the RenderTargetProxy in the
 // Ops and instantiate them here.
 bool OpsTask::onExecute(GrOpFlushState* flushState) {
+    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
+        SKIA_OPSTASK_ONEXECUTE);
     SkASSERT(this->numTargets() == 1);
     GrRenderTargetProxy* proxy = this->target(0)->asRenderTargetProxy();
     SkASSERT(proxy);
@@ -623,7 +629,13 @@ bool OpsTask::onExecute(GrOpFlushState* flushState) {
     GrStoreOp stencilStoreOp = (caps.discardStencilValuesAfterRenderPass() && !fMustPreserveStencil)
             ? GrStoreOp::kDiscard
             : GrStoreOp::kStore;
-
+#ifdef SK_ENABLE_STENCIL_CULLING_OHOS
+    if (!fDisableStencilCulling && fHasStencilCullingOp) {
+        TRACE_EVENT0("skia.gpu", "StencilCullingOpt Load/Store opt");
+        stencilLoadOp = GrLoadOp::kDiscard;
+        stencilStoreOp = GrStoreOp::kDiscard;
+    }
+#endif
     GrOpsRenderPass* renderPass = create_render_pass(flushState->gpu(),
                                                      proxy->peekRenderTarget(),
                                                      fUsesMSAASurface,

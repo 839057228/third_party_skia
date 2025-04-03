@@ -6804,6 +6804,9 @@ public:
         uint32_t algorithm);
     // Always call before destruction.
     void Destroy(VmaAllocator allocator);
+
+    void SetBindCompleteFlag(bool flag) { m_BindComplete = flag; }
+    bool GetBindCompleteFlag() const { return m_BindComplete; }
     
     VmaPool GetParentPool() const { return m_hParentPool; }
     VkDeviceMemory GetDeviceMemory() const { return m_hMemory; }
@@ -6850,6 +6853,7 @@ private:
     VMA_MUTEX m_Mutex;
     uint32_t m_MapCount;
     void* m_pMappedData;
+    bool m_BindComplete;
 };
 
 struct VmaPointerLess
@@ -6911,6 +6915,7 @@ public:
     void GetPoolStats(VmaPoolStats* pStats);
 
     bool IsEmpty();
+    bool IsLastBlockBindComplete();
     bool IsCorruptionDetectionEnabled() const;
 
     VkResult Allocate(
@@ -6931,7 +6936,7 @@ public:
         VmaSuballocationType suballocType,
         VmaAllocation* pAllocation);
     
-    friend void SwapLastBlock(VmaBlockVector* blockVector1, VmaBlockVector* blockVector2);
+    bool SwapLastBlock(VmaBlockVector* blockVector);
 
     void Free(const VmaAllocation hAllocation);
 
@@ -12216,7 +12221,8 @@ VmaDeviceMemoryBlock::VmaDeviceMemoryBlock(VmaAllocator hAllocator) :
     m_Id(0),
     m_hMemory(VK_NULL_HANDLE),
     m_MapCount(0),
-    m_pMappedData(VMA_NULL)
+    m_pMappedData(VMA_NULL),
+    m_BindComplete(false)
 {
 }
 
@@ -12582,6 +12588,19 @@ bool VmaBlockVector::IsEmpty()
     return m_Blocks.empty();
 }
 
+bool VmaBlockVector::IsLastBlockBindComplete()
+{
+    VmaMutexLockRead lock(m_Mutex, m_hAllocator->m_UseMutex);
+    if (m_Blocks.empty()) {
+        return false;
+    }
+    VmaDeviceMemoryBlock* lastBlock = m_Blocks.back();
+    if (!lastBlock) {
+        return false;
+    }
+    return lastBlock->GetBindCompleteFlag();
+}
+
 bool VmaBlockVector::IsCorruptionDetectionEnabled() const
 {
     const uint32_t requiredMemFlags = VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT;
@@ -12700,15 +12719,21 @@ VkResult VmaBlockVector::AllocateReserved(
     return res;
 }
 
-void SwapLastBlock(VmaBlockVector* blockVector1, VmaBlockVector* blockVector2)
+bool VmaBlockVector::SwapLastBlock(VmaBlockVector* blockVector)
 {
-    VmaDeviceMemoryBlock* lastBlock1 = blockVector1->m_Blocks.back();
-    blockVector1->m_Blocks.pop_back();
-    VmaDeviceMemoryBlock* lastBlock2 = blockVector2->m_Blocks.back();
-    blockVector2->m_Blocks.pop_back();
+    VmaMutexLockWrite lock(m_Mutex, m_hAllocator->m_UseMutex);
 
-    blockVector1->m_Blocks.push_back(lastBlock2);
-    blockVector2->m_Blocks.push_back(lastBlock1);
+    VmaDeviceMemoryBlock* lastBlock1 = m_Blocks.back();
+    VmaDeviceMemoryBlock* lastBlock2 = blockVector->m_Blocks.back();
+    if (lastBlock1 == nullptr || lastBlock2 == nullptr) {
+        return false;
+    }
+    m_Blocks.pop_back();
+    blockVector->m_Blocks.pop_back();
+
+    m_Blocks.push_back(lastBlock2);
+    blockVector->m_Blocks.push_back(lastBlock1);
+    return true;
 }
 
 VkResult VmaBlockVector::AllocatePage(
@@ -16788,11 +16813,19 @@ VkResult VmaAllocator_T::SwapReservedBlock(
     }
     const uint32_t memTypeIndex = oldAllocation->GetMemoryTypeIndex();
     VmaBlockVector* reservedBlockVector = m_pReservedBlockVectors[memTypeIndex];
+    VMA_ASSERT(reservedBlockVector);
     if (reservedBlockVector->IsEmpty()) {
         return VK_NOT_READY;
     }
+    if (!reservedBlockVector->IsLastBlockBindComplete()) {
+        return VK_INCOMPLETE;
+    }
+
     VmaBlockVector* blockVector = m_pBlockVectors[memTypeIndex];
-    SwapLastBlock(blockVector, reservedBlockVector);
+    VMA_ASSERT(blockVector);
+    if (!blockVector->SwapLastBlock(reservedBlockVector)) {
+        return VK_ERROR_UNKNOWN;
+    }
     return VK_SUCCESS;
 }
 
@@ -17470,6 +17503,9 @@ VkResult VmaAllocator_T::BindImageMemory(
         VmaDeviceMemoryBlock* pBlock = hAllocation->GetBlock();
         VMA_ASSERT(pBlock && "Binding image to allocation that doesn't belong to any block. Is the allocation lost?");
         res = pBlock->BindImageMemory(this, hAllocation, allocationLocalOffset, hImage, pNext);
+        if (res == VK_SUCCESS) {
+            pBlock->SetBindCompleteFlag(true);
+        }
         break;
     }
     default:
