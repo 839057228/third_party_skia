@@ -38,6 +38,14 @@ class SkCanvas;
 namespace skia {
 namespace textlayout {
 
+#ifdef OHOS_SUPPORT
+enum class MiddleEllipsisVersion {
+    NONE,                  // Will not trigger the middle ellipsis
+    API_VERSION_LT_18,     // API verison < 18
+    API_VERSION_GE_18,     // API verison >= 18
+};
+#endif
+
 class LineMetrics;
 class TextLine;
 
@@ -196,6 +204,7 @@ public:
         }
         return fUTF16IndexForUTF8Index[index];
     }
+    const SkString& getText() const { return fText; }
 #endif
 
     bool strutEnabled() const { return paragraphStyle().getStrutStyle().getStrutEnabled(); }
@@ -266,7 +275,8 @@ public:
     void updateForegroundPaint(size_t from, size_t to, SkPaint paint) override;
     void updateBackgroundPaint(size_t from, size_t to, SkPaint paint) override;
 #ifdef OHOS_SUPPORT
-    std::vector<ParagraphPainter::PaintID> updateColor(size_t from, size_t to, SkColor color) override;
+    std::vector<ParagraphPainter::PaintID> updateColor(size_t from, size_t to, SkColor color,
+        bool isUtf16Index) override;
     SkIRect generatePaintRegion(SkScalar x, SkScalar y) override;
     SkTArray<Block, true>& exportTextStyles() override { return fTextStyles; }
 #endif
@@ -305,8 +315,10 @@ public:
         }
     }
 
+#ifdef OHOS_SUPPORT
     void scanTextCutPoint(const std::vector<TextCutRecord>& rawTextSize, size_t& start, size_t& end);
     bool middleEllipsisDeal();
+#endif
     bool codeUnitHasProperty(size_t index, SkUnicode::CodeUnitFlags property) const {
         return (fCodeUnitProperties[index] & property) == property;
     }
@@ -323,8 +335,11 @@ public:
     RSFontMetrics measureText() override;
 #endif
 
-    bool &getEllipsisState() { return isMiddleEllipsis; }
+    bool isSetMiddleEllipsisShaped() { return isMiddleEllipsisShaped; }
 
+#ifdef OHOS_SUPPORT
+    MiddleEllipsisVersion getMiddleEllipsisVersionState();
+#endif
 #ifndef USE_SKIA_TXT
     bool GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
         std::vector<SkFontMetrics>& fontMetrics) override;
@@ -361,6 +376,8 @@ private:
     void middleEllipsisRtlDeal(size_t& end, size_t& charbegin, size_t& charend);
 #endif
     void computeEmptyMetrics();
+
+#ifdef OHOS_SUPPORT
     void middleEllipsisAddText(size_t charStart,
                                size_t charEnd,
                                SkScalar& allTextWidth,
@@ -371,6 +388,7 @@ private:
     void scanLTRTextCutPoint(const std::vector<TextCutRecord>& rawTextSize, size_t& start, size_t& end);
     void prepareForMiddleEllipsis(SkScalar rawWidth);
     bool shapeForMiddleEllipsis(SkScalar rawWidth);
+#endif
     TextRange resetRangeWithDeletedRange(const TextRange& sourceRange,
         const TextRange& deletedRange, const size_t& ellSize);
     void resetTextStyleRange(const TextRange& deletedRange);
@@ -439,7 +457,7 @@ private:
     SkTArray<size_t, true> fUnicodeIndexForUTF8Index;
     SkOnce fillUTF16MappingOnce;
     size_t fUnresolvedGlyphs;
-    bool isMiddleEllipsis;
+    bool isMiddleEllipsisShaped{false};
     std::unordered_set<SkUnichar> fUnresolvedCodepoints;
 
     SkTArray<TextLine, false> fLines;   // kFormatted   (cached: width, max lines, ellipsis, text align)
