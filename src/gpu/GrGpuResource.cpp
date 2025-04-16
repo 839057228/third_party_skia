@@ -91,6 +91,7 @@ void GrGpuResource::dumpMemoryStatisticsPriv(SkTraceMemoryDump* traceMemoryDump,
     }
 
     traceMemoryDump->dumpNumericValue(resourceName.c_str(), "size", "bytes", size);
+    traceMemoryDump->dumpNumericValue(resourceName.c_str(), "source", "sourcetype", this->getResourceTag().fSid);
     traceMemoryDump->dumpStringValue(resourceName.c_str(), "type", type);
     traceMemoryDump->dumpStringValue(resourceName.c_str(), "category", tag);
     if (this->isPurgeable()) {
