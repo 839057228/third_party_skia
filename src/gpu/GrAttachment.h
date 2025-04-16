@@ -68,6 +68,10 @@ public:
                                   GrProtected,
                                   GrMemoryless,
                                   GrScratchKey* key);
+    
+    bool isRealAllocMem() override {
+        return !(fSupportedUsages & UsageFlags::kTexture);
+    }
 
 protected:
     GrAttachment(GrGpu* gpu, SkISize dimensions, UsageFlags supportedUsages, int sampleCnt,

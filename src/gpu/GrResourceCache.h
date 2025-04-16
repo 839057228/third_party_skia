@@ -324,6 +324,7 @@ public:
 
     // OH ISSUE: get the memory information of the updated pid.
     void getUpdatedMemoryMap(std::unordered_map<int32_t, size_t> &out);
+    void getWindowMemoryMap(std::unordered_map<uint64_t, size_t> &out);
     // OH ISSUE: init gpu memory limit.
     void initGpuMemoryLimit(MemoryOverflowCalllback callback, uint64_t size);
 
@@ -332,6 +333,7 @@ public:
     // OH ISSUE: change the fbyte when the resource tag changes.
     void changeByteOfPid(int32_t beforePid, int32_t afterPid,
         size_t bytes, bool beforeRealAlloc, bool afterRealAlloc);
+    void changeByteOfWid(uint64_t beforeWid, uint64_t afterWid, size_t bytes);
 
 #ifdef SKIA_DFX_FOR_OHOS
     void dumpInfo(SkString* out);
@@ -575,6 +577,7 @@ private:
     std::unordered_map<int32_t, size_t> fBytesOfPid;
     // OH ISSUE: stores the memory information of the updated pid.
     std::unordered_map<int32_t, size_t> fUpdatedBytesOfPid;
+    std::unordered_map<uint64_t, size_t> fUpdatedBytesOfWid;
     // OH ISSUE: gpu memory limit.
     uint64_t fMemoryControl_ = UINT64_MAX;
     // OH ISSUE: memory overflow callback.
@@ -657,6 +660,11 @@ private:
         size_t bytes, bool beforeRealAlloc, bool afterRealAlloc)
     {
         fCache->changeByteOfPid(beforePid, afterPid, bytes, beforeRealAlloc, afterRealAlloc);
+    }
+
+    void changeByteOfWid(uint64_t beforeWid, uint64_t afterWid, size_t bytes)
+    {
+        fCache->changeByteOfWid(beforeWid, afterWid, bytes);
     }
 
     // No taking addresses of this type.

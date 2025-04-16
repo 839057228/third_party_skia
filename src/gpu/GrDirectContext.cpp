@@ -594,6 +594,13 @@ void GrDirectContext::getUpdatedMemoryMap(std::unordered_map<int32_t, size_t> &o
     }
 }
 
+void GrDirectContext::getWindowMemoryMap(std::unordered_map<uint64_t, size_t> &out)
+{
+    if (fResourceCache) {
+        fResourceCache->getWindowMemoryMap(out);
+    }
+}
+
 // OH ISSUE: init gpu memory limit.
 void GrDirectContext::initGpuMemoryLimit(MemoryOverflowCalllback callback, uint64_t size)
 {
