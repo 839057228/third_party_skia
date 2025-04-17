@@ -76,6 +76,8 @@ config("skia_public") {
   defines = [
     "SK_CODEC_DECODES_BMP",
     "SK_CODEC_DECODES_WBMP",
+    "ENABLE_TEXT_ENHANCE",
+    "USE_M133_SKIA",
   ]
   cflags_objcc = []
   if (is_component_build) {

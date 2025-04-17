@@ -16,17 +16,22 @@ void TypefaceFontProvider::onGetFamilyName(int index, SkString* familyName) cons
     familyName->set(fFamilyNames[index]);
 }
 
+#ifndef ENABLE_TEXT_ENHANCE
 sk_sp<SkFontStyleSet> TypefaceFontProvider::onMatchFamily(const char familyName[]) const {
     auto found = fRegisteredFamilies.find(SkString(familyName));
     return found ? *found : nullptr;
 }
+#endif
 
+#ifndef ENABLE_TEXT_ENHANCE
 sk_sp<SkFontStyleSet> TypefaceFontProvider::onCreateStyleSet(int index) const {
     SkASSERT(index < fRegisteredFamilies.count());
     auto found = fRegisteredFamilies.find(fFamilyNames[index]);
     return found ? *found : nullptr;
 }
+#endif
 
+#ifndef ENABLE_TEXT_ENHANCE
 sk_sp<SkTypeface> TypefaceFontProvider::onMatchFamilyStyle(const char familyName[], const SkFontStyle& pattern) const {
     sk_sp<SkFontStyleSet> sset(this->matchFamily(familyName));
     if (sset) {
@@ -35,6 +40,7 @@ sk_sp<SkTypeface> TypefaceFontProvider::onMatchFamilyStyle(const char familyName
 
     return nullptr;
 }
+#endif
 
 size_t TypefaceFontProvider::registerTypeface(sk_sp<SkTypeface> typeface) {
     if (typeface == nullptr) {
@@ -63,6 +69,7 @@ size_t TypefaceFontProvider::registerTypeface(sk_sp<SkTypeface> typeface, const 
     return 1;
 }
 
+#ifndef ENABLE_TEXT_ENHANCE
 sk_sp<SkTypeface> TypefaceFontProvider::onLegacyMakeTypeface(const char familyName[],
                                                              SkFontStyle style) const {
     if (familyName) {
@@ -80,6 +87,7 @@ sk_sp<SkTypeface> TypefaceFontProvider::onLegacyMakeTypeface(const char familyNa
     }
     return defaultFamily->matchStyle(style);
 }
+#endif
 
 TypefaceFontStyleSet::TypefaceFontStyleSet(const SkString& familyName)
         : fFamilyName(familyName) {}
@@ -96,6 +104,7 @@ void TypefaceFontStyleSet::getStyle(int index, SkFontStyle* style, SkString* nam
     }
 }
 
+#ifndef ENABLE_TEXT_ENHANCE
 sk_sp<SkTypeface> TypefaceFontStyleSet::createTypeface(int index) {
     SkASSERT(index < fStyles.size());
     return fStyles[index];
@@ -104,6 +113,7 @@ sk_sp<SkTypeface> TypefaceFontStyleSet::createTypeface(int index) {
 sk_sp<SkTypeface> TypefaceFontStyleSet::matchStyle(const SkFontStyle& pattern) {
     return this->matchStyleCSS3(pattern);
 }
+#endif
 
 void TypefaceFontStyleSet::appendTypeface(sk_sp<SkTypeface> typeface) {
     if (typeface.get() != nullptr) {

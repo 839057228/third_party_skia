@@ -12,6 +12,9 @@
 #include "modules/skparagraph/include/ParagraphCache.h"
 #include "modules/skparagraph/include/TextStyle.h"
 #include "src/core/SkTHash.h"
+#ifdef ENABLE_TEXT_ENHANCE
+#include "drawing.h"
+#endif
 
 namespace skia {
 namespace textlayout {
