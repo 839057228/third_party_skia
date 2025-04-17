@@ -115,6 +115,15 @@ public:
 
     // OH ISSUE: check whether the PID is abnormal.
     virtual bool isPidAbnormal() const { return false; }
+    SK_API void registerDrawOpOverCallback(const std::function<void(int32_t drawOpCount)>& drawOpOverCallback);
+
+#ifdef SKIA_OHOS
+    void processDrawOpOverCallback();
+    void resetDrawOpCounter() { fDrawOpCounter = 0; }
+    bool checkDrawOpOverBudget();
+    int32_t fDrawOpCounter = -1;
+#endif
+    std::function<void(int32_t drawOpCount)> fDrawOpOverCallback;
 
 protected:
     friend class GrRecordingContextPriv;    // for hidden functions
