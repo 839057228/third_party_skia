@@ -195,6 +195,8 @@ std::string GrResourceCache::cacheInfo()
         << "(" << static_cast<size_t>(fPurgeableBytes / MB)
         << " MB); fAllocImageBytes : " << fAllocImageBytes
         << "(" << static_cast<size_t>(fAllocImageBytes / MB)
+        << " MB); fImageRequireBytes : " << fImageRequireBytes
+        << "(" << static_cast<size_t>(fImageRequireBytes / MB)
         << " MB); fAllocBufferBytes : " << fAllocBufferBytes
         << "(" << static_cast<size_t>(fAllocBufferBytes / MB)
         << " MB); fTimestamp : " << fTimestamp
@@ -214,6 +216,7 @@ void GrResourceCache::traceBeforePurgeUnlockRes(const std::string& method, Simpl
         simpleCacheInfo.fBudgetedCount = fBudgetedCount;
         simpleCacheInfo.fBudgetedBytes = fBudgetedBytes;
         simpleCacheInfo.fAllocImageBytes = fAllocImageBytes;
+        simpleCacheInfo.fImageRequireBytes = fImageRequireBytes;
         simpleCacheInfo.fAllocBufferBytes = fAllocBufferBytes;
     }
 }
@@ -240,6 +243,7 @@ std::string GrResourceCache::cacheInfoComparison(const SimpleCacheInfo& simpleCa
         << "; BudgetedCount : " << simpleCacheInfo.fBudgetedCount << " / " << fBudgetedCount
         << "; BudgetedBytes : " << simpleCacheInfo.fBudgetedBytes << " / " << fBudgetedBytes
         << "; AllocImageBytes : " << simpleCacheInfo.fAllocImageBytes << " / " << fAllocImageBytes
+        << "; VkImageRequireBytes : " << simpleCacheInfo.fImageRequireBytes << " / " << fImageRequireBytes
         << "; AllocBufferBytes : " << simpleCacheInfo.fAllocBufferBytes << " / " << fAllocBufferBytes;
     return cacheInfoComparison.str();
 }

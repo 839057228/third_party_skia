@@ -125,6 +125,8 @@ public:
 #ifdef SKIA_DFX_FOR_OHOS
     void addAllocImageBytes(size_t bytes) { fAllocImageBytes += bytes; }
     void removeAllocImageBytes(size_t bytes) { fAllocImageBytes -= bytes; }
+    void addVkImageRequireBytes(size_t bytes) { fImageRequireBytes += bytes; }
+    void removeVkImageRequireBytes(size_t bytes) { fImageRequireBytes -= bytes; }
     void addAllocBufferBytes(size_t bytes) { fAllocBufferBytes += bytes; }
     void removeAllocBufferBytes(size_t bytes) { fAllocBufferBytes -= bytes; }
 #endif
@@ -346,6 +348,7 @@ public:
         int fBudgetedCount;
         size_t fBudgetedBytes;
         size_t fAllocImageBytes;
+        size_t fImageRequireBytes;
         size_t fAllocBufferBytes;
     };
 #endif
@@ -534,6 +537,7 @@ private:
     size_t                              fBytes = 0;
 #ifdef SKIA_DFX_FOR_OHOS
     size_t                              fAllocImageBytes = 0;
+    size_t                              fImageRequireBytes = 0;
     size_t                              fAllocBufferBytes = 0;
 #endif
 

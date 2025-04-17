@@ -2865,6 +2865,24 @@ void GrVkGpu::removeAllocImageBytes(size_t bytes)
     cache->removeAllocImageBytes(bytes);
 }
 
+void GrVkGpu::addVkImageRequireBytes(size_t bytes)
+{
+    auto cache = getContext()->priv().getResourceCache();
+    if (!cache) {
+        return;
+    }
+    cache->addVkImageRequireBytes(bytes);
+}
+
+void GrVkGpu::removeVkImageRequireBytes(size_t bytes)
+{
+    auto cache = getContext()->priv().getResourceCache();
+    if (!cache) {
+        return;
+    }
+    cache->removeVkImageRequireBytes(bytes);
+}
+
 void GrVkGpu::addAllocBufferBytes(size_t bytes)
 {
     auto cache = getContext()->priv().getResourceCache();

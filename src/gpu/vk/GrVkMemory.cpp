@@ -211,6 +211,8 @@ bool GrVkMemory::AllocAndBindImageMemory(GrVkGpu* gpu,
 #ifdef SKIA_DFX_FOR_OHOS
     alloc->fBytes = memorySize;
     gpu->addAllocImageBytes(memorySize);
+    alloc->fImageRequireBytes = memReqs.size;
+    gpu->addAllocImageBytes(memReqs.size);
 #endif
 
     { // OH ISSUE: add trace for vulkan interface
@@ -231,6 +233,7 @@ bool GrVkMemory::AllocAndBindImageMemory(GrVkGpu* gpu,
 void GrVkMemory::FreeImageMemory(const GrVkGpu* gpu, const GrVkAlloc& alloc) {
 #ifdef SKIA_DFX_FOR_OHOS
     ((GrVkGpu*)gpu)->removeAllocImageBytes(alloc.fBytes);
+    ((GrVkGpu*)gpu)->removeVkImageRequireBytes(alloc.fImageRequireBytes);
 #endif
     SkASSERT(alloc.fBackendMemory);
     GrVkMemoryAllocator* allocator = gpu->memoryAllocator();
