@@ -22,8 +22,17 @@ public:
 
     int count() override;
     void getStyle(int index, SkFontStyle*, SkString* name) override;
+#ifdef ENABLE_TEXT_ENHANCE
+    SkTypeface* createTypeface(int index) override;
+#else
     sk_sp<SkTypeface> createTypeface(int index) override;
+#endif
+
+#ifdef ENABLE_TEXT_ENHANCE
+    SkTypeface* matchStyle(const SkFontStyle& pattern) override;
+#else
     sk_sp<SkTypeface> matchStyle(const SkFontStyle& pattern) override;
+#endif
 
     SkString getFamilyName() const { return fFamilyName; }
     SkString getAlias() const { return fAlias; }
@@ -44,15 +53,39 @@ public:
 
     void onGetFamilyName(int index, SkString* familyName) const override;
 
+#ifdef ENABLE_TEXT_ENHANCE
+    SkFontStyleSet* onMatchFamily(const char familyName[]) const override;
+#else
     sk_sp<SkFontStyleSet> onMatchFamily(const char familyName[]) const override;
+#endif
 
+#ifdef ENABLE_TEXT_ENHANCE
+    SkFontStyleSet* onCreateStyleSet(int) const override { return nullptr; }
+#else
     sk_sp<SkFontStyleSet> onCreateStyleSet(int) const override;
+#endif
+
+#ifdef ENABLE_TEXT_ENHANCE
+    SkTypeface* onMatchFamilyStyle(const char[], const SkFontStyle&) const override {
+        return nullptr;
+    }
+#else
     sk_sp<SkTypeface> onMatchFamilyStyle(const char familyName[], const SkFontStyle& pattern) const override;
+#endif
+
+#ifdef ENABLE_TEXT_ENHANCE
+    SkTypeface* onMatchFamilyStyleCharacter(const char[], const SkFontStyle&,
+                                                  const char*[], int,
+                                                  SkUnichar) const override {
+        return nullptr;
+    }
+#else
     sk_sp<SkTypeface> onMatchFamilyStyleCharacter(const char[], const SkFontStyle&,
                                                   const char*[], int,
                                                   SkUnichar) const override {
         return nullptr;
     }
+#endif
 
     sk_sp<SkTypeface> onMakeFromData(sk_sp<SkData>, int) const override { return nullptr; }
     sk_sp<SkTypeface> onMakeFromStreamIndex(std::unique_ptr<SkStreamAsset>, int) const override {
@@ -66,7 +99,13 @@ public:
         return nullptr;
     }
 
+#ifdef ENABLE_TEXT_ENHANCE
+    sk_sp<SkTypeface> onLegacyMakeTypeface(const char[], SkFontStyle) const override {
+        return nullptr;
+    }
+#else
     sk_sp<SkTypeface> onLegacyMakeTypeface(const char[], SkFontStyle) const override;
+#endif
 
 private:
     skia_private::THashMap<SkString, sk_sp<TypefaceFontStyleSet>> fRegisteredFamilies;

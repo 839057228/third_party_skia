@@ -14,7 +14,9 @@
 #include "modules/skparagraph/include/FontArguments.h"
 #include "modules/skparagraph/include/ParagraphPainter.h"
 #include "modules/skparagraph/include/TextShadow.h"
-
+#ifdef ENABLE_DRAWING_ADAPTER
+#include "drawing.h"
+#endif // ENABLE_DRAWING_ADAPTER
 // TODO: Make it external so the other platforms (Android) could use it
 #define DEFAULT_FONT_FAMILY "sans-serif"
 

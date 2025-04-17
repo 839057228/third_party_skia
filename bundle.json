@@ -45,7 +45,7 @@
         },
         "build": {
             "sub_component": [
-                "//third_party/skia:skia_canvaskit"
+                "//third_party/skia/m133:skia_canvaskit"
             ],
             "inner_kits": [
                 {
@@ -58,10 +58,10 @@
                     "name": "//third_party/skia/third_party/libwebp:libwebp"
                 },
                 {
-                    "name": "//third_party/skia:skia_canvaskit"
+                    "name": "//third_party/skia/m133:skia_canvaskit"
                 },
                 {
-                    "name": "//third_party/skia:skia_canvaskit_static"
+                    "name": "//third_party/skia/m133:skia_canvaskit_static"
                 },
                 {
                     "name": "//third_party/skia/third_party/expat:expat"
