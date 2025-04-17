@@ -6,6 +6,10 @@
 #include "modules/skparagraph/include/FontCollection.h"
 #include "modules/skparagraph/include/Metrics.h"
 #include "modules/skparagraph/include/ParagraphStyle.h"
+#ifdef ENABLE_TEXT_ENHANCE
+#include "modules/skparagraph/include/TextLineBase.h"
+#include "drawing.h"
+#endif
 #include "modules/skparagraph/include/TextStyle.h"
 #include <unordered_set>
 
@@ -14,11 +18,26 @@ class SkCanvas;
 namespace skia {
 namespace textlayout {
 
+#ifdef ENABLE_TEXT_ENHANCE
+enum InternalState {
+  kUnknown = 0,
+  kIndexed = 1,     // Text is indexed
+  kShaped = 2,      // Text is shaped
+  kLineBroken = 5,
+  kFormatted = 6,
+  kDrawn = 7
+};
+#endif
+
 class ParagraphPainter;
 
 class Paragraph {
 
 public:
+#ifdef ENABLE_TEXT_ENHANCE
+    Paragraph() = default;
+#endif
+
     Paragraph(ParagraphStyle style, sk_sp<FontCollection> fonts);
 
     virtual ~Paragraph() = default;
@@ -36,8 +55,33 @@ public:
     SkScalar getIdeographicBaseline() { return fIdeographicBaseline; }
 
     SkScalar getLongestLine() { return fLongestLine; }
+#ifdef ENABLE_TEXT_ENHANCE
+    SkScalar getLongestLineWithIndent() { return fLongestLineWithIndent; }
 
+    void setLongestLineWithIndent(SkScalar longestLineWithIndent)
+    {
+        fLongestLineWithIndent = longestLineWithIndent;
+    }
+
+    SkScalar getGlyphsBoundsTop() { return fGlyphsBoundsTop; }
+
+    SkScalar getGlyphsBoundsBottom() { return fGlyphsBoundsBottom; }
+
+    SkScalar getGlyphsBoundsLeft() { return fGlyphsBoundsLeft; }
+
+    SkScalar getGlyphsBoundsRight() { return fGlyphsBoundsRight; }
+#endif
     bool didExceedMaxLines() { return fExceededMaxLines; }
+
+#ifdef ENABLE_TEXT_ENHANCE
+    ParagraphStyle& getParagraphStyle() { return fParagraphStyle; }
+
+    virtual SkTArray<Block, true>& exportTextStyles() = 0;
+
+    virtual void setState(InternalState state) = 0;
+
+    virtual InternalState getState() const = 0;
+#endif
 
     virtual void layout(SkScalar width) = 0;
 

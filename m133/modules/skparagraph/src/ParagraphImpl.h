@@ -20,6 +20,9 @@
 #include "modules/skparagraph/include/Paragraph.h"
 #include "modules/skparagraph/include/ParagraphCache.h"
 #include "modules/skparagraph/include/ParagraphStyle.h"
+#ifdef ENABLE_TEXT_ENHANCE
+#include "modules/skparagraph/include/TextLineBase.h"
+#endif
 #include "modules/skparagraph/include/TextShadow.h"
 #include "modules/skparagraph/include/TextStyle.h"
 #include "modules/skparagraph/src/Run.h"
@@ -68,6 +71,7 @@ struct ResolvedFontDescriptor {
     TextIndex fTextStart;
 };
 
+#ifndef ENABLE_TEXT_ENHANCE
 enum InternalState {
   kUnknown = 0,
   kIndexed = 1,     // Text is indexed
@@ -76,6 +80,7 @@ enum InternalState {
   kFormatted = 6,
   kDrawn = 7
 };
+#endif
 
 /*
 struct BidiRegion {
