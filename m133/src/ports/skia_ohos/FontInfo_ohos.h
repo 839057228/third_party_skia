@@ -10,6 +10,9 @@
 #include "SkFixed.h"
 #include "SkFontDescriptor.h"
 #include "SkFontHost_FreeType_common.h"
+#include "SkFontScanner_FreeType_priv.h"
+#include "SkTypeface_FreeType.h"
+
 
 /*!
  * \brief To manage the font information
@@ -119,7 +122,7 @@ public:
      * \param range an array of AxisDefinition
      */
     void setAxisSet(int count, const SkFixed* axis,
-        const SkTypeface_FreeType::Scanner::AxisDefinition* range)
+        const SkFontParameters::Variation::Axis* range)
     {
         axisSet.axis.clear();
         axisSet.range.clear();
@@ -136,7 +139,7 @@ public:
         auto slant = style.slant();
         for (size_t i = 0; i < axisSet.axis.size(); i++) {
             auto value = SkFixedToScalar(axisSet.axis[i]);
-            auto tag = axisSet.range[i].fTag;
+            auto tag = axisSet.range[i].tag;
             if (tag == SkSetFourByteTag('w', 'g', 'h', 't')) {
                 weight = SkScalarFloorToInt(value);
             } else if (tag == SkSetFourByteTag('w', 'd', 't', 'h')) {
@@ -156,7 +159,7 @@ public:
      */
     struct AxisSet {
         std::vector<SkFixed> axis;  // the axis values
-        std::vector<SkTypeface_FreeType::Scanner::AxisDefinition> range; // the axis ranges
+        std::vector<SkFontParameters::Variation::Axis> range; // the axis ranges
     } axisSet; // the axis values for a variable font
     std::unique_ptr<SkStreamAsset> stream; // the data stream of font file
 };

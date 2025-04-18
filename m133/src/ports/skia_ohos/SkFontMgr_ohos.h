@@ -49,13 +49,13 @@ protected:
 
     sk_sp<SkTypeface> onLegacyMakeTypeface(const char familyName[], SkFontStyle style) const override;
 
-#ifdef OHOS_SUPPORT
+#ifdef ENABLE_TEXT_ENHANCE
     std::vector<sk_sp<SkTypeface>> onGetSystemFonts() const override;
 #endif
 
 private:
     std::shared_ptr<FontConfig_OHOS> fFontConfig = nullptr; // the pointer of FontConfig_OHOS
-    SkTypeface_FreeType::Scanner fFontScanner; // the scanner to parse a font file
+    SkFontScanner_FreeType fFontScanner; // the scanner to parse a font file
     int fFamilyCount = 0; // the count of font style sets in generic family list
 
     static int compareLangs(const std::string& langs, const char* bcp47[], int bcp47Count);

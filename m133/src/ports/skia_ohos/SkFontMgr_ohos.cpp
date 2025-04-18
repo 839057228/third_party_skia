@@ -364,7 +364,7 @@ sk_sp<SkTypeface> SkFontMgr_OHOS::onLegacyMakeTypeface(const char familyName[], 
     return nullptr;
 }
 
-#ifdef OHOS_SUPPORT
+#ifdef ENABLE_TEXT_ENHANCE
 std::vector<sk_sp<SkTypeface>> SkFontMgr_OHOS::onGetSystemFonts() const
 {
     if (fFontConfig == nullptr) {
@@ -404,15 +404,18 @@ sk_sp<SkTypeface> SkFontMgr_OHOS::makeTypeface(std::unique_ptr<SkStreamAsset> st
             return nullptr;
         }
     } else {
-        SkTypeface_FreeType::Scanner::AxisDefinitions axisDef;
+        SkFontScanner_FreeType::AxisDefinitions axisDef;
         if (!fFontScanner.scanFont(stream.get(), ttcIndex, &fontInfo.familyName,
                                    &fontInfo.style, &fontInfo.isFixedWidth, &axisDef)) {
             return nullptr;
         }
-        if (axisDef.count() > 0) {
-            SkFixed axis[axisDef.count()];
-            SkTypeface_FreeType::Scanner::computeAxisValues(
-                axisDef, args.getVariationDesignPosition(), axis, fontInfo.familyName);
+        if (axisDef.size() > 0) {
+            SkFixed axis[axisDef.size()];
+            SkFontScanner_FreeType::computeAxisValues(
+                axisDef,
+                SkFontArguments::VariationPosition{nullptr, 0},
+                args.getVariationDesignPosition(),
+                axis, fontInfo.familyName, nullptr);
             fontInfo.setAxisSet(axisCount, axis, axisDef.data());
             fontInfo.style = fontInfo.computeFontStyle();
         }
@@ -433,7 +436,7 @@ int SkFontMgr_OHOS::GetFontFullName(int fontFd, std::vector<SkByteArray> &fullna
     std::unique_ptr<SkMemoryStream> stream = std::make_unique<SkMemoryStream>(SkData::MakeFromFD(fontFd));
     int errorCode = SUCCESSED;
     int numFaces = 0;
-    if (!fFontScanner.recognizedFont(stream.get(), &numFaces)) {
+    if (!fFontScanner.scanFile(stream.get(), &numFaces)) {
         return ERROR_TYPE_OTHER;
     }
     for (int faceIndex = 0; faceIndex < numFaces; ++faceIndex) {

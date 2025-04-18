@@ -27,7 +27,7 @@ protected:
     void onGetFontDescriptor(SkFontDescriptor* descriptor, bool* isLocal) const override;
     void onGetFamilyName(SkString* familyName) const override;
 
-#ifdef OHOS_SUPPORT
+#ifdef ENABLE_TEXT_ENHANCE
     void onGetFontPath(SkString* path) const override;
 #endif
 

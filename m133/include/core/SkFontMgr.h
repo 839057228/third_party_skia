@@ -14,6 +14,7 @@
 #include <memory>
 
 #ifdef ENABLE_TEXT_ENHANCE
+#include <vector>
 enum FontCheckCode {
     SUCCESSED                  = 0, /** no error */
     ERROR_PARSE_CONFIG_FAILED  = 1, /** failed to parse the JSON configuration file */
@@ -37,29 +38,19 @@ class SK_API SkFontStyleSet : public SkRefCnt {
 public:
     virtual int count() = 0;
     virtual void getStyle(int index, SkFontStyle*, SkString* style) = 0;
-#if defined(ENABLE_TEXT_ENHANCE)
-    virtual SkTypeface* createTypeface(int index) = 0;
-#else
-    virtual sk_sp<SkTypeface> createTypeface(int index) = 0;
-#endif
-
-#if defined(ENABLE_TEXT_ENHANCE)
-    virtual SkTypeface* matchStyle(const SkFontStyle& pattern) = 0;
-#else
-    virtual sk_sp<SkTypeface> matchStyle(const SkFontStyle& pattern) = 0;
-#endif
-
-#if defined(ENABLE_TEXT_ENHANCE)
-    static SkFontStyleSet* CreateEmpty();
-#else
-    static sk_sp<SkFontStyleSet> CreateEmpty();
-#endif
-
-protected:
-
 #ifdef ENABLE_TEXT_ENHANCE
+    virtual SkTypeface* createTypeface(int index) = 0;
+    virtual SkTypeface* matchStyle(const SkFontStyle& pattern) = 0;
+    static SkFontStyleSet* CreateEmpty();
+protected:
     SkTypeface* matchStyleCSS3(const SkFontStyle& pattern);
 #else
+    virtual sk_sp<SkTypeface> createTypeface(int index) = 0;
+    virtual sk_sp<SkTypeface> matchStyle(const SkFontStyle& pattern) = 0;
+
+    static sk_sp<SkFontStyleSet> CreateEmpty();
+
+protected:
     sk_sp<SkTypeface> matchStyleCSS3(const SkFontStyle& pattern);
 #endif
 };
@@ -161,38 +152,59 @@ public:
 
     sk_sp<SkTypeface> legacyMakeTypeface(const char familyName[], SkFontStyle style) const;
 
+    // this method is never called -- will be removed
+    virtual SkTypeface* onMatchFaceStyle(const SkTypeface*,
+                                         const SkFontStyle&) const {
+        return nullptr;
+    }
+#ifdef ENABLE_TEXT_ENHANCE
+    std::vector<sk_sp<SkTypeface>> getSystemFonts();
+#endif
+
     /* Returns an empty font manager without any typeface dependencies */
     static sk_sp<SkFontMgr> RefEmpty();
+
+#ifdef ENABLE_TEXT_ENHANCE
+    /**
+     *  Adding a base class interface function to a subclass, generally doesn't go here
+     *  0 means valid
+     */
+    virtual int GetFontFullName(int fontFd, std::vector<SkByteArray> &fullnameVec)
+    {
+        return ERROR_TYPE_OTHER;
+    }
+    /**
+     *  Adding a base class interface function to a subclass, generally doesn't go here
+     *  0 means success
+     */
+    virtual int ParseInstallFontConfig(const std::string& configPath, std::vector<std::string>& fontPathVec)
+    {
+        return ERROR_PARSE_CONFIG_FAILED;
+    }
+#endif
 
 protected:
     virtual int onCountFamilies() const = 0;
     virtual void onGetFamilyName(int index, SkString* familyName) const = 0;
 #ifdef ENABLE_TEXT_ENHANCE
     virtual SkFontStyleSet* onCreateStyleSet(int index)const  = 0;
+    /** May return NULL if the name is not found. */
+    virtual SkFontStyleSet* onMatchFamily(const char familyName[]) const = 0;
+
+    virtual SkTypeface* onMatchFamilyStyle(const char familyName[],
+                                                 const SkFontStyle&) const = 0;
+    virtual SkTypeface* onMatchFamilyStyleCharacter(const char familyName[],
+                                                          const SkFontStyle&,
+                                                          const char* bcp47[], int bcp47Count,
+                                                          SkUnichar character) const = 0;
 #else
     virtual sk_sp<SkFontStyleSet> onCreateStyleSet(int index)const  = 0;
-#endif
 
     /** May return NULL if the name is not found. */
-#ifdef ENABLE_TEXT_ENHANCE
-    virtual SkFontStyleSet* onMatchFamily(const char familyName[]) const = 0;
-#else
     virtual sk_sp<SkFontStyleSet> onMatchFamily(const char familyName[]) const = 0;
-#endif
 
-#ifdef ENABLE_TEXT_ENHANCE
-    virtual SkTypeface* onMatchFamilyStyle(const char familyName[],
-                                           const SkFontStyle&) const = 0;
-#else
     virtual sk_sp<SkTypeface> onMatchFamilyStyle(const char familyName[],
                                                  const SkFontStyle&) const = 0;
-#endif
-
-#ifdef ENABLE_TEXT_ENHANCE
-    virtual SkTypeface* onMatchFamilyStyleCharacter(const char familyName[], const SkFontStyle&,
-                                                    const char* bcp47[], int bcp47Count,
-                                                    SkUnichar character) const = 0;
-#else
     virtual sk_sp<SkTypeface> onMatchFamilyStyleCharacter(const char familyName[],
                                                           const SkFontStyle&,
                                                           const char* bcp47[], int bcp47Count,
@@ -207,6 +219,10 @@ protected:
     virtual sk_sp<SkTypeface> onMakeFromFile(const char path[], int ttcIndex) const = 0;
 
     virtual sk_sp<SkTypeface> onLegacyMakeTypeface(const char familyName[], SkFontStyle) const = 0;
+
+#ifdef ENABLE_TEXT_ENHANCE
+    virtual std::vector<sk_sp<SkTypeface>> onGetSystemFonts() const;
+#endif
 };
 
 #endif

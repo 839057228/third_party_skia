@@ -13,9 +13,11 @@
 #include "HmSymbolConfig_ohos.h"
 #include "SkFontDescriptor.h"
 #include "SkFontHost_FreeType_common.h"
+#include "SkFontScanner_FreeType_priv.h"
 #include "SkFontStyle.h"
 #include "SkStream.h"
 #include "SkString.h"
+#include "SkTypeface_FreeType.h"
 #include "SkTypeface_ohos.h"
 #include "SkTypes.h"
 
@@ -90,7 +92,7 @@ public:
         bool containChar(SkUnichar unicode) const;
     };
 
-    explicit FontConfig_OHOS(const SkTypeface_FreeType::Scanner& fontScanner, const char* fname = nullptr);
+    explicit FontConfig_OHOS(const SkFontScanner_FreeType& fontScanner, const char* fname = nullptr);
     virtual ~FontConfig_OHOS() = default;
     SkTypeface* matchFallback(SkUnichar character, const SkFontStyle& style) const;
     SkTypeface* matchFallback(size_t index, SkUnichar character, const SkFontStyle& style) const;
@@ -168,7 +170,7 @@ private:
     } fFontCollection;
 
     std::vector<std::string> fFontDir; // the directories where the fonts are
-    const SkTypeface_FreeType::Scanner& fFontScanner;
+    const SkFontScanner_FreeType& fFontScanner;
     mutable std::mutex fFontMutex;
 
     int parseConfig(const char* fname);

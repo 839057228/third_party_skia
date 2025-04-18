@@ -45,7 +45,7 @@ static const char* OHOS_DEFAULT_CONFIG = "fontconfig_ohos.json";
  * \param fname the full name of system font configuration document.
  *     \n The default value is '/system/etc/fontconfig_ohos.json', if fname is given null
  */
-FontConfig_OHOS::FontConfig_OHOS(const SkTypeface_FreeType::Scanner& fontScanner, const char* fname)
+FontConfig_OHOS::FontConfig_OHOS(const SkFontScanner_FreeType& fontScanner, const char* fname)
     : fFontScanner(fontScanner)
 {
     int err = parseConfig(fname);
@@ -61,7 +61,7 @@ static const char* OHOS_DEFAULT_CONFIG = "/system/etc/fontconfig_ohos.json";
  * \param fname the full name of system font configuration document.
  *     \n The default value is '/system/etc/fontconfig_ohos.json', if fname is given null
  */
-FontConfig_OHOS::FontConfig_OHOS(const SkTypeface_FreeType::Scanner& fontScanner, const char* fname)
+FontConfig_OHOS::FontConfig_OHOS(const SkFontScanner_FreeType& fontScanner, const char* fname)
     : fFontScanner(fontScanner)
 {
     int err = checkProductFile(fname);
@@ -512,7 +512,7 @@ int FontConfig_OHOS::loadFont(
         return ERROR_FONT_NOT_EXIST;
     }
     FontInfo font(fname, info.index);
-    SkTypeface_FreeType::Scanner::FontInfo fontInfo{ info.index, font.familyName, font.style, font.isFixedWidth };
+    SkFontScanner_FreeType::FontInfo fontInfo{ info.index, font.familyName, font.style, font.isFixedWidth };
     if (!fFontScanner.scanFont(stream.get(), fontInfo, range)) {
         return ERROR_FONT_INVALID_STREAM;
     }

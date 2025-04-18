@@ -8,6 +8,7 @@
 
 #include "SkFontDescriptor.h"
 #include "SkFontHost_FreeType_common.h"
+#include "SkFontScanner_FreeType_priv.h"
 #include "SkTArray.h"
 
 /*! Constructor
@@ -73,7 +74,7 @@ std::unique_ptr<SkFontData> SkTypeface_OHOS::onMakeFontData() const
         return nullptr;
     }
     return std::make_unique<SkFontData>(fontInfo->stream->duplicate(), fontInfo->index,
-               fontInfo->axisSet.axis.data(), fontInfo->axisSet.axis.size());
+               0, fontInfo->axisSet.axis.data(), fontInfo->axisSet.axis.size(), nullptr, 0);
 }
 
 /*! To get the font descriptor of the typeface
@@ -92,9 +93,9 @@ void SkTypeface_OHOS::onGetFontDescriptor(SkFontDescriptor* descriptor, bool* is
         descriptor->setStyle(this->fontStyle());
         descriptor->setVariationCoordinates(fontInfo->axisSet.axis.size());
         for (int i = 0; i < fontInfo->axisSet.axis.size(); i++) {
-            descriptor->getVariation()[i].axis = fontInfo->axisSet.range[i].fTag;
+            descriptor->getVariation()[i].axis = fontInfo->axisSet.range[i].tag;
             // The axis actual value need to dealt by SkFixedToFloat because the real-time value was
-            // changed in SkTypeface_FreeType::Scanner::computeAxisValues
+            // changed in SkFontScanner_FreeType::computeAxisValues
             descriptor->getVariation()[i].value = SkFixedToFloat(fontInfo->axisSet.axis[i]);
         }
     }
@@ -117,7 +118,7 @@ void SkTypeface_OHOS::onGetFamilyName(SkString* familyName) const
     }
 }
 
-#ifdef OHOS_SUPPORT
+#ifdef ENABLE_TEXT_ENHANCE
 void SkTypeface_OHOS::onGetFontPath(SkString* path) const
 {
     if (path == nullptr) {
@@ -142,16 +143,19 @@ sk_sp<SkTypeface> SkTypeface_OHOS::onMakeClone(const SkFontArguments& args) cons
     FontInfo info(*(fontInfo.get()));
     unsigned int axisCount = args.getVariationDesignPosition().coordinateCount;
     if (axisCount > 0) {
-        SkTypeface_FreeType::Scanner fontScanner;
-        SkTypeface_FreeType::Scanner::AxisDefinitions axisDefs;
+        SkFontScanner_FreeType fontScanner;
+        SkFontScanner_FreeType::AxisDefinitions axisDefs;
         if (!fontScanner.scanFont(stream.get(), ttcIndex, &info.familyName, &info.style,
             &info.isFixedWidth, &axisDefs)) {
             return nullptr;
         }
-        if (axisDefs.count() > 0) {
-            SkFixed axis[axisDefs.count()];
-            fontScanner.computeAxisValues(axisDefs, args.getVariationDesignPosition(),
-                axis, info.familyName);
+        if (axisDefs.size() > 0) {
+            SkFixed axis[axisDefs.size()];
+            fontScanner.computeAxisValues(
+                axisDefs,
+                SkFontArguments::VariationPosition{nullptr, 0},
+                args.getVariationDesignPosition(),
+                axis, info.familyName, nullptr);
             info.setAxisSet(axisCount, axis, axisDefs.data());
             info.style = info.computeFontStyle();
             return sk_make_sp<SkTypeface_OHOS>(specifiedName, info);

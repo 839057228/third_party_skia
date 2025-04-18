@@ -743,13 +743,13 @@ if (use_oh_skia && !is_arkui_x) {
     sources = [
       "src/ports/skia_ohos/FontConfig_ohos.cpp",
       "src/ports/skia_ohos/SkFontMgr_ohos.cpp",
-      "src/ports/skia_ohos/SkFontMgr_ohos_factory.cpp",
       "src/ports/skia_ohos/SkFontStyleSet_ohos.cpp",
       "src/ports/skia_ohos/SkTypeface_ohos.cpp",
     ]
 
     include_dirs = [
       "${skia_root_dir}/include/private",
+      "${skia_root_dir}/include/private/base",
       "${skia_root_dir}/include/core",
       "${skia_root_dir}/src/core",
       "${skia_root_dir}/src/ports",
@@ -1665,6 +1665,12 @@ optional("typeface_freetype") {
 
   public_defines = [ "SK_TYPEFACE_FACTORY_FREETYPE" ]
   deps = [ "${skia_third_party_dir}/freetype2" ]
+  if (defined(external_deps)) {
+    external_deps += [ "bounds_checking_function:libsec_shared" ]
+  } else {
+    external_deps = [ "bounds_checking_function:libsec_shared" ]
+  }
+
   sources = skia_ports_freetype_sources
   sources_for_tests = [ "tests/FontScanner_FreeTypeTest.cpp" ]
 }

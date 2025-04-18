@@ -8,6 +8,7 @@
 #ifndef SKFONTSCANNER_FREE_TYPE_PRIV_H_
 #define SKFONTSCANNER_FREE_TYPE_PRIV_H_
 
+#include "include/core/SkFontMgr.h"
 #include "include/core/SkFontScanner.h"
 #include "include/core/SkTypeface.h"
 #include "include/core/SkTypes.h"
@@ -31,6 +32,19 @@ public:
     sk_sp<SkTypeface> MakeFromStream(std::unique_ptr<SkStreamAsset> stream,
                                      const SkFontArguments& args) const override;
     SkTypeface::FactoryId getFactoryId() const override;
+    bool scanFont(SkStreamAsset* stream, int ttcIndex,
+                  SkString* name, SkFontStyle* style, bool* isFixedPitch,
+                  AxisDefinitions* axes) const;
+    struct FontInfo {
+        int index;
+        SkString& familyName;
+        SkFontStyle& style;
+        bool& isFixedWidth;
+    };
+    bool scanFont(SkStreamAsset* stream, FontInfo& info, std::array<uint32_t, 4>& range) const;
+#ifdef ENABLE_TEXT_ENHANCE
+    bool GetTypefaceFullname(SkStreamAsset* stream, int ttcIndex, SkByteArray& fullname) const;
+#endif
     static void computeAxisValues(
             const AxisDefinitions& axisDefinitions,
             const SkFontArguments::VariationPosition currentPosition,
