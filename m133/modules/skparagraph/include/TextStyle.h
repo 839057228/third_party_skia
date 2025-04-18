@@ -226,8 +226,13 @@ public:
     void setDecorationThicknessMultiplier(SkScalar m) { fDecoration.fThicknessMultiplier = m; }
 
     // Weight/Width/Slant
+#ifndef ENABLE_DRAWING_ADAPTER
     SkFontStyle getFontStyle() const { return fFontStyle; }
     void setFontStyle(SkFontStyle fontStyle) { fFontStyle = fontStyle; }
+#else
+    RSFontStyle getFontStyle() const { return fFontStyle; }
+    void setFontStyle(RSFontStyle fontStyle) { fFontStyle = fontStyle; }
+#endif
 
     // Shadows
     size_t getShadowNumber() const { return fTextShadows.size(); }
@@ -289,6 +294,10 @@ public:
     bool isPlaceholder() const { return fIsPlaceholder; }
     void setPlaceholder() { fIsPlaceholder = true; }
 
+#ifdef ENABLE_TEXT_ENHANCE
+    size_t getTextStyleUid() const { return fTextStyleUid; }
+    void setTextStyleUid(size_t textStyleUid) { fTextStyleUid = textStyleUid; }
+#endif
 private:
     static const std::vector<SkString>* kDefaultFontFamilies;
 
@@ -314,6 +323,9 @@ private:
     // false: scale ascent/descent with fHeight.
     bool fHalfLeading = false;
     SkString fLocale = {};
+#ifdef ENABLE_TEXT_ENHANCE
+    size_t fTextStyleUid = { 0 };
+#endif
     SkScalar fLetterSpacing = 0.0;
     SkScalar fWordSpacing = 0.0;
 

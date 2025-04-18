@@ -570,6 +570,12 @@ bool ParagraphImpl::shapeTextIntoEndlessLine() {
     return result;
 }
 
+#ifdef ENABLE_TEXT_ENHANCE
+void ParagraphImpl::setIndents(const std::vector<SkScalar>& indents)
+{
+    fIndents = indents;
+}
+#endif
 void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
 
     if (!fHasLineBreaks &&

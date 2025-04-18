@@ -313,6 +313,10 @@ public:
      */
     virtual std::vector<FontInfo> getFonts() const = 0;
 
+#ifdef ENABLE_TEXT_ENHANCE
+    virtual void setIndents(const std::vector<SkScalar>& indents) = 0;
+    virtual size_t GetMaxLines() const = 0;
+#endif
 protected:
     sk_sp<FontCollection> fFontCollection;
     ParagraphStyle fParagraphStyle;
@@ -320,6 +324,13 @@ protected:
     // Things for Flutter
     SkScalar fAlphabeticBaseline;
     SkScalar fIdeographicBaseline;
+#ifdef ENABLE_TEXT_ENHANCE
+    SkScalar fGlyphsBoundsTop;
+    SkScalar fGlyphsBoundsBottom;
+    SkScalar fGlyphsBoundsLeft;
+    SkScalar fGlyphsBoundsRight;
+	SkScalar fLongestLineWithIndent;
+#endif
     SkScalar fHeight;
     SkScalar fWidth;
     SkScalar fMaxIntrinsicWidth;

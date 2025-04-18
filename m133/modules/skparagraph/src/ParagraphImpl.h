@@ -214,6 +214,9 @@ public:
     void updateBackgroundPaint(size_t from, size_t to, SkPaint paint) override;
 
     void visit(const Visitor&) override;
+#ifdef ENABLE_TEXT_ENHANCE
+    void setIndents(const std::vector<SkScalar>& indents) override;
+#endif
     void extendedVisit(const ExtendedVisitor&) override;
     int getPath(int lineNumber, SkPath* dest) override;
     bool containsColorFontOrBitmap(SkTextBlob* textBlob) override;
@@ -251,6 +254,9 @@ public:
 
     sk_sp<SkUnicode> getUnicode() { return fUnicode; }
 
+#ifdef ENABLE_TEXT_ENHANCE
+    size_t GetMaxLines() const override { return fParagraphStyle.getMaxLines(); }
+#endif
 private:
     friend class ParagraphBuilder;
     friend class ParagraphCacheKey;

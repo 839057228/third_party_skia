@@ -87,6 +87,11 @@ struct ParagraphStyle {
                this->fReplaceTabCharacters == rhs.fReplaceTabCharacters;
     }
 
+#ifdef ENABLE_TEXT_ENHANCE
+    StrutStyle& exportStrutStyle() { return fStrutStyle; }
+    TextStyle& exportTextStyle() { return fDefaultTextStyle; }
+#endif
+
     const StrutStyle& getStrutStyle() const { return fStrutStyle; }
     void setStrutStyle(StrutStyle strutStyle) { fStrutStyle = std::move(strutStyle); }
 
