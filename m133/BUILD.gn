@@ -1009,6 +1009,7 @@ optional("gpu_shared") {
       sources += skia_vma_sources
       public_deps += [ "src/gpu/vk/vulkanmemoryallocator" ]
     }
+    public_deps += [ "${skia_third_party_dir}/vulkan-headers:vulkan_headers" ]
   }
 
   if (skia_use_metal) {
