@@ -710,8 +710,6 @@ GrOp::Owner Make(GrRecordingContext* context,
                  const SkRRect& rrect,
                  SkScalar blurWidth,
                  SkScalar insetWidth) {
-    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
-        SKIA_SHADOWRRECTOP_MAKE);
     // Shadow rrect ops only handle simple circular rrects.
     SkASSERT(viewMatrix.isSimilarity() && SkRRectPriv::EqualRadii(rrect));
 
