@@ -136,6 +136,7 @@ struct ParagraphStyle {
                this->fTextTab == rhs.fTextTab &&
                this->fParagraphSpacing == rhs.fParagraphSpacing &&
                this->fIsEndAddParagraphSpacing == rhs.fIsEndAddParagraphSpacing &&
+               this->fEnableAutoSpace == rhs.fEnableAutoSpace &&
 #endif
                nearlyEqual(this->fTextSplitRatio, rhs.fTextSplitRatio);
     }
@@ -202,6 +203,11 @@ struct ParagraphStyle {
     void setIsEndAddParagraphSpacing(bool isEndAddParagraphSpacing)
     {
         fIsEndAddParagraphSpacing = isEndAddParagraphSpacing;
+    }
+    bool getEnableAutoSpace() const { return fEnableAutoSpace; }
+    void setEnableAutoSpace(bool enableAutoSpace)
+    {
+        fEnableAutoSpace = enableAutoSpace;
     }
 #endif
 private:
