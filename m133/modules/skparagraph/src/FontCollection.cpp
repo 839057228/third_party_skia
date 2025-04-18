@@ -39,37 +39,68 @@ FontCollection::FontCollection()
 
 size_t FontCollection::getFontManagersCount() const { return this->getFontManagerOrder().size(); }
 
+#ifndef ENABLE_DRAWING_ADAPTER
 void FontCollection::setAssetFontManager(sk_sp<SkFontMgr> font_manager) {
+#else
+void FontCollection::setAssetFontManager(std::shared_ptr<RSFontMgr> font_manager) {
+#endif
     fAssetFontManager = std::move(font_manager);
 }
 
+#ifndef ENABLE_DRAWING_ADAPTER
 void FontCollection::setDynamicFontManager(sk_sp<SkFontMgr> font_manager) {
+#else
+void FontCollection::setDynamicFontManager(std::shared_ptr<RSFontMgr> font_manager) {
+#endif
     fDynamicFontManager = std::move(font_manager);
 }
 
+#ifndef ENABLE_DRAWING_ADAPTER
 void FontCollection::setTestFontManager(sk_sp<SkFontMgr> font_manager) {
+#else
+void FontCollection::setTestFontManager(std::shared_ptr<RSFontMgr> font_manager) {
+#endif
     fTestFontManager = std::move(font_manager);
 }
 
+#ifndef ENABLE_DRAWING_ADAPTER
 void FontCollection::setDefaultFontManager(sk_sp<SkFontMgr> fontManager,
                                            const char defaultFamilyName[]) {
+#else
+void FontCollection::setDefaultFontManager(std::shared_ptr<RSFontMgr> fontManager,
+                                           const char defaultFamilyName[]) {
+#endif
     fDefaultFontManager = std::move(fontManager);
     fDefaultFamilyNames.emplace_back(defaultFamilyName);
 }
 
+#ifndef ENABLE_DRAWING_ADAPTER
 void FontCollection::setDefaultFontManager(sk_sp<SkFontMgr> fontManager,
                                            const std::vector<SkString>& defaultFamilyNames) {
+#else
+void FontCollection::setDefaultFontManager(std::shared_ptr<RSFontMgr> fontManager,
+                                           const std::vector<SkString>& defaultFamilyNames) {
+#endif
     fDefaultFontManager = std::move(fontManager);
     fDefaultFamilyNames = defaultFamilyNames;
 }
 
+#ifndef ENABLE_DRAWING_ADAPTER
 void FontCollection::setDefaultFontManager(sk_sp<SkFontMgr> fontManager) {
+#else
+void FontCollection::setDefaultFontManager(std::shared_ptr<RSFontMgr> fontManager) {
+#endif
     fDefaultFontManager = std::move(fontManager);
 }
 
 // Return the available font managers in the order they should be queried.
+#ifndef ENABLE_DRAWING_ADAPTER
 std::vector<sk_sp<SkFontMgr>> FontCollection::getFontManagerOrder() const {
     std::vector<sk_sp<SkFontMgr>> order;
+#else
+std::vector<std::shared_ptr<RSFontMgr>> FontCollection::getFontManagerOrder() const {
+    std::vector<std::shared_ptr<RSFontMgr>> order;
+#endif
     if (fDynamicFontManager) {
         order.push_back(fDynamicFontManager);
     }

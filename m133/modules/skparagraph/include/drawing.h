@@ -59,6 +59,6 @@ using RSTextBlobBuilder = RSDrawing::TextBlobBuilder;
 using RSTypeface = RSDrawing::Typeface;
 using RSFontArguments = RSDrawing::FontArguments;
 
-#endif
+#endif // ENABLE_DRAWING_ADAPTER
 
 #endif  // DRAWING_DEFINED
