@@ -16,7 +16,15 @@ void TypefaceFontProvider::onGetFamilyName(int index, SkString* familyName) cons
     familyName->set(fFamilyNames[index]);
 }
 
-#ifndef ENABLE_TEXT_ENHANCE
+#ifdef ENABLE_TEXT_ENHANCE
+SkFontStyleSet* TypefaceFontProvider::onMatchFamily(const char familyName[]) const {
+    auto found = fRegisteredFamilies.find(SkString(familyName));
+    if (found) {
+      return SkRef((*found).get());
+    }
+    return nullptr;
+}
+#else
 sk_sp<SkFontStyleSet> TypefaceFontProvider::onMatchFamily(const char familyName[]) const {
     auto found = fRegisteredFamilies.find(SkString(familyName));
     return found ? *found : nullptr;
@@ -59,13 +67,27 @@ size_t TypefaceFontProvider::registerTypeface(sk_sp<SkTypeface> typeface, const 
     }
 
     auto found = fRegisteredFamilies.find(familyName);
+#ifdef ENABLE_TEXT_ENHANCE
+    if (typeface != nullptr) {
+#endif
     if (found == nullptr) {
         found = fRegisteredFamilies.set(familyName, sk_make_sp<TypefaceFontStyleSet>(familyName));
         fFamilyNames.emplace_back(familyName);
     }
 
     (*found)->appendTypeface(std::move(typeface));
-
+#ifdef ENABLE_TEXT_ENHANCE
+    } else if (found != nullptr) {
+        (*found)->clearTypefaces();
+        fRegisteredFamilies.remove(familyName);
+        for (size_t i = 0; i < fFamilyNames.size(); i++) {
+            if (fFamilyNames[i] == familyName) {
+                fFamilyNames.removeShuffle(i);
+                break;
+			}
+		}
+	}
+#endif
     return 1;
 }
 
@@ -120,6 +142,12 @@ void TypefaceFontStyleSet::appendTypeface(sk_sp<SkTypeface> typeface) {
         fStyles.emplace_back(std::move(typeface));
     }
 }
+
+#ifdef ENABLE_TEXT_ENHANCE
+void TypefaceFontStyleSet::clearTypefaces() {
+    fStyles.reset();
+}
+#endif
 
 }  // namespace textlayout
 }  // namespace skia
