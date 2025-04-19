@@ -1659,6 +1659,6 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
         parent->lines().back().setDescentStyle(LineMetricStyle::Typographic);
     }
 }
-
+#endif
 }  // namespace textlayout
 }  // namespace skia

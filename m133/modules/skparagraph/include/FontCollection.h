@@ -163,7 +163,7 @@ private:
 #endif
     std::vector<SkString> fDefaultFamilyNames;
     ParagraphCache fParagraphCache;
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     std::mutex fMutex;
     mutable std::shared_mutex mutex_;
 #endif
