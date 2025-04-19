@@ -668,7 +668,6 @@ public:
                 results->at(before) |= SkUnicode::kCombine;
             }
 #endif
-            }
         }
 
         return true;

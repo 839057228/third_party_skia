@@ -92,8 +92,8 @@ class SKUNICODE_API SkUnicode : public SkRefCnt {
             kSentenceBreak = 0x800,
 #ifdef ENABLE_TEXT_ENHANCE
             kCombine = 0x1000,
-            kPunctuation = 0x1200,
-            kEllipsis = 0x1400,
+            kPunctuation = 0x2000,
+            kEllipsis = 0x4000,
 #endif
         };
         enum class TextDirection {
@@ -165,7 +165,7 @@ class SKUNICODE_API SkUnicode : public SkRefCnt {
 #ifdef ENABLE_TEXT_ENHANCE
         static bool isPunctuation(SkUnichar utf8);
         static bool isEllipsis(SkUnichar utf8);
-#endi
+#endif
 
         static bool extractBidi(const char utf8[],
                                 int utf8Units,
