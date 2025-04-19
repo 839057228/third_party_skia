@@ -596,10 +596,20 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
         this->fLines.reset();
 #ifdef OHOS_SUPPORT
         // fast path
+        auto singleRunWidth = fRuns[0].fAdvance.fX;
+        bool enableAutoSpace = paragraphStyle().getEnableAutoSpace() || TextParameter::GetAutoSpacingEnable();
+        if(fRuns.size() == 1 && enableAutoSpace) {
+            SkScalar totalFakeSpaceing = 0.0f;
+            ClusterIndex endOfClusters = fClusters.size();
+            for (size_t clusterIndex = 1; clusterIndex < endOfClusters; ++ clusterIndex) {
+                totalFakeSpaceing += (fClusters[clusterIndex].needAutoSpacing()) ? fClusters[clusterIndex - 1].getFontSize() / AUTO_SPACING_WIDTH_RATIO : 0;
+                singleRunWidth += totalFakeSpaceing;
+            }
+        }
         if (!fHasLineBreaks &&
             !fHasWhitespacesInside &&
             fPlaceholders.size() == 1 &&
-            (fRuns.size() == 1 && fRuns[0].fAdvance.fX <= floorWidth - this->detectIndents(0))) {
+            (fRuns.size() == 1 && singleRunWidth <= floorWidth - this->detectIndents(0))) {
             positionShapedTextIntoLine(floorWidth);
         } else if (!paragraphCache->GetStoredLayout(*this)) {
             breakShapedTextIntoLines(floorWidth);
@@ -1265,8 +1275,8 @@ void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
                                && (this->fUnicodeText[clusters.end - 1] == 0xad))) { // 0xad represents a soft hyphen
                     line.setBreakWithHyphen(true);
                 }
-                auto spacing = line.autoSpacing();
-                auto longestLine = std::max(line.width(), line.widthWithEllipsisSpaces()) + spacing;
+                line.autoSpacing();
+                auto longestLine = std::max(line.width(), line.widthWithEllipsisSpaces());
                 fLongestLine = std::max(fLongestLine, longestLine);
                 fLongestLineWithIndent = std::max(fLongestLineWithIndent, longestLine + indent);
             });
