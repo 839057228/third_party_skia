@@ -141,7 +141,10 @@ public:
     void setDescentStyle(LineMetricStyle style) { fDescentStyle = style; }
 
     bool endsWithHardLineBreak() const;
-
+#ifdef ENABLE_TEXT_ENHANCE
+    size_t getGlyphCount() const;
+    std::vector<std::unique_ptr<RunBase>> getGlyphRuns() const;
+#endif
 private:
     std::unique_ptr<Run> shapeEllipsis(const SkString& ellipsis, const Cluster* cluster);
     void justify(SkScalar maxWidth);

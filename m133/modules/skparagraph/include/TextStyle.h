@@ -311,7 +311,11 @@ private:
             // Thickness is applied as a multiplier to the default thickness of the font.
             1.0f};
 
+#ifndef ENABLE_DRAWING_ADAPTER
     SkFontStyle fFontStyle;
+#else
+    RSFontStyle fFontStyle;
+#endif
 
     std::vector<SkString> fFontFamilies = *kDefaultFontFamilies;
 
