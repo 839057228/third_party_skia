@@ -12,6 +12,11 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
+#ifdef ENABLE_TEXT_ENHANCE
+#include "include/core/SkFontMgr.h"
+#include "include/core/SkStream.h"
+#include "include/core/SkString.h"
+#endif
 
 namespace skia {
 namespace textlayout {
@@ -37,9 +42,16 @@ public:
     SkString getFamilyName() const { return fFamilyName; }
     SkString getAlias() const { return fAlias; }
     void appendTypeface(sk_sp<SkTypeface> typeface);
+#ifdef ENABLE_TEXT_ENHANCE
+    void clearTypefaces();
+#endif
 
 private:
+#ifdef ENABLE_TEXT_ENHANCE
+    SkTArray<sk_sp<SkTypeface>> fStyles;
+#else
     skia_private::TArray<sk_sp<SkTypeface>> fStyles;
+#endif
     SkString fFamilyName;
     SkString fAlias;
 };
@@ -108,8 +120,13 @@ public:
 #endif
 
 private:
+#ifdef ENABLE_TEXT_ENHANCE
+    SkTHashMap<SkString, sk_sp<TypefaceFontStyleSet>> fRegisteredFamilies;
+    SkTArray<SkString> fFamilyNames;
+#else
     skia_private::THashMap<SkString, sk_sp<TypefaceFontStyleSet>> fRegisteredFamilies;
     skia_private::TArray<SkString> fFamilyNames;
+#endif
 };
 
 }  // namespace textlayout
