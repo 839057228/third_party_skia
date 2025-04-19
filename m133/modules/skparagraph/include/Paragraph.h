@@ -8,10 +8,13 @@
 #include "modules/skparagraph/include/ParagraphStyle.h"
 #ifdef ENABLE_TEXT_ENHANCE
 #include "modules/skparagraph/include/TextLineBase.h"
-#include "drawing.h"
 #endif
 #include "modules/skparagraph/include/TextStyle.h"
 #include <unordered_set>
+
+#ifdef ENABLE_DRAWING_ADAPTER
+#include "drawing.h"
+#endif
 
 class SkCanvas;
 
@@ -88,7 +91,9 @@ public:
     virtual void paint(SkCanvas* canvas, SkScalar x, SkScalar y) = 0;
 
     virtual void paint(ParagraphPainter* painter, SkScalar x, SkScalar y) = 0;
-
+#ifdef USE_SKIA_TXT
+    virtual void paint(ParagraphPainter* painter, RSPath* path, SkScalar hOffset, SkScalar vOffset) = 0;
+#endif
     // Returns a vector of bounding boxes that enclose all text between
     // start and end glyph indexes, including start and excluding end
     virtual std::vector<TextBox> getRectsForRange(unsigned start,
@@ -110,6 +115,10 @@ public:
 
     virtual size_t lineNumber() = 0;
 
+#ifdef ENABLE_TEXT_ENHANCE
+    virtual TextRange getEllipsisTextRange() = 0;
+#endif // ENABLE_TEXT_ENHANCE
+
     virtual void markDirty() = 0;
 
     // This function will return the number of unresolved glyphs or
@@ -123,6 +132,9 @@ public:
     virtual void updateFontSize(size_t from, size_t to, SkScalar fontSize) = 0;
     virtual void updateForegroundPaint(size_t from, size_t to, SkPaint paint) = 0;
     virtual void updateBackgroundPaint(size_t from, size_t to, SkPaint paint) = 0;
+#ifdef ENABLE_TEXT_ENHANCE
+    virtual std::vector<ParagraphPainter::PaintID> updateColor(size_t from, size_t to, SkColor color) = 0;
+#endif // ENABLE_TEXT_ENHANCE
 
     enum VisitorFlags {
         kWhiteSpace_VisitorFlag = 1 << 0,
@@ -284,6 +296,7 @@ public:
      */
     virtual bool getClosestUTF16GlyphInfoAt(SkScalar dx, SkScalar dy, GlyphInfo* glyphInfo) = 0;
 
+#ifndef ENABLE_DRAWING_ADAPTER
     struct FontInfo {
         FontInfo(const SkFont& font, const TextRange textRange)
                 : fFont(font), fTextRange(textRange) {}
@@ -292,13 +305,35 @@ public:
         SkFont fFont;
         TextRange fTextRange;
     };
+#else
+    struct FontInfo {
+        FontInfo(const RSFont font, const TextRange textRange)
+            : fFont(font), fTextRange(textRange) { }
+        virtual ~FontInfo() = default;
+        FontInfo(const FontInfo& ) = default;
+        RSFont fFont;
+        TextRange fTextRange;
+    };
+#endif
+
+#ifdef ENABLE_TEXT_ENHANCE
+    struct TextCutRecord {
+        size_t charbegin;
+        size_t charOver;
+        SkScalar phraseWidth;
+    };
+#endif // ENABLE_TEXT_ENHANCE
 
     /** Returns the font that is used to shape the text at the position
      *
      * @param codeUnitIndex   text index
      * @return                font info or an empty font info if the text is not found
      */
+#ifndef ENABLE_DRAWING_ADAPTER
     virtual SkFont getFontAt(TextIndex codeUnitIndex) const = 0;
+#else
+    virtual RSFont getFontAt(TextIndex codeUnitIndex) const = 0;
+#endif
 
     /** Returns the font used to shape the text at the given UTF-16 offset.
      *
@@ -315,8 +350,34 @@ public:
 
 #ifdef ENABLE_TEXT_ENHANCE
     virtual void setIndents(const std::vector<SkScalar>& indents) = 0;
+    virtual SkScalar detectIndents(size_t index) = 0;
+
+    virtual SkScalar getTextSplitRatio() const = 0;
+    virtual std::vector<std::unique_ptr<TextLineBase>> GetTextLines() = 0;
+    virtual std::unique_ptr<Paragraph> CloneSelf() = 0;
+    virtual size_t getUnicodeIndex(TextIndex index) const = 0;
+    virtual const std::vector<SkUnichar>& unicodeText() const = 0;
+    virtual std::unique_ptr<Paragraph> createCroppedCopy(
+            size_t startIndex, size_t count = std::numeric_limits<size_t>::max()) = 0;
+    virtual void initUnicodeText() = 0;
     virtual size_t GetMaxLines() const = 0;
+    virtual SkIRect generatePaintRegion(SkScalar x, SkScalar y) = 0;
 #endif
+
+#ifndef ENABLE_DRAWING_ADAPTER
+    virtual SkFontMetrics measureText() = 0;
+#else
+    virtual RSFontMetrics measureText() = 0;
+#endif
+
+#ifndef ENABLE_DRAWING_ADAPTER
+    virtual bool GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
+        std::vector<SkFontMetrics>& fontMetrics) = 0;
+#else
+    virtual bool GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
+        std::vector<RSFontMetrics>& fontMetrics) = 0;
+#endif
+
 protected:
     sk_sp<FontCollection> fFontCollection;
     ParagraphStyle fParagraphStyle;
@@ -329,7 +390,7 @@ protected:
     SkScalar fGlyphsBoundsBottom;
     SkScalar fGlyphsBoundsLeft;
     SkScalar fGlyphsBoundsRight;
-	SkScalar fLongestLineWithIndent;
+    SkScalar fLongestLineWithIndent;
 #endif
     SkScalar fHeight;
     SkScalar fWidth;
