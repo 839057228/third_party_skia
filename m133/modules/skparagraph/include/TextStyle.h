@@ -150,6 +150,34 @@ struct PlaceholderStyle {
     SkScalar fBaselineOffset = 0;
 };
 
+#ifdef ENABLE_TEXT_ENHANCE
+struct RectStyle {
+    SkColor color = 0;
+    SkScalar leftTopRadius = 0.0f;
+    SkScalar rightTopRadius = 0.0f;
+    SkScalar rightBottomRadius = 0.0f;
+    SkScalar leftBottomRadius = 0.0f;
+
+    bool operator ==(const RectStyle& rhs) const
+    {
+        return color == rhs.color &&
+            leftTopRadius == rhs.leftTopRadius &&
+            rightTopRadius == rhs.rightTopRadius &&
+            rightBottomRadius == rhs.rightBottomRadius &&
+            leftBottomRadius == rhs.leftBottomRadius;
+    }
+
+    bool operator !=(const RectStyle& rhs) const
+    {
+        return !(color == rhs.color &&
+            leftTopRadius == rhs.leftTopRadius &&
+            rightTopRadius == rhs.rightTopRadius &&
+            rightBottomRadius == rhs.rightBottomRadius &&
+            leftBottomRadius == rhs.leftBottomRadius);
+    }
+};
+#endif
+
 class TextStyle {
 public:
     TextStyle() = default;
@@ -257,9 +285,14 @@ public:
     void setFontSize(SkScalar size) { fFontSize = size; }
 
     const std::vector<SkString>& getFontFamilies() const { return fFontFamilies; }
+
+#ifdef ENABLE_TEXT_ENHANCE
+    void setFontFamilies(std::vector<SkString> families);
+#else
     void setFontFamilies(std::vector<SkString> families) {
         fFontFamilies = std::move(families);
     }
+#endif
 
     SkScalar getBaselineShift() const { return fBaselineShift; }
     void setBaselineShift(SkScalar baselineShift) { fBaselineShift = baselineShift; }
@@ -279,9 +312,15 @@ public:
     void setWordSpacing(SkScalar wordSpacing) { fWordSpacing = wordSpacing; }
     SkScalar getWordSpacing() const { return fWordSpacing; }
 
+#ifndef ENABLE_DRAWING_ADAPTER
     SkTypeface* getTypeface() const { return fTypeface.get(); }
     sk_sp<SkTypeface> refTypeface() const { return fTypeface; }
     void setTypeface(sk_sp<SkTypeface> typeface) { fTypeface = std::move(typeface); }
+#else
+    RSTypeface* getTypeface() const { return fTypeface.get(); }
+    std::shared_ptr<RSTypeface> refTypeface() const { return fTypeface; }
+    void setTypeface(std::shared_ptr<RSTypeface> typeface) { fTypeface = std::move(typeface); }
+#endif
 
     SkString getLocale() const { return fLocale; }
     void setLocale(const SkString& locale) { fLocale = locale; }
@@ -289,14 +328,24 @@ public:
     TextBaseline getTextBaseline() const { return fTextBaseline; }
     void setTextBaseline(TextBaseline baseline) { fTextBaseline = baseline; }
 
+#ifndef ENABLE_DRAWING_ADAPTER
     void getFontMetrics(SkFontMetrics* metrics) const;
+#else
+    void getFontMetrics(RSFontMetrics* metrics) const;
+#endif
 
     bool isPlaceholder() const { return fIsPlaceholder; }
     void setPlaceholder() { fIsPlaceholder = true; }
 
 #ifdef ENABLE_TEXT_ENHANCE
+    int getStyleId() const { return fStyleId; }
+    void setStyleId(int styleId) { fStyleId = static_cast<SkColor>(styleId); }
     size_t getTextStyleUid() const { return fTextStyleUid; }
     void setTextStyleUid(size_t textStyleUid) { fTextStyleUid = textStyleUid; }
+    RectStyle getBackgroundRect() const { return fBackgroundRect; }
+    void setBackgroundRect(RectStyle rect) { fBackgroundRect = rect; }
+    bool isCustomSymbol() const {return fIsCustomSymbol;}
+    void setCustomSymbol(bool state) {fIsCustomSymbol = state;}
 #endif
 private:
     static const std::vector<SkString>* kDefaultFontFamilies;
@@ -304,7 +353,11 @@ private:
     Decoration fDecoration = {
             TextDecoration::kNoDecoration,
             // TODO: switch back to kGaps when (if) switching flutter to skparagraph
+#ifndef ENABLE_DRAWING_ADAPTER
             TextDecorationMode::kThrough,
+#else
+            TextDecorationMode::kGaps,
+#endif
             // It does not make sense to draw a transparent object, so we use this as a default
             // value to indicate no decoration color was set.
             SK_ColorTRANSPARENT, TextDecorationStyle::kSolid,
@@ -328,6 +381,8 @@ private:
     bool fHalfLeading = false;
     SkString fLocale = {};
 #ifdef ENABLE_TEXT_ENHANCE
+    RectStyle fBackgroundRect = {0, 0.0f, 0.0f, 0.0f, 0.0f};
+    SkColor fStyleId = 0;
     size_t fTextStyleUid = { 0 };
 #endif
     SkScalar fLetterSpacing = 0.0;
@@ -343,7 +398,14 @@ private:
 
     std::vector<TextShadow> fTextShadows;
 
+#ifdef ENABLE_TEXT_ENHANCE
+    bool fIsCustomSymbol{false};
+#endif
+#ifndef ENABLE_DRAWING_ADAPTER
     sk_sp<SkTypeface> fTypeface;
+#else
+    std::shared_ptr<RSTypeface> fTypeface;
+#endif
     bool fIsPlaceholder = false;
 
     std::vector<FontFeature> fFontFeatures;
