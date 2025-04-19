@@ -63,7 +63,7 @@ enum class TextDirection {
     kLtr,
 };
 
-#ifdef ENABLE_TEXT_ENHANCE
+#ifdef ENABLE_DRAWING_ADAPTER
 enum class EllipsisModal {
     HEAD = 0,
     MIDDLE = 1,
