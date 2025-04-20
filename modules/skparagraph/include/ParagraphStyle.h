@@ -136,6 +136,7 @@ struct ParagraphStyle {
                this->fTextTab == rhs.fTextTab &&
                this->fParagraphSpacing == rhs.fParagraphSpacing &&
                this->fIsEndAddParagraphSpacing == rhs.fIsEndAddParagraphSpacing &&
+               this->fIsTrimLineEndSpace == rhs.fIsTrimLineEndSpace &&
 #endif
                nearlyEqual(this->fTextSplitRatio, rhs.fTextSplitRatio);
     }
@@ -203,6 +204,11 @@ struct ParagraphStyle {
     {
         fIsEndAddParagraphSpacing = isEndAddParagraphSpacing;
     }
+    bool getIsTrimLineEndSpace() const { return fIsTrimLineEndSpace; }
+    void setIsTrimLineEndSpace(bool isTrimLineEndSpace)
+    {
+        fIsTrimLineEndSpace = isTrimLineEndSpace;
+    }
 #endif
 private:
     StrutStyle fStrutStyle;
@@ -223,6 +229,7 @@ private:
     TextTabs fTextTab;
     SkScalar fParagraphSpacing { 0.0f };
     bool fIsEndAddParagraphSpacing { false };
+    bool fIsTrimLineEndSpace{false};
 #endif
 };
 }  // namespace textlayout

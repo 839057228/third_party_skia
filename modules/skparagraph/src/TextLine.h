@@ -57,6 +57,10 @@ public:
       SkRect clip;
       SkScalar fExcludedTrailingSpaces;
       bool clippingNeeded;
+#ifdef OHOS_SUPPORT
+      bool isTrimLineEndSpace{false};
+      SkScalar fLineEndSpaceWidth{0.0f};
+#endif
     };
 
     struct PathParameters {
