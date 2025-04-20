@@ -289,9 +289,9 @@ private:
     skia_private::STArray<64, SkPoint, true> fJustificationShifts; // For justification
                                                                    // (current and prev shifts)
 #ifdef ENABLE_TEXT_ENHANCE
-    skia_private::<PARAM_64, SkPoint, true> fAutoSpacings; // For auto spacing
+    skia_private::STArray<PARAM_64, SkPoint, true> fAutoSpacings; // For auto spacing
                                                                    // (current and prev spacings)
-    skia_private::<PARAM_64, SkScalar, true> fHalfLetterspacings; // For letterspacing
+    skia_private::STArray<PARAM_64, SkScalar, true> fHalfLetterspacings; // For letterspacing
 #endif
 #ifndef ENABLE_DRAWING_ADAPTER
     SkFontMetrics fFontMetrics;
