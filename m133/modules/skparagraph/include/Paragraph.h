@@ -3,6 +3,9 @@
 #define Paragraph_DEFINED
 
 #include "include/core/SkPath.h"
+#ifdef ENABLE_TEXT_ENHANCE
+#include "include/private/base/SkTArray.h"
+#endif
 #include "modules/skparagraph/include/FontCollection.h"
 #include "modules/skparagraph/include/Metrics.h"
 #include "modules/skparagraph/include/ParagraphStyle.h"
@@ -79,7 +82,7 @@ public:
 #ifdef ENABLE_TEXT_ENHANCE
     ParagraphStyle& getParagraphStyle() { return fParagraphStyle; }
 
-    virtual SkTArray<Block, true>& exportTextStyles() = 0;
+    virtual skia_private::TArray<Block, true>& exportTextStyles() = 0;
 
     virtual void setState(InternalState state) = 0;
 
@@ -91,7 +94,7 @@ public:
     virtual void paint(SkCanvas* canvas, SkScalar x, SkScalar y) = 0;
 
     virtual void paint(ParagraphPainter* painter, SkScalar x, SkScalar y) = 0;
-#ifdef USE_SKIA_TXT
+#ifdef ENABLE_DRAWING_ADAPTER
     virtual void paint(ParagraphPainter* painter, RSPath* path, SkScalar hOffset, SkScalar vOffset) = 0;
 #endif
     // Returns a vector of bounding boxes that enclose all text between

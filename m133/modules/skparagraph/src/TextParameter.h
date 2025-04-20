@@ -17,7 +17,6 @@
 #define TEXT_PARAMETER_DEFINED
 
 #ifdef ENABLE_TEXT_ENHANCE
-
 #include "parameters.h"
 
 namespace skia {

@@ -109,7 +109,7 @@ public:
     bool fHasWhitespacesInside;
     TextIndex fTrailingSpaces;
 #ifdef ENABLE_TEXT_ENHANCE
-    SkTArray<TextLine, false> fLines;
+    skia_private::TArray<TextLine, false> fLines;
     SkScalar fHeight;
     SkScalar fWidth;
     SkScalar fMaxIntrinsicWidth;
@@ -448,7 +448,7 @@ bool ParagraphCache::GetStoredLayout(ParagraphImpl& paragraph) {
             paragraph.fRuns[idx].fCorrectDescent = value->fRuns[idx].fCorrectDescent;
         }
     }
-    paragraph.fLines.reset();
+    paragraph.fLines.clear();
     for (auto& line : value->fLines) {
         paragraph.fLines.emplace_back(line.CloneSelf());
         paragraph.fLines.back().setParagraphImpl(&paragraph);

@@ -12,16 +12,11 @@
 #include "modules/skparagraph/include/RunBase.h"
 #ifdef ENABLE_TEXT_ENHANCE
 #include "modules/skparagraph/include/TextLineBase.h"
-
 #include "include/ParagraphStyle.h"
 #endif
 #include "modules/skparagraph/include/TextStyle.h"
 #include "modules/skparagraph/src/Run.h"
-#ifdef USE_M133_SKIA
 #include "src/base/SkBitmaskEnum.h"
-#else
-#include "include/private/SkBitmaskEnum.h"
-#endif
 
 #include <stddef.h>
 #include <functional>
@@ -261,12 +256,9 @@ public:
     std::vector<std::unique_ptr<RunBase>> getGlyphRuns() const;
     bool endsWithOnlyHardBreak() const;
     std::unique_ptr<Run> shapeString(const SkString& string, const Cluster* cluster);
+
 	std::unique_ptr<Run> shapeEllipsis(const SkString& ellipsis, const Cluster* cluster);
-#ifdef USE_M133_SKIA
     skia_private::STArray<1, size_t, true> getLineAllRuns() const { return fRunsInVisualOrder; };
-#else
-    SkSTArray<1, size_t, true> getLineAllRuns() const { return fRunsInVisualOrder; };
-#endif
     TextLine CloneSelf();
     TextRange getTextRangeReplacedByEllipsis() const { return fTextRangeReplacedByEllipsis; }
     void setTextBlobCachePopulated(const bool textBlobCachePopulated) {

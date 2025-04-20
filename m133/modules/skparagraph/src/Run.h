@@ -24,6 +24,7 @@ class SkTextBlobBuilder;
 
 namespace skia {
 namespace textlayout {
+constexpr int PARAM_64 = 64;
 
 class Cluster;
 class InternalLineMetrics;
@@ -157,7 +158,7 @@ public:
         return SkRect::MakeXYWH(fOffset.fX, fOffset.fY, fAdvance.fX, fAdvance.fY);
     }
 #ifdef ENABLE_TEXT_ENHANCE
-    const SkSTArray<PARAM_64, SkPoint, true>& getAutoSpacings() const {
+    const skia_private::STArray<PARAM_64, SkPoint, true>& getAutoSpacings() const {
         return fAutoSpacings;
     }
 #endif
@@ -221,15 +222,11 @@ public:
     void commit() { }
 
     void resetJustificationShifts() {
-#ifdef ENABLE_TEXT_ENHANCE
-        fJustificationShifts.reset();
-#else
         fJustificationShifts.clear();
-#endif
     }
 #ifdef ENABLE_TEXT_ENHANCE
     void resetAutoSpacing() {
-        fAutoSpacings.reset();
+        fAutoSpacings.clear();
     }
 #endif
     bool isResolved() const;

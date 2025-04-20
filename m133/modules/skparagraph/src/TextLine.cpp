@@ -2480,6 +2480,7 @@ void TextLine::getRectsForRange(TextRange textRange0,
                     context.run->placeholderStyle() == nullptr &&
                     nearlyEqual(lastRun->heightMultiplier(),
                                 context.run->heightMultiplier()) &&
+
 #ifndef ENABLE_DRAWING_ADAPTER
                     lastRun->font() == context.run->font())
 #else
