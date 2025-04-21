@@ -171,7 +171,7 @@ bool OneLineShaper::isUnresolvedCombineGlyphRange(std::shared_ptr<Run> run, size
         (fParagraph != nullptr && !fParagraph->codeUnitHasProperty(charStart, SkUnicode::kCombine))) {
         return true;
     }
-    size_t iterGlyphEnd = std::min(run->fGlyphs.size(), glyphEnd);
+    size_t iterGlyphEnd = std::min(run->size(), glyphEnd);
     for (size_t glyph = glyphStart; glyph < iterGlyphEnd; ++glyph) {
         if (run->fGlyphs[glyph] != 0) {
             return false;
@@ -651,10 +651,12 @@ void OneLineShaper::matchResolvedFonts(const TextStyle& textStyle,
                         }
                     }
                 } else {
+#ifndef ENABLE_DRAWING_ADAPTER
                     typeface = fParagraph->fFontCollection->defaultEmojiFallback(
                                                 emojiStart,
                                                 textStyle.getFontStyle(),
                                                 textStyle.getLocale());
+#endif
                 }
 
                 if (typeface == nullptr) {
@@ -755,12 +757,21 @@ bool OneLineShaper::iterateThroughShapingRegions(const ShapeVisitor& shape) {
             continue;
         }
 
+#ifndef ENABLE_DRAWING_ADAPTER
         // Get the placeholder font
         std::vector<sk_sp<SkTypeface>> typefaces = fParagraph->fFontCollection->findTypefaces(
             placeholder.fTextStyle.getFontFamilies(),
             placeholder.fTextStyle.getFontStyle(),
             placeholder.fTextStyle.getFontArguments());
         sk_sp<SkTypeface> typeface = typefaces.empty() ? nullptr : typefaces.front();
+#else
+        std::vector<std::shared_ptr<RSTypeface>> typefaces = fParagraph->fFontCollection->findTypefaces(
+            placeholder.fTextStyle.getFontFamilies(),
+            placeholder.fTextStyle.getFontStyle(),
+            placeholder.fTextStyle.getFontArguments());
+        std::shared_ptr<RSTypeface> typeface = typefaces.empty() ? nullptr : typefaces.front();
+#endif
+
 #ifndef ENABLE_DRAWING_ADAPTER
         SkFont font(typeface, placeholder.fTextStyle.getFontSize());
 #else
@@ -854,7 +865,7 @@ bool OneLineShaper::shape() {
                 font.SetHinting(RSDrawing::FontHinting::NONE);
                 font.SetSubpixel(true);
 #ifdef ENABLE_TEXT_ENHANCE
-				font.setBaselineSnap(false);
+				font.SetBaselineSnap(false);
 #endif // ENABLE_TEXT_ENHANCE
 #endif // ENABLE_DRAWING_ADAPTER
 

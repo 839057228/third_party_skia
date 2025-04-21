@@ -169,6 +169,7 @@ public:
         unsigned        flags;
     };
     using ExtendedVisitor = std::function<void(int lineNumber, const ExtendedVisitorInfo*)>;
+#ifndef ENABLE_DRAWING_ADAPTER
     virtual void extendedVisit(const ExtendedVisitor&) = 0;
 
     /* Returns path for a given line
@@ -178,6 +179,7 @@ public:
      * @return            a number glyphs that could not be converted to path
      */
     virtual int getPath(int lineNumber, SkPath* dest) = 0;
+#endif
 
     /* Returns path for a text blob
      *
@@ -338,12 +340,14 @@ public:
     virtual RSFont getFontAt(TextIndex codeUnitIndex) const = 0;
 #endif
 
+#ifndef ENABLE_DRAWING_ADAPTER
     /** Returns the font used to shape the text at the given UTF-16 offset.
      *
      * @param codeUnitIndex   a UTF-16 offset in the paragraph
      * @return                font info or an empty font info if the text is not found
      */
     virtual SkFont getFontAtUTF16Offset(size_t codeUnitIndex) = 0;
+#endif
 
     /** Returns the information about all the fonts used to shape the paragraph text
      *
@@ -393,13 +397,15 @@ protected:
     SkScalar fGlyphsBoundsBottom;
     SkScalar fGlyphsBoundsLeft;
     SkScalar fGlyphsBoundsRight;
-    SkScalar fLongestLineWithIndent;
 #endif
     SkScalar fHeight;
     SkScalar fWidth;
     SkScalar fMaxIntrinsicWidth;
     SkScalar fMinIntrinsicWidth;
     SkScalar fLongestLine;
+#ifdef ENABLE_TEXT_ENHANCE
+    SkScalar fLongestLineWithIndent;
+#endif
     bool fExceededMaxLines;
 };
 }  // namespace textlayout

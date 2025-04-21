@@ -77,7 +77,7 @@ TextRange textRangeMergeBtoA(const TextRange& a, const TextRange& b) {
 
 std::vector<SkUnichar> ParagraphImpl::convertUtf8ToUnicode(const SkString& utf8)
 {
-    fUnicodeIndexForUTF8Index.reset();
+    fUnicodeIndexForUTF8Index.clear();
     std::vector<SkUnichar> result;
     auto p = utf8.c_str();
     auto end = p + utf8.size();
@@ -141,11 +141,7 @@ ParagraphImpl::ParagraphImpl(const std::u16string& utf16text,
                              TArray<Block, true> blocks,
                              TArray<Placeholder, true> placeholders,
                              sk_sp<FontCollection> fonts,
-#ifdef ENABLE_TEXT_ENHANCE
-                             std::shared_ptr<SkUnicode> unicode);
-#else
                              sk_sp<SkUnicode> unicode)
-#endif
         : ParagraphImpl(SkString(),
                         std::move(style),
                         std::move(blocks),
@@ -523,7 +519,7 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
     }
 #endif
 
-    if ((!SkScalarIsFinite(rawWidth) || fLongestLine <= floorWidth) &&
+    if ((!SkIsFinite(rawWidth) || fLongestLine <= floorWidth) &&
         fState >= kLineBroken &&
          fLines.size() == 1 && fLines.front().ellipsis() == nullptr) {
         // Most common case: one line of text (and one line is never justified, so no cluster shifts)
@@ -1473,7 +1469,7 @@ void ParagraphImpl::resolveStrut() {
         return;
     }
 
-    std::vector<sk_sp<SkTypeface>> typefaces = fFontCollection->findTypefaces(strutStyle.getFontFamilies(), strutStyle.getFontStyle(), std::nullopt);
+    auto typefaces = fFontCollection->findTypefaces(strutStyle.getFontFamilies(), strutStyle.getFontStyle(), std::nullopt);
     if (typefaces.empty()) {
         SkDEBUGF("Could not resolve strut font\n");
         return;
@@ -2397,6 +2393,7 @@ RSFont ParagraphImpl::getFontAt(TextIndex codeUnitIndex) const
 }
 #endif
 
+#ifndef ENABLE_DRAWING_ADAPTER
 SkFont ParagraphImpl::getFontAtUTF16Offset(size_t codeUnitIndex) {
     ensureUTF16Mapping();
     if (codeUnitIndex >= SkToSizeT(fUTF8IndexForUTF16Index.size())) {
@@ -2411,6 +2408,7 @@ SkFont ParagraphImpl::getFontAtUTF16Offset(size_t codeUnitIndex) {
     }
     return SkFont();
 }
+#endif
 
 std::vector<Paragraph::FontInfo> ParagraphImpl::getFonts() const {
     std::vector<FontInfo> results;
@@ -2690,6 +2688,7 @@ std::unique_ptr<Paragraph> ParagraphImpl::CloneSelf()
 
 #endif
 
+#ifndef ENABLE_DRAWING_ADAPTER
 void ParagraphImpl::extendedVisit(const ExtendedVisitor& visitor) {
     int lineNumber = 0;
     for (auto& line : fLines) {
@@ -2803,6 +2802,7 @@ int ParagraphImpl::getPath(int lineNumber, SkPath* dest) {
 
     return notConverted;
 }
+#endif
 
 SkPath Paragraph::GetPath(SkTextBlob* textBlob) {
     SkPath path;

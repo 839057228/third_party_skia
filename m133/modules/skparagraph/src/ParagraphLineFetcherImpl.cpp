@@ -58,7 +58,7 @@ std::unique_ptr<TextLineBase> ParagraphLineFetcherImpl::createLine(size_t startI
     if (fTempParagraph == nullptr) {
         return nullptr;
     }
-    fTempParagraph->layout(SkFloatBits_GetFiniteFloat());
+    fTempParagraph->layout(std::numeric_limits<float>::max());
     auto textLine = fTempParagraph->GetTextLines();
     if (textLine.empty()) {
         return nullptr;

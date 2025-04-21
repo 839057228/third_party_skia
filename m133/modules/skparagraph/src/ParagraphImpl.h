@@ -294,8 +294,10 @@ public:
 #ifdef ENABLE_TEXT_ENHANCE
     void setIndents(const std::vector<SkScalar>& indents) override;
 #endif
+#ifndef ENABLE_DRAWING_ADAPTER
     void extendedVisit(const ExtendedVisitor&) override;
     int getPath(int lineNumber, SkPath* dest) override;
+#endif
     bool containsColorFontOrBitmap(SkTextBlob* textBlob) override;
     bool containsEmoji(SkTextBlob* textBlob) override;
 
@@ -316,7 +318,9 @@ public:
 #else
     RSFont getFontAt(TextIndex codeUnitIndex) const override;
 #endif
+#ifndef ENABLE_DRAWING_ADAPTER
     SkFont getFontAtUTF16Offset(size_t codeUnitIndex) override;
+#endif
     std::vector<FontInfo> getFonts() const override;
 
     InternalLineMetrics getEmptyMetrics() const { return fEmptyMetrics; }

@@ -649,6 +649,7 @@ SkScalar Run::positionX(size_t pos) const {
     return posX(pos) + (fJustificationShifts.empty() ? 0 : fJustificationShifts[pos].fY) +
         (fAutoSpacings.empty() ? 0 : fAutoSpacings[pos].fY);
 #endif
+}
 
 #ifdef ENABLE_TEXT_ENHANCE
 SkScalar Run::posX(size_t index) const {
