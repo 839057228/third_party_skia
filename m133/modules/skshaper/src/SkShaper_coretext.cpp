@@ -28,7 +28,9 @@
 #include <vector>
 #include <utility>
 
+#ifndef ENABLE_TEXT_ENHANCE
 using namespace skia_private;
+#endif
 
 class SkShaper_CoreText : public SkShaper {
 public:

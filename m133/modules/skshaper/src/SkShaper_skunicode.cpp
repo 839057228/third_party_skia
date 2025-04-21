@@ -105,6 +105,10 @@ sk_sp<SkUnicode> get_unicode() {
     return nullptr;
 }
 
+#ifdef ENABLE_DRAWING_ADAPTER
+namespace SkiaRsText {
+#endif
+
 std::unique_ptr<SkShaper::BiDiRunIterator> SkShaper::MakeIcuBiDiRunIterator(const char* utf8,
                                                                             size_t utf8Bytes,
                                                                             uint8_t bidiLevel) {
@@ -150,3 +154,7 @@ std::unique_ptr<SkShaper::BiDiRunIterator> BidiRunIterator(sk_sp<SkUnicode> unic
     return std::make_unique<SkUnicodeBidiRunIterator>(utf8, utf8 + utf8Bytes, std::move(bidi));
 }
 }  // namespace SkShapers::unicode
+
+#ifdef ENABLE_DRAWING_ADAPTER
+} // namespace SkiaRsText
+#endif
