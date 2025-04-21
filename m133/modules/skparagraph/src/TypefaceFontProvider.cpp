@@ -145,7 +145,7 @@ void TypefaceFontStyleSet::appendTypeface(sk_sp<SkTypeface> typeface) {
 
 #ifdef ENABLE_TEXT_ENHANCE
 void TypefaceFontStyleSet::clearTypefaces() {
-    fStyles.reset();
+    fStyles.clear();
 }
 #endif
 

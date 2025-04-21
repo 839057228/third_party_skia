@@ -294,7 +294,7 @@ public:
 #ifdef ENABLE_TEXT_ENHANCE
     std::vector<ParagraphPainter::PaintID> updateColor(size_t from, size_t to, SkColor color) override;
     SkIRect generatePaintRegion(SkScalar x, SkScalar y) override;
-    SkTArray<Block, true>& exportTextStyles() override { return fTextStyles; }
+    skia_private::TArray<Block, true>& exportTextStyles() override { return fTextStyles; }
 #endif
 
     void visit(const Visitor&) override;

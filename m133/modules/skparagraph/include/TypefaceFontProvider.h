@@ -47,11 +47,7 @@ public:
 #endif
 
 private:
-#ifdef ENABLE_TEXT_ENHANCE
-    SkTArray<sk_sp<SkTypeface>> fStyles;
-#else
     skia_private::TArray<sk_sp<SkTypeface>> fStyles;
-#endif
     SkString fFamilyName;
     SkString fAlias;
 };
@@ -120,13 +116,8 @@ public:
 #endif
 
 private:
-#ifdef ENABLE_TEXT_ENHANCE
-    SkTHashMap<SkString, sk_sp<TypefaceFontStyleSet>> fRegisteredFamilies;
-    SkTArray<SkString> fFamilyNames;
-#else
     skia_private::THashMap<SkString, sk_sp<TypefaceFontStyleSet>> fRegisteredFamilies;
     skia_private::TArray<SkString> fFamilyNames;
-#endif
 };
 
 }  // namespace textlayout

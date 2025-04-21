@@ -195,7 +195,7 @@ TextLine::TextLine(ParagraphImpl* owner,
             fHasBackground = true;
         }
 
-#ifdef OHOS_SUPPORT
+#ifdef ENABLE_TEXT_ENHANCE
         if (b->fStyle.getDecorationType() != TextDecoration::kNoDecoration &&
             b->fStyle.getDecorationThicknessMultiplier() > 0) {
 #else
@@ -244,11 +244,21 @@ TextLine::TextLine(ParagraphImpl* owner,
         }
     }
 
-#ifdef ENABLE_TEXT_ENHANCE
+
     fTextRangeReplacedByEllipsis = EMPTY_RANGE;
     fEllipsisIndex = EMPTY_INDEX;
+#ifdef ENABLE_TEXT_ENHANCE
     fHyphenIndex = EMPTY_INDEX;
+#endif
     fLastClipRunLtr = false;
+	
+	// TODO: This is the fix for flutter. Must be removed...
+    for (auto cluster = &start; cluster <= &end; ++cluster) {
+        if (!cluster->run().isPlaceholder()) {
+            fShift += cluster->getHalfLetterSpacing();
+            break;
+        }
+    }
 }
 
 void TextLine::paint(ParagraphPainter* painter,
@@ -266,14 +276,6 @@ void TextLine::paint(ParagraphPainter* painter,
     this->ensureTextBlobCachePopulated();
     for (auto& record : fTextBlobCache) {
         record.paint(painter);
-    }
-#endif
-    // TODO: This is the fix for flutter. Must be removed...
-    for (auto cluster = &start; cluster <= &end; ++cluster) {
-        if (!cluster->run().isPlaceholder()) {
-            fShift += cluster->getHalfLetterSpacing();
-            break;
-        }
     }
 }
 
@@ -501,7 +503,7 @@ void TextLine::computeRoundRect(int& index, int& preIndex, std::vector<Run*>& gr
 
 void TextLine::prepareRoundRect() {
     roundRectAttrs.clear();
-#ifdef OHOS_SUPPORT
+#ifdef ENABLE_TEXT_ENHANCE
     this->iterateThroughVisualRuns(
             EllipsisReadStrategy::DEFAULT,
             true,
@@ -1174,6 +1176,7 @@ void TextLine::ellipsisNotFitProcess(EllipsisModal ellipsisModal) {
     }
 }
 
+#ifdef ENABLE_TEXT_ENHANCE
 void TextLine::createTailEllipsis(SkScalar maxWidth,
                                   const SkString& ellipsis,
                                   bool ltr,
@@ -1285,7 +1288,9 @@ void TextLine::TailEllipsisUpdateLine(Cluster& cluster,
         fRunsInVisualOrder.reset();
     }
 }
+#endif
 
+#ifdef ENABLE_TEXT_ENHANCE
 void TextLine::createHeadEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool) {
     if (fAdvance.fX <= maxWidth) {
         return;
@@ -1333,12 +1338,13 @@ void TextLine::createHeadEllipsis(SkScalar maxWidth, const SkString& ellipsis, b
 
     ellipsisNotFitProcess(EllipsisModal::HEAD);
 }
+#endif
 
 static inline SkUnichar nextUtf8Unit(const char** ptr, const char* end) {
     SkUnichar val = SkUTF::NextUTF8(ptr, end);
     return val < 0 ? 0xFFFD : val;
 }
-#else
+
 void TextLine::createEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool) {
     // Replace some clusters with the ellipsis
     // Go through the clusters in the reverse logical order
@@ -1402,61 +1408,58 @@ std::unique_ptr<Run> TextLine::shapeEllipsis(const SkString& ellipsis, const Clu
 }
 #endif
 
-class ShapeHandler final : public SkShaper::RunHandler {
-public:
-    ShapeHandler(SkScalar lineHeight,
-                 bool useHalfLeading,
-                 SkScalar baselineShift,
-                 const SkString& ellipsis)
-            : fRun(nullptr)
-            , fLineHeight(lineHeight)
-            , fUseHalfLeading(useHalfLeading)
-            , fBaselineShift(baselineShift)
-            , fEllipsis(ellipsis) {}
-    std::unique_ptr<Run> run() & { return std::move(fRun); }
+#ifdef ENABLE_TEXT_ENHANCE
+std::unique_ptr<Run> TextLine::shapeString(const SkString& str, const Cluster* cluster) {
+    class ShapeHandler final : public SkShaper::RunHandler {
+    public:
+        ShapeHandler(SkScalar lineHeight, bool useHalfLeading, SkScalar baselineShift, const SkString& str)
+            : fRun(nullptr), fLineHeight(lineHeight), fUseHalfLeading(useHalfLeading), fBaselineShift(baselineShift), fStr(str) {}
+        std::unique_ptr<Run> run() & { return std::move(fRun); }
 
-private:
-    void beginLine() override {}
+    private:
+        void beginLine() override {}
 
-    void runInfo(const RunInfo&) override {}
+        void runInfo(const RunInfo&) override {}
 
-    void commitRunInfo() override {}
+        void commitRunInfo() override {}
 
-    Buffer runBuffer(const RunInfo& info) override {
-        SkASSERT(!fRun);
-        fRun = std::make_unique<Run>(
-                nullptr, info, 0, fLineHeight, fUseHalfLeading, fBaselineShift, 0, 0);
-        return fRun->newRunBuffer();
+        Buffer runBuffer(const RunInfo& info) override {
+            SkASSERT(!fRun);
+            fRun = std::make_unique<Run>(nullptr, info, 0, fLineHeight, fUseHalfLeading, fBaselineShift, 0, 0);
+            return fRun->newRunBuffer();
+        }
+
+        void commitRunBuffer(const RunInfo& info) override {
+            fRun->fAdvance.fX = info.fAdvance.fX;
+            fRun->fAdvance.fY = fRun->advance().fY;
+            fRun->fPlaceholderIndex = std::numeric_limits<size_t>::max();
+            // this may not be fully accurate, but limiting the changes to the text line
+            fRun->fEllipsis = true;
+        }
+
+        void commitLine() override {}
+
+        std::unique_ptr<Run> fRun;
+        SkScalar fLineHeight;
+        bool fUseHalfLeading;
+        SkScalar fBaselineShift;
+        SkString fStr;
+    };
+
+    const Run& run = cluster->run();
+    TextStyle textStyle = fOwner->paragraphStyle().getTextStyle();
+    for (auto i = fBlockRange.start; i < fBlockRange.end; ++i) {
+        auto& block = fOwner->block(i);
+        if (run.leftToRight() && cluster->textRange().end <= block.fRange.end) {
+            textStyle = block.fStyle;
+            break;
+        } else if (!run.leftToRight() && cluster->textRange().start <= block.fRange.end) {
+            textStyle = block.fStyle;
+            break;
+        }
     }
+#endif
 
-    void commitRunBuffer(const RunInfo& info) override {
-        fRun->fAdvance.fX = info.fAdvance.fX;
-        fRun->fAdvance.fY = fRun->advance().fY;
-        fRun->fPlaceholderIndex = std::numeric_limits<size_t>::max();
-        fRun->fEllipsis = true;
-    }
-
-    void commitLine() override {}
-
-    std::unique_ptr<Run> fRun;
-    SkScalar fLineHeight;
-    bool fUseHalfLeading;
-    SkScalar fBaselineShift;
-    SkString fEllipsis;
-};
-
-const Run& run = cluster->run();
-TextStyle textStyle = fOwner->paragraphStyle().getTextStyle();
-for (auto i = fBlockRange.start; i < fBlockRange.end; ++i) {
-    auto& block = fOwner->block(i);
-    if (run.leftToRight() && cluster->textRange().end <= block.fRange.end) {
-        textStyle = block.fStyle;
-        break;
-    } else if (!run.leftToRight() && cluster->textRange().start <= block.fRange.end) {
-        textStyle = block.fStyle;
-        break;
-    }
-}
 
 #ifdef ENABLE_TEXT_ENHANCE
 auto shaped = [&](sk_sp<SkTypeface> typeface,
@@ -1589,7 +1592,7 @@ auto shaped = [&](sk_sp<SkTypeface> typeface, sk_sp<SkFontMgr> fallback) -> std:
 #endif
         }
     }
-}
+};
 #ifdef ENABLE_TEXT_ENHANCE
 
 #ifndef ENABLE_DRAWING_ADAPTER
@@ -1874,8 +1877,9 @@ SkScalar TextLine::iterateThroughSingleRunByStyles(TextAdjustment textAdjustment
 #ifdef ENABLE_TEXT_ENHANCE
             TextRange intersect = intersected(
                     block->fRange, TextRange(run->textRange().start - 1, run->textRange().end));
-#endif
+#else
             auto intersect = intersected(block->fRange, testRange);
+#endif
             if (intersect.width() > 0) {
 #ifdef ENABLE_TEXT_ENHANCE
                 visitor(fTextRangeReplacedByEllipsis, block->fStyle, clipContext);
@@ -1883,6 +1887,7 @@ SkScalar TextLine::iterateThroughSingleRunByStyles(TextAdjustment textAdjustment
             }
 #else
                 visitor(testRange, block->fStyle, clipContext);
+            }
 #endif
 #ifdef ENABLE_TEXT_ENHANCE
             if (block->fRange.start >= run->fClusterStart &&
@@ -2157,7 +2162,7 @@ void TextLine::iterateThroughVisualRuns(bool includingGhostSpaces,
         SkScalar totalWidth = 0;
         auto textRange = includingGhostSpaces ? this->textWithNewlines() : this->trimmedText();
 
-#else
+#endif
 
     if (this->ellipsis() != nullptr && fOwner->paragraphStyle().getTextDirection() == TextDirection::kRtl) {
         runOffset = this->ellipsis()->offset().fX;
@@ -2276,7 +2281,7 @@ LineMetrics TextLine::getMetrics() const {
             RSFontMetrics fontMetrics;
             run->fFont.GetMetrics(&fontMetrics);
 #endif
-#ifdef OHOS_SUPPORT
+#ifdef ENABLE_TEXT_ENHANCE
             auto decompressFont = run->fFont;
             scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS);
             metricsIncludeFontPadding(&fontMetrics, decompressFont);
@@ -2475,15 +2480,13 @@ void TextLine::getRectsForRange(TextRange textRange0,
                     context.run->placeholderStyle() == nullptr &&
                     nearlyEqual(lastRun->heightMultiplier(),
                                 context.run->heightMultiplier()) &&
-#ifdef ENABLE_TEXT_ENHANCE
-#ifndef USE_SKIA_TXT
+
+#ifndef ENABLE_DRAWING_ADAPTER
                     lastRun->font() == context.run->font())
 #else
                     IsRSFontEquals(lastRun->font(), context.run->font()))
 #endif
-#else
                     lastRun->font() == context.run->font())
-#endif
                 {
                     auto& lastBox = boxes.back();
                     if (nearlyEqual(lastBox.rect.fTop, clip.fTop) &&
@@ -3199,7 +3202,7 @@ TextLine TextLine::CloneSelf()
     textLine.fAscentStyle = this->fAscentStyle;
     textLine.fDescentStyle = this->fDescentStyle;
     textLine.fTextBlobCachePopulated = this->fTextBlobCachePopulated;
-#ifdef OHOS_SUPPORT
+#ifdef ENABLE_TEXT_ENHANCE
     textLine.fOwner = this->fOwner;
     textLine.fIsTextLineEllipsisHeadModal = this->fIsTextLineEllipsisHeadModal;
     textLine.fEllipsisString = this->fEllipsisString;
@@ -3257,3 +3260,4 @@ bool TextLine::getBreakWithHyphen() const
 #endif
 }  // namespace textlayout
 }  // namespace skia
+}

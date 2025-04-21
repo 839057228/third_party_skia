@@ -16,10 +16,8 @@
 #ifndef TEXT_PARAMETER_DEFINED
 #define TEXT_PARAMETER_DEFINED
 
-#ifdef OHOS_SUPPORT
-#ifdef OHOS_TEXT_ENABLE
+#ifdef ENABLE_TEXT_ENHANCE
 #include "parameters.h"
-#endif
 
 namespace skia {
 namespace textlayout {
@@ -27,7 +25,7 @@ class TextParameter {
 public:
     static bool GetAutoSpacingEnable()
     {
-#ifdef OHOS_TEXT_ENABLE
+#ifdef ENABLE_TEXT_ENHANCE
         static bool autoSpacingEnable = OHOS::system::GetBoolParameter("persist.sys.text.autospacing.enable", false);
         return autoSpacingEnable;
 #else
@@ -37,7 +35,7 @@ public:
     static uint32_t GetUnicodeSizeLimitForParagraphCache()
     {
         const uint32_t unicodeSizeDefaultLimit = 16000;
-#ifdef OHOS_TEXT_ENABLE
+#ifdef ENABLE_TEXT_ENHANCE
         static uint32_t unicodeSizeLimit = OHOS::system::GetUintParameter(
             "persist.sys.text.paragraph_cache.unicode_size_limit", unicodeSizeDefaultLimit);
         return unicodeSizeLimit;
@@ -49,5 +47,5 @@ public:
 }  // namespace textlayout
 }  // namespace skia
 
-#endif // OHOS_SUPPORT
+#endif // ENABLE_TEXT_ENHANCE
 #endif // TEXT_PARAMETER_DEFINED

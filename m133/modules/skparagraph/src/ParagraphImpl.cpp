@@ -251,7 +251,7 @@ TextRange ParagraphImpl::resetRangeWithDeletedRange(const TextRange& sourceRange
 void ParagraphImpl::resetTextStyleRange(const TextRange& deletedRange)
 {
     auto tmpTextStyle = fTextStyles;
-    fTextStyles.reset();
+    fTextStyles.clear();
     for (auto fs : tmpTextStyle) {
         auto newTextRange = resetRangeWithDeletedRange(fs.fRange, deletedRange, this->getEllipsis().size());
         LOGD("ParagraphImpl::resetTextStyleRange old = [%{public}lu,%{public}lu), new = [%{public}lu,%{public}lu)",
@@ -270,7 +270,7 @@ void ParagraphImpl::resetPlaceholderRange(const TextRange& deletedRange)
     // reset fRange && fTextBefore && fBlockBefore
     auto ellSize = this->getEllipsis().size();
     auto tmpPlaceholders = fPlaceholders;
-    fPlaceholders.reset();
+    fPlaceholders.clear();
     for (auto ph : tmpPlaceholders) {
         auto newTextRange = resetRangeWithDeletedRange(ph.fRange, deletedRange, ellSize);
         LOGD("ParagraphImpl::resetPlaceholderRange old = [%{public}lu,%{public}lu), new = [%{public}lu,%{public}lu)",
@@ -469,9 +469,9 @@ bool ParagraphImpl::shapeForMiddleEllipsis(SkScalar rawWidth)
     isMiddleEllipsis = true;
     allTextWidth = 0;
     this->computeCodeUnitProperties();
-    this->fRuns.reset();
-    this->fClusters.reset();
-    this->fClustersIndexFromCodeUnit.reset();
+    this->fRuns.clear();
+    this->fClusters.clear();
+    this->fClustersIndexFromCodeUnit.clear();
     this->fClustersIndexFromCodeUnit.push_back_n(fText.size() + 1, EMPTY_INDEX);
     if (!this->shapeTextIntoEndlessLine()) {
         return false;
@@ -648,7 +648,7 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
 #ifdef ENABLE_TEXT_ENHANCE
     if (fParagraphStyle.getMaxLines() == 0) {
         fHeight = 0;
-        fLines.reset();
+        fLines.clear();
 #endif
     }
 

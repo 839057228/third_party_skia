@@ -12,7 +12,6 @@
 #include "modules/skparagraph/include/RunBase.h"
 #ifdef ENABLE_TEXT_ENHANCE
 #include "modules/skparagraph/include/TextLineBase.h"
-#include "include/private/SkBitmaskEnum.h"
 #include "include/ParagraphStyle.h"
 #endif
 #include "modules/skparagraph/include/TextStyle.h"
@@ -65,7 +64,7 @@ public:
         GraphemeGluster = 0x05, // GlyphCluster & Grapheme
     };
 
-#ifdef ENABLE_TEXT_ENHANCET
+#ifdef ENABLE_TEXT_ENHANCE
     enum EllipsisReadStrategy {
         DEFAULT = 0,            // default
         READ_REPLACED_WORD = 1,  // read replaced word
@@ -204,6 +203,8 @@ public:
     void paint(ParagraphPainter* painter, SkScalar x, SkScalar y);
     void visit(SkScalar x, SkScalar y);
     void ensureTextBlobCachePopulated();
+	
+	void createEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool ltr);
 
 #ifdef ENABLE_TEXT_ENHANCE
     void setParagraphImpl(ParagraphImpl* newpara) { fOwner = newpara; }
@@ -253,21 +254,17 @@ public:
 
     size_t getGlyphCount() const;
     std::vector<std::unique_ptr<RunBase>> getGlyphRuns() const;
-#endif
-
     bool endsWithOnlyHardBreak() const;
-#endif
     std::unique_ptr<Run> shapeString(const SkString& string, const Cluster* cluster);
-    std::unique_ptr<Run> shapeEllipsis(const SkString& ellipsis, const Cluster* cluster);
-    SkSTArray<1, size_t, true> getLineAllRuns() const { return fRunsInVisualOrder; };
 
-    size_t getGlyphCount() const;
-    std::vector<std::unique_ptr<RunBase>> getGlyphRuns() const;
+	std::unique_ptr<Run> shapeEllipsis(const SkString& ellipsis, const Cluster* cluster);
+    skia_private::STArray<1, size_t, true> getLineAllRuns() const { return fRunsInVisualOrder; };
     TextLine CloneSelf();
     TextRange getTextRangeReplacedByEllipsis() const { return fTextRangeReplacedByEllipsis; }
     void setTextBlobCachePopulated(const bool textBlobCachePopulated) {
         fTextBlobCachePopulated = textBlobCachePopulated;
     }
+#endif
 
 #ifdef ENABLE_TEXT_ENHANCE
     std::unique_ptr<TextLineBase> createTruncatedLine(double width, EllipsisModal ellipsisMode,
@@ -286,7 +283,6 @@ public:
     bool getBreakWithHyphen() const;
 #endif
 private:
-    std::unique_ptr<Run> shapeEllipsis(const SkString& ellipsis, const Cluster* cluster);
 #ifdef ENABLE_TEXT_ENHANCE	
 	struct RoundRectAttr {
         int styleId;
