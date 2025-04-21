@@ -1176,11 +1176,7 @@ void TextLine::ellipsisNotFitProcess(EllipsisModal ellipsisModal) {
     }
 }
 
-#ifdef ENABLE_TEXT_ENHANCE
-void TextLine::createTailEllipsis(SkScalar maxWidth,
-                                  const SkString& ellipsis,
-                                  bool ltr,
-                                  WordBreakType wordBreakType) {
+void TextLine::createTailEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool ltr, WordBreakType wordBreakType) {
     // Replace some clusters with the ellipsis
     // Go through the clusters in the reverse logical order
     // taking off cluster by cluster until the ellipsis fits
@@ -1285,12 +1281,10 @@ void TextLine::TailEllipsisUpdateLine(Cluster& cluster,
     fTextExcludingSpaces.end = cluster.textRange().end;
 
     if (SkScalarNearlyZero(width)) {
-        fRunsInVisualOrder.reset();
+        fRunsInVisualOrder.clear();
     }
 }
-#endif
 
-#ifdef ENABLE_TEXT_ENHANCE
 void TextLine::createHeadEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool) {
     if (fAdvance.fX <= maxWidth) {
         return;
@@ -1338,12 +1332,12 @@ void TextLine::createHeadEllipsis(SkScalar maxWidth, const SkString& ellipsis, b
 
     ellipsisNotFitProcess(EllipsisModal::HEAD);
 }
-#endif
 
 static inline SkUnichar nextUtf8Unit(const char** ptr, const char* end) {
     SkUnichar val = SkUTF::NextUTF8(ptr, end);
     return val < 0 ? 0xFFFD : val;
 }
+#endif
 
 void TextLine::createEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool) {
     // Replace some clusters with the ellipsis
@@ -1403,17 +1397,20 @@ void TextLine::createEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool)
 std::unique_ptr<Run> TextLine::shapeEllipsis(const SkString& ellipsis, const Cluster* cluster) {
 #ifdef ENABLE_TEXT_ENHANCE
     fEllipsisString = ellipsis;
-#endif
     return shapeString(ellipsis, cluster);
 }
-#endif
 
-#ifdef ENABLE_TEXT_ENHANCE
 std::unique_ptr<Run> TextLine::shapeString(const SkString& str, const Cluster* cluster) {
+#endif
     class ShapeHandler final : public SkShaper::RunHandler {
     public:
+#ifndef ENABLE_TEXT_ENHANCE
+        ShapeHandler(SkScalar lineHeight, bool useHalfLeading, SkScalar baselineShift, const SkString& ellipsis)
+            : fRun(nullptr), fLineHeight(lineHeight), fUseHalfLeading(useHalfLeading), fBaselineShift(baselineShift), fEllipsis(ellipsis) {}
+#else
         ShapeHandler(SkScalar lineHeight, bool useHalfLeading, SkScalar baselineShift, const SkString& str)
             : fRun(nullptr), fLineHeight(lineHeight), fUseHalfLeading(useHalfLeading), fBaselineShift(baselineShift), fStr(str) {}
+#endif
         std::unique_ptr<Run> run() & { return std::move(fRun); }
 
     private:
@@ -1443,7 +1440,11 @@ std::unique_ptr<Run> TextLine::shapeString(const SkString& str, const Cluster* c
         SkScalar fLineHeight;
         bool fUseHalfLeading;
         SkScalar fBaselineShift;
-        SkString fStr;
+#ifndef ENABLE_TEXT_ENHANCE
+        SkString fEllipsis;
+#else
+		SkString fStr;
+#endif
     };
 
     const Run& run = cluster->run();
@@ -1458,47 +1459,37 @@ std::unique_ptr<Run> TextLine::shapeString(const SkString& str, const Cluster* c
             break;
         }
     }
-#endif
-
-
-#ifdef ENABLE_TEXT_ENHANCE
-auto shaped = [&](sk_sp<SkTypeface> typeface,
-                  bool fallback) -> std::unique_ptr<Run> {
-    auto shaped = [&](std::shared_ptr<RSTypeface> typeface, bool fallback) -> std::unique_ptr<Run> {
-        ShapeHandler handler(
-                run.heightMultiplier(), run.useHalfLeading(), run.baselineShift(), str);
-        SkFont font(typeface, textStyle.getFontSize());
-#else
-auto shaped = [&](sk_sp<SkTypeface> typeface, sk_sp<SkFontMgr> fallback) -> std::unique_ptr<Run> {
-    ShapeHandler handler(
-            run.heightMultiplier(), run.useHalfLeading(), run.baselineShift(), ellipsis);
 #ifndef ENABLE_DRAWING_ADAPTER
-    SkFont font(std::move(typeface), textStyle.getFontSize());
+    auto shaped = [&](sk_sp<SkTypeface> typeface, sk_sp<SkFontMgr> fallback) -> std::unique_ptr<Run> {
 #else
-    RSFont font(typeface, textStyle.getFontSize(), 1, 0);
-    font.SetEdging(RSDrawing::FontEdging::ANTI_ALIAS);
-    font.SetHinting(RSDrawing::FontHinting::SLIGHT);
-    font.SetSubpixel(true);
+    auto shaped = [&](std::shared_ptr<RSTypeface> typeface, bool fallback) -> std::unique_ptr<Run> {
 #endif
+
+#ifndef ENABLE_TEXT_ENHANCE
+		ShapeHandler handler(run.heightMultiplier(), run.useHalfLeading(), run.baselineShift(), ellipsis);
+#else
+        ShapeHandler handler(run.heightMultiplier(), run.useHalfLeading(), run.baselineShift(), str);
 #endif
+#ifndef ENABLE_DRAWING_ADAPTER
+        SkFont font(std::move(typeface), textStyle.getFontSize());
         font.setEdging(SkFont::Edging::kAntiAlias);
         font.setHinting(SkFontHinting::kSlight);
         font.setSubpixel(true);
-#ifdef ENABLE_TEXT_ENHANCE
-#ifndef ENABLE_DRAWING_ADAPTER
-        std::unique_ptr<SkShaper> shaper = SkShaper::MakeShapeDontWrapOrReorder(
-                fOwner->getUnicode()->copy(),
-                fallback ? SkFontMgr::RefDefault() : SkFontMgr::RefEmpty());
 #else
-        std::unique_ptr<SkShaper> shaper = SkShaper::MakeShapeDontWrapOrReorder(
-                fOwner->getUnicode()->copy(),
-                fallback ? RSFontMgr::CreateDefaultFontMgr() : RSFontMgr::CreateDefaultFontMgr());
+        RSFont font(typeface, textStyle.getFontSize(), 1, 0);
+        font.SetEdging(RSDrawing::FontEdging::ANTI_ALIAS);
+        font.SetHinting(RSDrawing::FontHinting::SLIGHT);
+        font.SetSubpixel(true);
 #endif
-#else
-    std::unique_ptr<SkShaper> shaper = SkShapers::HB::ShapeDontWrapOrReorder(
-            fOwner->getUnicode(), fallback ? fallback : SkFontMgr::RefEmpty());
 
+#ifndef ENABLE_DRAWING_ADAPTER
+        std::unique_ptr<SkShaper> shaper = SkShapers::HB::ShapeDontWrapOrReorder(
+                fOwner->getUnicode(), fallback ? fallback : SkFontMgr::RefEmpty());
+#else
+	    std::unique_ptr<SkShaper> shaper = SkShapers::HB::ShapeDontWrapOrReorder(
+	            fOwner->getUnicode(), fallback ? RSFontMgr::CreateDefaultFontMgr() : RSFontMgr::CreateDefaultFontMgr());
 #endif
+
 #ifdef ENABLE_TEXT_ENHANCE
         shaper->shape(str.c_str(),
                       str.size(),
@@ -1547,7 +1538,7 @@ auto shaped = [&](sk_sp<SkTypeface> typeface, sk_sp<SkFontMgr> fallback) -> std:
     return ellipsisRun;
 #endif
     };
-
+#ifndef ENABLE_TEXT_ENHANCE
     // Check the current font
     auto ellipsisRun = shaped(run.fFont.refTypeface(), nullptr);
     if (ellipsisRun->isResolved()) {
@@ -1563,6 +1554,17 @@ auto shaped = [&](sk_sp<SkTypeface> typeface, sk_sp<SkFontMgr> fallback) -> std:
             return ellipsisRun;
         }
     }
+#else
+    // Check all allowed fonts
+    auto typefaces = fOwner->fontCollection()->findTypefaces(
+            textStyle.getFontFamilies(), textStyle.getFontStyle(), textStyle.getFontArguments());
+    for (const auto& typeface : typefaces) {
+        auto run = shaped(typeface, false);
+        if (run->isResolved()) {
+            return run;
+        }
+    }
+#endif
 
     // Try the fallback
     if (fOwner->fontCollection()->fontFallbackEnabled()) {
@@ -1578,35 +1580,35 @@ auto shaped = [&](sk_sp<SkTypeface> typeface, sk_sp<SkFontMgr> fallback) -> std:
         auto typeface = fOwner->fontCollection()->defaultFallback(
                 unicode, textStyle.getFontStyle(), textStyle.getLocale());
         if (typeface) {
-#ifdef ENABLE_TEXT_ENHANCE
-            typeface =
-                    fOwner->fontCollection()->CloneTypeface(typeface, textStyle.getFontArguments());
-        }
-        auto run = shaped(typeface, true);
-        if (run->isResolved()) {
-            return run;
-#else
-        ellipsisRun = shaped(typeface, fOwner->fontCollection()->getFallbackManager());
-        if (ellipsisRun->isResolved()) {
-            return ellipsisRun;
-#endif
+#ifndef ENABLE_TEXT_ENHANCE
+            ellipsisRun = shaped(typeface, fOwner->fontCollection()->getFallbackManager());
+            if (ellipsisRun->isResolved()) {
+                return ellipsisRun;
+            }
         }
     }
-};
-#ifdef ENABLE_TEXT_ENHANCE
+    return ellipsisRun;
+#else
+            if (textStyle.getFontArguments()) {
+                typeface = fOwner->fontCollection()->CloneTypeface(typeface, textStyle.getFontArguments());
+            }
+            auto run = shaped(typeface, true);
+            if (run->isResolved()) {
+                return run;
+            }
+        }
+    }
 
+    // Check the current font
 #ifndef ENABLE_DRAWING_ADAPTER
-                                    auto finalRun = shaped(run.fFont.refTypeface(), false);
+    auto finalRun = shaped(run.fFont.refTypeface(), false);
 #else
-                                    auto finalRun = shaped(
-                                            const_cast<RSFont&>(run.fFont).GetTypeface(), false);
+    auto finalRun = shaped(const_cast<RSFont&>(run.fFont).GetTypeface(), false);
 #endif
-if (finalRun->isResolved()) {
+    if (finalRun->isResolved()) {
+        return finalRun;
+    }
     return finalRun;
-}
-return finalRun;
-#else
-return ellipsisRun;
 #endif
 }
 
@@ -2045,39 +2047,28 @@ bool TextLine::processInsertedRun(const Run* extra,
 void TextLine::iterateThroughVisualRuns(EllipsisReadStrategy ellipsisReadStrategy,
                                         bool includingGhostSpaces,
                                         const RunVisitor& visitor) const {
-#else
-void TextLine::iterateThroughVisualRuns(bool includingGhostSpaces,
-                                        const RunVisitor& visitor) const {
-#endif
-
     // Walk through all the runs that intersect with the line in visual order
     SkScalar width = 0;
     SkScalar runOffset = 0;
     SkScalar totalWidth = 0;
 #ifdef ENABLE_TEXT_ENHANCE
-#ifdef ENABLE_TEXT_ENHANCE
-    bool ellipsisModeIsHead =
-            fIsTextLineEllipsisHeadModal
-                    ? true
-                    : fOwner->paragraphStyle().getEllipsisMod() == EllipsisModal::HEAD;
+    bool ellipsisModeIsHead = fIsTextLineEllipsisHeadModal ? true :
+            fOwner->paragraphStyle().getEllipsisMod() == EllipsisModal::HEAD;
 #else
     bool ellipsisModeIsHead = fOwner->paragraphStyle().getEllipsisMod() == EllipsisModal::HEAD;
 #endif
     bool isAlreadyUseEllipsis = false;
-#endif
     auto textRange = includingGhostSpaces ? this->textWithNewlines() : this->trimmedText();
-#ifdef ENABLE_TEXT_ENHANCE
+
     if (fRunsInVisualOrder.size() == 0) {
         if (fEllipsis != nullptr) {
-            if (!processEllipsisRun(
-                        isAlreadyUseEllipsis, runOffset, ellipsisReadStrategy, visitor, width)) {
+            if (!processEllipsisRun(isAlreadyUseEllipsis, runOffset, ellipsisReadStrategy, visitor, width)) {
                 return;
             }
             totalWidth += width;
         }
-        if (fHyphenRun != nullptr) {  // not sure if this is basically valid in real life
-            if (!processInsertedRun(
-                        fHyphenRun.get(), runOffset, ellipsisReadStrategy, visitor, width)) {
+        if (fHyphenRun != nullptr) { // not sure if this is basically valid in real life
+            if (!processInsertedRun(fHyphenRun.get(), runOffset, ellipsisReadStrategy, visitor, width)) {
                 return;
             }
             totalWidth += width;
@@ -2087,10 +2078,8 @@ void TextLine::iterateThroughVisualRuns(bool includingGhostSpaces,
     for (auto& runIndex : fRunsInVisualOrder) {
         // add the lastClipRun's left ellipsis if necessary
         if (!isAlreadyUseEllipsis && fEllipsisIndex == runIndex &&
-            ((!fLastClipRunLtr && !ellipsisModeIsHead) ||
-             (ellipsisModeIsHead && fLastClipRunLtr))) {
-            if (!processEllipsisRun(
-                        isAlreadyUseEllipsis, runOffset, ellipsisReadStrategy, visitor, width)) {
+            ((!fLastClipRunLtr && !ellipsisModeIsHead) || (ellipsisModeIsHead && fLastClipRunLtr))) {
+            if (!processEllipsisRun(isAlreadyUseEllipsis, runOffset, ellipsisReadStrategy, visitor, width)) {
                 return;
             }
             runOffset += width;
@@ -2107,14 +2096,11 @@ void TextLine::iterateThroughVisualRuns(bool includingGhostSpaces,
             // runOffset does not take in account a possibility
             // that RTL run could start before the line (trailing spaces)
             // so we need to do runOffset -= "trailing whitespaces length"
-            TextRange whitespaces =
-                    intersected(TextRange(fTextExcludingSpaces.end, fTextIncludingNewlines.end),
-                                run->fTextRange);
+            TextRange whitespaces = intersected(
+                    TextRange(fTextExcludingSpaces.end, fTextIncludingNewlines.end), run->fTextRange);
             if (whitespaces.width() > 0) {
-                auto whitespacesLen =
-                        measureTextInsideOneRun(
-                                whitespaces, run, runOffset, 0, true, TextAdjustment::GlyphCluster)
-                                .clip.width();
+                auto whitespacesLen = measureTextInsideOneRun(whitespaces, run, runOffset, 0, true,
+                                                              TextAdjustment::GlyphCluster).clip.width();
                 runOffset -= whitespacesLen;
             }
         }
@@ -2128,16 +2114,14 @@ void TextLine::iterateThroughVisualRuns(bool includingGhostSpaces,
 
         // add the lastClipRun's right ellipsis if necessary
         if (!isAlreadyUseEllipsis && fEllipsisIndex == runIndex) {
-            if (!processEllipsisRun(
-                        isAlreadyUseEllipsis, runOffset, ellipsisReadStrategy, visitor, width)) {
+            if (!processEllipsisRun(isAlreadyUseEllipsis, runOffset, ellipsisReadStrategy, visitor, width)) {
                 return;
             }
             runOffset += width;
             totalWidth += width;
         }
         if (runIndex == fHyphenIndex) {
-            if (!processInsertedRun(
-                        fHyphenRun.get(), runOffset, ellipsisReadStrategy, visitor, width)) {
+            if (!processInsertedRun(fHyphenRun.get(), runOffset, ellipsisReadStrategy, visitor, width)) {
                 return;
             }
             runOffset += width;
@@ -2145,24 +2129,21 @@ void TextLine::iterateThroughVisualRuns(bool includingGhostSpaces,
         }
     }
 
-    if (!includingGhostSpaces &&
-        compareRound(totalWidth, this->width(), fOwner->getApplyRoundingHack()) != 0) {
-        // This is a very important assert!
-        // It asserts that 2 different ways of calculation come with the same results
+    if (!includingGhostSpaces && compareRound(totalWidth, this->width(), fOwner->getApplyRoundingHack()) != 0) {
+    // This is a very important assert!
+    // It asserts that 2 different ways of calculation come with the same results
         SkDebugf("ASSERT: %f != %f\n", totalWidth, this->width());
         SkASSERT(false);
     }
 }
 #else
-    void TextLine::iterateThroughVisualRuns(bool includingGhostSpaces, const RunVisitor& visitor)
-            const {
-        // Walk through all the runs that intersect with the line in visual order
-        SkScalar width = 0;
-        SkScalar runOffset = 0;
-        SkScalar totalWidth = 0;
-        auto textRange = includingGhostSpaces ? this->textWithNewlines() : this->trimmedText();
+void TextLine::iterateThroughVisualRuns(bool includingGhostSpaces, const RunVisitor& visitor) const {
 
-#endif
+    // Walk through all the runs that intersect with the line in visual order
+    SkScalar width = 0;
+    SkScalar runOffset = 0;
+    SkScalar totalWidth = 0;
+    auto textRange = includingGhostSpaces ? this->textWithNewlines() : this->trimmedText();
 
     if (this->ellipsis() != nullptr && fOwner->paragraphStyle().getTextDirection() == TextDirection::kRtl) {
         runOffset = this->ellipsis()->offset().fX;
@@ -2185,12 +2166,8 @@ void TextLine::iterateThroughVisualRuns(bool includingGhostSpaces,
             TextRange whitespaces = intersected(
                     TextRange(fTextExcludingSpaces.end, fTextIncludingNewlines.end), run->fTextRange);
             if (whitespaces.width() > 0) {
-#ifdef ENABLE_TEXT_ENHANCE
-			auto whitespacesLen = measureTextInsideOneRun(whitespaces, run, runOffset, 0, true, false).clip.width();
-#else
                 auto whitespacesLen = measureTextInsideOneRun(whitespaces, run, runOffset, 0, true, TextAdjustment::GlyphCluster).clip.width();
-#endif
-				runOffset -= whitespacesLen;
+                runOffset -= whitespacesLen;
             }
         }
         runOffset += width;
@@ -2202,28 +2179,20 @@ void TextLine::iterateThroughVisualRuns(bool includingGhostSpaces,
 
     runOffset += width;
     totalWidth += width;
-#ifdef ENABLE_TEXT_ENHANCE
-    if (fEllipsis != nullptr) {
-        if (visitor(fEllipsis.get(), runOffset, fEllipsis->textRange(), &width)) {
-#else
+
     if (this->ellipsis() != nullptr && fOwner->paragraphStyle().getTextDirection() == TextDirection::kLtr) {
         if (visitor(ellipsis(), runOffset, ellipsis()->textRange(), &width)) {
-#endif
             totalWidth += width;
         }
     }
-#ifdef ENABLE_TEXT_ENHANCE
-    if (!includingGhostSpaces && compareRound(totalWidth, this->width()) != 0) {
-        SkDebugf("ASSERT: %f != %f\n", totalWidth, this->width());
-        SkASSERT(false);
-#else
+
     if (!includingGhostSpaces && compareRound(totalWidth, this->width(), fOwner->getApplyRoundingHack()) != 0) {
     // This is a very important assert!
     // It asserts that 2 different ways of calculation come with the same results
         SkDEBUGFAILF("ASSERT: %f != %f\n", totalWidth, this->width());
-#endif
     }
 }
+#endif
 
 SkVector TextLine::offset() const {
     return fOffset + SkVector::Make(fShift, 0);
@@ -2328,7 +2297,11 @@ void TextLine::getRectsForRange(TextRange textRange0,
 {
     const Run* lastRun = nullptr;
     auto startBox = boxes.size();
+#ifdef ENABLE_TEXT_ENHANCE
+    this->iterateThroughVisualRuns(EllipsisReadStrategy::READ_REPLACED_WORD, true,
+#else
     this->iterateThroughVisualRuns(true,
+#endif
         [textRange0, rectHeightStyle, rectWidthStyle, &boxes, &lastRun, startBox, this]
         (const Run* run, SkScalar runOffsetInLine, TextRange textRange, SkScalar* runWidthInLine) {
         *runWidthInLine = this->iterateThroughSingleRunByStyles(
@@ -2480,13 +2453,11 @@ void TextLine::getRectsForRange(TextRange textRange0,
                     context.run->placeholderStyle() == nullptr &&
                     nearlyEqual(lastRun->heightMultiplier(),
                                 context.run->heightMultiplier()) &&
-
-#ifndef ENABLE_DRAWING_ADAPTER
+#ifndef ENABLE_TEXT_ENHANCE
                     lastRun->font() == context.run->font())
 #else
                     IsRSFontEquals(lastRun->font(), context.run->font()))
 #endif
-                    lastRun->font() == context.run->font())
                 {
                     auto& lastBox = boxes.back();
                     if (nearlyEqual(lastBox.rect.fTop, clip.fTop) &&
@@ -2617,7 +2588,7 @@ PositionWithAffinity TextLine::getGlyphPositionAtCoordinate(SkScalar dx) {
                         result = { SkToS32(utf16Index), kDownstream};
                         keepLooking = false;
                     } else {
-#ifdef #ifdef ENABLE_TEXT_ENHANCE
+#ifdef ENABLE_TEXT_ENHANCE
                         result = { SkToS32(utf16Index + 1), kUpstream };
                         size_t glyphCnt = context.run->glyphs().size();
                         if ((glyphCnt != 0) && ((context.run->fUtf8Range.size() / glyphCnt) == EMOJI_WIDTH)) {
@@ -2635,7 +2606,7 @@ PositionWithAffinity TextLine::getGlyphPositionAtCoordinate(SkScalar dx) {
 
                 if (dx >= context.clip.fRight) {
                     // We have to keep looking ; just in case keep the last one as the closest
-#ifdef #ifdef ENABLE_TEXT_ENHANCE
+#ifdef ENABLE_TEXT_ENHANCE
                     auto utf16Index = fOwner->getUTF16IndexWithOverflowCheck(
                         context.run->globalClusterIndex(context.pos + context.size));
 #else
@@ -3260,4 +3231,3 @@ bool TextLine::getBreakWithHyphen() const
 #endif
 }  // namespace textlayout
 }  // namespace skia
-}
