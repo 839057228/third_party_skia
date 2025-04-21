@@ -333,6 +333,27 @@ opts("lasx") {
   cflags = [ "-mlasx" ]
 }
 
+config("harfbuzz_config") {
+  include_dirs = [ "${skia_root_dir}/third_party/externals/harfbuzz/src" ]
+
+  defines = [
+    "HAVE_ICU",
+    "HAVE_ICU_BUILTIN",
+    "HAVE_OT",
+    "HAVE_CONFIG_OVERRIDE_H",
+    "HB_NO_FALLBACK_SHAPE",
+    "HB_NO_WIN1256",
+  ]
+}
+
+config("icu_config") {
+  include_dirs = [ "${skia_third_party_dir}/externals/icu/source/common" ]
+  if (is_arkui_x) {
+    include_dirs = []
+    include_dirs = [ "//third_party/icu/icu4c/source/common" ]
+  }
+}
+
 # Any feature of Skia that requires third-party code should be optional and use this template.
 template("optional") {
   if (invoker.enabled) {
