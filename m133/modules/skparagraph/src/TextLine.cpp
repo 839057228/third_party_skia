@@ -2162,8 +2162,6 @@ void TextLine::iterateThroughVisualRuns(bool includingGhostSpaces,
         SkScalar totalWidth = 0;
         auto textRange = includingGhostSpaces ? this->textWithNewlines() : this->trimmedText();
 
-#endif
-
     if (this->ellipsis() != nullptr && fOwner->paragraphStyle().getTextDirection() == TextDirection::kRtl) {
         runOffset = this->ellipsis()->offset().fX;
         if (visitor(ellipsis(), runOffset, ellipsis()->textRange(), &width)) {
@@ -2188,7 +2186,7 @@ void TextLine::iterateThroughVisualRuns(bool includingGhostSpaces,
 #ifdef ENABLE_TEXT_ENHANCE
 			auto whitespacesLen = measureTextInsideOneRun(whitespaces, run, runOffset, 0, true, false).clip.width();
 #else
-                auto whitespacesLen = measureTextInsideOneRun(whitespaces, run, runOffset, 0, true, TextAdjustment::GlyphCluster).clip.width();
+            auto whitespacesLen = measureTextInsideOneRun(whitespaces, run, runOffset, 0, true, TextAdjustment::GlyphCluster).clip.width();
 #endif
 				runOffset -= whitespacesLen;
             }
@@ -2224,6 +2222,7 @@ void TextLine::iterateThroughVisualRuns(bool includingGhostSpaces,
 #endif
     }
 }
+#endif
 
 SkVector TextLine::offset() const {
     return fOffset + SkVector::Make(fShift, 0);
