@@ -109,22 +109,15 @@ public:
                   skia_private::TArray<Block, true> blocks,
                   skia_private::TArray<Placeholder, true> placeholders,
                   sk_sp<FontCollection> fonts,
-#ifdef ENABLE_TEXT_ENHANCE
-                  std::shared_ptr<SkUnicode> unicode);
-#else
                   sk_sp<SkUnicode> unicode);
-#endif
 
     ParagraphImpl(const std::u16string& utf16text,
                   ParagraphStyle style,
                   skia_private::TArray<Block, true> blocks,
                   skia_private::TArray<Placeholder, true> placeholders,
                   sk_sp<FontCollection> fonts,
-#ifdef ENABLE_TEXT_ENHANCE
-                  std::shared_ptr<SkUnicode> unicode);
-#else
                   sk_sp<SkUnicode> unicode);
-#endif
+
     ~ParagraphImpl() override;
 
     void layout(SkScalar width) override;
@@ -499,10 +492,8 @@ private:
 #ifdef ENABLE_TEXT_ENHANCE
     SkScalar fOldMaxWidth;
     SkScalar allTextWidth;
-    std::shared_ptr<SkUnicode> fUnicode;
-#else
     sk_sp<SkUnicode> fUnicode;
-#endif
+
     bool fHasLineBreaks;
     bool fHasWhitespacesInside;
     TextIndex fTrailingSpaces;

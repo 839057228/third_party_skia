@@ -21,7 +21,9 @@ namespace textlayout {
 
 class ParagraphBuilder {
 protected:
+#ifndef ENABLE_TEXT_ENHANCE
     ParagraphBuilder() {}
+#endif
 
 public:
 #ifdef ENABLE_TEXT_ENHANCE
@@ -89,9 +91,6 @@ public:
     virtual void SetUnicode(sk_sp<SkUnicode> unicode) = 0;
 #endif
 
-#ifdef ENABLE_TEXT_ENHANCE
-    virtual void SetUnicode(std::unique_ptr<SkUnicode> unicode) = 0;
-#endif // ENABLE_TEXT_ENHANCE
 
     // Resets this builder to its initial state, discarding any text, styles, placeholders that have
     // been added, but keeping the initial ParagraphStyle.

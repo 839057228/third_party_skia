@@ -22,22 +22,15 @@ void draw_line_as_rect(ParagraphPainter* painter, SkScalar x, SkScalar y, SkScal
     SkASSERT(decorStyle.skPaint().getPathEffect() == nullptr);
     SkASSERT(decorStyle.skPaint().getStrokeCap() == SkPaint::kButt_Cap);
     SkASSERT(decorStyle.skPaint().getStrokeWidth() > 0);   // this trick won't work for hairlines
-#ifdef ENABLE_TEXT_ENHANCE
-    SkScalar radius = decorStyle.getStrokeWidth() * 0.5f;
-#else
+
     float radius = decorStyle.getStrokeWidth() * 0.5f;
-#endif
     painter->drawFilledRect({x, y - radius, x + width, y + radius}, decorStyle);
 }
 
-#ifdef ENABLE_TEXT_ENHANCE
-const SkScalar kDoubleDecorationSpacing = 3.0f;
-#else
 const float kDoubleDecorationSpacing = 3.0f;
-#endif
 }  // namespace
 
-#ifdef ENABLE_TEXT_ENHANCE
+#ifndef ENABLE_DRAWING_ADAPTER
 SkScalar Decorations::calculateThickness(const TextStyle& textStyle, const TextLine::ClipContext& context) {
     calculateThickness(textStyle, const_cast<RSFont&>(context.run->font()).GetTypeface());
     return fThickness;
@@ -61,14 +54,18 @@ void Decorations::paint(ParagraphPainter* painter, const TextStyle& textStyle, c
             continue;
         }
 
+#ifdef ENABLE_TEXT_ENHANCE
         calculatePosition(decoration,
                           decoration == TextDecoration::kOverline
                           ? context.run->correctAscent() - context.run->ascent()
-#ifdef ENABLE_TEXT_ENHANCE
                           : context.run->correctAscent(), textStyle.getDecorationStyle(),
                           textStyle.getBaselineShift(), textStyle.getFontSize());
-#endif
+#else
+        calculatePosition(decoration,
+                          decoration == TextDecoration::kOverline
+                          ? context.run->correctAscent() - context.run->ascent()
                           : context.run->correctAscent());
+#endif
 
         calculatePaint(textStyle);
 
@@ -80,13 +77,12 @@ void Decorations::paint(ParagraphPainter* painter, const TextStyle& textStyle, c
 #else
         SkScalar y = context.clip.top() + fPosition;
 #endif
-
         bool drawGaps = textStyle.getDecorationMode() == TextDecorationMode::kGaps &&
                         textStyle.getDecorationType() == TextDecoration::kUnderline;
 
         switch (textStyle.getDecorationStyle()) {
           case TextDecorationStyle::kWavy: {
-#ifdef ENABLE_TEXT_ENHANCE
+#ifdef ENABLE_DRAWING_ADAPTER
               if (drawGaps) {
                 calculateAvoidanceWaves(textStyle, context.clip);
                 fPath.Offset(x, y);
@@ -114,14 +110,12 @@ void Decorations::paint(ParagraphPainter* painter, const TextStyle& textStyle, c
                   painter->translate(context.fTextShift, 0);
 #ifdef ENABLE_TEXT_ENHANCE
                   calculateGaps(context, SkRect::MakeXYWH(left, y, width, fThickness), baseline, fThickness, textStyle);
-#else
-                  calculateGaps(context, SkRect::MakeXYWH(left, y, width, fThickness), baseline, fThickness);
-#endif
                   painter->drawPath(fPath, fDecorStyle);
-#ifdef ENABLE_TEXT_ENHANCE
                   calculateGaps(context, SkRect::MakeXYWH(left, bottom, width, fThickness), baseline,
                       fThickness, textStyle);
 #else
+                  calculateGaps(context, SkRect::MakeXYWH(left, y, width, fThickness), baseline, fThickness);
+                  painter->drawPath(fPath, fDecorStyle);
                   calculateGaps(context, SkRect::MakeXYWH(left, bottom, width, fThickness), baseline, fThickness);
 #endif
                   painter->drawPath(fPath, fDecorStyle);
@@ -166,7 +160,7 @@ void Decorations::paint(ParagraphPainter* painter, const TextStyle& textStyle, c
     }
 }
 
-#ifdef ENABLE_TEXT_ENHANCE
+#ifdef ENABLE_DRAWING_ADAPTER
 static RSDrawing::Paint::PaintStyle ConvertDrawingStyle(SkPaint::Style skStyle)
 {
     if (PAINT_STYLE.find(skStyle) != PAINT_STYLE.end()) {
@@ -198,95 +192,93 @@ static RSDrawing::Paint ConvertDecorStyle(const ParagraphPainter::DecorationStyl
 }
 #endif
 
-#ifdef ENABLE_TEXT_ENHANCE
+#ifdef ENABLE_DRAWING_ADAPTER
 void Decorations::calculateGaps(const TextLine::ClipContext& context, const SkRect& rect,
     SkScalar baseline, SkScalar halo, const TextStyle& textStyle) {
-#endif
-void Decorations::calculateGaps(const TextLine::ClipContext& context, const SkRect& rect,
-                                SkScalar baseline, SkScalar halo) {
-
-#ifdef ENABLE_TEXT_ENHANCE
     // Create a special text blob for decorations
     RSTextBlobBuilder builder;
     context.run->copyTo(builder, SkToU32(context.pos), context.size);
     auto blob = builder.Make();
+    if (!blob) {
+        // There is no text really
+        return;
+    }
+    SkScalar top = textStyle.getHeight() != 0 ? this->fDecorationContext.textBlobTop + baseline : rect.fTop;
+    // Since we do not shift down the text by {baseline}
+    // (it now happens on drawTextBlob but we do not draw text here)
+    // we have to shift up the bounds to compensate
+    // This baseline thing ends with getIntercepts
+    const SkScalar bounds[2] = {top - baseline, top + halo - baseline};
+    RSDrawing::Paint paint = ConvertDecorStyle(fDecorStyle);
+    auto count = blob->GetIntercepts(bounds, nullptr, &paint);
+    skia_private::TArray<SkScalar> intersections(count);
+    intersections.resize(count);
+    blob->GetIntercepts(bounds, intersections.data(), &paint);
+
+    RSPath path;
+    auto start = rect.fLeft;
+    path.MoveTo(rect.fLeft, rect.fTop);
+    for (int i = 0; i < intersections.size(); i += 2) {
+        auto end = intersections[i] - halo;
+        if (end - start >= halo) {
+            start = intersections[i + 1] + halo;
+            path.LineTo(end, rect.fTop);
+            path.MoveTo(start, rect.fTop);
+        } else {
+            start = intersections[i + 1] + halo;
+            path.MoveTo(start, rect.fTop);
+        }
+    }
+    if (!intersections.empty() && (rect.fRight - start > halo)) {
+        path.LineTo(rect.fRight, rect.fTop);
+    }
+
+    if (intersections.empty()) {
+        path.LineTo(rect.fRight, rect.fTop);
+    }
+    fPath = path;
+}
+
 #else
+void Decorations::calculateGaps(const TextLine::ClipContext& context, const SkRect& rect,
+                                SkScalar baseline, SkScalar halo) {
     // Create a special text blob for decorations
     SkTextBlobBuilder builder;
     context.run->copyTo(builder,
                       SkToU32(context.pos),
                       context.size);
     sk_sp<SkTextBlob> blob = builder.make();
-#endif
     if (!blob) {
         // There is no text really
         return;
     }
-#ifdef ENABLE_TEXT_ENHANCE
-    SkScalar top = textStyle.getHeight() != 0 ? this->fDecorationContext.textBlobTop + baseline : rect.fTop;
-#endif
     // Since we do not shift down the text by {baseline}
     // (it now happens on drawTextBlob but we do not draw text here)
     // we have to shift up the bounds to compensate
     // This baseline thing ends with getIntercepts
-#ifdef ENABLE_TEXT_ENHANCE
-    const SkScalar bounds[2] = {top - baseline, top + halo - baseline};
-    RSDrawing::Paint paint = ConvertDecorStyle(fDecorStyle);
-    auto count = blob->GetIntercepts(bounds, nullptr, &paint);
-    SkTArray<SkScalar> intersections(count);
-#else
     const SkScalar bounds[2] = {rect.fTop - baseline, rect.fBottom - baseline};
     const SkPaint& decorPaint = fDecorStyle.skPaint();
     auto count = blob->getIntercepts(bounds, nullptr, &decorPaint);
     TArray<SkScalar> intersections(count);
-#endif
     intersections.resize(count);
-#ifdef ENABLE_TEXT_ENHANCE
-    blob->GetIntercepts(bounds, intersections.data(), &paint);
-#else
     blob->getIntercepts(bounds, intersections.data(), &decorPaint);
-#endif
 
-#ifdef ENABLE_TEXT_ENHANCE
-    RSPath path;
-#else
     SkPathBuilder path;
-#endif
     auto start = rect.fLeft;
-#ifdef ENABLE_TEXT_ENHANCE
-    path.MoveTo(rect.fLeft, rect.fTop);
-    for (size_t i = 0; i < intersections.size(); i += 2) {
-#else
     path.moveTo(rect.fLeft, rect.fTop);
     for (int i = 0; i < intersections.size(); i += 2) {
-#endif
         auto end = intersections[i] - halo;
         if (end - start >= halo) {
             start = intersections[i + 1] + halo;
-#ifdef ENABLE_TEXT_ENHANCE
-            path.LineTo(end, rect.fTop);
-            path.MoveTo(start, rect.fTop);
-#else
             path.lineTo(end, rect.fTop).moveTo(start, rect.fTop);
-#endif
         }
     }
     if (!intersections.empty() && (rect.fRight - start > halo)) {
-#ifdef ENABLE_TEXT_ENHANCE
-        path.LineTo(rect.fRight, rect.fTop);
-#else
         path.lineTo(rect.fRight, rect.fTop);
-#endif
     }
-#ifdef ENABLE_TEXT_ENHANCE
-    if (intersections.empty()) {
-        path.LineTo(rect.fRight, rect.fTop);
-    }
-    fPath = path;
-#else
     fPath = path.detach();
-#endif
 }
+#endif
 
 #ifdef ENABLE_TEXT_ENHANCE
 void Decorations::calculateAvoidanceWaves(const TextStyle& textStyle, SkRect clip) {
@@ -328,11 +320,7 @@ void Decorations::calculateThickness(TextStyle textStyle, sk_sp<SkTypeface> type
 void Decorations::calculateThickness(TextStyle textStyle, std::shared_ptr<RSTypeface> typeface) {
 #endif
 
-#ifdef ENABLE_TEXT_ENHANCE
-    textStyle.setTypeface(typeface);
-#else
     textStyle.setTypeface(std::move(typeface));
-#endif
     textStyle.getFontMetrics(&fFontMetrics);
 #ifdef ENABLE_TEXT_ENHANCE
     if (textStyle.getDecoration().fType == TextDecoration::kUnderline &&
@@ -355,6 +343,7 @@ void Decorations::calculateThickness(TextStyle textStyle, std::shared_ptr<RSType
             fThickness = fFontMetrics.fStrikeoutThickness;
         }
     }
+#endif
     fThickness *= textStyle.getDecorationThicknessMultiplier();
 }
 
@@ -362,15 +351,27 @@ void Decorations::calculateThickness(TextStyle textStyle, std::shared_ptr<RSType
 #ifdef ENABLE_TEXT_ENHANCE
 void Decorations::calculatePosition(TextDecoration decoration, SkScalar ascent,
     const TextDecorationStyle textDecorationStyle, SkScalar textBaselineShift, const SkScalar& fontSize) {
-#else
-void Decorations::calculatePosition(TextDecoration decoration, SkScalar ascent,
-    const TextDecorationStyle textDecorationStyle, SkScalar textBaselineShift) {
-#endif
     switch (decoration) {
       case TextDecoration::kUnderline:
-#ifdef ENABLE_TEXT_ENHANCE
           fPosition = fDecorationContext.underlinePosition;
+          break;
+      case TextDecoration::kOverline:
+          fPosition = (textDecorationStyle == TextDecorationStyle::kWavy ? fThickness : fThickness / 2.0f) - ascent;
+          break;
+      case TextDecoration::kLineThrough: {
+          fPosition = LINE_THROUGH_TOP * fontSize;
+          fPosition -= ascent;
+          fPosition += textBaselineShift;
+          break;
+      }
+      default:SkASSERT(false);
+          break;
+    }
+}
 #else
+void Decorations::calculatePosition(TextDecoration decoration, SkScalar ascent) {
+    switch (decoration) {
+      case TextDecoration::kUnderline:
           if ((fFontMetrics.fFlags & SkFontMetrics::FontMetricsFlags::kUnderlinePositionIsValid_Flag) &&
                fFontMetrics.fUnderlinePosition > 0) {
             fPosition  = fFontMetrics.fUnderlinePosition;
@@ -378,33 +379,22 @@ void Decorations::calculatePosition(TextDecoration decoration, SkScalar ascent,
             fPosition = fThickness;
           }
           fPosition -= ascent;
-#endif
           break;
       case TextDecoration::kOverline:
-#ifdef ENABLE_TEXT_ENHANCE
-          fPosition = (textDecorationStyle == TextDecorationStyle::kWavy ? fThickness : fThickness / 2.0f) - ascent;
-#else
           fPosition = - ascent;
-#endif
         break;
       case TextDecoration::kLineThrough: {
-#ifdef ENABLE_TEXT_ENHANCE
-          fPosition = LINE_THROUGH_TOP * fontSize;
-#else
           fPosition = (fFontMetrics.fFlags & SkFontMetrics::FontMetricsFlags::kStrikeoutPositionIsValid_Flag)
                      ? fFontMetrics.fStrikeoutPosition
                      : fFontMetrics.fXHeight / -2;
-#endif
           fPosition -= ascent;
-#ifdef ENABLE_TEXT_ENHANCE
-          fPosition += textBaselineShift;
-#endif
           break;
       }
       default:SkASSERT(false);
           break;
     }
 }
+#endif
 
 void Decorations::calculatePaint(const TextStyle& textStyle) {
     std::optional<ParagraphPainter::DashPathEffect> dashPathEffect;

@@ -117,11 +117,7 @@ ParagraphImpl::ParagraphImpl(const SkString& text,
                              TArray<Block, true> blocks,
                              TArray<Placeholder, true> placeholders,
                              sk_sp<FontCollection> fonts,
-#ifdef ENABLE_TEXT_ENHANCE
-                             std::shared_ptr<SkUnicode> unicode);
-#else
                              sk_sp<SkUnicode> unicode)
-#endif
         : Paragraph(std::move(style), std::move(fonts))
         , fTextStyles(std::move(blocks))
         , fPlaceholders(std::move(placeholders))

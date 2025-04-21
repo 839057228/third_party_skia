@@ -13,8 +13,10 @@ namespace textlayout {
 class Decorations {
     public:
     void paint(ParagraphPainter* painter, const TextStyle& textStyle, const TextLine::ClipContext& context, SkScalar baseline);
-#ifdef ENABLE_TEXT_ENHANCE
-	SkScalar calculateThickness(const TextStyle& textStyle, const TextLine::ClipContext& context);
+#ifndef ENABLE_DRAWING_ADAPTER
+    SkScalar calculateThickness(const TextStyle& textStyle, const TextLine::ClipContext& context);
+#endif
+#ifndef ENABLE_TEXT_ENHANCE
     void setThickness(SkScalar thickness)
     {
         fThickness = thickness;
@@ -38,21 +40,26 @@ class Decorations {
 #else
     void calculateThickness(TextStyle textStyle, std::shared_ptr<RSTypeface> typeface);
 #endif
+
 #ifdef ENABLE_TEXT_ENHANCE
     void calculatePosition(TextDecoration decoration, SkScalar ascent, const TextDecorationStyle textDecorationStyle,
         SkScalar textBaselineShift, const SkScalar& fontSize);
 #else
-    void calculatePosition(TextDecoration decoration, SkScalar ascent, const TextDecorationStyle textDecorationStyle,
-        SkScalar textBaselineShift);
+    void calculatePosition(TextDecoration decoration, SkScalar ascent);
 #endif
     void calculatePaint(const TextStyle& textStyle);
     void calculateWaves(const TextStyle& textStyle, SkRect clip);
+
 #ifdef ENABLE_TEXT_ENHANCE
     void calculateAvoidanceWaves(const TextStyle& textStyle, SkRect clip);
+#endif
+
+#ifdef ENABLE_DRAWING_ADAPTER
     void calculateGaps(const TextLine::ClipContext& context, const SkRect& rect, SkScalar baseline,
         SkScalar halo, const TextStyle& textStyle);
-#endif
+#else
     void calculateGaps(const TextLine::ClipContext& context, const SkRect& rect, SkScalar baseline, SkScalar halo);
+#endif
 
     SkScalar fThickness;
     SkScalar fPosition;
