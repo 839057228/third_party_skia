@@ -390,7 +390,7 @@ void ParagraphCache::SetStoredLayoutImpl(ParagraphImpl& paragraph, ParagraphCach
             value->fRuns[idx].fCorrectDescent = paragraph.fRuns[idx].fCorrectDescent;
         }
     }
-    value->fLines.reset();
+    value->fLines.clear();
     value->indents.clear();
 
     for (auto& line : paragraph.fLines) {

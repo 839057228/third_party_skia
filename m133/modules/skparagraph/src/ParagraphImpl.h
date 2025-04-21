@@ -109,22 +109,15 @@ public:
                   skia_private::TArray<Block, true> blocks,
                   skia_private::TArray<Placeholder, true> placeholders,
                   sk_sp<FontCollection> fonts,
-#ifdef ENABLE_TEXT_ENHANCE
-                  std::shared_ptr<SkUnicode> unicode);
-#else
                   sk_sp<SkUnicode> unicode);
-#endif
 
     ParagraphImpl(const std::u16string& utf16text,
                   ParagraphStyle style,
                   skia_private::TArray<Block, true> blocks,
                   skia_private::TArray<Placeholder, true> placeholders,
                   sk_sp<FontCollection> fonts,
-#ifdef ENABLE_TEXT_ENHANCE
-                  std::shared_ptr<SkUnicode> unicode);
-#else
                   sk_sp<SkUnicode> unicode);
-#endif
+
     ~ParagraphImpl() override;
 
     void layout(SkScalar width) override;
@@ -301,8 +294,10 @@ public:
 #ifdef ENABLE_TEXT_ENHANCE
     void setIndents(const std::vector<SkScalar>& indents) override;
 #endif
+#ifndef ENABLE_DRAWING_ADAPTER
     void extendedVisit(const ExtendedVisitor&) override;
     int getPath(int lineNumber, SkPath* dest) override;
+#endif
     bool containsColorFontOrBitmap(SkTextBlob* textBlob) override;
     bool containsEmoji(SkTextBlob* textBlob) override;
 
@@ -323,7 +318,9 @@ public:
 #else
     RSFont getFontAt(TextIndex codeUnitIndex) const override;
 #endif
+#ifndef ENABLE_DRAWING_ADAPTER
     SkFont getFontAtUTF16Offset(size_t codeUnitIndex) override;
+#endif
     std::vector<FontInfo> getFonts() const override;
 
     InternalLineMetrics getEmptyMetrics() const { return fEmptyMetrics; }
@@ -499,10 +496,8 @@ private:
 #ifdef ENABLE_TEXT_ENHANCE
     SkScalar fOldMaxWidth;
     SkScalar allTextWidth;
-    std::shared_ptr<SkUnicode> fUnicode;
-#else
     sk_sp<SkUnicode> fUnicode;
-#endif
+
     bool fHasLineBreaks;
     bool fHasWhitespacesInside;
     TextIndex fTrailingSpaces;

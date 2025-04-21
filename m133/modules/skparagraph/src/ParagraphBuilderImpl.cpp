@@ -89,15 +89,6 @@ std::unique_ptr<ParagraphBuilder> ParagraphBuilder::make(const ParagraphStyle& s
     return ParagraphBuilderImpl::make(style, std::move(fontCollection), std::move(unicode));
 }
 
-#ifdef ENABLE_TEXT_ENHANCE
-std::unique_ptr<ParagraphBuilder> ParagraphBuilderImpl::make(
-        const ParagraphStyle& style, sk_sp<FontCollection> fontCollection, std::unique_ptr<SkUnicode> unicode) {
-    if (nullptr == unicode) {
-        return nullptr;
-    }
-    return std::make_unique<ParagraphBuilderImpl>(style, fontCollection, std::move(unicode));
-}
-#endif // ENABLE_TEXT_ENHANCE
 
 std::unique_ptr<ParagraphBuilder> ParagraphBuilderImpl::make(const ParagraphStyle& style,
                                                              sk_sp<FontCollection> fontCollection,
@@ -107,11 +98,10 @@ std::unique_ptr<ParagraphBuilder> ParagraphBuilderImpl::make(const ParagraphStyl
 }
 
 ParagraphBuilderImpl::ParagraphBuilderImpl(
+        const ParagraphStyle& style, sk_sp<FontCollection> fontCollection, sk_sp<SkUnicode> unicode)
 #ifdef ENABLE_TEXT_ENHANCE
-        const ParagraphStyle& style, sk_sp<FontCollection> fontCollection, std::unique_ptr<SkUnicode> unicode)
         : ParagraphBuilder(style, fontCollection)
 #else
-        const ParagraphStyle& style, sk_sp<FontCollection> fontCollection, sk_sp<SkUnicode> unicode)
         : ParagraphBuilder()
 #endif // ENABLE_TEXT_ENHANCE
         , fUtf8()
@@ -127,12 +117,6 @@ ParagraphBuilderImpl::ParagraphBuilderImpl(
     startStyledBlock();
 }
 
-#ifdef ENABLE_TEXT_ENHANCE
-ParagraphBuilderImpl::ParagraphBuilderImpl(
-        const ParagraphStyle& style, sk_sp<FontCollection> fontCollection)
-        : ParagraphBuilderImpl(style, fontCollection, SkUnicode::Make())
-{ }
-#endif
 
 ParagraphBuilderImpl::~ParagraphBuilderImpl() = default;
 

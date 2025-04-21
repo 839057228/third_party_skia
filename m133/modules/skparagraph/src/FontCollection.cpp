@@ -352,6 +352,7 @@ std::shared_ptr<RSTypeface> FontCollection::defaultFallback(
 #endif
 
 
+#ifndef ENABLE_DRAWING_ADAPTER
 // Find ANY font in available font managers that resolves this emojiStart
 sk_sp<SkTypeface> FontCollection::defaultEmojiFallback(SkUnichar emojiStart,
                                                        SkFontStyle fontStyle,
@@ -383,6 +384,7 @@ sk_sp<SkTypeface> FontCollection::defaultEmojiFallback(SkUnichar emojiStart,
     }
     return nullptr;
 }
+#endif
 
 #ifndef ENABLE_DRAWING_ADAPTER
 sk_sp<SkTypeface> FontCollection::defaultFallback() {
