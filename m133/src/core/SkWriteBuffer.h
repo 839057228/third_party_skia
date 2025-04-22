@@ -94,11 +94,7 @@ protected:
 /**
  * Concrete implementation that serializes to a flat binary blob.
  */
-#ifdef ENABLE_TEXT_ENHANCE
 class SK_API SkBinaryWriteBuffer : public SkWriteBuffer {
-#else
-class SkBinaryWriteBuffer : public SkWriteBuffer {
-#endif
 public:
     SkBinaryWriteBuffer(const SkSerialProcs&);
     SkBinaryWriteBuffer(void* initialStorage, size_t storageSize, const SkSerialProcs&);

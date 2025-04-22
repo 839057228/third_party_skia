@@ -49,11 +49,7 @@ class SkString;
 class SkTypeface;
 struct SkPoint3;
 
-#ifdef ENABLE_TEXT_ENHANCE
 class SK_API SkReadBuffer {
-#else
-class SkReadBuffer {
-#endif
 public:
     SkReadBuffer() = default;
     SkReadBuffer(const void* data, size_t size) {
