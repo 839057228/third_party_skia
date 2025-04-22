@@ -348,7 +348,6 @@ public:
         return (fCodeUnitProperties[index] & property) == property;
     }
 #ifdef ENABLE_TEXT_ENHANCE
-    SkUnicode* getUnicode() { return fUnicode.get(); }
     SkScalar detectIndents(size_t index) override;
 
     SkScalar getTextSplitRatio() const override { return fParagraphStyle.getTextSplitRatio(); }
@@ -360,9 +359,8 @@ public:
     uint32_t& hash() {
         return hash_;
     }
-#else
-    sk_sp<SkUnicode> getUnicode() { return fUnicode; }
 #endif
+    sk_sp<SkUnicode> getUnicode() { return fUnicode; }
 
 #ifndef ENABLE_DRAWING_ADAPTER
     SkFontMetrics measureText() override;
@@ -496,11 +494,12 @@ private:
 #ifdef ENABLE_TEXT_ENHANCE
     SkScalar fOldMaxWidth;
     SkScalar allTextWidth;
+#endif
     sk_sp<SkUnicode> fUnicode;
-
     bool fHasLineBreaks;
     bool fHasWhitespacesInside;
     TextIndex fTrailingSpaces;
+
 #ifdef ENABLE_TEXT_ENHANCE
     SkScalar fLayoutRawWidth {0};
 

@@ -15,13 +15,6 @@
 
 using namespace skia_private;
 
-#ifdef ENABLE_TEXT_ENHANCE
-static inline SkUnichar nextUtf8Unit(const char** ptr, const char* end) {
-    SkUnichar val = SkUTF::NextUTF8(ptr, end);
-    return val < 0 ? 0xFFFD : val;
-}
-#endif
-
 namespace skia {
 namespace textlayout {
 #ifdef ENABLE_TEXT_ENHANCE
@@ -824,9 +817,14 @@ bool OneLineShaper::shape() {
             (TextRange textRange, SkSpan<Block> styleSpan, SkScalar& advanceX, TextIndex textStart, uint8_t defaultBidiLevel) {
 
         // Set up the shaper and shape the next
+#ifndef ENABLE_DRAWING_ADAPTER
         auto shaper = SkShapers::HB::ShapeDontWrapOrReorder(fParagraph->fUnicode,
                                                             SkFontMgr::RefEmpty());  // no fallback
-        if (shaper == nullptr) {
+#else
+        auto shaper = SkShapers::HB::ShapeDontWrapOrReorder(fParagraph->fUnicode,
+                                                            RSFontMgr::CreateDefaultFontMgr());
+#endif
+		if (shaper == nullptr) {
             // For instance, loadICU does not work. We have to stop the process
             return false;
         }

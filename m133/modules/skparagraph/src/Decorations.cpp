@@ -30,7 +30,7 @@ void draw_line_as_rect(ParagraphPainter* painter, SkScalar x, SkScalar y, SkScal
 const float kDoubleDecorationSpacing = 3.0f;
 }  // namespace
 
-#ifndef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_DRAWING_ADAPTER
 SkScalar Decorations::calculateThickness(const TextStyle& textStyle, const TextLine::ClipContext& context) {
     calculateThickness(textStyle, const_cast<RSFont&>(context.run->font()).GetTypeface());
     return fThickness;

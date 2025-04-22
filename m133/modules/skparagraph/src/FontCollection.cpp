@@ -7,11 +7,13 @@
 #include "modules/skshaper/include/SkShaper_harfbuzz.h"
 
 namespace {
+#ifndef ENABLE_DRAWING_ADAPTER
 #if defined(SK_BUILD_FOR_MAC) || defined(SK_BUILD_FOR_IOS)
     const char* kColorEmojiFontMac = "Apple Color Emoji";
 #else
     const char* kColorEmojiLocale = "und-Zsye";
 #endif
+#endif // ENABLE_DRAWING_ADAPTER
 
 #ifdef ENABLE_DRAWING_ADAPTER
 std::shared_ptr<RSTypeface> RSLegacyMakeTypeface(
