@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
+#ifdef ENABLE_TEXT_ENHANCE
 #include "HmSymbolConfig_ohos.h"
 
 #include <functional>
@@ -914,3 +914,4 @@ void HmSymbolConfig_OHOS::ParseGroupSetting(const Json::Value& root, GroupSettin
         }
     }
 }
+#endif // ENABLE_TEXT_ENHANCE

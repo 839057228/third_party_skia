@@ -13,11 +13,7 @@
 import("//build/ohos_var.gni")
 
 declare_args() {
-  if (use_m133_skia) {
-    skia_use_m133 = true
-  } else {
-    skia_use_m133 = false
-  }
+  skia_use_m133 = use_new_skia
 }
 
 if (skia_use_m133) {

@@ -5,6 +5,7 @@
 #ifndef FONTINFO_OHOS_H
 #define FONTINFO_OHOS_H
 
+#ifdef ENABLE_TEXT_ENHANCE
 #include "securec.h"
 
 #include "SkFixed.h"
@@ -164,4 +165,5 @@ public:
     std::unique_ptr<SkStreamAsset> stream; // the data stream of font file
 };
 
+#endif // ENABLE_TEXT_ENHANCE
 #endif /* FONTINFO_OHOS_H */

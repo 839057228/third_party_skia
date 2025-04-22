@@ -5,6 +5,7 @@
 #ifndef SKFONTSTYLESET_OHOS_H
 #define SKFONTSTYLESET_OHOS_H
 
+#ifdef ENABLE_TEXT_ENHANCE
 #include "SkFontMgr.h"
 
 #include "FontConfig_ohos.h"
@@ -29,4 +30,5 @@ private:
     int tpCount = -1; // the typeface count in the font style set
 };
 
+#endif // ENABLE_TEXT_ENHANCE
 #endif /* SKFONTSTYLESET_OHOS_H */

@@ -5,6 +5,7 @@
 #ifndef FONTCONFIG_OHOS_H
 #define FONTCONFIG_OHOS_H
 
+#ifdef ENABLE_TEXT_ENHANCE
 #include <json/json.h>
 #include <mutex>
 #include <vector>
@@ -190,4 +191,5 @@ private:
     bool judgeFileExist();
 };
 
+#endif // ENABLE_TEXT_ENHANCE
 #endif /* FONTCONFIG_OHOS_H */

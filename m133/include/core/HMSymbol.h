@@ -14,6 +14,8 @@
  */
 #ifndef LIB_RS_SRC_HM_SYMBOL_H_
 #define LIB_RS_SRC_HM_SYMBOL_H_
+
+#ifdef ENABLE_TEXT_ENHANCE
 #include <iostream>
 #include <vector>
 #include <string>
@@ -145,4 +147,5 @@ public:
         const std::vector<SkPath>& paths, std::vector<SkPath>& multPaths);
 };
 
+#endif // ENABLE_TEXT_ENHANCE
 #endif

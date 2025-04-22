@@ -10,6 +10,7 @@
 #ifndef SKFONTMGR_OHOS_H
 #define SKFONTMGR_OHOS_H
 
+#ifdef ENABLE_TEXT_ENHANCE
 #include "FontConfig_ohos.h"
 #include "SkFontDescriptor.h"
 #include "SkFontMgr.h"
@@ -49,9 +50,7 @@ protected:
 
     sk_sp<SkTypeface> onLegacyMakeTypeface(const char familyName[], SkFontStyle style) const override;
 
-#ifdef ENABLE_TEXT_ENHANCE
     std::vector<sk_sp<SkTypeface>> onGetSystemFonts() const override;
-#endif
 
 private:
     std::shared_ptr<FontConfig_OHOS> fFontConfig = nullptr; // the pointer of FontConfig_OHOS
@@ -72,5 +71,5 @@ SK_API sk_sp<SkFontMgr> SkFontMgr_New_OHOS() {
     return SkFontMgr_New_OHOS("/system/etc/fontconfig_ohos.json");
 }
 
-
+#endif // ENABLE_TEXT_ENHANCE
 #endif /* SKFONTMGR_OHOS_H */

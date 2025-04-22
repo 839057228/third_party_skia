@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#ifdef ENABLE_TEXT_ENHANCE
 #include "SkFontStyleSet_ohos.h"
 
 /*! Constructor
@@ -100,3 +101,5 @@ SkTypeface* SkFontStyleSet_OHOS::matchStyle(const SkFontStyle& pattern)
     }
     return nullptr;
 }
+
+#endif // ENABLE_TEXT_ENHANCE

@@ -16,6 +16,7 @@
 #ifndef LIB_HW_SYMBOL_CONFIG_H_
 #define LIB_HW_SYMBOL_CONFIG_H_
 
+#ifdef ENABLE_TEXT_ENHANCE
 #include <unordered_map>
 #include <mutex>
 #include <json/json.h>
@@ -122,5 +123,5 @@ private:
     void ParseOneSymbolRenderCase(const char* key, const Json::Value& root, SymbolLayersGroups& symbolLayersGroups);
     void ParseOneSymbolAnimateCase(const char* key, const Json::Value& root, SymbolLayersGroups& symbolLayersGroups);
 };
-
+#endif // ENABLE_TEXT_ENHANCE
 #endif

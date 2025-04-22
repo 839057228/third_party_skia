@@ -4,6 +4,8 @@
 
 #ifndef SKTYPEFACE_OHOS_H
 #define SKTYPEFACE_OHOS_H
+
+#ifdef ENABLE_TEXT_ENHANCE
 #include <mutex>
 
 #include "SkFontHost_FreeType_common.h"
@@ -27,9 +29,7 @@ protected:
     void onGetFontDescriptor(SkFontDescriptor* descriptor, bool* isLocal) const override;
     void onGetFamilyName(SkString* familyName) const override;
 
-#ifdef ENABLE_TEXT_ENHANCE
     void onGetFontPath(SkString* path) const override;
-#endif
 
     sk_sp<SkTypeface> onMakeClone(const SkFontArguments& args) const override;
 private:
@@ -39,4 +39,5 @@ private:
     std::unique_ptr<FontInfo> fontInfo; // the font information of this typeface
 };
 
+#endif // ENABLE_TEXT_ENHANCE
 #endif /* SKTYPEFACE_OHOS_H */

@@ -2440,6 +2440,7 @@ std::unique_ptr<SkFontScanner> SkFontScanner_Make_FreeType() {
     return std::make_unique<SkFontScanner_FreeType>();
 }
 
+#ifdef ENABLE_TEXT_ENHANCE
 static const struct {
     const char* const name;
     int const weight;
@@ -2575,7 +2576,6 @@ bool SkFontScanner_FreeType::scanFont(SkStreamAsset* stream, FontInfo& info, std
     return true;
 }
 
-#ifdef ENABLE_TEXT_ENHANCE
 /**
  *  Gets fullname from stream, true means success
  */

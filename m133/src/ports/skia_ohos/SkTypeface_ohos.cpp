@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#ifdef ENABLE_TEXT_ENHANCE
 #include "SkTypeface_ohos.h"
 
 #include "securec.h"
@@ -118,7 +119,6 @@ void SkTypeface_OHOS::onGetFamilyName(SkString* familyName) const
     }
 }
 
-#ifdef ENABLE_TEXT_ENHANCE
 void SkTypeface_OHOS::onGetFontPath(SkString* path) const
 {
     if (path == nullptr) {
@@ -128,7 +128,6 @@ void SkTypeface_OHOS::onGetFontPath(SkString* path) const
         *path = fontInfo->fname;
     }
 }
-#endif
 
 /*! To clone a typeface from this typeface
  * \param args the specified font arguments from which the new typeface is created
@@ -172,3 +171,5 @@ const FontInfo* SkTypeface_OHOS::getFontInfo() const
 {
     return fontInfo.get();
 }
+
+#endif // ENABLE_TEXT_ENHANCE

@@ -152,12 +152,13 @@ public:
 
     sk_sp<SkTypeface> legacyMakeTypeface(const char familyName[], SkFontStyle style) const;
 
+#ifdef ENABLE_TEXT_ENHANCE
     // this method is never called -- will be removed
     virtual SkTypeface* onMatchFaceStyle(const SkTypeface*,
                                          const SkFontStyle&) const {
         return nullptr;
     }
-#ifdef ENABLE_TEXT_ENHANCE
+
     std::vector<sk_sp<SkTypeface>> getSystemFonts();
 #endif
 

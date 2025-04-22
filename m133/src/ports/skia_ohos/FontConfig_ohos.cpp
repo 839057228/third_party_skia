@@ -1,6 +1,7 @@
 // Copyright (c) 2023 Huawei Device Co., Ltd. All rights reserved
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+#ifdef ENABLE_TEXT_ENHANCE
 
 #include "FontConfig_ohos.h"
 
@@ -787,3 +788,5 @@ bool FontConfig_OHOS::Font::containChar(SkUnichar unicode) const
     int8_t bit = r & 31;
     return ((range[i] >> bit) & 1) != 0;
 }
+
+#endif // ENABLE_TEXT_ENHANCE
