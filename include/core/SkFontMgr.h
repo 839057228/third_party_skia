@@ -19,6 +19,7 @@
 
 #ifdef OHOS_SUPPORT
 #include <vector>
+#include <unordered_map>
 #endif
 
 #ifdef OHOS_SUPPORT
@@ -179,8 +180,8 @@ public:
      *  Adding a base class interface function to a subclass, generally doesn't go here
      *  0 means success
      */
-    virtual int ParseInstallFontConfig(const std::string& configPath, std::vector<std::string>& fontPathVec)
-    {
+    virtual int ParseInstallFontConfig(const std::string& configPath,
+                                       std::unordered_map<std::string, std::string>& fontPathVec) {
         return ERROR_PARSE_CONFIG_FAILED;
     }
 #endif
