@@ -49,9 +49,7 @@
 #include <type_traits>
 #include <utility>
 
-#ifndef ENABLE_TEXT_ENHANCE
 using namespace skia_private;
-#endif
 
 // HB_FEATURE_GLOBAL_START and HB_FEATURE_GLOBAL_END were not added until HarfBuzz 2.0
 // They would have always worked, they just hadn't been named yet.
@@ -69,7 +67,7 @@ using HBFace   = std::unique_ptr<hb_face_t  , SkFunctionObject<hb_face_destroy> 
 using HBFont   = std::unique_ptr<hb_font_t  , SkFunctionObject<hb_font_destroy>  >;
 using HBBuffer = std::unique_ptr<hb_buffer_t, SkFunctionObject<hb_buffer_destroy>>;
 #else
-template <typename T,typename P,P* p> using resource = std::unique_ptr<T, SkFunctionWrapper<P, p>>;
+template <typename T,typename P,P* p> using resource = std::unique_ptr<T, SkOverloadedFunctionObject<P, p>>;
 using HBBlob   = resource<hb_blob_t     , decltype(hb_blob_destroy)  , hb_blob_destroy  >;
 using HBFace   = resource<hb_face_t     , decltype(hb_face_destroy)  , hb_face_destroy  >;
 using HBFont   = resource<hb_font_t     , decltype(hb_font_destroy)  , hb_font_destroy  >;
@@ -906,7 +904,7 @@ ShaperHarfBuzz::ShaperHarfBuzz(sk_sp<SkUnicode> unicode,
 #ifndef ENABLE_DRAWING_ADAPTER
     , fFontMgr(fallback ? std::move(fallback) : SkFontMgr::RefEmpty())
 #else
-    , fFontMgr(fFontMgr ? std::move(fallback) : RSFontMgr::CreateDefaultFontMgr())
+    , fFontMgr(fallback ? std::move(fallback) : RSFontMgr::CreateDefaultFontMgr())
 #endif
     , fBuffer(std::move(buffer))
     , fUndefinedLanguage(hb_language_from_string("und", -1)) {
@@ -1537,7 +1535,11 @@ ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
 #endif
         HBFont* typefaceFontCached = cache.find(dataId);
         if (!typefaceFontCached) {
+#ifndef ENABLE_DRAWING_ADAPTER
             HBFont typefaceFont(create_typeface_hb_font(*font.currentFont().getTypeface()));
+#else
+            HBFont typefaceFont(create_typeface_hb_font(*const_cast<RSFont&>(font.currentFont()).GetTypeface()));
+#endif
             typefaceFontCached = cache.insert(dataId, std::move(typefaceFont));
         }
         hbFont = create_sub_hb_font(font.currentFont(), *typefaceFontCached);
@@ -1664,9 +1666,7 @@ static sk_sp<SkUnicode> get_unicode() {
 #endif
     return nullptr;
 }
-#ifdef ENABLE_DRAWING_ADAPTER
-namespace SkiaRsText {
-#endif
+
 std::unique_ptr<SkShaper::ScriptRunIterator>
 SkShaper::MakeHbIcuScriptRunIterator(const char* utf8, size_t utf8Bytes) {
     return SkShapers::HB::ScriptRunIterator(utf8, utf8Bytes);
@@ -1776,6 +1776,3 @@ void PurgeCaches() {
     cache.reset();
 }
 }  // namespace SkShapers::HB
-#ifdef ENABLE_DRAWING_ADAPTER
-} // namespace SkiaRsText
-#endif

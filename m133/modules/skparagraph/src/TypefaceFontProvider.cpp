@@ -135,6 +135,15 @@ sk_sp<SkTypeface> TypefaceFontStyleSet::createTypeface(int index) {
 sk_sp<SkTypeface> TypefaceFontStyleSet::matchStyle(const SkFontStyle& pattern) {
     return this->matchStyleCSS3(pattern);
 }
+#else
+SkTypeface* TypefaceFontStyleSet::createTypeface(int index) {
+    SkASSERT(index < fStyles.size());
+    return SkRef(fStyles[index].get());
+}
+
+SkTypeface* TypefaceFontStyleSet::matchStyle(const SkFontStyle& pattern) {
+    return this->matchStyleCSS3(pattern);
+}
 #endif
 
 void TypefaceFontStyleSet::appendTypeface(sk_sp<SkTypeface> typeface) {

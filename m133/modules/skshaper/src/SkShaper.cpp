@@ -44,9 +44,6 @@ std::shared_ptr<RSTypeface> GetRSTypefaceOrDefault(std::shared_ptr<RSTypeface> t
 }
 #endif
 
-#ifdef ENABLE_DRAWING_ADAPTER
-namespace SkiaRsText {
-#endif
 #if !defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
 #ifndef ENABLE_DRAWING_ADAPTER
 std::unique_ptr<SkShaper> SkShaper::Make(sk_sp<SkFontMgr> fallback) {
@@ -393,7 +390,4 @@ void SkTextBlobBuilderRunHandler::commitLine() {
 sk_sp<SkTextBlob> SkTextBlobBuilderRunHandler::makeBlob() {
     return fBuilder.make();
 }
-#endif
-#ifdef ENABLE_DRAWING_ADAPTER
-} // namespace SkiaRsText
 #endif

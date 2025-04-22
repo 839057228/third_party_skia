@@ -567,7 +567,7 @@ public:
     }
 
 #ifdef ENABLE_TEXT_ENHANCE
-    void processPunctuationAndEllipsis(SkTArray<SkUnicode::CodeUnitFlags, true>* results, int i, SkUnichar unichar)
+    void processPunctuationAndEllipsis(skia_private::TArray<SkUnicode::CodeUnitFlags, true>* results, int i, SkUnichar unichar)
     {
         if (SkUnicode_icu::isPunctuation(unichar)) {
             results->at(i) |= SkUnicode::kPunctuation;

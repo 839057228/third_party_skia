@@ -21,10 +21,6 @@
 #include <cstring>
 #include <memory>
 
-#ifdef ENABLE_DRAWING_ADAPTER
-namespace SkiaRsText{
-#endif
-
 class SkShaperPrimitive : public SkShaper {
 public:
     SkShaperPrimitive() {}
@@ -88,7 +84,7 @@ static inline bool is_breaking_whitespace(SkUnichar c) {
 }
 
 static size_t linebreak(const char text[], const char stop[],
-#ifdef UENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_DRAWING_ADAPTER
                         const RSFont& font, SkScalar width,
 #else
                         const SkFont& font, SkScalar width,
@@ -195,7 +191,7 @@ void SkShaperPrimitive::shape(const char* utf8,
                               size_t,
                               SkScalar width,
                               RunHandler* handler) const {
-#ifdef USE_SKIA_TXT
+#ifdef ENABLE_DRAWING_ADAPTER
     RSFont font;
 #else
     SkFont font;
@@ -290,6 +286,3 @@ std::unique_ptr<SkShaper> SkShaper::MakePrimitive() { return SkShapers::Primitiv
 namespace SkShapers::Primitive {
 std::unique_ptr<SkShaper> PrimitiveText() { return std::make_unique<SkShaperPrimitive>(); }
 }  // namespace SkShapers
-#ifdef ENABLE_DRAWING_ADAPTER
-}
-#endif

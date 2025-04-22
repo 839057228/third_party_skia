@@ -13,10 +13,10 @@ namespace textlayout {
 class Decorations {
     public:
     void paint(ParagraphPainter* painter, const TextStyle& textStyle, const TextLine::ClipContext& context, SkScalar baseline);
-#ifndef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_DRAWING_ADAPTER
     SkScalar calculateThickness(const TextStyle& textStyle, const TextLine::ClipContext& context);
 #endif
-#ifndef ENABLE_TEXT_ENHANCE
+#ifdef ENABLE_TEXT_ENHANCE
     void setThickness(SkScalar thickness)
     {
         fThickness = thickness;
