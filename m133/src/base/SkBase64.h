@@ -10,6 +10,7 @@
 
 #include "include/private/base/SkAPI.h"
 #include <cstddef>
+#include "include/private/base/SkAPI.h"
 
 struct SK_API SkBase64 {
 public:

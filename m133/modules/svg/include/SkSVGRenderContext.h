@@ -31,6 +31,7 @@
 #include <memory>
 #include <utility>
 
+static constexpr float DEFAULT_RESIZE_PERCENTAGE = 100;
 class SkCanvas;
 class SkPaint;
 class SkString;
