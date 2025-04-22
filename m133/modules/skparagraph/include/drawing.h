@@ -16,8 +16,6 @@
 #ifndef DRAWING_DEFINED
 #define DRAWING_DEFINED
 
-#ifdef ENABLE_DRAWING_ADAPTER
-
 #include "draw/path.h"
 #include "effect/mask_filter.h"
 #include "effect/path_effect.h"
@@ -58,7 +56,5 @@ using RSXform = RSDrawing::RSXform;
 using RSTextBlobBuilder = RSDrawing::TextBlobBuilder;
 using RSTypeface = RSDrawing::Typeface;
 using RSFontArguments = RSDrawing::FontArguments;
-
-#endif // ENABLE_DRAWING_ADAPTER
 
 #endif  // DRAWING_DEFINED
