@@ -229,6 +229,7 @@ private:
     TextTabs fTextTab;
     SkScalar fParagraphSpacing { 0.0f };
     bool fIsEndAddParagraphSpacing { false };
+    bool fEnableAutoSpace { false };
 #endif
 };
 }  // namespace textlayout
