@@ -4493,6 +4493,11 @@ ohos_static_library("sksl_ext_static") {
       "${skia_modules_dir}/skunicode",
       "${skia_modules_dir}/skresources",
     ]
+
+    if (is_arkui_x) {
+      deps -= [ ":fontmgr_ohos" ]
+    }
+
     public = skia_core_public
     public += skia_codec_public
     public += skia_utils_public
