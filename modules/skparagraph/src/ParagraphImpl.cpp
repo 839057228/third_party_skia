@@ -69,6 +69,7 @@ TextRange textRangeMergeBtoA(const TextRange& a, const TextRange& b) {
     return TextRange(std::min(a.start, b.start), std::max(a.end, b.end));
 }
 
+#ifdef OHOS_SUPPORT
 std::vector<SkUnichar> ParagraphImpl::convertUtf8ToUnicode(const SkString& utf8)
 {
     fUnicodeIndexForUTF8Index.reset();
@@ -87,7 +88,6 @@ std::vector<SkUnichar> ParagraphImpl::convertUtf8ToUnicode(const SkString& utf8)
     return result;
 }
 
-#ifdef OHOS_SUPPORT
 MiddleEllipsisVersion ParagraphImpl::getMiddleEllipsisVersionState()
 {
     if (fParagraphStyle.getMaxLines() == 1 && fParagraphStyle.getEllipsisMod() == EllipsisModal::MIDDLE &&
@@ -530,8 +530,8 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
     }
 #ifdef OHOS_SUPPORT
     this->prepareForMiddleEllipsis(rawWidth);
-#endif
     this->fUnicodeText = convertUtf8ToUnicode(fText);
+#endif
     auto paragraphCache = fFontCollection->getParagraphCache();
 
     if (fState < kShaped) {
@@ -596,10 +596,20 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
         this->fLines.reset();
 #ifdef OHOS_SUPPORT
         // fast path
+        auto singleRunWidth = fRuns[0].fAdvance.fX;
+        bool enableAutoSpace = paragraphStyle().getEnableAutoSpace() || TextParameter::GetAutoSpacingEnable();
+        if(fRuns.size() == 1 && enableAutoSpace) {
+            SkScalar totalFakeSpaceing = 0.0f;
+            ClusterIndex endOfClusters = fClusters.size();
+            for (size_t clusterIndex = 1; clusterIndex < endOfClusters; ++ clusterIndex) {
+                totalFakeSpaceing += (fClusters[clusterIndex].needAutoSpacing()) ? fClusters[clusterIndex - 1].getFontSize() / AUTO_SPACING_WIDTH_RATIO : 0;
+                singleRunWidth += totalFakeSpaceing;
+            }
+        }
         if (!fHasLineBreaks &&
             !fHasWhitespacesInside &&
             fPlaceholders.size() == 1 &&
-            (fRuns.size() == 1 && fRuns[0].fAdvance.fX <= floorWidth - this->detectIndents(0))) {
+            (fRuns.size() == 1 && singleRunWidth <= floorWidth - this->detectIndents(0))) {
             positionShapedTextIntoLine(floorWidth);
         } else if (!paragraphCache->GetStoredLayout(*this)) {
             breakShapedTextIntoLines(floorWidth);
@@ -840,9 +850,6 @@ struct UnicodeIdentifier {
     const std::vector<SkRange<SkUnichar>>& fUnicodeSet;
     explicit UnicodeIdentifier(const std::vector<SkRange<SkUnichar>>& unicodeSet) : fUnicodeSet(unicodeSet) {}
     bool exist(SkUnichar c) const {
-        if (!TextParameter::GetAutoSpacingEnable()) {
-            return false;
-        }
         auto pos = std::upper_bound(fUnicodeSet.begin(), fUnicodeSet.end(), SkRange<SkUnichar>(c, c), cmp);
         if (pos == fUnicodeSet.begin()) {
             return false;
@@ -855,17 +862,18 @@ struct UnicodeIdentifier {
 static const UnicodeIdentifier CJK_IDENTIFIER(CJK_UNICODE_SET);
 static const UnicodeIdentifier WESTERN_IDENTIFIER(WESTERN_UNICODE_SET);
 
-static Cluster::AutoSpacingFlag recognizeUnicodeAutoSpacingFlag(SkUnichar unicode)
+static Cluster::AutoSpacingFlag recognizeUnicodeAutoSpacingFlag(ParagraphImpl& paragraph, SkUnichar unicode)
 {
-    if (WESTERN_IDENTIFIER.exist(unicode)) {
+    bool enableAutoSpaceFlag = paragraph.paragraphStyle().getEnableAutoSpace() || TextParameter::GetAutoSpacingEnable();
+    if (enableAutoSpaceFlag && WESTERN_IDENTIFIER.exist(unicode)) {
         return Cluster::AutoSpacingFlag::Western;
     }
 
-    if (CJK_IDENTIFIER.exist(unicode)) {
+    if (enableAutoSpaceFlag && CJK_IDENTIFIER.exist(unicode)) {
         return Cluster::AutoSpacingFlag::CJK;
     }
 
-    if (unicode == COPYRIGHT_UNICODE) {
+    if (enableAutoSpaceFlag && (unicode == COPYRIGHT_UNICODE)) {
         return Cluster::AutoSpacingFlag::Copyright;
     }
 
@@ -934,7 +942,7 @@ Cluster::Cluster(ParagraphImpl* owner,
         unicode = fOwner->unicodeText()[unicodeStart];
     }
 
-    auto curAutoSpacingFlag = recognizeUnicodeAutoSpacingFlag(unicode);
+    auto curAutoSpacingFlag = recognizeUnicodeAutoSpacingFlag(*fOwner, unicode);
     auto lastAutoSpacingFlag = fOwner->getLastAutoSpacingFlag();
     fNeedAutoSpacing = curAutoSpacingFlag != Cluster::AutoSpacingFlag::NoFlag &&
         curAutoSpacingFlag != lastAutoSpacingFlag && lastAutoSpacingFlag != Cluster::AutoSpacingFlag::NoFlag;
@@ -1231,9 +1239,7 @@ void ParagraphImpl::positionShapedTextIntoLine(SkScalar maxWidth) {
 }
 
 void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
-#ifdef OHOS_SUPPORT
     TEXT_TRACE_FUNC();
-#endif
     resetAutoSpacing();
     TextWrapper textWrapper;
     textWrapper.breakTextIntoLines(
@@ -1256,12 +1262,12 @@ void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
                 // TODO: Take in account clipped edges
                 auto& line = this->addLine(offset, advance, textExcludingSpaces, text, textWithNewlines,
                     clusters, clustersWithGhosts, widthWithSpaces, metrics);
+                line.autoSpacing();
                 if (addEllipsis && this->paragraphStyle().getEllipsisMod() == EllipsisModal::TAIL) {
                     line.createTailEllipsis(noIndentWidth, this->getEllipsis(), true, this->getWordBreakType());
                 } else if (addEllipsis && this->paragraphStyle().getEllipsisMod() == EllipsisModal::HEAD) {
                     line.createHeadEllipsis(noIndentWidth, this->getEllipsis(), true);
                 }
-#ifdef OHOS_SUPPORT
                 else if (getMiddleEllipsisVersionState() == MiddleEllipsisVersion::API_VERSION_GE_20) {
                     line.createMiddleEllipsis(noIndentWidth, this->getEllipsis());
                 } else if (textWrapper.brokeLineWithHyphen()
@@ -1270,9 +1276,7 @@ void ParagraphImpl::breakShapedTextIntoLines(SkScalar maxWidth) {
                                && (this->fUnicodeText[clusters.end - 1] == 0xad))) { // 0xad represents a soft hyphen
                     line.setBreakWithHyphen(true);
                 }
-#endif
-                auto spacing = line.autoSpacing();
-                auto longestLine = std::max(line.width(), line.widthWithEllipsisSpaces()) + spacing;
+                auto longestLine = std::max(line.width(), line.widthWithEllipsisSpaces());
                 fLongestLine = std::max(fLongestLine, longestLine);
                 fLongestLineWithIndent = std::max(fLongestLineWithIndent, longestLine + indent);
             });
