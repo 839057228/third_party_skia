@@ -189,7 +189,7 @@ namespace {
 #ifdef SKIA_OHOS
 void GrRecordingContext::processDrawOpOverCallback() {
     if (fDrawOpOverCallback && fDrawOpCounter > MAX_COUNT) {
-        SK_LOGE("DrawOp [%d] Over Budget.", fDrawOpCounter);
+        SK_LOGE("DrawOp [%{public}d] Over Budget.", fDrawOpCounter);
         fDrawOpOverCallback(fDrawOpCounter);
     } else {
         SK_LOGE("checkVKResult fDrawOpOverCallback nullptr");
