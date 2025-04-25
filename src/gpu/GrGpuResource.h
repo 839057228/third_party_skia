@@ -11,6 +11,9 @@
 #include "include/private/GrResourceKey.h"
 #include "include/private/GrTypesPriv.h"
 #include "include/private/SkNoncopyable.h"
+#ifdef SKIA_OHOS_SINGLE_OWNER
+#include <pthread.h>
+#endif
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
 #include <sstream>
 #endif
@@ -444,6 +447,9 @@ private:
                                          // notifyARefCntIsZero.
 
     bool fRealAlloc = false; // OH ISSUE: real alloc flag
+#ifdef SKIA_OHOS_SINGLE_OWNER
+    pthread_t fTid = pthread_self();
+#endif
 };
 
 class GrGpuResource::ProxyAccess {

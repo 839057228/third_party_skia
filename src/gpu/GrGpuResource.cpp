@@ -60,6 +60,14 @@ void GrGpuResource::registerWithCacheWrapped(GrWrapCacheable wrapType) {
 GrGpuResource::~GrGpuResource() {
     // The cache should have released or destroyed this resource.
     fMagicNum = 0;
+#ifdef SKIA_OHOS_SINGLE_OWNER
+    static bool isRenderService = IsRenderService();
+    if (isRenderService && fTid != pthread_self()) {
+        SK_LOGE("GrGpuResource fTid[%{public}d]", fTid);
+        static const int SIGNO_FOR_OCEAN = 42;
+        raise(SIGNO_FOR_OCEAN);
+    }
+#endif
     SkASSERT(this->wasDestroyed());
 }
 
