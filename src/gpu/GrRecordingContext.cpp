@@ -183,7 +183,7 @@ void GrRecordingContext::registerDrawOpOverCallback(const std::function<void (in
 }
 
 namespace {
-    constexpr int32_t MAX_COUNT = 10000;
+    constexpr int32_t MAX_COUNT = 50000;
 }
 
 #ifdef SKIA_OHOS
