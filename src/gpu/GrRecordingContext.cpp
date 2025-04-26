@@ -198,7 +198,7 @@ void GrRecordingContext::processDrawOpOverCallback() {
 
 bool GrRecordingContext::checkDrawOpOverBudget() {
     static const bool isInRenderService = IsRenderService();
-    if (fDrawOpOverCallback && isInRenderService && fDrawOpCounter >= 0){
+    if (fDrawOpOverCallback && isInRenderService && fDrawOpCounter >= 0) {
         return ++fDrawOpCounter > MAX_COUNT;
     }
     return false;
