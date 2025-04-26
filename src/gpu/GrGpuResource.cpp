@@ -15,6 +15,10 @@
 #include "src/gpu/GrResourceCache.h"
 #include <atomic>
 #include "include/core/SkLog.h"
+#include "include/core/SkTypes.h"
+
+static const int SLEEP_TIME_US = 10000;
+static const int SIGNAL_FOR_OCEAN = 42;
 
 static inline GrResourceCache* get_resource_cache(GrGpu* gpu) {
     SkASSERT(gpu);
@@ -59,6 +63,17 @@ void GrGpuResource::registerWithCacheWrapped(GrWrapCacheable wrapType) {
 
 GrGpuResource::~GrGpuResource() {
     // The cache should have released or destroyed this resource.
+    static const bool isEnabledSkiaSingleOwner =
+    #ifdef SKIA_OHOS_SINGLE_OWNER
+        GetEnableSkiaSingleOwner();
+    #else
+        false;
+    #endif
+    if (isEnabledSkiaSingleOwner && fTid != pthread_self()) {
+        SK_LOGE("GrResource fTid[%{public}d]", fTid);
+        usleep(SLEEP_TIME_US);
+        raise(SIGNAL_FOR_OCEAN);
+    }
     fMagicNum = 0;
     SkASSERT(this->wasDestroyed());
 }

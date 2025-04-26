@@ -11,6 +11,9 @@
 #include "include/private/GrResourceKey.h"
 #include "include/private/GrTypesPriv.h"
 #include "include/private/SkNoncopyable.h"
+#include <mutex>
+#include <unistd.h>
+#include <pthread.h>
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
 #include <sstream>
 #endif
@@ -444,6 +447,8 @@ private:
                                          // notifyARefCntIsZero.
 
     bool fRealAlloc = false; // OH ISSUE: real alloc flag
+
+    pthread_t fTid = pthread_self();
 };
 
 class GrGpuResource::ProxyAccess {
