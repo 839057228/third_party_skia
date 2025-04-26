@@ -177,8 +177,7 @@ bool GrRecordingContext::colorTypeSupportedAsImage(SkColorType colorType) const 
     return format.isValid();
 }
 
-void GrRecordingContext::registerDrawOpOverCallback(const std::function<void (int32_t)>& drawOpOverCallback)
-{
+void GrRecordingContext::registerDrawOpOverCallback(const std::function<void (int32_t)>& drawOpOverCallback) {
     fDrawOpOverCallback = drawOpOverCallback;
 }
 
