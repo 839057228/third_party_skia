@@ -4,6 +4,9 @@
 
 #include "include/core/SkPaint.h"
 #include "include/core/SkTextBlob.h"
+#ifdef ENABLE_DRAWING_ADAPTER
+#include "drawing.h"
+#endif
 
 #include <optional>
 #include <variant>
