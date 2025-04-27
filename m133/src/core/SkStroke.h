@@ -33,7 +33,7 @@ extern int gMaxRecursion[];
     invoked when a geometry or text is drawn in a canvas with the
     kStroke_Mask bit set in the paint.
 */
-class SK_API SkStroke {
+class SkStroke {
 public:
     SkStroke();
     SkStroke(const SkPaint&);

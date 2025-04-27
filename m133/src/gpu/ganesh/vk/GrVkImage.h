@@ -36,7 +36,7 @@ class GrVkGpu;
 class GrVkImageView;
 struct SkISize;
 
-class SK_API GrVkImage : public GrAttachment {
+class GrVkImage : public GrAttachment {
 private:
     class Resource;
 

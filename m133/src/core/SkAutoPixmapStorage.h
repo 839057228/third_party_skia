@@ -18,7 +18,7 @@ class SkData;
 struct SkImageInfo;
 struct SkMask;
 
-class SK_API SkAutoPixmapStorage : public SkPixmap {
+class SkAutoPixmapStorage : public SkPixmap {
 public:
     SkAutoPixmapStorage();
     ~SkAutoPixmapStorage();

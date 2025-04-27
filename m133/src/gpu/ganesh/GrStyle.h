@@ -33,7 +33,7 @@ class SkPath;
  *
  * This will replace GrStrokeInfo as GrStyledShape is deployed.
  */
-class SK_API GrStyle {
+class GrStyle {
 public:
     /**
      * A style object that represents a fill with no path effect.

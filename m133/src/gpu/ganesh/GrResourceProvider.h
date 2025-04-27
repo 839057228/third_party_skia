@@ -56,7 +56,7 @@ enum class Renderable : bool;
 /**
  * A factory for arbitrary resource types.
  */
-class SK_API GrResourceProvider {
+class GrResourceProvider {
 public:
     GrResourceProvider(GrGpu*, GrResourceCache*, skgpu::SingleOwner*);
 

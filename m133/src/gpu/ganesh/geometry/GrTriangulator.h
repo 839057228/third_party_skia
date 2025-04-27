@@ -32,7 +32,7 @@ struct SkRect;
 /**
  * Provides utility functions for converting paths to a collection of triangles.
  */
-class SK_API GrTriangulator {
+class GrTriangulator {
 public:
     constexpr static int kArenaDefaultChunkSize = 16 * 1024;
 

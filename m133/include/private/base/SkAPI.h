@@ -32,7 +32,7 @@
             #define SK_API __attribute__((visibility("default")))
         #endif
     #else
-        #define SK_API __attribute__((visibility("default")))
+        #define SK_API
     #endif
 #endif
 

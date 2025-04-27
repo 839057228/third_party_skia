@@ -67,7 +67,7 @@ struct GrTimerQuery {
     uint32_t query;
 };
 
-class SK_API GrGpu {
+class GrGpu {
 public:
     GrGpu(GrDirectContext* direct);
     virtual ~GrGpu();

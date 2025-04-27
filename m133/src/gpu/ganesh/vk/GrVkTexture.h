@@ -35,7 +35,7 @@ class MutableTextureState;
 enum class Budgeted : bool;
 }  // namespace skgpu
 
-class SK_API GrVkTexture : public GrTexture {
+class GrVkTexture : public GrTexture {
 public:
     static sk_sp<GrVkTexture> MakeNewTexture(GrVkGpu*,
                                              skgpu::Budgeted budgeted,

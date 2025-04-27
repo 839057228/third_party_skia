@@ -35,7 +35,7 @@ struct SkRect;
 
 
 // defaults to use SkBlitter::Choose()
-class SK_API SkDraw : public SkDrawBase {
+class SkDraw : public SkDrawBase {
 public:
     SkDraw();
 

@@ -41,7 +41,7 @@ struct SkPathVerbAnalysis {
     bool     valid;
 };
 
-class SK_API SkPathPriv {
+class SkPathPriv {
 public:
     static SkPathVerbAnalysis AnalyzeVerbs(const uint8_t verbs[], int count);
 

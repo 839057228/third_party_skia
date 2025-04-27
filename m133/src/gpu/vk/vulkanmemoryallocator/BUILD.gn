@@ -16,7 +16,7 @@ source_set("vulkanmemoryallocator") {
   public_configs = [ ":vulkanmemoryallocator_public" ]
 
   include_dirs = [
-    "//third_party/vulkan-headers/include",
+    "../../../../include/third_party/vulkan",
     "../../../../",
   ]
   defines = [ "SK_USE_INTERNAL_VULKAN_HEADERS" ]
