@@ -191,6 +191,43 @@ sk_sp<SkTypeface> SkTypeface::makeClone(const SkFontArguments& args) const {
     return this->onMakeClone(args);
 }
 
+#ifdef ENABLE_TEXT_ENHANCE
+SkFontStyle SkTypeface::FromOldStyle(Style oldStyle) {
+    return SkFontStyle((oldStyle & SkTypeface::kBold) ? SkFontStyle::kBold_Weight
+                                                      : SkFontStyle::kNormal_Weight,
+                       SkFontStyle::kNormal_Width,
+                       (oldStyle & SkTypeface::kItalic) ? SkFontStyle::kItalic_Slant
+                                                        : SkFontStyle::kUpright_Slant);
+}
+
+SkTypeface* SkTypeface::GetDefaultTypeface(Style style) {
+    SkDebugf(" clp  SkTypeface::GetDefaultTypeface() style = %d", style);
+    static SkOnce once[4];
+    static sk_sp<SkTypeface> defaults[4];
+
+    SkASSERT((int)style < 4);
+    once[style]([style] {
+        sk_sp<SkFontMgr> fm(SkFontMgr::RefDefault());
+        auto t = fm->legacyMakeTypeface(nullptr, FromOldStyle(style));
+        defaults[style] = t ? t : SkEmptyTypeface::Make();
+    });
+    return defaults[style].get();
+}
+
+sk_sp<SkTypeface> SkTypeface::MakeDefault() {
+    SkDebugf(" clp  SkTypeface::MakeDefault()");
+    return sk_ref_sp(GetDefaultTypeface());
+}
+
+std::vector<sk_sp<SkTypeface>> SkTypeface::GetSystemFonts()
+{
+    std::vector<sk_sp<SkTypeface>> vecSkTypefaces = SkFontMgr::RefDefault()->getSystemFonts();
+    SkDebugf(" clp  SkTypeface::GetSystemFonts() vecSkTypefaces.size() = %u ", vecSkTypefaces.size());
+    return vecSkTypefaces;
+    //return SkFontMgr::RefDefault()->getSystemFonts();
+}
+#endif
+
 ///////////////////////////////////////////////////////////////////////////////
 
 void SkTypeface::Register(

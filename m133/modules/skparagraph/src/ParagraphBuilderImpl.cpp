@@ -160,6 +160,7 @@ void ParagraphBuilderImpl::addText(const std::u16string& text) {
 #endif
     auto utf8 = SkUnicode::convertUtf16ToUtf8(text);
     fUtf8.append(utf8);
+    SkDebugf(" clp  ParagraphBuilderImpl::addText(const std::u16string& text) fUtf8 = %s utf8 =%s ", fUtf8.c_str(), utf8.c_str());
 }
 
 void ParagraphBuilderImpl::addText(const char* text) {
@@ -167,6 +168,7 @@ void ParagraphBuilderImpl::addText(const char* text) {
     SkASSERT(!fTextIsFinalized);
 #endif
     fUtf8.append(text);
+    SkDebugf(" clp  ParagraphBuilderImpl::addText(const char* text) fUtf8 = %s", fUtf8.c_str());
 }
 
 void ParagraphBuilderImpl::addText(const char* text, size_t len) {
@@ -174,6 +176,7 @@ void ParagraphBuilderImpl::addText(const char* text, size_t len) {
     SkASSERT(!fTextIsFinalized);
 #endif
     fUtf8.append(text, len);
+    SkDebugf(" clp  ParagraphBuilderImpl::addText(const char* text, size_t len) fUtf8 = %s", fUtf8.c_str());
 }
 
 void ParagraphBuilderImpl::addPlaceholder(const PlaceholderStyle& placeholderStyle) {
