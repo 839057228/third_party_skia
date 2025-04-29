@@ -303,8 +303,7 @@ public:
 
 #ifdef ENABLE_DRAWING_ADAPTER
     struct FontInfo {
-        FontInfo(const RSFont font, const TextRange textRange)
-                : fFont(font), fTextRange(textRange) { }
+        FontInfo(const RSFont font, const TextRange textRange) : fFont(font), fTextRange(textRange) {}
         virtual ~FontInfo() = default;
         FontInfo(const FontInfo& ) = default;
         RSFont fFont;

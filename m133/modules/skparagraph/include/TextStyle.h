@@ -351,18 +351,17 @@ private:
     static const std::vector<SkString>* kDefaultFontFamilies;
 
     Decoration fDecoration = {
-            TextDecoration::kNoDecoration,
-            // TODO: switch back to kGaps when (if) switching flutter to skparagraph
+        TextDecoration::kNoDecoration,
 #ifdef ENABLE_TEXT_ENHANCE
-            TextDecorationMode::kGaps,
+        TextDecorationMode::kGaps,
 #else
-            TextDecorationMode::kThrough,
+        TextDecorationMode::kThrough,
 #endif
-            // It does not make sense to draw a transparent object, so we use this as a default
-            // value to indicate no decoration color was set.
-            SK_ColorTRANSPARENT, TextDecorationStyle::kSolid,
-            // Thickness is applied as a multiplier to the default thickness of the font.
-            1.0f};
+        // It does not make sense to draw a transparent object, so we use this as a default
+        // value to indicate no decoration color was set.
+        SK_ColorTRANSPARENT, TextDecorationStyle::kSolid,
+        // Thickness is applied as a multiplier to the default thickness of the font.
+        1.0f};
 
 #ifdef ENABLE_DRAWING_ADAPTER
     RSFontStyle fFontStyle;

@@ -105,6 +105,9 @@ private:
     std::vector<std::shared_ptr<RSFontMgr>> getFontManagerOrder() const;
 
     std::shared_ptr<RSTypeface> matchTypeface(const SkString& familyName, RSFontStyle fontStyle);
+
+    void updateTypefacesMatch(std::vector<std::shared_ptr<RSTypeface>>& typefaces,
+        RSFontStyle fontStyle, const std::optional<FontArguments>& fontArgs);
 #else
     std::vector<sk_sp<SkFontMgr>> getFontManagerOrder() const;
 

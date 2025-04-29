@@ -48,7 +48,6 @@ RunBaseImpl::RunBaseImpl(
     } else if (std::holds_alternative<ParagraphPainter::PaintID>(paint)) {
         fPaint = std::get<ParagraphPainter::PaintID>(paint);
     }
-
 }
 
 #ifdef ENABLE_DRAWING_ADAPTER
@@ -92,7 +91,6 @@ std::vector<RSPoint> RunBaseImpl::getPositions() const
     }
 
     return positions;
-
 }
 
 std::vector<RSPoint> RunBaseImpl::getOffsets() const
@@ -109,7 +107,6 @@ std::vector<RSPoint> RunBaseImpl::getOffsets() const
     }
 
     return offsets;
-
 }
 
 void RunBaseImpl::paint(ParagraphPainter* painter, SkScalar x, SkScalar y)
@@ -258,7 +255,8 @@ SkRect RunBaseImpl::getAllGlyphRectInfo(SkSpan<const SkGlyphID>& runGlyphIdSpan,
     // If the first glyph of run is a blank glyph, you need to add startWhitespaceWidth
     SkScalar x = fClipRect.fLeft + startRect.GetLeft() + startWhiteSpaceWidth;
     SkScalar y = joinRect.GetBottom();
-    SkScalar width = runNotWhiteSpaceWidth - (endAdvance - endRect.GetLeft() - endRect.GetWidth()) - startRect.GetLeft();
+    SkScalar width = runNotWhiteSpaceWidth -
+        (endAdvance - endRect.GetLeft() - endRect.GetWidth()) - startRect.GetLeft();
     SkScalar height = joinRect.GetHeight();
 #else
     SkScalar x = fClipRect.fLeft + startRect.x() + startWhiteSpaceWidth;
@@ -309,7 +307,12 @@ SkRect RunBaseImpl::getImageBounds() const
         startWhiteSpaceWidth += cluster.width();
         ++startNotWhiteSpaceIndex;
     }
+#ifdef ENABLE_DRAWING_ADAPTER
+    SkRect rect = getAllGlyphRectInfo(runGlyphIdSpan, startNotWhiteSpaceIndex, startWhiteSpaceWidth,
+        endWhiteSpaceNum, endAdvance);
+#else
     SkRect rect = getAllGlyphRectInfo(runGlyphIdSpan, startNotWhiteSpaceIndex, startWhiteSpaceWidth, endWhiteSpaceNum, endAdvance);
+#endif
     return {rect.fLeft, rect.fTop, rect.fRight, rect.fBottom};
 }
 

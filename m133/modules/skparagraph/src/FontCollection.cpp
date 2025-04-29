@@ -170,6 +170,31 @@ std::vector<sk_sp<SkTypeface>> FontCollection::findTypefaces(
 }
 
 #ifdef ENABLE_DRAWING_ADAPTER
+void FontCollection::updateTypefacesMatch(std::vector<std::shared_ptr<RSTypeface>>& typefaces,
+    RSFontStyle fontStyle, const std::optional<FontArguments>& fontArgs)
+{
+    std::shared_ptr<RSTypeface> match;
+    for (const auto& familyName : fDefaultFamilyNames) {
+        match = matchTypeface(familyName, fontStyle);
+        if (match) {
+            match = CloneTypeface(match, fontArgs);
+            typefaces.emplace_back(std::move(match));
+        }
+    }
+
+    if (!typefaces.empty()) {
+        return;
+    }
+
+    for (const auto& manager : this->getFontManagerOrder()) {
+        match = RSLegacyMakeTypeface(manager, nullptr, fontStyle);
+        if (match) {
+            typefaces.emplace_back(std::move(match));
+            break;
+        }
+    }
+}
+
 std::vector<std::shared_ptr<RSTypeface>> FontCollection::findTypefaces(const std::vector<SkString>& familyNames,
     RSFontStyle fontStyle, const std::optional<FontArguments>& fontArgs)
 {
@@ -193,24 +218,7 @@ std::vector<std::shared_ptr<RSTypeface>> FontCollection::findTypefaces(const std
     }
 
     if (typefaces.empty()) {
-        std::shared_ptr<RSTypeface> match;
-        for (const auto& familyName : fDefaultFamilyNames) {
-            match = matchTypeface(familyName, fontStyle);
-            if (match) {
-                match = CloneTypeface(match, fontArgs);
-                typefaces.emplace_back(std::move(match));
-            }
-        }
-
-        if (typefaces.empty()) {
-            for (const auto& manager : this->getFontManagerOrder()) {
-                match = RSLegacyMakeTypeface(manager, nullptr, fontStyle);
-                if (match) {
-                    typefaces.emplace_back(std::move(match));
-                    break;
-                }
-            }
-        }
+        FontCollection::updateTypefacesMatch(typefaces, fontStyle, fontArgs);
     }
 
     std::unique_lock<std::shared_mutex> writeLock(mutex_);

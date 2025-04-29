@@ -223,13 +223,14 @@ public:
     void resetJustificationShifts() {
         fJustificationShifts.clear();
     }
+
+    bool isResolved() const;
+
 #ifdef ENABLE_TEXT_ENHANCE
     void resetAutoSpacing() {
         fAutoSpacings.clear();
     }
-#endif
-    bool isResolved() const;
-#ifdef ENABLE_TEXT_ENHANCE
+
     RoundRectType getRoundRectType() const { return fRoundRectType; }
     void setRoundRectType(RoundRectType type) { fRoundRectType = type; }
 
