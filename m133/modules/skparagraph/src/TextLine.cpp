@@ -249,8 +249,7 @@ TextLine::TextLine(ParagraphImpl* owner,
     fHyphenIndex = EMPTY_INDEX;
 #endif
     fLastClipRunLtr = false;
-	
-	// TODO: This is the fix for flutter. Must be removed...
+
     for (auto cluster = &start; cluster <= &end; ++cluster) {
         if (!cluster->run().isPlaceholder()) {
             fShift += cluster->getHalfLetterSpacing();
@@ -718,6 +717,7 @@ SkRect TextLine::extendHeight(const ClipContext& context) const {
 void TextLine::buildTextBlob(TextRange textRange,
                              const TextStyle& style,
                              const ClipContext& context) {
+#ifdef ENABLE_DRAWING_ADAPTER
     if (context.run->placeholderStyle() != nullptr) {
         return;
     }
@@ -732,16 +732,64 @@ void TextLine::buildTextBlob(TextRange textRange,
     }
     record.fVisitor_Run = context.run;
     record.fVisitor_Pos = context.pos;
-#ifdef ENABLE_TEXT_ENHANCE
     record.fVisitor_Size = context.size;
-#endif
+
+    RSTextBlobBuilder builder;
+    if (pathParameters.recordPath) {
+        context.run->copyTo(builder, pathParameters.recordPath, pathParameters.hOffset, pathParameters.vOffset,
+            context.fTextShift, SkToU32(context.pos), context.size);
+    } else {
+        context.run->copyTo(builder, SkToU32(context.pos), context.size);
+    }
+    // when letterspacing < 0, it causes the font is cliped. so the record fClippingNeeded is set false
+    if (context.clippingNeeded) {
+        record.fClipRect = extendHeight(context).makeOffset(this->offset());
+    } else {
+        record.fClipRect = context.clip.makeOffset(this->offset());
+    }
+
+    SkASSERT(nearlyEqual(context.run->baselineShift(), style.getBaselineShift()));
+    SkScalar correctedBaseline = SkScalarFloorToScalar(this->baseline() + style.getBaselineShift() + 0.5);
+    record.fBlob = builder.Make();
+    if (record.fBlob != nullptr) {
+        auto bounds = record.fBlob->Bounds();
+        if (bounds) {
+            record.fBounds.joinPossiblyEmptyRect(SkRect::MakeLTRB(
+                bounds->left_, bounds->top_, bounds->right_, bounds->bottom_));
+        }
+    }
+
+    record.fOffset = SkPoint::Make(this->offset().fX + context.fTextShift,
+        this->offset().fY + correctedBaseline - (context.run ? context.run->fCompressionBaselineShift : 0));
+
+    RSFont font;
+    if (record.fBlob != nullptr && record.fVisitor_Run != nullptr) {
+        font = record.fVisitor_Run->font();
+        if (font.GetTypeface() != nullptr &&
+            (font.GetTypeface()->GetFamilyName().find("Emoji") != std::string::npos ||
+            font.GetTypeface()->GetFamilyName().find("emoji") != std::string::npos)) {
+                record.fBlob->SetEmoji(true);
+        }
+    }
+}
+#else
+    if (context.run->placeholderStyle() != nullptr) {
+        return;
+    }
+
+    fTextBlobCache.emplace_back();
+    TextBlobRecord& record = fTextBlobCache.back();
+
+    if (style.hasForeground()) {
+        record.fPaint = style.getForegroundPaintOrID();
+    } else {
+        std::get<SkPaint>(record.fPaint).setColor(style.getColor());
+    }
+    record.fVisitor_Run = context.run;
+    record.fVisitor_Pos = context.pos;
 
     // TODO: This is the change for flutter, must be removed later
-#ifdef ENABLE_DRAWING_ADAPTER
-    RSTextBlobBuilder builder;
-#else
     SkTextBlobBuilder builder;
-#endif
     if (pathParameters.recordPath) {
         context.run->copyTo(builder,
                             pathParameters.recordPath,
@@ -753,12 +801,9 @@ void TextLine::buildTextBlob(TextRange textRange,
     } else {
         context.run->copyTo(builder, SkToU32(context.pos), context.size);
     }
-#ifdef ENABLE_TEXT_ENHANCE
-    // when letterspacing < 0, it causes the font is cliped. so the record fClippingNeeded is set
-    // false
-#else
+
     record.fClippingNeeded = context.clippingNeeded;
-#endif
+
     if (context.clippingNeeded) {
         record.fClipRect = extendHeight(context).makeOffset(this->offset());
     } else {
@@ -768,41 +813,15 @@ void TextLine::buildTextBlob(TextRange textRange,
     SkASSERT(nearlyEqual(context.run->baselineShift(), style.getBaselineShift()));
     SkScalar correctedBaseline =
             SkScalarFloorToScalar(this->baseline() + style.getBaselineShift() + 0.5);
-#ifndef ENABLE_DRAWING_ADAPTER
     record.fBlob = builder.make();
     if (record.fBlob != nullptr) {
         record.fBounds.joinPossiblyEmptyRect(record.fBlob->bounds());
     }
-    record.fBlob = builder.Make();
-    if (record.fBlob != nullptr) {
-        auto bounds = record.fBlob->Bounds();
-        if (bounds) {
-            record.fBounds.joinPossiblyEmptyRect(
-                    SkRect::MakeLTRB(bounds->left_, bounds->top_, bounds->right_, bounds->bottom_));
-        }
-    }
-#endif
-
     record.fOffset =
             SkPoint::Make(this->offset().fX + context.fTextShift,
-#ifdef ENABLE_TEXT_ENHANCE
-                          this->offset().fY + correctedBaseline -
-                                  (context.run ? context.run->fCompressionBaselineShift : 0));
-#else
                           this->offset().fY + correctedBaseline);
-#endif
-#ifdef ENABLE_DRAWING_ADAPTER
-    RSFont font;
-    if (record.fBlob != nullptr && record.fVisitor_Run != nullptr) {
-        font = record.fVisitor_Run->font();
-        if (font.GetTypeface() != nullptr &&
-            (font.GetTypeface()->GetFamilyName().find("Emoji") != std::string::npos ||
-             font.GetTypeface()->GetFamilyName().find("emoji") != std::string::npos)) {
-            record.fBlob->SetEmoji(true);
-        }
-    }
-#endif
 }
+#endif
 
 #ifdef ENABLE_DRAWING_ADAPTER
 void TextLine::TextBlobRecord::paint(ParagraphPainter* painter, SkScalar x, SkScalar y) {
@@ -1555,30 +1574,29 @@ std::unique_ptr<Run> TextLine::shapeString(const SkString& str, const Cluster* c
 #endif
 
     // Try the fallback
-    if (fOwner->fontCollection()->fontFallbackEnabled()) {
-#ifdef ENABLE_TEXT_ENHANCE
-        const char* ch = str.c_str();
-        SkUnichar unicode = nextUtf8Unit(&ch, str.c_str() + str.size());
-#else
-    const char* ch = ellipsis.c_str();
-    SkUnichar unicode = SkUTF::NextUTF8WithReplacement(&ch, ellipsis.c_str() + ellipsis.size());
-#endif
-        // We do not expect emojis in ellipsis so if they appeat there
-        // they will not be resolved with the pretiest color emoji font
-        auto typeface = fOwner->fontCollection()->defaultFallback(
-                unicode, textStyle.getFontStyle(), textStyle.getLocale());
-        if (typeface) {
 #ifdef ENABLE_DRAWING_ADAPTER
-            if (textStyle.getFontArguments()) {
-                typeface = fOwner->fontCollection()->CloneTypeface(typeface, textStyle.getFontArguments());
-            }
-            auto run = shaped(typeface, true);
-            if (run->isResolved()) {
-                return run;
-            }
+    if (!fOwner->fontCollection()->fontFallbackEnabled()) {
+        // Check the current font
+        auto finalRun = shaped(const_cast<RSFont&>(run.fFont).GetTypeface(), false);
+        if (finalRun->isResolved()) {
+            return finalRun;
+        }
+        return finalRun;
+    }
+    const char* ch = str.c_str();
+    SkUnichar unicode = nextUtf8Unit(&ch, str.c_str() + str.size());
+
+    auto typeface = fOwner->fontCollection()->defaultFallback(
+        unicode, textStyle.getFontStyle(), textStyle.getLocale());
+    if (typeface) {
+        if (textStyle.getFontArguments()) {
+            typeface = fOwner->fontCollection()->CloneTypeface(typeface, textStyle.getFontArguments());
+        }
+        auto run = shaped(typeface, true);
+        if (run->isResolved()) {
+            return run;
         }
     }
-
     // Check the current font
     auto finalRun = shaped(const_cast<RSFont&>(run.fFont).GetTypeface(), false);
     if (finalRun->isResolved()) {
@@ -1586,10 +1604,19 @@ std::unique_ptr<Run> TextLine::shapeString(const SkString& str, const Cluster* c
     }
     return finalRun;
 #else
-            ellipsisRun = shaped(typeface, fOwner->fontCollection()->getFallbackManager());
-            if (ellipsisRun->isResolved()) {
-                return ellipsisRun;
-            }
+    if (!fOwner->fontCollection()->fontFallbackEnabled()) {
+        return ellipsisRun;
+    }
+    const char* ch = ellipsis.c_str();
+    SkUnichar unicode = SkUTF::NextUTF8WithReplacement(&ch, ellipsis.c_str() + ellipsis.size());
+    // We do not expect emojis in ellipsis so if they appeat there
+    // they will not be resolved with the pretiest color emoji font
+    auto typeface = fOwner->fontCollection()->defaultFallback(unicode, textStyle.getFontStyle(),
+        textStyle.getLocale());
+    if (typeface) {
+        ellipsisRun = shaped(typeface, fOwner->fontCollection()->getFallbackManager());
+        if (ellipsisRun->isResolved()) {
+            return ellipsisRun;
         }
     }
     return ellipsisRun;

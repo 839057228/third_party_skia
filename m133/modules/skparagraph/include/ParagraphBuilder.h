@@ -90,8 +90,6 @@ public:
 
     virtual void SetUnicode(sk_sp<SkUnicode> unicode) = 0;
 #endif
-
-
     // Resets this builder to its initial state, discarding any text, styles, placeholders that have
     // been added, but keeping the initial ParagraphStyle.
     virtual void Reset() = 0;

@@ -273,6 +273,7 @@ public:
     bool shapeTextIntoEndlessLine();
 #ifdef ENABLE_TEXT_ENHANCE
     void positionShapedTextIntoLine(SkScalar maxWidth);
+    void buildClusterPlaceholder(Run& run, size_t runIndex);
 #endif
     void breakShapedTextIntoLines(SkScalar maxWidth);
 

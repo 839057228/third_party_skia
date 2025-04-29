@@ -62,11 +62,11 @@ using namespace skia_private;
 
 namespace {
 #ifdef ENABLE_TEXT_ENHANCE
-template <typename T,typename P,P* p> using resource = std::unique_ptr<T, SkOverloadedFunctionObject<P, p>>;
-using HBBlob   = resource<hb_blob_t     , decltype(hb_blob_destroy)  , hb_blob_destroy  >;
-using HBFace   = resource<hb_face_t     , decltype(hb_face_destroy)  , hb_face_destroy  >;
-using HBFont   = resource<hb_font_t     , decltype(hb_font_destroy)  , hb_font_destroy  >;
-using HBBuffer = resource<hb_buffer_t   , decltype(hb_buffer_destroy), hb_buffer_destroy>;
+template <typename T, typename P, P* p> using resource = std::unique_ptr<T, SkOverloadedFunctionObject<P, p>>;
+using HBBlob   = resource<hb_blob_t, decltype(hb_blob_destroy), hb_blob_destroy>;
+using HBFace   = resource<hb_face_t, decltype(hb_face_destroy), hb_face_destroy>;
+using HBFont   = resource<hb_font_t, decltype(hb_font_destroy), hb_font_destroy>;
+using HBBuffer = resource<hb_buffer_t, decltype(hb_buffer_destroy), hb_buffer_destroy>;
 #else
 using HBBlob   = std::unique_ptr<hb_blob_t  , SkFunctionObject<hb_blob_destroy>  >;
 using HBFace   = std::unique_ptr<hb_face_t  , SkFunctionObject<hb_face_destroy>  >;
@@ -891,21 +891,18 @@ private:
               RunHandler*) const override;
 };
 
-#ifdef ENABLE_DRAWING_ADAPTER
+
 ShaperHarfBuzz::ShaperHarfBuzz(sk_sp<SkUnicode> unicode,
-                               HBBuffer buffer, std::shared_ptr<RSFontMgr> fallback)
-#else
-ShaperHarfBuzz::ShaperHarfBuzz(sk_sp<SkUnicode> unicode,
-                               HBBuffer buffer, sk_sp<SkFontMgr> fallback)
-#endif
-    : fUnicode(unicode)
 #ifdef ENABLE_DRAWING_ADAPTER
-    , fFontMgr(fallback ? std::move(fallback) : RSFontMgr::CreateDefaultFontMgr())
+                               HBBuffer buffer, std::shared_ptr<RSFontMgr> fallback) : fUnicode(unicode),
+                               fFontMgr(fallback ? std::move(fallback) : RSFontMgr::CreateDefaultFontMgr()),
 #else
-    , fFontMgr(fallback ? std::move(fallback) : SkFontMgr::RefEmpty())
+                               HBBuffer buffer, sk_sp<SkFontMgr> fallback) : fUnicode(unicode),
+                               fFontMgr(fallback ? std::move(fallback) : SkFontMgr::RefEmpty()),
 #endif
-    , fBuffer(std::move(buffer))
-    , fUndefinedLanguage(hb_language_from_string("und", -1)) {
+                               fBuffer(std::move(buffer)),
+                               fUndefinedLanguage(hb_language_from_string("und", -1))
+{
 #if defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
     SkASSERT(fUnicode);
 #endif
