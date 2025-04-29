@@ -219,21 +219,28 @@ sk_sp<SkTypeface> SkFontMgr::legacyMakeTypeface(const char familyName[], SkFontS
 #ifdef ENABLE_TEXT_ENHANCE
 std::vector<sk_sp<SkTypeface>> SkFontMgr::getSystemFonts()
 {
+    SkDebugf(" clp  SkFontMgr::getSystemFonts() ");
     return this->onGetSystemFonts();
 }
 
 std::vector<sk_sp<SkTypeface>> SkFontMgr::onGetSystemFonts() const
 {
+    // std::vector<sk_sp<SkTypeface>> vecSkTypefaces = SkFontMgr::RefDefault()->onGetSystemFonts();
+    // SkDebugf(" clp  SkFontMgr::onGetSystemFonts() vecSkTypefaces.size() = %u ", vecSkTypefaces.size());
+    // return vecSkTypefaces;
+    //return SkFontMgr::RefDefault()->onGetSystemFonts();
     return {};
 }
 #endif
 
 sk_sp<SkFontMgr> SkFontMgr::RefEmpty() {
+    SkDebugf(" clp  SkFontMgr::RefEmpty() ");
     static sk_sp<SkFontMgr> singleton(new SkEmptyFontMgr);
     return singleton;
 }
 
 sk_sp<SkFontMgr> SkFontMgr::RefDefault() {
+    SkDebugf(" clp  SkFontMgr::RefDefault() ");
     static SkOnce once;
     static sk_sp<SkFontMgr> singleton;
 

@@ -16,6 +16,7 @@ using namespace ErrorCode;
  */
 SkFontMgr_OHOS::SkFontMgr_OHOS(const char* path)
 {
+    SkDebugf(" clp  SkFontMgr_New_OHOS path = %s", path);
     fFontConfig = std::make_shared<FontConfig_OHOS>(fFontScanner, path);
     fFamilyCount = fFontConfig->getFamilyCount();
 }
@@ -464,6 +465,7 @@ int SkFontMgr_OHOS::GetFontFullName(int fontFd, std::vector<SkByteArray> &fullna
  */
 sk_sp<SkFontMgr> SkFontMgr_New_OHOS(const char* fname)
 {
+    SkDebugf(" clp  SkFontMgr_New_OHOS fname = %s", fname);
     return sk_make_sp<SkFontMgr_OHOS>(fname);
 }
 

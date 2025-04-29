@@ -1478,6 +1478,10 @@ ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
                                   Feature const * const features, size_t const featuresSize) const
 {
     size_t utf8runLength = utf8End - utf8Start;
+    SkDebugf(" clp  ShaperHarfBuzz::shape  000 "
+        " utf8 = %s utf8Bytes = %zu utf8runLength = %zu ",
+        utf8,  utf8Bytes, utf8runLength);
+
     ShapedRun run(RunHandler::Range(utf8Start - utf8, utf8runLength),
                   font.currentFont(), bidi.currentLevel(), nullptr, 0);
 

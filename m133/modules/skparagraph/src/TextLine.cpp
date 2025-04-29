@@ -280,6 +280,8 @@ void TextLine::paint(ParagraphPainter* painter,
 #endif
 
 void TextLine::paint(ParagraphPainter* painter, SkScalar x, SkScalar y) {
+    SkDebugf("clp 000 TextLine::paint('%s'): painter = %p x =%f y = %f \n", 
+        fOwner->text().data(),  painter, x, y);
 #ifdef ENABLE_TEXT_ENHANCE
     prepareRoundRect();
     fIsArcText = false;
@@ -359,6 +361,8 @@ void TextLine::paint(ParagraphPainter* painter, SkScalar x, SkScalar y) {
                 });
     }
 
+    SkDebugf("clp 500 TextLine::paint('%s'): painter = %p x =%f y = %f \n", 
+        fOwner->text().data(),  painter, x, y);
     this->ensureTextBlobCachePopulated();
 
     for (auto& record : fTextBlobCache) {
@@ -718,6 +722,8 @@ SkRect TextLine::extendHeight(const ClipContext& context) const {
 void TextLine::buildTextBlob(TextRange textRange,
                              const TextStyle& style,
                              const ClipContext& context) {
+    SkDebugf("clp 000  TextLine::buildTextBlob('%s'): textRange.start = %zu  textRange.end = %zu \n", 
+        fOwner->text().data(),  textRange.start, textRange.end);
     if (context.run->placeholderStyle() != nullptr) {
         return;
     }
@@ -773,6 +779,8 @@ void TextLine::buildTextBlob(TextRange textRange,
     if (record.fBlob != nullptr) {
         record.fBounds.joinPossiblyEmptyRect(record.fBlob->bounds());
     }
+#else
+
     record.fBlob = builder.Make();
     if (record.fBlob != nullptr) {
         auto bounds = record.fBlob->Bounds();
@@ -806,6 +814,8 @@ void TextLine::buildTextBlob(TextRange textRange,
 
 #ifdef ENABLE_DRAWING_ADAPTER
 void TextLine::TextBlobRecord::paint(ParagraphPainter* painter, SkScalar x, SkScalar y) {
+    SkDebugf("clp 000 TextLine::TextBlobRecord::paint('%s'): painter = %p x =%f y = %f \n", 
+        fVisitor_Run->owner()->text().data(),  painter, x, y);
     if (fClippingNeeded) {
         painter->save();
         painter->clipRect(fClipRect.makeOffset(x, y));

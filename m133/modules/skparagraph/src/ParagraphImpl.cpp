@@ -489,6 +489,7 @@ void ParagraphImpl::prepareForMiddleEllipsis(SkScalar rawWidth)
 #endif
 
 void ParagraphImpl::layout(SkScalar rawWidth) {
+    SkDebugf("clp 000 layout('%s', %f): %f %f\n", fText.c_str(), rawWidth, fMinIntrinsicWidth, fMaxIntrinsicWidth);
 #ifdef ENABLE_TEXT_ENHANCE
     TEXT_TRACE_FUNC();
     fLineNumber = 1;
@@ -673,7 +674,7 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
         fLineNumber = std::max(size_t(1), fLines.size());
     }
 #endif
-    //SkDebugf("layout('%s', %f): %f %f\n", fText.c_str(), rawWidth, fMinIntrinsicWidth, fMaxIntrinsicWidth);
+    SkDebugf("clp 900 layout('%s', %f): %f %f\n", fText.c_str(), rawWidth, fMinIntrinsicWidth, fMaxIntrinsicWidth);
 }
 
 void ParagraphImpl::paint(SkCanvas* canvas, SkScalar x, SkScalar y) {
@@ -682,6 +683,8 @@ void ParagraphImpl::paint(SkCanvas* canvas, SkScalar x, SkScalar y) {
 }
 
 void ParagraphImpl::paint(ParagraphPainter* painter, SkScalar x, SkScalar y) {
+    SkDebugf("clp 000 ParagraphImpl::paint('%s'): %f %f painter = %p x =%f y = %f fLines = %zu \n", 
+        fText.c_str(),  fMinIntrinsicWidth, fMaxIntrinsicWidth, painter, x, y, fLines.size());
     for (auto& line : fLines) {
         line.paint(painter, x, y);
     }
