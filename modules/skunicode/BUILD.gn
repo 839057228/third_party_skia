@@ -11,6 +11,10 @@ declare_args() {
   skunicode_tests_enabled = true
 }
 
+config("no_cxx") {
+  defines = [ "U_SHOW_CPLUSPLUS_API=0" ]
+}
+
 if (skia_use_icu || skia_use_client_icu) {
   config("public_config") {
     include_dirs = [ "include" ]
@@ -50,14 +54,18 @@ if (skia_use_icu || skia_use_client_icu) {
         deps += [ "${skia_third_party_dir}/icu:headers" ]
       } else {
         sources += skia_unicode_builtin_icu_sources
-        deps += [ "${skia_third_party_dir}/icu" ]
+        #deps += [ "${skia_third_party_dir}/icu" ]
+        external_deps = [
+          "icu:shared_icuuc"
+        ]
         if (is_arkui_x) {
           deps -= [ "${skia_third_party_dir}/icu" ]
           deps += [ "//third_party/icu/icu4c:static_icuuc" ]
           include_dirs += [ "//third_party/icu/icu4c/source/common" ]
         }
       }
-      configs += [ "../../third_party/icu/config:no_cxx" ]
+      #configs += [ "../../third_party/icu/config:no_cxx" ]
+      config += [ ":no_cxx" ]
     } else if (skia_use_client_icu) {
       sources += skia_unicode_client_icu_sources
       defines += [ "SK_UNICODE_CLIENT_IMPLEMENTATION" ]

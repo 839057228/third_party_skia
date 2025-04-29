@@ -36,6 +36,7 @@
                 "jsoncpp",
                 "egl",
                 "opengles",
+                "harfbuzz",
                 "faultloggerd"
             ],
             "third_party": [
