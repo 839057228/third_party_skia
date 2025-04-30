@@ -47,6 +47,10 @@ public:
       SkRect clip;
       SkScalar fExcludedTrailingSpaces;
       bool clippingNeeded;
+#ifdef ENABLE_TEXT_ENHANCE
+      bool fIsTrimTrailingSpaceWidth{false};
+      SkScalar fTrailingSpaceWidth{0.0f};
+#endif
     };
 
 #ifdef ENABLE_TEXT_ENHANCE

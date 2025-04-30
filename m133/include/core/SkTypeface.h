@@ -117,6 +117,7 @@ public:
 
 #ifdef ENABLE_TEXT_ENHANCE
     static std::vector<sk_sp<SkTypeface>> GetSystemFonts();
+    static sk_sp<SkTypeface> MakeDeserialize(SkStream*);
 #endif
 
     /**
@@ -282,6 +283,9 @@ public:
      */
     void getFamilyName(SkString* name) const;
 
+#ifdef ENABLE_TEXT_ENHANCE
+    void getFontPath(SkString* path) const;
+#endif
     /**
      *  Return the PostScript name for this typeface.
      *  Value may change based on variation parameters.
@@ -335,6 +339,14 @@ public:
      */
     SkRect getBounds() const;
 
+#ifdef ENABLE_TEXT_ENHANCE
+    bool isCustomTypeface() const;
+    void setIsCustomTypeface(bool isCustom);
+    bool isThemeTypeface() const;
+    void setIsThemeTypeface(bool isTheme);
+    uint32_t GetHash() const;
+    void SetHash(uint32_t hash);
+#endif
     // PRIVATE / EXPERIMENTAL -- do not call
     void filterRec(SkScalerContextRec* rec) const {
         this->onFilterRec(rec);
@@ -454,13 +466,19 @@ private:
 
     friend class SkFontPriv;         // getGlyphToUnicodeMap
 
+#ifdef ENABLE_TEXT_ENHANCE
+    mutable uint32_t hash_{0};
+#endif
 private:
     SkTypefaceID        fUniqueID;
     SkFontStyle         fStyle;
     mutable SkRect      fBounds;
     mutable SkOnce      fBoundsOnce;
     bool                fIsFixedPitch;
-
+#ifdef ENABLE_TEXT_ENHANCE
+    bool                fIsCustom = false;
+    bool                fIsTheme = false;
+#endif
     using INHERITED = SkWeakRefCnt;
 };
 #endif
