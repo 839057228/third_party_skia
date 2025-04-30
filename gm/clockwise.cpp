@@ -72,6 +72,12 @@ public:
 
     const char* name() const final { return "ClockwiseTestProcessor"; }
 
+    SkString getShaderDfxInfo() const override
+    {
+        SkString format;
+        format.printf("ClockwiseTestProcessor getShaderDfxInfo");
+        return format;
+    }
     void addToKey(const GrShaderCaps&, GrProcessorKeyBuilder* b) const final {
         b->add32(fReadSkFragCoord);
     }

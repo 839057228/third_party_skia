@@ -45,7 +45,12 @@ public:
         SkASSERT(false);
         return nullptr;
     }
-
+    SkString getShaderDfxInfo() const override
+    {
+        SkString format;
+        format.printf("SampleCoordEffect getShaderDfxInfo");
+        return format;
+    }
     void onAddToKey(const GrShaderCaps&, GrProcessorKeyBuilder*) const override {}
 
     bool onIsEqual(const GrFragmentProcessor&) const override {

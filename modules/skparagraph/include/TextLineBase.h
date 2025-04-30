@@ -36,7 +36,11 @@ public:
     virtual std::unique_ptr<TextLineBase> createTruncatedLine(double width, EllipsisModal ellipsisMode,
         const std::string& ellipsisStr) = 0;
     virtual double getTypographicBounds(double* ascent, double* descent, double* leading) const = 0;
+#ifndef USE_SKIA_TXT
+    virtual SkRect getImageBounds() const = 0;
+#else
     virtual RSRect getImageBounds() const = 0;
+#endif
     virtual double getTrailingSpaceWidth() const = 0;
     virtual int32_t getStringIndexForPosition(SkPoint point) const = 0;
     virtual double getOffsetForStringIndex(int32_t index) const = 0;

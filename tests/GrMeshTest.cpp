@@ -447,7 +447,12 @@ public:
             return new (ptr) MeshTestProcessor(instanced, hasVertexBuffer);
         });
     }
-
+    SkString getShaderDfxInfo() const override
+    {
+        SkString format;
+        format.printf("MeshTestProcessor getShaderDfxInfo");
+        return format;
+    }
     const char* name() const override { return "GrMeshTestProcessor"; }
 
     void addToKey(const GrShaderCaps&, GrProcessorKeyBuilder* b) const final {

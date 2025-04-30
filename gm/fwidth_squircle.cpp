@@ -69,6 +69,12 @@ public:
 
     const char* name() const override { return "FwidthSquircleTestProcessor"; }
 
+    SkString getShaderDfxInfo() const override
+    {
+        SkString format;
+        format.printf("FwidthSquircleTestProcessor getShaderDfxInfo");
+        return format;
+    }
     void addToKey(const GrShaderCaps&, GrProcessorKeyBuilder*) const final {}
 
     std::unique_ptr<ProgramImpl> makeProgramImpl(const GrShaderCaps&) const final;

@@ -25,6 +25,12 @@ public:
     void onAddToKey(const GrShaderCaps&, GrProcessorKeyBuilder*) const override {}
     bool onIsEqual(const GrFragmentProcessor& that) const override { return this == &that; }
     std::unique_ptr<GrFragmentProcessor> clone() const override { return nullptr; }
+    SkString getShaderDfxInfo() const override
+    {
+        SkString format;
+        format.printf("SimpleDSLEffect getShaderDfxInfo");
+        return format;
+    }
 
     std::unique_ptr<ProgramImpl> onMakeProgramImpl() const override {
         class Impl : public ProgramImpl {

@@ -31,8 +31,9 @@ static_library("particles") {
     sources = skia_particle_sources
     configs += [
       "../../:skia_private",
-      "../../:our_vulkan_headers",
+      # "../../:our_vulkan_headers",
       "../../:skia_wno",
     ]
+    external_deps = [ "vulkan-headers:vulkan_headers" ]
   }
 }

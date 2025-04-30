@@ -167,7 +167,7 @@ DEF_TEST(Vertices_clipping, reporter) {
 
 // skia comit change number: 926863
 DEF_TEST(Vertices_invalid, reporter) {
-    auto surf = SkSurfaces::Raster(SkImageInfo::MakeN32Premul(10, 10));
+    auto surf = SkSurface::MakeRaster(SkImageInfo::MakeN32Premul(10, 10));
 
     constexpr SkPoint    verts[] = {{0, 0}, {1, 0}, {1, 1}};
     constexpr SkColor   colors[] = {SK_ColorRED, SK_ColorGREEN, SK_ColorBLUE};

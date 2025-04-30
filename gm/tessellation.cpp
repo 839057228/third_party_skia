@@ -58,7 +58,12 @@ public:
         this->setVertexAttributes(&kPositionAttrib, 1);
         this->setWillUseTessellationShaders();
     }
-
+    SkString getShaderDfxInfo() const override
+    {
+        SkString format;
+        format.printf("TessellationTestTriShader getShaderDfxInfo");
+        return format;
+    }
 private:
     const char* name() const final { return "TessellationTestTriShader"; }
     void addToKey(const GrShaderCaps&, GrProcessorKeyBuilder*) const final {}
@@ -180,7 +185,12 @@ public:
     const char* name() const final { return "TessellationTestRectShader"; }
 
     void addToKey(const GrShaderCaps&, GrProcessorKeyBuilder*) const final {}
-
+    SkString getShaderDfxInfo() const override
+    {
+        SkString format;
+        format.printf("TessellationTestRectShader getShaderDfxInfo");
+        return format;
+    }
 private:
     class Impl : public ProgramImpl {
     public:

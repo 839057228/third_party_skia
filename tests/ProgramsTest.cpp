@@ -45,7 +45,12 @@ public:
     static std::unique_ptr<GrFragmentProcessor> Make() {
         return std::unique_ptr<GrFragmentProcessor>(new BigKeyProcessor);
     }
-
+    SkString getShaderDfxInfo() const override
+    {
+        SkString format;
+        format.printf("BigKeyProcessor getShaderDfxInfo");
+        return format;
+    }
     const char* name() const override { return "Big_Ole_Key"; }
 
     std::unique_ptr<ProgramImpl> onMakeProgramImpl() const override {
@@ -91,7 +96,12 @@ public:
     static std::unique_ptr<GrFragmentProcessor> Make(std::unique_ptr<GrFragmentProcessor> fp) {
         return std::unique_ptr<GrFragmentProcessor>(new BlockInputFragmentProcessor(std::move(fp)));
     }
-
+    SkString getShaderDfxInfo() const override
+    {
+        SkString format;
+        format.printf("BlockInputFragmentProcessor getShaderDfxInfo");
+        return format;
+    }
     const char* name() const override { return "Block_Input"; }
 
     std::unique_ptr<ProgramImpl> onMakeProgramImpl() const override {
