@@ -115,6 +115,10 @@ bool drawMaskSDFBlur(GrRecordingContext* rContext, skgpu::v1::SurfaceDrawContext
     #ifndef SK_IGNORE_GPU_DITHER
     paintFP = make_dither_effect(rContext, std::move(paintFP), ditherRange, rContext->priv().caps());
     #endif
+    if (!paintFP) {
+        SK_LOGE("SDFBlur::drawMaskSDFBlur : Failed to create paintFP");
+        return false;
+    }
     paint.setColorFragmentProcessor(std::move(paintFP));
     sdc->drawRect(clip, std::move(paint), GrAA::kYes, matrix,
                   SkRect::MakeXYWH(0, 0, maskBounds.width(), maskBounds.height()));
