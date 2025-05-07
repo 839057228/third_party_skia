@@ -27,7 +27,7 @@ public:
 private:
 #if !defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
     void shape(const char* utf8, size_t utf8Bytes,
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
                const RSFont& srcFont,
 #else
                const SkFont& srcFont,
@@ -54,7 +54,7 @@ private:
                SkScalar width,
                RunHandler*) const override;
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     void shapeProcessUtf(const char* utf8, size_t utf8Bytes, SkScalar width, RunHandler* handler,
         RSFont font, std::unique_ptr<SkGlyphID[]>& glyphs, std::unique_ptr<SkScalar[]>& advances) const;
 #endif
@@ -89,7 +89,7 @@ static inline bool is_breaking_whitespace(SkUnichar c) {
 }
 
 static size_t linebreak(const char text[], const char stop[],
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
                         const RSFont& font, SkScalar width,
 #else
                         const SkFont& font, SkScalar width,
@@ -165,7 +165,7 @@ void SkShaperPrimitive::shape(const char* utf8,
 
 void SkShaperPrimitive::shape(const char* utf8,
                               size_t utf8Bytes,
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
                               const RSFont& font,
 #else
                               const SkFont& font,
@@ -186,10 +186,9 @@ void SkShaperPrimitive::shape(const char* utf8,
 }
 #endif
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
 void SkShaperPrimitive::shapeProcessUtf(const char* utf8, size_t utf8Bytes, SkScalar width, RunHandler* handler,
-    RSFont font, std::unique_ptr<SkGlyphID[]>& glyphs, std::unique_ptr<SkScalar[]>& advances) const
-{
+    RSFont font, std::unique_ptr<SkGlyphID[]>& glyphs, std::unique_ptr<SkScalar[]>& advances) const {
     size_t glyphOffset = 0;
     size_t utf8Offset = 0;
     do {
@@ -250,7 +249,7 @@ void SkShaperPrimitive::shape(const char* utf8,
                               size_t,
                               SkScalar width,
                               RunHandler* handler) const {
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     RSFont font;
     if (!fontRuns.atEnd()) {
         fontRuns.consume();

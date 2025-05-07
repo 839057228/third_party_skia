@@ -566,19 +566,6 @@ public:
         return SkUnicode_icu::extractWords((uint16_t*)utf16.c_str(), utf16.size(), locale, results);
     }
 
-#ifdef ENABLE_TEXT_ENHANCE
-    void processPunctuationAndEllipsis(skia_private::TArray<SkUnicode::CodeUnitFlags, true>* results,
-        int i, SkUnichar unichar)
-    {
-        if (SkUnicode_icu::isPunctuation(unichar)) {
-            results->at(i) |= SkUnicode::kPunctuation;
-        }
-        if (SkUnicode_icu::isEllipsis(unichar)) {
-            results->at(i) |= SkUnicode::kEllipsis;
-        }
-    }
-#endif
-
     bool getUtf8Words(const char utf8[],
                       int utf8Units,
                       const char* locale,
@@ -615,6 +602,16 @@ public:
     }
 
 #ifdef ENABLE_TEXT_ENHANCE
+    void processPunctuationAndEllipsis(skia_private::TArray<SkUnicode::CodeUnitFlags, true>* results,
+        int i, SkUnichar unichar) {
+        if (SkUnicode_icu::isPunctuation(unichar)) {
+            results->at(i) |= SkUnicode::kPunctuation;
+        }
+        if (SkUnicode_icu::isEllipsis(unichar)) {
+            results->at(i) |= SkUnicode::kEllipsis;
+        }
+    }
+
     bool computeCodeUnitFlags(char utf8[], int utf8Units, bool replaceTabs,
                               TArray<SkUnicode::CodeUnitFlags, true>* results) override {
         results->clear();

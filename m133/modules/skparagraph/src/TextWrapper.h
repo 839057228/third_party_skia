@@ -201,14 +201,12 @@ public:
                             const AddLineToParagraph& addLine);
 #ifdef ENABLE_TEXT_ENHANCE
     void updateMetricsWithPlaceholder(std::vector<Run*>& runs, bool iterateByCluster);
+    bool brokeLineWithHyphen() const { return fBrokeLineWithHyphen; }
 #endif
     SkScalar height() const { return fHeight; }
     SkScalar minIntrinsicWidth() const { return fMinIntrinsicWidth; }
     SkScalar maxIntrinsicWidth() const { return fMaxIntrinsicWidth; }
     bool exceededMaxLines() const { return fExceededMaxLines; }
-#ifdef ENABLE_TEXT_ENHANCE
-    bool brokeLineWithHyphen() const { return fBrokeLineWithHyphen; }
-#endif
 
 private:
 #ifdef ENABLE_TEXT_ENHANCE

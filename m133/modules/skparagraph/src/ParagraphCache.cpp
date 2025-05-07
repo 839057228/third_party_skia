@@ -68,8 +68,9 @@ public:
 private:
     static uint32_t mix(uint32_t hash, uint32_t data);
     uint32_t computeHash() const;
+#ifdef ENABLE_TEXT_ENHANCE
     void computeHashMix(uint32_t& hash) const;
-
+#endif
     SkString fText;
     TArray<Placeholder, true> fPlaceholders;
     TArray<Block, true> fTextStyles;
@@ -140,8 +141,7 @@ uint32_t ParagraphCacheKey::mix(uint32_t hash, uint32_t data) {
 }
 
 #ifdef ENABLE_TEXT_ENHANCE
-void ParagraphCacheKey::computeHashMix(uint32_t& hash) const
-{
+void ParagraphCacheKey::computeHashMix(uint32_t& hash) const {
     hash = mix(hash, SkGoodHash()(relax(fParagraphStyle.getHeight())));
     hash = mix(hash, SkGoodHash()(fParagraphStyle.getTextDirection()));
     hash = mix(hash, SkGoodHash()(fParagraphStyle.getReplaceTabCharacters() ? 1 : 0));

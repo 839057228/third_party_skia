@@ -216,7 +216,7 @@ public:
     void createHeadEllipsis(SkScalar maxWidth, const SkString& ellipsis, bool ltr);
 #endif
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     void paint(ParagraphPainter* painter, const RSPath* path, SkScalar hOffset, SkScalar vOffset);
 #endif
 
@@ -255,7 +255,7 @@ public:
 
     std::unique_ptr<Run> shapeEllipsis(const SkString& ellipsis, const Cluster* cluster);
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     std::vector<std::unique_ptr<RunBase>> getGlyphRuns() const;
     double getTypographicBounds(double* ascent, double* descent, double* leading) const;
     RSRect getImageBounds() const;
@@ -371,7 +371,7 @@ private:
         void paint(ParagraphPainter* painter);
 #endif
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
         std::shared_ptr<RSTextBlob> fBlob;
 #else
         sk_sp<SkTextBlob> fBlob;

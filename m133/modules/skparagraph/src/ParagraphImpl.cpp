@@ -163,13 +163,9 @@ int32_t ParagraphImpl::unresolvedGlyphs() {
     return fUnresolvedGlyphs;
 }
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
 bool ParagraphImpl::GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
     std::vector<RSFontMetrics>& fontMetrics) {
-#else
-bool ParagraphImpl::GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
-    std::vector<SkFontMetrics>& fontMetrics) {
-#endif
     if (lineNumber > fLines.size() || !lineNumber ||
         !fLines[lineNumber - 1].getLineAllRuns().size()) {
         return false;
@@ -188,18 +184,11 @@ bool ParagraphImpl::GetLineFontMetrics(const size_t lineNumber, size_t& charNumb
             if (++runClock > currentRunCharNumber) {
                 break;
             }
-#ifdef ENABLE_DRAWING_ADAPTER
             RSFontMetrics newFontMetrics;
             targetRun.fFont.GetMetrics(&newFontMetrics);
-#else
-            SkFontMetrics newFontMetrics;
-            targetRun.fFont.getMetrics(&newFontMetrics);
-#endif
-#ifdef ENABLE_TEXT_ENHANCE
             auto decompressFont = targetRun.fFont;
             scaleFontWithCompressionConfig(decompressFont, ScaleOP::DECOMPRESS);
             metricsIncludeFontPadding(&newFontMetrics, decompressFont);
-#endif
             fontMetrics.emplace_back(newFontMetrics);
         }
     }
@@ -207,6 +196,7 @@ bool ParagraphImpl::GetLineFontMetrics(const size_t lineNumber, size_t& charNumb
     charNumber = lineCharCount;
     return true;
 }
+#endif
 
 std::unordered_set<SkUnichar> ParagraphImpl::unresolvedCodepoints() {
     return fUnresolvedCodepoints;
@@ -637,9 +627,9 @@ void ParagraphImpl::layout(SkScalar rawWidth) {
         fState = kFormatted;
     }
 
-#ifdef ENABLE_TEXT_ENHANCE
     if (fParagraphStyle.getMaxLines() == 0) {
         fHeight = 0;
+#ifdef ENABLE_TEXT_ENHANCE
         fLines.clear();
 #endif
     }
@@ -687,7 +677,7 @@ void ParagraphImpl::paint(ParagraphPainter* painter, SkScalar x, SkScalar y) {
     }
 }
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
 void ParagraphImpl::paint(ParagraphPainter* painter, RSPath* path, SkScalar hOffset, SkScalar vOffset) {
     auto& style = fTextStyles[0].fStyle;
     float align = 0.0f;
@@ -1520,7 +1510,7 @@ void ParagraphImpl::formatLines(SkScalar maxWidth) {
 #endif
 }
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
 void ParagraphImpl::resolveStrut() {
     auto strutStyle = this->paragraphStyle().getStrutStyle();
     if (!strutStyle.getStrutEnabled() || strutStyle.getFontSize() < 0) {
@@ -1966,7 +1956,7 @@ void ParagraphImpl::computeEmptyMetrics() {
       textStyle.getFontFamilies(), textStyle.getFontStyle(), textStyle.getFontArguments());
     auto typeface = typefaces.empty() ? nullptr : typefaces.front();
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     RSFont font(typeface, textStyle.getFontSize(), 1, 0);
 #else
     SkFont font(typeface, textStyle.getFontSize());
@@ -2192,7 +2182,7 @@ void ParagraphImpl::ensureUTF16Mapping() {
 }
 
 void ParagraphImpl::visit(const Visitor& visitor) {
-#ifndef ENABLE_DRAWING_ADAPTER
+#ifndef ENABLE_TEXT_ENHANCE
     int lineNumber = 0;
     for (auto& line : fLines) {
         line.ensureTextBlobCachePopulated();
@@ -2238,7 +2228,7 @@ void ParagraphImpl::visit(const Visitor& visitor) {
 #endif
 }
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
 int ParagraphImpl::getLineNumberAt(TextIndex codeUnitIndex) const {
     for (size_t i = 0; i < fLines.size(); ++i) {
         auto& line = fLines[i];
@@ -2431,7 +2421,7 @@ bool ParagraphImpl::getClosestUTF16GlyphInfoAt(SkScalar dx, SkScalar dy, GlyphIn
     return getGlyphInfoAtUTF16Offset(utf16Offset, glyphInfo);
 }
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
 RSFont ParagraphImpl::getFontAt(TextIndex codeUnitIndex) const
 {
     for (auto& run : fRuns) {
@@ -2453,7 +2443,7 @@ SkFont ParagraphImpl::getFontAt(TextIndex codeUnitIndex) const {
 }
 #endif
 
-#ifndef ENABLE_DRAWING_ADAPTER
+#ifndef ENABLE_TEXT_ENHANCE
 SkFont ParagraphImpl::getFontAtUTF16Offset(size_t codeUnitIndex) {
     ensureUTF16Mapping();
     if (codeUnitIndex >= SkToSizeT(fUTF8IndexForUTF16Index.size())) {
@@ -2478,7 +2468,7 @@ std::vector<Paragraph::FontInfo> ParagraphImpl::getFonts() const {
     return results;
 }
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
 RSFontMetrics ParagraphImpl::measureText()
 {
     RSFontMetrics metrics;
@@ -2513,41 +2503,6 @@ RSFontMetrics ParagraphImpl::measureText()
         }
         fGlyphsBoundsTop = std::min(fGlyphsBoundsTop, bounds.GetTop());
         fGlyphsBoundsBottom = std::max(fGlyphsBoundsBottom, bounds.GetBottom());
-    }
-    fGlyphsBoundsRight = realWidth + fGlyphsBoundsLeft;
-    return metrics;
-}
-#else
-SkFontMetrics ParagraphImpl::measureText() {
-    SkFontMetrics metrics;
-    if (fRuns.empty()) {
-        return metrics;
-    }
-
-    const auto& firstFont = fRuns.front().font();
-    SkRect firstBounds;
-    auto firstStr = text(fRuns.front().textRange());
-    firstFont.getMetrics(&metrics);
-    firstFont.measureText(firstStr.data(), firstStr.size(), SkTextEncoding::kUTF8, &firstBounds, nullptr);
-    fGlyphsBoundsTop = firstBounds.top();
-    fGlyphsBoundsBottom = firstBounds.bottom();
-    fGlyphsBoundsLeft = firstBounds.left();
-    SkScalar realWidth = 0;
-    for (size_t i = 0; i < fRuns.size(); ++i) {
-        auto run = fRuns[i];
-        const auto& font = run.font();
-        SkRect bounds;
-        auto str = text(run.textRange());
-        auto advance = font.measureText(str.data(), str.size(), SkTextEncoding::kUTF8, &bounds, nullptr);
-        realWidth += advance;
-        if (i == 0) {
-            realWidth -= ((advance - (bounds.right() - bounds.left())) / 2);
-        }
-        if (i == (fRuns.size() - 1)) {
-            realWidth -= ((advance - (bounds.right() - bounds.left())) / 2);
-        }
-        fGlyphsBoundsTop = std::min(fGlyphsBoundsTop, bounds.top());
-        fGlyphsBoundsBottom = std::max(fGlyphsBoundsBottom, bounds.bottom());
     }
     fGlyphsBoundsRight = realWidth + fGlyphsBoundsLeft;
     return metrics;
@@ -2737,7 +2692,7 @@ std::unique_ptr<Paragraph> ParagraphImpl::CloneSelf()
 
 #endif
 
-#ifndef ENABLE_DRAWING_ADAPTER
+#ifndef ENABLE_TEXT_ENHANCE
 void ParagraphImpl::extendedVisit(const ExtendedVisitor& visitor) {
     int lineNumber = 0;
     for (auto& line : fLines) {

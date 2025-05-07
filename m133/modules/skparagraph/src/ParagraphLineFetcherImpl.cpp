@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include "ParagraphLineFetcherImpl.h"
 #ifdef ENABLE_TEXT_ENHANCE
+#include "ParagraphLineFetcherImpl.h"
 namespace skia {
 namespace textlayout {
 ParagraphLineFetcherImpl::ParagraphLineFetcherImpl(
