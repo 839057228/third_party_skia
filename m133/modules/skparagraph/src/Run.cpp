@@ -539,6 +539,7 @@ bool Run::isTrailingSpaceIncluded(const ClusterRange& fTextLineClusterRange,
 }
 #endif
 
+#ifdef ENABLE_TEXT_ENHANCE
 void Run::updateMetrics(InternalLineMetrics* endlineMetrics) {
 
     SkASSERT(isPlaceholder());
@@ -560,13 +561,8 @@ void Run::updateMetrics(InternalLineMetrics* endlineMetrics) {
     fFontMetrics.fLeading = 0;
     switch (placeholderStyle->fAlignment) {
         case PlaceholderAlignment::kBaseline:
-#ifdef ENABLE_TEXT_ENHANCE
             fFontMetrics.fAscent = baselineAdjustment - height - offset;
             fFontMetrics.fDescent = baselineAdjustment - offset;
-#else
-            fFontMetrics.fAscent = baselineAdjustment - offset;
-            fFontMetrics.fDescent = baselineAdjustment + height - offset;
-#endif
             break;
 
         case PlaceholderAlignment::kAboveBaseline:
@@ -580,29 +576,19 @@ void Run::updateMetrics(InternalLineMetrics* endlineMetrics) {
             break;
 
         case PlaceholderAlignment::kTop:
-#ifdef ENABLE_TEXT_ENHANCE
             fFontMetrics.fAscent = endlineMetrics->ascent();
-#endif
             fFontMetrics.fDescent = height + fFontMetrics.fAscent;
             break;
 
         case PlaceholderAlignment::kBottom:
-#ifdef ENABLE_TEXT_ENHANCE
             fFontMetrics.fDescent = endlineMetrics->descent();
-#endif
             fFontMetrics.fAscent = fFontMetrics.fDescent - height;
             break;
 
         case PlaceholderAlignment::kMiddle:
-#ifdef ENABLE_TEXT_ENHANCE
             auto mid = (endlineMetrics->ascent() + endlineMetrics->descent()) / PARAM_TWO;
             fFontMetrics.fDescent = mid + height / PARAM_TWO;
             fFontMetrics.fAscent = mid - height / PARAM_TWO;
-#else
-            auto mid = (-fFontMetrics.fDescent - fFontMetrics.fAscent)/2.0;
-            fFontMetrics.fDescent = height/2.0 - mid;
-            fFontMetrics.fAscent =  - height/2.0 - mid;
-#endif
             break;
     }
 
@@ -611,6 +597,63 @@ void Run::updateMetrics(InternalLineMetrics* endlineMetrics) {
     // Make sure the placeholder can fit the line
     endlineMetrics->add(this);
 }
+#else
+void Run::updateMetrics(InternalLineMetrics* endlineMetrics) {
+
+    SkASSERT(isPlaceholder());
+    auto placeholderStyle = this->placeholderStyle();
+    // Difference between the placeholder baseline and the line bottom
+    SkScalar baselineAdjustment = 0;
+    switch (placeholderStyle->fBaseline) {
+        case TextBaseline::kAlphabetic:
+            break;
+
+        case TextBaseline::kIdeographic:
+            baselineAdjustment = endlineMetrics->deltaBaselines() / 2;
+            break;
+    }
+
+    auto height = placeholderStyle->fHeight;
+    auto offset = placeholderStyle->fBaselineOffset;
+
+    fFontMetrics.fLeading = 0;
+    switch (placeholderStyle->fAlignment) {
+        case PlaceholderAlignment::kBaseline:
+            fFontMetrics.fAscent = baselineAdjustment - offset;
+            fFontMetrics.fDescent = baselineAdjustment + height - offset;
+            break;
+
+        case PlaceholderAlignment::kAboveBaseline:
+            fFontMetrics.fAscent = baselineAdjustment - height;
+            fFontMetrics.fDescent = baselineAdjustment;
+            break;
+
+        case PlaceholderAlignment::kBelowBaseline:
+            fFontMetrics.fAscent = baselineAdjustment;
+            fFontMetrics.fDescent = baselineAdjustment + height;
+            break;
+
+        case PlaceholderAlignment::kTop:
+            fFontMetrics.fDescent = height + fFontMetrics.fAscent;
+            break;
+
+        case PlaceholderAlignment::kBottom:
+            fFontMetrics.fAscent = fFontMetrics.fDescent - height;
+            break;
+
+        case PlaceholderAlignment::kMiddle:
+            auto mid = (-fFontMetrics.fDescent - fFontMetrics.fAscent)/2.0;
+            fFontMetrics.fDescent = height/2.0 - mid;
+            fFontMetrics.fAscent =  - height/2.0 - mid;
+            break;
+    }
+
+    this->calculateMetrics();
+
+    // Make sure the placeholder can fit the line
+    endlineMetrics->add(this);
+}
+#endif
 
 SkScalar Cluster::sizeToChar(TextIndex ch) const {
     if (ch < fTextRange.start || ch >= fTextRange.end) {

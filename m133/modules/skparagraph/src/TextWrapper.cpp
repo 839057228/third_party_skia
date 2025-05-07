@@ -1209,9 +1209,8 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
     for (auto cluster = fEndLine.endCluster(); cluster < endOfClusters; ++cluster) {
         if (cluster->isHardBreak()) {
         } else if (
-                // TODO: Trying to deal with flutter rounding problem. Must be removed...
-                SkScalar width = fWords.width() + fClusters.width() + cluster->width();
-                breaker.breakLine(width)) {
+            SkScalar width = fWords.width() + fClusters.width() + cluster->width();
+            breaker.breakLine(width)) {
             if (cluster->isWhitespaceBreak()) {
                 // It's the end of the word
                 fClusters.extend(cluster);
@@ -1269,7 +1268,8 @@ void TextWrapper::lookAhead(SkScalar maxWidth, Cluster* endOfClusters, bool appl
                     if (SkScalar shortLength = fWords.width() + nextShortWordLength;
                         !breaker.breakLine(shortLength)) {
                         // We can add the short word to the existing line
-                        fClusters = TextStretch(fClusters.startCluster(), nextNonBreakingSpace, fClusters.metrics().getForceStrut());
+                        fClusters = TextStretch(fClusters.startCluster(), nextNonBreakingSpace,
+                            fClusters.metrics().getForceStrut());
                         fMinIntrinsicWidth = std::max(fMinIntrinsicWidth, nextShortWordLength);
                         fWords.extend(fClusters);
                     } else {
@@ -1499,7 +1499,6 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
         maxRunMetrics = fEndLine.metrics();
         maxRunMetrics.fForceStrut = false;
 
-        // TODO: keep start/end/break info for text and runs but in a better way that below
         TextRange textExcludingSpaces(fEndLine.startCluster()->textRange().start, fEndLine.endCluster()->textRange().end);
         TextRange text(fEndLine.startCluster()->textRange().start, fEndLine.breakCluster()->textRange().start);
         TextRange textIncludingNewlines(fEndLine.startCluster()->textRange().start, startLine->textRange().start);
@@ -1574,7 +1573,6 @@ void TextWrapper::breakTextIntoLines(ParagraphImpl* parent,
     }
 
     // We finished formatting the text but we need to scan the rest for some numbers
-    // TODO: make it a case of a normal flow
     if (fEndLine.endCluster() != nullptr) {
         auto lastWordLength = 0.0f;
         auto cluster = fEndLine.endCluster();

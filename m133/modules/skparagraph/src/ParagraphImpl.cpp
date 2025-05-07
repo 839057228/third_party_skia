@@ -1125,6 +1125,69 @@ void ParagraphImpl::middleEllipsisAddText(size_t charStart,
 }
 #endif
 
+#ifdef ENABLE_TEXT_ENHANCE
+void ParagraphImpl::buildClusterPlaceholder(Run& run, size_t runIndex)
+{
+    if (run.isPlaceholder()) {
+        // Add info to cluster indexes table (text -> cluster)
+        for (auto i = run.textRange().start; i < run.textRange().end; ++i) {
+          fClustersIndexFromCodeUnit[i] = fClusters.size();
+        }
+        // There are no glyphs but we want to have one cluster
+        fClusters.emplace_back(this, runIndex, 0ul, 1ul, this->text(run.textRange()),
+            run.advance().fX, run.advance().fY);
+        fCodeUnitProperties[run.textRange().start] |= SkUnicode::CodeUnitFlags::kSoftLineBreakBefore;
+        fCodeUnitProperties[run.textRange().end] |= SkUnicode::CodeUnitFlags::kSoftLineBreakBefore;
+    } else {
+        // Walk through the glyph in the direction of input text
+        run.iterateThroughClustersInTextOrder([&run, runIndex, this](size_t glyphStart,
+            size_t glyphEnd, size_t charStart, size_t charEnd, SkScalar width, SkScalar height) {
+            SkASSERT(charEnd >= charStart);
+            // Add info to cluster indexes table (text -> cluster)
+            for (auto i = charStart; i < charEnd; ++i) {
+              fClustersIndexFromCodeUnit[i] = fClusters.size();
+            }
+            middleEllipsisAddText(charStart, charEnd, allTextWidth, width, run.leftToRight());
+            SkSpan<const char> text(fText.c_str() + charStart, charEnd - charStart);
+            fClusters.emplace_back(this, runIndex, glyphStart, glyphEnd, text, width, height);
+            fCodeUnitProperties[charStart] |= SkUnicode::CodeUnitFlags::kGlyphClusterStart;
+        });
+    }
+}
+
+// Clusters in the order of the input text
+void ParagraphImpl::buildClusterTable()
+{
+    // It's possible that one grapheme includes few runs; we cannot handle it
+    // so we break graphemes by the runs instead
+    // It's not the ideal solution and has to be revisited later
+    int cluster_count = 1;
+    for (auto& run : fRuns) {
+        cluster_count += run.isPlaceholder() ? 1 : run.size();
+        fCodeUnitProperties[run.fTextRange.start] |= SkUnicode::CodeUnitFlags::kGraphemeStart;
+        fCodeUnitProperties[run.fTextRange.start] |= SkUnicode::CodeUnitFlags::kGlyphClusterStart;
+    }
+    if (!fRuns.empty()) {
+        fCodeUnitProperties[fRuns.back().textRange().end] |= SkUnicode::CodeUnitFlags::kGraphemeStart;
+        fCodeUnitProperties[fRuns.back().textRange().end] |= SkUnicode::CodeUnitFlags::kGlyphClusterStart;
+    }
+    fClusters.reserve_exact(fClusters.size() + cluster_count);
+
+    // Walk through all the run in the direction of input text
+    for (auto& run : fRuns) {
+        auto runIndex = run.index();
+        auto runStart = fClusters.size();
+        buildClusterPlaceholder(run, runIndex);
+
+        fCodeUnitProperties[run.textRange().start] |= SkUnicode::CodeUnitFlags::kGlyphClusterStart;
+
+        run.setClusterRange(runStart, fClusters.size());
+        fMaxIntrinsicWidth += run.advance().fX;
+    }
+    fClustersIndexFromCodeUnit[fText.size()] = fClusters.size();
+    fClusters.emplace_back(this, EMPTY_RUN, 0, 0, this->text({fText.size(), fText.size()}), 0, 0);
+}
+#else
 // Clusters in the order of the input text
 void ParagraphImpl::buildClusterTable() {
     // It's possible that one grapheme includes few runs; we cannot handle it
@@ -1157,11 +1220,7 @@ void ParagraphImpl::buildClusterTable() {
             fCodeUnitProperties[run.textRange().end] |= SkUnicode::CodeUnitFlags::kSoftLineBreakBefore;
         } else {
             // Walk through the glyph in the direction of input text
-#ifdef ENABLE_TEXT_ENHANCE
-            run.iterateThroughClustersInTextOrder([&run, runIndex, this](size_t glyphStart,
-#else
             run.iterateThroughClustersInTextOrder([runIndex, this](size_t glyphStart,
-#endif
                                                                    size_t glyphEnd,
                                                                    size_t charStart,
                                                                    size_t charEnd,
@@ -1172,9 +1231,6 @@ void ParagraphImpl::buildClusterTable() {
                 for (auto i = charStart; i < charEnd; ++i) {
                   fClustersIndexFromCodeUnit[i] = fClusters.size();
                 }
-#ifdef ENABLE_TEXT_ENHANCE
-                middleEllipsisAddText(charStart, charEnd, allTextWidth, width, run.leftToRight());
-#endif
                 SkSpan<const char> text(fText.c_str() + charStart, charEnd - charStart);
                 fClusters.emplace_back(this, runIndex, glyphStart, glyphEnd, text, width, height);
                 fCodeUnitProperties[charStart] |= SkUnicode::CodeUnitFlags::kGlyphClusterStart;
@@ -1188,6 +1244,7 @@ void ParagraphImpl::buildClusterTable() {
     fClustersIndexFromCodeUnit[fText.size()] = fClusters.size();
     fClusters.emplace_back(this, EMPTY_RUN, 0, 0, this->text({fText.size(), fText.size()}), 0, 0);
 }
+#endif
 
 bool ParagraphImpl::shapeTextIntoEndlessLine() {
 #ifdef ENABLE_TEXT_ENHANCE
@@ -1463,33 +1520,27 @@ void ParagraphImpl::formatLines(SkScalar maxWidth) {
 #endif
 }
 
+#ifdef ENABLE_DRAWING_ADAPTER
 void ParagraphImpl::resolveStrut() {
     auto strutStyle = this->paragraphStyle().getStrutStyle();
     if (!strutStyle.getStrutEnabled() || strutStyle.getFontSize() < 0) {
         return;
     }
 
-    auto typefaces = fFontCollection->findTypefaces(strutStyle.getFontFamilies(), strutStyle.getFontStyle(), std::nullopt);
+    auto typefaces = fFontCollection->findTypefaces(strutStyle.getFontFamilies(),
+        strutStyle.getFontStyle(), std::nullopt);
     if (typefaces.empty()) {
         SkDEBUGF("Could not resolve strut font\n");
         return;
     }
 
-#ifdef ENABLE_DRAWING_ADAPTER
     RSFont font(typefaces.front(), strutStyle.getFontSize(), 1, 0);
     RSFontMetrics metrics;
     RSFont compressFont = font;
     scaleFontWithCompressionConfig(compressFont, ScaleOP::COMPRESS);
     compressFont.GetMetrics(&metrics);
     metricsIncludeFontPadding(&metrics, font);
-#else
-    SkFont font(typefaces.front(), strutStyle.getFontSize());
-    SkFontMetrics metrics;
-    font.getMetrics(&metrics);
-    const SkScalar strutLeading = strutStyle.getLeading() < 0 ? 0 : strutStyle.getLeading() * strutStyle.getFontSize();
-#endif
 
-#ifdef ENABLE_TEXT_ENHANCE
     if (strutStyle.getHeightOverride()) {
         auto strutHeight = metrics.fDescent - metrics.fAscent;
         auto strutMultiplier = strutStyle.getHeight() * strutStyle.getFontSize();
@@ -1504,7 +1555,27 @@ void ParagraphImpl::resolveStrut() {
                 metrics.fDescent,
                 strutStyle.getLeading() < 0 ? 0 : strutStyle.getLeading() * strutStyle.getFontSize());
     }
+    fStrutMetrics.setForceStrut(this->paragraphStyle().getStrutStyle().getForceStrutHeight());
+}
 #else
+void ParagraphImpl::resolveStrut() {
+    auto strutStyle = this->paragraphStyle().getStrutStyle();
+    if (!strutStyle.getStrutEnabled() || strutStyle.getFontSize() < 0) {
+        return;
+    }
+
+    std::vector<sk_sp<SkTypeface>> typefaces = fFontCollection->findTypefaces(strutStyle.getFontFamilies(),
+        strutStyle.getFontStyle(), std::nullopt);
+    if (typefaces.empty()) {
+        SkDEBUGF("Could not resolve strut font\n");
+        return;
+    }
+
+    SkFont font(typefaces.front(), strutStyle.getFontSize());
+    SkFontMetrics metrics;
+    font.getMetrics(&metrics);
+    const SkScalar strutLeading = strutStyle.getLeading() < 0 ? 0 : strutStyle.getLeading() * strutStyle.getFontSize();
+
     if (strutStyle.getHeightOverride()) {
         SkScalar strutAscent = 0.0f;
         SkScalar strutDescent = 0.0f;
@@ -1535,9 +1606,9 @@ void ParagraphImpl::resolveStrut() {
                 metrics.fDescent,
                 strutLeading);
     }
-#endif
     fStrutMetrics.setForceStrut(this->paragraphStyle().getStrutStyle().getForceStrutHeight());
 }
+#endif
 
 BlockRange ParagraphImpl::findAllBlocks(TextRange textRange) {
     BlockIndex begin = EMPTY_BLOCK;

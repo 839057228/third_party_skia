@@ -189,12 +189,13 @@ public:
                                                   SkVector offset,
                                                   SkVector advance,
                                                   InternalLineMetrics metrics,
-                                                  bool addEllipsis
 #ifdef ENABLE_TEXT_ENHANCE
-                                                  , SkScalar lineIndent,
-                                                  SkScalar noIndentWidth
+                                                  bool addEllipsis,
+                                                  SkScalar lineIndent,
+                                                  SkScalar noIndentWidth)>;
+#else
+                                                  bool addEllipsis)>;
 #endif
-                                                   )>;
     void breakTextIntoLines(ParagraphImpl* parent,
                             SkScalar maxWidth,
                             const AddLineToParagraph& addLine);
