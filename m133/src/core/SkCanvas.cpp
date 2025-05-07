@@ -208,7 +208,7 @@ SkCanvas::MCRec::MCRec(const MCRec* prev) : fDevice(prev->fDevice), fMatrix(prev
     SkASSERT(fDevice);
 }
 
-SkCanvas::MCRec::~MCRec() {}
+SK_ALWAYS_INLINE SkCanvas::MCRec::~MCRec() {}
 
 void SkCanvas::MCRec::newLayer(sk_sp<SkDevice> layerDevice,
                                FilterSpan filters,
