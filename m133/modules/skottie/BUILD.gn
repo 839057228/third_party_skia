@@ -29,6 +29,9 @@ if (skia_enable_skottie) {
       "../skshaper",
       "../skunicode",
     ]
+    if (is_ohos) {
+      external_deps = [ "hitrace:hitrace_meter" ]
+    }
   }
 
   if (defined(is_skia_standalone)) {
@@ -72,6 +75,9 @@ if (skia_enable_skottie) {
           "tests/Text.cpp",
         ]
 
+        if (is_ohos) {
+          external_deps = [ "hitrace:hitrace_meter" ]
+        }
         deps = [
           ":skottie",
           "../..:skia",

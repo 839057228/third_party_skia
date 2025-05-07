@@ -72,6 +72,9 @@ if (skia_enable_skparagraph && skia_enable_skshaper && skia_enable_skunicode &&
           (skia_use_icu || skia_use_libgrapheme || skia_use_icu4x)) {
         testonly = true
         sources = skparagraph_tests
+        if (is_ohos) {
+          external_deps = [ "hitrace:hitrace_meter" ]
+        }
         deps = [
           ":skparagraph",
           "../..:skia",
