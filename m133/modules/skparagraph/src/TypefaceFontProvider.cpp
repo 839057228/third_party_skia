@@ -20,7 +20,7 @@ void TypefaceFontProvider::onGetFamilyName(int index, SkString* familyName) cons
 SkFontStyleSet* TypefaceFontProvider::onMatchFamily(const char familyName[]) const {
     auto found = fRegisteredFamilies.find(SkString(familyName));
     if (found) {
-      return SkRef((*found).get());
+        return SkRef((*found).get());
     }
     return nullptr;
 }
@@ -29,14 +29,13 @@ sk_sp<SkFontStyleSet> TypefaceFontProvider::onMatchFamily(const char familyName[
     auto found = fRegisteredFamilies.find(SkString(familyName));
     return found ? *found : nullptr;
 }
-#endif
 
-#ifndef ENABLE_TEXT_ENHANCE
 sk_sp<SkFontStyleSet> TypefaceFontProvider::onCreateStyleSet(int index) const {
     SkASSERT(index < fRegisteredFamilies.count());
     auto found = fRegisteredFamilies.find(fFamilyNames[index]);
     return found ? *found : nullptr;
 }
+
 sk_sp<SkTypeface> TypefaceFontProvider::onMatchFamilyStyle(const char familyName[], const SkFontStyle& pattern) const {
     sk_sp<SkFontStyleSet> sset(this->matchFamily(familyName));
     if (sset) {

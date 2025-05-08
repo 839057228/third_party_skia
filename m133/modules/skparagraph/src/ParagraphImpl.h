@@ -65,7 +65,7 @@ struct StyleBlock {
 };
 
 struct ResolvedFontDescriptor {
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     ResolvedFontDescriptor(TextIndex index, RSFont font)
         : fFont(font), fTextStart(index) { }
     RSFont fFont;
@@ -123,9 +123,9 @@ public:
     void layout(SkScalar width) override;
     void paint(SkCanvas* canvas, SkScalar x, SkScalar y) override;
     void paint(ParagraphPainter* canvas, SkScalar x, SkScalar y) override;
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     void paint(ParagraphPainter* canvas, RSPath* path, SkScalar hOffset, SkScalar vOffset) override;
-#endif // ENABLE_DRAWING_ADAPTER
+#endif // ENABLE_TEXT_ENHANCE
     std::vector<TextBox> getRectsForRange(unsigned start,
                                           unsigned end,
                                           RectHeightStyle rectHeightStyle,
@@ -273,6 +273,7 @@ public:
     bool shapeTextIntoEndlessLine();
 #ifdef ENABLE_TEXT_ENHANCE
     void positionShapedTextIntoLine(SkScalar maxWidth);
+    void buildClusterPlaceholder(Run& run, size_t runIndex);
 #endif
     void breakShapedTextIntoLines(SkScalar maxWidth);
 
@@ -290,7 +291,7 @@ public:
 #ifdef ENABLE_TEXT_ENHANCE
     void setIndents(const std::vector<SkScalar>& indents) override;
 #endif
-#ifndef ENABLE_DRAWING_ADAPTER
+#ifndef ENABLE_TEXT_ENHANCE
     void extendedVisit(const ExtendedVisitor&) override;
     int getPath(int lineNumber, SkPath* dest) override;
 #endif
@@ -309,12 +310,12 @@ public:
     bool getGlyphInfoAtUTF16Offset(size_t codeUnitIndex, GlyphInfo* graphemeInfo) override;
     bool getClosestUTF16GlyphInfoAt(SkScalar dx, SkScalar dy, GlyphInfo* graphemeInfo) override;
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     RSFont getFontAt(TextIndex codeUnitIndex) const override;
 #else
     SkFont getFontAt(TextIndex codeUnitIndex) const override;
 #endif
-#ifndef ENABLE_DRAWING_ADAPTER
+#ifndef ENABLE_TEXT_ENHANCE
     SkFont getFontAtUTF16Offset(size_t codeUnitIndex) override;
 #endif
     std::vector<FontInfo> getFonts() const override;
@@ -358,14 +359,10 @@ public:
 #endif
     sk_sp<SkUnicode> getUnicode() { return fUnicode; }
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     RSFontMetrics measureText() override;
     bool GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
         std::vector<RSFontMetrics>& fontMetrics) override;
-#else
-    SkFontMetrics measureText() override;
-    bool GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
-        std::vector<SkFontMetrics>& fontMetrics) override;
 #endif
 
 #ifdef ENABLE_TEXT_ENHANCE

@@ -24,7 +24,9 @@ class SkTextBlobBuilder;
 
 namespace skia {
 namespace textlayout {
+#ifdef ENABLE_TEXT_ENHANCE
 constexpr int PARAM_64 = 64;
+#endif
 
 class Cluster;
 class InternalLineMetrics;
@@ -53,6 +55,7 @@ class DirText {
     size_t end;
 };
 
+#ifdef ENABLE_TEXT_ENHANCE
 enum class RoundRectType {
     NONE,
     LEFT_ONLY,
@@ -67,8 +70,9 @@ enum class ScaleOP {
     COMPRESS,
     DECOMPRESS,
 };
+#endif
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
 void scaleFontWithCompressionConfig(RSFont& font, ScaleOP op);
 void metricsIncludeFontPadding(RSFontMetrics* metrics, const RSFont& font);
 #else
@@ -125,7 +129,7 @@ public:
     SkScalar correctAscent() const { return fCorrectAscent + fBaselineShift; }
     SkScalar correctDescent() const { return fCorrectDescent + fBaselineShift; }
     SkScalar correctLeading() const { return fCorrectLeading; }
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     const RSFont& font() const { return fFont; }
 #else
     const SkFont& font() const { return fFont; }
@@ -180,7 +184,7 @@ public:
     }
     SkScalar calculateWidth(size_t start, size_t end, bool clip) const;
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     void copyTo(RSTextBlobBuilder& builder, size_t pos, size_t size) const;
     void copyTo(RSTextBlobBuilder& builder,
                 const RSPath* path,
@@ -225,13 +229,14 @@ public:
     void resetJustificationShifts() {
         fJustificationShifts.clear();
     }
+
+    bool isResolved() const;
+
 #ifdef ENABLE_TEXT_ENHANCE
     void resetAutoSpacing() {
         fAutoSpacings.clear();
     }
-#endif
-    bool isResolved() const;
-#ifdef ENABLE_TEXT_ENHANCE
+
     RoundRectType getRoundRectType() const { return fRoundRectType; }
     void setRoundRectType(RoundRectType type) { fRoundRectType = type; }
 
@@ -258,7 +263,7 @@ private:
     TextRange fTextRange;
     ClusterRange fClusterRange;
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     RSFont fFont;
 #else
     SkFont fFont;
@@ -291,7 +296,7 @@ private:
                                                                    // (current and prev spacings)
     skia_private::STArray<PARAM_64, SkScalar, true> fHalfLetterspacings; // For letterspacing
 #endif
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     RSFontMetrics fFontMetrics;
 #else
     SkFontMetrics fFontMetrics;
@@ -486,7 +491,7 @@ public:
 
     Run* runOrNull() const;
     Run& run() const;
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     RSFont font() const;
 #else
     SkFont font() const;
@@ -503,7 +508,7 @@ public:
     bool startsIn(TextRange text) const {
         return fTextRange.start >= text.start && fTextRange.start < text.end;
     }
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     SkScalar getFontSize() const {
         return font().GetSize();
     }
@@ -527,7 +532,7 @@ private:
     bool fIsIntraWordBreak;
     bool fIsHardBreak;
     bool fIsIdeographic;
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     bool fIsTabulation;
     bool fIsPunctuation{false};
     bool fIsEllipsis{false};
@@ -569,7 +574,7 @@ public:
         fForceStrut = false;
     }
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     InternalLineMetrics(const RSFont& font, bool forceStrut) {
         RSFontMetrics metrics;
         auto compressFont = font;
