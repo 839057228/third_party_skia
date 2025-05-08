@@ -30,7 +30,7 @@ class SkFontMgr;
 #include "include/core/SkFontMgr.h"
 #endif
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
 #include "modules/skparagraph/include/drawing.h"
 #endif
 
@@ -60,7 +60,7 @@ public:
     static std::unique_ptr<SkShaper> MakePrimitive();
 
 #if defined(SK_SHAPER_HARFBUZZ_AVAILABLE)
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     static std::unique_ptr<SkShaper> MakeShaperDrivenWrapper(std::shared_ptr<RSFontMgr> = nullptr);
     static std::unique_ptr<SkShaper> MakeShapeThenWrap(std::shared_ptr<RSFontMgr> = nullptr);
 #else
@@ -74,7 +74,7 @@ public:
     static std::unique_ptr<SkShaper> MakeCoreText();
 #endif
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     static std::unique_ptr<SkShaper> Make(std::shared_ptr<RSFontMgr> = nullptr);
 #else
     static std::unique_ptr<SkShaper> Make(sk_sp<SkFontMgr> fallback = nullptr);
@@ -97,7 +97,7 @@ public:
     };
     class FontRunIterator : public RunIterator {
     public:
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
         virtual const RSFont& currentFont() const = 0;
 #else
         virtual const SkFont& currentFont() const = 0;
@@ -140,7 +140,7 @@ private:
     };
 
 public:
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
     static std::unique_ptr<FontRunIterator>
     MakeFontMgrRunIterator(const char* utf8, size_t utf8Bytes,
                         const RSFont& font, std::shared_ptr<RSFontMgr> fallback);
@@ -243,7 +243,7 @@ public:
         };
 
         struct RunInfo {
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
             const RSFont& fFont;
 #else
             const SkFont& fFont;
@@ -284,7 +284,7 @@ public:
 
 #if !defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
     virtual void shape(const char* utf8, size_t utf8Bytes,
-#ifdef ENABLE_DRAWING_ADAPTER
+#ifdef ENABLE_TEXT_ENHANCE
                        const RSFont& srcFont,
 #else
                         const SkFont& srcFont,
@@ -317,7 +317,7 @@ private:
     SkShaper& operator=(const SkShaper&) = delete;
 };
 
-#ifndef ENABLE_DRAWING_ADAPTER
+#ifndef ENABLE_TEXT_ENHANCE
 /**
  * Helper for shaping text directly into a SkTextBlob.
  */
