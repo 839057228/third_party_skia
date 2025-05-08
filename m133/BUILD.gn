@@ -2776,6 +2776,9 @@ if (skia_enable_tools) {
       "modules/skresources",
       "modules/skshaper",
     ]
+    if (is_ohos) {
+      external_deps = [ "hitrace:hitrace_meter" ]
+    }
     if (is_skia_dev_build) {
       sources += [ "gm/fiddle.cpp" ]
       deps += [ ":skia.h" ]
