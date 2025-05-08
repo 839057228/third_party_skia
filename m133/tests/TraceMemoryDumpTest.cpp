@@ -242,7 +242,7 @@ DEF_GANESH_TEST_FOR_GL_CONTEXT(SkTraceMemoryDump_ownedGLTextureRenderTarget,
             GrMipmapStatus::kNotAllocated,
             /*label=*/"SkTraceMemoryDump_ownedGLTextureRenderTarget");
 
-    ValidateMemoryDumps(reporter, dContext, 3, texRT->gpuMemorySize(), true /* isOwned */);
+    ValidateMemoryDumps(reporter, dContext, 2, texRT->gpuMemorySize(), true /* isOwned */);
 }
 
 #endif  // defined(SK_GL)

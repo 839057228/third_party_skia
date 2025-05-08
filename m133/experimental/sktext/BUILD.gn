@@ -21,11 +21,22 @@ if ((skia_use_icu || skia_use_libgrapheme || skia_use_icu4x) &&
     public_configs = [ ":public_config" ]
     public = sktext_public
     sources = sktext_sources
-    deps = [
-      "../..:skia",
-      "../../modules/skshaper",
-      "../../modules/skunicode",
-    ]
+    if (is_ohos) {
+      external_deps = [ "hitrace:hitrace_meter" ]
+    }
+    if (use_oh_skia) {
+      deps = [
+        "../..:skia_canvaskit",
+        "../../modules/skshaper",
+        "../../modules/skunicode",
+      ]
+    } else {
+      deps = [
+        "../..:skia",
+        "../../modules/skshaper",
+        "../../modules/skunicode",
+      ]
+    }
   }
 
   if (defined(is_skia_standalone) && skia_enable_tools) {
@@ -54,12 +65,19 @@ if ((skia_use_icu || skia_use_libgrapheme || skia_use_icu4x) &&
           "tests/UnicodeText.cpp",
           "tests/WrappedText.cpp",
         ]
-        deps = [
-          ":sktext",
-          "../..:gpu_tool_utils",
-          "../..:skia",
-          "../../modules/skshaper",
-        ]
+        if (use_oh_skia) {
+          deps = [
+            ":sktext",
+            "../..:gpu_tool_utils",
+          ]
+        } else {
+          deps = [
+            ":sktext",
+            "../..:gpu_tool_utils",
+            "../..:skia",
+            "../../modules/skshaper",
+          ]
+        }
       } else {
         sources = []
       }

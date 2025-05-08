@@ -78,13 +78,15 @@ config("skia_public") {
   include_dirs = [ "." ]
 
   defines = [
+    "NEW_SKIA",
+    "OHOS_SUPPORT",
     "SK_CODEC_DECODES_BMP",
     "SK_CODEC_DECODES_WBMP",
     "ENABLE_TEXT_ENHANCE",
     "USE_M133_SKIA",
   ]
   cflags_objcc = []
-  if (is_component_build) {
+  if (is_skia_component_build) {
     defines += [ "SKIA_DLL" ]
   }
   if (is_fuchsia || is_linux) {
@@ -1573,8 +1575,17 @@ optional("pdf") {
   enabled = skia_use_zlib && skia_enable_pdf && skia_use_libjpeg_turbo_decode &&
             skia_use_libjpeg_turbo_encode
   public_defines = [ "SK_SUPPORT_PDF" ]
-
-  deps = [ "${skia_third_party_dir}/zlib" ]
+  deps = []
+  external_deps = []
+  if (use_oh_skia) {
+    external_deps += [ "zlib:libz" ]
+  } else {
+    if (skia_feature_zlib != "") {
+      external_deps += [ skia_feature_zlib ]
+    } else {
+      deps += [ "${skia_third_party_dir}/zlib" ]
+    }
+  }
   public = skia_pdf_public
   sources = skia_pdf_sources
   sources_when_disabled = [ "src/pdf/SkDocument_PDF_None.cpp" ]
@@ -1924,196 +1935,6 @@ if (skia_enable_ganesh && skia_generate_workarounds) {
 import("gn/codec.gni")
 
 skia_component("skia") {
-  public_configs = [ ":skia_public" ]
-  configs = skia_library_configs
-
-  public_deps = [
-    ":fontmgr_FontConfigInterface",
-    ":fontmgr_android",
-    ":fontmgr_android_ndk",
-    ":fontmgr_custom_directory",
-    ":fontmgr_custom_embedded",
-    ":fontmgr_custom_empty",
-    ":fontmgr_fontations_empty",
-    ":fontmgr_fontconfig",
-    ":fontmgr_fuchsia",
-    ":fontmgr_mac_ct",
-    ":fontmgr_win",
-    ":fontmgr_win_gdi",
-    ":gpu",
-    ":graphite",
-    ":jpeg_encode",
-    ":pdf",
-    ":png_encode",
-    ":webp_encode",
-    ":xps",
-  ]
-
-  deps = [
-    ":android_utils",
-    ":avif",
-    ":crabbyavif",
-    ":heif",
-    ":hsw",
-    ":jpeg_decode",
-    ":jpegxl_decode",
-    ":lasx",
-    ":minify_sksl",
-    ":ndk_images",
-    ":png_decode_libpng",
-    ":png_decode_rust",
-    ":raw",
-    ":skx",
-    ":typeface_fontations",
-    ":vello",
-    ":webp_decode",
-    ":wuffs",
-    ":xml",
-    "modules/skcms",
-  ]
-
-  public = skia_core_public
-  public += skia_codec_public
-  public += skia_utils_public
-  public += skia_effects_public
-  public += skia_effects_imagefilter_public
-
-  sources = []
-  sources += skia_core_sources
-  sources += skia_utils_private
-  sources += skia_utils_chromium
-  sources += skia_effects_sources
-  sources += skia_colorfilters_sources
-  sources += skia_effects_imagefilter_sources
-  sources += skia_codec_shared
-  sources += skia_codec_decode_bmp
-  sources += skia_encode_srcs
-  sources += skia_sksl_core_sources
-  sources += skia_sksl_core_module_sources
-  sources += skia_sksl_tracing_sources
-  sources += skia_ports_sources
-  sources += [
-    "src/android/SkAndroidFrameworkUtils.cpp",
-    "src/android/SkAnimatedImage.cpp",
-    "src/codec/SkAndroidCodec.cpp",
-    "src/codec/SkAndroidCodecAdapter.cpp",
-    "src/codec/SkSampledCodec.cpp",
-    "src/ports/SkDiscardableMemory_none.cpp",
-    "src/ports/SkMemory_malloc.cpp",
-    "src/sfnt/SkOTTable_name.cpp",
-    "src/sfnt/SkOTUtils.cpp",
-  ]
-
-  defines = []
-  libs = []
-
-  if (skia_build_for_debugger) {
-    defines += [ "SK_BUILD_FOR_DEBUGGER" ]
-  }
-
-  if (skia_use_no_jpeg_encode) {
-    sources += skia_no_encode_jpeg_srcs
-  }
-  if (skia_use_no_png_encode) {
-    sources += skia_no_encode_png_srcs
-  }
-  if (skia_use_no_webp_encode) {
-    sources += skia_no_encode_webp_srcs
-  }
-
-  if (is_win) {
-    sources += skia_ports_windows_sources + [
-                 "src/ports/SkDebug_win.cpp",
-                 "src/ports/SkImageGeneratorWIC.cpp",
-               ]
-    libs += [
-      "Ole32.lib",
-      "OleAut32.lib",
-    ]
-
-    if (!skia_enable_winuwp) {
-      libs += [
-        "FontSub.lib",
-        "User32.lib",
-        "Usp10.lib",
-      ]
-    }
-  } else {
-    sources += [ "src/ports/SkOSFile_posix.cpp" ]
-    if (is_ios) {
-      sources += [ "src/ports/SkOSFile_ios.h" ]
-    }
-    libs += [ "dl" ]
-  }
-
-  if (is_android) {
-    deps += [ "${skia_third_party_dir}/expat" ]
-    if (defined(ndk) && ndk != "") {
-      deps += [ "${skia_third_party_dir}/cpu-features" ]
-    }
-    sources += [ "src/ports/SkDebug_android.cpp" ]
-    libs += [
-      "EGL",
-      "GLESv2",
-      "log",
-    ]
-  }
-
-  if (is_linux || is_wasm) {
-    sources += [ "src/ports/SkDebug_stdio.cpp" ]
-    if (skia_use_egl) {
-      libs += [ "GLESv2" ]
-    }
-  }
-
-  if (is_mac) {
-    public += [ "include/ports/SkCFObject.h" ]
-    sources += [
-      "src/ports/SkDebug_stdio.cpp",
-      "src/ports/SkImageGeneratorCG.cpp",
-    ]
-    frameworks = [
-      "ApplicationServices.framework",
-      "OpenGL.framework",
-    ]
-  }
-
-  if (is_ios) {
-    public += [ "include/ports/SkCFObject.h" ]
-    sources += [
-      "src/ports/SkDebug_stdio.cpp",
-      "src/ports/SkImageGeneratorCG.cpp",
-    ]
-    frameworks = [
-      "CoreFoundation.framework",
-      "ImageIO.framework",
-      "MobileCoreServices.framework",
-    ]
-  }
-
-  if (is_fuchsia) {
-    sources += [ "src/ports/SkDebug_stdio.cpp" ]
-  }
-
-  if (skia_enable_spirv_validation) {
-    deps += [ "${skia_third_party_dir}/externals/spirv-tools:spvtools_val" ]
-    defines += [ "SK_ENABLE_SPIRV_VALIDATION" ]
-  }
-
-  if (skia_include_multiframe_procs) {
-    sources += [ "tools/SkSharingProc.cpp" ]
-  }
-
-  # Overrides TRACE_EVENT0..2 macros (etc) to map to Perfetto's tracing macros.
-  # Currently only supported in Android framework.
-  if (skia_android_framework_use_perfetto) {
-    defines += [ "SK_ANDROID_FRAMEWORK_USE_PERFETTO" ]
-    sources += [ "src/android/SkAndroidFrameworkPerfettoStaticStorage.cpp" ]
-  }
-
-  if (!skia_enable_ganesh && !skia_enable_graphite) {
-    sources += skia_no_slug_srcs
-  }
 }
 
 # DebugCanvas used in experimental/wasm-skp-debugger
@@ -2339,6 +2160,10 @@ if (skia_enable_tools) {
         deps = []
       }
       deps += [ ":skia" ]
+      if (use_oh_skia) {
+        deps -= [ ":skia" ]
+        deps += [ ":skia_canvaskit" ]
+      }
       testonly = true
     }
   }
@@ -2486,9 +2311,26 @@ if (skia_enable_tools) {
     }
 
     if (skia_use_gl && target_cpu != "wasm") {
-      if (is_android || skia_use_egl) {
+      if (is_android || skia_use_egl || is_ohos) {
         sources += [ "tools/gpu/gl/egl/CreatePlatformGLTestContext_egl.cpp" ]
-        libs += [ "EGL" ]
+
+        if (is_ohos) {
+          include_dirs = [ "//third_party/EGL/api" ]
+          external_deps = [
+            "graphic_2d:EGL",
+            "graphic_2d:GLESv3",
+          ]
+          if (!build_ohos_sdk && !is_arkui_x) {
+            external_deps += [ "init:libbegetutil" ]
+            if (defined(defines)) {
+              defines += [ "NOT_BUILD_FOR_OHOS_SDK" ]
+            } else {
+              defines = [ "NOT_BUILD_FOR_OHOS_SDK" ]
+            }
+          }
+        } else {
+          libs += [ "EGL" ]
+        }
       } else if (is_linux) {
         sources += [ "tools/gpu/gl/glx/CreatePlatformGLTestContext_glx.cpp" ]
         libs += [
@@ -2767,6 +2609,13 @@ if (skia_enable_tools) {
       "modules/skresources",
       "modules/skshaper",
     ]
+    if (use_oh_skia) {
+      deps -= [
+        ":skia",
+        "modules/skshaper",
+      ]
+      deps += [ ":skia_canvaskit" ]
+    }
     if (is_skia_dev_build) {
       sources += [ "gm/fiddle.cpp" ]
       deps += [ ":skia.h" ]
@@ -2794,6 +2643,10 @@ if (skia_enable_tools) {
       ":skia",
       ":tool_utils",
     ]
+    if (use_oh_skia) {
+      deps -= [ ":skia" ]
+      deps += [ ":skia_canvaskit" ]
+    }
     public_deps = [
       ":gpu_tool_utils",  # Test.h #includes headers from this target.
     ]
@@ -2861,6 +2714,13 @@ if (skia_enable_tools) {
       "${skia_third_party_dir}/libwebp",
       "${skia_third_party_dir}/zlib",
     ]
+    if (use_oh_skia) {
+      deps -= [
+        ":skia",
+        "modules/skshaper",
+      ]
+      deps += [ ":skia_canvaskit" ]
+    }
   }
 
   import("gn/bench.gni")
@@ -2915,6 +2775,10 @@ if (skia_enable_tools) {
       ":skia",
       "${skia_third_party_dir}/libpng",
     ]
+    if (use_oh_skia) {
+      deps -= [ ":skia" ]
+      deps += [ ":skia_canvaskit" ]
+    }
   }
   if (target_cpu != "wasm") {
     test_app("convert-to-nia") {
@@ -2957,6 +2821,13 @@ if (skia_enable_tools) {
         "modules/skshaper",
         "modules/skunicode",
       ]
+      if (use_oh_skia) {
+        deps -= [
+          ":skia",
+          "modules/svg",
+        ]
+        deps += [ ":skia_canvaskit" ]
+      }
       if (skia_use_libpng_decode) {
         deps += [ "modules/svg" ]
       }

@@ -73,6 +73,10 @@ if (skia_enable_svg && skia_use_expat) {
         "../..:test",
         "../skshaper",
       ]
+
+      if (use_oh_skia) {
+        deps -= [ "../..:skia" ]
+      }
     }
   }
 } else {
