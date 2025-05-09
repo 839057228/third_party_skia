@@ -43,9 +43,9 @@
 
 #endif
 
-using PiecewiseParaKeyFunc = std::function<void(const char*, const Json::Value&, PiecewiseParameter&)>;
-using SymbolKeyFunc = std::function<void(const char*, const Json::Value&, SymbolLayersGroups&)>;
-using SymnolAniFunc = std::function<void(const char*, const Json::Value&, AnimationPara&)>;
+using PiecewiseParaKeyFunc = std::function<void(const char*, const nlohmann::json&, PiecewiseParameter&)>;
+using SymbolKeyFunc = std::function<void(const char*, const nlohmann::json&, SymbolLayersGroups&)>;
+using SymnolAniFunc = std::function<void(const char*, const nlohmann::json&, AnimationPara&)>;
 
 using SymbolKeyFuncMap = std::unordered_map<std::string, SymbolKeyFunc>;
 const char SPECIAL_ANIMATIONS[] = "special_animations";
@@ -133,8 +133,8 @@ const char* ErrInfoToString(int err)
  * \n     It's used only for err 'ERROR_CONFIG_INVALID_VALUE_TYPE'
  * \return err
  */
-int LogErrInfo(int err, const char* key, Json::ValueType expected = Json::nullValue,
-    Json::ValueType actual = Json::nullValue)
+int LogErrInfo(int err, const char* key, nlohmann::detail::value_t expected = nlohmann::detail::value_t::null,
+    nlohmann::detail::value_t actual = nlohmann::detail::value_t::null)
 {
     if (err != ERROR_CONFIG_INVALID_VALUE_TYPE) {
         LOGE("%s : %s\n", ErrInfoToString(err), key);
@@ -150,10 +150,12 @@ int LogErrInfo(int err, const char* key, Json::ValueType expected = Json::nullVa
             "object",
         };
         int size = sizeof(types) / sizeof(char*);
-        if ((expected >= 0 && expected < size) &&
-            (actual >= 0 && actual < size)) {
+        auto expectedNum = static_cast<size_t>(expected);
+        auto actualNum = static_cast<size_t>(actual);
+        if ((expectedNum >= 0 && expectedNum < size) &&
+            (actualNum >= 0 && actualNum < size)) {
             LOGE("%s : '%s' should be '%s', but here it's '%s'\n",
-                ErrInfoToString(err), key, types[expected], types[actual]);
+                ErrInfoToString(err), key, types[expectedNum], types[actualNum]);
         } else {
             LOGE("%s : %s\n", ErrInfoToString(err), key);
         }
@@ -246,18 +248,15 @@ std::vector<std::vector<PiecewiseParameter>> HmSymbolConfig_OHOS::GetGroupParame
  * \return ERROR_CONFIG_NOT_FOUND config document is not found
  * \return ERROR_CONFIG_FORMAT_NOT_SUPPORTED config document format is not supported
  */
-int HmSymbolConfig_OHOS::CheckConfigFile(const char* fname, Json::Value& root)
+int HmSymbolConfig_OHOS::CheckConfigFile(const char* fname, nlohmann::json& root)
 {
     int size = 0;
     auto data = GetDataFromFile(fname, size);
     if (data == nullptr) {
         return LogErrInfo(ERROR_CONFIG_NOT_FOUND, fname);
     }
-    JSONCPP_STRING errs;
-    Json::CharReaderBuilder charReaderBuilder;
-    std::unique_ptr<Json::CharReader> jsonReader(charReaderBuilder.newCharReader());
-    bool isJson = jsonReader->parse(data.get(), data.get() + size, &root, &errs);
-    if (!isJson || !errs.empty()) {
+    root = nlohmann::json::parse(data.get(), data.get() + size);
+    if (root.empty()) {
         return LogErrInfo(ERROR_CONFIG_FORMAT_NOT_SUPPORTED, fname);
     }
     return NO_ERROR;
@@ -286,7 +285,7 @@ int HmSymbolConfig_OHOS::ParseConfigOfHmSymbol(const char* fname, SkString fontD
     }
     std::string fnameStr(fname, strlen(fname));
     fullname += fnameStr;
-    Json::Value root;
+    nlohmann::json root;
     int err = CheckConfigFile(fullname.c_str(), root);
     if (err != NO_ERROR) {
         return err;
@@ -296,7 +295,7 @@ int HmSymbolConfig_OHOS::ParseConfigOfHmSymbol(const char* fname, SkString fontD
     std::vector<std::string> tags = {COMMON_ANIMATIONS, SPECIAL_ANIMATIONS, SYMBOL_LAYERS_GROUPING};
     for (unsigned int i = 0; i < tags.size(); i++) {
         key = tags[i].c_str();
-        if (!root.isMember(key) || !root[key].isArray()) {
+        if (!root.count(key) || !root[key].is_array()) {
             continue;
         }
         if (!strcmp(key, COMMON_ANIMATIONS) || !strcmp(key, SPECIAL_ANIMATIONS)) {
@@ -310,27 +309,27 @@ int HmSymbolConfig_OHOS::ParseConfigOfHmSymbol(const char* fname, SkString fontD
     return NO_ERROR;
 }
 
-void HmSymbolConfig_OHOS::ParseSymbolAnimations(const Json::Value& root,
+void HmSymbolConfig_OHOS::ParseSymbolAnimations(const nlohmann::json& root,
     std::unordered_map<AnimationType, AnimationInfo>* animationInfos)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
-        if (!root[i].isObject()) {
+        if (!root[i].is_object()) {
             SkDebugf("animation is not object!");
             continue;
         }
 
-        if (!root[i].isMember(ANIMATION_TYPE) || !root[i].isMember(ANIMATION_PARAMETERS)) {
+        if (!root[i].count(ANIMATION_TYPE) || !root[i].count(ANIMATION_PARAMETERS)) {
             continue;
         }
         AnimationInfo animationInfo;
-        if (!root[i][ANIMATION_TYPE].isString()) {
+        if (!root[i][ANIMATION_TYPE].is_string()) {
             SkDebugf("animation_type is not string!");
             continue;
         }
-        const std::string animationType = root[i][ANIMATION_TYPE].asString();
+        const std::string animationType = root[i][ANIMATION_TYPE].get<std::string>();
         ParseAnimationType(animationType, animationInfo.animationType);
 
-        if (!root[i][ANIMATION_PARAMETERS].isArray()) {
+        if (!root[i][ANIMATION_PARAMETERS].is_array()) {
             SkDebugf("animation_parameters is not array!");
             continue;
         }
@@ -348,11 +347,11 @@ uint32_t HmSymbolConfig_OHOS::EncodeAnimationAttribute(uint16_t groupSum, uint16
     return result;
 }
 
-void HmSymbolConfig_OHOS::ParseSymbolAnimationParas(const Json::Value& root,
+void HmSymbolConfig_OHOS::ParseSymbolAnimationParas(const nlohmann::json& root,
     std::map<uint32_t, AnimationPara>& animationParas)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
-        if (!root[i].isObject()) {
+        if (!root[i].is_object()) {
             SkDebugf("animation_parameter is not object!");
             continue;
         }
@@ -364,34 +363,34 @@ void HmSymbolConfig_OHOS::ParseSymbolAnimationParas(const Json::Value& root,
     }
 }
 
-void HmSymbolConfig_OHOS::ParseSymbolAnimationPara(const Json::Value& root, AnimationPara& animationPara)
+void HmSymbolConfig_OHOS::ParseSymbolAnimationPara(const nlohmann::json& root, AnimationPara& animationPara)
 {
     const char* key = nullptr;
     std::vector<std::string> tags = {ANIMATION_MODE, COMMON_SUB_TYPE, GROUP_PARAMETERS};
     using SymnolAniFuncMap = std::unordered_map<std::string, SymnolAniFunc>;
     SymnolAniFuncMap funcMap = {
-        {ANIMATION_MODE, [](const char* key, const Json::Value& root, AnimationPara& animationPara)
+        {ANIMATION_MODE, [](const char* key, const nlohmann::json& root, AnimationPara& animationPara)
             {
-                if (!root[key].isInt()) {
+                if (!root[key].is_number_unsigned()) {
                     SkDebugf("animation_mode is not int!");
                     return;
                 }
-                animationPara.animationMode = root[key].asInt();
+                animationPara.animationMode = root[key].get<uint16_t>();
             }
         },
-        {COMMON_SUB_TYPE, [this](const char* key, const Json::Value& root, AnimationPara& animationPara)
+        {COMMON_SUB_TYPE, [this](const char* key, const nlohmann::json& root, AnimationPara& animationPara)
             {
-                if (!root[key].isString()) {
+                if (!root[key].is_string()) {
                     SkDebugf("sub_type is not string!");
                     return;
                 }
-                const std::string subTypeStr = root[key].asString();
-                ParseSymbolCommonSubType(subTypeStr, animationPara.commonSubType);
+                std::string subTypeStr = root[key].get<std::string>();
+                ParseSymbolCommonSubType(subTypeStr.c_str(), animationPara.commonSubType);
             }
         },
-        {GROUP_PARAMETERS, [this](const char* key, const Json::Value& root, AnimationPara& animationPara)
+        {GROUP_PARAMETERS, [this](const char* key, const nlohmann::json& root, AnimationPara& animationPara)
             {
-                if (!root[key].isArray()) {
+                if (!root[key].is_array()) {
                     SkDebugf("group_parameters is not array!");
                     return;
                 }
@@ -401,7 +400,7 @@ void HmSymbolConfig_OHOS::ParseSymbolAnimationPara(const Json::Value& root, Anim
     };
     for (unsigned int i = 0; i < tags.size(); i++) {
         key = tags[i].c_str();
-        if (!root.isMember(key)) {
+        if (!root.count(key)) {
             continue;
         }
         if (funcMap.count(key) > 0) {
@@ -434,17 +433,17 @@ void HmSymbolConfig_OHOS::ParseSymbolCommonSubType(const std::string& subTypeStr
     SkDebugf("%{public}s is invalid value!", subTypeStr.c_str());
 }
 
-void HmSymbolConfig_OHOS::ParseSymbolGroupParas(const Json::Value& root,
+void HmSymbolConfig_OHOS::ParseSymbolGroupParas(const nlohmann::json& root,
     std::vector<std::vector<PiecewiseParameter>>& groupParameters)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
-        if (!root[i].isArray()) {
+        if (!root[i].is_array()) {
             SkDebugf("group_parameter is not array!");
             continue;
         }
         std::vector<PiecewiseParameter> piecewiseParameters;
         for (unsigned int j = 0; j < root[i].size(); j++) {
-            if (!root[i][j].isObject()) {
+            if (!root[i][j].is_object()) {
                 SkDebugf("piecewise_parameter is not object!");
                 continue;
             }
@@ -458,13 +457,13 @@ void HmSymbolConfig_OHOS::ParseSymbolGroupParas(const Json::Value& root,
 }
 
 
-static void PiecewiseParaCurveCase(const char* key, const Json::Value& root, PiecewiseParameter& piecewiseParameter)
+static void PiecewiseParaCurveCase(const char* key, const nlohmann::json& root, PiecewiseParameter& piecewiseParameter)
 {
-    if (!root[key].isString()) {
+    if (!root[key].is_string()) {
         SkDebugf("curve is not string!");
         return;
     }
-    const std::string curveTypeStr = root[key].asString();
+    const std::string curveTypeStr = root[key].get<std::string>();
     auto iter = CURVE_TYPES.find(curveTypeStr);
     if (iter != CURVE_TYPES.end()) {
         piecewiseParameter.curveType = iter->second;
@@ -473,39 +472,35 @@ static void PiecewiseParaCurveCase(const char* key, const Json::Value& root, Pie
     SkDebugf("curve is invalid value!");
 }
 
-static void PiecewiseParaDurationCase(const char* key, const Json::Value& root,
+static void PiecewiseParaDurationCase(const char* key, const nlohmann::json& root,
     PiecewiseParameter& piecewiseParameter)
 {
-    if (!root[key].isNumeric()) {
+    if (!root[key].is_number()) {
         SkDebugf("duration is not numeric!");
         return;
     }
-    if (root[key].isConvertibleTo(Json::uintValue)) {
-        piecewiseParameter.duration = root[key].asUInt();
-    }
+    piecewiseParameter.duration = static_cast<uint32_t>(root[key].get<double>());
 }
 
-static void PiecewiseParaDelayCase(const char* key, const Json::Value& root, PiecewiseParameter& piecewiseParameter)
+static void PiecewiseParaDelayCase(const char* key, const nlohmann::json& root, PiecewiseParameter& piecewiseParameter)
 {
-    if (!root[key].isNumeric()) {
+    if (!root[key].is_number()) {
         SkDebugf("delay is not numeric!");
         return;
     }
-    if (root[key].isConvertibleTo(Json::intValue)) {
-        piecewiseParameter.delay = root[key].asInt();
-    }
+    piecewiseParameter.delay = static_cast<int>(root[key].get<double>());
 }
 
-void HmSymbolConfig_OHOS::ParseSymbolPiecewisePara(const Json::Value& root, PiecewiseParameter& piecewiseParameter)
+void HmSymbolConfig_OHOS::ParseSymbolPiecewisePara(const nlohmann::json& root, PiecewiseParameter& piecewiseParameter)
 {
     const char* key = nullptr;
     std::vector<std::string> tags = {CURVE, CURVE_ARGS, DURATION, DELAY, PROPERTIES};
     using PiecewiseFuncMap = std::unordered_map<std::string, PiecewiseParaKeyFunc>;
     PiecewiseFuncMap funcMap = {
         {CURVE, PiecewiseParaCurveCase},
-        {CURVE_ARGS, [this](const char* key, const Json::Value& root, PiecewiseParameter& piecewiseParameter)
+        {CURVE_ARGS, [this](const char* key, const nlohmann::json& root, PiecewiseParameter& piecewiseParameter)
             {
-                if (!root[key].isObject()) {
+                if (!root[key].is_object()) {
                     SkDebugf("curve_args is not object!");
                     return;
                 }
@@ -514,9 +509,9 @@ void HmSymbolConfig_OHOS::ParseSymbolPiecewisePara(const Json::Value& root, Piec
         },
         {DURATION, PiecewiseParaDurationCase},
         {DELAY, PiecewiseParaDelayCase},
-        {PROPERTIES, [this](const char* key, const Json::Value& root, PiecewiseParameter& piecewiseParameter)
+        {PROPERTIES, [this](const char* key, const nlohmann::json& root, PiecewiseParameter& piecewiseParameter)
             {
-                if (!root[key].isObject()) {
+                if (!root[key].is_object()) {
                     SkDebugf("properties is not object!");
                     return;
                 }
@@ -527,7 +522,7 @@ void HmSymbolConfig_OHOS::ParseSymbolPiecewisePara(const Json::Value& root, Piec
 
     for (unsigned int i = 0; i < tags.size(); i++) {
         key = tags[i].c_str();
-        if (!root.isMember(key)) {
+        if (!root.count(key)) {
             continue;
         }
         if (funcMap.count(key) > 0) {
@@ -536,53 +531,49 @@ void HmSymbolConfig_OHOS::ParseSymbolPiecewisePara(const Json::Value& root, Piec
     }
 }
 
-void HmSymbolConfig_OHOS::ParseSymbolCurveArgs(const Json::Value& root, std::map<std::string, float>& curveArgs)
+void HmSymbolConfig_OHOS::ParseSymbolCurveArgs(const nlohmann::json& root, std::map<std::string, float>& curveArgs)
 {
     if (root.empty()) {
         return;
     }
 
-    for (Json::Value::const_iterator iter = root.begin(); iter != root.end(); ++iter) {
-        std::string name = iter.name();
-        const char* memberName = name.c_str();
-        if (!root[memberName].isNumeric()) {
-            SkDebugf("%{public}s is not numeric!", memberName);
+    for (const auto& [key, value] : root.items()) {
+        if (!value.is_number()) {
+            SkDebugf("%{public}s is not numeric!", key.c_str());
             continue;
         }
-        curveArgs.insert({std::string(memberName), root[memberName].asFloat()});
+        curveArgs.insert({key, value.get<float>()});
     }
 }
 
-void HmSymbolConfig_OHOS::ParseSymbolProperties(const Json::Value& root,
+void HmSymbolConfig_OHOS::ParseSymbolProperties(const nlohmann::json& root,
     std::map<std::string, std::vector<float>>& properties)
 {
-    for (Json::Value::const_iterator iter = root.begin(); iter != root.end(); ++iter) {
-        std::string name = iter.name();
-        const char* memberName = name.c_str();
-        if (!root[memberName].isArray()) {
-            SkDebugf("%{public}s is not array!", memberName);
+    for (const auto& [key, value] : root.items()) {
+        if (!value.is_array()) {
+            SkDebugf("%{public}s is not array!", key.c_str());
             continue;
         }
 
         std::vector<float> propertyValues;
-        for (unsigned int i = 0; i < root[memberName].size(); i++) {
-            if (!root[memberName][i].isNumeric()) {
+        for (const auto& item: value) {
+            if (!item.is_number()) {
                 SkDebugf("property value is not numeric!");
                 continue;
             }
-            propertyValues.push_back(root[memberName][i].asFloat());
+            propertyValues.push_back(item.get<float>());
         }
 
-        properties.insert({std::string(memberName), propertyValues});
+        properties.insert({key, propertyValues});
     }
 }
 
-void HmSymbolConfig_OHOS::ParseSymbolLayersGrouping(const Json::Value& root)
+void HmSymbolConfig_OHOS::ParseSymbolLayersGrouping(const nlohmann::json& root)
 {
     std::unordered_map<uint16_t, SymbolLayersGroups>* hmSymbolConfig
         = &hmSymbolConfig_;
     for (unsigned int i = 0; i < root.size(); i++) {
-        if (!root[i].isObject()) {
+        if (!root[i].is_object()) {
             SkDebugf("symbol_layers_grouping[%{public}d] is not object!", i);
             continue;
         }
@@ -590,56 +581,56 @@ void HmSymbolConfig_OHOS::ParseSymbolLayersGrouping(const Json::Value& root)
     }
 }
 
-static void SymbolGlyphCase(const char* key, const Json::Value& root, SymbolLayersGroups& symbolLayersGroups)
+static void SymbolGlyphCase(const char* key, const nlohmann::json& root, SymbolLayersGroups& symbolLayersGroups)
 {
-    if (!root[key].isInt()) {
+    if (!root[key].is_number_unsigned()) {
         SkDebugf("symbol_glyph_id is not int!");
         return;
     }
-    symbolLayersGroups.symbolGlyphId = root[key].asInt();
+    symbolLayersGroups.symbolGlyphId = root[key].get<uint16_t>();
 }
 
-void HmSymbolConfig_OHOS::ParseOneSymbolNativeCase(const char* key, const Json::Value& root,
+void HmSymbolConfig_OHOS::ParseOneSymbolNativeCase(const char* key, const nlohmann::json& root,
     SymbolLayersGroups& symbolLayersGroups, uint16_t& nativeGlyphId)
 {
-    if (!root[key].isInt()) {
+    if (!root[key].is_number_unsigned()) {
         SkDebugf("native_glyph_id is not int!");
         return;
     }
-    nativeGlyphId = root[key].asInt();
+    nativeGlyphId = root[key].get<uint16_t>();
 }
 
-void HmSymbolConfig_OHOS::ParseOneSymbolLayerCase(const char* key, const Json::Value& root,
+void HmSymbolConfig_OHOS::ParseOneSymbolLayerCase(const char* key, const nlohmann::json& root,
     SymbolLayersGroups& symbolLayersGroups)
 {
-    if (!root[key].isArray()) {
+    if (!root[key].is_array()) {
         SkDebugf("layers is not array!");
         return;
     }
     ParseLayers(root[key], symbolLayersGroups.layers);
 }
 
-void HmSymbolConfig_OHOS::ParseOneSymbolRenderCase(const char* key, const Json::Value& root,
+void HmSymbolConfig_OHOS::ParseOneSymbolRenderCase(const char* key, const nlohmann::json& root,
     SymbolLayersGroups& symbolLayersGroups)
 {
-    if (!root[key].isArray()) {
+    if (!root[key].is_array()) {
         SkDebugf("render_modes is not array!");
         return;
     }
     ParseRenderModes(root[key], symbolLayersGroups.renderModeGroups);
 }
 
-void HmSymbolConfig_OHOS::ParseOneSymbolAnimateCase(const char* key, const Json::Value& root,
+void HmSymbolConfig_OHOS::ParseOneSymbolAnimateCase(const char* key, const nlohmann::json& root,
     SymbolLayersGroups& symbolLayersGroups)
 {
-    if (!root[key].isArray()) {
+    if (!root[key].is_array()) {
         SkDebugf("animation_settings is not array!");
         return;
     }
     ParseAnimationSettings(root[key], symbolLayersGroups.animationSettings);
 }
 
-void HmSymbolConfig_OHOS::ParseOneSymbol(const Json::Value& root,
+void HmSymbolConfig_OHOS::ParseOneSymbol(const nlohmann::json& root,
     std::unordered_map<uint16_t, SymbolLayersGroups>* hmSymbolConfig)
 {
     const char* key = nullptr;
@@ -648,24 +639,24 @@ void HmSymbolConfig_OHOS::ParseOneSymbol(const Json::Value& root,
     SymbolLayersGroups symbolLayersGroups;
 
     SymbolKeyFuncMap funcMap = {
-        {NATIVE_GLYPH_ID, [this, &nativeGlyphId](const char* key, const Json::Value& root,
+        {NATIVE_GLYPH_ID, [this, &nativeGlyphId](const char* key, const nlohmann::json& root,
             SymbolLayersGroups& symbolLayersGroups)
             {
                 ParseOneSymbolNativeCase(key, root, symbolLayersGroups, nativeGlyphId);
             }
         },
         {SYMBOL_GLYPH_ID, SymbolGlyphCase},
-        {LAYERS, [this](const char* key, const Json::Value& root, SymbolLayersGroups& symbolLayersGroups)
+        {LAYERS, [this](const char* key, const nlohmann::json& root, SymbolLayersGroups& symbolLayersGroups)
             {
                 ParseOneSymbolLayerCase(key, root, symbolLayersGroups);
             }
         },
-        {RENDER_MODES, [this](const char* key, const Json::Value& root, SymbolLayersGroups& symbolLayersGroups)
+        {RENDER_MODES, [this](const char* key, const nlohmann::json& root, SymbolLayersGroups& symbolLayersGroups)
             {
                 ParseOneSymbolRenderCase(key, root, symbolLayersGroups);
             }
         },
-        {ANIMATION_SETTINGS, [this](const char* key, const Json::Value& root,
+        {ANIMATION_SETTINGS, [this](const char* key, const nlohmann::json& root,
             SymbolLayersGroups& symbolLayersGroups)
             {
                 ParseOneSymbolAnimateCase(key, root, symbolLayersGroups);
@@ -674,7 +665,7 @@ void HmSymbolConfig_OHOS::ParseOneSymbol(const Json::Value& root,
     };
     for (unsigned int i = 0; i < tags.size(); i++) {
         key = tags[i].c_str();
-        if (!root.isMember(key)) {
+        if (!root.count(key)) {
             continue;
         }
         if (funcMap.count(key) > 0) {
@@ -684,19 +675,19 @@ void HmSymbolConfig_OHOS::ParseOneSymbol(const Json::Value& root,
     hmSymbolConfig->insert({nativeGlyphId, symbolLayersGroups});
 }
 
-void HmSymbolConfig_OHOS::ParseLayers(const Json::Value& root, std::vector<std::vector<size_t>>& layers)
+void HmSymbolConfig_OHOS::ParseLayers(const nlohmann::json& root, std::vector<std::vector<size_t>>& layers)
 {
     const char* key = "components";
     for (unsigned int i = 0; i < root.size(); i++) {
-        if (!root[i].isObject()) {
+        if (!root[i].is_object()) {
             SkDebugf("layer is not object!");
             continue;
         }
 
-        if (!root[i].isMember(key)) {
+        if (!root[i].count(key)) {
             continue;
         }
-        if (!root[i][key].isArray()) {
+        if (!root[i][key].is_array()) {
             SkDebugf("components is not array!");
             continue;
         }
@@ -706,18 +697,18 @@ void HmSymbolConfig_OHOS::ParseLayers(const Json::Value& root, std::vector<std::
     }
 }
 
-void HmSymbolConfig_OHOS::ParseComponets(const Json::Value& root, std::vector<size_t>& components)
+void HmSymbolConfig_OHOS::ParseComponets(const nlohmann::json& root, std::vector<size_t>& components)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
-        if (!root[i].isInt()) {
+        if (!root[i].is_number_unsigned()) {
             SkDebugf("component is not int!");
             continue;
         }
-        components.push_back(root[i].asInt());
+        components.push_back(root[i].get<uint16_t>());
     }
 }
 
-void HmSymbolConfig_OHOS::ParseRenderModes(const Json::Value& root, std::map<SymbolRenderingStrategy,
+void HmSymbolConfig_OHOS::ParseRenderModes(const nlohmann::json& root, std::map<SymbolRenderingStrategy,
     std::vector<RenderGroup>>& renderModesGroups)
 {
     std::unordered_map<std::string, SymbolRenderingStrategy> strategeMap = {
@@ -726,19 +717,19 @@ void HmSymbolConfig_OHOS::ParseRenderModes(const Json::Value& root, std::map<Sym
         {"hierarchical", SymbolRenderingStrategy::MULTIPLE_OPACITY},
     };
     for (unsigned int i = 0; i < root.size(); i++) {
-        if (!root[i].isObject()) {
+        if (!root[i].is_object()) {
             SkDebugf("render_mode is not object!");
             continue;
         }
 
         SymbolRenderingStrategy renderingStrategy;
         std::vector<RenderGroup> renderGroups;
-        if (root[i].isMember(MODE)) {
-            if (!root[i][MODE].isString()) {
+        if (root[i].count(MODE)) {
+            if (!root[i][MODE].is_string()) {
                 SkDebugf("mode is not string!");
                 continue;
             }
-            std::string modeValue = root[i][MODE].asString();
+            std::string modeValue = root[i][MODE].get<std::string>();
             if (strategeMap.count(modeValue) > 0) {
                 renderingStrategy = strategeMap[modeValue];
             } else {
@@ -746,8 +737,8 @@ void HmSymbolConfig_OHOS::ParseRenderModes(const Json::Value& root, std::map<Sym
                 continue;
             }
         }
-        if (root[i].isMember(RENDER_GROUPS)) {
-            if (!root[i][RENDER_GROUPS].isArray()) {
+        if (root[i].count(RENDER_GROUPS)) {
+            if (!root[i][RENDER_GROUPS].is_array()) {
                 SkDebugf("render_groups is not array!");
                 continue;
             }
@@ -757,42 +748,41 @@ void HmSymbolConfig_OHOS::ParseRenderModes(const Json::Value& root, std::map<Sym
     }
 }
 
-void HmSymbolConfig_OHOS::ParseRenderGroups(const Json::Value& root, std::vector<RenderGroup>& renderGroups)
+void HmSymbolConfig_OHOS::ParseRenderGroups(const nlohmann::json& root, std::vector<RenderGroup>& renderGroups)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
-        if (!root[i].isObject()) {
+        if (!root[i].is_object()) {
             SkDebugf("render_group is not object!");
             continue;
         }
 
         RenderGroup renderGroup;
-        if (root[i].isMember(GROUP_INDEXES) && root[i][GROUP_INDEXES].isArray()) {
+        if (root[i].count(GROUP_INDEXES) && root[i][GROUP_INDEXES].is_array()) {
             ParseGroupIndexes(root[i][GROUP_INDEXES], renderGroup.groupInfos);
         }
-        if (root[i].isMember(DEFAULT_COLOR) && root[i][DEFAULT_COLOR].isString()) {
-            const std::string defaultColor = root[i][DEFAULT_COLOR].asString();
-            ParseDefaultColor(defaultColor, renderGroup);
+        if (root[i].count(DEFAULT_COLOR) && root[i][DEFAULT_COLOR].is_string()) {
+            ParseDefaultColor(root[i][DEFAULT_COLOR].get<std::string>().c_str(), renderGroup);
         }
-        if (root[i].isMember(FIX_ALPHA) && root[i][FIX_ALPHA].isDouble()) {
-            renderGroup.color.a = static_cast<float>(root[i][FIX_ALPHA].asDouble());
+        if (root[i].count(FIX_ALPHA) && root[i][FIX_ALPHA].is_number_float()) {
+            renderGroup.color.a = root[i][FIX_ALPHA].get<float>();
         }
         renderGroups.push_back(renderGroup);
     }
 }
 
-void HmSymbolConfig_OHOS::ParseGroupIndexes(const Json::Value& root, std::vector<GroupInfo>& groupInfos)
+void HmSymbolConfig_OHOS::ParseGroupIndexes(const nlohmann::json& root, std::vector<GroupInfo>& groupInfos)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
         GroupInfo groupInfo;
-        if (root[i].isMember(LAYER_INDEXES)) {
-            if (!root[i][LAYER_INDEXES].isArray()) {
+        if (root[i].count(LAYER_INDEXES)) {
+            if (!root[i][LAYER_INDEXES].is_array()) {
                 SkDebugf("layer_indexes is not array!");
                 continue;
             }
             ParseLayerOrMaskIndexes(root[i][LAYER_INDEXES], groupInfo.layerIndexes);
         }
-        if (root[i].isMember(MASK_INDEXES)) {
-            if (!root[i][MASK_INDEXES].isArray()) {
+        if (root[i].count(MASK_INDEXES)) {
+            if (!root[i][MASK_INDEXES].is_array()) {
                 SkDebugf("mask_indexes is not array!");
                 continue;
             }
@@ -802,14 +792,14 @@ void HmSymbolConfig_OHOS::ParseGroupIndexes(const Json::Value& root, std::vector
     }
 }
 
-void HmSymbolConfig_OHOS::ParseLayerOrMaskIndexes(const Json::Value& root, std::vector<size_t>& indexes)
+void HmSymbolConfig_OHOS::ParseLayerOrMaskIndexes(const nlohmann::json& root, std::vector<size_t>& indexes)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
-        if (!root[i].isInt()) {
+        if (!root[i].is_number_unsigned()) {
             SkDebugf("index is not int!");
             continue;
         }
-        indexes.push_back(root[i].asInt());
+        indexes.push_back(root[i].get<uint16_t>());
     }
 }
 
@@ -835,11 +825,11 @@ void HmSymbolConfig_OHOS::ParseDefaultColor(const std::string& defaultColorStr, 
     renderGroup.color.b = defaultColorInt & 0xFF;
 }
 
-void HmSymbolConfig_OHOS::ParseAnimationSettings(const Json::Value& root,
+void HmSymbolConfig_OHOS::ParseAnimationSettings(const nlohmann::json& root,
     std::vector<AnimationSetting>& animationSettings)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
-        if (!root[i].isObject()) {
+        if (!root[i].is_object()) {
             SkDebugf("animation_setting is not object!");
             continue;
         }
@@ -849,25 +839,25 @@ void HmSymbolConfig_OHOS::ParseAnimationSettings(const Json::Value& root,
     }
 }
 
-void HmSymbolConfig_OHOS::ParseAnimationSetting(const Json::Value& root, AnimationSetting& animationSetting)
+void HmSymbolConfig_OHOS::ParseAnimationSetting(const nlohmann::json& root, AnimationSetting& animationSetting)
 {
-    if (root.isMember(ANIMATION_TYPES) && root[ANIMATION_TYPES].isArray()) {
+    if (root.count(ANIMATION_TYPES) && root[ANIMATION_TYPES].is_array()) {
         ParseAnimationTypes(root[ANIMATION_TYPES], animationSetting.animationTypes);
     }
 
-    if (root.isMember(GROUP_SETTINGS) && root[GROUP_SETTINGS].isArray()) {
+    if (root.count(GROUP_SETTINGS) && root[GROUP_SETTINGS].is_array()) {
         ParseGroupSettings(root[GROUP_SETTINGS], animationSetting.groupSettings);
     }
 }
 
-void HmSymbolConfig_OHOS::ParseAnimationTypes(const Json::Value& root, std::vector<AnimationType>& animationTypes)
+void HmSymbolConfig_OHOS::ParseAnimationTypes(const nlohmann::json& root, std::vector<AnimationType>& animationTypes)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
-        if (!root[i].isString()) {
+        if (!root[i].is_string()) {
             SkDebugf("animation_types is not string!");
             continue;
         }
-        const std::string animationTypeStr = root[i].asString();
+        const std::string animationTypeStr = root[i].get<std::string>();
         AnimationType animationType;
         ParseAnimationType(animationTypeStr, animationType);
         animationTypes.push_back(animationType);
@@ -884,10 +874,10 @@ void HmSymbolConfig_OHOS::ParseAnimationType(const std::string& animationTypeStr
     }
 }
 
-void HmSymbolConfig_OHOS::ParseGroupSettings(const Json::Value& root, std::vector<GroupSetting>& groupSettings)
+void HmSymbolConfig_OHOS::ParseGroupSettings(const nlohmann::json& root, std::vector<GroupSetting>& groupSettings)
 {
     for (unsigned int i = 0; i < root.size(); i++) {
-        if (!root[i].isObject()) {
+        if (!root[i].is_object()) {
             SkDebugf("group_setting is not object!");
             continue;
         }
@@ -897,21 +887,21 @@ void HmSymbolConfig_OHOS::ParseGroupSettings(const Json::Value& root, std::vecto
     }
 }
 
-void HmSymbolConfig_OHOS::ParseGroupSetting(const Json::Value& root, GroupSetting& groupSetting)
+void HmSymbolConfig_OHOS::ParseGroupSetting(const nlohmann::json& root, GroupSetting& groupSetting)
 {
-    if (root.isMember(GROUP_INDEXES)) {
-        if (!root[GROUP_INDEXES].isArray()) {
+    if (root.count(GROUP_INDEXES)) {
+        if (!root[GROUP_INDEXES].is_array()) {
             SkDebugf("group_indexes is not array!");
         } else {
             ParseGroupIndexes(root[GROUP_INDEXES], groupSetting.groupInfos);
         }
     }
 
-    if (root.isMember(ANIMATION_INDEX)) {
-        if (!root[ANIMATION_INDEX].isInt()) {
+    if (root.count(ANIMATION_INDEX)) {
+        if (!root[ANIMATION_INDEX].is_number_unsigned()) {
             SkDebugf("animation_index is not int!");
         } else {
-            groupSetting.animationIndex = root[ANIMATION_INDEX].asInt();
+            groupSetting.animationIndex = root[ANIMATION_INDEX].get<uint16_t>();
         }
     }
 }
