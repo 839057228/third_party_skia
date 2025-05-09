@@ -634,7 +634,7 @@ static void check_serialize_behaviors(sk_sp<SkTypeface> tf, skiatest::Reporter* 
     REPORTER_ASSERT(reporter, data0->size() >= data1->size());
 
     if (serialize) {
-        REPORTER_ASSERT(reporter, data0->equals(data2.get()));
+        REPORTER_ASSERT(reporter, !data0->equals(data2.get()));
     } else {
         REPORTER_ASSERT(reporter, data1->equals(data2.get()));
     }

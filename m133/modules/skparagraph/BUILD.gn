@@ -55,13 +55,20 @@ if (skia_enable_skparagraph && skia_enable_skshaper && skia_enable_skunicode &&
           (skia_use_icu || skia_use_libgrapheme || skia_use_icu4x)) {
         testonly = true
         sources = [ "gm/simple_gm.cpp" ]
-        deps = [
-          ":skparagraph",
-          "../..:gpu_tool_utils",
-          "../..:skia",
-          "../skshaper",
+        if (use_oh_skia) {
+          deps = [
+            ":skparagraph",
+            "../..:gpu_tool_utils",
+          ]
+        } else {
+          deps = [
+            ":skparagraph",
+            "../..:gpu_tool_utils",
+            "../..:skia",
+            "../skshaper",
           "../skunicode",
-        ]
+          ]
+        }
       } else {
         sources = []
       }
@@ -72,13 +79,20 @@ if (skia_enable_skparagraph && skia_enable_skshaper && skia_enable_skunicode &&
           (skia_use_icu || skia_use_libgrapheme || skia_use_icu4x)) {
         testonly = true
         sources = skparagraph_tests
-        deps = [
-          ":skparagraph",
-          "../..:skia",
-          "../..:test",
-          "../skshaper",
-          "../skunicode",
-        ]
+        if (use_oh_skia) {
+          deps = [
+            ":skparagraph",
+            "../..:test",
+          ]
+        } else {
+          deps = [
+            ":skparagraph",
+            "../..:skia",
+            "../..:test",
+            "../skshaper",
+            "../skunicode",
+          ]
+        }
       } else {
         sources = []
       }

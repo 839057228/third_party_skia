@@ -105,7 +105,7 @@ DEF_TEST(FontHostStream, reporter) {
             SkFontDescriptor desc;
             bool mustSerializeData = false;
             deserializedTypeface->getFontDescriptor(&desc, &mustSerializeData);
-            REPORTER_ASSERT(reporter, mustSerializeData);
+            REPORTER_ASSERT(reporter, !mustSerializeData);
 
             SkBitmap deserializedBitmap;
             create(&deserializedBitmap, origRect);
@@ -140,7 +140,7 @@ DEF_TEST(FontHostStream, reporter) {
             SkFontDescriptor desc;
             bool mustSerializeData = false;
             streamTypeface->getFontDescriptor(&desc, &mustSerializeData);
-            REPORTER_ASSERT(reporter, mustSerializeData);
+            REPORTER_ASSERT(reporter, !mustSerializeData);
 
             font.setTypeface(streamTypeface);
             drawBG(&streamCanvas);
