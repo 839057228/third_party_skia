@@ -279,12 +279,12 @@ void TextStyle::setFontFamilies(std::vector<SkString> families) {
 
 SkScalar TextStyle::getBadgeBaseLineShift() const {
     if (getTextBadgeType() == TextBadgeType::BADGE_NONE) {
-        return 0;
+        return 0.0;
     }
 
     SkScalar actualFontSize = getFontSize() * TEXT_BADGE_FONT_SIZE_SCALE;
-    return getTextBadgeType() == TextBadgeType::SUPERSCRIPT ? actualFontSize * SUPS_BASELINE_SHIFT_SCALE :
-        actualFontSize * SUBS_BASELINE_SHIFT_SCALE;
+    return getTextBadgeType() == TextBadgeType::SUPERSCRIPT ? actualFontSize * SUPERSCRIPT_BASELINE_SHIFT_SCALE :
+        actualFontSize * SUBSCRIPT_BASELINE_SHIFT_SCALE;
 }
 
 SkScalar TextStyle::getCorrectFontSize() const {
@@ -294,17 +294,6 @@ SkScalar TextStyle::getCorrectFontSize() const {
 
     return getFontSize() * TEXT_BADGE_FONT_SIZE_SCALE;
 };
-
-void TextStyle::setTextBadgeType(TextBadgeType badgeType) {
-    if (badgeType != TextBadgeType::BADGE_NONE && fHeightOverride == false && nearlyEqual(fHeight, 1)) {
-        fHeightOverride = true;
-        fHeight = TEXT_BADGE_HEIGHT_SCALE;
-    } else {
-        fHeightOverride = false;
-        fHeight = 1;
-    }
-    fBadgeType = badgeType;
-}
 #endif
 
 }  // namespace textlayout
