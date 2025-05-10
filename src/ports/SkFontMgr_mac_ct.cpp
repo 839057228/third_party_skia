@@ -37,6 +37,7 @@
 #if defined(CROSS_PLATFORM)
 #include "src/ports/skia_ohos/HmSymbolConfig_ohos.h"
 #endif
+
 #include "src/ports/SkTypeface_mac_ct.h"
 #include "src/utils/SkUTF.h"
 
