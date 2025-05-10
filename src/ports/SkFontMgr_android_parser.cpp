@@ -17,6 +17,7 @@
 #include "src/core/SkOSFile.h"
 #include "src/core/SkTSearch.h"
 #include "src/ports/SkFontMgr_android_parser.h"
+#include "src/ports/skia_ohos/HmSymbolConfig_ohos.h"
 
 #include <expat.h>
 
@@ -29,6 +30,7 @@
 #define OLD_SYSTEM_FONTS_FILE "/system/etc/system_fonts.xml"
 #define FALLBACK_FONTS_FILE "/system/etc/fallback_fonts.xml"
 #define VENDOR_FONTS_FILE "/vendor/etc/fallback_fonts.xml"
+#define SK_FONT_CONFIG_FILE_NAME "fonts.xml"
 
 #define LOCALE_FALLBACK_FONTS_SYSTEM_DIR "/system/etc"
 #define LOCALE_FALLBACK_FONTS_VENDOR_DIR "/vendor/etc"
@@ -38,6 +40,8 @@
 #ifndef SK_FONT_FILE_PREFIX
 #    define SK_FONT_FILE_PREFIX "/fonts/"
 #endif
+
+std::string SkFontMgr::containerFontPath = "";
 
 /**
  * This file contains TWO 'familyset' handlers:
@@ -811,6 +815,19 @@ void SkFontMgr_Android_Parser::GetSystemFontFamilies(SkTDArray<FontFamily*>& fon
     append_system_fallback_font_families(fallbackFonts, basePath);
     mixin_vendor_fallback_font_families(fallbackFonts, basePath);
     fontFamilies.append(fallbackFonts.count(), fallbackFonts.begin());
+}
+
+void SkFontMgr_Android_Parser::GetSystemFontFamiliesForSymbol(SkTDArray<FontFamily*>& fontFamilies)
+{
+    std::string containerFontBasePath = SkFontMgr::containerFontPath;
+    if (containerFontBasePath.empty()) {
+        return;
+    }
+    SkString basePath(containerFontBasePath.c_str());
+    std::string lmpSystemFontsFile = containerFontBasePath.append(SK_FONT_CONFIG_FILE_NAME);
+    HmSymbolConfig_OHOS::GetInstance()->ParseConfigOfHmSymbol("hm_symbol_config_next.json", basePath);
+    append_system_font_families(fontFamilies, basePath);
+    parse_config_file(lmpSystemFontsFile.c_str(), fontFamilies, basePath, false);
 }
 
 void SkFontMgr_Android_Parser::GetCustomFontFamilies(SkTDArray<FontFamily*>& fontFamilies,

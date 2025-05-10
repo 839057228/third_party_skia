@@ -29,6 +29,7 @@
 #include <algorithm>
 #include <limits>
 
+std::string SkFontMgr::runtimeOS = "";
 constexpr char ORIGIN_MY_LOCALE[] = "my-Qaag";
 constexpr char ANDROID_MY_LOCALE[] = "und-Qaag";
 
@@ -308,6 +309,7 @@ public:
             SkFontMgr_Android_Parser::GetCustomFontFamilies(
                 families, base, custom->fFontsXml, custom->fFallbackFontsXml);
         }
+        SkFontMgr_Android_Parser::GetSystemFontFamiliesForSymbol(families);
         this->buildNameToFamilyMap(families, custom ? custom->fIsolated : false);
         this->findDefaultStyleSet();
         families.deleteAll();

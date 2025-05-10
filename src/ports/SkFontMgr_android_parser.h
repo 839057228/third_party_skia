@@ -108,6 +108,9 @@ namespace SkFontMgr_Android_Parser {
 /** Parses system font configuration files and appends result to fontFamilies. */
 void GetSystemFontFamilies(SkTDArray<FontFamily*>& fontFamilies);
 
+// /** Parses system font configuration files and appends result to fontFamilies. */
+void GetSystemFontFamiliesForSymbol(SkTDArray<FontFamily *> &fontFamilies);
+
 /** Parses font configuration files and appends result to fontFamilies. */
 void GetCustomFontFamilies(SkTDArray<FontFamily*>& fontFamilies,
                            const SkString& basePath,
