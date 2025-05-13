@@ -122,7 +122,6 @@ public:
     void resetDrawOpCounter() { fDrawOpCounter = 0; }
     bool checkDrawOpOverBudget();
 #endif
-    std::function<void(int32_t drawOpCount)> fDrawOpOverCallback;
 
 protected:
     friend class GrRecordingContextPriv;    // for hidden functions
