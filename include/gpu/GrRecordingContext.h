@@ -121,7 +121,6 @@ public:
     void processDrawOpOverCallback();
     void resetDrawOpCounter() { fDrawOpCounter = 0; }
     bool checkDrawOpOverBudget();
-    int32_t fDrawOpCounter = -1;
 #endif
     std::function<void(int32_t drawOpCount)> fDrawOpOverCallback;
 
@@ -259,6 +258,7 @@ protected:
     Stats* stats() { return &fStats; }
     const Stats* stats() const { return &fStats; }
     void dumpJSON(SkJSONWriter*) const;
+    std::function<void(int32_t drawOpCount)> fDrawOpOverCallback;
 
 protected:
     // Delete last in case other objects call it during destruction.
@@ -272,6 +272,10 @@ private:
 
 #if GR_TEST_UTILS
     int fSuppressWarningMessages = 0;
+#endif
+
+#ifdef SKIA_OHOS
+    int32_t fDrawOpCounter = -1;
 #endif
 
     using INHERITED = GrImageContext;
