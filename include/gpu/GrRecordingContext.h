@@ -118,8 +118,6 @@ public:
     SK_API void registerDrawOpOverCallback(const std::function<void(int32_t drawOpCount)>& drawOpOverCallback);
 
 #ifdef SKIA_OHOS
-    void processDrawOpOverCallback();
-    void resetDrawOpCounter() { fDrawOpCounter = 0; }
     bool checkDrawOpOverBudget();
 #endif
 
@@ -259,6 +257,11 @@ protected:
     void dumpJSON(SkJSONWriter*) const;
     std::function<void(int32_t drawOpCount)> fDrawOpOverCallback;
 
+#ifdef SKIA_OHOS
+    void processDrawOpOverCallback();
+    void resetDrawOpCounter() { fDrawOpCounter = 0; }
+#endif
+
 protected:
     // Delete last in case other objects call it during destruction.
     std::unique_ptr<GrAuditTrail>     fAuditTrail;
@@ -272,6 +275,7 @@ private:
 #if GR_TEST_UTILS
     int fSuppressWarningMessages = 0;
 #endif
+
 #ifdef SKIA_OHOS
     int32_t fDrawOpCounter = -1;
 #endif
