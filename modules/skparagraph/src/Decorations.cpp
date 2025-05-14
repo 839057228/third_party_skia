@@ -63,6 +63,12 @@ void Decorations::paint(ParagraphPainter* painter, const TextStyle& textStyle, c
         calculatePaint(textStyle);
 
         auto width = context.clip.width();
+
+#ifdef OHOS_SUPPORT
+        if (context.isTrimLineEndSpace) {
+            width -= context.fLineEndSpaceWidth;
+        }
+#endif
         SkScalar x = context.clip.left();
         SkScalar y = (TextDecoration::kUnderline == decoration) ?
             fPosition : (context.clip.top() + fPosition);

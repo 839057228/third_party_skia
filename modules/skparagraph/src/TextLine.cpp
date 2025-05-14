@@ -540,6 +540,9 @@ void TextLine::ensureTextBlobCachePopulated() {
 void TextLine::format(TextAlign align, SkScalar maxWidth, EllipsisModal ellipsisModal) {
     SkScalar delta = maxWidth - this->widthWithEllipsisSpaces();
 #ifdef OHOS_SUPPORT
+    if (fOwner->paragraphStyle().getIsTrimLineEndSpace()) {
+        delta = maxWidth - this->width();
+    }
     delta = (delta < 0) ? 0 : delta;
 #else
     if (delta <= 0) {
@@ -1652,6 +1655,20 @@ SkScalar TextLine::iterateThroughSingleRunByStyles(TextAdjustment textAdjustment
             result.clip.fTop = this->sizes().runTop(run, LineMetricStyle::CSS) - run->baselineShift();
             result.clip.fBottom = result.clip.fTop +
                                   run->calculateHeight(LineMetricStyle::CSS, LineMetricStyle::CSS);
+#ifdef OHOS_SUPPORT
+            bool isLineEndSpace = fGhostClusterRange.width() > 0 && run->clusterRange().width() > 0
+                                    && fClusterRange.width() > 0 && fGhostClusterRange.end != fClusterRange.end
+                                    && fGhostClusterRange.end <= run->clusterRange().end
+                                    && fGhostClusterRange.end >= run->clusterRange().start;
+            if (fOwner->paragraphStyle().getIsTrimLineEndSpace() && isLineEndSpace) {
+                result.fLineEndSpaceWidth = spacesWidth() < 0 ? 0 : spacesWidth();
+                if (!run->leftToRight() && (fGhostClusterRange.width() > 0
+                    && fOwner->cluster(fGhostClusterRange.end - 1).isHardBreak())) {
+                        result.fLineEndSpaceWidth += fOwner->cluster(fGhostClusterRange.end - 1).width();
+                }
+                result.isTrimLineEndSpace = true;
+            }
+#endif
         }
         return result;
     };
