@@ -1603,7 +1603,7 @@ void ShapeDontWrapOrReorder::wrap(char const * const utf8, size_t utf8Bytes,
         if (entry->beginCluster != 0) {
             size_t end = 0;
             for (ShapedRun& value : entry->runs) {
-                end = remap(value, end, entry->beginCluster);
+                end += remap(value, end, entry->beginCluster);
             }
         }
     }
@@ -1637,7 +1637,7 @@ void ShapeDontWrapOrReorder::wrap(char const * const utf8, size_t utf8Bytes,
                     for (ShapedRun& value : preventry->runs) {
                         // if shaped clusters need to be remapped, we need to create copy
                         auto copy = ShapedRun::clone(value);
-                        end = remap(copy, startPos + end, preventry->beginCluster);
+                        end += remap(copy, startPos + end, preventry->beginCluster);
                         for (auto ent : entries) {
                             ent->runs.push_back(copy);
                         }
