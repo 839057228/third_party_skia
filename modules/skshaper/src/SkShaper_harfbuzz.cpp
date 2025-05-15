@@ -703,6 +703,21 @@ struct ShapedRun {
         return c;
     }
 
+    // Remap the indices based on relative offset
+    // inside sequence start can be be different from the range begin
+    void remap(size_t start, size_t prev)
+    {
+        if (int offset = start - prev; offset != 0) {
+            const auto size = fUtf8Range.size();
+            const auto origStart = fUtf8Range.begin();
+            for (size_t ix{0}; ix < fGlyphs->size; ix++) {
+                // remap the clusters
+                fGlyphs->at(ix).fCluster += offset;
+            }
+            fUtf8Range = {origStart + offset, size};
+        }
+    }
+
     SkShaper::RunHandler::Range fUtf8Range;
 #ifndef USE_SKIA_TXT
     SkFont fFont;
@@ -1542,19 +1557,6 @@ void updateHandler(const ShapeCacheValues* entry, SkShaper::RunHandler* handler)
 #define CACHE_SEGMENT 1
 #define CACHE_SEGMENT_SEQUENCES 1
 
-size_t remap(ShapedRun& value, size_t start, size_t prev)
-{
-    size_t size = value.fUtf8Range.size();
-    if (int offset = start - prev; offset != 0) {
-        for (size_t ix{0}; ix < value.fGlyphs->size; ix++) {
-            // remap the clusters
-            value.fGlyphs->at(ix).fCluster += offset;
-        }
-        value.fUtf8Range = {start, size};
-    }
-    return size;
-}
-
 void ShapeDontWrapOrReorder::wrap(char const * const utf8, size_t utf8Bytes,
                                   const BiDiRunIterator& bidi,
                                   const LanguageRunIterator& language,
@@ -1601,10 +1603,10 @@ void ShapeDontWrapOrReorder::wrap(char const * const utf8, size_t utf8Bytes,
         // if a segment was previously with different offset, remap it
         // to zero
         if (entry->beginCluster != 0) {
-            size_t end = 0;
             for (ShapedRun& value : entry->runs) {
-                end += remap(value, end, entry->beginCluster);
+                value.remap(0, entry->beginCluster);
             }
+            entry->beginCluster = 0;
         }
     }
 
@@ -1633,11 +1635,10 @@ void ShapeDontWrapOrReorder::wrap(char const * const utf8, size_t utf8Bytes,
                     }
                 } else {
                     // else we need to copy new ones and remap
-                    size_t end = 0;
                     for (ShapedRun& value : preventry->runs) {
                         // if shaped clusters need to be remapped, we need to create copy
                         auto copy = ShapedRun::clone(value);
-                        end += remap(copy, startPos + end, preventry->beginCluster);
+                        copy.remap(startPos, preventry->beginCluster);
                         for (auto ent : entries) {
                             ent->runs.push_back(copy);
                         }
