@@ -79,6 +79,9 @@ struct SkRSXform;
 template<typename E>
 class SkEnumBitMask;
 
+class HMSymbolData;
+class HMSymbol;
+
 namespace skgpu::graphite { class Recorder; }
 namespace sktext::gpu { class Slug; }
 namespace SkRecords { class Draw; }
