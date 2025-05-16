@@ -96,7 +96,7 @@ using RenderGroup = struct RenderGroup {
 
 enum EffectStrategy {
     NONE = 0,
-    SCALE = 1,
+    //SCALE = 1,
     VARIABLE_COLOR = 2,
     APPEAR = 3,
     DISAPPEAR = 4,
