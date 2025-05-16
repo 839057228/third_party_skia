@@ -79,9 +79,6 @@ struct SkRSXform;
 template<typename E>
 class SkEnumBitMask;
 
-class HMSymbolData;
-class HMSymbol;
-
 namespace skgpu::graphite { class Recorder; }
 namespace sktext::gpu { class Slug; }
 namespace SkRecords { class Draw; }
@@ -2007,15 +2004,6 @@ public:
     void drawTextBlob(const sk_sp<SkTextBlob>& blob, SkScalar x, SkScalar y, const SkPaint& paint) {
         this->drawTextBlob(blob.get(), x, y, paint);
     }
-
-    /** Draws HMSymbol at locate wih paint.
-        @param symbol  HMSymbol information
-        @param locate  draw locate
-        @param paint  blend, color, stroking, and so on, used to draw
-    */
-   void drawSymbol(const HMSymbolData& symbol, SkPoint locate, const SkPaint& paint) {
-    this->onDrawSymbol(symbol, locate, paint);
-}
 
     /** Draws SkPicture picture, using clip and SkMatrix.
         Clip and SkMatrix are unchanged by picture contents, as if
