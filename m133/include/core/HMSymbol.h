@@ -94,18 +94,6 @@ using RenderGroup = struct RenderGroup {
     SColor color;
 };
 
-enum EffectStrategy {
-    NONE = 0,
-    //SCALE = 1,
-    VARIABLE_COLOR = 2,
-    APPEAR = 3,
-    DISAPPEAR = 4,
-    BOUNCE = 5,
-    PULSE = 6,
-    REPLACE_APPEAR = 7,
-    REPLACE_DISAPPEAR = 8,
-};
-
 using SymbolLayers = struct SymbolLayers {
     uint16_t symbolGlyphId = 0;
     std::vector<std::vector<size_t>> layers;
