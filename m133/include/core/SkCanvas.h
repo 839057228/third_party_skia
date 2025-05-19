@@ -30,7 +30,6 @@
 #include "include/core/SkSurfaceProps.h"
 #include "include/core/SkTileMode.h"
 #include "include/core/SkTypes.h"
-#include "include/core/HMSymbol.h"
 #include "include/private/base/SkCPUTypes.h"
 #include "include/private/base/SkDeque.h"
 #include "include/private/base/SkTArray.h"
@@ -79,9 +78,6 @@ struct SkRSXform;
 
 template<typename E>
 class SkEnumBitMask;
-
-class HMSymbolData;
-class HMSymbol;
 
 namespace skgpu::graphite { class Recorder; }
 namespace sktext::gpu { class Slug; }
@@ -2009,15 +2005,6 @@ public:
         this->drawTextBlob(blob.get(), x, y, paint);
     }
 
-    /** Draws HMSymbol at locate wih paint.
-        @param symbol  HMSymbol information
-        @param locate  draw locate
-        @param paint  blend, color, stroking, and so on, used to draw
-    */
-   void drawSymbol(const HMSymbolData& symbol, SkPoint locate, const SkPaint& paint) {
-    this->onDrawSymbol(symbol, locate, paint);
-}
-
     /** Draws SkPicture picture, using clip and SkMatrix.
         Clip and SkMatrix are unchanged by picture contents, as if
         save() was called before and restore() was called after drawPicture().
@@ -2365,7 +2352,6 @@ protected:
 
     virtual void onDrawTextBlob(const SkTextBlob* blob, SkScalar x, SkScalar y,
                                 const SkPaint& paint);
-    virtual void onDrawSymbol(const HMSymbolData& symbol, SkPoint locate, const SkPaint& paint) {}
 
     virtual void onDrawGlyphRunList(const sktext::GlyphRunList& glyphRunList, const SkPaint& paint);
 
