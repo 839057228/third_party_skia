@@ -10,6 +10,10 @@
 
 #include "include/core/SkRefCnt.h"
 #include "include/core/SkTypes.h"
+#if defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_WIN) or defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_MAC) or \
+    defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_LINUX)
+#include <string>
+#endif
 
 #include <memory>
 #include <string>
@@ -162,6 +166,10 @@ public:
         runtimeOS = runtime;
     }
 #endif
+<<<<<<< HEAD
+=======
+
+>>>>>>> 205c31e2a5... previewer字体不同平台的适配
 #ifdef ENABLE_TEXT_ENHANCE
     /**
      *  Adding a base class interface function to a subclass, generally doesn't go here
@@ -208,6 +216,11 @@ protected:
 #ifdef ENABLE_TEXT_ENHANCE
     virtual std::vector<sk_sp<SkTypeface>> onGetSystemFonts() const;
 #endif
+
+private:
+
+    /** Implemented by porting layer to return the default factory. */
+    static sk_sp<SkFontMgr> Factory();
 };
 
 #endif
