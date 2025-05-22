@@ -1159,7 +1159,7 @@ void png_read_filter_row_avg4_x2_neon(png_row_infop row_info, png_bytep row,
    vdest_val2 = png_ldr(uint32x2_t, &vdest);
    vst1_lane_u32(png_ptr(uint32_t, rp), vdest_val2, 0);
 
-   vdest.val[0] = vhadd_u8(vdest.val[IND3], vpp2);
+   vdestN.val[0] = vhadd_u8(vdestN.val[IND3], vdest.val[0]);
    vdestN.val[0] = vadd_u8(vdestN.val[0], vnp2);
 
    vdest_val2 = png_ldr(uint32x2_t, &vdestN);
