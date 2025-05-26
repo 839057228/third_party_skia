@@ -75,7 +75,11 @@ config("skia_wno") {
 
 # Skia public API, generally provided by :skia.
 config("skia_public") {
-  include_dirs = [ "." ]
+  include_dirs = [
+    ".",
+    "${skia_root_dir}/include",
+    "${skia_root_dir}/third_party",
+  ]
 
   defines = [
     "SK_CODEC_DECODES_BMP",
