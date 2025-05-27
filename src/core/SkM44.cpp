@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkString.h"
-#include "include/private/SkVx.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
+#include "core/SkString.h"
+#include "private/SkVx.h"
 
-#include "src/core/SkMatrixInvert.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkPathPriv.h"
+#include "core/SkMatrixInvert.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkPathPriv.h"
 
 using sk4f = skvx::Vec<4, float>;
 using sk2f = skvx::Vec<2, float>;

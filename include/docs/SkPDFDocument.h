@@ -3,16 +3,16 @@
 #ifndef SkPDFDocument_DEFINED
 #define SkPDFDocument_DEFINED
 
-#include "include/core/SkDocument.h"
+#include "core/SkDocument.h"
 
 #include <vector>
 
-#include "include/core/SkColor.h"
-#include "include/core/SkMilestone.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTime.h"
-#include "include/private/SkNoncopyable.h"
+#include "core/SkColor.h"
+#include "core/SkMilestone.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
+#include "core/SkTime.h"
+#include "private/SkNoncopyable.h"
 
 #define SKPDF_STRING(X) SKPDF_STRING_IMPL(X)
 #define SKPDF_STRING_IMPL(X) #X

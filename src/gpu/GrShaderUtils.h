@@ -8,10 +8,10 @@
 #ifndef GrShaderUtils_DEFINED
 #define GrShaderUtils_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/gpu/GrContextOptions.h"
-#include "include/private/SkSLProgramKind.h"
-#include "include/private/SkSLString.h"
+#include "core/SkTypes.h"
+#include "gpu/GrContextOptions.h"
+#include "private/SkSLProgramKind.h"
+#include "private/SkSLString.h"
 
 namespace GrShaderUtils {
 

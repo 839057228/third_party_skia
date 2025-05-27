@@ -7,8 +7,8 @@
 
 #include "tools/gpu/FlushFinishTracker.h"
 
-#include "include/gpu/GrDirectContext.h"
-#include "src/core/SkTraceEvent.h"
+#include "gpu/GrDirectContext.h"
+#include "core/SkTraceEvent.h"
 
 #include <chrono>
 

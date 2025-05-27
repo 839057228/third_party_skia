@@ -9,9 +9,9 @@
  * be overwritten.
  */
 
-#include "include/gpu/gl/GrGLAssembleHelpers.h"
-#include "include/gpu/gl/GrGLAssembleInterface.h"
-#include "src/gpu/gl/GrGLUtil.h"
+#include "gpu/gl/GrGLAssembleHelpers.h"
+#include "gpu/gl/GrGLAssembleInterface.h"
+#include "gpu/gl/GrGLUtil.h"
 
 #define GET_PROC(F) functions->f##F = (GrGL##F##Fn*)get(ctx, "gl" #F)
 #define GET_PROC_SUFFIX(F, S) functions->f##F = (GrGL##F##Fn*)get(ctx, "gl" #F #S)

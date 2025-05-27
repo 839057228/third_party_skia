@@ -7,7 +7,7 @@
 #ifndef SkMasks_DEFINED
 #define SkMasks_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 // Contains useful mask routines for SkMaskSwizzler
 class SkMasks {

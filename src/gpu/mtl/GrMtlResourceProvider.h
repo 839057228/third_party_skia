@@ -8,16 +8,16 @@
 #ifndef GrMtlResourceProvider_DEFINED
 #define GrMtlResourceProvider_DEFINED
 
-#include "include/private/SkSpinlock.h"
-#include "include/private/SkTArray.h"
-#include "src/core/SkLRUCache.h"
-#include "src/core/SkTDynamicHash.h"
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/GrThreadSafePipelineBuilder.h"
-#include "src/gpu/mtl/GrMtlDepthStencil.h"
-#include "src/gpu/mtl/GrMtlPipeline.h"
-#include "src/gpu/mtl/GrMtlPipelineStateBuilder.h"
-#include "src/gpu/mtl/GrMtlSampler.h"
+#include "private/SkSpinlock.h"
+#include "private/SkTArray.h"
+#include "core/SkLRUCache.h"
+#include "core/SkTDynamicHash.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/GrThreadSafePipelineBuilder.h"
+#include "gpu/mtl/GrMtlDepthStencil.h"
+#include "gpu/mtl/GrMtlPipeline.h"
+#include "gpu/mtl/GrMtlPipelineStateBuilder.h"
+#include "gpu/mtl/GrMtlSampler.h"
 
 #import <Metal/Metal.h>
 

@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "client_utils/android/BitmapRegionDecoder.h"
-#include "client_utils/android/BitmapRegionDecoderPriv.h"
-#include "include/codec/SkAndroidCodec.h"
-#include "src/codec/SkCodecPriv.h"
+#include "android/BitmapRegionDecoder.h"
+#include "android/BitmapRegionDecoderPriv.h"
+#include "codec/SkAndroidCodec.h"
+#include "codec/SkCodecPriv.h"
 
 namespace android {
 namespace skia {

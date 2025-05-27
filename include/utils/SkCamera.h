@@ -10,9 +10,9 @@
 #ifndef SkCamera_DEFINED
 #define SkCamera_DEFINED
 
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
-#include "include/private/SkNoncopyable.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
+#include "private/SkNoncopyable.h"
 
 // NOTE -- This entire header / impl is deprecated, and will be removed from Skia soon.
 //

@@ -8,8 +8,8 @@
 #ifndef SkTableMaskFilter_DEFINED
 #define SkTableMaskFilter_DEFINED
 
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkScalar.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkScalar.h"
 
 /** \class SkTableMaskFilter
 

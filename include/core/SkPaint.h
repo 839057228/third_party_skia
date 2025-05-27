@@ -8,11 +8,11 @@
 #ifndef SkPaint_DEFINED
 #define SkPaint_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkTOptional.h"
-#include "include/private/SkTo.h"
+#include "core/SkBlendMode.h"
+#include "core/SkColor.h"
+#include "core/SkRefCnt.h"
+#include "private/SkTOptional.h"
+#include "private/SkTo.h"
 
 class SkBlender;
 class SkColorFilter;

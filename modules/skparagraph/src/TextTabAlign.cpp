@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "modules/skparagraph/src/ParagraphImpl.h"
-#include "modules/skparagraph/src/TextTabAlign.h"
+#include "skparagraph/src/ParagraphImpl.h"
+#include "skparagraph/src/TextTabAlign.h"
 #include "log.h"
 
 namespace skia {

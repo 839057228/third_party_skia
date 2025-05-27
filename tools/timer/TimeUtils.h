@@ -5,8 +5,8 @@
 #ifndef TimeUtils_DEFINED
 #define TimeUtils_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkFloatingPoint.h"
+#include "core/SkTypes.h"
+#include "private/SkFloatingPoint.h"
 
 #include <cmath>
 

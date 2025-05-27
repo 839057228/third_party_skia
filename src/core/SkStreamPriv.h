@@ -8,7 +8,7 @@
 #ifndef SkStreamPriv_DEFINED
 #define SkStreamPriv_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 
 class SkData;
 class SkStream;

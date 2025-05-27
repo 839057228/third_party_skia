@@ -8,11 +8,11 @@
 #ifndef GrD3DTexture_DEFINED
 #define GrD3DTexture_DEFINED
 
-#include "src/core/SkLRUCache.h"
-#include "src/gpu/GrSamplerState.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/d3d/GrD3DDescriptorHeap.h"
-#include "src/gpu/d3d/GrD3DTextureResource.h"
+#include "core/SkLRUCache.h"
+#include "gpu/GrSamplerState.h"
+#include "gpu/GrTexture.h"
+#include "gpu/d3d/GrD3DDescriptorHeap.h"
+#include "gpu/d3d/GrD3DTextureResource.h"
 
 class GrD3DTexture : public GrTexture, public virtual GrD3DTextureResource {
 public:

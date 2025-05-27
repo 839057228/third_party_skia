@@ -23,7 +23,11 @@ static_library("skresources") {
     "../../experimental/ffmpeg:video_decoder",
   ]
   if (use_oh_skia) {
-    include_dirs = [ "//third_party/skia" ]
+    include_dirs = [
+      "//third_party/skia",
+      "${skia_root_dir}/include",
+      "${skia_root_dir}/modules",
+    ]
     deps -= [ "../..:skia" ]
   }
 }

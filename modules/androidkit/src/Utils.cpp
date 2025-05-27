@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "modules/androidkit/src/Utils.h"
+#include "androidkit/src/Utils.h"
 
 namespace androidkit {
 namespace utils {

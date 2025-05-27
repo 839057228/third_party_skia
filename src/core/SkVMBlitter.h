@@ -8,10 +8,10 @@
 #ifndef SkVMBlitter_DEFINED
 #define SkVMBlitter_DEFINED
 
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkBlitter.h"
-#include "src/core/SkLRUCache.h"
-#include "src/core/SkVM.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkBlitter.h"
+#include "core/SkLRUCache.h"
+#include "core/SkVM.h"
 
 class SkVMBlitter final : public SkBlitter {
 public:

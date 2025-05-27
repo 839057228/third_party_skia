@@ -21,7 +21,7 @@
 #ifdef SK_DAWN
 #include "dawn/webgpu.h"
 #include "dawn/dawn_proc.h"
-#include "include/gpu/GrDirectContext.h"
+#include "gpu/GrDirectContext.h"
 #include "tools/AutoreleasePool.h"
 #if USE_OPENGL_BACKEND
 #include "dawn_native/OpenGLBackend.h"

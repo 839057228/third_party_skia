@@ -9,8 +9,8 @@
 #ifndef GrGLTextureRenderTarget_DEFINED
 #define GrGLTextureRenderTarget_DEFINED
 
-#include "src/gpu/gl/GrGLRenderTarget.h"
-#include "src/gpu/gl/GrGLTexture.h"
+#include "gpu/gl/GrGLRenderTarget.h"
+#include "gpu/gl/GrGLTexture.h"
 
 class GrGLGpu;
 

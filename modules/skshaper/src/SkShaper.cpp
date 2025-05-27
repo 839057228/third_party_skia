@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/SkTFitsIn.h"
-#include "modules/skshaper/include/SkShaper.h"
+#include "core/SkFont.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkFontMgr.h"
+#include "core/SkFontStyle.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
+#include "private/SkTFitsIn.h"
+#include "skshaper/include/SkShaper.h"
 
 #ifdef SK_UNICODE_AVAILABLE
-#include "modules/skunicode/include/SkUnicode.h"
+#include "skunicode/include/SkUnicode.h"
 #endif
 #include "src/utils/SkUTF.h"
 #include "src/core/SkTextBlobPriv.h"

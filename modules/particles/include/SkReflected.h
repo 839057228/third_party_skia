@@ -8,9 +8,9 @@
 #ifndef SkReflected_DEFINED
 #define SkReflected_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkTArray.h"
+#include "core/SkColor.h"
+#include "core/SkRefCnt.h"
+#include "private/SkTArray.h"
 
 #include <functional>   // std::function
 #include <string.h>

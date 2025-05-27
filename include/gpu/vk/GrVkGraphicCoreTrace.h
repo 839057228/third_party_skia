@@ -18,7 +18,7 @@
 #include <bitset>
 #include <sstream>
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 namespace GraphicCoreTrace {
 

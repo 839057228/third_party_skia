@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorSpace.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkCoreBlitters.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkSpriteBlitter.h"
-#include "src/core/SkVMBlitter.h"
+#include "core/SkColorSpace.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkCoreBlitters.h"
+#include "core/SkOpts.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkSpriteBlitter.h"
+#include "core/SkVMBlitter.h"
 
 extern bool gUseSkVMBlitter;
 

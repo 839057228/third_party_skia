@@ -8,10 +8,10 @@
 #ifndef SkTextUtils_DEFINED
 #define SkTextUtils_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkString.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkPaint.h"
+#include "core/SkString.h"
 
 class SkPath;
 

@@ -8,11 +8,11 @@
 #ifndef SKSL_TYPE
 #define SKSL_TYPE
 
-#include "include/core/SkStringView.h"
-#include "include/private/SkSLModifiers.h"
-#include "include/private/SkSLSymbol.h"
-#include "src/sksl/SkSLUtil.h"
-#include "src/sksl/spirv.h"
+#include "core/SkStringView.h"
+#include "private/SkSLModifiers.h"
+#include "private/SkSLSymbol.h"
+#include "sksl/SkSLUtil.h"
+#include "sksl/spirv.h"
 #include <algorithm>
 #include <climits>
 #include <vector>

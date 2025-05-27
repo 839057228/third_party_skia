@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/GrTypes.h"
+#include "gpu/GrTypes.h"
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 
 struct GrGLInterface;
 

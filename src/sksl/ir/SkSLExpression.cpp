@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/sksl/SkSLErrorReporter.h"
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/ir/SkSLExpression.h"
+#include "sksl/SkSLErrorReporter.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/ir/SkSLExpression.h"
 
 namespace SkSL {
 

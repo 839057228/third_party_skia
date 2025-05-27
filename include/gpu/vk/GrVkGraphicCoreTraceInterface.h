@@ -1,7 +1,7 @@
 #ifndef GrVkGraphicCoreTraceInterface_DEFINED
 #define GrVkGraphicCoreTraceInterface_DEFINED
 
-#include "include/gpu/vk/GrVkGraphicCoreTrace.h"
+#include "gpu/vk/GrVkGraphicCoreTrace.h"
 
 #if defined(SK_VULKAN) && defined(SKIA_DFX_FOR_GPURESOURCE_CORETRACE)
 #define RECORD_GPURESOURCE_CORETRACE_CALLER(FunctionType) \

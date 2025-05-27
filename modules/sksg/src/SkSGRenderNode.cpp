@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGRenderNode.h"
+#include "sksg/include/SkSGRenderNode.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkPaint.h"
-#include "modules/sksg/src/SkSGNodePriv.h"
+#include "core/SkCanvas.h"
+#include "core/SkImageFilter.h"
+#include "core/SkPaint.h"
+#include "sksg/src/SkSGNodePriv.h"
 
 namespace sksg {
 

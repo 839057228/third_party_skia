@@ -16,7 +16,7 @@
 #ifdef OHOS_SUPPORT
 #include "ParagraphImpl.h"
 #endif
-#include "modules/skparagraph/src/RunBaseImpl.h"
+#include "skparagraph/src/RunBaseImpl.h"
 
 namespace skia {
 namespace textlayout {

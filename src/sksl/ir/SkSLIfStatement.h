@@ -8,8 +8,8 @@
 #ifndef SKSL_IFSTATEMENT
 #define SKSL_IFSTATEMENT
 
-#include "include/private/SkSLStatement.h"
-#include "src/sksl/ir/SkSLExpression.h"
+#include "private/SkSLStatement.h"
+#include "sksl/ir/SkSLExpression.h"
 
 #include <memory>
 

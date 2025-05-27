@@ -7,17 +7,17 @@
 
 #include <memory>
 
-#include "include/core/SkData.h"
-#include "include/core/SkDrawable.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkBigPicture.h"
-#include "src/core/SkMiniRecorder.h"
-#include "src/core/SkRecord.h"
-#include "src/core/SkRecordDraw.h"
-#include "src/core/SkRecordOpts.h"
-#include "src/core/SkRecordedDrawable.h"
-#include "src/core/SkRecorder.h"
+#include "core/SkData.h"
+#include "core/SkDrawable.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkTypes.h"
+#include "core/SkBigPicture.h"
+#include "core/SkMiniRecorder.h"
+#include "core/SkRecord.h"
+#include "core/SkRecordDraw.h"
+#include "core/SkRecordOpts.h"
+#include "core/SkRecordedDrawable.h"
+#include "core/SkRecorder.h"
 
 SkPictureRecorder::SkPictureRecorder() {
     fActivelyRecording = false;

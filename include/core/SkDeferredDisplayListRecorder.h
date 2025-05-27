@@ -8,12 +8,12 @@
 #ifndef SkDeferredDisplayListRecorder_DEFINED
 #define SkDeferredDisplayListRecorder_DEFINED
 
-#include "include/core/SkDeferredDisplayList.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurfaceCharacterization.h"
-#include "include/core/SkTypes.h"
+#include "core/SkDeferredDisplayList.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurfaceCharacterization.h"
+#include "core/SkTypes.h"
 
 class GrBackendFormat;
 class GrBackendTexture;

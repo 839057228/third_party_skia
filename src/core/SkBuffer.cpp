@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkMalloc.h"
-#include "src/core/SkBuffer.h"
+#include "private/SkMalloc.h"
+#include "core/SkBuffer.h"
 #include <string.h>
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////

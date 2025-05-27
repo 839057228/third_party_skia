@@ -6,14 +6,14 @@
 #include <stack>
 #include <string>
 #include <tuple>
-#include "modules/skparagraph/include/FontCollection.h"
-#include "modules/skparagraph/include/Paragraph.h"
+#include "skparagraph/include/FontCollection.h"
+#include "skparagraph/include/Paragraph.h"
 #ifdef OHOS_SUPPORT
-#include "modules/skparagraph/include/ParagraphLineFetcher.h"
+#include "skparagraph/include/ParagraphLineFetcher.h"
 #endif
-#include "modules/skparagraph/include/ParagraphStyle.h"
-#include "modules/skparagraph/include/TextStyle.h"
-#include "modules/skunicode/include/SkUnicode.h"
+#include "skparagraph/include/ParagraphStyle.h"
+#include "skparagraph/include/TextStyle.h"
+#include "skunicode/include/SkUnicode.h"
 
 namespace skia {
 namespace textlayout {

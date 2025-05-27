@@ -11,7 +11,7 @@
 #define SKSL_Lexer
 #include <cstddef>
 #include <cstdint>
-#include "include/core/SkStringView.h"
+#include "core/SkStringView.h"
 namespace SkSL {
 
 struct Token {

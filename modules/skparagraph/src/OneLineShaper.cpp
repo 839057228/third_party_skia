@@ -1,7 +1,7 @@
 // Copyright 2019 Google LLC.
 
-#include "modules/skparagraph/src/Iterators.h"
-#include "modules/skparagraph/src/OneLineShaper.h"
+#include "skparagraph/src/Iterators.h"
+#include "skparagraph/src/OneLineShaper.h"
 #include "src/Run.h"
 #include "src/utils/SkUTF.h"
 

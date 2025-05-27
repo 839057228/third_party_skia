@@ -8,10 +8,10 @@
 #ifndef SKSL_DSL_LAYOUT
 #define SKSL_DSL_LAYOUT
 
-#include "include/sksl/DSLLayout.h"
+#include "sksl//DSLLayout.h"
 
-#include "include/private/SkSLLayout.h"
-#include "include/sksl/SkSLErrorReporter.h"
+#include "private/SkSLLayout.h"
+#include "sksl//SkSLErrorReporter.h"
 
 namespace SkSL {
 

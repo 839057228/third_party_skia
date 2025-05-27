@@ -16,7 +16,7 @@
 #ifndef SKPARAGRAPH_INCLUDE_RUN_BASE_H
 #define SKPARAGRAPH_INCLUDE_RUN_BASE_H
 
-#include "modules/skparagraph/include/ParagraphPainter.h"
+#include "skparagraph/include/ParagraphPainter.h"
 
 namespace skia {
 namespace textlayout {

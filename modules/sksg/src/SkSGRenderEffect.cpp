@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGRenderEffect.h"
+#include "sksg/include/SkSGRenderEffect.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkShader.h"
+#include "core/SkCanvas.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkShader.h"
 #include "src/core/SkMaskFilterBase.h"
 
 namespace sksg {

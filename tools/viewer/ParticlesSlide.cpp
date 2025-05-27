@@ -7,14 +7,14 @@
 
 #include "tools/viewer/ParticlesSlide.h"
 
-#include "include/core/SkCanvas.h"
+#include "core/SkCanvas.h"
 #include "modules/particles/include/SkParticleEffect.h"
 #include "modules/particles/include/SkParticleSerialization.h"
 #include "modules/particles/include/SkReflected.h"
 #include "modules/skresources/include/SkResources.h"
-#include "src/core/SkOSFile.h"
-#include "src/sksl/codegen/SkSLVMCodeGenerator.h"
-#include "src/utils/SkOSPath.h"
+#include "core/SkOSFile.h"
+#include "sksl/codegen/SkSLVMCodeGenerator.h"
+#include "utils/SkOSPath.h"
 #include "tools/Resources.h"
 #include "tools/ToolUtils.h"
 #include "tools/viewer/ImGuiLayer.h"

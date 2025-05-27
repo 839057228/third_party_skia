@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/tessellate/shaders/GrPathTessellationShader.h"
+#include "gpu/tessellate/shaders/GrPathTessellationShader.h"
 
-#include "src/gpu/effects/GrDisableColorXP.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/effects/GrDisableColorXP.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLVarying.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
 
 using skgpu::PatchAttribs;
 

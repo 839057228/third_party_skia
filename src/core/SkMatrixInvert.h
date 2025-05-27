@@ -8,7 +8,7 @@
 #ifndef SkMatrixInvert_DEFINED
 #define SkMatrixInvert_DEFINED
 
-#include "include/core/SkScalar.h"
+#include "core/SkScalar.h"
 
 /**
  * Computes the inverse of `inMatrix`, passed in column-major order.

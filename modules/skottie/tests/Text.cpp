@@ -7,10 +7,10 @@
 
 #include <unordered_map>
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkFontStyle.h"
-#include "modules/skottie/include/Skottie.h"
-#include "modules/skottie/include/SkottieProperty.h"
+#include "core/SkFontMgr.h"
+#include "core/SkFontStyle.h"
+#include "skottie/include/Skottie.h"
+#include "skottie/include/SkottieProperty.h"
 #include "tests/Test.h"
 #include "tools/ToolUtils.h"
 

@@ -10,9 +10,9 @@
 
 #include <memory>
 
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/third_party/skcms/skcms.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "third_party//skcms/skcms.h"
 
 struct SkEncodedInfo {
 public:

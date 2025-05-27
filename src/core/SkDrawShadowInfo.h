@@ -8,10 +8,10 @@
 #ifndef SkDrawShadowInfo_DEFINED
 #define SkDrawShadowInfo_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkPoint3.h"
-#include "include/private/SkTPin.h"
+#include "core/SkColor.h"
+#include "core/SkPoint.h"
+#include "core/SkPoint3.h"
+#include "private/SkTPin.h"
 
 class SkMatrix;
 class SkPath;

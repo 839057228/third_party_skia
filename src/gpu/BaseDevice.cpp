@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/BaseDevice.h"
+#include "gpu/BaseDevice.h"
 
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrSurfaceProxyView.h"
-#include "src/gpu/SurfaceContext.h"
-#include "src/gpu/SurfaceFillContext.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrSurfaceProxyView.h"
+#include "gpu/SurfaceContext.h"
+#include "gpu/SurfaceFillContext.h"
 
 #define ASSERT_SINGLE_OWNER GR_ASSERT_SINGLE_OWNER(fContext->priv().singleOwner())
 

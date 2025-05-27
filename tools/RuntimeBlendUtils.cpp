@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkRefCnt.h"
-#include "include/effects/SkRuntimeEffect.h"
+#include "core/SkBlendMode.h"
+#include "core/SkRefCnt.h"
+#include "effects/SkRuntimeEffect.h"
 
 sk_sp<SkBlender> GetRuntimeBlendForBlendMode(SkBlendMode mode) {
     static auto result = SkRuntimeEffect::MakeForBlender(SkString(R"(

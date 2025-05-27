@@ -8,10 +8,10 @@
 #ifndef SkMask_DEFINED
 #define SkMask_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkMacros.h"
-#include "include/private/SkTemplates.h"
+#include "core/SkRect.h"
+#include "private/SkColorData.h"
+#include "private/SkMacros.h"
+#include "private/SkTemplates.h"
 
 #include <memory>
 

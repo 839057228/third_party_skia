@@ -8,13 +8,13 @@
 #ifndef SkImageFilter_Base_DEFINED
 #define SkImageFilter_Base_DEFINED
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkImageInfo.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTemplates.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImageFilter.h"
+#include "core/SkImageInfo.h"
+#include "private/SkTArray.h"
+#include "private/SkTemplates.h"
 
-#include "src/core/SkImageFilterTypes.h"
+#include "core/SkImageFilterTypes.h"
 
 class GrFragmentProcessor;
 class GrRecordingContext;

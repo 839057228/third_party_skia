@@ -8,12 +8,12 @@
 #ifndef GrRenderTask_DEFINED
 #define GrRenderTask_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkTArray.h"
-#include "src/core/SkTInternalLList.h"
-#include "src/gpu/GrSurfaceProxyView.h"
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/GrTextureResolveManager.h"
+#include "core/SkRefCnt.h"
+#include "private/SkTArray.h"
+#include "core/SkTInternalLList.h"
+#include "gpu/GrSurfaceProxyView.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/GrTextureResolveManager.h"
 
 class GrMockRenderTask;
 class GrOpFlushState;

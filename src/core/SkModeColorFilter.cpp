@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkString.h"
-#include "include/private/SkColorData.h"
-#include "include/utils/SkRandom.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkBlendModePriv.h"
-#include "src/core/SkBlitRow.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkModeColorFilter.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkVM.h"
-#include "src/core/SkValidationUtils.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkColorFilter.h"
+#include "core/SkString.h"
+#include "private/SkColorData.h"
+#include "utils/SkRandom.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkBlendModePriv.h"
+#include "core/SkBlitRow.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkModeColorFilter.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkVM.h"
+#include "core/SkValidationUtils.h"
+#include "core/SkWriteBuffer.h"
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -83,10 +83,10 @@ skvm::Color SkModeColorFilter::onProgram(skvm::Builder* p, skvm::Color c,
 
 ///////////////////////////////////////////////////////////////////////////////
 #if SK_SUPPORT_GPU
-#include "src/gpu/GrBlend.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/effects/GrBlendFragmentProcessor.h"
+#include "gpu/GrBlend.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/SkGr.h"
+#include "gpu/effects/GrBlendFragmentProcessor.h"
 
 GrFPResult SkModeColorFilter::asFragmentProcessor(std::unique_ptr<GrFragmentProcessor> inputFP,
                                                   GrRecordingContext*,

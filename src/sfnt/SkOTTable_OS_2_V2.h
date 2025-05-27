@@ -8,10 +8,10 @@
 #ifndef SkOTTable_OS_2_V2_DEFINED
 #define SkOTTable_OS_2_V2_DEFINED
 
-#include "src/core/SkEndian.h"
-#include "src/sfnt/SkIBMFamilyClass.h"
-#include "src/sfnt/SkOTTableTypes.h"
-#include "src/sfnt/SkPanose.h"
+#include "core/SkEndian.h"
+#include "sfnt/SkIBMFamilyClass.h"
+#include "sfnt/SkOTTableTypes.h"
+#include "sfnt/SkPanose.h"
 
 #pragma pack(push, 1)
 

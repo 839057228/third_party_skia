@@ -8,8 +8,8 @@
 #ifndef BRDAllocator_DEFINED
 #define BRDAllocator_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
+#include "codec/SkCodec.h"
+#include "core/SkBitmap.h"
 
 namespace android {
 namespace skia {

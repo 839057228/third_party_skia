@@ -4,24 +4,24 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/utils/win/SkDWriteNTDDI_VERSION.h"
+#include "utils/win/SkDWriteNTDDI_VERSION.h"
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_WIN)
 
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/ports/SkRemotableFontMgr.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkTArray.h"
-#include "src/ports/SkTypeface_win_dw.h"
-#include "src/utils/SkUTF.h"
-#include "src/utils/win/SkDWrite.h"
-#include "src/utils/win/SkDWriteFontFileStream.h"
-#include "src/utils/win/SkHRESULT.h"
-#include "src/utils/win/SkObjBase.h"
-#include "src/utils/win/SkTScopedComPtr.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "ports/SkRemotableFontMgr.h"
+#include "private/SkMutex.h"
+#include "private/SkTArray.h"
+#include "ports/SkTypeface_win_dw.h"
+#include "utils/SkUTF.h"
+#include "utils/win/SkDWrite.h"
+#include "utils/win/SkDWriteFontFileStream.h"
+#include "utils/win/SkHRESULT.h"
+#include "utils/win/SkObjBase.h"
+#include "utils/win/SkTScopedComPtr.h"
 
 #include <dwrite.h>
 

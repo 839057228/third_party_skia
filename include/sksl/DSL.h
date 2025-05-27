@@ -8,7 +8,7 @@
 #ifndef SKSL_DSL
 #define SKSL_DSL
 
-#include "include/sksl/DSLCore.h"
+#include "sksl//DSLCore.h"
 
 namespace SkSL {
 

@@ -4,15 +4,15 @@
 // Proof of principle of a text editor written with Skia & SkShaper.
 // https://bugs.skia.org/9020
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTime.h"
+#include "core/SkCanvas.h"
+#include "core/SkSurface.h"
+#include "core/SkTime.h"
 
 #include "tools/sk_app/Application.h"
 #include "tools/sk_app/Window.h"
 #include "tools/skui/ModifierKey.h"
 
-#include "modules/skplaintexteditor/include/editor.h"
+#include "skplaintexteditor/include/editor.h"
 
 #include "third_party/icu/SkLoadICU.h"
 

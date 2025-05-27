@@ -9,9 +9,9 @@
 #ifndef GrD3DTextureRenderTarget_DEFINED
 #define GrD3DTextureRenderTarget_DEFINED
 
-#include "include/gpu/d3d/GrD3DTypes.h"
-#include "src/gpu/d3d/GrD3DRenderTarget.h"
-#include "src/gpu/d3d/GrD3DTexture.h"
+#include "gpu/d3d/GrD3DTypes.h"
+#include "gpu/d3d/GrD3DRenderTarget.h"
+#include "gpu/d3d/GrD3DTexture.h"
 
 class GrD3DGpu;
 

@@ -8,8 +8,8 @@
 #ifndef SkDebugfTracer_DEFINED
 #define SkDebugfTracer_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/utils/SkEventTracer.h"
+#include "core/SkString.h"
+#include "utils/SkEventTracer.h"
 #include "tools/trace/EventTracingPriv.h"
 
 /**

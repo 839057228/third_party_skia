@@ -4,8 +4,8 @@
 
 #include <functional>
 #include <vector>
-#include "include/core/SkFontArguments.h"
-#include "include/core/SkTypeface.h"
+#include "core/SkFontArguments.h"
+#include "core/SkTypeface.h"
 #include "drawing.h"
 
 namespace skia {

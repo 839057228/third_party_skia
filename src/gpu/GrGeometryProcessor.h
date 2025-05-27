@@ -8,15 +8,15 @@
 #ifndef GrGeometryProcessor_DEFINED
 #define GrGeometryProcessor_DEFINED
 
-#include "src/gpu/GrColor.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrProcessor.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/GrShaderVar.h"
-#include "src/gpu/GrSwizzle.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
+#include "gpu/GrColor.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrProcessor.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/GrShaderVar.h"
+#include "gpu/GrSwizzle.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/glsl/GrGLSLVarying.h"
 
 #include <unordered_map>
 

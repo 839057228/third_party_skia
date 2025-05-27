@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skottie/src/text/TextAdapter.h"
+#include "skottie/src/text/TextAdapter.h"
 
-#include "include/core/SkContourMeasure.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkM44.h"
-#include "include/private/SkTPin.h"
-#include "modules/skottie/src/SkottieJson.h"
-#include "modules/skottie/src/text/RangeSelector.h"
-#include "modules/skottie/src/text/TextAnimator.h"
-#include "modules/sksg/include/SkSGDraw.h"
-#include "modules/sksg/include/SkSGGroup.h"
-#include "modules/sksg/include/SkSGPaint.h"
-#include "modules/sksg/include/SkSGPath.h"
-#include "modules/sksg/include/SkSGRect.h"
-#include "modules/sksg/include/SkSGRenderEffect.h"
-#include "modules/sksg/include/SkSGText.h"
-#include "modules/sksg/include/SkSGTransform.h"
+#include "core/SkContourMeasure.h"
+#include "core/SkFontMgr.h"
+#include "core/SkM44.h"
+#include "private/SkTPin.h"
+#include "skottie/src/SkottieJson.h"
+#include "skottie/src/text/RangeSelector.h"
+#include "skottie/src/text/TextAnimator.h"
+#include "sksg/include/SkSGDraw.h"
+#include "sksg/include/SkSGGroup.h"
+#include "sksg/include/SkSGPaint.h"
+#include "sksg/include/SkSGPath.h"
+#include "sksg/include/SkSGRect.h"
+#include "sksg/include/SkSGRenderEffect.h"
+#include "sksg/include/SkSGText.h"
+#include "sksg/include/SkSGTransform.h"
 
 // Enable for text layout debugging.
 #define SHOW_LAYOUT_BOXES 0

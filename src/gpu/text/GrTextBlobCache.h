@@ -8,13 +8,13 @@
 #ifndef GrTextBlobCache_DEFINED
 #define GrTextBlobCache_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkSpinlock.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTHash.h"
-#include "src/core/SkMessageBus.h"
-#include "src/core/SkTextBlobPriv.h"
-#include "src/gpu/text/GrTextBlob.h"
+#include "core/SkRefCnt.h"
+#include "private/SkSpinlock.h"
+#include "private/SkTArray.h"
+#include "private/SkTHash.h"
+#include "core/SkMessageBus.h"
+#include "core/SkTextBlobPriv.h"
+#include "gpu/text/GrTextBlob.h"
 
 #include <functional>
 

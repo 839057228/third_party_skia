@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/gl/GrGLRenderTarget.h"
+#include "gpu/gl/GrGLRenderTarget.h"
 
-#include "include/core/SkTraceMemoryDump.h"
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrGpuResourcePriv.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/gl/GrGLGpu.h"
-#include "src/gpu/gl/GrGLUtil.h"
+#include "core/SkTraceMemoryDump.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrGpuResourcePriv.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/gl/GrGLGpu.h"
+#include "gpu/gl/GrGLUtil.h"
 
 #define GPUGL static_cast<GrGLGpu*>(this->getGpu())
 #define GL_CALL(X) GR_GL_CALL(GPUGL->glInterface(), X)

@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skottie/src/effects/Effects.h"
+#include "skottie/src/effects/Effects.h"
 
-#include "include/private/SkTPin.h"
-#include "modules/skottie/src/SkottieValue.h"
-#include "modules/sksg/include/SkSGRenderEffect.h"
+#include "private/SkTPin.h"
+#include "skottie/src/SkottieValue.h"
+#include "sksg/include/SkSGRenderEffect.h"
 #include "src/utils/SkJSON.h"
 
 namespace skottie {

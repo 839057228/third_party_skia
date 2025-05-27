@@ -8,8 +8,8 @@
 #ifndef SkSVGShape_DEFINED
 #define SkSVGShape_DEFINED
 
-#include "include/core/SkPath.h"
-#include "modules/svg/include/SkSVGTransformableNode.h"
+#include "core/SkPath.h"
+#include "svg/include/SkSVGTransformableNode.h"
 
 class SkSVGLengthContext;
 class SkPaint;

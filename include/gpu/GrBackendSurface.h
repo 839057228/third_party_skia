@@ -8,21 +8,21 @@
 #ifndef GrBackendSurface_DEFINED
 #define GrBackendSurface_DEFINED
 
-#include "include/gpu/GrBackendSurfaceMutableState.h"
-#include "include/gpu/GrSurfaceInfo.h"
-#include "include/gpu/GrTypes.h"
+#include "gpu/GrBackendSurfaceMutableState.h"
+#include "gpu/GrSurfaceInfo.h"
+#include "gpu/GrTypes.h"
 #ifdef SK_GL
-#include "include/gpu/gl/GrGLTypes.h"
-#include "include/private/GrGLTypesPriv.h"
+#include "gpu/gl/GrGLTypes.h"
+#include "private/GrGLTypesPriv.h"
 #endif
-#include "include/gpu/mock/GrMockTypes.h"
+#include "gpu/mock/GrMockTypes.h"
 #ifdef SK_VULKAN
-#include "include/gpu/vk/GrVkTypes.h"
-#include "include/private/GrVkTypesPriv.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "private/GrVkTypesPriv.h"
 #endif
 
 #ifdef SK_DAWN
-#include "include/gpu/dawn/GrDawnTypes.h"
+#include "gpu/dawn/GrDawnTypes.h"
 #endif
 
 class GrBackendSurfaceMutableStateImpl;
@@ -35,11 +35,11 @@ class GrColorFormatDesc;
 #endif
 
 #ifdef SK_METAL
-#include "include/gpu/mtl/GrMtlTypes.h"
+#include "gpu/mtl/GrMtlTypes.h"
 #endif
 
 #ifdef SK_DIRECT3D
-#include "include/private/GrD3DTypesMinimal.h"
+#include "private/GrD3DTypesMinimal.h"
 class GrD3DResourceState;
 #endif
 

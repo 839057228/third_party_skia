@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/geometry/GrAATriangulator.h"
+#include "gpu/geometry/GrAATriangulator.h"
 
-#include "src/gpu/GrEagerVertexAllocator.h"
+#include "gpu/GrEagerVertexAllocator.h"
 #include <queue>
 #include <vector>
 #include <unordered_map>

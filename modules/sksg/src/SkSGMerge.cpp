@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGMerge.h"
+#include "sksg/include/SkSGMerge.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/pathops/SkPathOps.h"
+#include "core/SkCanvas.h"
+#include "pathops/SkPathOps.h"
 #include "src/core/SkPathPriv.h"
 
 namespace sksg {

@@ -8,17 +8,17 @@
 #ifndef SkRuntimeEffect_DEFINED
 #define SkRuntimeEffect_DEFINED
 
-#include "include/core/SkBlender.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkString.h"
-#include "include/private/SkOnce.h"
-#include "include/private/SkSLSampleUsage.h"
-#include "include/private/SkTOptional.h"
+#include "core/SkBlender.h"
+#include "core/SkColorFilter.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkMatrix.h"
+#include "core/SkShader.h"
+#include "core/SkSpan.h"
+#include "core/SkString.h"
+#include "private/SkOnce.h"
+#include "private/SkSLSampleUsage.h"
+#include "private/SkTOptional.h"
 
 #include <string>
 #include <vector>

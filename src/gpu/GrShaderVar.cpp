@@ -6,8 +6,8 @@
  */
 
 
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/GrShaderVar.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/GrShaderVar.h"
 
 static const char* type_modifier_string(GrShaderVar::TypeModifier t) {
     switch (t) {

@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTextBlob.h"
-#include "include/core/SkTypeface.h"
-#include "modules/skottie/include/Skottie.h"
-#include "modules/skottie/include/SkottieProperty.h"
-#include "modules/skottie/src/text/SkottieShaper.h"
+#include "core/SkFontMgr.h"
+#include "core/SkMatrix.h"
+#include "core/SkStream.h"
+#include "core/SkTextBlob.h"
+#include "core/SkTypeface.h"
+#include "skottie/include/Skottie.h"
+#include "skottie/include/SkottieProperty.h"
+#include "skottie/src/text/SkottieShaper.h"
 #include "src/core/SkFontDescriptor.h"
 #include "src/core/SkTextBlobPriv.h"
 #include "tests/Test.h"

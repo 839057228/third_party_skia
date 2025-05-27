@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGInvalidationController.h"
+#include "sksg/include/SkSGInvalidationController.h"
 
-#include "include/core/SkRect.h"
+#include "core/SkRect.h"
 #include "src/core/SkTLazy.h"
 
 namespace sksg {

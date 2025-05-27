@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkSerialProcs.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkTHash.h"
-#include "src/core/SkMD5.h"
-#include "src/core/SkOSFile.h"
-#include "src/utils/SkJSONWriter.h"
-#include "src/utils/SkOSPath.h"
+#include "codec/SkCodec.h"
+#include "core/SkBitmap.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "core/SkPicture.h"
+#include "core/SkSerialProcs.h"
+#include "core/SkStream.h"
+#include "private/SkTHash.h"
+#include "core/SkMD5.h"
+#include "core/SkOSFile.h"
+#include "utils/SkJSONWriter.h"
+#include "utils/SkOSPath.h"
 #include "tools/flags/CommandLineFlags.h"
 
 #include <iostream>

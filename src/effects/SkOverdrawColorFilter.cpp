@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
-#include "include/effects/SkOverdrawColorFilter.h"
-#include "include/effects/SkRuntimeEffect.h"
-#include "include/private/SkColorData.h"
-#include "src/core/SkRuntimeEffectPriv.h"
+#include "core/SkData.h"
+#include "effects/SkOverdrawColorFilter.h"
+#include "effects/SkRuntimeEffect.h"
+#include "private/SkColorData.h"
+#include "core/SkRuntimeEffectPriv.h"
 
 sk_sp<SkColorFilter> SkOverdrawColorFilter::MakeWithSkColors(const SkColor colors[kNumColors]) {
 #ifdef SK_ENABLE_SKSL

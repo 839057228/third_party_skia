@@ -8,16 +8,16 @@
 #ifndef SkMaskFilterBase_DEFINED
 #define SkMaskFilterBase_DEFINED
 
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkStrokeRec.h"
-#include "include/private/SkNoncopyable.h"
-#include "src/core/SkMask.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkFlattenable.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkPaint.h"
+#include "core/SkStrokeRec.h"
+#include "private/SkNoncopyable.h"
+#include "core/SkMask.h"
 
 #if SK_SUPPORT_GPU
-#include "include/private/GrTypesPriv.h"
+#include "private/GrTypesPriv.h"
 #endif
 
 class GrClip;

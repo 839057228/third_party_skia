@@ -8,14 +8,14 @@
 #ifndef SkGlyph_DEFINED
 #define SkGlyph_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkChecksum.h"
-#include "include/private/SkFixed.h"
-#include "include/private/SkTo.h"
-#include "include/private/SkVx.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkMathPriv.h"
+#include "core/SkPath.h"
+#include "core/SkTypes.h"
+#include "private/SkChecksum.h"
+#include "private/SkFixed.h"
+#include "private/SkTo.h"
+#include "private/SkVx.h"
+#include "core/SkMask.h"
+#include "core/SkMathPriv.h"
 
 class SkArenaAlloc;
 class SkScalerContext;

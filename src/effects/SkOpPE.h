@@ -8,8 +8,8 @@
 #ifndef SkOpPE_DEFINED
 #define SkOpPE_DEFINED
 
-#include "include/pathops/SkPathOps.h"
-#include "src/core/SkPathEffectBase.h"
+#include "pathops/SkPathOps.h"
+#include "core/SkPathEffectBase.h"
 
 class SkOpPE : public SkPathEffectBase {
 public:

@@ -8,13 +8,13 @@
 #ifndef SkTArray_DEFINED
 #define SkTArray_DEFINED
 
-#include "include/core/SkMath.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkMalloc.h"
-#include "include/private/SkSafe32.h"
-#include "include/private/SkTLogic.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
+#include "core/SkMath.h"
+#include "core/SkTypes.h"
+#include "private/SkMalloc.h"
+#include "private/SkSafe32.h"
+#include "private/SkTLogic.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
 
 #include <string.h>
 #include <initializer_list>

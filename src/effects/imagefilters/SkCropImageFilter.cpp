@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/effects/imagefilters/SkCropImageFilter.h"
+#include "effects/imagefilters/SkCropImageFilter.h"
 
-#include "src/core/SkImageFilter_Base.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkValidationUtils.h"
+#include "core/SkImageFilter_Base.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkValidationUtils.h"
 
 namespace {
 

@@ -4,15 +4,15 @@
 * Use of this source code is governed by a BSD-style license that can be
 * found in the LICENSE file.
 */
-#include "include/core/SkSpan.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkBitmaskEnum.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTo.h"
-#include "modules/skunicode/include/SkUnicode.h"
-#include "modules/skunicode/src/SkUnicode_client.h"
-#include "modules/skunicode/src/SkUnicode_icu_bidi.h"
+#include "core/SkSpan.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/SkBitmaskEnum.h"
+#include "private/SkTArray.h"
+#include "private/SkTo.h"
+#include "skunicode/include/SkUnicode.h"
+#include "skunicode/src/SkUnicode_client.h"
+#include "skunicode/src/SkUnicode_icu_bidi.h"
 #include "src/utils/SkUTF.h"
 
 #include <algorithm>

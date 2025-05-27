@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/mtl/GrMtlCaps.h"
+#include "gpu/mtl/GrMtlCaps.h"
 
-#include "include/core/SkRect.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "src/core/SkCompressedDataUtils.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrProcessor.h"
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrRenderTargetProxy.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/GrSurfaceProxy.h"
-#include "src/gpu/mtl/GrMtlRenderTarget.h"
-#include "src/gpu/mtl/GrMtlTexture.h"
-#include "src/gpu/mtl/GrMtlUtil.h"
+#include "core/SkRect.h"
+#include "gpu/GrBackendSurface.h"
+#include "core/SkCompressedDataUtils.h"
+#include "core/SkReadBuffer.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrProcessor.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrRenderTargetProxy.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/GrSurfaceProxy.h"
+#include "gpu/mtl/GrMtlRenderTarget.h"
+#include "gpu/mtl/GrMtlTexture.h"
+#include "gpu/mtl/GrMtlUtil.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag
@@ -1223,7 +1223,7 @@ std::vector<GrCaps::TestFormatColorTypeCombination> GrMtlCaps::getTestingCombina
 #endif
 
 #ifdef SK_ENABLE_DUMP_GPU
-#include "src/utils/SkJSONWriter.h"
+#include "utils/SkJSONWriter.h"
 void GrMtlCaps::onDumpJSON(SkJSONWriter* writer) const {
 
     // We are called by the base class, which has already called beginObject(). We choose to nest

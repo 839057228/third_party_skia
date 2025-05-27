@@ -7,7 +7,7 @@
 
 #include <jni.h>
 
-#include "include/core/SkPathBuilder.h"
+#include "core/SkPathBuilder.h"
 
 namespace {
 

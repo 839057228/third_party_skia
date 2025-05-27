@@ -8,7 +8,7 @@
 #ifndef GrDawnTypesPriv_DEFINED
 #define GrDawnTypesPriv_DEFINED
 
-#include "include/gpu/dawn/GrDawnTypes.h"
+#include "gpu/dawn/GrDawnTypes.h"
 
 struct GrDawnTextureSpec {
     GrDawnTextureSpec() {}

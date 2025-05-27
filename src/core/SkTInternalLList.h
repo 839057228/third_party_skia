@@ -8,7 +8,7 @@
 #ifndef SkTInternalLList_DEFINED
 #define SkTInternalLList_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 /**
  * This macro creates the member variables required by the SkTInternalLList class. It should be

@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
-#include "src/gpu/GrResourceAllocator.h"
+#include "gpu/vk/GrVkGraphicCoreTraceInterface.h"
+#include "gpu/GrResourceAllocator.h"
 
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrGpuResourcePriv.h"
-#include "src/gpu/GrRenderTargetProxy.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrSurfaceProxy.h"
-#include "src/gpu/GrSurfaceProxyPriv.h"
-#include "src/gpu/GrTextureProxy.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrGpuResourcePriv.h"
+#include "gpu/GrRenderTargetProxy.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrSurfaceProxy.h"
+#include "gpu/GrSurfaceProxyPriv.h"
+#include "gpu/GrTextureProxy.h"
 
 #ifdef SK_DEBUG
 #include <atomic>

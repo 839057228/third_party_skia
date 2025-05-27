@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkStream.h"
+#include "core/SkBitmap.h"
+#include "core/SkStream.h"
 #include "tools/flags/CommandLineFlags.h"
 
 // HashAndEncode transforms any SkBitmap into a standard format, currently

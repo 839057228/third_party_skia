@@ -7,8 +7,8 @@
 
 #include "experimental/sktext/include/Text.h"
 #include "experimental/sktext/include/Types.h"
-#include "include/core/SkCanvas.h"
-#include "modules/androidkit/src/Utils.h"
+#include "core/SkCanvas.h"
+#include "androidkit/src/Utils.h"
 
 #include <jni.h>
 

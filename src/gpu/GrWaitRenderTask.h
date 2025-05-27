@@ -8,8 +8,8 @@
 #ifndef GrWaitRenderTask_DEFINED
 #define GrWaitRenderTask_DEFINED
 
-#include "src/gpu/GrRenderTask.h"
-#include "src/gpu/GrSemaphore.h"
+#include "gpu/GrRenderTask.h"
+#include "gpu/GrSemaphore.h"
 
 class GrWaitRenderTask final : public GrRenderTask {
 public:

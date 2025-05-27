@@ -8,8 +8,8 @@
 #ifndef GrShaderVar_DEFINED
 #define GrShaderVar_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/private/GrTypesPriv.h"
+#include "core/SkString.h"
+#include "private/GrTypesPriv.h"
 
 class GrShaderCaps;
 

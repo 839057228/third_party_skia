@@ -8,10 +8,10 @@
 #ifndef GrGLSLVarying_DEFINED
 #define GrGLSLVarying_DEFINED
 
-#include "include/private/GrTypesPriv.h"
-#include "src/core/SkTBlockList.h"
-#include "src/gpu/GrShaderVar.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
+#include "private/GrTypesPriv.h"
+#include "core/SkTBlockList.h"
+#include "gpu/GrShaderVar.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
 
 class GrGeometryProcessor;
 class GrGLSLProgramBuilder;

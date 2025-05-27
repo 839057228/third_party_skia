@@ -5,8 +5,8 @@
 * found in the LICENSE file.
 */
 
-#include "include/core/SkData.h"
-#include "modules/audioplayer/SkAudioPlayer.h"
+#include "core/SkData.h"
+#include "audioplayer/SkAudioPlayer.h"
 
 #include <SFML/Audio.hpp>
 

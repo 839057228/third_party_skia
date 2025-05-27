@@ -9,9 +9,9 @@
 #ifndef GrVkTextureRenderTarget_DEFINED
 #define GrVkTextureRenderTarget_DEFINED
 
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/vk/GrVkRenderTarget.h"
-#include "src/gpu/vk/GrVkTexture.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkRenderTarget.h"
+#include "gpu/vk/GrVkTexture.h"
 
 class GrVkGpu;
 

@@ -8,10 +8,10 @@
 #ifndef SkMaskFilter_DEFINED
 #define SkMaskFilter_DEFINED
 
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkCoverageMode.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkScalar.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkCoverageMode.h"
+#include "core/SkFlattenable.h"
+#include "core/SkScalar.h"
 
 class SkMatrix;
 struct SkRect;

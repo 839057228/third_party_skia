@@ -8,10 +8,10 @@
 #ifndef SkEdge_DEFINED
 #define SkEdge_DEFINED
 
-#include "include/core/SkMath.h"
-#include "include/core/SkRect.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkFDot6.h"
+#include "core/SkMath.h"
+#include "core/SkRect.h"
+#include "private/SkTo.h"
+#include "core/SkFDot6.h"
 
 #include <utility>
 

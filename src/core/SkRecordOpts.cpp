@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkRecordOpts.h"
+#include "core/SkRecordOpts.h"
 
-#include "include/private/SkTDArray.h"
-#include "src/core/SkCanvasPriv.h"
-#include "src/core/SkRecordPattern.h"
-#include "src/core/SkRecords.h"
+#include "private/SkTDArray.h"
+#include "core/SkCanvasPriv.h"
+#include "core/SkRecordPattern.h"
+#include "core/SkRecords.h"
 
 using namespace SkRecords;
 

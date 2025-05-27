@@ -5,7 +5,7 @@
 * found in the LICENSE file.
 */
 
-#include "modules/audioplayer/SkAudioPlayer.h"
+#include "audioplayer/SkAudioPlayer.h"
 #include <algorithm>
 #include <cmath>
 

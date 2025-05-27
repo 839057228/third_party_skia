@@ -8,8 +8,8 @@
 #ifndef GrMtlTypes_DEFINED
 #define GrMtlTypes_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "include/ports/SkCFObject.h"
+#include "gpu/GrTypes.h"
+#include "ports//SkCFObject.h"
 
 /**
  * Declares typedefs for Metal types used in Ganesh cpp code

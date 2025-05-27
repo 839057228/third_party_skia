@@ -8,10 +8,10 @@
 #ifndef GrProxyProvider_DEFINED
 #define GrProxyProvider_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "include/private/GrResourceKey.h"
-#include "src/core/SkTDynamicHash.h"
-#include "src/gpu/GrTextureProxy.h"
+#include "gpu/GrTypes.h"
+#include "private/GrResourceKey.h"
+#include "core/SkTDynamicHash.h"
+#include "gpu/GrTextureProxy.h"
 
 class GrImageContext;
 class GrBackendRenderTarget;

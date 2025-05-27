@@ -8,12 +8,12 @@
 #ifndef GrStrokeTessellationShader_DEFINED
 #define GrStrokeTessellationShader_DEFINED
 
-#include "src/gpu/tessellate/shaders/GrTessellationShader.h"
+#include "gpu/tessellate/shaders/GrTessellationShader.h"
 
-#include "include/core/SkStrokeRec.h"
-#include "src/gpu/GrVx.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
-#include "src/gpu/tessellate/Tessellation.h"
+#include "core/SkStrokeRec.h"
+#include "gpu/GrVx.h"
+#include "gpu/glsl/GrGLSLVarying.h"
+#include "gpu/tessellate/Tessellation.h"
 
 // Tessellates a batch of stroke patches directly to the canvas. Tessellated stroking works by
 // creating stroke-width, orthogonal edges at set locations along the curve and then connecting them

@@ -10,8 +10,8 @@
 
 #include <functional>
 
-#include "include/core/SkPoint.h"
-#include "include/private/SkTDArray.h"
+#include "core/SkPoint.h"
+#include "private/SkTDArray.h"
 
 struct SkRect;
 

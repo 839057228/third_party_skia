@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageGenerator.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "src/core/SkAutoMalloc.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkMipmapBuilder.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkSafeMath.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkImageGenerator.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "core/SkAutoMalloc.h"
+#include "core/SkMathPriv.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkMipmapBuilder.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkSafeMath.h"
 
 namespace {
     // This generator intentionally should always fail on all attempts to get its pixels,
@@ -314,7 +314,7 @@ uint32_t SkReadBuffer::getArrayCount() {
     return *((uint32_t*)fCurr);
 }
 
-#include "src/core/SkMipmap.h"
+#include "core/SkMipmap.h"
 
 // If we see a corrupt stream, we return null (fail). If we just fail trying to decode
 // the image, we don't fail, but return a 1x1 empty image.

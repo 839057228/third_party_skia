@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/utils/SkParsePath.h"
-#include "modules/svg/include/SkSVGPath.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "utils/SkParsePath.h"
+#include "svg/include/SkSVGPath.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGValue.h"
 
 SkSVGPath::SkSVGPath() : INHERITED(SkSVGTag::kPath) { }
 

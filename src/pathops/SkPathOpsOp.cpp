@@ -4,11 +4,11 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/pathops/SkAddIntersections.h"
-#include "src/pathops/SkOpCoincidence.h"
-#include "src/pathops/SkOpEdgeBuilder.h"
-#include "src/pathops/SkPathOpsCommon.h"
-#include "src/pathops/SkPathWriter.h"
+#include "pathops/SkAddIntersections.h"
+#include "pathops/SkOpCoincidence.h"
+#include "pathops/SkOpEdgeBuilder.h"
+#include "pathops/SkPathOpsCommon.h"
+#include "pathops/SkPathWriter.h"
 
 #include <utility>
 
@@ -224,7 +224,7 @@ static const bool gOutInverse[kReverseDifference_SkPathOp + 1][2][2] = {
 
 #if DEBUG_T_SECT_LOOP_COUNT
 
-#include "include/private/SkMutex.h"
+#include "private/SkMutex.h"
 
 SkOpGlobalState debugWorstState(nullptr, nullptr  SkDEBUGPARAMS(false) SkDEBUGPARAMS(nullptr));
 

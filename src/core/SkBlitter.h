@@ -8,13 +8,13 @@
 #ifndef SkBlitter_DEFINED
 #define SkBlitter_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRegion.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkAutoMalloc.h"
-#include "src/core/SkImagePriv.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkColor.h"
+#include "core/SkRect.h"
+#include "core/SkRegion.h"
+#include "private/SkTo.h"
+#include "core/SkAutoMalloc.h"
+#include "core/SkImagePriv.h"
+#include "shaders/SkShaderBase.h"
 
 class SkArenaAlloc;
 class SkMatrix;

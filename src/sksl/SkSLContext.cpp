@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/SkSLPool.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/SkSLPool.h"
 
 namespace SkSL {
 

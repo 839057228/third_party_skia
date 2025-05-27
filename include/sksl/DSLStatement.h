@@ -8,10 +8,10 @@
 #ifndef SKSL_DSL_STATEMENT
 #define SKSL_DSL_STATEMENT
 
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkSLStatement.h"
-#include "include/sksl/SkSLErrorReporter.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/SkSLStatement.h"
+#include "sksl//SkSLErrorReporter.h"
 
 #include <memory>
 

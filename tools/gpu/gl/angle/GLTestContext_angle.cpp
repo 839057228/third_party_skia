@@ -7,13 +7,13 @@
 
 #include "tools/gpu/gl/angle/GLTestContext_angle.h"
 
-#include "include/core/SkTime.h"
-#include "include/gpu/gl/GrGLAssembleInterface.h"
-#include "include/gpu/gl/GrGLInterface.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/gl/GrGLDefines.h"
-#include "src/gpu/gl/GrGLUtil.h"
-#include "src/ports/SkOSLibrary.h"
+#include "core/SkTime.h"
+#include "gpu/gl/GrGLAssembleInterface.h"
+#include "gpu/gl/GrGLInterface.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/gl/GrGLDefines.h"
+#include "gpu/gl/GrGLUtil.h"
+#include "ports/SkOSLibrary.h"
 #include "third_party/externals/angle2/include/platform/Platform.h"
 
 #include <vector>

@@ -5,46 +5,46 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkStrokeRec.h"
-#include "include/core/SkVertices.h"
-#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
-#include "src/core/SkBlurMask.h"
-#include "src/core/SkGpuBlurUtils.h"
-#include "src/core/SkMaskFilterBase.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkRRectPriv.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkStringUtils.h"
+#include "core/SkBitmap.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkRRect.h"
+#include "core/SkStrokeRec.h"
+#include "core/SkVertices.h"
+#include "gpu/vk/GrVkGraphicCoreTraceInterface.h"
+#include "core/SkBlurMask.h"
+#include "core/SkGpuBlurUtils.h"
+#include "core/SkMaskFilterBase.h"
+#include "core/SkMathPriv.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkRRectPriv.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkStringUtils.h"
 #ifdef SKIA_OHOS
-#include "src/core/SkSDFFilter.h"
+#include "core/SkSDFFilter.h"
 #endif
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkWriteBuffer.h"
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrRecordingContext.h"
-#include "src/core/SkRuntimeEffectPriv.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/GrStyle.h"
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/GrThreadSafeCache.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/effects/GrMatrixEffect.h"
-#include "src/gpu/effects/GrSkSLFP.h"
-#include "src/gpu/effects/GrTextureEffect.h"
-#include "src/gpu/geometry/GrStyledShape.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/GrRecordingContext.h"
+#include "core/SkRuntimeEffectPriv.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/GrStyle.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/GrThreadSafeCache.h"
+#include "gpu/SkGr.h"
+#include "gpu/effects/GrMatrixEffect.h"
+#include "gpu/effects/GrSkSLFP.h"
+#include "gpu/effects/GrTextureEffect.h"
+#include "gpu/geometry/GrStyledShape.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 #if SK_GPU_V1
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
 #endif // SK_GPU_V1
 #endif // SK_SUPPORT_GPU
 
@@ -188,7 +188,7 @@ bool SkBlurMaskFilterImpl::filterRRectMask(SkMask* dst, const SkRRect& r,
     return SkBlurMask::BlurRRect(sigma, dst, r, fBlurStyle, margin, createMode);
 }
 
-#include "include/core/SkCanvas.h"
+#include "core/SkCanvas.h"
 
 static bool prepare_to_draw_into_mask(const SkRect& bounds, SkMask* mask) {
     SkASSERT(mask != nullptr);
@@ -264,7 +264,7 @@ static bool rect_exceeds(const SkRect& r, SkScalar v) {
            r.width() > v || r.height() > v;
 }
 
-#include "src/core/SkMaskCache.h"
+#include "core/SkMaskCache.h"
 
 static SkCachedData* copy_mask_to_cacheddata(SkMask* mask) {
     const size_t size = mask->computeTotalImageSize();

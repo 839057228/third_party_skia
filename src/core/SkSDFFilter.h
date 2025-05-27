@@ -17,12 +17,12 @@
 #define SK_SDF_FILTER_DEFINED
 #ifdef SKIA_OHOS
 
-#include "src/core/SkMaskFilterBase.h"
+#include "core/SkMaskFilterBase.h"
 
-#include "src/gpu/effects/GrTextureEffect.h"
-#include "src/gpu/geometry/GrStyledShape.h"
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
-#include "include/gpu/GrRecordingContext.h"
+#include "gpu/effects/GrTextureEffect.h"
+#include "gpu/geometry/GrStyledShape.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
+#include "gpu/GrRecordingContext.h"
 
 
 namespace skgpu { namespace v1 { class SurfaceDrawContext; }}

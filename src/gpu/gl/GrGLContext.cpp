@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/gl/GrGLContext.h"
+#include "gpu/gl/GrGLContext.h"
 
-#include "include/gpu/GrContextOptions.h"
-#include "src/gpu/gl/GrGLGLSL.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/gl/GrGLGLSL.h"
 
 #ifdef SK_BUILD_FOR_ANDROID
 #include <sys/system_properties.h>

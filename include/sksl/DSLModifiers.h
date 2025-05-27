@@ -8,9 +8,9 @@
 #ifndef SKSL_DSL_MODIFIERS
 #define SKSL_DSL_MODIFIERS
 
-#include "include/core/SkSpan.h"
-#include "include/private/SkSLModifiers.h"
-#include "include/sksl/DSLLayout.h"
+#include "core/SkSpan.h"
+#include "private/SkSLModifiers.h"
+#include "sksl//DSLLayout.h"
 
 namespace SkSL {
 

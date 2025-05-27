@@ -8,11 +8,11 @@
 #ifndef tessellate_MiddleOutPolygonTriangulator_DEFINED
 #define tessellate_MiddleOutPolygonTriangulator_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkPathPriv.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "private/SkTemplates.h"
+#include "core/SkMathPriv.h"
+#include "core/SkPathPriv.h"
 #include <tuple>
 
 namespace skgpu {

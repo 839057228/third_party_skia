@@ -8,7 +8,7 @@
 #ifndef SkParticleDrawable_DEFINED
 #define SkParticleDrawable_DEFINED
 
-#include "modules/particles/include/SkReflected.h"
+#include "particles/include/SkReflected.h"
 
 class SkCanvas;
 struct SkParticles;

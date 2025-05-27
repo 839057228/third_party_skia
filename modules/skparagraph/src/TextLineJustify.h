@@ -16,8 +16,8 @@
 #define TEXTLINE_JUSTIFY_DEFINED
 
 #ifdef OHOS_SUPPORT
-#include "include/core/SkScalar.h"
-#include "modules/skparagraph/src/TextLine.h"
+#include "core/SkScalar.h"
+#include "skparagraph/src/TextLine.h"
 
 namespace skia {
 namespace textlayout {

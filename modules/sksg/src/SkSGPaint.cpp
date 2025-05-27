@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGPaint.h"
+#include "sksg/include/SkSGPaint.h"
 
-#include "include/private/SkTPin.h"
-#include "modules/sksg/include/SkSGRenderEffect.h"
+#include "private/SkTPin.h"
+#include "sksg/include/SkSGRenderEffect.h"
 
 namespace sksg {
 

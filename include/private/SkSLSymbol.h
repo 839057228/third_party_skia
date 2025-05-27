@@ -8,8 +8,8 @@
 #ifndef SKSL_SYMBOL
 #define SKSL_SYMBOL
 
-#include "include/private/SkSLIRNode.h"
-#include "include/private/SkSLProgramElement.h"
+#include "private/SkSLIRNode.h"
+#include "private/SkSLProgramElement.h"
 
 namespace SkSL {
 

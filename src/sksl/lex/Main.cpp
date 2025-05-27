@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/lex/NFAtoDFA.h"
-#include "src/sksl/lex/RegexParser.h"
-#include "src/sksl/lex/TransitionTable.h"
+#include "sksl/lex/NFAtoDFA.h"
+#include "sksl/lex/RegexParser.h"
+#include "sksl/lex/TransitionTable.h"
 
 #include <fstream>
 #include <sstream>
@@ -38,7 +38,7 @@ static void writeH(const DFA& dfa, const char* lexer, const char* token,
     out << HEADER;
     out << "#ifndef SKSL_" << lexer << "\n";
     out << "#define SKSL_" << lexer << "\n";
-    out << "#include \"include/core/SkStringView.h\"\n";
+    out << "#include \"core/SkStringView.h\"\n";
     out << "#include <cstddef>\n";
     out << "#include <cstdint>\n";
     out << "namespace SkSL {\n";

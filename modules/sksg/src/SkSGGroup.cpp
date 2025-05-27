@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGGroup.h"
+#include "sksg/include/SkSGGroup.h"
 
-#include "include/core/SkCanvas.h"
+#include "core/SkCanvas.h"
 
 #include <algorithm>
 

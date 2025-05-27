@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkScan.h"
+#include "core/SkScan.h"
 
-#include "include/private/SkColorData.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkBlitter.h"
-#include "src/core/SkFDot6.h"
-#include "src/core/SkLineClipper.h"
-#include "src/core/SkRasterClip.h"
+#include "private/SkColorData.h"
+#include "private/SkTo.h"
+#include "core/SkBlitter.h"
+#include "core/SkFDot6.h"
+#include "core/SkLineClipper.h"
+#include "core/SkRasterClip.h"
 
 #include <utility>
 

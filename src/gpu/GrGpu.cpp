@@ -6,33 +6,33 @@
  */
 
 
-#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
-#include "src/gpu/GrGpu.h"
+#include "gpu/vk/GrVkGraphicCoreTraceInterface.h"
+#include "gpu/GrGpu.h"
 
-#include "include/gpu/GrBackendSemaphore.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "src/core/SkCompressedDataUtils.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkMipmap.h"
-#include "src/gpu/GrAttachment.h"
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrDataUtils.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrGpuResourcePriv.h"
-#include "src/gpu/GrNativeRect.h"
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrResourceCache.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrRingBuffer.h"
-#include "src/gpu/GrSemaphore.h"
-#include "src/gpu/GrStagingBufferManager.h"
-#include "src/gpu/GrStencilSettings.h"
-#include "src/gpu/GrTextureProxyPriv.h"
-#include "src/gpu/GrTracing.h"
-#include "src/sksl/SkSLCompiler.h"
+#include "gpu/GrBackendSemaphore.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "core/SkCompressedDataUtils.h"
+#include "core/SkMathPriv.h"
+#include "core/SkMipmap.h"
+#include "gpu/GrAttachment.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrDataUtils.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrGpuResourcePriv.h"
+#include "gpu/GrNativeRect.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrResourceCache.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrRingBuffer.h"
+#include "gpu/GrSemaphore.h"
+#include "gpu/GrStagingBufferManager.h"
+#include "gpu/GrStencilSettings.h"
+#include "gpu/GrTextureProxyPriv.h"
+#include "gpu/GrTracing.h"
+#include "sksl/SkSLCompiler.h"
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -792,7 +792,7 @@ void GrGpu::callSubmittedProcs(bool success) {
 }
 
 #ifdef SK_ENABLE_DUMP_GPU
-#include "src/utils/SkJSONWriter.h"
+#include "utils/SkJSONWriter.h"
 
 void GrGpu::dumpJSON(SkJSONWriter* writer) const {
     writer->beginObject();

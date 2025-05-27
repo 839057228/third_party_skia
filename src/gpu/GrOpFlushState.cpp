@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrOpFlushState.h"
+#include "gpu/GrOpFlushState.h"
 
-#include "include/gpu/GrDirectContext.h"
-#include "src/core/SkConvertPixels.h"
-#include "src/gpu/GrDataUtils.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrDrawOpAtlas.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrImageInfo.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrTexture.h"
+#include "gpu/GrDirectContext.h"
+#include "core/SkConvertPixels.h"
+#include "gpu/GrDataUtils.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrDrawOpAtlas.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrImageInfo.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrTexture.h"
 
 //////////////////////////////////////////////////////////////////////////////
 

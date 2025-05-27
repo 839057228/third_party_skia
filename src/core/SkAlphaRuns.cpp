@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkTo.h"
-#include "src/core/SkAntiRun.h"
-#include "src/core/SkOpts.h"
+#include "private/SkTo.h"
+#include "core/SkAntiRun.h"
+#include "core/SkOpts.h"
 
 void SkAlphaRuns::reset(int width) {
     SkASSERT(width > 0);

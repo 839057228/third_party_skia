@@ -8,9 +8,9 @@
 #ifndef GrGpuResource_DEFINED
 #define GrGpuResource_DEFINED
 
-#include "include/private/GrResourceKey.h"
-#include "include/private/GrTypesPriv.h"
-#include "include/private/SkNoncopyable.h"
+#include "private/GrResourceKey.h"
+#include "private/GrTypesPriv.h"
+#include "private/SkNoncopyable.h"
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
 #include <sstream>
 #endif

@@ -8,8 +8,8 @@
 #ifndef SkRectPriv_DEFINED
 #define SkRectPriv_DEFINED
 
-#include "include/core/SkRect.h"
-#include "src/core/SkMathPriv.h"
+#include "core/SkRect.h"
+#include "core/SkMathPriv.h"
 
 class SkRectPriv {
 public:

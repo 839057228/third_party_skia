@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skresources/include/SkResources.h"
+#include "skresources/include/SkResources.h"
 
 #include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/private/SkTPin.h"
-#include "include/utils/SkAnimCodecPlayer.h"
-#include "include/utils/SkBase64.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "private/SkTPin.h"
+#include "utils/SkAnimCodecPlayer.h"
+#include "utils/SkBase64.h"
 #include "src/core/SkOSFile.h"
 #include "src/utils/SkOSPath.h"
 

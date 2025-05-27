@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGImage.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGImage.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGValue.h"
 #include "src/utils/SkOSPath.h"
 
 bool SkSVGImage::parseAndSetAttribute(const char* n, const char* v) {

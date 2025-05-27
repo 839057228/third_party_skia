@@ -9,12 +9,12 @@
 #define SKSL_PREFIXEXPRESSION
 
 #ifdef SKSL_EXT
-#include "src/sksl/SkSLLexerExt.h"
+#include "sksl/SkSLLexerExt.h"
 #else
-#include "src/sksl/SkSLLexer.h"
+#include "sksl/SkSLLexer.h"
 #endif
-#include "src/sksl/SkSLOperators.h"
-#include "src/sksl/ir/SkSLExpression.h"
+#include "sksl/SkSLOperators.h"
+#include "sksl/ir/SkSLExpression.h"
 
 #include <memory>
 

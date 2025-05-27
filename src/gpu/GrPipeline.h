@@ -8,16 +8,16 @@
 #ifndef GrPipeline_DEFINED
 #define GrPipeline_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/GrDstProxyView.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrProcessorSet.h"
-#include "src/gpu/GrScissorState.h"
-#include "src/gpu/GrSurfaceProxyView.h"
-#include "src/gpu/GrUserStencilSettings.h"
-#include "src/gpu/GrWindowRectsState.h"
-#include "src/gpu/effects/GrPorterDuffXferProcessor.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrColor.h"
+#include "gpu/GrDstProxyView.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrProcessorSet.h"
+#include "gpu/GrScissorState.h"
+#include "gpu/GrSurfaceProxyView.h"
+#include "gpu/GrUserStencilSettings.h"
+#include "gpu/GrWindowRectsState.h"
+#include "gpu/effects/GrPorterDuffXferProcessor.h"
 
 class GrAppliedClip;
 class GrAppliedHardClip;

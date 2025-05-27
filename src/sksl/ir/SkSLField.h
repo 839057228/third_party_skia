@@ -8,10 +8,10 @@
 #ifndef SKSL_FIELD
 #define SKSL_FIELD
 
-#include "include/private/SkSLModifiers.h"
-#include "include/private/SkSLSymbol.h"
-#include "src/sksl/ir/SkSLType.h"
-#include "src/sksl/ir/SkSLVariable.h"
+#include "private/SkSLModifiers.h"
+#include "private/SkSLSymbol.h"
+#include "sksl/ir/SkSLType.h"
+#include "sksl/ir/SkSLVariable.h"
 
 namespace SkSL {
 

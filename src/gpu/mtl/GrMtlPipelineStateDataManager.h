@@ -8,9 +8,9 @@
 #ifndef GrMtlPipelineStateDataManager_DEFINED
 #define GrMtlPipelineStateDataManager_DEFINED
 
-#include "src/core/SkAutoMalloc.h"
-#include "src/gpu/GrUniformDataManager.h"
-#include "src/gpu/mtl/GrMtlUniformHandler.h"
+#include "core/SkAutoMalloc.h"
+#include "gpu/GrUniformDataManager.h"
+#include "gpu/mtl/GrMtlUniformHandler.h"
 
 #import <Metal/Metal.h>
 

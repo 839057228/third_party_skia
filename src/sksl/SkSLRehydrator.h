@@ -8,10 +8,10 @@
 #ifndef SKSL_REHYDRATOR
 #define SKSL_REHYDRATOR
 
-#include "include/private/SkSLDefines.h"
-#include "include/private/SkSLModifiers.h"
-#include "include/private/SkSLSymbol.h"
-#include "src/sksl/SkSLContext.h"
+#include "private/SkSLDefines.h"
+#include "private/SkSLModifiers.h"
+#include "private/SkSLSymbol.h"
+#include "sksl/SkSLContext.h"
 
 #include <vector>
 

@@ -8,7 +8,7 @@
 #ifndef GrSimpleMeshDrawOpHelperWithStencil_DEFINED
 #define GrSimpleMeshDrawOpHelperWithStencil_DEFINED
 
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelper.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelper.h"
 
 /**
  * This class extends GrSimpleMeshDrawOpHelper to support an optional GrUserStencilSettings. This

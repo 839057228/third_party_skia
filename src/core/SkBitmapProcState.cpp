@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkImageEncoder.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkShader.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkMacros.h"
-#include "include/private/SkTPin.h"
-#include "src/core/SkBitmapCache.h"
-#include "src/core/SkBitmapProcState.h"
-#include "src/core/SkMipmap.h"
-#include "src/core/SkMipmapAccessor.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkResourceCache.h"
+#include "core/SkImageEncoder.h"
+#include "core/SkPaint.h"
+#include "core/SkShader.h"
+#include "private/SkColorData.h"
+#include "private/SkMacros.h"
+#include "private/SkTPin.h"
+#include "core/SkBitmapCache.h"
+#include "core/SkBitmapProcState.h"
+#include "core/SkMipmap.h"
+#include "core/SkMipmapAccessor.h"
+#include "core/SkOpts.h"
+#include "core/SkResourceCache.h"
 
 // One-stop-shop shader for,
 //   - nearest-neighbor sampling (_nofilter_),

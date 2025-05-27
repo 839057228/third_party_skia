@@ -8,9 +8,9 @@
 #ifndef SKSL_DSL_VAR
 #define SKSL_DSL_VAR
 
-#include "include/sksl/DSLExpression.h"
-#include "include/sksl/DSLModifiers.h"
-#include "include/sksl/DSLType.h"
+#include "sksl//DSLExpression.h"
+#include "sksl//DSLModifiers.h"
+#include "sksl//DSLType.h"
 
 namespace SkSL {
 

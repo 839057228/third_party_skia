@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkRTree.h"
+#include "core/SkRTree.h"
 
 SkRTree::SkRTree() : fCount(0) {}
 

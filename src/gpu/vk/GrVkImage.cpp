@@ -6,18 +6,18 @@
  */
 
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
-#include "include/gpu/vk/GrVulkanTracker.h"
+#include "gpu/vk/GrVulkanTracker.h"
 #endif
 #ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
-#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
+#include "gpu/vk/GrVkGraphicCoreTraceInterface.h"
 #endif
-#include "src/gpu/vk/GrVkImage.h"
+#include "gpu/vk/GrVkImage.h"
 
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkImageView.h"
-#include "src/gpu/vk/GrVkMemory.h"
-#include "src/gpu/vk/GrVkTexture.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkImageView.h"
+#include "gpu/vk/GrVkMemory.h"
+#include "gpu/vk/GrVkTexture.h"
+#include "gpu/vk/GrVkUtil.h"
 
 #define VK_CALL(GPU, X) GR_VK_CALL(GPU->vkInterface(), X)
 constexpr uint32_t VKIMAGE_LIMIT_SIZE = 10000 * 10000; // Vk-Image Size need less than 10000*10000

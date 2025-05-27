@@ -8,10 +8,10 @@
 #ifndef SkJpegDecoderMgr_DEFINED
 #define SkJpegDecoderMgr_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "src/codec/SkCodecPriv.h"
+#include "codec/SkCodec.h"
+#include "codec/SkCodecPriv.h"
 #include <stdio.h>
-#include "src/codec/SkJpegUtility.h"
+#include "codec/SkJpegUtility.h"
 
 extern "C" {
     #include "jpeglib.h"

@@ -11,14 +11,14 @@
 #include <functional>
 #include <vector>
 
-#include "include/core/SkFont.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRSXform.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkZip.h"
+#include "core/SkFont.h"
+#include "core/SkPaint.h"
+#include "core/SkPoint.h"
+#include "core/SkRSXform.h"
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
+#include "private/SkTemplates.h"
+#include "core/SkZip.h"
 
 class SkBaseDevice;
 class SkGlyph;

@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkShader.h"
-#include "modules/androidkit/src/Utils.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
+#include "core/SkRRect.h"
+#include "core/SkShader.h"
+#include "androidkit/src/Utils.h"
 
 #include <jni.h>
 

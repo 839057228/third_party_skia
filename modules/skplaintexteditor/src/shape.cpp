@@ -1,19 +1,19 @@
 // Copyright 2019 Google LLC.
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "modules/skplaintexteditor/src/shape.h"
+#include "skplaintexteditor/src/shape.h"
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTextBlob.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkTFitsIn.h"
-#include "modules/skplaintexteditor/src/word_boundaries.h"
-#include "modules/skshaper/include/SkShaper.h"
+#include "core/SkFont.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
+#include "core/SkTextBlob.h"
+#include "core/SkTypes.h"
+#include "private/SkTFitsIn.h"
+#include "skplaintexteditor/src/word_boundaries.h"
+#include "skshaper/include/SkShaper.h"
 #include "src/core/SkTextBlobPriv.h"
 #include "src/utils/SkUTF.h"
 

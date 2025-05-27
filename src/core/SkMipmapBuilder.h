@@ -8,7 +8,7 @@
 #ifndef SkMipmapBuilder_DEFINED
 #define SkMipmapBuilder_DEFINED
 
-#include "include/core/SkImage.h"
+#include "core/SkImage.h"
 
 class SkMipmapBuilder {
 public:

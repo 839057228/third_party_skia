@@ -5,18 +5,18 @@
 * found in the LICENSE file.
 */
 
-#include "modules/particles/include/SkParticleDrawable.h"
+#include "particles/include/SkParticleDrawable.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRSXform.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkString.h"
-#include "include/core/SkSurface.h"
-#include "include/private/SkTPin.h"
-#include "modules/particles/include/SkParticleData.h"
-#include "modules/skresources/include/SkResources.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkPaint.h"
+#include "core/SkRSXform.h"
+#include "core/SkRect.h"
+#include "core/SkString.h"
+#include "core/SkSurface.h"
+#include "private/SkTPin.h"
+#include "particles/include/SkParticleData.h"
+#include "skresources/include/SkResources.h"
 #include "src/core/SkAutoMalloc.h"
 
 static sk_sp<SkImage> make_circle_image(int radius) {

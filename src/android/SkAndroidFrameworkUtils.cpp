@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/android/SkAndroidFrameworkUtils.h"
-#include "include/core/SkCanvas.h"
-#include "include/utils/SkPaintFilterCanvas.h"
-#include "src/core/SkDevice.h"
-#include "src/image/SkSurface_Base.h"
+#include "android/SkAndroidFrameworkUtils.h"
+#include "core/SkCanvas.h"
+#include "utils/SkPaintFilterCanvas.h"
+#include "core/SkDevice.h"
+#include "image/SkSurface_Base.h"
 
 #ifdef SK_BUILD_FOR_ANDROID_FRAMEWORK
 

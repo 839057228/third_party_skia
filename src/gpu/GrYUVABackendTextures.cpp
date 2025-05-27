@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/GrYUVABackendTextures.h"
+#include "gpu/GrYUVABackendTextures.h"
 
-#include "src/core/SkYUVAInfoLocation.h"
+#include "core/SkYUVAInfoLocation.h"
 
 static int num_channels(const GrBackendFormat& format) {
     switch (format.channelMask()) {

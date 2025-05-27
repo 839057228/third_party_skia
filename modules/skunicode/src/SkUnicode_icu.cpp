@@ -5,19 +5,19 @@
 * found in the LICENSE file.
 */
 
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkBitmaskEnum.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkOnce.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
-#include "modules/skunicode/include/SkUnicode.h"
-#include "modules/skunicode/src/SkUnicode_icu.h"
-#include "modules/skunicode/src/SkUnicode_icu_bidi.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/SkBitmaskEnum.h"
+#include "private/SkMutex.h"
+#include "private/SkOnce.h"
+#include "private/SkTArray.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
+#include "skunicode/include/SkUnicode.h"
+#include "skunicode/src/SkUnicode_icu.h"
+#include "skunicode/src/SkUnicode_icu_bidi.h"
 #include "src/utils/SkUTF.h"
-#include "include/private/SkTHash.h"
+#include "private/SkTHash.h"
 #include <unicode/umachine.h>
 #include <functional>
 #include <string>

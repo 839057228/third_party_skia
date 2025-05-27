@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLDSLParser.h"
+#include "sksl/SkSLDSLParser.h"
 
-#include "include/private/SkSLString.h"
-#include "src/sksl/SkSLCompiler.h"
-#include "src/sksl/SkSLConstantFolder.h"
-#include "src/sksl/SkSLThreadContext.h"
-#include "src/sksl/dsl/priv/DSLWriter.h"
-#include "src/sksl/dsl/priv/DSL_priv.h"
+#include "private/SkSLString.h"
+#include "sksl/SkSLCompiler.h"
+#include "sksl/SkSLConstantFolder.h"
+#include "sksl/SkSLThreadContext.h"
+#include "sksl/dsl/priv/DSLWriter.h"
+#include "sksl/dsl/priv/DSL_priv.h"
 #include <memory>
 
 using namespace SkSL::dsl;

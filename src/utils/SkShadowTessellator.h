@@ -8,9 +8,9 @@
 #ifndef SkShadowTessellator_DEFINED
 #define SkShadowTessellator_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkColor.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
 #include <functional>  // std::function
 
 class SkMatrix;

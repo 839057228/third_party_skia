@@ -8,8 +8,8 @@
 #ifndef SkSVGFeMorphology_DEFINED
 #define SkSVGFeMorphology_DEFINED
 
-#include "modules/svg/include/SkSVGFe.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "svg/include/SkSVGFe.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkSVGFeMorphology : public SkSVGFe {
 public:

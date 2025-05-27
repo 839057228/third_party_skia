@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkOnce.h"
+#include "private/SkOnce.h"
 #include "tools/gpu/gl/GLTestContext.h"
 
 #include <X11/Xlib.h>

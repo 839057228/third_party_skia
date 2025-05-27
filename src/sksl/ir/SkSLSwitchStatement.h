@@ -8,8 +8,8 @@
 #ifndef SKSL_SWITCHSTATEMENT
 #define SKSL_SWITCHSTATEMENT
 
-#include "include/private/SkSLStatement.h"
-#include "src/sksl/ir/SkSLSwitchCase.h"
+#include "private/SkSLStatement.h"
+#include "sksl/ir/SkSLSwitchCase.h"
 
 #include <memory>
 #include <vector>

@@ -11,14 +11,14 @@
 #include <cmath>
 #include <vector>
 
-#include "include/gpu/GrBackendSurface.h"
-#include "include/private/SkTArray.h"
-#include "src/core/SkIPoint16.h"
-#include "src/core/SkTInternalLList.h"
-#include "src/gpu/GrDeferredUpload.h"
-#include "src/gpu/GrRectanizerSkyline.h"
-#include "src/gpu/GrSurfaceProxyView.h"
-#include "src/gpu/geometry/GrRect.h"
+#include "gpu/GrBackendSurface.h"
+#include "private/SkTArray.h"
+#include "core/SkIPoint16.h"
+#include "core/SkTInternalLList.h"
+#include "gpu/GrDeferredUpload.h"
+#include "gpu/GrRectanizerSkyline.h"
+#include "gpu/GrSurfaceProxyView.h"
+#include "gpu/geometry/GrRect.h"
 
 class GrOnFlushResourceProvider;
 class GrProxyProvider;

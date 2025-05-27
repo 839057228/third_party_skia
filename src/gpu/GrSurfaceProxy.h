@@ -8,14 +8,14 @@
 #ifndef GrSurfaceProxy_DEFINED
 #define GrSurfaceProxy_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/private/SkNoncopyable.h"
-#include "src/gpu/GrGpuResource.h"
-#include "src/gpu/GrSurface.h"
-#include "src/gpu/GrTexture.h"
+#include "core/SkRect.h"
+#include "gpu/GrBackendSurface.h"
+#include "private/SkNoncopyable.h"
+#include "gpu/GrGpuResource.h"
+#include "gpu/GrSurface.h"
+#include "gpu/GrTexture.h"
 #ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
-#include "include/gpu/vk/GrVkGraphicCoreTrace.h"
+#include "gpu/vk/GrVkGraphicCoreTrace.h"
 #endif
 
 class GrCaps;

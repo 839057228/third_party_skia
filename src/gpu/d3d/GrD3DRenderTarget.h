@@ -9,13 +9,13 @@
 #ifndef GrD3DRenderTarget_DEFINED
 #define GrD3DRenderTarget_DEFINED
 
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/d3d/GrD3DTextureResource.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/d3d/GrD3DTextureResource.h"
 
-#include "include/gpu/d3d/GrD3DTypes.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/d3d/GrD3DDescriptorHeap.h"
-#include "src/gpu/d3d/GrD3DResourceProvider.h"
+#include "gpu/d3d/GrD3DTypes.h"
+#include "gpu/GrGpu.h"
+#include "gpu/d3d/GrD3DDescriptorHeap.h"
+#include "gpu/d3d/GrD3DResourceProvider.h"
 
 class GrD3DGpu;
 class GrD3DRenderTarget;

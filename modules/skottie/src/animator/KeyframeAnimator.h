@@ -8,11 +8,11 @@
 #ifndef SkottieKeyframeAnimator_DEFINED
 #define SkottieKeyframeAnimator_DEFINED
 
-#include "include/core/SkCubicMap.h"
-#include "include/core/SkPoint.h"
-#include "include/private/SkNoncopyable.h"
-#include "modules/skottie/include/Skottie.h"
-#include "modules/skottie/src/animator/Animator.h"
+#include "core/SkCubicMap.h"
+#include "core/SkPoint.h"
+#include "private/SkNoncopyable.h"
+#include "skottie/include/Skottie.h"
+#include "skottie/src/animator/Animator.h"
 
 #include <vector>
 

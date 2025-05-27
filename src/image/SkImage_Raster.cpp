@@ -5,26 +5,26 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
-#include "include/core/SkPixelRef.h"
-#include "include/core/SkSurface.h"
-#include "include/private/SkImageInfoPriv.h"
-#include "src/codec/SkColorTable.h"
-#include "src/core/SkCompressedDataUtils.h"
-#include "src/core/SkConvertPixels.h"
-#include "src/core/SkImagePriv.h"
-#include "src/core/SkTLazy.h"
-#include "src/image/SkImage_Base.h"
-#include "src/shaders/SkBitmapProcShader.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
+#include "core/SkPixelRef.h"
+#include "core/SkSurface.h"
+#include "private/SkImageInfoPriv.h"
+#include "codec/SkColorTable.h"
+#include "core/SkCompressedDataUtils.h"
+#include "core/SkConvertPixels.h"
+#include "core/SkImagePriv.h"
+#include "core/SkTLazy.h"
+#include "image/SkImage_Base.h"
+#include "shaders/SkBitmapProcShader.h"
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/effects/GrBicubicEffect.h"
-#include "src/gpu/effects/GrTextureEffect.h"
+#include "gpu/vk/GrVkGraphicCoreTraceInterface.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/SkGr.h"
+#include "gpu/effects/GrBicubicEffect.h"
+#include "gpu/effects/GrTextureEffect.h"
 #endif
 
 // fixes https://bug.skia.org/5096

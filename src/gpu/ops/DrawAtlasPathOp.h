@@ -8,9 +8,9 @@
 #ifndef DrawAtlasPathOp_DEFINED
 #define DrawAtlasPathOp_DEFINED
 
-#include "src/core/SkIPoint16.h"
-#include "src/gpu/ops/AtlasInstancedHelper.h"
-#include "src/gpu/ops/GrDrawOp.h"
+#include "core/SkIPoint16.h"
+#include "gpu/ops/AtlasInstancedHelper.h"
+#include "gpu/ops/GrDrawOp.h"
 
 namespace skgpu::v1 {
 

@@ -7,9 +7,9 @@
 
 #include <jni.h>
 
-#include "include/core/SkM44.h"
-#include "include/effects/SkGradientShader.h"
-#include "modules/androidkit/src/Utils.h"
+#include "core/SkM44.h"
+#include "effects/SkGradientShader.h"
+#include "androidkit/src/Utils.h"
 
 namespace {
 

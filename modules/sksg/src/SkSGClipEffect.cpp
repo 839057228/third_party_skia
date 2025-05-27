@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGClipEffect.h"
+#include "sksg/include/SkSGClipEffect.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
-#include "modules/sksg/include/SkSGGeometryNode.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
+#include "sksg/include/SkSGGeometryNode.h"
 
 namespace sksg {
 

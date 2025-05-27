@@ -8,9 +8,9 @@
 #ifndef SkImageFilter_DEFINED
 #define SkImageFilter_DEFINED
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
+#include "core/SkFlattenable.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
 
 class SkColorFilter;
 

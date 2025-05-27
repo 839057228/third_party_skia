@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skottie/src/effects/Effects.h"
+#include "skottie/src/effects/Effects.h"
 
-#include "include/core/SkPictureRecorder.h"
-#include "include/effects/SkColorMatrix.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/effects/SkRuntimeEffect.h"
-#include "include/private/SkColorData.h"
-#include "modules/skottie/src/Adapter.h"
-#include "modules/skottie/src/SkottieJson.h"
-#include "modules/skottie/src/SkottieValue.h"
-#include "modules/sksg/include/SkSGRenderEffect.h"
-#include "modules/sksg/include/SkSGRenderNode.h"
+#include "core/SkPictureRecorder.h"
+#include "effects/SkColorMatrix.h"
+#include "effects/SkImageFilters.h"
+#include "effects/SkRuntimeEffect.h"
+#include "private/SkColorData.h"
+#include "skottie/src/Adapter.h"
+#include "skottie/src/SkottieJson.h"
+#include "skottie/src/SkottieValue.h"
+#include "sksg/include/SkSGRenderEffect.h"
+#include "sksg/include/SkSGRenderNode.h"
 
 #include <cmath>
 #include <tuple>

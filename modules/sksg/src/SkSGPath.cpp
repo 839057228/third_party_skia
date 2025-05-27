@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGPath.h"
+#include "sksg/include/SkSGPath.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
 #include "src/core/SkRectPriv.h"
 
 namespace sksg {

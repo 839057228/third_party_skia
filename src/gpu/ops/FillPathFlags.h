@@ -8,7 +8,7 @@
 #ifndef FillPathFlags_DEFINED
 #define FillPathFlags_DEFINED
 
-#include "include/gpu/GrTypes.h"
+#include "gpu/GrTypes.h"
 
 namespace skgpu::v1 {
 

@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/d3d/GrD3DRootSignature.h"
+#include "gpu/d3d/GrD3DRootSignature.h"
 
-#include "src/gpu/GrSPIRVUniformHandler.h"
-#include "src/gpu/d3d/GrD3DGpu.h"
+#include "gpu/GrSPIRVUniformHandler.h"
+#include "gpu/d3d/GrD3DGpu.h"
 
 sk_sp<GrD3DRootSignature> GrD3DRootSignature::Make(GrD3DGpu* gpu, int numTextureSamplers,
                                                    int numUAVs) {

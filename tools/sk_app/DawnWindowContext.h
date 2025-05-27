@@ -7,8 +7,8 @@
 #ifndef DawnWindowContext_DEFINED
 #define DawnWindowContext_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
 
 #include "tools/sk_app/WindowContext.h"
 #include "dawn/webgpu_cpp.h"

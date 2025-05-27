@@ -8,16 +8,16 @@
 #ifndef TestTypeface_DEFINED
 #define TestTypeface_DEFINED
 
-#include "include/core/SkFontArguments.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkFixed.h"
+#include "core/SkFontArguments.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkFontStyle.h"
+#include "core/SkPaint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
+#include "private/SkFixed.h"
 
 #include <memory>
 

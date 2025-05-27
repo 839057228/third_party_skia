@@ -8,7 +8,7 @@
 #ifndef GrMockSurfaceProxy_DEFINED
 #define GrMockSurfaceProxy_DEFINED
 
-#include "src/gpu/GrSurfaceProxy.h"
+#include "gpu/GrSurfaceProxy.h"
 
 class GrMockSurfaceProxy : public GrSurfaceProxy {
 public:

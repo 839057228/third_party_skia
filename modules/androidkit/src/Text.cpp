@@ -8,7 +8,7 @@
 #include <jni.h>
 
 #include "experimental/sktext/src/Paint.h"
-#include "modules/androidkit/src/Utils.h"
+#include "androidkit/src/Utils.h"
 #include <string>
 
 using namespace skia::text;

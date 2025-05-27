@@ -8,7 +8,7 @@
 #ifndef SmallPathRenderer_DEFINED
 #define SmallPathRenderer_DEFINED
 
-#include "src/gpu/v1/PathRenderer.h"
+#include "gpu/v1/PathRenderer.h"
 
 class GrStyledShape;
 

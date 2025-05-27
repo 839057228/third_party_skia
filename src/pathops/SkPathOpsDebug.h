@@ -7,9 +7,9 @@
 #ifndef SkPathOpsDebug_DEFINED
 #define SkPathOpsDebug_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/pathops/SkPathOps.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "pathops/SkPathOps.h"
 
 #include <stdlib.h>
 #include <stdio.h>

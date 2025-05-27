@@ -8,10 +8,10 @@
 #ifndef StrokeTessellateOp_DEFINED
 #define StrokeTessellateOp_DEFINED
 
-#include "include/core/SkStrokeRec.h"
-#include "src/gpu/ops/GrDrawOp.h"
-#include "src/gpu/tessellate/StrokeTessellator.h"
-#include "src/gpu/tessellate/shaders/GrTessellationShader.h"
+#include "core/SkStrokeRec.h"
+#include "gpu/ops/GrDrawOp.h"
+#include "gpu/tessellate/StrokeTessellator.h"
+#include "gpu/tessellate/shaders/GrTessellationShader.h"
 
 class GrRecordingContext;
 class GrStrokeTessellationShader;

@@ -8,8 +8,8 @@
 #ifndef GrD3DCommandSignature_DEFINED
 #define GrD3DCommandSignature_DEFINED
 
-#include "include/gpu/d3d/GrD3DTypes.h"
-#include "src/gpu/GrManagedResource.h"
+#include "gpu/d3d/GrD3DTypes.h"
+#include "gpu/GrManagedResource.h"
 
 class GrD3DGpu;
 

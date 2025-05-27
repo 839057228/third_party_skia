@@ -8,9 +8,9 @@
 #ifndef SkColorFilterBase_DEFINED
 #define SkColorFilterBase_DEFINED
 
-#include "include/core/SkColorFilter.h"
-#include "include/private/SkColorData.h"
-#include "src/core/SkVM_fwd.h"
+#include "core/SkColorFilter.h"
+#include "private/SkColorData.h"
+#include "core/SkVM_fwd.h"
 
 class GrColorInfo;
 class GrFragmentProcessor;

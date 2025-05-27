@@ -8,8 +8,8 @@
 #ifndef SkParticleBinding_DEFINED
 #define SkParticleBinding_DEFINED
 
-#include "include/core/SkString.h"
-#include "modules/particles/include/SkReflected.h"
+#include "core/SkString.h"
+#include "particles/include/SkReflected.h"
 #include "src/sksl/ir/SkSLExternalFunction.h"
 
 #include <memory>

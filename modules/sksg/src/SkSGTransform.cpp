@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGTransform.h"
+#include "sksg/include/SkSGTransform.h"
 
-#include "include/core/SkCanvas.h"
-#include "modules/sksg/src/SkSGTransformPriv.h"
+#include "core/SkCanvas.h"
+#include "sksg/src/SkSGTransformPriv.h"
 
 namespace sksg {
 

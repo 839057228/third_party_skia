@@ -10,8 +10,8 @@
 
 #include <vector>
 
-#include "modules/svg/include/SkSVGTransformableNode.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "svg/include/SkSVGTransformableNode.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkSVGTextContext;
 

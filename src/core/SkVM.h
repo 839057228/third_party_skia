@@ -8,13 +8,13 @@
 #ifndef SkVM_DEFINED
 #define SkVM_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkSpan.h"
-#include "include/private/SkMacros.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTHash.h"
-#include "src/core/SkVM_fwd.h"
+#include "core/SkBlendMode.h"
+#include "core/SkColor.h"
+#include "core/SkSpan.h"
+#include "private/SkMacros.h"
+#include "private/SkTArray.h"
+#include "private/SkTHash.h"
+#include "core/SkVM_fwd.h"
 #include <vector>      // std::vector
 
 class SkWStream;

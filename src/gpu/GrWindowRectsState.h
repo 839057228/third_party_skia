@@ -8,7 +8,7 @@
 #ifndef GrWindowRectsState_DEFINED
 #define GrWindowRectsState_DEFINED
 
-#include "src/gpu/GrWindowRectangles.h"
+#include "gpu/GrWindowRectangles.h"
 
 class GrWindowRectsState {
 public:

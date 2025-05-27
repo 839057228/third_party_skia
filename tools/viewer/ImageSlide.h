@@ -8,8 +8,8 @@
 #ifndef ImageSlide_DEFINED
 #define ImageSlide_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/core/SkPicture.h"
+#include "core/SkImage.h"
+#include "core/SkPicture.h"
 #include "tools/viewer/Slide.h"
 
 class ImageSlide : public Slide {

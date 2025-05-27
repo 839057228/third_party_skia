@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/DrawVerticesOp.h"
+#include "gpu/ops/DrawVerticesOp.h"
 
-#include "include/core/SkM44.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkDevice.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkVerticesPriv.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/glsl/GrGLSLColorSpaceXformHelper.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelper.h"
+#include "core/SkM44.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkDevice.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkVerticesPriv.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/SkGr.h"
+#include "gpu/glsl/GrGLSLColorSpaceXformHelper.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLVarying.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelper.h"
 
 namespace skgpu::v1::DrawVerticesOp {
 
@@ -619,7 +619,7 @@ GrOp::Owner Make(GrRecordingContext* context,
 
 #if GR_TEST_UTILS
 
-#include "src/gpu/GrDrawOpTest.h"
+#include "gpu/GrDrawOpTest.h"
 
 static uint32_t seed_vertices(GrPrimitiveType type) {
     switch (type) {

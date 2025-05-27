@@ -77,7 +77,11 @@ config("skia_wno") {
 
 # Skia public API, generally provided by :skia.
 config("skia_public") {
-  include_dirs = [ "." ]
+  include_dirs = [
+    "${skia_root_dir}/include",
+    "${skia_root_dir}/src",
+    "${skia_root_dir}/third_party",
+  ]
   defines = [
     "NEW_SKIA",
     "OHOS_SUPPORT",
@@ -371,8 +375,26 @@ template("optional") {
       if (defined(invoker.public_configs)) {
         configs = invoker.public_configs
       }
+      if (defined(invoker.include_dirs)) {
+        include_dirs = invoker.include_dirs
+        include_dirs += [
+          "${skia_root_dir}/client_utils",
+          "${skia_root_dir}/include",
+          "${skia_root_dir}/src",
+        ]
+      } else {
+        include_dirs = [
+          "${skia_root_dir}/client_utils",
+          "${skia_root_dir}/include",
+          "${skia_root_dir}/src",
+        ]
+      }
       if (defined(invoker.public_include_dirs)) {
-        include_dirs = invoker.public_include_dirs
+        if (defined(invoker.include_dirs)) {
+          include_dirs += invoker.public_include_dirs
+        } else {
+          include_dirs = invoker.public_include_dirs
+        }
       }
     }
     skia_source_set(target_name) {
@@ -511,13 +533,14 @@ optional("fontmgr_android") {
     ":typeface_freetype",
     "${skia_third_party_dir}/expat",
   ]
+  include_dirs = []
   if (is_arkui_x) {
     defines = [ "CROSS_PLATFORM" ]
     deps += [
       "//third_party/bounds_checking_function:libsec_static",
       "//third_party/jsoncpp:jsoncpp_static",
     ]
-    include_dirs = [
+    include_dirs += [
       "//third_party/jsoncpp/include",
       "//third_party/skia/src/ports/skia_ohos",
     ]
@@ -533,6 +556,7 @@ optional("fontmgr_android") {
   }
   sources_for_tests = [ "tests/FontMgrAndroidParserTest.cpp" ]
 }
+
 optional("fontmgr_android_factory") {
   enabled = skia_enable_fontmgr_android
   deps = [ ":fontmgr_android" ]
@@ -620,6 +644,7 @@ optional("fontmgr_custom_embedded") {
   ]
   sources = [ "src/ports/SkFontMgr_custom_embedded.cpp" ]
 }
+
 optional("fontmgr_custom_embedded_factory") {
   enabled = skia_enable_fontmgr_custom_embedded
   deps = [ ":fontmgr_custom_embedded" ]
@@ -636,6 +661,7 @@ optional("fontmgr_custom_empty") {
   public = [ "include/ports/SkFontMgr_empty.h" ]
   sources = [ "src/ports/SkFontMgr_custom_empty.cpp" ]
 }
+
 optional("fontmgr_custom_empty_factory") {
   enabled = skia_enable_fontmgr_custom_empty
   deps = [ ":fontmgr_custom_empty" ]
@@ -656,6 +682,7 @@ optional("fontmgr_fontconfig") {
   sources = [ "src/ports/SkFontMgr_fontconfig.cpp" ]
   sources_for_tests = [ "tests/FontMgrFontConfigTest.cpp" ]
 }
+
 optional("fontmgr_fontconfig_factory") {
   if (use_oh_skia) {
     enabled = false
@@ -1427,10 +1454,13 @@ optional("gif") {
                   "trim string")) {
     public_defines = [ "SK_USE_LIBGIFCODEC" ]
     public_include_dirs = [
-      ".",
+      "${skia_root_dir}/src",
       skia_libgifcodec_path,
     ]
     include_dirs = public_include_dirs
+    include_dirs += [
+      "${skia_root_dir}",
+    ]
     import(_libgifcodec_gni_path)
     sources = rebase_path(libgifcodec_sources + libgifcodec_public,
                           ".",
@@ -1718,9 +1748,13 @@ skia_component("skia") {
 if (use_oh_skia) {
   config("skia_config") {
     include_dirs = [
-      "//third_party/skia",
-      "//third_party/skia/include/core",
-      "//third_party/skia/src/core",
+      "${skia_root_dir}/include/core",
+      "${skia_root_dir}/src/core",
+      "${skia_root_dir}/include",
+      "${skia_root_dir}/modules",
+      "${skia_root_dir}/third_party",
+      "${skia_root_dir}/tools",
+      "${skia_root_dir}/src",
     ]
 
     defines = skia_common_defines
@@ -1772,7 +1806,10 @@ if (use_oh_skia) {
     part_name = "skia"
     subsystem_name = "thirdparty"
 
-    include_dirs = [ "${skia_third_party_dir}/externals/libgifcodec" ]
+    include_dirs = [
+      "${skia_root_dir}",
+      "${skia_third_party_dir}/externals/libgifcodec",
+    ]
     public_configs = [
       ":skia_public",
       ":skia_config",
@@ -1996,6 +2033,7 @@ if (use_oh_skia) {
     subsystem_name = "thirdparty"
 
     include_dirs = [
+      "${skia_root_dir}",
       "${skia_third_party_dir}/externals/libgifcodec",
       "${skia_third_party_dir}/include/core",
       "${skia_third_party_dir}/src/core",
@@ -2308,7 +2346,7 @@ if (use_oh_skia) {
 if (target_cpu == "wasm") {
   skia_static_library("debugcanvas") {
     public_configs = [ ":skia_public" ]
-
+    include_dirs = [ "${skia_root_dir}" ]
     sources = [
       "tools/SkSharingProc.cpp",
       "tools/UrlDataManager.cpp",
@@ -2323,6 +2361,7 @@ if (target_cpu == "wasm") {
 skia_static_library("pathkit") {
   check_includes = false
   public_configs = [ ":skia_public" ]
+  include_dirs = [ "${skia_root_dir}" ]
   configs = skia_library_configs
 
   deps = [
@@ -2386,6 +2425,11 @@ skia_static_library("pathkit") {
     "src/utils/SkParsePath.cpp",
     "src/utils/SkUTF.cpp",
   ]
+  if (is_ohos) {
+    external_deps = [
+      "hilog:libhilog",
+    ]
+  }
 }
 
 group("modules") {
@@ -4331,7 +4375,11 @@ skia_executable("skia_c_api_example") {
 }
 
 config("public_sksl_ext") {
-  include_dirs = [ "." ]
+  include_dirs = [
+    "${skia_root_dir}/include",
+    "${skia_root_dir}/src",
+    "${skia_root_dir}/third_party",
+  ]
 }
 
 ohos_static_library("sksl_ext_static") {

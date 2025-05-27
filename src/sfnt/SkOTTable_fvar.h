@@ -8,8 +8,8 @@
 #ifndef SkOTTable_fvar_DEFINED
 #define SkOTTable_fvar_DEFINED
 
-#include "src/core/SkEndian.h"
-#include "src/sfnt/SkOTTableTypes.h"
+#include "core/SkEndian.h"
+#include "sfnt/SkOTTableTypes.h"
 
 #pragma pack(push, 1)
 

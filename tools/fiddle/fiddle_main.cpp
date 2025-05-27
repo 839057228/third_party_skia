@@ -10,9 +10,9 @@
 #include <sstream>
 #include <string>
 
-#include "src/core/SkAutoPixmapStorage.h"
-#include "src/core/SkMipmap.h"
-#include "src/core/SkOpts.h"
+#include "core/SkAutoPixmapStorage.h"
+#include "core/SkMipmap.h"
+#include "core/SkOpts.h"
 #include "tools/flags/CommandLineFlags.h"
 
 #include "tools/fiddle/fiddle_main.h"
@@ -22,11 +22,11 @@ static DEFINE_double(duration, 1.0,
 static DEFINE_double(frame, 1.0,
                      "A double value in [0, 1] that specifies the point in animation to draw.");
 
-#include "include/gpu/GrBackendSurface.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrResourceProvider.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrResourceProvider.h"
 #include "tools/gpu/ManagedBackendTexture.h"
 #include "tools/gpu/gl/GLTestContext.h"
 

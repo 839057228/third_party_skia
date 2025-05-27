@@ -8,8 +8,8 @@
 #ifndef GrSPIRVUniformHandler_DEFINED
 #define GrSPIRVUniformHandler_DEFINED
 
-#include "src/core/SkTBlockList.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "core/SkTBlockList.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
 /*
  * This class can be used for basic SPIR-V uniform handling. It will make a single uniform buffer

@@ -2,11 +2,11 @@
 #ifndef Paragraph_DEFINED
 #define Paragraph_DEFINED
 
-#include "modules/skparagraph/include/FontCollection.h"
-#include "modules/skparagraph/include/Metrics.h"
-#include "modules/skparagraph/include/ParagraphStyle.h"
-#include "modules/skparagraph/include/TextLineBase.h"
-#include "modules/skparagraph/include/TextStyle.h"
+#include "skparagraph/include/FontCollection.h"
+#include "skparagraph/include/Metrics.h"
+#include "skparagraph/include/ParagraphStyle.h"
+#include "skparagraph/include/TextLineBase.h"
+#include "skparagraph/include/TextStyle.h"
 #include <unordered_set>
 #include "drawing.h"
 

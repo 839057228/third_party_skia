@@ -8,11 +8,11 @@
 #ifndef SKSL_DSL_FUNCTION
 #define SKSL_DSL_FUNCTION
 
-#include "include/sksl/DSLBlock.h"
-#include "include/sksl/DSLExpression.h"
-#include "include/sksl/DSLType.h"
-#include "include/sksl/DSLVar.h"
-#include "include/sksl/DSLWrapper.h"
+#include "sksl//DSLBlock.h"
+#include "sksl//DSLExpression.h"
+#include "sksl//DSLType.h"
+#include "sksl//DSLVar.h"
+#include "sksl//DSLWrapper.h"
 
 namespace SkSL {
 

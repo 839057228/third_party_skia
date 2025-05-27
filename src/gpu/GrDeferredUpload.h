@@ -9,8 +9,8 @@
 #define GrDeferredUpload_DEFINED
 
 #include <functional>
-#include "include/gpu/GrTypes.h"
-#include "include/private/GrTypesPriv.h"
+#include "gpu/GrTypes.h"
+#include "private/GrTypesPriv.h"
 
 class GrTextureProxy;
 

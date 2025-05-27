@@ -32,7 +32,12 @@ if (skia_use_icu || skia_use_client_icu) {
     if (!use_oh_skia) {
       deps = [ "../..:skia" ]
     } else {
-      include_dirs = [ "//third_party/skia" ]
+      include_dirs = [
+        "//third_party/skia",
+        "${skia_root_dir}/include",
+        "${skia_root_dir}/modules",
+        "${skia_root_dir}/src",
+      ]
       deps = []
     }
     defines = [ "SKUNICODE_IMPLEMENTATION=1" ]

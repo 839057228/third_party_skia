@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkImage.h"
-#include "include/core/SkPixelRef.h"
-#include "include/core/SkRect.h"
-#include "src/core/SkBitmapCache.h"
-#include "src/core/SkMipmap.h"
-#include "src/core/SkResourceCache.h"
-#include "src/image/SkImage_Base.h"
+#include "core/SkImage.h"
+#include "core/SkPixelRef.h"
+#include "core/SkRect.h"
+#include "core/SkBitmapCache.h"
+#include "core/SkMipmap.h"
+#include "core/SkResourceCache.h"
+#include "image/SkImage_Base.h"
 
 /**
  *  Use this for bitmapcache and mipmapcache entries.
@@ -53,8 +53,8 @@ public:
 }  // namespace
 
 //////////////////////
-#include "src/core/SkDiscardableMemory.h"
-#include "src/core/SkNextID.h"
+#include "core/SkDiscardableMemory.h"
+#include "core/SkNextID.h"
 
 void SkBitmapCache_setImmutableWithID(SkPixelRef* pr, uint32_t id) {
     pr->setImmutableWithID(id);

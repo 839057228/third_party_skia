@@ -6,12 +6,12 @@
  */
 
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/effects/SkCornerPathEffect.h"
-#include "src/core/SkPathEffectBase.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "effects/SkCornerPathEffect.h"
+#include "core/SkPathEffectBase.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 
 static bool ComputeStep(const SkPoint& a, const SkPoint& b, SkScalar radius,
                         SkPoint* step) {

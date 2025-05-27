@@ -8,13 +8,13 @@
 #ifndef GrThreadSafeCache_DEFINED
 #define GrThreadSafeCache_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkSpinlock.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkTDynamicHash.h"
-#include "src/core/SkTInternalLList.h"
-#include "src/gpu/GrGpuBuffer.h"
-#include "src/gpu/GrSurfaceProxyView.h"
+#include "core/SkRefCnt.h"
+#include "private/SkSpinlock.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkTDynamicHash.h"
+#include "core/SkTInternalLList.h"
+#include "gpu/GrGpuBuffer.h"
+#include "gpu/GrSurfaceProxyView.h"
 
 // Ganesh creates a lot of utility textures (e.g., blurred-rrect masks) that need to be shared
 // between the direct context and all the DDL recording contexts. This thread-safe cache

@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkOnce.h"
-#include "include/utils/SkEventTracer.h"
+#include "private/SkOnce.h"
+#include "utils/SkEventTracer.h"
 #include <atomic>
 
 #include <stdlib.h>

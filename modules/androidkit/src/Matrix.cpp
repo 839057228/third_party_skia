@@ -7,7 +7,7 @@
 
 #include <jni.h>
 
-#include "include/core/SkM44.h"
+#include "core/SkM44.h"
 
 namespace {
 

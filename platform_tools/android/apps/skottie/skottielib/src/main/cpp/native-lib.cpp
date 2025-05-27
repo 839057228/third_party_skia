@@ -6,24 +6,24 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTime.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkSurface.h"
+#include "core/SkTime.h"
 #include <jni.h>
 #include <math.h>
 #include <string>
 #include <utility>
 
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrContextOptions.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/gl/GrGLInterface.h"
-#include "include/gpu/gl/GrGLTypes.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/gl/GrGLInterface.h"
+#include "gpu/gl/GrGLTypes.h"
 
-#include "modules/skottie/include/Skottie.h"
-#include "modules/sksg/include/SkSGInvalidationController.h"
+#include "skottie/include/Skottie.h"
+#include "sksg/include/SkSGInvalidationController.h"
 
 #include <GLES2/gl2.h>
 #include <GLES2/gl2ext.h>

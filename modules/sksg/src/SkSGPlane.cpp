@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGPlane.h"
+#include "sksg/include/SkSGPlane.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
 
 namespace sksg {
 

@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPixelRef.h"
-#include "include/private/SkMutex.h"
-#include "src/core/SkBitmapCache.h"
-#include "src/core/SkNextID.h"
-#include "src/core/SkPixelRefPriv.h"
-#include "src/core/SkTraceEvent.h"
+#include "core/SkPixelRef.h"
+#include "private/SkMutex.h"
+#include "core/SkBitmapCache.h"
+#include "core/SkNextID.h"
+#include "core/SkPixelRefPriv.h"
+#include "core/SkTraceEvent.h"
 
 #include <atomic>
 

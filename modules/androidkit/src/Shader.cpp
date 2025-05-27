@@ -7,7 +7,7 @@
 
 #include <jni.h>
 
-#include "include/core/SkShader.h"
+#include "core/SkShader.h"
 
 namespace {
 static void Shader_Release(JNIEnv* env, jobject, jlong native_shader) {

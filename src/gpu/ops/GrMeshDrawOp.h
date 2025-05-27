@@ -8,9 +8,9 @@
 #ifndef GrMeshDrawOp_DEFINED
 #define GrMeshDrawOp_DEFINED
 
-#include "src/gpu/GrAppliedClip.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/ops/GrDrawOp.h"
+#include "gpu/GrAppliedClip.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/ops/GrDrawOp.h"
 #include <type_traits>
 
 class SkArenaAlloc;

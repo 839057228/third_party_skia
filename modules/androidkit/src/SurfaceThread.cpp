@@ -4,13 +4,13 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "modules/androidkit/src/SurfaceThread.h"
+#include "androidkit/src/SurfaceThread.h"
 
 #include "tools/sk_app/WindowContext.h"
 #include "tools/sk_app/android/WindowContextFactory_android.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkTypes.h"
+#include "core/SkCanvas.h"
+#include "core/SkTypes.h"
 
 SurfaceThread::SurfaceThread() {
     pipe(fPipe);

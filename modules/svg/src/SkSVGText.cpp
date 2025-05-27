@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGText.h"
+#include "svg/include/SkSVGText.h"
 
 #include <limits>
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkContourMeasure.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkRSXform.h"
-#include "include/core/SkString.h"
-#include "modules/skshaper/include/SkShaper.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGValue.h"
-#include "modules/svg/src/SkSVGTextPriv.h"
+#include "core/SkCanvas.h"
+#include "core/SkContourMeasure.h"
+#include "core/SkFont.h"
+#include "core/SkFontMgr.h"
+#include "core/SkFontStyle.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkRSXform.h"
+#include "core/SkString.h"
+#include "skshaper/include/SkShaper.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGValue.h"
+#include "svg/src/SkSVGTextPriv.h"
 #include "src/core/SkTextBlobPriv.h"
 #include "src/utils/SkUTF.h"
 

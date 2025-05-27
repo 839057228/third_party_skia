@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLConstantFolder.h"
+#include "sksl/SkSLConstantFolder.h"
 
 #include <limits>
 
-#include "include/sksl/SkSLErrorReporter.h"
-#include "src/sksl/SkSLAnalysis.h"
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/ir/SkSLBinaryExpression.h"
-#include "src/sksl/ir/SkSLConstructor.h"
-#include "src/sksl/ir/SkSLConstructorCompound.h"
-#include "src/sksl/ir/SkSLConstructorSplat.h"
-#include "src/sksl/ir/SkSLExpression.h"
-#include "src/sksl/ir/SkSLLiteral.h"
-#include "src/sksl/ir/SkSLPrefixExpression.h"
-#include "src/sksl/ir/SkSLType.h"
-#include "src/sksl/ir/SkSLVariable.h"
-#include "src/sksl/ir/SkSLVariableReference.h"
+#include "sksl/SkSLErrorReporter.h"
+#include "sksl/SkSLAnalysis.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/ir/SkSLBinaryExpression.h"
+#include "sksl/ir/SkSLConstructor.h"
+#include "sksl/ir/SkSLConstructorCompound.h"
+#include "sksl/ir/SkSLConstructorSplat.h"
+#include "sksl/ir/SkSLExpression.h"
+#include "sksl/ir/SkSLLiteral.h"
+#include "sksl/ir/SkSLPrefixExpression.h"
+#include "sksl/ir/SkSLType.h"
+#include "sksl/ir/SkSLVariable.h"
+#include "sksl/ir/SkSLVariableReference.h"
 
 namespace SkSL {
 

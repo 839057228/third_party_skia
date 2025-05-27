@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/d3d/GrD3DCommandList.h"
+#include "gpu/d3d/GrD3DCommandList.h"
 
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/GrScissorState.h"
-#include "src/gpu/d3d/GrD3DAttachment.h"
-#include "src/gpu/d3d/GrD3DBuffer.h"
-#include "src/gpu/d3d/GrD3DCommandSignature.h"
-#include "src/gpu/d3d/GrD3DGpu.h"
-#include "src/gpu/d3d/GrD3DPipeline.h"
-#include "src/gpu/d3d/GrD3DRenderTarget.h"
-#include "src/gpu/d3d/GrD3DTexture.h"
-#include "src/gpu/d3d/GrD3DTextureResource.h"
-#include "src/gpu/d3d/GrD3DUtil.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/GrScissorState.h"
+#include "gpu/d3d/GrD3DAttachment.h"
+#include "gpu/d3d/GrD3DBuffer.h"
+#include "gpu/d3d/GrD3DCommandSignature.h"
+#include "gpu/d3d/GrD3DGpu.h"
+#include "gpu/d3d/GrD3DPipeline.h"
+#include "gpu/d3d/GrD3DRenderTarget.h"
+#include "gpu/d3d/GrD3DTexture.h"
+#include "gpu/d3d/GrD3DTextureResource.h"
+#include "gpu/d3d/GrD3DUtil.h"
 
 GrD3DCommandList::GrD3DCommandList(gr_cp<ID3D12CommandAllocator> allocator,
                                    gr_cp<ID3D12GraphicsCommandList> commandList)

@@ -5,15 +5,15 @@
 * found in the LICENSE file.
 */
 
-#include "modules/particles/include/SkParticleEffect.h"
+#include "particles/include/SkParticleEffect.h"
 
-#include "include/core/SkPaint.h"
-#include "include/private/SkOnce.h"
-#include "include/private/SkTPin.h"
-#include "modules/particles/include/SkParticleBinding.h"
-#include "modules/particles/include/SkParticleDrawable.h"
-#include "modules/particles/include/SkReflected.h"
-#include "modules/skresources/include/SkResources.h"
+#include "core/SkPaint.h"
+#include "private/SkOnce.h"
+#include "private/SkTPin.h"
+#include "particles/include/SkParticleBinding.h"
+#include "particles/include/SkParticleDrawable.h"
+#include "particles/include/SkReflected.h"
+#include "skresources/include/SkResources.h"
 #include "src/core/SkArenaAlloc.h"
 #include "src/core/SkPaintPriv.h"
 #include "src/core/SkVM.h"

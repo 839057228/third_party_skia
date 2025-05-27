@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/DrawableOp.h"
+#include "gpu/ops/DrawableOp.h"
 
-#include "include/core/SkDrawable.h"
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrMemoryPool.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrOpsRenderPass.h"
-#include "src/gpu/GrRecordingContextPriv.h"
+#include "core/SkDrawable.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrMemoryPool.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrOpsRenderPass.h"
+#include "gpu/GrRecordingContextPriv.h"
 
 namespace skgpu::v1 {
 

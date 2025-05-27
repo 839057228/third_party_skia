@@ -8,7 +8,7 @@
 #ifndef JsonWriteBuffer_DEFINED
 #define JsonWriteBuffer_DEFINED
 
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkWriteBuffer.h"
 
 class SkJSONWriter;
 class SkPath;

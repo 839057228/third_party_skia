@@ -8,11 +8,11 @@
 #ifndef GrSkSLFP_DEFINED
 #define GrSkSLFP_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/effects/SkRuntimeEffect.h"
-#include "include/gpu/GrContextOptions.h"
-#include "include/private/SkVx.h"
-#include "src/gpu/GrFragmentProcessor.h"
+#include "core/SkRefCnt.h"
+#include "effects/SkRuntimeEffect.h"
+#include "gpu/GrContextOptions.h"
+#include "private/SkVx.h"
+#include "gpu/GrFragmentProcessor.h"
 
 #include <atomic>
 #include <utility>

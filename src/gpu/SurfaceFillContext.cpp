@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/SurfaceFillContext.h"
+#include "gpu/SurfaceFillContext.h"
 
-#include "src/gpu/effects/GrMatrixEffect.h"
+#include "gpu/effects/GrMatrixEffect.h"
 
 namespace skgpu {
 

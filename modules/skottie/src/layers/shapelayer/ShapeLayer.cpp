@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skottie/src/layers/shapelayer/ShapeLayer.h"
+#include "skottie/src/layers/shapelayer/ShapeLayer.h"
 
-#include "include/core/SkPath.h"
-#include "modules/skottie/src/SkottieJson.h"
-#include "modules/skottie/src/SkottiePriv.h"
-#include "modules/skottie/src/SkottieValue.h"
-#include "modules/sksg/include/SkSGDraw.h"
-#include "modules/sksg/include/SkSGGeometryEffect.h"
-#include "modules/sksg/include/SkSGGroup.h"
-#include "modules/sksg/include/SkSGMerge.h"
-#include "modules/sksg/include/SkSGPaint.h"
-#include "modules/sksg/include/SkSGPath.h"
-#include "modules/sksg/include/SkSGRect.h"
-#include "modules/sksg/include/SkSGRenderEffect.h"
-#include "modules/sksg/include/SkSGTransform.h"
+#include "core/SkPath.h"
+#include "skottie/src/SkottieJson.h"
+#include "skottie/src/SkottiePriv.h"
+#include "skottie/src/SkottieValue.h"
+#include "sksg/include/SkSGDraw.h"
+#include "sksg/include/SkSGGeometryEffect.h"
+#include "sksg/include/SkSGGroup.h"
+#include "sksg/include/SkSGMerge.h"
+#include "sksg/include/SkSGPaint.h"
+#include "sksg/include/SkSGPath.h"
+#include "sksg/include/SkSGRect.h"
+#include "sksg/include/SkSGRenderEffect.h"
+#include "sksg/include/SkSGTransform.h"
 #include "src/utils/SkJSON.h"
 
 #include <algorithm>

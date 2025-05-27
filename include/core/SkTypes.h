@@ -191,7 +191,7 @@
 #if defined (SK_USER_CONFIG_HEADER)
     #include SK_USER_CONFIG_HEADER
 #else
-    #include "include/config/SkUserConfig.h"
+    #include "config//SkUserConfig.h"
 #endif
 #include <stddef.h>
 #include <stdint.h>

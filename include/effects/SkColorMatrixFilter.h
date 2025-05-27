@@ -8,8 +8,8 @@
 #ifndef SkColorMatrixFilter_DEFINED
 #define SkColorMatrixFilter_DEFINED
 
-#include "include/core/SkColorFilter.h"
-#include "include/effects/SkColorMatrix.h"
+#include "core/SkColorFilter.h"
+#include "effects/SkColorMatrix.h"
 
 class SK_API SkColorMatrixFilter : public SkColorFilter {
 public:

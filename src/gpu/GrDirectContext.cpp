@@ -6,32 +6,32 @@
  */
 
 
-#include "include/gpu/GrDirectContext.h"
+#include "gpu/GrDirectContext.h"
 
-#include "include/core/SkTraceMemoryDump.h"
-#include "include/gpu/GrBackendSemaphore.h"
-#include "include/gpu/GrContextThreadSafeProxy.h"
-#include "src/core/SkAutoMalloc.h"
-#include "src/core/SkTaskGroup.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrClientMappedBufferManager.h"
-#include "src/gpu/GrContextThreadSafeProxyPriv.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrDrawingManager.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrSemaphore.h"
-#include "src/gpu/GrShaderUtils.h"
-#include "src/gpu/GrThreadSafePipelineBuilder.h"
-#include "src/gpu/SurfaceContext.h"
-#include "src/gpu/effects/GrSkSLFP.h"
-#include "src/gpu/mock/GrMockGpu.h"
-#include "src/gpu/text/GrAtlasManager.h"
-#include "src/gpu/text/GrStrikeCache.h"
-#include "src/image/SkImage_GpuBase.h"
+#include "core/SkTraceMemoryDump.h"
+#include "gpu/GrBackendSemaphore.h"
+#include "gpu/GrContextThreadSafeProxy.h"
+#include "core/SkAutoMalloc.h"
+#include "core/SkTaskGroup.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrClientMappedBufferManager.h"
+#include "gpu/GrContextThreadSafeProxyPriv.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrDrawingManager.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrSemaphore.h"
+#include "gpu/GrShaderUtils.h"
+#include "gpu/GrThreadSafePipelineBuilder.h"
+#include "gpu/SurfaceContext.h"
+#include "gpu/effects/GrSkSLFP.h"
+#include "gpu/mock/GrMockGpu.h"
+#include "gpu/text/GrAtlasManager.h"
+#include "gpu/text/GrStrikeCache.h"
+#include "image/SkImage_GpuBase.h"
 #if SK_GPU_V1
-#include "src/gpu/ops/SmallPathAtlasMgr.h"
+#include "gpu/ops/SmallPathAtlasMgr.h"
 #else
 // A vestigial definition for v2 that will never be instantiated
 namespace skgpu::v1 {
@@ -43,25 +43,25 @@ public:
 }
 #endif
 #ifdef SK_GL
-#include "src/gpu/gl/GrGLGpu.h"
+#include "gpu/gl/GrGLGpu.h"
 #endif
 #ifdef SK_METAL
-#include "include/gpu/mtl/GrMtlBackendContext.h"
-#include "src/gpu/mtl/GrMtlTrampoline.h"
+#include "gpu/mtl/GrMtlBackendContext.h"
+#include "gpu/mtl/GrMtlTrampoline.h"
 #endif
 #ifdef SK_VULKAN
-#include "src/gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkGpu.h"
 #endif
 #ifdef SK_DIRECT3D
-#include "src/gpu/d3d/GrD3DGpu.h"
+#include "gpu/d3d/GrD3DGpu.h"
 #endif
 #ifdef SK_DAWN
-#include "src/gpu/dawn/GrDawnGpu.h"
+#include "gpu/dawn/GrDawnGpu.h"
 #endif
 #include <memory>
 
 #if GR_TEST_UTILS
-#   include "include/utils/SkRandom.h"
+#   include "utils/SkRandom.h"
 #   if defined(SK_ENABLE_SCOPED_LSAN_SUPPRESSIONS)
 #       include <sanitizer/lsan_interface.h>
 #   endif
@@ -1196,8 +1196,8 @@ bool GrDirectContext::precompileShader(const SkData& key, const SkData& data) {
 }
 
 #ifdef SK_ENABLE_DUMP_GPU
-#include "include/core/SkString.h"
-#include "src/utils/SkJSONWriter.h"
+#include "core/SkString.h"
+#include "utils/SkJSONWriter.h"
 SkString GrDirectContext::dump() const {
     SkDynamicMemoryWStream stream;
     SkJSONWriter writer(&stream, SkJSONWriter::Mode::kPretty);

@@ -8,10 +8,10 @@
 #ifndef GrColorSpaceXform_DEFINED
 #define GrColorSpaceXform_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/gpu/GrFragmentProcessor.h"
+#include "core/SkRefCnt.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "gpu/GrFragmentProcessor.h"
 
 class GrColorInfo;
 class SkColorSpace;

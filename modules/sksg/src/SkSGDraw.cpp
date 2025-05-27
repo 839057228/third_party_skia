@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGDraw.h"
+#include "sksg/include/SkSGDraw.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
-#include "modules/sksg/include/SkSGGeometryNode.h"
-#include "modules/sksg/include/SkSGInvalidationController.h"
-#include "modules/sksg/include/SkSGPaint.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
+#include "sksg/include/SkSGGeometryNode.h"
+#include "sksg/include/SkSGInvalidationController.h"
+#include "sksg/include/SkSGPaint.h"
 #include "src/core/SkTLazy.h"
 
 namespace sksg {
