@@ -7,10 +7,10 @@
 
 #include <jni.h>
 
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkPoint3.h"
-#include "include/effects/SkImageFilters.h"
-#include "modules/androidkit/src/Utils.h"
+#include "core/SkImageFilter.h"
+#include "core/SkPoint3.h"
+#include "effects/SkImageFilters.h"
+#include "androidkit/src/Utils.h"
 
 namespace {
 

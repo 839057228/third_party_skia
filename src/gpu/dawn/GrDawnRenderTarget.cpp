@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/dawn/GrDawnRenderTarget.h"
+#include "gpu/dawn/GrDawnRenderTarget.h"
 
-#include "include/gpu/GrBackendSurface.h"
-#include "src/gpu/dawn/GrDawnGpu.h"
-#include "src/gpu/dawn/GrDawnUtil.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/dawn/GrDawnGpu.h"
+#include "gpu/dawn/GrDawnUtil.h"
 
 GrDawnRenderTarget::GrDawnRenderTarget(GrDawnGpu* gpu,
                                        SkISize dimensions,

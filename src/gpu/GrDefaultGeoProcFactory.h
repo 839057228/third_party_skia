@@ -8,7 +8,7 @@
 #ifndef GrDefaultGeoProcFactory_DEFINED
 #define GrDefaultGeoProcFactory_DEFINED
 
-#include "src/gpu/GrGeometryProcessor.h"
+#include "gpu/GrGeometryProcessor.h"
 
 /*
  * A factory for creating default Geometry Processors which simply multiply position by the uniform

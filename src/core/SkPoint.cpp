@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkPointPriv.h"
+#include "core/SkMathPriv.h"
+#include "core/SkPointPriv.h"
 
 ///////////////////////////////////////////////////////////////////////////////
 void SkPoint::dump(std::string& desc, int depth) const {

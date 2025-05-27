@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkWebpCodec.h"
+#include "codec/SkWebpCodec.h"
 
-#include "include/codec/SkCodecAnimation.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkParseEncodedOrigin.h"
-#include "src/codec/SkSampler.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkStreamPriv.h"
+#include "codec/SkCodecAnimation.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkParseEncodedOrigin.h"
+#include "codec/SkSampler.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkStreamPriv.h"
 
 // A WebP decoder on top of (subset of) libwebp
 // For more information on WebP image format, and libwebp library, see:

@@ -5,7 +5,7 @@
 * found in the LICENSE file.
 */
 
-#include "modules/particles/include/SkReflected.h"
+#include "particles/include/SkReflected.h"
 
 SkSTArray<16, const SkReflected::Type*, true> SkReflected::gTypes;
 

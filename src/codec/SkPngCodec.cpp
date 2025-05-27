@@ -5,27 +5,27 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkMath.h"
-#include "include/core/SkPoint3.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkMacros.h"
-#include "include/private/SkTemplates.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkColorTable.h"
-#include "src/codec/SkPngCodec.h"
-#include "src/codec/SkPngPriv.h"
-#include "src/codec/SkSwizzler.h"
-#include "src/core/SkOpts.h"
+#include "core/SkBitmap.h"
+#include "core/SkColorSpace.h"
+#include "core/SkMath.h"
+#include "core/SkPoint3.h"
+#include "core/SkSize.h"
+#include "core/SkStream.h"
+#include "private/SkColorData.h"
+#include "private/SkMacros.h"
+#include "private/SkTemplates.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkColorTable.h"
+#include "codec/SkPngCodec.h"
+#include "codec/SkPngPriv.h"
+#include "codec/SkSwizzler.h"
+#include "core/SkOpts.h"
 
 #include "png.h"
 #include <algorithm>
 
 #ifdef SK_BUILD_FOR_ANDROID_FRAMEWORK
-    #include "include/android/SkAndroidFrameworkUtils.h"
+    #include "android/SkAndroidFrameworkUtils.h"
 #endif
 
 // This warning triggers false postives way too often in here.

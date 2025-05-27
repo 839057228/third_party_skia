@@ -28,8 +28,8 @@ If this is a degree-elevated cubic, then both equations will give the same answe
 P1 = -1/4 Q0 + 3/4 Q1 + 3/4 Q2 - 1/4 Q3
 */
 
-#include "src/pathops/SkPathOpsCubic.h"
-#include "src/pathops/SkPathOpsQuad.h"
+#include "pathops/SkPathOpsCubic.h"
+#include "pathops/SkPathOpsQuad.h"
 
 // used for testing only
 SkDQuad SkDCubic::toQuad() const {

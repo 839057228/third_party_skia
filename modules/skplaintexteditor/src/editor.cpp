@@ -1,14 +1,14 @@
 // Copyright 2019 Google LLC.
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "modules/skplaintexteditor/include/editor.h"
+#include "skplaintexteditor/include/editor.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkExecutor.h"
-#include "include/core/SkPath.h"
+#include "core/SkCanvas.h"
+#include "core/SkExecutor.h"
+#include "core/SkPath.h"
 #include "src/utils/SkUTF.h"
 
-#include "modules/skplaintexteditor/src/shape.h"
+#include "skplaintexteditor/src/shape.h"
 
 #include <algorithm>
 

@@ -8,10 +8,10 @@
 #ifndef SKSL_DSL_TYPE
 #define SKSL_DSL_TYPE
 
-#include "include/core/SkSpan.h"
-#include "include/private/SkSLString.h"
-#include "include/sksl/DSLExpression.h"
-#include "include/sksl/DSLModifiers.h"
+#include "core/SkSpan.h"
+#include "private/SkSLString.h"
+#include "sksl//DSLExpression.h"
+#include "sksl//DSLModifiers.h"
 
 #include <cstdint>
 

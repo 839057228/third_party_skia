@@ -3,13 +3,13 @@
 #ifndef editor_DEFINED
 #define editor_DEFINED
 
-#include "modules/skplaintexteditor/include/stringslice.h"
-#include "modules/skplaintexteditor/include/stringview.h"
+#include "skplaintexteditor/include/stringslice.h"
+#include "skplaintexteditor/include/stringview.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTextBlob.h"
+#include "core/SkColor.h"
+#include "core/SkFont.h"
+#include "core/SkString.h"
+#include "core/SkTextBlob.h"
 
 #include <climits>
 #include <cstdint>

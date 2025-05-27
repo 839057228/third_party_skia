@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/images/SkImageEncoderPriv.h"
+#include "images/SkImageEncoderPriv.h"
 
 #ifdef SK_ENCODE_WEBP
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkUnPreMultiply.h"
-#include "include/encode/SkWebpEncoder.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkImageInfoPriv.h"
-#include "include/private/SkTemplates.h"
-#include "src/images/SkImageEncoderFns.h"
-#include "src/utils/SkUTF.h"
+#include "core/SkBitmap.h"
+#include "core/SkStream.h"
+#include "core/SkUnPreMultiply.h"
+#include "encode/SkWebpEncoder.h"
+#include "private/SkColorData.h"
+#include "private/SkImageInfoPriv.h"
+#include "private/SkTemplates.h"
+#include "images/SkImageEncoderFns.h"
+#include "utils/SkUTF.h"
 
 // A WebP encoder only, on top of (subset of) libwebp
 // For more information on WebP image format, and libwebp library, see:

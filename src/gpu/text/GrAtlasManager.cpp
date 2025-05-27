@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
-#include "src/gpu/text/GrAtlasManager.h"
+#include "gpu/vk/GrVkGraphicCoreTraceInterface.h"
+#include "gpu/text/GrAtlasManager.h"
 
-#include "src/codec/SkMasks.h"
-#include "src/core/SkAutoMalloc.h"
-#include "src/gpu/GrGlyph.h"
-#include "src/gpu/GrImageInfo.h"
-#include "src/gpu/text/GrStrikeCache.h"
+#include "codec/SkMasks.h"
+#include "core/SkAutoMalloc.h"
+#include "gpu/GrGlyph.h"
+#include "gpu/GrImageInfo.h"
+#include "gpu/text/GrStrikeCache.h"
 
 GrAtlasManager::GrAtlasManager(GrProxyProvider* proxyProvider,
                                size_t maxTextureBytes,
@@ -209,15 +209,15 @@ void GrAtlasManager::addGlyphToBulkAndSetUseToken(GrDrawOpAtlas::BulkUseTokenUpd
 }
 
 #ifdef SK_DEBUG
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrSurfaceProxy.h"
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/SurfaceContext.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrSurfaceProxy.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/SurfaceContext.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkImageEncoder.h"
-#include "include/core/SkStream.h"
+#include "core/SkBitmap.h"
+#include "core/SkImageEncoder.h"
+#include "core/SkStream.h"
 #include <stdio.h>
 
 /**

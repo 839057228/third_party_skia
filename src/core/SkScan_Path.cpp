@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "include/core/SkRegion.h"
-#include "include/private/SkMacros.h"
-#include "include/private/SkSafe32.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkBlitter.h"
-#include "src/core/SkEdge.h"
-#include "src/core/SkEdgeBuilder.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkQuadClipper.h"
-#include "src/core/SkRasterClip.h"
-#include "src/core/SkRectPriv.h"
-#include "src/core/SkScanPriv.h"
-#include "src/core/SkTSort.h"
+#include "core/SkPath.h"
+#include "core/SkRegion.h"
+#include "private/SkMacros.h"
+#include "private/SkSafe32.h"
+#include "private/SkTemplates.h"
+#include "core/SkBlitter.h"
+#include "core/SkEdge.h"
+#include "core/SkEdgeBuilder.h"
+#include "core/SkGeometry.h"
+#include "core/SkQuadClipper.h"
+#include "core/SkRasterClip.h"
+#include "core/SkRectPriv.h"
+#include "core/SkScanPriv.h"
+#include "core/SkTSort.h"
 
 #include <utility>
 

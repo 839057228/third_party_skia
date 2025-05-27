@@ -8,14 +8,14 @@
 #ifndef GrResourceAllocator_DEFINED
 #define GrResourceAllocator_DEFINED
 
-#include "include/private/SkTHash.h"
+#include "private/SkTHash.h"
 
-#include "src/gpu/GrHashMapWithCache.h"
-#include "src/gpu/GrSurface.h"
-#include "src/gpu/GrSurfaceProxy.h"
+#include "gpu/GrHashMapWithCache.h"
+#include "gpu/GrSurface.h"
+#include "gpu/GrSurfaceProxy.h"
 
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkTMultiMap.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkTMultiMap.h"
 
 class GrDirectContext;
 

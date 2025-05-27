@@ -4,38 +4,38 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/utils/win/SkDWriteNTDDI_VERSION.h"
+#include "utils/win/SkDWriteNTDDI_VERSION.h"
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_WIN)
 
 #undef GetGlyphIndices
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkPath.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkEndian.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkMaskGamma.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkRasterClip.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkSharedMutex.h"
-#include "src/ports/SkScalerContext_win_dw.h"
-#include "src/ports/SkTypeface_win_dw.h"
-#include "src/sfnt/SkOTTable_EBLC.h"
-#include "src/sfnt/SkOTTable_EBSC.h"
-#include "src/sfnt/SkOTTable_gasp.h"
-#include "src/sfnt/SkOTTable_maxp.h"
-#include "src/utils/SkMatrix22.h"
-#include "src/utils/win/SkDWrite.h"
-#include "src/utils/win/SkDWriteGeometrySink.h"
-#include "src/utils/win/SkHRESULT.h"
-#include "src/utils/win/SkTScopedComPtr.h"
+#include "codec/SkCodec.h"
+#include "core/SkBitmap.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkPath.h"
+#include "private/SkMutex.h"
+#include "private/SkTo.h"
+#include "core/SkDraw.h"
+#include "core/SkEndian.h"
+#include "core/SkGlyph.h"
+#include "core/SkMaskGamma.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkRasterClip.h"
+#include "core/SkScalerContext.h"
+#include "core/SkSharedMutex.h"
+#include "ports/SkScalerContext_win_dw.h"
+#include "ports/SkTypeface_win_dw.h"
+#include "sfnt/SkOTTable_EBLC.h"
+#include "sfnt/SkOTTable_EBSC.h"
+#include "sfnt/SkOTTable_gasp.h"
+#include "sfnt/SkOTTable_maxp.h"
+#include "utils/SkMatrix22.h"
+#include "utils/win/SkDWrite.h"
+#include "utils/win/SkDWriteGeometrySink.h"
+#include "utils/win/SkHRESULT.h"
+#include "utils/win/SkTScopedComPtr.h"
 
 #include <dwrite.h>
 #include <dwrite_1.h>
@@ -861,7 +861,7 @@ void SkScalerContext_DW::generateFontMetrics(SkFontMetrics* metrics) {
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "include/private/SkColorData.h"
+#include "private/SkColorData.h"
 
 void SkScalerContext_DW::BilevelToBW(const uint8_t* SK_RESTRICT src, const SkGlyph& glyph) {
     const int width = glyph.width();

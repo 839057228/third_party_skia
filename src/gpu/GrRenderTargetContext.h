@@ -8,11 +8,11 @@
 #ifndef GrRenderTargetContext_DEFINED
 #define GrRenderTargetContext_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_BUILD_FOR_ANDROID_FRAMEWORK
 
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
 
 // Android Framework is relying on this header existing and the old name
 // of skgpu::v1::SurfaceDrawContext.

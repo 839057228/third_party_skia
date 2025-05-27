@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColor.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkString.h"
+#include "core/SkColor.h"
+#include "core/SkFontStyle.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkString.h"
 
-#include "modules/skparagraph/include/DartTypes.h"
-#include "modules/skparagraph/include/Paragraph.h"
-#include "modules/skparagraph/include/TextStyle.h"
-#include "modules/skparagraph/include/TypefaceFontProvider.h"
-#include "modules/skparagraph/src/ParagraphBuilderImpl.h"
-#include "modules/skparagraph/src/ParagraphImpl.h"
+#include "skparagraph/include/DartTypes.h"
+#include "skparagraph/include/Paragraph.h"
+#include "skparagraph/include/TextStyle.h"
+#include "skparagraph/include/TypefaceFontProvider.h"
+#include "skparagraph/src/ParagraphBuilderImpl.h"
+#include "skparagraph/src/ParagraphImpl.h"
 
 #include <string>
 #include <vector>
 
 #include <emscripten.h>
 #include <emscripten/bind.h>
-#include "modules/canvaskit/WasmCommon.h"
+#include "canvaskit/WasmCommon.h"
 
 using namespace emscripten;
 

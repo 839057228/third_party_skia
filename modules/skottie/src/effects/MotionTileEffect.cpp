@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skottie/src/effects/Effects.h"
+#include "skottie/src/effects/Effects.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkShader.h"
-#include "include/effects/SkGradientShader.h"
-#include "include/private/SkTPin.h"
-#include "modules/skottie/src/Adapter.h"
-#include "modules/skottie/src/SkottieValue.h"
-#include "modules/sksg/include/SkSGRenderNode.h"
+#include "core/SkCanvas.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkShader.h"
+#include "effects/SkGradientShader.h"
+#include "private/SkTPin.h"
+#include "skottie/src/Adapter.h"
+#include "skottie/src/SkottieValue.h"
+#include "sksg/include/SkSGRenderNode.h"
 #include "src/utils/SkJSON.h"
 
 #include <cmath>

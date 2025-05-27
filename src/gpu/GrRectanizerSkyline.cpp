@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkIPoint16.h"
-#include "src/gpu/GrRectanizerSkyline.h"
+#include "core/SkIPoint16.h"
+#include "gpu/GrRectanizerSkyline.h"
 
 #include <algorithm>
 

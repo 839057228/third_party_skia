@@ -11,16 +11,16 @@
 #include <set>
 #include <unordered_set>
 #include <vector>
-#include "include/core/SkSize.h"
-#include "src/sksl/SkSLAnalysis.h"
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/SkSLInliner.h"
-#include "src/sksl/SkSLParsedModule.h"
-#include "src/sksl/ir/SkSLProgram.h"
-#include "src/sksl/ir/SkSLSymbolTable.h"
+#include "core/SkSize.h"
+#include "sksl/SkSLAnalysis.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/SkSLInliner.h"
+#include "sksl/SkSLParsedModule.h"
+#include "sksl/ir/SkSLProgram.h"
+#include "sksl/ir/SkSLSymbolTable.h"
 
 #if !defined(SKSL_STANDALONE) && SK_SUPPORT_GPU
-#include "src/gpu/GrShaderVar.h"
+#include "gpu/GrShaderVar.h"
 #endif
 
 #define SK_FRAGCOLOR_BUILTIN           10001

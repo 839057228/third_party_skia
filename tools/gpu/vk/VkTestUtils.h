@@ -8,12 +8,12 @@
 #ifndef VkTestUtils_DEFINED
 #define VkTestUtils_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_VULKAN
 
-#include "include/gpu/vk/GrVkBackendContext.h"
-#include "include/gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkBackendContext.h"
+#include "gpu/vk/GrVkTypes.h"
 #include "tools/gpu/vk/GrVulkanDefines.h"
 #include <functional>
 

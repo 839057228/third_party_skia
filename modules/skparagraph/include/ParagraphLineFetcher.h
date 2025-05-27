@@ -15,8 +15,8 @@
 
 #ifndef ParagraphLineFetcher_DEFINED
 #define ParagraphLineFetcher_DEFINED
-#include "include/core/SkScalar.h"
-#include "modules/skparagraph/include/Paragraph.h"
+#include "core/SkScalar.h"
+#include "skparagraph/include/Paragraph.h"
 namespace skia {
 namespace textlayout {
 class ParagraphLineFetcher {

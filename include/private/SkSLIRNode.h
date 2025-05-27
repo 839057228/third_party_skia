@@ -8,15 +8,15 @@
 #ifndef SKSL_IRNODE
 #define SKSL_IRNODE
 
-#include "include/private/SkSLString.h"
-#include "include/private/SkTArray.h"
+#include "private/SkSLString.h"
+#include "private/SkTArray.h"
 #ifdef SKSL_EXT
-#include "src/sksl/SkSLLexerExt.h"
+#include "sksl/SkSLLexerExt.h"
 #else
-#include "src/sksl/SkSLLexer.h"
+#include "sksl/SkSLLexer.h"
 #endif
-#include "src/sksl/SkSLModifiersPool.h"
-#include "src/sksl/SkSLPool.h"
+#include "sksl/SkSLModifiersPool.h"
+#include "sksl/SkSLPool.h"
 
 #include <algorithm>
 #include <atomic>

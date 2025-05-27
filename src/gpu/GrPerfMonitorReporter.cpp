@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-#include "src/gpu/GrPerfMonitorReporter.h"
+#include "gpu/GrPerfMonitorReporter.h"
 #ifdef NOT_BUILD_FOR_OHOS_SDK
 #include <parameters.h>
 #endif
-#include "src/core/SkTraceEvent.h"
+#include "core/SkTraceEvent.h"
 
 #ifdef SKIA_OHOS
 const int32_t COUNTER_SIZE = 4;

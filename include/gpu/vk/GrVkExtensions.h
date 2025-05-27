@@ -8,9 +8,9 @@
 #ifndef GrVkExtensions_DEFINED
 #define GrVkExtensions_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/gpu/vk/GrVkTypes.h"
-#include "include/private/SkTArray.h"
+#include "core/SkString.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "private/SkTArray.h"
 
 /**
  * Helper class that eats in an array of extensions strings for instance and device and allows for

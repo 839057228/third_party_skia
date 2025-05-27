@@ -10,7 +10,7 @@
 
 #include <memory>
 
-#include "src/sksl/ir/SkSLType.h"
+#include "sksl/ir/SkSLType.h"
 
 namespace SkSL {
 

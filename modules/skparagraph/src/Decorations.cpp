@@ -1,7 +1,7 @@
 // Copyright 2020 Google LLC.
 #include <map>
-#include "include/core/SkPathBuilder.h"
-#include "modules/skparagraph/src/Decorations.h"
+#include "core/SkPathBuilder.h"
+#include "skparagraph/src/Decorations.h"
 
 namespace skia {
 namespace textlayout {

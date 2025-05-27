@@ -8,10 +8,10 @@
 #ifndef SkStream_DEFINED
 #define SkStream_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/private/SkTo.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "private/SkTo.h"
 
 #include <memory.h>
 

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/geometry/GrStyledShape.h"
+#include "gpu/geometry/GrStyledShape.h"
 
-#include "include/private/SkIDChangeListener.h"
+#include "private/SkIDChangeListener.h"
 
 #include <utility>
 

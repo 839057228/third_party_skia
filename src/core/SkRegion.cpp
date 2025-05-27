@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRegion.h"
+#include "core/SkRegion.h"
 
-#include "include/private/SkMacros.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkRegionPriv.h"
-#include "src/core/SkSafeMath.h"
+#include "private/SkMacros.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
+#include "core/SkRegionPriv.h"
+#include "core/SkSafeMath.h"
 
 #include <utility>
 
@@ -1140,7 +1140,7 @@ bool SkRegion::op(const SkRegion& rgna, const SkRegion& rgnb, Op op) {
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "src/core/SkBuffer.h"
+#include "core/SkBuffer.h"
 
 size_t SkRegion::writeToMemory(void* storage) const {
     if (nullptr == storage) {

@@ -8,7 +8,7 @@
 #ifndef SkHighContrastFilter_DEFINED
 #define SkHighContrastFilter_DEFINED
 
-#include "include/core/SkColorFilter.h"
+#include "core/SkColorFilter.h"
 
 /**
  *  Configuration struct for SkHighContrastFilter.

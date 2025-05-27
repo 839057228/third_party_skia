@@ -8,7 +8,7 @@
 #ifndef SkSGTransformPriv_DEFINED
 #define SkSGTransformPriv_DEFINED
 
-#include "modules/sksg/include/SkSGTransform.h"
+#include "sksg/include/SkSGTransform.h"
 
 namespace sksg {
 

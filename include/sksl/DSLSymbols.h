@@ -8,9 +8,9 @@
 #ifndef SKSL_DSL_SYMBOLS
 #define SKSL_DSL_SYMBOLS
 
-#include "include/core/SkStringView.h"
-#include "include/private/SkSLString.h"
-#include "include/sksl/DSLExpression.h"
+#include "core/SkStringView.h"
+#include "private/SkSLString.h"
+#include "sksl//DSLExpression.h"
 
 #include <memory>
 

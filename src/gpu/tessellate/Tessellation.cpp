@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/tessellate/Tessellation.h"
+#include "gpu/tessellate/Tessellation.h"
 
-#include "include/core/SkPath.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPathPriv.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/tessellate/CullTest.h"
-#include "src/gpu/tessellate/MiddleOutPolygonTriangulator.h"
-#include "src/gpu/tessellate/WangsFormula.h"
+#include "core/SkPath.h"
+#include "core/SkGeometry.h"
+#include "core/SkPathPriv.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/tessellate/CullTest.h"
+#include "gpu/tessellate/MiddleOutPolygonTriangulator.h"
+#include "gpu/tessellate/WangsFormula.h"
 
 namespace skgpu {
 

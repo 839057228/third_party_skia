@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrOnFlushResourceProvider.h"
+#include "gpu/GrOnFlushResourceProvider.h"
 
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrDrawingManager.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrSurfaceProxy.h"
-#include "src/gpu/GrSurfaceProxyPriv.h"
-#include "src/gpu/GrTextureResolveRenderTask.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrDrawingManager.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrSurfaceProxy.h"
+#include "gpu/GrSurfaceProxyPriv.h"
+#include "gpu/GrTextureResolveRenderTask.h"
 
 bool GrOnFlushResourceProvider::instatiateProxy(GrSurfaceProxy* proxy) {
     SkASSERT(proxy->canSkipResourceAllocator());

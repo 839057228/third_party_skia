@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
-#include "include/ports/SkFontConfigInterface.h"
-#include "include/ports/SkFontMgr_FontConfigInterface.h"
-#include "include/private/SkMutex.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/core/SkResourceCache.h"
-#include "src/core/SkTypefaceCache.h"
-#include "src/ports/SkFontConfigTypeface.h"
+#include "core/SkFontMgr.h"
+#include "core/SkFontStyle.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
+#include "ports/SkFontConfigInterface.h"
+#include "ports/SkFontMgr_FontConfigInterface.h"
+#include "private/SkMutex.h"
+#include "core/SkFontDescriptor.h"
+#include "core/SkResourceCache.h"
+#include "core/SkTypefaceCache.h"
+#include "ports/SkFontConfigTypeface.h"
 #include <new>
 
 std::unique_ptr<SkStreamAsset> SkTypeface_FCI::onOpenStream(int* ttcIndex) const {

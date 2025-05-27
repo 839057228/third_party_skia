@@ -8,7 +8,7 @@
 #ifndef GrTransferFromRenderTask_DEFINED
 #define GrTransferFromRenderTask_DEFINED
 
-#include "src/gpu/GrRenderTask.h"
+#include "gpu/GrRenderTask.h"
 
 class GrTransferFromRenderTask final : public GrRenderTask {
 public:

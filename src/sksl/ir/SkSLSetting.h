@@ -8,8 +8,8 @@
 #ifndef SKSL_SETTING
 #define SKSL_SETTING
 
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/ir/SkSLExpression.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/ir/SkSLExpression.h"
 
 namespace SkSL {
 

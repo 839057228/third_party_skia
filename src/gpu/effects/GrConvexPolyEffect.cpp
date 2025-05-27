@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkPathPriv.h"
-#include "src/gpu/effects/GrConvexPolyEffect.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
-#include "src/sksl/dsl/priv/DSLFPs.h"
+#include "core/SkPathPriv.h"
+#include "gpu/effects/GrConvexPolyEffect.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
+#include "sksl/dsl/priv/DSLFPs.h"
 
 //////////////////////////////////////////////////////////////////////////////
 

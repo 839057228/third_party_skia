@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/images/SkImageEncoderPriv.h"
+#include "images/SkImageEncoderPriv.h"
 
 #ifdef SK_ENCODE_PNG
 
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/encode/SkPngEncoder.h"
-#include "include/private/SkImageInfoPriv.h"
-#include "src/codec/SkColorTable.h"
-#include "src/codec/SkPngPriv.h"
-#include "src/core/SkMSAN.h"
-#include "src/images/SkImageEncoderFns.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "encode/SkPngEncoder.h"
+#include "private/SkImageInfoPriv.h"
+#include "codec/SkColorTable.h"
+#include "codec/SkPngPriv.h"
+#include "core/SkMSAN.h"
+#include "images/SkImageEncoderFns.h"
 #include <vector>
 
 #include "png.h"

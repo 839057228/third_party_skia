@@ -8,15 +8,15 @@
 #ifndef SkStrikeSpec_DEFINED
 #define SkStrikeSpec_DEFINED
 
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkPathEffect.h"
-#include "src/core/SkDescriptor.h"
-#include "src/core/SkStrikeForGPU.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkPathEffect.h"
+#include "core/SkDescriptor.h"
+#include "core/SkStrikeForGPU.h"
 
 #include <tuple>
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/text/GrSDFTControl.h"
+#include "gpu/text/GrSDFTControl.h"
 class GrStrikeCache;
 class GrTextStrike;
 #endif

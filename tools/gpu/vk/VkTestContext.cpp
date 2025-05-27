@@ -9,8 +9,8 @@
 
 #ifdef SK_VULKAN
 
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/vk/GrVkExtensions.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/vk/GrVkExtensions.h"
 #include "tools/gpu/vk/VkTestUtils.h"
 
 namespace {

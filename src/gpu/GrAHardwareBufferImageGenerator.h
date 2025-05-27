@@ -7,9 +7,9 @@
 #ifndef GrAHardwareBufferImageGenerator_DEFINED
 #define GrAHardwareBufferImageGenerator_DEFINED
 
-#include "include/core/SkImageGenerator.h"
+#include "core/SkImageGenerator.h"
 
-#include "include/private/GrTypesPriv.h"
+#include "private/GrTypesPriv.h"
 
 class GrGpuResource;
 class GrSurfaceProxyView;

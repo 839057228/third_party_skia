@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkMatrix.h"
-#include "include/pathops/SkPathOps.h"
-#include "include/private/SkTPin.h"
-#include "modules/svg/include/SkSVGNode.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "core/SkCanvas.h"
+#include "core/SkMatrix.h"
+#include "pathops/SkPathOps.h"
+#include "private/SkTPin.h"
+#include "svg/include/SkSVGNode.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGValue.h"
 #include "src/core/SkTLazy.h"
 
 SkSVGNode::SkSVGNode(SkSVGTag t) : fTag(t) {

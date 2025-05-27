@@ -8,8 +8,8 @@
 #ifndef FillRectOp_DEFINED
 #define FillRectOp_DEFINED
 
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelper.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelper.h"
 
 struct DrawQuad;
 class GrClip;

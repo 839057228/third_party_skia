@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/AtlasInstancedHelper.h"
+#include "gpu/ops/AtlasInstancedHelper.h"
 
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLVarying.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
 
 namespace skgpu::v1 {
 

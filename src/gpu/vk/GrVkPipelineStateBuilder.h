@@ -8,13 +8,13 @@
 #ifndef GrVkPipelineStateBuilder_DEFINED
 #define GrVkPipelineStateBuilder_DEFINED
 
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/vk/GrVkPipelineState.h"
-#include "src/gpu/vk/GrVkUniformHandler.h"
-#include "src/gpu/vk/GrVkVaryingHandler.h"
-#include "src/sksl/SkSLCompiler.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/vk/GrVkPipelineState.h"
+#include "gpu/vk/GrVkUniformHandler.h"
+#include "gpu/vk/GrVkVaryingHandler.h"
+#include "sksl/SkSLCompiler.h"
 
 class GrProgramDesc;
 class GrVkGpu;

@@ -8,17 +8,17 @@
 #ifndef GrVkGpu_DEFINED
 #define GrVkGpu_DEFINED
 
-#include "include/gpu/vk/GrVkBackendContext.h"
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrStagingBufferManager.h"
-#include "src/gpu/vk/GrVkCaps.h"
-#include "src/gpu/vk/GrVkMSAALoadManager.h"
-#include "src/gpu/vk/GrVkMemory.h"
-#include "src/gpu/vk/GrVkMemoryReclaimer.h"
-#include "src/gpu/vk/GrVkResourceProvider.h"
-#include "src/gpu/vk/GrVkSemaphore.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/vk/GrVkBackendContext.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrStagingBufferManager.h"
+#include "gpu/vk/GrVkCaps.h"
+#include "gpu/vk/GrVkMSAALoadManager.h"
+#include "gpu/vk/GrVkMemory.h"
+#include "gpu/vk/GrVkMemoryReclaimer.h"
+#include "gpu/vk/GrVkResourceProvider.h"
+#include "gpu/vk/GrVkSemaphore.h"
+#include "gpu/vk/GrVkUtil.h"
 
 class GrDirectContext;
 class GrPipeline;

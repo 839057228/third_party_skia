@@ -5,12 +5,12 @@
 * found in the LICENSE file.
 */
 
-#include "include/core/SkString.h"
-#include "include/effects/SkHighContrastFilter.h"
-#include "include/effects/SkRuntimeEffect.h"
-#include "include/private/SkTPin.h"
-#include "src/core/SkColorFilterPriv.h"
-#include "src/core/SkRuntimeEffectPriv.h"
+#include "core/SkString.h"
+#include "effects/SkHighContrastFilter.h"
+#include "effects/SkRuntimeEffect.h"
+#include "private/SkTPin.h"
+#include "core/SkColorFilterPriv.h"
+#include "core/SkRuntimeEffectPriv.h"
 
 sk_sp<SkColorFilter> SkHighContrastFilter::Make(const SkHighContrastConfig& config) {
 #ifdef SK_ENABLE_SKSL

@@ -8,13 +8,13 @@
 #ifndef VkTestHelper_DEFINED
 #define VkTestHelper_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_VULKAN
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/vk/GrVkBackendContext.h"
-#include "include/gpu/vk/GrVkExtensions.h"
+#include "core/SkRefCnt.h"
+#include "gpu/vk/GrVkBackendContext.h"
+#include "gpu/vk/GrVkExtensions.h"
 
 class GrDirectContext;
 class SkSurface;

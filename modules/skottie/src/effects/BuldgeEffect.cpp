@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skottie/src/effects/Effects.h"
+#include "skottie/src/effects/Effects.h"
 
-#include "include/core/SkPictureRecorder.h"
-#include "include/effects/SkRuntimeEffect.h"
-#include "include/private/SkNx.h"
-#include "modules/skottie/src/Adapter.h"
-#include "modules/skottie/src/SkottieValue.h"
-#include "modules/sksg/include/SkSGPaint.h"
-#include "modules/sksg/include/SkSGRenderNode.h"
+#include "core/SkPictureRecorder.h"
+#include "effects/SkRuntimeEffect.h"
+#include "private/SkNx.h"
+#include "skottie/src/Adapter.h"
+#include "skottie/src/SkottieValue.h"
+#include "sksg/include/SkSGPaint.h"
+#include "sksg/include/SkSGRenderNode.h"
 #include "src/utils/SkJSON.h"
 
 namespace skottie::internal {

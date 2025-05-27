@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkRRect.h"
-#include "include/private/SkTPin.h"
-#include "include/utils/SkRandom.h"
+#include "core/SkCanvas.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkRRect.h"
+#include "private/SkTPin.h"
+#include "utils/SkRandom.h"
 #include "samplecode/Sample.h"
 #include "tools/timer/TimeUtils.h"
 
-#include "modules/sksg/include/SkSGDraw.h"
-#include "modules/sksg/include/SkSGGroup.h"
-#include "modules/sksg/include/SkSGInvalidationController.h"
-#include "modules/sksg/include/SkSGPaint.h"
-#include "modules/sksg/include/SkSGPath.h"
-#include "modules/sksg/include/SkSGRect.h"
-#include "modules/sksg/include/SkSGScene.h"
-#include "modules/sksg/include/SkSGTransform.h"
+#include "sksg/include/SkSGDraw.h"
+#include "sksg/include/SkSGGroup.h"
+#include "sksg/include/SkSGInvalidationController.h"
+#include "sksg/include/SkSGPaint.h"
+#include "sksg/include/SkSGPath.h"
+#include "sksg/include/SkSGRect.h"
+#include "sksg/include/SkSGScene.h"
+#include "sksg/include/SkSGTransform.h"
 
 namespace {
 

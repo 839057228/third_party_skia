@@ -5,9 +5,9 @@
 * found in the LICENSE file.
 */
 
-#include "modules/audioplayer/SkAudioPlayer.h"
+#include "audioplayer/SkAudioPlayer.h"
 
-#include "include/core/SkData.h"
+#include "core/SkData.h"
 #include "oboe/Oboe.h"
 #include "stream/MemInputStream.h"
 #include "wav/WavStreamReader.h"

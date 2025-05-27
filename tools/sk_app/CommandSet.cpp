@@ -7,8 +7,8 @@
 
 #include "tools/sk_app/CommandSet.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
 
 namespace sk_app {
 

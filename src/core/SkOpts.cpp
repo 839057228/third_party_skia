@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkHalf.h"
-#include "include/private/SkOnce.h"
-#include "src/core/SkCpu.h"
-#include "src/core/SkOpts.h"
+#include "private/SkHalf.h"
+#include "private/SkOnce.h"
+#include "core/SkCpu.h"
+#include "core/SkOpts.h"
 
 #if defined(SK_ARM_HAS_NEON)
     #if defined(SK_ARM_HAS_CRC32)
@@ -38,16 +38,16 @@
     #define SK_OPTS_NS portable
 #endif
 
-#include "src/core/SkCubicSolver.h"
-#include "src/opts/SkBitmapProcState_opts.h"
-#include "src/opts/SkBlitMask_opts.h"
-#include "src/opts/SkBlitRow_opts.h"
-#include "src/opts/SkChecksum_opts.h"
-#include "src/opts/SkRasterPipeline_opts.h"
-#include "src/opts/SkSwizzler_opts.h"
-#include "src/opts/SkUtils_opts.h"
-#include "src/opts/SkVM_opts.h"
-#include "src/opts/SkXfermode_opts.h"
+#include "core/SkCubicSolver.h"
+#include "opts/SkBitmapProcState_opts.h"
+#include "opts/SkBlitMask_opts.h"
+#include "opts/SkBlitRow_opts.h"
+#include "opts/SkChecksum_opts.h"
+#include "opts/SkRasterPipeline_opts.h"
+#include "opts/SkSwizzler_opts.h"
+#include "opts/SkUtils_opts.h"
+#include "opts/SkVM_opts.h"
+#include "opts/SkXfermode_opts.h"
 
 namespace SkOpts {
     // Define default function pointer values here...

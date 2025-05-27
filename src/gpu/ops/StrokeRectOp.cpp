@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/StrokeRectOp.h"
+#include "gpu/ops/StrokeRectOp.h"
 
-#include "include/core/SkStrokeRec.h"
-#include "include/private/GrResourceKey.h"
-#include "include/utils/SkRandom.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/GrDefaultGeoProcFactory.h"
-#include "src/gpu/GrDrawOpTest.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/geometry/GrQuad.h"
-#include "src/gpu/ops/FillRectOp.h"
-#include "src/gpu/ops/GrMeshDrawOp.h"
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelper.h"
+#include "core/SkStrokeRec.h"
+#include "private/GrResourceKey.h"
+#include "utils/SkRandom.h"
+#include "core/SkMatrixPriv.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrColor.h"
+#include "gpu/GrDefaultGeoProcFactory.h"
+#include "gpu/GrDrawOpTest.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/geometry/GrQuad.h"
+#include "gpu/ops/FillRectOp.h"
+#include "gpu/ops/GrMeshDrawOp.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelper.h"
 
 namespace skgpu::v1::StrokeRectOp {
 
@@ -987,7 +987,7 @@ GrOp::Owner MakeNested(GrRecordingContext* context,
 
 #if GR_TEST_UTILS
 
-#include "src/gpu/GrDrawOpTest.h"
+#include "gpu/GrDrawOpTest.h"
 
 GR_DRAW_OP_TEST_DEFINE(NonAAStrokeRectOp) {
     SkMatrix viewMatrix = GrTest::TestMatrix(random);

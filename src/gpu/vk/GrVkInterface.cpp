@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/vk/GrVkBackendContext.h"
-#include "include/gpu/vk/GrVkExtensions.h"
-#include "src/gpu/vk/GrVkInterface.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/vk/GrVkBackendContext.h"
+#include "gpu/vk/GrVkExtensions.h"
+#include "gpu/vk/GrVkInterface.h"
+#include "gpu/vk/GrVkUtil.h"
 
 #define ACQUIRE_PROC(name, instance, device) \
     fFunctions.f##name = reinterpret_cast<PFN_vk##name>(getProc("vk" #name, instance, device))

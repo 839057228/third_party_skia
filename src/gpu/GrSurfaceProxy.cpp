@@ -5,33 +5,33 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrSurfaceProxy.h"
-#include "src/gpu/GrSurfaceProxyPriv.h"
+#include "gpu/GrSurfaceProxy.h"
+#include "gpu/GrSurfaceProxyPriv.h"
 
-#include "include/gpu/GrRecordingContext.h"
-#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/vk/GrVkGraphicCoreTraceInterface.h"
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
-#include "include/gpu/vk/GrVulkanTrackerInterface.h"
+#include "gpu/vk/GrVulkanTrackerInterface.h"
 #endif
-#include "src/core/SkMathPriv.h"
-#include "src/gpu/GrAttachment.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrGpuResourcePriv.h"
-#include "src/gpu/GrImageInfo.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrSurface.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/GrTextureRenderTargetProxy.h"
-#include "src/gpu/SurfaceFillContext.h"
+#include "core/SkMathPriv.h"
+#include "gpu/GrAttachment.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrGpuResourcePriv.h"
+#include "gpu/GrImageInfo.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrSurface.h"
+#include "gpu/GrTexture.h"
+#include "gpu/GrTextureRenderTargetProxy.h"
+#include "gpu/SurfaceFillContext.h"
 #ifdef SKIA_OHOS
-#include "src/gpu/GrPerfMonitorReporter.h"
+#include "gpu/GrPerfMonitorReporter.h"
 #endif
 
 #ifdef SK_DEBUG
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrRenderTarget.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrRenderTarget.h"
 
 static bool is_valid_lazy(const SkISize& dimensions, SkBackingFit fit) {
     // A "fully" lazy proxy's width and height are not known until instantiation time.

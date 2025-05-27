@@ -7,7 +7,7 @@
  * Copyright (c) 2023 Huawei Device Co., Ltd. All rights reserved.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #include <stdio.h>
 #include <string>
 
@@ -20,7 +20,7 @@
 
 #ifdef SKIA_OHOS_SINGLE_OWNER
 #include "backtrace_local.h"
-#include "include/core/SkLog.h"
+#include "core/SkLog.h"
 #include <sstream>
 #include <thread>
 #include <fstream>

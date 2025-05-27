@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGColorFilter.h"
+#include "sksg/include/SkSGColorFilter.h"
 
-#include "include/core/SkColorFilter.h"
-#include "include/effects/SkTableColorFilter.h"
-#include "include/private/SkColorData.h"
-#include "modules/sksg/include/SkSGPaint.h"
+#include "core/SkColorFilter.h"
+#include "effects/SkTableColorFilter.h"
+#include "private/SkColorData.h"
+#include "sksg/include/SkSGPaint.h"
 
 #include <cmath>
 

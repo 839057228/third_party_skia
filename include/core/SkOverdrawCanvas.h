@@ -8,8 +8,8 @@
 #ifndef SkOverdrawCanvas_DEFINED
 #define SkOverdrawCanvas_DEFINED
 
-#include "include/core/SkCanvasVirtualEnforcer.h"
-#include "include/utils/SkNWayCanvas.h"
+#include "core/SkCanvasVirtualEnforcer.h"
+#include "utils//SkNWayCanvas.h"
 
 /**
  *  Captures all drawing commands.  Rather than draw the actual content, this device

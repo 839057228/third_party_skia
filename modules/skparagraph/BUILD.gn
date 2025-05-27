@@ -17,6 +17,8 @@ declare_args() {
 
 config("skia_paragraph_config") {
   include_dirs = [
+    "${skia_root_dir}/modules",
+    "${skia_root_dir}/src",
     "$skia_modules_root/skunicode",
     "$skia_modules_root/skshaper",
     "$skia_modules_root/skparagraph",
@@ -35,7 +37,7 @@ ohos_static_library("skia_paragraph_ohos") {
     "OHOS_SUPPORT",
     "USE_SKIA_TXT",
   ]
-
+  include_dirs = [ "${skia_root_dir}" ]
   cflags_cc = [
     "-std=c++17",
     "-fvisibility=hidden",

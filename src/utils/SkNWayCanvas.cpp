@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkShader.h"
-#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
-#include "include/utils/SkNWayCanvas.h"
-#include "src/core/SkCanvasPriv.h"
+#include "core/SkShader.h"
+#include "gpu/vk/GrVkGraphicCoreTraceInterface.h"
+#include "utils/SkNWayCanvas.h"
+#include "core/SkCanvasPriv.h"
 
 SkNWayCanvas::SkNWayCanvas(int width, int height) : INHERITED(width, height) {}
 

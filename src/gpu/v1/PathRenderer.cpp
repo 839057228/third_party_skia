@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/v1/PathRenderer.h"
+#include "gpu/v1/PathRenderer.h"
 
-#include "include/gpu/GrRecordingContext.h"
-#include "src/core/SkDrawProcs.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrPaint.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrUserStencilSettings.h"
-#include "src/gpu/geometry/GrStyledShape.h"
+#include "gpu/GrRecordingContext.h"
+#include "core/SkDrawProcs.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrPaint.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrUserStencilSettings.h"
+#include "gpu/geometry/GrStyledShape.h"
 #ifdef SK_DEBUG
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
 #endif
 
 namespace skgpu::v1 {

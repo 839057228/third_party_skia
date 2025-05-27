@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrColorSpaceXform.h"
+#include "gpu/GrColorSpaceXform.h"
 
-#include "include/core/SkColorSpace.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/gpu/GrColorInfo.h"
-#include "src/gpu/glsl/GrGLSLColorSpaceXformHelper.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorSpacePriv.h"
+#include "gpu/GrColorInfo.h"
+#include "gpu/glsl/GrGLSLColorSpaceXformHelper.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
 
 sk_sp<GrColorSpaceXform> GrColorSpaceXform::Make(SkColorSpace* src, SkAlphaType srcAT,
                                                  SkColorSpace* dst, SkAlphaType dstAT) {

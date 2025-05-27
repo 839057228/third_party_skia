@@ -8,8 +8,8 @@
 #ifndef SKSL_EXPRESSIONSTATEMENT
 #define SKSL_EXPRESSIONSTATEMENT
 
-#include "include/private/SkSLStatement.h"
-#include "src/sksl/ir/SkSLExpression.h"
+#include "private/SkSLStatement.h"
+#include "sksl/ir/SkSLExpression.h"
 
 namespace SkSL {
 

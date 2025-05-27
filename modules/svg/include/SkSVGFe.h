@@ -10,7 +10,7 @@
 
 #include <vector>
 
-#include "modules/svg/include/SkSVGHiddenContainer.h"
+#include "svg/include/SkSVGHiddenContainer.h"
 
 class SkImageFilter;
 class SkSVGFilterContext;

@@ -1,11 +1,11 @@
 // Copyright 2019 Google LLC.
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "src/pdf/SkPDFType1Font.h"
+#include "pdf/SkPDFType1Font.h"
 
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkStrikeSpec.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
+#include "core/SkStrikeSpec.h"
 
 #include <ctype.h>
 

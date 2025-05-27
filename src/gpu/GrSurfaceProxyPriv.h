@@ -8,12 +8,12 @@
 #ifndef GrSurfaceProxyPriv_DEFINED
 #define GrSurfaceProxyPriv_DEFINED
 
-#include "src/gpu/GrSurfaceProxy.h"
+#include "gpu/GrSurfaceProxy.h"
 #if defined(SKIA_DFX_FOR_RECORD_VKIMAGE) || defined(SKIA_DFX_FOR_OHOS)
-#include "include/gpu/vk/GrVulkanTrackerInterface.h"
+#include "gpu/vk/GrVulkanTrackerInterface.h"
 #endif
 #ifdef SKIA_DFX_FOR_GPURESOURCE_CORETRACE
-#include "include/gpu/vk/GrVkGraphicCoreTrace.h"
+#include "gpu/vk/GrVkGraphicCoreTrace.h"
 #endif
 
 class GrResourceProvider;

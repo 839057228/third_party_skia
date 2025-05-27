@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFShader.h"
+#include "pdf/SkPDFShader.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkMath.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkSurface.h"
-#include "include/docs/SkPDFDocument.h"
-#include "include/private/SkTPin.h"
-#include "include/private/SkTemplates.h"
-#include "src/pdf/SkPDFDevice.h"
-#include "src/pdf/SkPDFDocumentPriv.h"
-#include "src/pdf/SkPDFFormXObject.h"
-#include "src/pdf/SkPDFGradientShader.h"
-#include "src/pdf/SkPDFGraphicState.h"
-#include "src/pdf/SkPDFResourceDict.h"
-#include "src/pdf/SkPDFUtils.h"
+#include "core/SkData.h"
+#include "core/SkMath.h"
+#include "core/SkScalar.h"
+#include "core/SkStream.h"
+#include "core/SkSurface.h"
+#include "docs/SkPDFDocument.h"
+#include "private/SkTPin.h"
+#include "private/SkTemplates.h"
+#include "pdf/SkPDFDevice.h"
+#include "pdf/SkPDFDocumentPriv.h"
+#include "pdf/SkPDFFormXObject.h"
+#include "pdf/SkPDFGradientShader.h"
+#include "pdf/SkPDFGraphicState.h"
+#include "pdf/SkPDFResourceDict.h"
+#include "pdf/SkPDFUtils.h"
 
 static void draw(SkCanvas* canvas, const SkImage* image, SkColor4f paintColor) {
     SkPaint paint(paintColor);

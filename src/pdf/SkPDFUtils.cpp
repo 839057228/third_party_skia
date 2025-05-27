@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFUtils.h"
+#include "pdf/SkPDFUtils.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/private/SkFixed.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPathPriv.h"
-#include "src/image/SkImage_Base.h"
-#include "src/pdf/SkPDFResourceDict.h"
-#include "src/pdf/SkPDFTypes.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "private/SkFixed.h"
+#include "core/SkGeometry.h"
+#include "core/SkPathPriv.h"
+#include "image/SkImage_Base.h"
+#include "pdf/SkPDFResourceDict.h"
+#include "pdf/SkPDFTypes.h"
 
 #include <cmath>
 

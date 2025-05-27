@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/private/SkTDArray.h"
+#include "core/SkBitmap.h"
+#include "private/SkTDArray.h"
 
 class DrawCommand;
 

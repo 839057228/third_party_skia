@@ -8,7 +8,7 @@
 #ifndef SkEmbossMaskFilter_DEFINED
 #define SkEmbossMaskFilter_DEFINED
 
-#include "src/core/SkMaskFilterBase.h"
+#include "core/SkMaskFilterBase.h"
 
 /** \class SkEmbossMaskFilter
 

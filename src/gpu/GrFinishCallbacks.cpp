@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrFinishCallbacks.h"
-#include "src/gpu/GrGpu.h"
+#include "gpu/GrFinishCallbacks.h"
+#include "gpu/GrGpu.h"
 
 GrFinishCallbacks::GrFinishCallbacks(GrGpu* gpu) : fGpu(gpu) {}
 

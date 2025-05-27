@@ -7,8 +7,8 @@
 
 #include <jni.h>
 
-#include "include/core/SkColorFilter.h"
-#include "modules/androidkit/src/Utils.h"
+#include "core/SkColorFilter.h"
+#include "androidkit/src/Utils.h"
 
 namespace {
 

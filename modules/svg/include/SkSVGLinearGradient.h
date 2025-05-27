@@ -8,8 +8,8 @@
 #ifndef SkSVGLinearGradient_DEFINED
 #define SkSVGLinearGradient_DEFINED
 
-#include "modules/svg/include/SkSVGGradient.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "svg/include/SkSVGGradient.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkSVGLinearGradient final : public SkSVGGradient {
 public:

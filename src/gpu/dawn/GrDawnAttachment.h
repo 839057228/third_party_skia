@@ -8,7 +8,7 @@
 #ifndef GrDawnAttachment_DEFINED
 #define GrDawnAttachment_DEFINED
 
-#include "src/gpu/GrAttachment.h"
+#include "gpu/GrAttachment.h"
 
 #include "dawn/webgpu_cpp.h"
 

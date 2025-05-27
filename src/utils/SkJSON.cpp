@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/utils/SkJSON.h"
+#include "utils/SkJSON.h"
 
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/private/SkMalloc.h"
-#include "include/utils/SkParse.h"
-#include "src/utils/SkUTF.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "private/SkMalloc.h"
+#include "utils/SkParse.h"
+#include "utils/SkUTF.h"
 
 #include <cmath>
 #include <tuple>

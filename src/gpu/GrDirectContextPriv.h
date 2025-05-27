@@ -8,11 +8,11 @@
 #ifndef GrDirectContextPriv_DEFINED
 #define GrDirectContextPriv_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/core/SkSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/BaseDevice.h"
-#include "src/gpu/GrRecordingContextPriv.h"
+#include "core/SkSpan.h"
+#include "core/SkSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/BaseDevice.h"
+#include "gpu/GrRecordingContextPriv.h"
 
 class GrAtlasManager;
 class GrBackendFormat;

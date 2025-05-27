@@ -8,7 +8,7 @@
 #ifndef SkParseEncodedOrigin_DEFINED
 #define SkParseEncodedOrigin_DEFINED
 
-#include "include/codec/SkEncodedOrigin.h"
+#include "codec/SkEncodedOrigin.h"
 
 /**
  * If |data| is an EXIF tag representing an SkEncodedOrigin, return true and set |out|

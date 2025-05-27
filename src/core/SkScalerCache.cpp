@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkScalerCache.h"
+#include "core/SkScalerCache.h"
 
-#include "include/core/SkGraphics.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkTypeface.h"
-#include "src/core/SkEnumerate.h"
-#include "src/core/SkScalerContext.h"
+#include "core/SkGraphics.h"
+#include "core/SkPath.h"
+#include "core/SkTypeface.h"
+#include "core/SkEnumerate.h"
+#include "core/SkScalerContext.h"
 
 static SkFontMetrics use_or_generate_metrics(
         const SkFontMetrics* metrics, SkScalerContext* context) {

@@ -16,8 +16,8 @@
 #ifndef SKPARAGRAPH_SRC_RUN_BASE_IMPL_H
 #define SKPARAGRAPH_SRC_RUN_BASE_IMPL_H
 
-#include "modules/skparagraph/include/RunBase.h"
-#include "modules/skparagraph/src/Run.h"
+#include "skparagraph/include/RunBase.h"
+#include "skparagraph/src/Run.h"
 
 namespace skia {
 namespace textlayout {

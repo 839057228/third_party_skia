@@ -7,9 +7,9 @@
 
 #include "tools/viewer/SampleSlide.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkStream.h"
-#include "src/core/SkOSFile.h"
+#include "core/SkCanvas.h"
+#include "core/SkStream.h"
+#include "core/SkOSFile.h"
 
 using namespace sk_app;
 

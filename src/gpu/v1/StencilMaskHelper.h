@@ -8,7 +8,7 @@
 #ifndef StencilMaskHelper_DEFINED
 #define StencilMaskHelper_DEFINED
 
-#include "src/gpu/v1/StencilClip.h"
+#include "gpu/v1/StencilClip.h"
 
 class GrShape;
 class GrRecordingContext;

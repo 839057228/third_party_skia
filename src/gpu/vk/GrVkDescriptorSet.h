@@ -8,9 +8,9 @@
 #ifndef GrVkDescriptorSet_DEFINED
 #define GrVkDescriptorSet_DEFINED
 
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/vk/GrVkDescriptorSetManager.h"
-#include "src/gpu/vk/GrVkManagedResource.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkDescriptorSetManager.h"
+#include "gpu/vk/GrVkManagedResource.h"
 
 #include <cinttypes>
 

@@ -10,8 +10,8 @@
 
 #import <Metal/Metal.h>
 
-#include "src/core/SkOpts.h"
-#include "src/gpu/GrManagedResource.h"
+#include "core/SkOpts.h"
+#include "gpu/GrManagedResource.h"
 #include <atomic>
 
 class GrSamplerState;

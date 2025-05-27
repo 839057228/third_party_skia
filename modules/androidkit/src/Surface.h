@@ -8,8 +8,8 @@
 #ifndef AndroidKit_Surface_DEFINED
 #define AndroidKit_Surface_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
 
 #include <jni.h>
 #include <android/native_window_jni.h>
@@ -17,14 +17,14 @@
 
 #include "tools/sk_app/WindowContext.h"
 
-#include "include/core/SkImage.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTypes.h"
+#include "core/SkImage.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
+#include "core/SkTypes.h"
 
 class SurfaceThread;
-#include "modules/androidkit/src/SurfaceThread.h"
+#include "androidkit/src/SurfaceThread.h"
 
 class Surface : public SkRefCnt {
 public:

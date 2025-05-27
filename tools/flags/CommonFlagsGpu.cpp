@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkExecutor.h"
-#include "include/gpu/GrContextOptions.h"
+#include "core/SkExecutor.h"
+#include "gpu/GrContextOptions.h"
 #include "tools/flags/CommonFlags.h"
 
 DEFINE_int(gpuThreads,

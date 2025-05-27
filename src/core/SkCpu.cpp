@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/private/SkOnce.h"
-#include "src/core/SkCpu.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "private/SkOnce.h"
+#include "core/SkCpu.h"
 
 #if defined(SK_CPU_X86)
     #if defined(_MSC_VER)

@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkEdge.h"
+#include "core/SkEdge.h"
 
-#include "include/private/SkTo.h"
-#include "src/core/SkFDot6.h"
-#include "src/core/SkMathPriv.h"
+#include "private/SkTo.h"
+#include "core/SkFDot6.h"
+#include "core/SkMathPriv.h"
 
 #include <utility>
 

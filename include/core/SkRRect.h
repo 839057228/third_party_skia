@@ -8,8 +8,8 @@
 #ifndef SkRRect_DEFINED
 #define SkRRect_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
 
 class SkPath;
 class SkMatrix;

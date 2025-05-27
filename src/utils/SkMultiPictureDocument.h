@@ -8,9 +8,9 @@
 #ifndef SkMultiPictureDocument_DEFINED
 #define SkMultiPictureDocument_DEFINED
 
-#include "include/core/SkDocument.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkSize.h"
+#include "core/SkDocument.h"
+#include "core/SkPicture.h"
+#include "core/SkSize.h"
 
 #include <functional>
 

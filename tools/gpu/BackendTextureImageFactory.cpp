@@ -7,11 +7,11 @@
 
 #include "tools/gpu/BackendTextureImageFactory.h"
 
-#include "include/core/SkImage.h"
-#include "include/core/SkPixmap.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "src/core/SkAutoPixmapStorage.h"
+#include "core/SkImage.h"
+#include "core/SkPixmap.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "core/SkAutoPixmapStorage.h"
 #include "tools/gpu/ManagedBackendTexture.h"
 
 namespace sk_gpu_test {

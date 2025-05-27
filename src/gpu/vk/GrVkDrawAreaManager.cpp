@@ -4,10 +4,10 @@
  * Create: 2023/11/27
  */
 
-#include "src/gpu/vk/GrVkDrawAreaManager.h"
-#include "src/image/SkSurface_Gpu.h"
-#include "src/gpu/BaseDevice.h"
-#include "src/gpu/GrRenderTargetProxy.h"
+#include "gpu/vk/GrVkDrawAreaManager.h"
+#include "image/SkSurface_Gpu.h"
+#include "gpu/BaseDevice.h"
+#include "gpu/GrRenderTargetProxy.h"
 
 void GrVkDrawAreaManager::bindDrawingArea(SkSurface* surface, const std::vector<SkIRect>& skIRects) {
     if (!surface) {

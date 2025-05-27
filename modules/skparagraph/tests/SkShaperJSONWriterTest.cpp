@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skparagraph/tests/SkShaperJSONWriter.h"
+#include "skparagraph/tests/SkShaperJSONWriter.h"
 
 #include "tests/Test.h"
 
-#include "include/core/SkSpan.h"
+#include "core/SkSpan.h"
 #include "src/base/SkUTF.h"
 #include "src/utils/SkJSONWriter.h"
 

@@ -8,12 +8,12 @@
 #include <set>
 #include <shared_mutex>
 #include <unordered_map>
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkRefCnt.h"
-#include "modules/skparagraph/include/FontArguments.h"
-#include "modules/skparagraph/include/ParagraphCache.h"
-#include "modules/skparagraph/include/TextStyle.h"
-#include "include/private/SkTHash.h"
+#include "core/SkFontMgr.h"
+#include "core/SkRefCnt.h"
+#include "skparagraph/include/FontArguments.h"
+#include "skparagraph/include/ParagraphCache.h"
+#include "skparagraph/include/TextStyle.h"
+#include "private/SkTHash.h"
 #include "drawing.h"
 
 namespace skia {

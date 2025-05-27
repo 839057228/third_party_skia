@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skottie/include/ExternalLayer.h"
-#include "modules/skottie/src/SkottiePriv.h"
-#include "modules/skottie/src/SkottieValue.h"
-#include "modules/skottie/src/animator/Animator.h"
+#include "skottie/include/ExternalLayer.h"
+#include "skottie/src/SkottiePriv.h"
+#include "skottie/src/SkottieValue.h"
+#include "skottie/src/animator/Animator.h"
 #include "src/utils/SkJSON.h"
 #include "tests/Test.h"
 

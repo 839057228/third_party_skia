@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrThreadSafeCache.h"
+#include "gpu/GrThreadSafeCache.h"
 
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrGpuBuffer.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrResourceCache.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrGpuBuffer.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrResourceCache.h"
 
 GrThreadSafeCache::VertexData::~VertexData () {
     this->reset();

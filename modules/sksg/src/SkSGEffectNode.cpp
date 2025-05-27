@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGEffectNode.h"
+#include "sksg/include/SkSGEffectNode.h"
 
 namespace sksg {
 

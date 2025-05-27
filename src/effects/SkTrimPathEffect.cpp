@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPathMeasure.h"
-#include "include/effects/SkTrimPathEffect.h"
-#include "include/private/SkTPin.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/effects/SkTrimPE.h"
+#include "core/SkPathMeasure.h"
+#include "effects/SkTrimPathEffect.h"
+#include "private/SkTPin.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
+#include "effects/SkTrimPE.h"
 
 namespace {
 

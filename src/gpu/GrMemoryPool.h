@@ -8,10 +8,10 @@
 #ifndef GrMemoryPool_DEFINED
 #define GrMemoryPool_DEFINED
 
-#include "src/core/SkBlockAllocator.h"
+#include "core/SkBlockAllocator.h"
 
 #ifdef SK_DEBUG
-#include "include/private/SkTHash.h"
+#include "private/SkTHash.h"
 #endif
 
 /**

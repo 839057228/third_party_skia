@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "modules/skottie/include/Skottie.h"
-#include "modules/sksg/include/SkSGInvalidationController.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "skottie/include/Skottie.h"
+#include "sksg/include/SkSGInvalidationController.h"
 
 #include <string>
 #include <vector>
 
 #include <emscripten.h>
 #include <emscripten/bind.h>
-#include "modules/canvaskit/WasmCommon.h"
+#include "canvaskit/WasmCommon.h"
 
 #if SK_INCLUDE_MANAGED_SKOTTIE
-#include "modules/skottie/include/SkottieProperty.h"
-#include "modules/skottie/utils/SkottieUtils.h"
-#include "modules/skresources/include/SkResources.h"
+#include "skottie/include/SkottieProperty.h"
+#include "skottie/utils/SkottieUtils.h"
+#include "skresources/include/SkResources.h"
 #endif // SK_INCLUDE_MANAGED_SKOTTIE
 
 using namespace emscripten;

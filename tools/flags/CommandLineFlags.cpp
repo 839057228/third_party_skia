@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkTDArray.h"
-#include "src/core/SkTSort.h"
+#include "private/SkTDArray.h"
+#include "core/SkTSort.h"
 #include "tools/flags/CommandLineFlags.h"
 
 #include <stdlib.h>

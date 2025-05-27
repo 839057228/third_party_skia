@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/SkSLOperators.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/ir/SkSLType.h"
+#include "core/SkTypes.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/SkSLOperators.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/ir/SkSLType.h"
 
 namespace SkSL {
 

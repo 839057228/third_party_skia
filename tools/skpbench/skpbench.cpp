@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "bench/BigPath.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkDeferredDisplayList.h"
-#include "include/core/SkGraphics.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/effects/SkPerlinNoiseShader.h"
-#include "include/gpu/GrDirectContext.h"
-#include "src/core/SkOSFile.h"
-#include "src/core/SkTaskGroup.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/SkGr.h"
-#include "src/utils/SkMultiPictureDocument.h"
-#include "src/utils/SkOSPath.h"
+#include "BigPath.h"
+#include "core/SkCanvas.h"
+#include "core/SkDeferredDisplayList.h"
+#include "core/SkGraphics.h"
+#include "core/SkPicture.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkStream.h"
+#include "core/SkSurface.h"
+#include "core/SkSurfaceProps.h"
+#include "effects/SkPerlinNoiseShader.h"
+#include "gpu/GrDirectContext.h"
+#include "core/SkOSFile.h"
+#include "core/SkTaskGroup.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/SkGr.h"
+#include "utils/SkMultiPictureDocument.h"
+#include "utils/SkOSPath.h"
 #include "tools/DDLPromiseImageHelper.h"
 #include "tools/DDLTileHelper.h"
 #include "tools/SkSharingProc.h"
@@ -36,7 +36,7 @@
 
 #if defined(SK_ENABLE_SVG)
 #include "modules/svg/include/SkSVGDOM.h"
-#include "src/xml/SkDOM.h"
+#include "xml/SkDOM.h"
 #endif
 
 #include <stdlib.h>

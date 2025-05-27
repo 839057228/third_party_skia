@@ -14,16 +14,16 @@
 
 #include <unordered_map>
 
-#include "include/gpu/GrRecordingContext.h"
+#include "gpu/GrRecordingContext.h"
 
-#include "include/gpu/GrBackendSurface.h"
+#include "gpu/GrBackendSurface.h"
 
-#include "src/gpu/GrGpuResource.h"
+#include "gpu/GrGpuResource.h"
 
 // We shouldn't need this but currently Android is relying on this being include transitively.
-#include "include/core/SkUnPreMultiply.h"
+#include "core/SkUnPreMultiply.h"
 
-#include "include/core/SkBlurTypes.h"
+#include "core/SkBlurTypes.h"
 
 class GrAtlasManager;
 class GrBackendSemaphore;

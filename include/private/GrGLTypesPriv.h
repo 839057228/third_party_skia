@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/gl/GrGLTypes.h"
+#include "core/SkRefCnt.h"
+#include "gpu/gl/GrGLTypes.h"
 
 #ifndef GrGLTypesPriv_DEFINED
 #define GrGLTypesPriv_DEFINED

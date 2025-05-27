@@ -8,10 +8,10 @@
 #ifndef SkSGPaint_DEFINED
 #define SkSGPaint_DEFINED
 
-#include "modules/sksg/include/SkSGNode.h"
+#include "sksg/include/SkSGNode.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
 
 namespace sksg {
 

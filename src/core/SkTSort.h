@@ -8,9 +8,9 @@
 #ifndef SkTSort_DEFINED
 #define SkTSort_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkMathPriv.h"
+#include "core/SkTypes.h"
+#include "private/SkTo.h"
+#include "core/SkMathPriv.h"
 
 #include <utility>
 

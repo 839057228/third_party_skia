@@ -8,9 +8,9 @@
 #ifndef SkShaperJSONWriter_DEFINED
 #define SkShaperJSONWriter_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkTypes.h"
-#include "modules/skshaper/include/SkShaper.h"
+#include "core/SkPoint.h"
+#include "core/SkTypes.h"
+#include "skshaper/include/SkShaper.h"
 
 #include <cstdint>
 #include <functional>

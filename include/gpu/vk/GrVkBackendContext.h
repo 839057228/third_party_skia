@@ -8,9 +8,9 @@
 #ifndef GrVkBackendContext_DEFINED
 #define GrVkBackendContext_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/vk/GrVkMemoryAllocator.h"
-#include "include/gpu/vk/GrVkTypes.h"
+#include "core/SkRefCnt.h"
+#include "gpu/vk/GrVkMemoryAllocator.h"
+#include "gpu/vk/GrVkTypes.h"
 
 class GrVkExtensions;
 

@@ -1,10 +1,10 @@
 // Copyright 2019 Google LLC.
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/encode/SkPngEncoder.h"
-#include "src/core/SkOSFile.h"
+#include "codec/SkCodec.h"
+#include "core/SkBitmap.h"
+#include "encode/SkPngEncoder.h"
+#include "core/SkOSFile.h"
 
 static bool update(SkBitmap* maxBitmap, SkBitmap* minBitmap, const SkBitmap& bm) {
     SkASSERT(!bm.drawsNothing());

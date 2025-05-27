@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skottie/include/Skottie.h"
+#include "skottie/include/Skottie.h"
 
 #include "tests/Test.h"
 

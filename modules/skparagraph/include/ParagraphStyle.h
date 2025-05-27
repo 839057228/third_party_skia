@@ -2,11 +2,11 @@
 #ifndef ParagraphStyle_DEFINED
 #define ParagraphStyle_DEFINED
 
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
-#include "modules/skparagraph/include/DartTypes.h"
-#include "modules/skparagraph/include/TextStyle.h"
+#include "core/SkFontStyle.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
+#include "skparagraph/include/DartTypes.h"
+#include "skparagraph/include/TextStyle.h"
 #include "drawing.h"
 
 #include <stddef.h>

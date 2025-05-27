@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
-#include "modules/skottie/include/Skottie.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
+#include "skottie/include/Skottie.h"
 #include "src/core/SkFontMgrPriv.h"
 #include "tools/fonts/TestFontMgr.h"
 

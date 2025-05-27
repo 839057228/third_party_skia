@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkTPin.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGStop.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "private/SkTPin.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGStop.h"
+#include "svg/include/SkSVGValue.h"
 
 SkSVGStop::SkSVGStop() : INHERITED(SkSVGTag::kStop) {}
 

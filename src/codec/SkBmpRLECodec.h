@@ -7,11 +7,11 @@
 #ifndef SkBmpRLECodec_DEFINED
 #define SkBmpRLECodec_DEFINED
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkTypes.h"
-#include "src/codec/SkBmpCodec.h"
-#include "src/codec/SkColorTable.h"
-#include "src/codec/SkSampler.h"
+#include "core/SkImageInfo.h"
+#include "core/SkTypes.h"
+#include "codec/SkBmpCodec.h"
+#include "codec/SkColorTable.h"
+#include "codec/SkSampler.h"
 
 /*
  * This class implements the decoding for bmp images that use an RLE encoding

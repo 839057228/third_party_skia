@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrUtil.h"
+#include "gpu/GrUtil.h"
 
-#include "src/core/SkDrawProcs.h"
-#include "src/gpu/GrStyle.h"
+#include "core/SkDrawProcs.h"
+#include "gpu/GrStyle.h"
 
 GrIntelGpuFamily GrGetIntelGpuFamily(uint32_t deviceID) {
     // https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units

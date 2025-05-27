@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/ShadowRRectOp.h"
+#include "gpu/ops/ShadowRRectOp.h"
 
-#include "include/gpu/GrRecordingContext.h"
-#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
-#include "src/core/SkRRectPriv.h"
-#include "src/gpu/GrMemoryPool.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrThreadSafeCache.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/effects/GrShadowGeoProc.h"
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelper.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/vk/GrVkGraphicCoreTraceInterface.h"
+#include "core/SkRRectPriv.h"
+#include "gpu/GrMemoryPool.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrThreadSafeCache.h"
+#include "gpu/SkGr.h"
+#include "gpu/effects/GrShadowGeoProc.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelper.h"
 
 namespace {
 
@@ -751,7 +751,7 @@ GrOp::Owner Make(GrRecordingContext* context,
 
 #if GR_TEST_UTILS
 
-#include "src/gpu/GrDrawOpTest.h"
+#include "gpu/GrDrawOpTest.h"
 
 GR_DRAW_OP_TEST_DEFINE(ShadowRRectOp) {
     // We may choose matrix and inset values that cause the factory to fail. We loop until we find

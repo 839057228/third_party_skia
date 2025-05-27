@@ -7,12 +7,12 @@
 #ifndef SkIntersectionHelper_DEFINED
 #define SkIntersectionHelper_DEFINED
 
-#include "include/core/SkPath.h"
-#include "src/pathops/SkOpContour.h"
-#include "src/pathops/SkOpSegment.h"
+#include "core/SkPath.h"
+#include "pathops/SkOpContour.h"
+#include "pathops/SkOpSegment.h"
 
 #ifdef SK_DEBUG
-#include "src/pathops/SkPathOpsPoint.h"
+#include "pathops/SkPathOpsPoint.h"
 #endif
 
 class SkIntersectionHelper {

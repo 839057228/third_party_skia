@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkTypes.h"
-#include "include/utils/SkRandom.h"
-#include "modules/particles/include/SkParticleEffect.h"
-#include "modules/particles/include/SkParticleSerialization.h"
-#include "modules/skresources/include/SkResources.h"
+#include "core/SkCanvas.h"
+#include "core/SkTypes.h"
+#include "utils/SkRandom.h"
+#include "particles/include/SkParticleEffect.h"
+#include "particles/include/SkParticleSerialization.h"
+#include "skresources/include/SkResources.h"
 #include "src/sksl/codegen/SkSLVMCodeGenerator.h"
 
 #include <string>
 
-#include "modules/canvaskit/WasmCommon.h"
+#include "canvaskit/WasmCommon.h"
 
 #include <emscripten.h>
 #include <emscripten/bind.h>

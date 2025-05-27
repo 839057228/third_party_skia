@@ -8,13 +8,13 @@
 #ifndef SkRecorder_DEFINED
 #define SkRecorder_DEFINED
 
-#include "include/core/SkCanvasVirtualEnforcer.h"
-#include "include/private/SkTDArray.h"
-#include "include/utils/SkNoDrawCanvas.h"
-#include "src/core/SkBigPicture.h"
-#include "src/core/SkMiniRecorder.h"
-#include "src/core/SkRecord.h"
-#include "src/core/SkRecords.h"
+#include "core/SkCanvasVirtualEnforcer.h"
+#include "private/SkTDArray.h"
+#include "utils/SkNoDrawCanvas.h"
+#include "core/SkBigPicture.h"
+#include "core/SkMiniRecorder.h"
+#include "core/SkRecord.h"
+#include "core/SkRecords.h"
 
 class SkBBHFactory;
 

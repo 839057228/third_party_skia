@@ -7,11 +7,11 @@
 #ifndef SkEdgeBuilder_DEFINED
 #define SkEdgeBuilder_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/private/SkTDArray.h"
-#include "src/core/SkAnalyticEdge.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkEdge.h"
+#include "core/SkRect.h"
+#include "private/SkTDArray.h"
+#include "core/SkAnalyticEdge.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkEdge.h"
 
 class SkPath;
 

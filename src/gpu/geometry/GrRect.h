@@ -8,10 +8,10 @@
 #ifndef GrRect_DEFINED
 #define GrRect_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkTo.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "core/SkTypes.h"
+#include "private/SkTo.h"
 
 struct GrIRect16 {
     int16_t fLeft, fTop, fRight, fBottom;

@@ -1,10 +1,10 @@
 // Copyright 2019 Google LLC.
 
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/effects/SkDashPathEffect.h"
-#include "include/effects/SkDiscretePathEffect.h"
-#include "modules/skparagraph/src/ParagraphPainterImpl.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkMaskFilter.h"
+#include "effects/SkDashPathEffect.h"
+#include "effects/SkDiscretePathEffect.h"
+#include "skparagraph/src/ParagraphPainterImpl.h"
 
 #include <array>
 

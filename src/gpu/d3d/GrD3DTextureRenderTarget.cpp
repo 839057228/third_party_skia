@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/d3d/GrD3DTextureRenderTarget.h"
+#include "gpu/d3d/GrD3DTextureRenderTarget.h"
 
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/d3d/GrD3DGpu.h"
+#include "gpu/GrTexture.h"
+#include "gpu/d3d/GrD3DGpu.h"
 
 GrD3DTextureRenderTarget::GrD3DTextureRenderTarget(
         GrD3DGpu* gpu,

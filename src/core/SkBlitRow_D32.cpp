@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkColorData.h"
-#include "src/core/SkBlitRow.h"
-#include "src/core/SkOpts.h"
+#include "private/SkColorData.h"
+#include "core/SkBlitRow.h"
+#include "core/SkOpts.h"
 
 // Everyone agrees memcpy() is the best way to do this.
 static void blit_row_s32_opaque(SkPMColor* dst,

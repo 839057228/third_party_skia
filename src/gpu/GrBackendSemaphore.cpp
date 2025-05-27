@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/GrBackendSemaphore.h"
+#include "gpu/GrBackendSemaphore.h"
 
 #ifdef SK_DIRECT3D
-#include "include/gpu/d3d/GrD3DTypes.h"
+#include "gpu/d3d/GrD3DTypes.h"
 
 GrBackendSemaphore::~GrBackendSemaphore() {
     if (fIsInitialized && GrBackendApi::kDirect3D == fBackend) {

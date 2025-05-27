@@ -7,8 +7,8 @@
 #ifndef SkBitmapProcShader_DEFINED
 #define SkBitmapProcShader_DEFINED
 
-#include "src/core/SkImagePriv.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkImagePriv.h"
+#include "shaders/SkShaderBase.h"
 
 class SkImage_Base;
 

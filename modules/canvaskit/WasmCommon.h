@@ -10,9 +10,9 @@
 
 #include <emscripten.h>
 #include <emscripten/bind.h>
-#include "include/core/SkColor.h"
-#include "include/core/SkSpan.h"
-#include "include/private/SkMalloc.h"
+#include "core/SkColor.h"
+#include "core/SkSpan.h"
+#include "private/SkMalloc.h"
 
 using namespace emscripten;
 

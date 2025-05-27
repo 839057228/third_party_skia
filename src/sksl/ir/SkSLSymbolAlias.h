@@ -8,7 +8,7 @@
 #ifndef SKSL_SYMBOLALIAS
 #define SKSL_SYMBOLALIAS
 
-#include "include/private/SkSLSymbol.h"
+#include "private/SkSLSymbol.h"
 
 namespace SkSL {
 

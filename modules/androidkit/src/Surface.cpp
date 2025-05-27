@@ -4,7 +4,7 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "modules/androidkit/src/Surface.h"
+#include "androidkit/src/Surface.h"
 
 #include <android/bitmap.h>
 #include <android/log.h>

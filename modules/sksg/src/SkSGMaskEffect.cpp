@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGMaskEffect.h"
+#include "sksg/include/SkSGMaskEffect.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/effects/SkLumaColorFilter.h"
+#include "core/SkCanvas.h"
+#include "effects/SkLumaColorFilter.h"
 
 namespace sksg {
 

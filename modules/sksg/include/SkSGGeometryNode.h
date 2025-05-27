@@ -8,7 +8,7 @@
 #ifndef SkSGGeometryNode_DEFINED
 #define SkSGGeometryNode_DEFINED
 
-#include "modules/sksg/include/SkSGNode.h"
+#include "sksg/include/SkSGNode.h"
 
 class SkCanvas;
 class SkPaint;

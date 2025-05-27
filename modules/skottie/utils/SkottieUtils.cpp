@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skottie/utils/SkottieUtils.h"
+#include "skottie/utils/SkottieUtils.h"
 
 namespace skottie_utils {
 

@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkMutex.h"
-#include "src/core/SkTypefaceCache.h"
+#include "private/SkMutex.h"
+#include "core/SkTypefaceCache.h"
 #include <atomic>
 
 #define TYPEFACE_CACHE_LIMIT    1024

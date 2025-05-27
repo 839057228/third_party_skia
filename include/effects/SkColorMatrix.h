@@ -8,7 +8,7 @@
 #ifndef SkColorMatrix_DEFINED
 #define SkColorMatrix_DEFINED
 
-#include "include/core/SkImageInfo.h"
+#include "core/SkImageInfo.h"
 
 #include <algorithm>
 #include <array>

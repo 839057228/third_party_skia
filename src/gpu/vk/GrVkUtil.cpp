@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/vk/GrVkUtil.h"
 
-#include "include/gpu/GrDirectContext.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/GrDataUtils.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/sksl/SkSLCompiler.h"
+#include "gpu/GrDirectContext.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/GrDataUtils.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "sksl/SkSLCompiler.h"
 
 bool GrVkFormatIsSupported(VkFormat format) {
     switch (format) {

@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/effects/GrPorterDuffXferProcessor.h"
+#include "gpu/effects/GrPorterDuffXferProcessor.h"
 
-#include "include/gpu/GrTypes.h"
-#include "include/private/SkMacros.h"
-#include "include/private/SkTo.h"
-#include "src/gpu/GrBlend.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/GrProcessor.h"
-#include "src/gpu/GrProcessorAnalysis.h"
-#include "src/gpu/GrXferProcessor.h"
-#include "src/gpu/glsl/GrGLSLBlend.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/GrTypes.h"
+#include "private/SkMacros.h"
+#include "private/SkTo.h"
+#include "gpu/GrBlend.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/GrProcessor.h"
+#include "gpu/GrProcessorAnalysis.h"
+#include "gpu/GrXferProcessor.h"
+#include "gpu/glsl/GrGLSLBlend.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
 /**
  * Wraps the shader outputs and HW blend state that comprise a Porter Duff blend mode with coverage.

@@ -5,16 +5,16 @@
 * found in the LICENSE file.
 */
 
-#include "modules/particles/include/SkParticleBinding.h"
+#include "particles/include/SkParticleBinding.h"
 
-#include "include/core/SkContourMeasure.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPath.h"
-#include "include/private/SkTPin.h"
-#include "include/utils/SkParsePath.h"
-#include "include/utils/SkTextUtils.h"
-#include "modules/particles/include/SkReflected.h"
-#include "modules/skresources/include/SkResources.h"
+#include "core/SkContourMeasure.h"
+#include "core/SkImage.h"
+#include "core/SkPath.h"
+#include "private/SkTPin.h"
+#include "utils/SkParsePath.h"
+#include "utils/SkTextUtils.h"
+#include "particles/include/SkReflected.h"
+#include "skresources/include/SkResources.h"
 #include "src/core/SkMatrixProvider.h"
 #include "src/core/SkVM.h"
 #include "src/shaders/SkShaderBase.h"

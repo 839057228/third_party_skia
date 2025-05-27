@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/mtl/GrMtlPipelineStateBuilder.h"
+#include "gpu/mtl/GrMtlPipelineStateBuilder.h"
 
-#include "include/gpu/GrDirectContext.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/gpu/GrAutoLocaleSetter.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrPersistentCacheUtils.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrShaderUtils.h"
+#include "gpu/GrDirectContext.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkTraceEvent.h"
+#include "core/SkWriteBuffer.h"
+#include "gpu/GrAutoLocaleSetter.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrPersistentCacheUtils.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrShaderUtils.h"
 
-#include "src/gpu/mtl/GrMtlGpu.h"
-#include "src/gpu/mtl/GrMtlPipelineState.h"
-#include "src/gpu/mtl/GrMtlUtil.h"
+#include "gpu/mtl/GrMtlGpu.h"
+#include "gpu/mtl/GrMtlPipelineState.h"
+#include "gpu/mtl/GrMtlUtil.h"
 
 #import <simd/simd.h>
 

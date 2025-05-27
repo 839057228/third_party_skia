@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGGeometryEffect.h"
+#include "sksg/include/SkSGGeometryEffect.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkStrokeRec.h"
-#include "include/effects/SkCornerPathEffect.h"
-#include "include/effects/SkDashPathEffect.h"
-#include "include/effects/SkTrimPathEffect.h"
-#include "include/pathops/SkPathOps.h"
-#include "modules/sksg/src/SkSGTransformPriv.h"
+#include "core/SkCanvas.h"
+#include "core/SkStrokeRec.h"
+#include "effects/SkCornerPathEffect.h"
+#include "effects/SkDashPathEffect.h"
+#include "effects/SkTrimPathEffect.h"
+#include "pathops/SkPathOps.h"
+#include "sksg/src/SkSGTransformPriv.h"
 #include "src/core/SkPathEffectBase.h"
 #include "src/core/SkPathPriv.h"
 

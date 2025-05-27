@@ -1,9 +1,9 @@
 // Copyright 2019 Google LLC.
-#include "include/core/SkTypeface.h"
-#include "modules/skparagraph/include/FontCollection.h"
-#include "modules/skparagraph/include/Paragraph.h"
-#include "modules/skparagraph/src/ParagraphImpl.h"
-#include "modules/skshaper/include/SkShaper.h"
+#include "core/SkTypeface.h"
+#include "skparagraph/include/FontCollection.h"
+#include "skparagraph/include/Paragraph.h"
+#include "skparagraph/src/ParagraphImpl.h"
+#include "skshaper/include/SkShaper.h"
 
 namespace skia {
 namespace textlayout {

@@ -8,13 +8,13 @@
 #ifndef SkParticleEffect_DEFINED
 #define SkParticleEffect_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTemplates.h"
-#include "modules/particles/include/SkParticleData.h"
+#include "core/SkColor.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "private/SkTArray.h"
+#include "private/SkTemplates.h"
+#include "particles/include/SkParticleData.h"
 
 #include <memory>
 #include <vector>

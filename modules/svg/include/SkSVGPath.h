@@ -8,8 +8,8 @@
 #ifndef SkSVGPath_DEFINED
 #define SkSVGPath_DEFINED
 
-#include "include/core/SkPath.h"
-#include "modules/svg/include/SkSVGShape.h"
+#include "core/SkPath.h"
+#include "svg/include/SkSVGShape.h"
 
 class SkSVGPath final : public SkSVGShape {
 public:

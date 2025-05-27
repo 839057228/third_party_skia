@@ -8,8 +8,8 @@
 #ifndef SKSL_PROGRAMSETTINGS
 #define SKSL_PROGRAMSETTINGS
 
-#include "include/private/SkSLDefines.h"
-#include "include/private/SkSLProgramKind.h"
+#include "private/SkSLDefines.h"
+#include "private/SkSLProgramKind.h"
 
 #include <vector>
 

@@ -1,15 +1,15 @@
 // Copyright 2019 Google LLC.
 
-#include "include/core/SkTypes.h"
-#include "modules/skparagraph/include/FontCollection.h"
-#include "modules/skparagraph/include/Paragraph.h"
-#include "modules/skparagraph/include/ParagraphBuilder.h"
-#include "modules/skparagraph/include/ParagraphStyle.h"
-#include "modules/skparagraph/include/TextStyle.h"
-#include "modules/skparagraph/src/ParagraphBuilderImpl.h"
-#include "modules/skparagraph/src/ParagraphImpl.h"
+#include "core/SkTypes.h"
+#include "skparagraph/include/FontCollection.h"
+#include "skparagraph/include/Paragraph.h"
+#include "skparagraph/include/ParagraphBuilder.h"
+#include "skparagraph/include/ParagraphStyle.h"
+#include "skparagraph/include/TextStyle.h"
+#include "skparagraph/src/ParagraphBuilderImpl.h"
+#include "skparagraph/src/ParagraphImpl.h"
 #ifdef OHOS_SUPPORT
-#include "modules/skparagraph/src/ParagraphLineFetcherImpl.h"
+#include "skparagraph/src/ParagraphLineFetcherImpl.h"
 #endif
 
 #include <algorithm>

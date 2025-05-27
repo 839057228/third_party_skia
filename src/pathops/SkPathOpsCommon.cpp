@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkMacros.h"
-#include "src/core/SkTSort.h"
-#include "src/pathops/SkAddIntersections.h"
-#include "src/pathops/SkOpCoincidence.h"
-#include "src/pathops/SkOpEdgeBuilder.h"
-#include "src/pathops/SkPathOpsCommon.h"
-#include "src/pathops/SkPathWriter.h"
+#include "private/SkMacros.h"
+#include "core/SkTSort.h"
+#include "pathops/SkAddIntersections.h"
+#include "pathops/SkOpCoincidence.h"
+#include "pathops/SkOpEdgeBuilder.h"
+#include "pathops/SkPathOpsCommon.h"
+#include "pathops/SkPathWriter.h"
 
 const SkOpAngle* AngleWinding(SkOpSpanBase* start, SkOpSpanBase* end, int* windingPtr,
         bool* sortablePtr) {

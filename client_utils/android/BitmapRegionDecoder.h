@@ -8,10 +8,10 @@
 #ifndef BitmapRegionDecoder_DEFINED
 #define BitmapRegionDecoder_DEFINED
 
-#include "client_utils/android/BRDAllocator.h"
-#include "include/codec/SkAndroidCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
+#include "android/BRDAllocator.h"
+#include "codec/SkAndroidCodec.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
 
 namespace android {
 namespace skia {

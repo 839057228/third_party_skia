@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/ports/SkImageGeneratorCG.h"
-#include "include/private/SkTemplates.h"
-#include "include/utils/mac/SkCGUtils.h"
-#include "src/core/SkPixmapPriv.h"
-#include "src/utils/mac/SkUniqueCFRef.h"
+#include "codec/SkEncodedOrigin.h"
+#include "ports/SkImageGeneratorCG.h"
+#include "private/SkTemplates.h"
+#include "utils/mac/SkCGUtils.h"
+#include "core/SkPixmapPriv.h"
+#include "utils/mac/SkUniqueCFRef.h"
 
 #ifdef SK_BUILD_FOR_MAC
 #include <ApplicationServices/ApplicationServices.h>

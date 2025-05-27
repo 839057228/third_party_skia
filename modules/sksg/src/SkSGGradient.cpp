@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGGradient.h"
+#include "sksg/include/SkSGGradient.h"
 
-#include "include/core/SkPaint.h"
-#include "include/effects/SkGradientShader.h"
-#include "include/private/SkTPin.h"
+#include "core/SkPaint.h"
+#include "effects/SkGradientShader.h"
+#include "private/SkTPin.h"
 
 namespace sksg {
 

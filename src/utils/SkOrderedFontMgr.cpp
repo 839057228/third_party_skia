@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/utils/SkOrderedFontMgr.h"
-#include "src/core/SkFontDescriptor.h"
+#include "utils/SkOrderedFontMgr.h"
+#include "core/SkFontDescriptor.h"
 
 SkOrderedFontMgr::SkOrderedFontMgr() {}
 SkOrderedFontMgr::~SkOrderedFontMgr() {}

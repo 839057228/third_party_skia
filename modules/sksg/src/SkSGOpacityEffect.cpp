@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGOpacityEffect.h"
+#include "sksg/include/SkSGOpacityEffect.h"
 
 namespace sksg {
 

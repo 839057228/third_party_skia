@@ -14,11 +14,11 @@
 
 #include "tools/sk_app/DisplayParams.h"
 
-#include "include/core/SkPictureRecorder.h"
+#include "core/SkPictureRecorder.h"
 
 class WindowSurface;
 
-#include "modules/androidkit/src/Surface.h"
+#include "androidkit/src/Surface.h"
 
 enum MessageType {
     kUndefined,

@@ -8,10 +8,10 @@
 #ifndef SkParticleSerialization_DEFINED
 #define SkParticleSerialization_DEFINED
 
-#include "modules/particles/include/SkReflected.h"
+#include "particles/include/SkReflected.h"
 
-#include "include/core/SkString.h"
-#include "include/private/SkTArray.h"
+#include "core/SkString.h"
+#include "private/SkTArray.h"
 #include "src/utils/SkJSON.h"
 #include "src/utils/SkJSONWriter.h"
 

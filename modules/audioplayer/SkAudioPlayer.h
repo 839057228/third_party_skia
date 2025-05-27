@@ -6,7 +6,7 @@
  */
 #pragma once
 
-#include "include/core/SkData.h"
+#include "core/SkData.h"
 #include <memory>
 
 class SK_API SkAudioPlayer {

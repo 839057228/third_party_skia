@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLMangler.h"
-#include "src/sksl/ir/SkSLSymbolTable.h"
+#include "sksl/SkSLMangler.h"
+#include "sksl/ir/SkSLSymbolTable.h"
 
 namespace SkSL {
 

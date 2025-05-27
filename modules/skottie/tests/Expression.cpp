@@ -6,8 +6,8 @@
  */
 
 #include <iostream>
-#include "modules/skottie/include/Skottie.h"
-#include "modules/skottie/include/SkottieProperty.h"
+#include "skottie/include/Skottie.h"
+#include "skottie/include/SkottieProperty.h"
 #include "tests/Test.h"
 
 using namespace skottie;

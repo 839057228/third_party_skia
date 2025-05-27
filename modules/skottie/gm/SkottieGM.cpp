@@ -6,12 +6,12 @@
  */
 
 #include "gm/gm.h"
-#include "include/core/SkColor.h"
-#include "include/utils/SkAnimCodecPlayer.h"
-#include "modules/skottie/include/Skottie.h"
-#include "modules/skottie/include/SkottieProperty.h"
-#include "modules/skottie/utils/SkottieUtils.h"
-#include "modules/skresources/include/SkResources.h"
+#include "core/SkColor.h"
+#include "utils/SkAnimCodecPlayer.h"
+#include "skottie/include/Skottie.h"
+#include "skottie/include/SkottieProperty.h"
+#include "skottie/utils/SkottieUtils.h"
+#include "skresources/include/SkResources.h"
 #include "tools/Resources.h"
 
 #include <cmath>

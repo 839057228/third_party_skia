@@ -8,9 +8,9 @@
 #ifndef GrCoverageSetOpXP_DEFINED
 #define GrCoverageSetOpXP_DEFINED
 
-#include "include/core/SkRegion.h"
-#include "include/gpu/GrTypes.h"
-#include "src/gpu/GrXferProcessor.h"
+#include "core/SkRegion.h"
+#include "gpu/GrTypes.h"
+#include "gpu/GrXferProcessor.h"
 
 // See the comment above GrXPFactory's definition about this warning suppression.
 #if defined(__GNUC__)

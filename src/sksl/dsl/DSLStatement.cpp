@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/sksl/DSLStatement.h"
+#include "sksl/DSLStatement.h"
 
-#include "include/sksl/DSLBlock.h"
-#include "include/sksl/DSLExpression.h"
-#include "src/sksl/SkSLCompiler.h"
-#include "src/sksl/SkSLThreadContext.h"
-#include "src/sksl/ir/SkSLBlock.h"
-#include "src/sksl/ir/SkSLExpressionStatement.h"
-#include "src/sksl/ir/SkSLNop.h"
+#include "sksl/DSLBlock.h"
+#include "sksl/DSLExpression.h"
+#include "sksl/SkSLCompiler.h"
+#include "sksl/SkSLThreadContext.h"
+#include "sksl/ir/SkSLBlock.h"
+#include "sksl/ir/SkSLExpressionStatement.h"
+#include "sksl/ir/SkSLNop.h"
 
 #if !defined(SKSL_STANDALONE) && SK_SUPPORT_GPU
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
 #endif
 
 namespace SkSL {

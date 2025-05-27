@@ -7,8 +7,8 @@
 // This file is a part of a POC for more automated generation of binding code.
 // It can be edited manually (for now).
 
-#include "modules/skparagraph/include/DartTypes.h"
-#include "modules/skparagraph/include/Paragraph.h"
+#include "skparagraph/include/DartTypes.h"
+#include "skparagraph/include/Paragraph.h"
 
 #include <emscripten/bind.h>
 

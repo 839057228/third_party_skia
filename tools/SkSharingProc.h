@@ -11,9 +11,9 @@
 #include <unordered_map>
 #include <vector>
 
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkSerialProcs.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkSerialProcs.h"
 
 /**
  * This serial proc serializes each image it encounters only once, using their uniqueId as the

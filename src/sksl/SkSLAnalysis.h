@@ -8,9 +8,9 @@
 #ifndef SkSLAnalysis_DEFINED
 #define SkSLAnalysis_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/private/SkSLDefines.h"
-#include "include/private/SkSLSampleUsage.h"
+#include "core/SkSpan.h"
+#include "private/SkSLDefines.h"
+#include "private/SkSLSampleUsage.h"
 
 #include <memory>
 #include <set>

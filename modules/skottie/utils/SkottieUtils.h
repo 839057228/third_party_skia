@@ -8,9 +8,9 @@
 #ifndef SkottieUtils_DEFINED
 #define SkottieUtils_DEFINED
 
-#include "modules/skottie/include/ExternalLayer.h"
-#include "modules/skottie/include/Skottie.h"
-#include "modules/skottie/include/SkottieProperty.h"
+#include "skottie/include/ExternalLayer.h"
+#include "skottie/include/Skottie.h"
+#include "skottie/include/SkottieProperty.h"
 
 #include <memory>
 #include <string>

@@ -8,9 +8,9 @@
 #ifndef GrDataUtils_DEFINED
 #define GrDataUtils_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/private/GrTypesPriv.h"
-#include "include/private/SkTArray.h"
+#include "core/SkColor.h"
+#include "private/GrTypesPriv.h"
+#include "private/SkTArray.h"
 
 class GrImageInfo;
 class GrCPixmap;

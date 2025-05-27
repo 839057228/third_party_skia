@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/utils/SkShaperJSONWriter.h"
+#include "utils/SkShaperJSONWriter.h"
 
 #include <algorithm>
 #include <limits>
 #include <string>
 
-#include "src/utils/SkJSONWriter.h"
-#include "src/utils/SkUTF.h"
+#include "utils/SkJSONWriter.h"
+#include "utils/SkUTF.h"
 
 SkShaperJSONWriter::SkShaperJSONWriter(SkJSONWriter* JSONWriter, const char* utf8, size_t size)
         : fJSONWriter{JSONWriter}

@@ -7,9 +7,9 @@
 
 #include <jni.h>
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFontMgr.h"
-#include "modules/androidkit/src/Utils.h"
+#include "core/SkFont.h"
+#include "core/SkFontMgr.h"
+#include "androidkit/src/Utils.h"
 
 namespace {
 

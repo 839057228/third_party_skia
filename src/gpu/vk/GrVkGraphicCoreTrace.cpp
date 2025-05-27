@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "include/gpu/vk/GrVkGraphicCoreTrace.h"
-#include "src/gpu/vk/GrVkImage.h"
+#include "gpu/vk/GrVkGraphicCoreTrace.h"
+#include "gpu/vk/GrVkImage.h"
 
 #include <parameters.h>
 

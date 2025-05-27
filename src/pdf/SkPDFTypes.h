@@ -8,11 +8,11 @@
 #ifndef SkPDFTypes_DEFINED
 #define SkPDFTypes_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkTHash.h"
-#include "include/private/SkTo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/SkTHash.h"
+#include "private/SkTo.h"
 
 #include <memory>
 #include <new>

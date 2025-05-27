@@ -7,8 +7,8 @@
 
 #include "tools/viewer/SkRiveSlide.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkStream.h"
+#include "core/SkCanvas.h"
+#include "core/SkStream.h"
 
 #if defined(SK_ENABLE_SKRIVE)
 

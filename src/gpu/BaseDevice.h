@@ -8,9 +8,9 @@
 #ifndef BaseDevice_DEFINED
 #define BaseDevice_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/core/SkDevice.h"
+#include "core/SkImage.h"
+#include "private/GrTypesPriv.h"
+#include "core/SkDevice.h"
 
 class GrRenderTargetProxy;
 class GrSurfaceProxyView;

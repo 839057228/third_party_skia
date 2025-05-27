@@ -5,37 +5,37 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrBlurUtils.h"
+#include "gpu/GrBlurUtils.h"
 
 #if SK_GPU_V1
 
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/GrRecordingContext.h"
-#include "include/gpu/vk/GrVkGraphicCoreTraceInterface.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrFixedClip.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrStyle.h"
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/GrThreadSafeCache.h"
-#include "src/gpu/GrUtil.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/effects/GrTextureEffect.h"
-#include "src/gpu/geometry/GrStyledShape.h"
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/vk/GrVkGraphicCoreTraceInterface.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrFixedClip.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrStyle.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/GrThreadSafeCache.h"
+#include "gpu/GrUtil.h"
+#include "gpu/SkGr.h"
+#include "gpu/effects/GrTextureEffect.h"
+#include "gpu/geometry/GrStyledShape.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
 
-#include "include/core/SkPaint.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkMaskFilterBase.h"
-#include "src/core/SkMatrixProvider.h"
+#include "core/SkPaint.h"
+#include "core/SkDraw.h"
+#include "core/SkMaskFilterBase.h"
+#include "core/SkMatrixProvider.h"
 #ifdef SKIA_OHOS
-#include "src/core/SkSDFFilter.h"
+#include "core/SkSDFFilter.h"
 #endif
-#include "src/core/SkTLazy.h"
-#include "src/gpu/SkGr.h"
+#include "core/SkTLazy.h"
+#include "gpu/SkGr.h"
 
 static bool clip_bounds_quick_reject(const SkIRect& clipBounds, const SkIRect& rect) {
     return clipBounds.isEmpty() || rect.isEmpty() || !SkIRect::Intersects(clipBounds, rect);

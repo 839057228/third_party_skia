@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMatrix.h"
-#include "include/pathops/SkPathOps.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkPathPriv.h"
-#include "src/pathops/SkOpEdgeBuilder.h"
-#include "src/pathops/SkPathOpsCommon.h"
+#include "core/SkMatrix.h"
+#include "pathops/SkPathOps.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkPathPriv.h"
+#include "pathops/SkOpEdgeBuilder.h"
+#include "pathops/SkPathOpsCommon.h"
 
 static bool one_contour(const SkPath& path) {
     SkSTArenaAlloc<256> allocator;

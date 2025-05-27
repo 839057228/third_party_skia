@@ -8,8 +8,8 @@
 #ifndef RegionOp_DEFINED
 #define RegionOp_DEFINED
 
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/ops/GrOp.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/ops/GrOp.h"
 
 class GrPaint;
 class GrRecordingContext;

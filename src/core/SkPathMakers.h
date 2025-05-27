@@ -8,9 +8,9 @@
 #ifndef SkPathMakers_DEFINED
 #define SkPathMakers_DEFINED
 
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRRect.h"
+#include "core/SkPathTypes.h"
+#include "core/SkPoint.h"
+#include "core/SkRRect.h"
 
 template <unsigned N> class SkPath_PointIterator {
 public:

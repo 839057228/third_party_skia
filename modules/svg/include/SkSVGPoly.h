@@ -8,8 +8,8 @@
 #ifndef SkSVGPoly_DEFINED
 #define SkSVGPoly_DEFINED
 
-#include "include/core/SkPath.h"
-#include "modules/svg/include/SkSVGShape.h"
+#include "core/SkPath.h"
+#include "svg/include/SkSVGShape.h"
 
 // Handles <polygon> and <polyline> elements.
 class SkSVGPoly final : public SkSVGShape {

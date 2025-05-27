@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkJpegCodec.h"
+#include "codec/SkJpegCodec.h"
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkJpegDecoderMgr.h"
-#include "src/codec/SkParseEncodedOrigin.h"
+#include "codec/SkCodec.h"
+#include "core/SkStream.h"
+#include "core/SkTypes.h"
+#include "private/SkColorData.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkJpegDecoderMgr.h"
+#include "codec/SkParseEncodedOrigin.h"
 
 // stdio is needed for libjpeg-turbo
 #include <stdio.h>
-#include "src/codec/SkJpegUtility.h"
+#include "codec/SkJpegUtility.h"
 
 // This warning triggers false postives way too often in here.
 #if defined(__GNUC__) && !defined(__clang__)

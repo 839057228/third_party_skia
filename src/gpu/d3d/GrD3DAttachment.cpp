@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/d3d/GrD3DAttachment.h"
+#include "gpu/d3d/GrD3DAttachment.h"
 
-#include "src/gpu/d3d/GrD3DGpu.h"
+#include "gpu/d3d/GrD3DGpu.h"
 
 GrD3DAttachment::GrD3DAttachment(GrD3DGpu* gpu,
                                  SkISize dimensions,

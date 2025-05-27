@@ -8,9 +8,9 @@
 #ifndef SkSVGFeColorMatrix_DEFINED
 #define SkSVGFeColorMatrix_DEFINED
 
-#include "include/effects/SkColorMatrix.h"
-#include "modules/svg/include/SkSVGFe.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "effects/SkColorMatrix.h"
+#include "svg/include/SkSVGFe.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkSVGFeColorMatrix final : public SkSVGFe {
 public:

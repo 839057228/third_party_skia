@@ -3,7 +3,7 @@
 #ifndef stringslice_DEFINED
 #define stringslice_DEFINED
 
-#include "modules/skplaintexteditor/include/stringview.h"
+#include "skplaintexteditor/include/stringview.h"
 
 #include <memory>
 #include <cstddef>

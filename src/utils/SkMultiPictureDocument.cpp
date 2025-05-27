@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/utils/SkMultiPictureDocument.h"
+#include "utils/SkMultiPictureDocument.h"
 
-#include "include/core/SkPicture.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkSerialProcs.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTo.h"
-#include "include/utils/SkNWayCanvas.h"
-#include "src/utils/SkMultiPictureDocumentPriv.h"
+#include "core/SkPicture.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkSerialProcs.h"
+#include "core/SkStream.h"
+#include "private/SkTArray.h"
+#include "private/SkTo.h"
+#include "utils/SkNWayCanvas.h"
+#include "utils/SkMultiPictureDocumentPriv.h"
 
 #include <limits.h>
 #include <functional>

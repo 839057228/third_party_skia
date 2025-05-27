@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "src/core/SkRasterClip.h"
-#include "src/core/SkRegionPriv.h"
+#include "core/SkPath.h"
+#include "core/SkRasterClip.h"
+#include "core/SkRegionPriv.h"
 
 SkRasterClip::SkRasterClip(const SkRasterClip& that)
         : fIsBW(that.fIsBW)

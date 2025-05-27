@@ -8,10 +8,10 @@
 #ifndef GrDawnCaps_DEFINED
 #define GrDawnCaps_DEFINED
 
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrContextOptions.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/dawn/GrDawnUtil.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/GrCaps.h"
+#include "gpu/dawn/GrDawnUtil.h"
 
 class GrDawnCaps : public GrCaps {
 public:

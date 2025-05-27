@@ -8,12 +8,12 @@
 #ifndef SkSGGradient_DEFINED
 #define SkSGGradient_DEFINED
 
-#include "modules/sksg/include/SkSGRenderEffect.h"
+#include "sksg/include/SkSGRenderEffect.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkShader.h"
+#include "core/SkColor.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "core/SkShader.h"
 
 #include <vector>
 

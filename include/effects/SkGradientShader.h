@@ -8,7 +8,7 @@
 #ifndef SkGradientShader_DEFINED
 #define SkGradientShader_DEFINED
 
-#include "include/core/SkShader.h"
+#include "core/SkShader.h"
 
 /** \class SkGradientShader
 

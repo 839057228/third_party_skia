@@ -8,11 +8,11 @@
 #ifndef GrUniformDataManager_DEFINED
 #define GrUniformDataManager_DEFINED
 
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
 
-#include "include/private/GrTypesPriv.h"
-#include "include/private/SkTArray.h"
-#include "src/core/SkAutoMalloc.h"
+#include "private/GrTypesPriv.h"
+#include "private/SkTArray.h"
+#include "core/SkAutoMalloc.h"
 
 /**
  * Subclass of GrGLSLProgramDataManager used to store uniforms for a program in a CPU buffer that

@@ -28,7 +28,12 @@ if (skia_enable_skshaper) {
     if (!use_oh_skia) {
       deps = [ "../..:skia" ]
     } else {
-      include_dirs = [ "//third_party/skia" ]
+      include_dirs = [
+        "//third_party/skia",
+        "${skia_root_dir}/include",
+        "${skia_root_dir}/modules",
+        "${skia_root_dir}/src",
+      ]
       deps = []
     }
     defines = [ "SKSHAPER_IMPLEMENTATION=1" ]

@@ -8,12 +8,12 @@
 #ifndef SKSL_THREADCONTEXT
 #define SKSL_THREADCONTEXT
 
-#include "include/core/SkStringView.h"
-#include "include/private/SkSLModifiers.h"
-#include "src/sksl/SkSLMangler.h"
-#include "src/sksl/ir/SkSLProgram.h"
+#include "core/SkStringView.h"
+#include "private/SkSLModifiers.h"
+#include "sksl/SkSLMangler.h"
+#include "sksl/ir/SkSLProgram.h"
 #if !defined(SKSL_STANDALONE) && SK_SUPPORT_GPU
-#include "src/gpu/GrFragmentProcessor.h"
+#include "gpu/GrFragmentProcessor.h"
 #endif // !defined(SKSL_STANDALONE) && SK_SUPPORT_GPU
 #include <list>
 #include <stack>

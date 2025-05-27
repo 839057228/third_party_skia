@@ -7,7 +7,7 @@
 
 #include <jni.h>
 
-#include "include/core/SkPath.h"
+#include "core/SkPath.h"
 
 namespace {
 static void Path_Release(JNIEnv* env, jobject, jlong native_path) {

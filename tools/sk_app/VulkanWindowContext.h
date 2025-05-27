@@ -8,14 +8,14 @@
 #ifndef VulkanWindowContext_DEFINED
 #define VulkanWindowContext_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_VULKAN
 
-#include "include/gpu/vk/GrVkVulkan.h"
+#include "gpu/vk/GrVkVulkan.h"
 
-#include "include/gpu/vk/GrVkBackendContext.h"
-#include "src/gpu/vk/GrVkInterface.h"
+#include "gpu/vk/GrVkBackendContext.h"
+#include "gpu/vk/GrVkInterface.h"
 #include "tools/gpu/vk/VkTestUtils.h"
 #include "tools/sk_app/WindowContext.h"
 

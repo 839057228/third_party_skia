@@ -8,9 +8,9 @@
 #ifndef SkLatticeIter_DEFINED
 #define SkLatticeIter_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkScalar.h"
-#include "include/private/SkTArray.h"
+#include "core/SkCanvas.h"
+#include "core/SkScalar.h"
+#include "private/SkTArray.h"
 
 struct SkIRect;
 struct SkRect;

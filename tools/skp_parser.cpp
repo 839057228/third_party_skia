@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPicture.h"
-#include "include/core/SkStream.h"
-#include "include/utils/SkNullCanvas.h"
+#include "core/SkPicture.h"
+#include "core/SkStream.h"
+#include "utils/SkNullCanvas.h"
 #include "tools/debugger/DebugCanvas.h"
 
 #include <iostream>

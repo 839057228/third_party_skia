@@ -8,11 +8,11 @@
 #ifndef GrSurface_DEFINED
 #define GrSurface_DEFINED
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRect.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrTypes.h"
-#include "src/gpu/GrGpuResource.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRect.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrTypes.h"
+#include "gpu/GrGpuResource.h"
 
 class GrRenderTarget;
 class GrTexture;

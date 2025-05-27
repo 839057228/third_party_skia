@@ -9,10 +9,10 @@
 #ifndef GrGradientBitmapCache_DEFINED
 #define GrGradientBitmapCache_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkNoncopyable.h"
+#include "core/SkBitmap.h"
+#include "private/SkColorData.h"
+#include "private/SkMutex.h"
+#include "private/SkNoncopyable.h"
 
 class GrGradientBitmapCache : SkNoncopyable {
 public:

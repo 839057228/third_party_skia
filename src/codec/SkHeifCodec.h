@@ -8,17 +8,17 @@
 #ifndef SkHeifCodec_DEFINED
 #define SkHeifCodec_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkStream.h"
-#include "src/codec/SkFrameHolder.h"
-#include "src/codec/SkSwizzler.h"
+#include "codec/SkCodec.h"
+#include "codec/SkEncodedOrigin.h"
+#include "core/SkImageInfo.h"
+#include "core/SkStream.h"
+#include "codec/SkFrameHolder.h"
+#include "codec/SkSwizzler.h"
 
 #if __has_include("HeifDecoderAPI.h")
     #include "HeifDecoderAPI.h"
 #else
-    #include "src/codec/SkStubHeifDecoderAPI.h"
+    #include "codec/SkStubHeifDecoderAPI.h"
 #endif
 
 class SkHeifCodec : public SkCodec {

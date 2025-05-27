@@ -5,32 +5,32 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkMalloc.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkTPin.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkAdvancedTypefaceMetrics.h"
-#include "src/core/SkDescriptor.h"
-#include "src/core/SkFDot6.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkMaskGamma.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkTSearch.h"
-#include "src/ports/SkFontHost_FreeType_common.h"
-#include "src/sfnt/SkOTUtils.h"
-#include "src/utils/SkCallableTraits.h"
-#include "src/utils/SkMatrix22.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkPath.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "private/SkColorData.h"
+#include "private/SkMalloc.h"
+#include "private/SkMutex.h"
+#include "private/SkTPin.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
+#include "core/SkAdvancedTypefaceMetrics.h"
+#include "core/SkDescriptor.h"
+#include "core/SkFDot6.h"
+#include "core/SkFontDescriptor.h"
+#include "core/SkGlyph.h"
+#include "core/SkMask.h"
+#include "core/SkMaskGamma.h"
+#include "core/SkScalerContext.h"
+#include "core/SkTSearch.h"
+#include "ports/SkFontHost_FreeType_common.h"
+#include "sfnt/SkOTUtils.h"
+#include "utils/SkCallableTraits.h"
+#include "utils/SkMatrix22.h"
 
 #include <memory>
 #include <tuple>
@@ -1550,7 +1550,7 @@ void SkScalerContext_FreeType::emboldenIfNeeded(FT_Face face, FT_GlyphSlot glyph
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "src/core/SkUtils.h"
+#include "core/SkUtils.h"
 
 SkTypeface_FreeType::SkTypeface_FreeType(const SkFontStyle& style, bool isFixedPitch)
     : INHERITED(style, isFixedPitch)

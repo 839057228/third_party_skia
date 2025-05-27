@@ -8,9 +8,9 @@
 #ifndef SkImageFilterCache_DEFINED
 #define SkImageFilterCache_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRefCnt.h"
-#include "src/core/SkImageFilterTypes.h"
+#include "core/SkMatrix.h"
+#include "core/SkRefCnt.h"
+#include "core/SkImageFilterTypes.h"
 
 struct SkIPoint;
 class SkImageFilter;

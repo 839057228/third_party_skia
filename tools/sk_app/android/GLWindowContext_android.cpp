@@ -8,7 +8,7 @@
 
 #include <EGL/egl.h>
 #include <GLES/gl.h>
-#include "include/gpu/gl/GrGLInterface.h"
+#include "gpu/gl/GrGLInterface.h"
 #include "tools/sk_app/GLWindowContext.h"
 #include "tools/sk_app/android/WindowContextFactory_android.h"
 

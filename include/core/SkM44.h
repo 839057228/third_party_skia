@@ -8,9 +8,9 @@
 #ifndef SkM44_DEFINED
 #define SkM44_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
 
 struct SK_API SkV2 {
     float x, y;

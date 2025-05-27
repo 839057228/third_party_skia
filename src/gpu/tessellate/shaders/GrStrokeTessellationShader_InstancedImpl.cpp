@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/tessellate/shaders/GrStrokeTessellationShader.h"
+#include "gpu/tessellate/shaders/GrStrokeTessellationShader.h"
 
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
-#include "src/gpu/tessellate/StrokeFixedCountTessellator.h"
-#include "src/gpu/tessellate/WangsFormula.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/tessellate/StrokeFixedCountTessellator.h"
+#include "gpu/tessellate/WangsFormula.h"
 
 using skgpu::VertexWriter;
 

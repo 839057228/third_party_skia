@@ -8,9 +8,9 @@
 #include <jni.h>
 
 #include <string>
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkTileMode.h"
+#include "core/SkBlendMode.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkTileMode.h"
 
 namespace androidkit {
 namespace utils {

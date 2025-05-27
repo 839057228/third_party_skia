@@ -8,11 +8,11 @@
 #ifndef GrVkTexture_DEFINED
 #define GrVkTexture_DEFINED
 
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/core/SkLRUCache.h"
-#include "src/gpu/GrSamplerState.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/vk/GrVkImage.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "core/SkLRUCache.h"
+#include "gpu/GrSamplerState.h"
+#include "gpu/GrTexture.h"
+#include "gpu/vk/GrVkImage.h"
 
 class GrVkDescriptorSet;
 class GrVkGpu;

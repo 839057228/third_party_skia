@@ -1,9 +1,9 @@
 // Copyright 2019 Google LLC.
 #include <memory>
 
-#include "modules/skparagraph/include/FontArguments.h"
-#include "modules/skparagraph/include/ParagraphCache.h"
-#include "modules/skparagraph/src/ParagraphImpl.h"
+#include "skparagraph/include/FontArguments.h"
+#include "skparagraph/include/ParagraphCache.h"
+#include "skparagraph/src/ParagraphImpl.h"
 
 #ifdef OHOS_SUPPORT
 #include "log.h"

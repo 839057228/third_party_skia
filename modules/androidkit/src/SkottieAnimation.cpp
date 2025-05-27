@@ -7,8 +7,8 @@
 
 #include <jni.h>
 
-#include "modules/androidkit/src/Utils.h"
-#include "modules/skottie/include/Skottie.h"
+#include "androidkit/src/Utils.h"
+#include "skottie/include/Skottie.h"
 
 using namespace skottie;
 

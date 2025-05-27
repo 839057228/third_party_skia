@@ -5,10 +5,10 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkImageView.h"
-#include "src/gpu/vk/GrVkSamplerYcbcrConversion.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkImageView.h"
+#include "gpu/vk/GrVkSamplerYcbcrConversion.h"
+#include "gpu/vk/GrVkUtil.h"
 
 sk_sp<const GrVkImageView> GrVkImageView::Make(GrVkGpu* gpu,
                                                VkImage image,

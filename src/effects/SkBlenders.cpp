@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkScalar.h"
-#include "include/effects/SkBlenders.h"
-#include "include/effects/SkRuntimeEffect.h"
+#include "core/SkScalar.h"
+#include "effects/SkBlenders.h"
+#include "effects/SkRuntimeEffect.h"
 
 sk_sp<SkBlender> SkBlenders::Arithmetic(float k1, float k2, float k3, float k4,
                                         bool enforcePremul) {

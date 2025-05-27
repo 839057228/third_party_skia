@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
-#include "src/gpu/glsl/GrGLSL.h"
-#include "src/gpu/glsl/GrGLSLShaderBuilder.h"
+#include "gpu/glsl/GrGLSL.h"
+#include "gpu/glsl/GrGLSLShaderBuilder.h"
 
 GrShaderVar GrGLSLUniformHandler::getUniformMapping(const GrFragmentProcessor& owner,
                                                     SkString rawName) const {

@@ -9,15 +9,15 @@
 #define GrOpFlushState_DEFINED
 
 #include <utility>
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkArenaAllocList.h"
-#include "src/gpu/GrAppliedClip.h"
-#include "src/gpu/GrBufferAllocPool.h"
-#include "src/gpu/GrDeferredUpload.h"
-#include "src/gpu/GrMeshDrawTarget.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrRenderTargetProxy.h"
-#include "src/gpu/GrSurfaceProxyView.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkArenaAllocList.h"
+#include "gpu/GrAppliedClip.h"
+#include "gpu/GrBufferAllocPool.h"
+#include "gpu/GrDeferredUpload.h"
+#include "gpu/GrMeshDrawTarget.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrRenderTargetProxy.h"
+#include "gpu/GrSurfaceProxyView.h"
 
 class GrGpu;
 class GrOpsRenderPass;

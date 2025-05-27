@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMatrix.h"
-#include "src/core/SkImageFilterTypes.h"
-#include "src/core/SkImageFilter_Base.h"
-#include "src/core/SkMatrixPriv.h"
+#include "core/SkMatrix.h"
+#include "core/SkImageFilterTypes.h"
+#include "core/SkImageFilter_Base.h"
+#include "core/SkMatrixPriv.h"
 
 // Both [I]Vectors and Sk[I]Sizes are transformed as non-positioned values, i.e. go through
 // mapVectors() not mapPoints().

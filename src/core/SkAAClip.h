@@ -8,10 +8,10 @@
 #ifndef SkAAClip_DEFINED
 #define SkAAClip_DEFINED
 
-#include "include/core/SkClipOp.h"
-#include "include/core/SkRect.h"
-#include "src/core/SkAutoMalloc.h"
-#include "src/core/SkBlitter.h"
+#include "core/SkClipOp.h"
+#include "core/SkRect.h"
+#include "core/SkAutoMalloc.h"
+#include "core/SkBlitter.h"
 
 class SkPath;
 class SkRegion;

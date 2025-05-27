@@ -8,9 +8,9 @@
 #ifndef SkSGImage_DEFINED
 #define SkSGImage_DEFINED
 
-#include "modules/sksg/include/SkSGRenderNode.h"
+#include "sksg/include/SkSGRenderNode.h"
 
-#include "include/core/SkSamplingOptions.h"
+#include "core/SkSamplingOptions.h"
 
 class SkImage;
 

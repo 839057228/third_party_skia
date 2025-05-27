@@ -7,10 +7,10 @@
 
 #include <jni.h>
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkShader.h"
-#include "include/effects/SkImageFilters.h"
+#include "core/SkColorFilter.h"
+#include "core/SkPaint.h"
+#include "core/SkShader.h"
+#include "effects/SkImageFilters.h"
 
 namespace {
 

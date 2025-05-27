@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skottie/src/effects/Effects.h"
+#include "skottie/src/effects/Effects.h"
 
-#include "include/effects/SkGradientShader.h"
-#include "include/effects/SkShaderMaskFilter.h"
-#include "include/private/SkTPin.h"
-#include "modules/skottie/src/SkottieValue.h"
-#include "modules/sksg/include/SkSGRenderEffect.h"
+#include "effects/SkGradientShader.h"
+#include "effects/SkShaderMaskFilter.h"
+#include "private/SkTPin.h"
+#include "skottie/src/SkottieValue.h"
+#include "sksg/include/SkSGRenderEffect.h"
 #include "src/utils/SkJSON.h"
 
 #include <cmath>

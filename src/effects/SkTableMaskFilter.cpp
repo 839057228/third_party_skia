@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkString.h"
-#include "include/effects/SkTableMaskFilter.h"
-#include "include/private/SkFixed.h"
-#include "include/private/SkTPin.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkString.h"
+#include "effects/SkTableMaskFilter.h"
+#include "private/SkFixed.h"
+#include "private/SkTPin.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 
 class SkTableMaskFilterImpl : public SkMaskFilterBase {
 public:

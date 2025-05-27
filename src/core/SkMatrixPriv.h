@@ -8,10 +8,10 @@
 #ifndef SkMatrixPriv_DEFINE
 #define SkMatrixPriv_DEFINE
 
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
-#include "include/private/SkNx.h"
-#include "src/core/SkPointPriv.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
+#include "private/SkNx.h"
+#include "core/SkPointPriv.h"
 
 class SkMatrixPriv {
 public:

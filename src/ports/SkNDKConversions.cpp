@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/ports/SkNDKConversions.h"
+#include "ports/SkNDKConversions.h"
 
 namespace {
 static const struct {

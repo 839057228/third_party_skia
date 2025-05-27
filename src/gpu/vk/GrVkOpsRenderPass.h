@@ -8,14 +8,14 @@
 #ifndef GrVkOpsRenderPass_DEFINED
 #define GrVkOpsRenderPass_DEFINED
 
-#include "src/gpu/GrOpsRenderPass.h"
+#include "gpu/GrOpsRenderPass.h"
 
-#include "include/core/SkBlurTypes.h"
-#include "include/gpu/GrTypes.h"
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/vk/GrVkPipelineState.h"
-#include "src/gpu/vk/GrVkRenderPass.h"
+#include "core/SkBlurTypes.h"
+#include "gpu/GrTypes.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/GrColor.h"
+#include "gpu/vk/GrVkPipelineState.h"
+#include "gpu/vk/GrVkRenderPass.h"
 
 class GrVkFramebuffer;
 class GrVkGpu;
