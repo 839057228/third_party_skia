@@ -273,6 +273,9 @@ void Decorations::calculateThickness(TextStyle textStyle, std::shared_ptr<RSType
         }
     }
 #endif
+    if (textStyle.getDecorationThicknessMultiplier() < 0) {
+        textStyle.setDecorationThicknessMultiplier(0.0f);
+    }
     fThickness *= textStyle.getDecorationThicknessMultiplier();
 }
 
