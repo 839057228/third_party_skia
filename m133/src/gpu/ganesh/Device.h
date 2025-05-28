@@ -101,6 +101,8 @@ public:
 
     GrRecordingContext* recordingContext() const override { return fContext.get(); }
 
+    Device* asGpuDevice() { return this; }
+
     bool wait(int numSemaphores,
               const GrBackendSemaphore* waitSemaphores,
               bool deleteSemaphoresAfterWait);

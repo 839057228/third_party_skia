@@ -53,6 +53,10 @@
 #include "include/gpu/ganesh/gl/GrGLTypes.h"
 #endif
 
+#ifdef SK_VK_PARTIALRENDER
+#include "src/gpu/vk/GrVkDrawAreaManager.h"
+#endif
+
 #include <algorithm>
 #include <cstddef>
 #include <utility>
@@ -69,6 +73,11 @@ SkSurface_Ganesh::SkSurface_Ganesh(sk_sp<skgpu::ganesh::Device> device)
 }
 
 SkSurface_Ganesh::~SkSurface_Ganesh() {
+
+#ifdef SK_VK_PARTIALRENDER
+    GrVkDrawAreaManager::getInstance().clearSurface(this);
+#endif
+
     if (this->hasCachedImage()) {
         as_IB(this->refCachedImage())->generatingSurfaceIsDeleted();
     }
