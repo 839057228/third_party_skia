@@ -45,7 +45,7 @@
 #include "dng_xmp.h"
 #endif
 
-#include "zlib.h"
+#include "third_party/zlib/zlib.h"
 
 #if qDNGUseLibJPEG
 #include "dng_jpeglib.h"

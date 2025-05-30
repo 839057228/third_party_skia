@@ -209,7 +209,7 @@ sk_sp<GrVkBuffer> GrVkBuffer::MakeFromOHNativeBuffer(GrVkGpu* gpu,
     SkASSERT(nativeBuffer);
 
     VkBuffer buffer;
-    GrVkAlloc alloc;
+    skgpu::VulkanAlloc alloc;
 
     // create the buffer object
     VkBufferCreateInfo bufInfo{};
@@ -254,12 +254,12 @@ sk_sp<GrVkBuffer> GrVkBuffer::MakeFromOHNativeBuffer(GrVkGpu* gpu,
         return nullptr;
     }
 
-    if (!GrVkMemory::ImportAndBindBufferMemory(gpu, nativeBuffer, buffer, &alloc)) {
+    if (!skgpu::VulkanMemory::ImportAndBindBufferMemory(gpu, nativeBuffer, buffer, &alloc)) {
         VK_CALL(gpu, DestroyBuffer(gpu->device(), buffer, nullptr));
         return nullptr;
     }
 
-    return sk_sp<GrVkBuffer>(new GrVkBuffer(gpu, bufferSize, bufferType, accessPattern, buffer, alloc, nullptr));
+    return sk_sp<GrVkBuffer>(new GrVkBuffer(gpu, bufferSize, bufferType, accessPattern, buffer, alloc, nullptr, /*label=*/"MakeVkBuffer"));
 }
 
 void GrVkBuffer::vkMap(size_t readOffset, size_t readSize) {

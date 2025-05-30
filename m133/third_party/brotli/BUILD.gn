@@ -4,21 +4,35 @@
 # found in the LICENSE file.
 
 import("../third_party.gni")
+import("../../gn/skia.gni")
 
-third_party("brotli") {
-  public_include_dirs = [ "../externals/brotli/c/include" ]
+declare_args() {
+  if (skia_use_system_lib) {
+    skia_use_system_brotli = true
+  } else {
+    skia_use_system_brotli = is_official_build && !is_wasm
+  }
+}
+if (skia_use_system_brotli) {
+  source_set("brotli") {
+    external_deps = [ "brotli:brotli_shared" ]
+  }
+} else {
+  third_party("brotli") {
+    public_include_dirs = [ "../externals/brotli/c/include" ]
 
-  # Brotli is used by freetype and libjxl; they only need to decode brotli.
-  sources = [
-    "../externals/brotli/c/common/constants.c",
-    "../externals/brotli/c/common/context.c",
-    "../externals/brotli/c/common/dictionary.c",
-    "../externals/brotli/c/common/platform.c",
-    "../externals/brotli/c/common/shared_dictionary.c",
-    "../externals/brotli/c/common/transform.c",
-    "../externals/brotli/c/dec/bit_reader.c",
-    "../externals/brotli/c/dec/decode.c",
-    "../externals/brotli/c/dec/huffman.c",
-    "../externals/brotli/c/dec/state.c",
-  ]
+    # Brotli is used by freetype and libjxl; they only need to decode brotli.
+    sources = [
+      "../externals/brotli/c/common/constants.c",
+      "../externals/brotli/c/common/context.c",
+      "../externals/brotli/c/common/dictionary.c",
+      "../externals/brotli/c/common/platform.c",
+      "../externals/brotli/c/common/shared_dictionary.c",
+      "../externals/brotli/c/common/transform.c",
+      "../externals/brotli/c/dec/bit_reader.c",
+      "../externals/brotli/c/dec/decode.c",
+      "../externals/brotli/c/dec/huffman.c",
+      "../externals/brotli/c/dec/state.c",
+    ]
+  }
 }

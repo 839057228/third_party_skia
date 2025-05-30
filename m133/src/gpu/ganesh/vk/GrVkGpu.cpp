@@ -87,7 +87,7 @@ struct GrContextOptions;
 
 using namespace skia_private;
 
-#define VK_CALL(X) GR_VK_CALL(this->vkInterface(), X)
+#define VK_CALL(X) this->vkInterface()->fFunctions.f##X
 #define VK_CALL_RET(RET, X) GR_VK_CALL_RESULT(this, RET, X)
 
 constexpr uint8_t ASTC_HEADER_SIZE = 16;
@@ -921,8 +921,8 @@ static size_t fill_in_compressed_regions(GrStagingBufferManager* stagingBufferMa
     return bufferSize;
 }
 
-static size_t fill_in_compressed_regions(SkTArray<VkBufferImageCopy>* regions,
-                                         SkTArray<size_t>* individualMipOffsets,
+static size_t fill_in_compressed_regions(TArray<VkBufferImageCopy>* regions,
+                                         TArray<size_t>* individualMipOffsets,
                                          SkTextureCompressionType compression,
                                          SkISize dimensions,
                                          skgpu::Mipmapped mipmapped) {
@@ -934,8 +934,8 @@ static size_t fill_in_compressed_regions(SkTArray<VkBufferImageCopy>* regions,
     if (mipmapped == skgpu::Mipmapped::kYes) {
         mipmapLevelCount = SkMipmap::ComputeLevelCount(dimensions.width(), dimensions.height()) + 1;
     }
-    regions->reserve_back(mipmapLevelCount);
-    individualMipOffsets->reserve_back(mipmapLevelCount);
+    regions->reserve(mipmapLevelCount);
+    individualMipOffsets->reserve(mipmapLevelCount);
 
     size_t bufferSize = SkCompressedDataSize(compression,
                                              dimensions,
@@ -946,12 +946,12 @@ static size_t fill_in_compressed_regions(SkTArray<VkBufferImageCopy>* regions,
     for (int i = 0; i < mipmapLevelCount; ++i) {
         VkBufferImageCopy &region = regions->push_back();
         region.bufferOffset = (*individualMipOffsets)[i];
-        if (compression == SkTextureCompressionType::kASTC_RGBA8_4x4 ||
-            compression == SkTextureCompressionType::kASTC_RGBA8_6x6 ||
-            compression == SkTextureCompressionType::kASTC_RGBA8_8x8) {
-            region.bufferOffset += ASTC_HEADER_SIZE;
-        }
-        SkISize compressedDimensions = GrCompressedDimensions(compression, dimensions);
+        // if (compression == SkTextureCompressionType::kASTC_RGBA8_4x4 ||
+        //     compression == SkTextureCompressionType::kASTC_RGBA8_6x6 ||
+        //     compression == SkTextureCompressionType::kASTC_RGBA8_8x8) {
+        //     region.bufferOffset += ASTC_HEADER_SIZE;
+        // }
+        SkISize compressedDimensions = skgpu::CompressedDimensions(compression, dimensions);
         region.bufferRowLength = compressedDimensions.width();
         region.bufferImageHeight = compressedDimensions.height();
         region.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, SkToU32(i), 0, 1};
@@ -1169,8 +1169,8 @@ bool GrVkGpu::uploadTexDataCompressed(GrVkImage* uploadTexture,
     SkASSERT(uploadTexture->imageFormat() == vkFormat);
     SkASSERT(this->vkCaps().isVkFormatTexturable(vkFormat));
 
-    SkTArray<VkBufferImageCopy> regions;
-    SkTArray<size_t> individualMipOffsets;
+    TArray<VkBufferImageCopy> regions;
+    TArray<size_t> individualMipOffsets;
     SkDEBUGCODE(size_t combinedBufferSize =) fill_in_compressed_regions(&regions, &individualMipOffsets,
                                                                         compression, dimensions, mipMapped);
     SkASSERT(bufferSize == combinedBufferSize);
@@ -1192,7 +1192,7 @@ bool GrVkGpu::uploadTexDataCompressed(GrVkImage* uploadTexture,
     // Copy the buffer to the image.
     this->currentCommandBuffer()->copyBufferToImage(this, vkBuffer->vkBuffer(), uploadTexture,
                                                     VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-                                                    regions.count(), regions.begin());
+                                                    regions.size(), regions.begin());
     this->takeOwnershipOfBuffer(std::move(vkBuffer));
 
     return true;
@@ -1313,11 +1313,9 @@ sk_sp<GrTexture> GrVkGpu::onCreateCompressedTexture(SkISize dimensions,
                                                     GrProtected isProtected,
                                                     OH_NativeBuffer* nativeBuffer,
                                                     size_t bufferSize) {
-    RECORD_GPURESOURCE_CORETRACE_CALLER(GraphicCoreTrace::CoreFunction::
-        SKIA_GRVKGPU_ONCREATECOMPRESSEDTEXTURE_2);
     VkFormat pixelFormat;
-    SkAssertResult(format.asVkFormat(&pixelFormat));
-    SkASSERT(GrVkFormatIsCompressed(pixelFormat));
+    SkAssertResult(GrBackendFormats::AsVkFormat(format, &pixelFormat));
+    SkASSERT(skgpu::VkFormatIsCompressed(pixelFormat));
 
     int mipmapLevelCount = 1;
     GrMipmapStatus mipmapStatus = GrMipmapStatus::kNotAllocated;
@@ -1327,7 +1325,8 @@ sk_sp<GrTexture> GrVkGpu::onCreateCompressedTexture(SkISize dimensions,
     }
 
     sk_sp<GrVkTexture> texture = GrVkTexture::MakeNewTexture(this, budgeted, dimensions, pixelFormat,
-                                                             mipmapLevelCount, isProtected, mipmapStatus);
+                                                             mipmapLevelCount, isProtected, mipmapStatus,
+                                                             /*label=*/"VkGpu_CreateCompressedTexture");
     if (!texture) {
         return nullptr;
     }

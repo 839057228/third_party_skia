@@ -10,12 +10,15 @@
 #include "include/gpu/vk/VulkanMemoryAllocator.h"
 #include "include/gpu/vk/VulkanTypes.h"
 #include "src/gpu/vk/VulkanMemory.h"
+#include "src/core/SkTraceEvent.h"
+#include "src/gpu/ganesh/vk/GrVkUtil.h"
 
 #include <cstdint>
 #include <cstring>
 
 namespace skgpu {
 
+#define VK_CALL(GPU, X) GR_VK_CALL((GPU)->vkInterface(), X)
 using BufferUsage = VulkanMemoryAllocator::BufferUsage;
 
 static bool FindMemoryType(GrVkGpu *gpu, uint32_t typeFilter, VkMemoryPropertyFlags properties, uint32_t &typeIndex)
@@ -68,11 +71,11 @@ bool VulkanMemory::AllocBufferMemory(VulkanMemoryAllocator* allocator,
     return true;
 }
 
-bool GrVkMemory::ImportAndBindBufferMemory(GrVkGpu* gpu,
+bool VulkanMemory::ImportAndBindBufferMemory(GrVkGpu* gpu,
                                            OH_NativeBuffer *nativeBuffer,
                                            VkBuffer buffer,
-                                           GrVkAlloc* alloc) {
-    HITRACE_OHOS_NAME_ALWAYS("ImportAndBindBufferMemory");
+                                           VulkanAlloc* alloc) {
+    // HITRACE_OHOS_NAME_ALWAYS("ImportAndBindBufferMemory");
     VkDevice device = gpu->device();
     VkMemoryRequirements memReqs{};
     VK_CALL(gpu, GetBufferMemoryRequirements(device, buffer, &memReqs));

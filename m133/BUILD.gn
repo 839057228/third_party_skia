@@ -943,7 +943,7 @@ if (skia_lex) {
 
   action("run_sksllex") {
     script = "gn/run_sksllex.py"
-    deps = [ ":sksllex(${skia_root_dir}/gn/toolchain:$host_toolchain)" ]
+    deps = [ ":sksllex($host_toolchain)" ]
     sources = [ "src/sksl/lex/sksl.lex" ]
 
     # GN insists its outputs should go somewhere underneath target_out_dir, so we trick it with a
@@ -990,9 +990,9 @@ if (skia_compile_modules || skia_compile_sksl_tests) {
       "src/sksl/sksl_vert.sksl",
     ]
     skslc_dir = "$root_out_dir/"
-    if (host_toolchain != default_toolchain_name) {
-      skslc_dir += "$host_toolchain/"
-    }
+    # if (host_toolchain != default_toolchain_name) {
+    # skslc_dir += "$host_toolchain/"
+    # }
     outputs = [ "$skslc_dir/{{source_file_part}}" ]
   }
 }
@@ -1125,7 +1125,7 @@ if (skia_compile_modules) {
 # `Compile SkSL Tests` relies on skslc and the precompiled modules.
 if (skia_compile_sksl_tests) {
   # Build skslc.
-  skia_executable("skslc") {
+  ohos_executable("skslc") {
     defines = [
       "SKSL_STANDALONE",
       "SK_DISABLE_TRACING",
@@ -1153,25 +1153,27 @@ if (skia_compile_sksl_tests) {
     }
     sources += skia_sksl_codegen_sources
     sources += skia_sksl_core_sources
-    sources += skia_sksl_hlsl_sources
+    # sources += skia_sksl_hlsl_sources
     sources += skia_sksl_pipeline_sources
     sources += skia_sksl_tracing_sources
     sources += skia_sksl_validate_spirv_sources
-    sources += skia_sksl_validate_wgsl_sources
+    # sources += skia_sksl_validate_wgsl_sources
     include_dirs = [ "." ]
     deps = [
       ":run_sksllex",
-      "${skia_third_party_dir}/externals/dawn/src/tint/api:api",
-      "${skia_third_party_dir}/externals/spirv-tools:spvtools",
-      "${skia_third_party_dir}/externals/spirv-tools:spvtools_val",
-      "${skia_third_party_dir}/spirv-cross:spirv_cross",
+      # "${skia_third_party_dir}/externals/dawn/src/tint/api:api",
+      # "${skia_third_party_dir}/externals/spirv-tools:spvtools",
+      # "${skia_third_party_dir}/externals/spirv-tools:spvtools_val",
+      # "${skia_third_party_dir}/spirv-cross:spirv_cross",
     ]
+    external_deps = [ "spirv-tools:libdeqp_spirvtools" , "spirv-tools:libdeqp_spirvtools-val" ]
   }
 
   skslc_path = "$root_out_dir/"
-  if (host_toolchain != default_toolchain_name) {
-    skslc_path += "$host_toolchain/"
-  }
+  
+  # if (host_toolchain != default_toolchain_name) {
+  # skslc_path += "$host_toolchain/"
+  # }
   skslc_path += "skslc"
   if (host_os == "win") {
     skslc_path += ".exe"
@@ -1185,7 +1187,8 @@ if (skia_compile_sksl_tests) {
       script = "gn/compile_sksl_tests.py"
       deps = [
         ":sksl_modules",
-        ":skslc(${skia_root_dir}/gn/toolchain:$host_toolchain)",
+        # ":skslc(${skia_root_dir}/gn/toolchain:$host_toolchain)",
+        ":skslc($host_toolchain)",
       ]
       sources = []
       outputs = []
@@ -1313,7 +1316,7 @@ optional("gpu_shared") {
   public_defines = []
   public_deps = []
   frameworks = []
-  public_external_deps = []
+  external_deps = []
 
   sources = skia_shared_gpu_sources
   sources += skia_sksl_pipeline_sources
@@ -1356,7 +1359,7 @@ optional("gpu_shared") {
     public_defines += [ "SK_VULKAN" ]
     sources += skia_shared_vk_sources
     configs += [ ":use_skia_vulkan_headers" ]
-    public_external_deps += [ "vulkan-headers:vulkan_headers" ]
+    external_deps += [ "vulkan-headers:vulkan_headers" ]
     if (skia_enable_vulkan_debug_layers) {
       public_defines += [ "SK_ENABLE_VK_LAYERS" ]
     }
@@ -1472,7 +1475,7 @@ optional("gpu") {
     public += skia_gpu_vk_public
     sources += skia_gpu_vk_private
     configs += [ ":use_skia_vulkan_headers" ]
-    public_external_deps = [ "vulkan-headers:vulkan_headers" ]
+    external_deps += [ "vulkan-headers:vulkan_headers" ]
     if (is_fuchsia) {
       if (using_fuchsia_sdk) {
         public_deps += [ "$fuchsia_sdk_root/pkg:vulkan" ]
@@ -1584,6 +1587,7 @@ optional("jpeg_decode") {
     "src/codec/SkJpegSourceMgr.cpp",
     "src/codec/SkJpegUtility.cpp",
   ]
+  external_deps = [ "libjpeg-turbo:turbojpeg" ]
   if (skia_use_jpeg_gainmaps) {
     # Theoretically this doesn't need to be public, but this allows gn_to_bp.py to see it, and seems
     # to align with other codec support. See b/265939413
@@ -1603,7 +1607,7 @@ optional("jpeg_encode") {
   deps = [ "${skia_third_party_dir}/libjpeg-turbo:libjpegm133" ]
   public = skia_encode_jpeg_public
   sources = skia_encode_jpeg_srcs
-
+  external_deps = [ "libjpeg-turbo:turbojpeg" ]
   if (skia_use_jpeg_gainmaps) {
     deps += [ ":jpeg_mpf" ]
     sources += [ "src/encode/SkJpegGainmapEncoder.cpp" ]
@@ -1700,6 +1704,7 @@ optional("pdf") {
   }
   public = skia_pdf_public
   sources = skia_pdf_sources
+  external_deps += [ "harfbuzz:harfbuzz_static" ]
   sources_when_disabled = [ "src/pdf/SkDocument_PDF_None.cpp" ]
   if (skia_pdf_subset_harfbuzz) {
     deps += [ "${skia_third_party_dir}/harfbuzz" ]
@@ -1730,6 +1735,7 @@ optional("png_decode_libpng") {
   sources = [ "src/codec/SkIcoCodec.cpp" ] + skia_codec_png_base +
             skia_codec_libpng_srcs
   defines = [ "ICO_CODEC_HW_HIGH_QUALITY_DECODE" ]
+  external_deps = [ "libpng:libpng" ]
 }
 
 optional("png_encode") {
@@ -1742,6 +1748,7 @@ optional("png_encode") {
   public = skia_encode_png_public
   deps = [ "${skia_third_party_dir}/libpng" ]
   sources = skia_encode_png_srcs
+  external_deps = [ "libpng:libpng" ]
 }
 
 optional("raw") {
@@ -1753,7 +1760,7 @@ optional("raw") {
     "${skia_third_party_dir}/libjpeg-turbo:libjpegm133",
     "${skia_third_party_dir}/piex:piexm133",
   ]
-
+  external_deps = [ "piex:libpiex" , "dng_sdk:libdng_sdk" ]
   # SkRawCodec catches any exceptions thrown by dng_sdk, insulating the rest of
   # Skia.
   configs = [ "gn/portable:add_exceptions" ]
@@ -1778,6 +1785,7 @@ optional("typeface_freetype") {
 
   sources = skia_ports_freetype_sources
   sources_for_tests = [ "tests/FontScanner_FreeTypeTest.cpp" ]
+  external_deps += [ "freetype:freetype_static" ]
 }
 
 bazel_args = []
@@ -2340,7 +2348,7 @@ config("use_skia_vulkan_headers") {
 }
 
 config("vulkan_memory_allocator") {
-  include_dirs = [ "$skia_vulkan_memory_allocator_dir/include" ]
+  include_dirs = [ "third_party/vulkanmemoryallocator" ]
 }
 
 # Targets guarded by skia_enable_tools may use ${skia_third_party_dir} freely.
@@ -2995,6 +3003,7 @@ if (skia_enable_tools) {
       "${skia_third_party_dir}/libwebp:libwebpm133",
       "${skia_third_party_dir}/zlib",
     ]
+    external_deps = [ "libpng:libpng" , "zlib:libz" ]
     if (gm_test_enable_font) {
       deps += [
         "modules/skparagraph:tests",
@@ -3056,6 +3065,7 @@ if (skia_enable_tools) {
       ":skia",
       "${skia_third_party_dir}/libpng",
     ]
+    external_deps = [ "libpng:libpng" ]
   }
   if (target_cpu != "wasm") {
     test_app("convert-to-nia") {

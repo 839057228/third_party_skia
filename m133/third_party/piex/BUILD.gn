@@ -3,22 +3,34 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-declare_args() {
-}
-
+import("../../gn/skia.gni")
 import("../third_party.gni")
 
-third_party("piexm133") {
-  public_include_dirs = [ "../externals/piex" ]
+declare_args() {
+  if (skia_use_system_lib) {
+    skia_use_system_piex = true
+  } else {
+    skia_use_system_piex = is_official_build && !is_wasm
+  }
+}
 
-  defines = [ "BREAK_IF_DEBUGGING_AND_OUT_OF_RANGE" ]
+if (skia_use_system_piex) {
+  source_set("piexm133") {
+    external_deps = [ "piex:libpiex" ]
+  }
+} else {
+  third_party("piexm133") {
+    public_include_dirs = [ "../externals/piex" ]
 
-  sources = [
-    "../externals/piex/src/binary_parse/cached_paged_byte_array.cc",
-    "../externals/piex/src/binary_parse/range_checked_byte_ptr.cc",
-    "../externals/piex/src/image_type_recognition/image_type_recognition_lite.cc",
-    "../externals/piex/src/piex.cc",
-    "../externals/piex/src/tiff_directory/tiff_directory.cc",
-    "../externals/piex/src/tiff_parser.cc",
-  ]
+    defines = [ "BREAK_IF_DEBUGGING_AND_OUT_OF_RANGE" ]
+
+    sources = [
+      "../externals/piex/src/binary_parse/cached_paged_byte_array.cc",
+      "../externals/piex/src/binary_parse/range_checked_byte_ptr.cc",
+      "../externals/piex/src/image_type_recognition/image_type_recognition_lite.cc",
+      "../externals/piex/src/piex.cc",
+      "../externals/piex/src/tiff_directory/tiff_directory.cc",
+      "../externals/piex/src/tiff_parser.cc",
+    ]
+  }
 }
