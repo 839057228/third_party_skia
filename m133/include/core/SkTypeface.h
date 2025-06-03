@@ -109,6 +109,18 @@ public:
 
 #ifdef ENABLE_TEXT_ENHANCE
     static sk_sp<SkTypeface> MakeDefault();
+
+    /** Return a new typeface given a file. If the file does not exist, or is
+        not a valid font file, returns nullptr.
+    */
+    static sk_sp<SkTypeface> MakeFromFile(const char path[], int index = 0);
+
+    /** Return a new typeface given a stream. If the stream is
+        not a valid font file, returns nullptr. Ownership of the stream is
+        transferred, so the caller must not reference it again.
+    */
+    static sk_sp<SkTypeface> MakeFromStream(std::unique_ptr<SkStreamAsset> stream, int index = 0);
+
 #endif
 
     /** Return a new typeface based on this typeface but parameterized as specified in the
@@ -121,6 +133,7 @@ public:
 
 #ifdef ENABLE_TEXT_ENHANCE
     static std::vector<sk_sp<SkTypeface>> GetSystemFonts();
+    void getFontPath(SkString* path) const;
 #endif
 
     /**
@@ -344,6 +357,8 @@ public:
     void setIsCustomTypeface(bool isCustom);
     bool isThemeTypeface() const;
     void setIsThemeTypeface(bool isTheme);
+    uint32_t GetHash() const;
+    void SetHash(uint32_t hash);
 #endif
     // PRIVATE / EXPERIMENTAL -- do not call
     void filterRec(SkScalerContextRec* rec) const {
@@ -472,6 +487,7 @@ private:
     };
     static SkFontStyle FromOldStyle(Style oldStyle);
     static sk_sp<SkTypeface> GetDefaultTypeface(Style style = SkTypeface::kNormal);
+    mutable uint32_t hash_{0};
 #endif
     friend class SkFontPriv;         // getGlyphToUnicodeMap
 

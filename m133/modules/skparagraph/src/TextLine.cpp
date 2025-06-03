@@ -638,12 +638,12 @@ void TextLine::format(TextAlign align, SkScalar maxWidth) {
 
 #ifdef ENABLE_TEXT_ENHANCE
 SkScalar TextLine::autoSpacing() {
-    if (!TextParameter::GetAutoSpacingEnable()) {
+    if (!TextParameter::GetAutoSpacingEnable() && (!fOwner->paragraphStyle().getEnableAutoSpace())) {
         return 0;
     }
     SkScalar spacing = 0.0;
-    auto prevCluster = fOwner->cluster(fClusterRange.start);
-    for (auto clusterIndex = fClusterRange.start + 1; clusterIndex < fClusterRange.end;
+    auto prevCluster = fOwner->cluster(fGhostClusterRange.start);
+    for (auto clusterIndex = fGhostClusterRange.start + 1; clusterIndex < fGhostClusterRange.end;
          ++clusterIndex) {
         auto prevSpacing = spacing;
         auto& cluster = fOwner->cluster(clusterIndex);
@@ -775,7 +775,6 @@ void TextLine::buildTextBlob(TextRange textRange,
     SkTextBlobBuilder builder;
     context.run->copyTo(builder, SkToU32(context.pos), context.size);
     record.fClippingNeeded = context.clippingNeeded;
-
     if (context.clippingNeeded) {
         record.fClipRect = extendHeight(context).makeOffset(this->offset());
     } else {
@@ -1456,21 +1455,14 @@ std::unique_ptr<Run> TextLine::shapeString(const SkString& str, const Cluster* c
                 fOwner->getUnicode(), fallback ? fallback : SkFontMgr::RefEmpty());
 #endif
 
-#ifdef ENABLE_TEXT_ENHANCE
-        shaper->shape(str.c_str(),
-                      str.size(),
-                      font,
-                      true,
-                      std::numeric_limits<SkScalar>::max(),
-                      &handler);
-        auto run = handler.run();
-        run->fTextRange = TextRange(0, str.size());
-        run->fOwner = fOwner;
-        return run;
-#else
         const SkBidiIterator::Level defaultLevel = SkBidiIterator::kLTR;
+#ifdef ENABLE_TEXT_ENHANCE
+        const char* utf8 = str.c_str();
+        size_t utf8Bytes = str.size();
+#else
         const char* utf8 = ellipsis.c_str();
         size_t utf8Bytes = ellipsis.size();
+#endif
 
         std::unique_ptr<SkShaper::BiDiRunIterator> bidi = SkShapers::unicode::BidiRunIterator(
                 fOwner->getUnicode(), utf8, utf8Bytes, defaultLevel);
@@ -1484,8 +1476,13 @@ std::unique_ptr<Run> TextLine::shapeString(const SkString& str, const Cluster* c
                 SkShapers::HB::ScriptRunIterator(utf8, utf8Bytes);
         SkASSERT(script);
 
+#ifdef ENABLE_TEXT_ENHANCE
+        std::unique_ptr<SkShaper::FontRunIterator> fontRuns = SkShaper::MakeFontMgrRunIterator(
+                utf8, utf8Bytes, font, RSFontMgr::CreateDefaultFontMgr());
+#else
         std::unique_ptr<SkShaper::FontRunIterator> fontRuns = SkShaper::MakeFontMgrRunIterator(
                 utf8, utf8Bytes, font, fallback ? fallback : SkFontMgr::RefEmpty());
+#endif
         SkASSERT(fontRuns);
 
         shaper->shape(utf8,
@@ -1499,10 +1496,13 @@ std::unique_ptr<Run> TextLine::shapeString(const SkString& str, const Cluster* c
                       std::numeric_limits<SkScalar>::max(),
                       &handler);
         auto ellipsisRun = handler.run();
+#ifdef ENABLE_TEXT_ENHANCE
+        ellipsisRun->fTextRange = TextRange(0, str.size());
+#else
         ellipsisRun->fTextRange = TextRange(0, ellipsis.size());
+#endif
         ellipsisRun->fOwner = fOwner;
         return ellipsisRun;
-#endif
     };
 #ifdef ENABLE_TEXT_ENHANCE
     // Check all allowed fonts
@@ -1857,7 +1857,7 @@ SkScalar TextLine::iterateThroughSingleRunByStyles(TextAdjustment textAdjustment
             auto block = fOwner->styles().begin() + index;
 #ifdef ENABLE_TEXT_ENHANCE
             TextRange intersect = intersected(
-                block->fRange, TextRange(run->textRange().start - 1, run->textRange().end));
+                    block->fRange, TextRange(run->textRange().start - 1, run->textRange().end));
             if (intersect.width() > 0) {
                 visitor(fTextRangeReplacedByEllipsis, block->fStyle, clipContext);
                 return run->advance().fX;
@@ -2599,7 +2599,7 @@ PositionWithAffinity TextLine::getGlyphPositionAtCoordinate(SkScalar dx) {
                 auto clusterEnd8 = context.run->globalClusterIndex(found + 1);
                 auto graphemes = fOwner->countSurroundingGraphemes({clusterIndex8, clusterEnd8});
 #ifdef ENABLE_TEXT_ENHANCE
-                SkScalar center = (context.clip.right() + context.clip.left()) / 2;
+                SkScalar center = glyphemePosLeft + glyphemesWidth * fOwner->getTextSplitRatio();
 #else
                 SkScalar center = glyphemePosLeft + glyphemesWidth / 2;
 #endif
