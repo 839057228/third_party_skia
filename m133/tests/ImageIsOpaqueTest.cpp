@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPicture.h"  // IWYU pragma: keep
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTypes.h"
+#include "core/SkAlphaType.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPicture.h"  // IWYU pragma: keep
+#include "core/SkPixmap.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
+#include "core/SkTypes.h"
 #include "include/gpu/GpuTypes.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/SkSurfaceGanesh.h"
-#include "tests/CtsEnforcement.h"
-#include "tests/Test.h"
+#include "CtsEnforcement.h"
+#include "Test.h"
 #include "tools/DecodeUtils.h"
 #include "tools/Resources.h"
 
@@ -62,7 +62,7 @@ DEF_GANESH_TEST_FOR_RENDERING_CONTEXTS(ImageIsOpaqueTest_Gpu,
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-#include "include/core/SkPictureRecorder.h"
+#include "core/SkPictureRecorder.h"
 
 static sk_sp<SkPicture> make_picture() {
     SkPictureRecorder recorder;

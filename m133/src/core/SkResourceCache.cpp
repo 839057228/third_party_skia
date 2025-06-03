@@ -5,27 +5,27 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkResourceCache.h"
+#include "core/SkResourceCache.h"
 
-#include "include/core/SkGraphics.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTraceMemoryDump.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkMutex.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkCachedData.h"
-#include "src/core/SkChecksum.h"
-#include "src/core/SkImageFilter_Base.h"
-#include "src/core/SkMessageBus.h"
-#include "src/core/SkTHash.h"
+#include "core/SkGraphics.h"
+#include "core/SkString.h"
+#include "core/SkTraceMemoryDump.h"
+#include "core/SkTypes.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkMutex.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTo.h"
+#include "core/SkCachedData.h"
+#include "core/SkChecksum.h"
+#include "core/SkImageFilter_Base.h"
+#include "core/SkMessageBus.h"
+#include "core/SkTHash.h"
 
 #if defined(SK_USE_DISCARDABLE_SCALEDIMAGECACHE)
-#include "include/private/chromium/SkDiscardableMemory.h"
+#include "private/chromium/SkDiscardableMemory.h"
 #endif
 
 #include <algorithm>

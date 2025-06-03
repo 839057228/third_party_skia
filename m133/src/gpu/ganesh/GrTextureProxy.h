@@ -8,15 +8,15 @@
 #ifndef GrTextureProxy_DEFINED
 #define GrTextureProxy_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ResourceKey.h"
-#include "src/gpu/ganesh/GrSurface.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrSurfaceProxyPriv.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "gpu/GpuTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ResourceKey.h"
+#include "gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrSurfaceProxyPriv.h"
 
 #include <cstddef>
 #include <memory>

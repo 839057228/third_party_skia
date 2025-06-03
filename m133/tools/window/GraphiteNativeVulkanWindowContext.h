@@ -7,7 +7,7 @@
 #ifndef GraphiteVulkanWindowContext_DEFINED
 #define GraphiteVulkanWindowContext_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_VULKAN
 

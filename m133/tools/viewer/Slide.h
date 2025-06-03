@@ -8,9 +8,9 @@
 #ifndef Slide_DEFINED
 #define Slide_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
 #include "tools/Registry.h"
 #include "tools/skui/InputState.h"
 #include "tools/skui/ModifierKey.h"

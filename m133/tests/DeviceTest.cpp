@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/core/SkTypes.h"
+#include "core/SkBitmap.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurfaceProps.h"
+#include "core/SkTypes.h"
 #include "include/gpu/GpuTypes.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/GrTypes.h"
 #include "include/gpu/ganesh/SkImageGanesh.h"
-#include "src/core/SkDevice.h"
-#include "src/core/SkSpecialImage.h"
+#include "core/SkDevice.h"
+#include "core/SkSpecialImage.h"
 #include "src/gpu/SkBackingFit.h"
 #include "src/gpu/ganesh/Device.h"
 #include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "tests/CtsEnforcement.h"
-#include "tests/Test.h"
+#include "CtsEnforcement.h"
+#include "Test.h"
 
 struct GrContextOptions;
 

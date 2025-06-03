@@ -9,12 +9,12 @@
  * exit code will be 0.
  */
 
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
 #include "tests/Test.h"
 #include "tests/TestHarness.h"
-#include "tools/flags/CommandLineFlags.h"
+#include "flags/CommandLineFlags.h"
 #include "tools/testrunners/common/TestRunner.h"
 
 #if defined(SK_GANESH)

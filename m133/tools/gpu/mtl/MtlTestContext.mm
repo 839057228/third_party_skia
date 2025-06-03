@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/mtl/MtlTestContext.h"
+#include "mtl/MtlTestContext.h"
 
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/mtl/GrMtlDirectContext.h"
-#include "src/gpu/ganesh/mtl/GrMtlUtil.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/mtl/GrMtlDirectContext.h"
+#include "gpu/ganesh/mtl/GrMtlUtil.h"
 
 #import <Metal/Metal.h>
 

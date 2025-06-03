@@ -8,13 +8,13 @@
 #ifndef SkTiledImageUtils_DEFINED
 #define SkTiledImageUtils_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAPI.h"
 
 #include <cstdint>
 

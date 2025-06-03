@@ -11,7 +11,7 @@
 #import <Metal/Metal.h>
 
 #include "src/core/SkChecksum.h"
-#include "src/gpu/ganesh/GrManagedResource.h"
+#include "gpu/ganesh/GrManagedResource.h"
 #include <atomic>
 
 class GrSamplerState;

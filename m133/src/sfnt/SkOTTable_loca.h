@@ -8,8 +8,8 @@
 #ifndef SkOTTable_loca_DEFINED
 #define SkOTTable_loca_DEFINED
 
-#include "src/base/SkEndian.h"
-#include "src/sfnt/SkOTTableTypes.h"
+#include "base/SkEndian.h"
+#include "sfnt/SkOTTableTypes.h"
 
 #pragma pack(push, 1)
 

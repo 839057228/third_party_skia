@@ -8,9 +8,9 @@
 #ifndef skgpu_VulkanAMDMemoryAllocator_DEFINED
 #define skgpu_VulkanAMDMemoryAllocator_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/vk/VulkanMemoryAllocator.h"
-#include "include/gpu/vk/VulkanTypes.h"
+#include "core/SkRefCnt.h"
+#include "gpu/vk/VulkanMemoryAllocator.h"
+#include "gpu/vk/VulkanTypes.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
 #include "src/gpu/vk/vulkanmemoryallocator/VulkanMemoryAllocatorWrapper.h"
 

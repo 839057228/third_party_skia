@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_geom_AnalyticBlurMask_DEFINED
 #define skgpu_graphite_geom_AnalyticBlurMask_DEFINED
 
-#include "include/core/SkM44.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkM44.h"
+#include "core/SkRefCnt.h"
 #include "src/gpu/graphite/TextureProxy.h"
 #include "src/gpu/graphite/geom/Rect.h"
 

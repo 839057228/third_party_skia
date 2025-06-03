@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/SkImageGanesh.h"
-#include "src/core/SkImagePriv.h"
+#include "gm.h"
+#include "codec/SkCodec.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/SkImageGanesh.h"
+#include "core/SkImagePriv.h"
 #include "tools/DecodeUtils.h"
 #include "tools/Resources.h"
 
@@ -27,7 +27,7 @@
 #include <memory>
 
 #if defined(SK_GRAPHITE)
-#include "include/gpu/graphite/Image.h"
+#include "gpu/graphite/Image.h"
 #endif
 
 sk_sp<SkImage> make_raster_image(const char* path) {

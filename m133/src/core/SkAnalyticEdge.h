@@ -8,11 +8,11 @@
 #ifndef SkAnalyticEdge_DEFINED
 #define SkAnalyticEdge_DEFINED
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFixed.h"
-#include "include/private/base/SkSafe32.h"
-#include "src/core/SkEdge.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFixed.h"
+#include "private/base/SkSafe32.h"
+#include "core/SkEdge.h"
 
 #include <cstdint>
 

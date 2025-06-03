@@ -7,10 +7,10 @@
 #ifndef SkTriColorShader_DEFINED
 #define SkTriColorShader_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkColorData.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkMatrix.h"
+#include "core/SkTypes.h"
+#include "private/SkColorData.h"
+#include "shaders/SkShaderBase.h"
 
 struct SkPoint;
 struct SkStageRec;

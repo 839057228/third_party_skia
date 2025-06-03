@@ -7,8 +7,8 @@
 
 #include "src/gpu/vk/VulkanUtilsPriv.h"
 
-#include "include/gpu/vk/VulkanBackendContext.h"
-#include "include/private/base/SkDebug.h"
+#include "gpu/vk/VulkanBackendContext.h"
+#include "private/base/SkDebug.h"
 #include "src/gpu/vk/VulkanInterface.h"
 
 #include <algorithm>

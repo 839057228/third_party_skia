@@ -8,10 +8,10 @@
 #ifndef GrGLSemaphore_DEFINED
 #define GrGLSemaphore_DEFINED
 
-#include "include/gpu/ganesh/GrBackendSemaphore.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/ganesh/GrSemaphore.h"
+#include "gpu/ganesh/GrBackendSemaphore.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "private/base/SkAssert.h"
+#include "gpu/ganesh/GrSemaphore.h"
 
 #include <memory>
 

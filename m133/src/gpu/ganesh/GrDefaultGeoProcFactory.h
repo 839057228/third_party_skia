@@ -9,7 +9,7 @@
 #define GrDefaultGeoProcFactory_DEFINED
 
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkAssert.h"
+#include "private/base/SkAssert.h"
 
 #include <cstdint>
 

@@ -7,12 +7,12 @@
 
 #include "src/text/gpu/SDFMaskFilter.h"
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "src/core/SkDistanceFieldGen.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkMaskFilterBase.h"
+#include "core/SkFlattenable.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkDistanceFieldGen.h"
+#include "core/SkMask.h"
+#include "core/SkMaskFilterBase.h"
 
 class SkMatrix;
 class SkReadBuffer;

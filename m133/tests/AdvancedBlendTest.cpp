@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBlendMode.h"
+#include "core/SkBlendMode.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/private/SkColorData.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "private/SkColorData.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/gpu/Blend.h"
 #include "src/gpu/ganesh/GrCaps.h"
 #include "src/gpu/ganesh/GrDirectContextPriv.h"
@@ -18,8 +18,8 @@
 #include "src/gpu/ganesh/GrUserStencilSettings.h"
 #include "src/gpu/ganesh/GrXferProcessor.h"
 #include "src/gpu/ganesh/effects/GrCustomXfermode.h"
-#include "tests/CtsEnforcement.h"
-#include "tests/Test.h"
+#include "CtsEnforcement.h"
+#include "Test.h"
 
 #include <utility>
 

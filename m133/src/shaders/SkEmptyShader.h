@@ -7,9 +7,9 @@
 #ifndef SkEmptyShader_DEFINED
 #define SkEmptyShader_DEFINED
 
-#include "src/shaders/SkShaderBase.h"
+#include "shaders/SkShaderBase.h"
 
-#include "include/core/SkFlattenable.h"
+#include "core/SkFlattenable.h"
 
 class SkReadBuffer;
 class SkWriteBuffer;

@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "src/shaders/SkBlendShader.h"
+#include "shaders/SkBlendShader.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkBlender.h"
-#include "include/core/SkData.h"
-#include "include/core/SkFlattenable.h"
+#include "core/SkBlendMode.h"
+#include "core/SkBlender.h"
+#include "core/SkData.h"
+#include "core/SkFlattenable.h"
 #include "include/effects/SkRuntimeEffect.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkBlendModePriv.h"
-#include "src/core/SkBlenderBase.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkKnownRuntimeEffects.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpContexts.h"
-#include "src/core/SkRasterPipelineOpList.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/shaders/SkShaderBase.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkBlendModePriv.h"
+#include "core/SkBlenderBase.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkKnownRuntimeEffects.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpContexts.h"
+#include "core/SkRasterPipelineOpList.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
+#include "shaders/SkShaderBase.h"
 
 #include <optional>
 

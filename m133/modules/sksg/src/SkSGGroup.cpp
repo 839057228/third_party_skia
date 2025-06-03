@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGGroup.h"
+#include "sksg/include/SkSGGroup.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "modules/sksg/include/SkSGNode.h"
+#include "core/SkCanvas.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "sksg/include/SkSGNode.h"
 
 #include <algorithm>
 

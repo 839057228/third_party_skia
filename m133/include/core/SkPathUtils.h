@@ -7,8 +7,8 @@
 #ifndef SkPathUtils_DEFINED
 #define SkPathUtils_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
 
 class SkMatrix;
 class SkPaint;

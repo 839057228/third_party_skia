@@ -8,8 +8,8 @@
 #ifndef SkDashPathPriv_DEFINED
 #define SkDashPathPriv_DEFINED
 
-#include "include/core/SkPathEffect.h"
-#include "src/core/SkPathEffectBase.h"
+#include "core/SkPathEffect.h"
+#include "core/SkPathEffectBase.h"
 
 namespace SkDashPath {
     /**

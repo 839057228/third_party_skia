@@ -8,16 +8,16 @@
 #ifndef QuadPerEdgeAA_DEFINED
 #define QuadPerEdgeAA_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/geometry/GrQuad.h"
-#include "src/gpu/ganesh/geometry/GrQuadUtils.h"
-#include "src/gpu/ganesh/ops/TextureOp.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/geometry/GrQuad.h"
+#include "gpu/ganesh/geometry/GrQuadUtils.h"
+#include "gpu/ganesh/ops/TextureOp.h"
 
 #include <cstddef>
 

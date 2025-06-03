@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "tests/Test.h"
+#include "Test.h"
 
-#include "include/core/SkBlendMode.h"
-#include "src/base/SkArenaAlloc.h"
+#include "core/SkBlendMode.h"
+#include "base/SkArenaAlloc.h"
 #include "src/gpu/Swizzle.h"
 #include "src/gpu/graphite/ContextPriv.h"
 #include "src/gpu/graphite/ContextUtils.h"

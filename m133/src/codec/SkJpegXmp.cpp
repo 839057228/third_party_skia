@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkJpegXmp.h"
+#include "codec/SkJpegXmp.h"
 
-#include "include/private/SkGainmapInfo.h"
-#include "include/utils/SkParse.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkJpegConstants.h"
-#include "src/core/SkMD5.h"
-#include "src/xml/SkDOM.h"
+#include "private/SkGainmapInfo.h"
+#include "utils/SkParse.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkJpegConstants.h"
+#include "core/SkMD5.h"
+#include "xml/SkDOM.h"
 
 #include <string>
 #include <tuple>

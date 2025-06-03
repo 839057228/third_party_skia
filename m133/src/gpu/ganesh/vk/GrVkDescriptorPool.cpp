@@ -5,10 +5,10 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/ganesh/vk/GrVkDescriptorPool.h"
+#include "gpu/ganesh/vk/GrVkDescriptorPool.h"
 
-#include "src/gpu/ganesh/vk/GrVkGpu.h"
-#include "src/gpu/ganesh/vk/GrVkUtil.h"
+#include "gpu/ganesh/vk/GrVkGpu.h"
+#include "gpu/ganesh/vk/GrVkUtil.h"
 
 #include <string.h>
 

@@ -8,12 +8,12 @@
  * test runners (such as DM) to support GPU backends.
  */
 
-#include "tests/Test.h"
+#include "Test.h"
 
-#include "include/gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrDirectContext.h"
 
 #if defined(SK_GRAPHITE)
-#include "include/gpu/graphite/Context.h"
+#include "gpu/graphite/Context.h"
 #include "tools/graphite/ContextFactory.h"
 #endif
 

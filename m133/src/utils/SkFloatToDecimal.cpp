@@ -7,7 +7,7 @@
 
 #include "src/utils/SkFloatToDecimal.h"
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #include <cfloat>
 #include <cmath>

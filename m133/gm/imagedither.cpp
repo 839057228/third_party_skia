@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkSurface.h"
-#include "include/effects/SkGradientShader.h"
-#include "include/effects/SkRuntimeEffect.h"
+#include "gm.h"
+#include "core/SkAlphaType.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkColorType.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkSurface.h"
+#include "effects/SkGradientShader.h"
+#include "effects/SkRuntimeEffect.h"
 
 sk_sp<SkBlender> stretch_colors_blender() {
     return SkRuntimeEffect::MakeForBlender(SkString(

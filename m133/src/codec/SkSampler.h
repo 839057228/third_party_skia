@@ -7,10 +7,10 @@
 #ifndef SkSampler_DEFINED
 #define SkSampler_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "src/codec/SkCodecPriv.h"
+#include "codec/SkCodec.h"
+#include "core/SkTypes.h"
+#include "private/base/SkNoncopyable.h"
+#include "codec/SkCodecPriv.h"
 
 #include <cstddef>
 

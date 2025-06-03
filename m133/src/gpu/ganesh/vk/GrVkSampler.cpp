@@ -5,18 +5,18 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/ganesh/vk/GrVkSampler.h"
+#include "gpu/ganesh/vk/GrVkSampler.h"
 
-#include "include/core/SkSamplingOptions.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/vk/VulkanTypes.h"
-#include "include/private/base/SkTo.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/vk/GrVkCaps.h"
-#include "src/gpu/ganesh/vk/GrVkGpu.h"
-#include "src/gpu/ganesh/vk/GrVkResourceProvider.h"
-#include "src/gpu/ganesh/vk/GrVkSamplerYcbcrConversion.h"
-#include "src/gpu/ganesh/vk/GrVkUtil.h"
+#include "core/SkSamplingOptions.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/vk/VulkanTypes.h"
+#include "private/base/SkTo.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/vk/GrVkCaps.h"
+#include "gpu/ganesh/vk/GrVkGpu.h"
+#include "gpu/ganesh/vk/GrVkResourceProvider.h"
+#include "gpu/ganesh/vk/GrVkSamplerYcbcrConversion.h"
+#include "gpu/ganesh/vk/GrVkUtil.h"
 
 #include <string.h>
 #include <algorithm>

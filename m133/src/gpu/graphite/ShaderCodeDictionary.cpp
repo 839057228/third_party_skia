@@ -7,7 +7,7 @@
 
 #include "src/gpu/graphite/ShaderCodeDictionary.h"
 
-#include "include/core/SkTileMode.h"
+#include "core/SkTileMode.h"
 #include "include/effects/SkRuntimeEffect.h"
 #include "src/core/SkColorSpaceXformSteps.h"
 #include "src/core/SkRuntimeEffectPriv.h"

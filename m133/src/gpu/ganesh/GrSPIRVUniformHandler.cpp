@@ -4,15 +4,15 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/GrSPIRVUniformHandler.h"
+#include "gpu/ganesh/GrSPIRVUniformHandler.h"
 
-#include "include/core/SkString.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkString.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "private/base/SkAssert.h"
 #include "src/core/SkSLTypeShared.h"
-#include "src/gpu/ganesh/GrShaderVar.h"
-#include "src/gpu/ganesh/GrUtil.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/ganesh/GrShaderVar.h"
+#include "gpu/ganesh/GrUtil.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
 
 #include <string.h>
 #include <algorithm>

@@ -5,27 +5,27 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/vk/VkTestHelper.h"
+#include "vk/VkTestHelper.h"
 
 #if defined(SK_VULKAN)
 
-#include "include/core/SkSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/gpu/vk/VulkanBackendContext.h"
-#include "include/gpu/vk/VulkanMemoryAllocator.h"
+#include "core/SkSurface.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/vk/VulkanBackendContext.h"
+#include "gpu/vk/VulkanMemoryAllocator.h"
 #include "tests/TestType.h"
-#include "tools/gpu/ProtectedUtils.h"
-#include "tools/gpu/vk/VkTestUtils.h"
+#include "ProtectedUtils.h"
+#include "vk/VkTestUtils.h"
 
 #if defined(SK_GANESH)
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/vk/GrVkDirectContext.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/vk/GrVkDirectContext.h"
 #endif
 
 #if defined(SK_GRAPHITE)
-#include "include/gpu/graphite/Context.h"
-#include "include/gpu/graphite/vk/VulkanGraphiteUtils.h"
-#include "src/gpu/graphite/ContextOptionsPriv.h"
+#include "gpu/graphite/Context.h"
+#include "gpu/graphite/vk/VulkanGraphiteUtils.h"
+#include "gpu/graphite/ContextOptionsPriv.h"
 #endif
 
 #define ACQUIRE_INST_VK_PROC(name)                                                               \

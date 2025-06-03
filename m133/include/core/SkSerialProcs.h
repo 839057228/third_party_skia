@@ -8,8 +8,8 @@
 #ifndef SkSerialProcs_DEFINED
 #define SkSerialProcs_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
 
 #include <cstddef>
 #include <optional>

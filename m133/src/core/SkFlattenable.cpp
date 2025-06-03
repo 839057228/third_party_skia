@@ -4,16 +4,16 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkFlattenable.h"
+#include "core/SkFlattenable.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSerialProcs.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTDArray.h"
-#include "src/core/SkPtrRecorder.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSerialProcs.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTDArray.h"
+#include "core/SkPtrRecorder.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 
 #include <algorithm>
 #include <cstdint>

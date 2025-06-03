@@ -8,16 +8,16 @@
 #ifndef GrVkOpsRenderPass_DEFINED
 #define GrVkOpsRenderPass_DEFINED
 
-#include "include/core/SkDrawable.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkDrawable.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTArray.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
-#include "src/gpu/ganesh/GrDeferredUpload.h"
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
-#include "src/gpu/ganesh/GrOpsRenderPass.h"
-#include "src/gpu/ganesh/vk/GrVkRenderPass.h"
+#include "gpu/ganesh/GrDeferredUpload.h"
+#include "gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/GrOpsRenderPass.h"
+#include "gpu/ganesh/vk/GrVkRenderPass.h"
 
 #include <array>
 #include <cstddef>

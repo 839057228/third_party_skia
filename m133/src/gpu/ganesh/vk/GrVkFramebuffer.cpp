@@ -4,15 +4,15 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/vk/GrVkFramebuffer.h"
+#include "gpu/ganesh/vk/GrVkFramebuffer.h"
 
-#include "include/core/SkSize.h"
-#include "src/gpu/ganesh/vk/GrVkCommandBuffer.h"
-#include "src/gpu/ganesh/vk/GrVkGpu.h"
-#include "src/gpu/ganesh/vk/GrVkImage.h"
-#include "src/gpu/ganesh/vk/GrVkImageView.h"
-#include "src/gpu/ganesh/vk/GrVkRenderPass.h"
-#include "src/gpu/ganesh/vk/GrVkUtil.h"
+#include "core/SkSize.h"
+#include "gpu/ganesh/vk/GrVkCommandBuffer.h"
+#include "gpu/ganesh/vk/GrVkGpu.h"
+#include "gpu/ganesh/vk/GrVkImage.h"
+#include "gpu/ganesh/vk/GrVkImageView.h"
+#include "gpu/ganesh/vk/GrVkRenderPass.h"
+#include "gpu/ganesh/vk/GrVkUtil.h"
 
 #include <string.h>
 #include <utility>

@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/gl/GrGLAttachment.h"
+#include "gpu/ganesh/gl/GrGLAttachment.h"
 
-#include "include/core/SkString.h"
-#include "include/core/SkTraceMemoryDump.h"
-#include "include/gpu/ganesh/gl/GrGLBackendSurface.h"
-#include "include/gpu/ganesh/gl/GrGLFunctions.h"
-#include "include/gpu/ganesh/gl/GrGLInterface.h"
-#include "src/gpu/ganesh/gl/GrGLCaps.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
-#include "src/gpu/ganesh/gl/GrGLGpu.h"
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
+#include "core/SkString.h"
+#include "core/SkTraceMemoryDump.h"
+#include "gpu/ganesh/gl/GrGLBackendSurface.h"
+#include "gpu/ganesh/gl/GrGLFunctions.h"
+#include "gpu/ganesh/gl/GrGLInterface.h"
+#include "gpu/ganesh/gl/GrGLCaps.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
+#include "gpu/ganesh/gl/GrGLGpu.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
 
 #include <string>
 

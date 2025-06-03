@@ -7,20 +7,20 @@
  * This file contains implementations of SkPixmap methods which require the CPU backend.
  */
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTileMode.h"
-#include "src/shaders/SkImageShader.h"
+#include "core/SkAlphaType.h"
+#include "core/SkBitmap.h"
+#include "core/SkBlendMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkImageInfo.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPixmap.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
+#include "core/SkSurface.h"
+#include "core/SkTileMode.h"
+#include "shaders/SkImageShader.h"
 
 #include <utility>
 

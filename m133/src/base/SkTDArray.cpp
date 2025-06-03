@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkTDArray.h"
+#include "private/base/SkTDArray.h"
 
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "include/private/base/SkTo.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTFitsIn.h"
+#include "private/base/SkTo.h"
 
 #include <climits>
 #include <cstddef>

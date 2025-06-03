@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "tools/flags/CommonFlagsConfig.h"
+#include "CommonFlagsConfig.h"
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkSurfaceProps.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkStringUtils.h"
-#include "src/core/SkSurfacePriv.h"
-#include "src/core/SkTHash.h"
+#include "core/SkImageInfo.h"
+#include "core/SkSurfaceProps.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkStringUtils.h"
+#include "core/SkSurfacePriv.h"
+#include "core/SkTHash.h"
 
 #include <stdlib.h>
 #include <string_view>

@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "include/encode/SkWebpEncoder.h"
+#include "encode/SkWebpEncoder.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkStream.h"
-#include "include/encode/SkEncoder.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/core/SkImageInfoPriv.h"
-#include "src/encode/SkImageEncoderFns.h"
-#include "src/encode/SkImageEncoderPriv.h"
-#include "src/image/SkImage_Base.h"
+#include "core/SkAlphaType.h"
+#include "core/SkBitmap.h"
+#include "core/SkColorType.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
+#include "core/SkStream.h"
+#include "encode/SkEncoder.h"
+#include "private/base/SkTemplates.h"
+#include "core/SkImageInfoPriv.h"
+#include "encode/SkImageEncoderFns.h"
+#include "encode/SkImageEncoderPriv.h"
+#include "image/SkImage_Base.h"
 
 #include <cstddef>
 #include <cstdint>

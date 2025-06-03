@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_MtlBlitCommandEncoder_DEFINED
 #define skgpu_graphite_MtlBlitCommandEncoder_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
 #include "include/ports/SkCFObject.h"
 #include "src/gpu/graphite/Resource.h"
 

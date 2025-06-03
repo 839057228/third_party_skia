@@ -8,17 +8,17 @@
 #ifndef GrRenderTask_DEFINED
 #define GrRenderTask_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkSpan_impl.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GpuTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkSpan_impl.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTo.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/base/SkTInternalLList.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
 
 #include <cstdint>
 

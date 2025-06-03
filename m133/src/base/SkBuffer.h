@@ -8,9 +8,9 @@
 #ifndef SkBuffer_DEFINED
 #define SkBuffer_DEFINED
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "src/base/SkSafeMath.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkNoncopyable.h"
+#include "base/SkSafeMath.h"
 
 #include <cstddef>
 #include <cstdint>

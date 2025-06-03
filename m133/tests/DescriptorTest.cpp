@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkDescriptor.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkWriteBuffer.h"
-#include "tests/Test.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "core/SkDescriptor.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkScalerContext.h"
+#include "core/SkWriteBuffer.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <cstdint>

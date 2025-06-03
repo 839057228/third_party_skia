@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/graphite/dawn/DawnUtils.h"
+#include "gpu/graphite/dawn/DawnUtils.h"
 #include "src/gpu/graphite/dawn/DawnGraphiteUtilsPriv.h"
 
-#include "include/gpu/ShaderErrorHandler.h"
-#include "include/gpu/graphite/Context.h"
-#include "include/gpu/graphite/dawn/DawnBackendContext.h"
+#include "gpu/ShaderErrorHandler.h"
+#include "gpu/graphite/Context.h"
+#include "gpu/graphite/dawn/DawnBackendContext.h"
 #include "src/gpu/graphite/ContextPriv.h"
 #include "src/gpu/graphite/dawn/DawnQueueManager.h"
 #include "src/gpu/graphite/dawn/DawnSharedContext.h"

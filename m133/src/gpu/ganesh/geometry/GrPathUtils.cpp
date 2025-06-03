@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/geometry/GrPathUtils.h"
+#include "gpu/ganesh/geometry/GrPathUtils.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkFloatingPoint.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkFloatingPoint.h"
 #include "src/core/SkGeometry.h"
 #include "src/core/SkPathEnums.h"
 #include "src/core/SkPointPriv.h"
-#include "src/gpu/tessellate/WangsFormula.h"
+#include "gpu/tessellate/WangsFormula.h"
 
 #include <algorithm>
 

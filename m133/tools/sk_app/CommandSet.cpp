@@ -7,12 +7,12 @@
 
 #include "tools/sk_app/CommandSet.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkScalar.h"
-#include "src/core/SkStringUtils.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkFontTypes.h"
+#include "core/SkPaint.h"
+#include "core/SkScalar.h"
+#include "core/SkStringUtils.h"
 #include "tools/fonts/FontToolUtils.h"
 #include "tools/sk_app/Window.h"
 

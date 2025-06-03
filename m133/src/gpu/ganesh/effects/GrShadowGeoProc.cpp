@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/effects/GrShadowGeoProc.h"
+#include "gpu/ganesh/effects/GrShadowGeoProc.h"
 
-#include "include/core/SkSamplingOptions.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkSamplingOptions.h"
+#include "private/base/SkAssert.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkSLTypeShared.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLVarying.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLVarying.h"
 
 class GrGLSLProgramDataManager;
 class GrGLSLVertexBuilder;

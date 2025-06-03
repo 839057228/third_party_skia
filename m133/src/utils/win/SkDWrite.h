@@ -8,8 +8,8 @@
 #ifndef SkDWrite_DEFINED
 #define SkDWrite_DEFINED
 
-#include "include/core/SkFontStyle.h"
-#include "include/private/base/SkTemplates.h"
+#include "core/SkFontStyle.h"
+#include "private/base/SkTemplates.h"
 
 #include <dwrite.h>
 #include <winsdkver.h>

@@ -9,12 +9,12 @@
 #ifndef TestContext_DEFINED
 #define TestContext_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkScopeExit.h"
-#include "tools/gpu/FenceSync.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkScopeExit.h"
+#include "FenceSync.h"
 
 class GrDirectContext;
 struct GrContextOptions;

@@ -8,11 +8,11 @@
 #ifndef SkSGDraw_DEFINED
 #define SkSGDraw_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "modules/sksg/include/SkSGGeometryNode.h"
-#include "modules/sksg/include/SkSGPaint.h"
-#include "modules/sksg/include/SkSGRenderNode.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "SkSGGeometryNode.h"
+#include "SkSGPaint.h"
+#include "SkSGRenderNode.h"
 
 #include <utility>
 

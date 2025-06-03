@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkPngCompositeChunkReader.h"
+#include "codec/SkPngCompositeChunkReader.h"
 #include <cstring>
 
 class SkData;

@@ -8,11 +8,11 @@
 #ifndef DEBUGLAYERMANAGER_H_
 #define DEBUGLAYERMANAGER_H_
 
-#include "include/core/SkColor.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "src/core/SkTHash.h"
+#include "core/SkColor.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkTHash.h"
 #include "tools/debugger/DebugCanvas.h"
 
 #include <memory>

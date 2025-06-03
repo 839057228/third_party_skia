@@ -7,20 +7,20 @@
 
 // This is a GPU-backend specific test.
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/core/SkTypes.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImageInfo.h"
+#include "core/SkSurfaceProps.h"
+#include "core/SkTypes.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/gpu/SkBackingFit.h"
 #include "src/gpu/ganesh/GrDirectContextPriv.h"
 #include "src/gpu/ganesh/GrPixmap.h"
 #include "src/gpu/ganesh/GrRenderTargetProxy.h"
 #include "src/gpu/ganesh/GrTextureProxy.h"
 #include "src/gpu/ganesh/SurfaceDrawContext.h"
-#include "tests/CtsEnforcement.h"
-#include "tests/Test.h"
+#include "CtsEnforcement.h"
+#include "Test.h"
 
 #include <memory>
 

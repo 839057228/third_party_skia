@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkSLTypeShared.h"
+#include "core/SkSLTypeShared.h"
 
 const char* SkSLTypeString(SkSLType t) {
     switch (t) {

@@ -7,8 +7,8 @@
 
 #include "src/gpu/graphite/render/MiddleOutFanRenderStep.h"
 
-#include "include/core/SkPath.h"
-#include "include/private/base/SkDebug.h"
+#include "core/SkPath.h"
+#include "private/base/SkDebug.h"
 #include "src/base/SkEnumBitMask.h"
 #include "src/core/SkSLTypeShared.h"
 #include "src/gpu/BufferWriter.h"

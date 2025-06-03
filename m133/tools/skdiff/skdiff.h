@@ -8,11 +8,11 @@
 #ifndef skdiff_DEFINED
 #define skdiff_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkBitmap.h"
+#include "core/SkColor.h"
+#include "core/SkColorPriv.h"
+#include "core/SkString.h"
+#include "private/base/SkTArray.h"
 
 #if defined(SK_BUILD_FOR_WIN)
     #define PATH_DIV_STR "\\"

@@ -7,9 +7,9 @@
 
 #include "tools/gpu/ProtectedUtils.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkSurfaceProps.h"
+#include "core/SkCanvas.h"
+#include "core/SkSurface.h"
+#include "core/SkSurfaceProps.h"
 #include "tools/gpu/BackendSurfaceFactory.h"
 #include "tools/gpu/BackendTextureImageFactory.h"
 

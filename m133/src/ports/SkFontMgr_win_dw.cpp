@@ -4,27 +4,27 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/utils/win/SkDWriteNTDDI_VERSION.h"
+#include "utils/win/SkDWriteNTDDI_VERSION.h"
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_WIN)
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkMutex.h"
-#include "include/private/base/SkTPin.h"
-#include "src/base/SkEndian.h"
-#include "src/base/SkUTF.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/core/SkTypefaceCache.h"
-#include "src/ports/SkTypeface_win_dw.h"
-#include "src/utils/win/SkDWrite.h"
-#include "src/utils/win/SkDWriteFontFileStream.h"
-#include "src/utils/win/SkHRESULT.h"
-#include "src/utils/win/SkObjBase.h"
-#include "src/utils/win/SkTScopedComPtr.h"
+#include "core/SkFontMgr.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
+#include "private/base/SkMutex.h"
+#include "private/base/SkTPin.h"
+#include "base/SkEndian.h"
+#include "base/SkUTF.h"
+#include "core/SkFontDescriptor.h"
+#include "core/SkTypefaceCache.h"
+#include "ports/SkTypeface_win_dw.h"
+#include "utils/win/SkDWrite.h"
+#include "utils/win/SkDWriteFontFileStream.h"
+#include "utils/win/SkHRESULT.h"
+#include "utils/win/SkObjBase.h"
+#include "utils/win/SkTScopedComPtr.h"
 
 #include <dwrite.h>
 #include <dwrite_2.h>
@@ -872,7 +872,7 @@ sk_sp<SkTypeface> SkFontStyleSet_DirectWrite::matchStyle(const SkFontStyle& patt
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-#include "include/ports/SkTypeface_win.h"
+#include "ports/SkTypeface_win.h"
 
 sk_sp<SkFontMgr> SkFontMgr_New_DirectWrite(IDWriteFactory* factory,
                                            IDWriteFontCollection* collection) {

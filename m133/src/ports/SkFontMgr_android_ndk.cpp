@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
-#include "include/ports/SkFontMgr_android_ndk.h"
-#include "include/ports/SkFontScanner_FreeType.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkTSearch.h"
-#include "src/base/SkUTF.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/core/SkOSFile.h"
-#include "src/ports/SkTypeface_proxy.h"
+#include "core/SkFontMgr.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
+#include "ports/SkFontMgr_android_ndk.h"
+#include "ports/SkFontScanner_FreeType.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkTSearch.h"
+#include "base/SkUTF.h"
+#include "core/SkFontDescriptor.h"
+#include "core/SkOSFile.h"
+#include "ports/SkTypeface_proxy.h"
 
 #include <android/api-level.h>
 
@@ -708,7 +708,7 @@ protected:
                                                   int bcp47Count,
                                                   SkUnichar character) const override {
         // If at some point AFontMatcher becomes usable, the code for using it is at
-        // https://skia-review.googlesource.com/c/skia/+/585970/13/src/ports/SkFontMgr_android_ndk.cpp#766
+        // https://skia-review.googlesource.com/c/skia/+/585970/13/ports/SkFontMgr_android_ndk.cpp#766
 
         sk_sp<SkTypeface> familyFace;
         SkTypeface_AndroidNDK* afamilyFace = nullptr;

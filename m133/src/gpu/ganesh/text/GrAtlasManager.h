@@ -8,17 +8,17 @@
 #ifndef GrAtlasManager_DEFINED
 #define GrAtlasManager_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/AtlasTypes.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrDrawOpAtlas.h"
-#include "src/gpu/ganesh/GrOnFlushResourceProvider.h"
-#include "src/gpu/ganesh/GrProxyProvider.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/AtlasTypes.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrDrawOpAtlas.h"
+#include "gpu/ganesh/GrOnFlushResourceProvider.h"
+#include "gpu/ganesh/GrProxyProvider.h"
 
 #include <cstddef>
 #include <cstdint>

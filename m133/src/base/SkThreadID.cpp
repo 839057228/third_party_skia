@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkThreadID.h"
+#include "private/base/SkThreadID.h"
 
 #ifdef SK_BUILD_FOR_WIN
-    #include "src/base/SkLeanWindows.h"
+    #include "base/SkLeanWindows.h"
     SkThreadID SkGetThreadID() { return GetCurrentThreadId(); }
 #else
     #include <pthread.h>

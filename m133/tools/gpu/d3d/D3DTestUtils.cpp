@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/d3d/D3DTestUtils.h"
+#include "d3d/D3DTestUtils.h"
 
 #ifdef SK_DIRECT3D
 #include <d3d12sdklayers.h>
 
-#include "include/gpu/ganesh/d3d/GrD3DBackendContext.h"
+#include "gpu/ganesh/d3d/GrD3DBackendContext.h"
 
 namespace sk_gpu_test {
 

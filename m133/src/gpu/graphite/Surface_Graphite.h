@@ -10,7 +10,7 @@
 
 #include "src/image/SkSurface_Base.h"
 
-#include "include/gpu/GpuTypes.h"
+#include "gpu/GpuTypes.h"
 #include "src/gpu/SkBackingFit.h"
 #include "src/gpu/graphite/ResourceTypes.h"
 #include "src/gpu/graphite/TextureProxyView.h"

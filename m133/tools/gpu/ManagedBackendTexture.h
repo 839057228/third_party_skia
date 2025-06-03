@@ -8,16 +8,16 @@
 #ifndef ManagedBackendTexture_DEFINED
 #define ManagedBackendTexture_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkYUVAInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkYUVAInfo.h"
 #ifdef SK_GANESH
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrDirectContext.h"
 #endif
 #ifdef SK_GRAPHITE
-#include "include/gpu/graphite/BackendTexture.h"
-#include "include/gpu/graphite/Context.h"
-#include "src/gpu/graphite/RecorderPriv.h"
+#include "gpu/graphite/BackendTexture.h"
+#include "gpu/graphite/Context.h"
+#include "gpu/graphite/RecorderPriv.h"
 #endif
 
 namespace skgpu {

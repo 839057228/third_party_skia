@@ -8,19 +8,19 @@
 #ifndef GrD3DResourceProvider_DEFINED
 #define GrD3DResourceProvider_DEFINED
 
-#include "include/gpu/ganesh/d3d/GrD3DTypes.h"
-#include "include/private/base/SkTArray.h"
+#include "gpu/ganesh/d3d/GrD3DTypes.h"
+#include "private/base/SkTArray.h"
 #include "src/core/SkChecksum.h"
 #include "src/core/SkLRUCache.h"
 #include "src/core/SkTHash.h"
-#include "src/gpu/ganesh/GrProgramDesc.h"
-#include "src/gpu/ganesh/GrRingBuffer.h"
-#include "src/gpu/ganesh/d3d/GrD3DCommandSignature.h"
-#include "src/gpu/ganesh/d3d/GrD3DCpuDescriptorManager.h"
-#include "src/gpu/ganesh/d3d/GrD3DDescriptorTableManager.h"
-#include "src/gpu/ganesh/d3d/GrD3DPipeline.h"
-#include "src/gpu/ganesh/d3d/GrD3DRootSignature.h"
-#include "src/gpu/ganesh/d3d/GrD3DUtil.h"
+#include "gpu/ganesh/GrProgramDesc.h"
+#include "gpu/ganesh/GrRingBuffer.h"
+#include "gpu/ganesh/d3d/GrD3DCommandSignature.h"
+#include "gpu/ganesh/d3d/GrD3DCpuDescriptorManager.h"
+#include "gpu/ganesh/d3d/GrD3DDescriptorTableManager.h"
+#include "gpu/ganesh/d3d/GrD3DPipeline.h"
+#include "gpu/ganesh/d3d/GrD3DRootSignature.h"
+#include "gpu/ganesh/d3d/GrD3DUtil.h"
 
 #include <memory>
 

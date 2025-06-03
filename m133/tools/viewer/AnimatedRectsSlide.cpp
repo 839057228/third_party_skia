@@ -6,11 +6,11 @@
  */
 
 #include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
 #include "src/base/SkRandom.h"
 #include "tools/timer/TimeUtils.h"
 #include "tools/viewer/Slide.h"

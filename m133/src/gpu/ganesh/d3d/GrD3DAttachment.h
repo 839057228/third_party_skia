@@ -8,11 +8,11 @@
 #ifndef GrD3DAttachment_DEFINED
 #define GrD3DAttachment_DEFINED
 
-#include "src/gpu/ganesh/GrAttachment.h"
+#include "gpu/ganesh/GrAttachment.h"
 
-#include "include/gpu/ganesh/d3d/GrD3DTypes.h"
-#include "src/gpu/ganesh/d3d/GrD3DDescriptorHeap.h"
-#include "src/gpu/ganesh/d3d/GrD3DTextureResource.h"
+#include "gpu/ganesh/d3d/GrD3DTypes.h"
+#include "gpu/ganesh/d3d/GrD3DDescriptorHeap.h"
+#include "gpu/ganesh/d3d/GrD3DTextureResource.h"
 
 class GrD3DGpu;
 

@@ -4,15 +4,15 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/glsl/GrGLSLBlend.h"
+#include "gpu/ganesh/glsl/GrGLSLBlend.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkBlendMode.h"
+#include "core/SkSpan.h"
+#include "private/base/SkAssert.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkSLTypeShared.h"
-#include "src/gpu/Blend.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/Blend.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
 #include "src/sksl/SkSLString.h"
 
 namespace GrGLSLBlend {
@@ -38,7 +38,7 @@ std::string BlendExpression(const GrProcessor* processor,
 }
 
 int BlendKey(SkBlendMode mode) {
-    // This switch must be kept in sync with GetReducedBlendModeInfo() in src/gpu/Blend.cpp.
+    // This switch must be kept in sync with GetReducedBlendModeInfo() in gpu/Blend.cpp.
     switch (mode) {
         case SkBlendMode::kSrcOver:
         case SkBlendMode::kDstOver:

@@ -8,9 +8,9 @@
 #ifndef SkOrderedFontMgr_DEFINED
 #define SkOrderedFontMgr_DEFINED
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
+#include "core/SkFontMgr.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
 
 #include <memory>
 #include <vector>

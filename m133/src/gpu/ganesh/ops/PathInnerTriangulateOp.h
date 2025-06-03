@@ -8,26 +8,26 @@
 #ifndef PathInnerTriangulateOp_DEFINED
 #define PathInnerTriangulateOp_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if !defined(SK_ENABLE_OPTIMIZE_SIZE)
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkRefCnt.h"
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrBuffer.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
-#include "src/gpu/ganesh/GrPaint.h"
-#include "src/gpu/ganesh/GrProcessorSet.h"
-#include "src/gpu/ganesh/geometry/GrInnerFanTriangulator.h"
-#include "src/gpu/ganesh/geometry/GrTriangulator.h"
-#include "src/gpu/ganesh/ops/GrDrawOp.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
-#include "src/gpu/ganesh/tessellate/GrTessellationShader.h"
+#include "private/base/SkTArray.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrBuffer.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/GrPaint.h"
+#include "gpu/ganesh/GrProcessorSet.h"
+#include "gpu/ganesh/geometry/GrInnerFanTriangulator.h"
+#include "gpu/ganesh/geometry/GrTriangulator.h"
+#include "gpu/ganesh/ops/GrDrawOp.h"
+#include "gpu/ganesh/ops/GrOp.h"
+#include "gpu/ganesh/tessellate/GrTessellationShader.h"
 
 #include <utility>
 

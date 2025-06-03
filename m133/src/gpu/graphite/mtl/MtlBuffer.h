@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_MtlBuffer_DEFINED
 #define skgpu_graphite_MtlBuffer_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "include/ports/SkCFObject.h"
 #include "src/gpu/graphite/Buffer.h"
 

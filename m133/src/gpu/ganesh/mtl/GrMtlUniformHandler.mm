@@ -5,12 +5,12 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/ganesh/mtl/GrMtlUniformHandler.h"
+#include "gpu/ganesh/mtl/GrMtlUniformHandler.h"
 
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/GrUtil.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/ganesh/mtl/GrMtlTypesPriv.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/GrUtil.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/ganesh/mtl/GrMtlTypesPriv.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

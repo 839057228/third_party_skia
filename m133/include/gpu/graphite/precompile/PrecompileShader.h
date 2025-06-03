@@ -8,9 +8,9 @@
 #ifndef skgpu_graphite_precompile_PrecompileShader_DEFINED
 #define skgpu_graphite_precompile_PrecompileShader_DEFINED
 
-#include "include/gpu/graphite/precompile/PrecompileBase.h"
+#include "gpu/graphite/precompile/PrecompileBase.h"
 
-#include "include/core/SkBlendMode.h"
+#include "core/SkBlendMode.h"
 
 class SkColorSpace;
 

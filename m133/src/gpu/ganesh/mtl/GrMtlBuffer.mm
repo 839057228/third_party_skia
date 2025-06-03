@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrGpuResourcePriv.h"
-#include "src/gpu/ganesh/GrStagingBufferManager.h"
-#include "src/gpu/ganesh/mtl/GrMtlBuffer.h"
-#include "src/gpu/ganesh/mtl/GrMtlCommandBuffer.h"
-#include "src/gpu/ganesh/mtl/GrMtlGpu.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrGpuResourcePriv.h"
+#include "gpu/ganesh/GrStagingBufferManager.h"
+#include "gpu/ganesh/mtl/GrMtlBuffer.h"
+#include "gpu/ganesh/mtl/GrMtlCommandBuffer.h"
+#include "gpu/ganesh/mtl/GrMtlGpu.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

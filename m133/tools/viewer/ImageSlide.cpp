@@ -7,10 +7,10 @@
 
 #include "tools/viewer/ImageSlide.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "private/base/SkAssert.h"
 
 #include <utility>
 

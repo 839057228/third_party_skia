@@ -8,18 +8,18 @@
 #ifndef SkCodec_DEFINED
 #define SkCodec_DEFINED
 
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
-#include "include/core/SkYUVAPixmaps.h"
-#include "include/private/SkEncodedInfo.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "modules/skcms/skcms.h"
+#include "codec/SkEncodedOrigin.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
+#include "core/SkYUVAPixmaps.h"
+#include "private/SkEncodedInfo.h"
+#include "private/base/SkNoncopyable.h"
+#include "skcms/skcms.h"
 
 #include <cstddef>
 #include <functional>

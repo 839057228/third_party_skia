@@ -13,7 +13,7 @@
 
 #include "tools/viewer/GMSlide.h"
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 #include <utility>
 
 class SkCanvas;

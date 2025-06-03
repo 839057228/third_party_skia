@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrResourceCache.h"
+#include "gpu/ganesh/GrResourceCache.h"
 
-#include "include/core/SkString.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SingleOwner.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkString.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SingleOwner.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTo.h"
 #include "src/base/SkMathPriv.h"
 #include "src/base/SkRandom.h"
 #include "src/base/SkTSort.h"
 #include "src/core/SkMessageBus.h"
 #include "src/core/SkTraceEvent.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrGpuResourceCacheAccess.h"
-#include "src/gpu/ganesh/GrProxyProvider.h"
-#include "src/gpu/ganesh/GrThreadSafeCache.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrGpuResourceCacheAccess.h"
+#include "gpu/ganesh/GrProxyProvider.h"
+#include "gpu/ganesh/GrThreadSafeCache.h"
 
 #include <algorithm>
 #include <chrono>

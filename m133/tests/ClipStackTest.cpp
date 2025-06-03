@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkClipOp.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkClipStack.h"
-#include "tests/Test.h"
+#include "core/SkClipOp.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "core/SkRegion.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTo.h"
+#include "core/SkClipStack.h"
+#include "Test.h"
 
 #include <array>
 #include <cstring>

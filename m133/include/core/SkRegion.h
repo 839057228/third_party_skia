@@ -8,11 +8,11 @@
 #ifndef SkRegion_DEFINED
 #define SkRegion_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/private/base/SkAPI.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTypeTraits.h"
+#include "core/SkRect.h"
+#include "private/base/SkAPI.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTypeTraits.h"
 
 #include <cstddef>
 #include <cstdint>

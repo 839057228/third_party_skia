@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrBackendUtils.h"
+#include "gpu/ganesh/GrBackendUtils.h"
 
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkAssert.h" // IWYU pragma: keep
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/DataUtils.h"
-#include "src/gpu/ganesh/GrBackendSurfacePriv.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkAssert.h" // IWYU pragma: keep
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/DataUtils.h"
+#include "gpu/ganesh/GrBackendSurfacePriv.h"
 
 #ifdef SK_DIRECT3D
-#include "src/gpu/ganesh/d3d/GrD3DUtil.h"
+#include "gpu/ganesh/d3d/GrD3DUtil.h"
 #endif
 
 SkTextureCompressionType GrBackendFormatToCompressionType(const GrBackendFormat& format) {

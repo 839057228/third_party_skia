@@ -8,10 +8,10 @@
 #ifndef SK_COMMAND_LINE_FLAGS_H
 #define SK_COMMAND_LINE_FLAGS_H
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTDArray.h"
-#include "src/core/SkTHash.h"
+#include "core/SkString.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTDArray.h"
+#include "core/SkTHash.h"
 
 /**
  *  Including this file (and compiling CommandLineFlags.cpp) provides command line

@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
+#include "core/SkData.h"
 
-#include "include/core/SkStream.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkOnce.h"
-#include "src/core/SkOSFile.h"
-#include "src/core/SkStreamPriv.h"
+#include "core/SkStream.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkOnce.h"
+#include "core/SkOSFile.h"
+#include "core/SkStreamPriv.h"
 
 #include <cstring>
 #include <new>

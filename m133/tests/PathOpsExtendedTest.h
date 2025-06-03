@@ -7,7 +7,7 @@
 #ifndef PathOpsExtendedTest_DEFINED
 #define PathOpsExtendedTest_DEFINED
 
-#include "include/core/SkBitmap.h"
+#include "core/SkBitmap.h"
 #include "include/pathops/SkPathOps.h"
 
 #include <cstddef>

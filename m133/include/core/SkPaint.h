@@ -8,14 +8,14 @@
 #ifndef SkPaint_DEFINED
 #define SkPaint_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkCPUTypes.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/base/SkTypeTraits.h"
+#include "core/SkColor.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkCPUTypes.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkTo.h"
+#include "private/base/SkTypeTraits.h"
 
 #include <cstdint>
 #include <optional>

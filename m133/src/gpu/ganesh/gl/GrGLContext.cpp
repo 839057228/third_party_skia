@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/gl/GrGLContext.h"
+#include "gpu/ganesh/gl/GrGLContext.h"
 
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "src/gpu/ganesh/gl/GrGLGLSL.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/gl/GrGLGLSL.h"
 #include "src/sksl/SkSLGLSL.h"
 
 #ifdef SK_BUILD_FOR_ANDROID

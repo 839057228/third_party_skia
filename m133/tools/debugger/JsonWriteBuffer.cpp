@@ -7,9 +7,9 @@
 
 #include "tools/debugger/JsonWriteBuffer.h"
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkString.h"
+#include "core/SkFlattenable.h"
+#include "core/SkPoint.h"
+#include "core/SkString.h"
 #include "src/utils/SkJSONWriter.h"
 #include "tools/debugger/DrawCommand.h"
 

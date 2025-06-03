@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRSXform.h"
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkTDArray.h"
-#include "src/base/SkZip.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkPaint.h"
+#include "core/SkRSXform.h"
+#include "core/SkSpan.h"
+#include "private/base/SkTDArray.h"
+#include "base/SkZip.h"
 #include "tools/ToolUtils.h"
 #include "tools/fonts/FontToolUtils.h"
 

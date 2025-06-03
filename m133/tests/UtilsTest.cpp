@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkRandom.h"
-#include "src/base/SkTSearch.h"
-#include "src/base/SkTSort.h"
-#include "src/base/SkUtils.h"
-#include "src/base/SkZip.h"
-#include "src/core/SkEnumerate.h"
-#include "tests/Test.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkRandom.h"
+#include "base/SkTSearch.h"
+#include "base/SkTSort.h"
+#include "base/SkUtils.h"
+#include "base/SkZip.h"
+#include "core/SkEnumerate.h"
+#include "Test.h"
 
 #include <array>
 #include <cstddef>

@@ -7,8 +7,8 @@
 #ifndef PathOpsTestCommon_DEFINED
 #define PathOpsTestCommon_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkScalar.h"
+#include "private/base/SkTArray.h"
 #include "src/pathops/SkPathOpsPoint.h"
 
 class SkPath;

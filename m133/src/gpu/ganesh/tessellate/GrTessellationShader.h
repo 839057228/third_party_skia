@@ -7,11 +7,11 @@
 #ifndef GrTessellationShader_DEFINED
 #define GrTessellationShader_DEFINED
 
-#include "include/core/SkMatrix.h"
+#include "core/SkMatrix.h"
 #include "include/private/SkColorData.h"
 #include "src/base/SkArenaAlloc.h"
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
-#include "src/gpu/ganesh/GrProgramInfo.h"
+#include "gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/GrProgramInfo.h"
 
 #include <cstdint>
 

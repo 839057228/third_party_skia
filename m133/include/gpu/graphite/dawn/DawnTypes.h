@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_DawnTypes_DEFINED
 #define skgpu_graphite_DawnTypes_DEFINED
 
-#include "include/core/SkSize.h"
-#include "include/gpu/graphite/GraphiteTypes.h"
+#include "core/SkSize.h"
+#include "gpu/graphite/GraphiteTypes.h"
 #include "include/private/base/SkAPI.h"
 
 #include "webgpu/webgpu_cpp.h"  // NO_G3_REWRITE

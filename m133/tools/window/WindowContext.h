@@ -7,8 +7,8 @@
 #ifndef WindowContext_DEFINED
 #define WindowContext_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurfaceProps.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurfaceProps.h"
 #include "include/gpu/ganesh/GrTypes.h"
 #include "tools/window/DisplayParams.h"
 

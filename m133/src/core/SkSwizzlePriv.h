@@ -8,8 +8,8 @@
 #ifndef SkSwizzlePriv_DEFINED
 #define SkSwizzlePriv_DEFINED
 
-#include "include/private/SkColorData.h"
-#include "src/base/SkVx.h"
+#include "private/SkColorData.h"
+#include "base/SkVx.h"
 
 #include <cstdint>
 

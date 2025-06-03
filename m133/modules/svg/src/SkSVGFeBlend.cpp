@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGFeBlend.h"
+#include "svg/include/SkSVGFeBlend.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkRect.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/private/base/SkAssert.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGFilterContext.h"
+#include "core/SkBlendMode.h"
+#include "core/SkImageFilter.h"
+#include "core/SkRect.h"
+#include "effects/SkImageFilters.h"
+#include "private/base/SkAssert.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGFilterContext.h"
 
 #include <tuple>
 

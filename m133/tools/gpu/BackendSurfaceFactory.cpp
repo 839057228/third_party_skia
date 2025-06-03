@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/BackendSurfaceFactory.h"
+#include "BackendSurfaceFactory.h"
 
-#include "include/core/SkSurface.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/SkSurfaceGanesh.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrGpu.h"
-#include "tools/gpu/ManagedBackendTexture.h"
+#include "core/SkSurface.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/SkSurfaceGanesh.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "ManagedBackendTexture.h"
 
 #if defined(SK_GRAPHITE)
-#include "include/gpu/graphite/Surface.h"
+#include "gpu/graphite/Surface.h"
 #if defined(SK_DAWN)
-#include "include/gpu/graphite/dawn/DawnTypes.h"
-#include "src/gpu/graphite/dawn/DawnGraphiteTypesPriv.h"
+#include "gpu/graphite/dawn/DawnTypes.h"
+#include "gpu/graphite/dawn/DawnGraphiteTypesPriv.h"
 
 #include "webgpu/webgpu_cpp.h"  // NO_G3_REWRITE
 #endif

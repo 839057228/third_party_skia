@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
+#include "gm.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/encode/SkJpegEncoder.h"
-#include "include/private/base/SkTPin.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorPriv.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "encode/SkJpegEncoder.h"
+#include "private/base/SkTPin.h"
 
 #include <utility>
 

@@ -10,7 +10,7 @@
 
 #import <Metal/Metal.h>
 
-#include "include/core/SkTextureCompressionType.h"
+#include "core/SkTextureCompressionType.h"
 #include "src/gpu/SkSLToBackend.h"
 #include "src/sksl/codegen/SkSLMetalCodeGenerator.h"
 

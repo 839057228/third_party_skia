@@ -8,7 +8,7 @@
 #ifndef GrTextureProxyCacheAccess_DEFINED
 #define GrTextureProxyCacheAccess_DEFINED
 
-#include "src/gpu/ganesh/GrTextureProxy.h"
+#include "gpu/ganesh/GrTextureProxy.h"
 
 class GrProxyProvider;
 

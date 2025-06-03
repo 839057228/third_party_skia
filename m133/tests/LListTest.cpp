@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkTInternalLList.h"
-#include "tests/Test.h"
+#include "base/SkTInternalLList.h"
+#include "Test.h"
 
 #include <utility>
 

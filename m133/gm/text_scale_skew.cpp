@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkPaint.h"
-#include "include/utils/SkTextUtils.h"
+#include "gm.h"
+#include "core/SkFont.h"
+#include "core/SkPaint.h"
+#include "utils/SkTextUtils.h"
 #include "tools/fonts/FontToolUtils.h"
 
 #include <initializer_list>

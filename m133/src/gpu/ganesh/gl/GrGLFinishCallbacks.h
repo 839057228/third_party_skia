@@ -8,8 +8,8 @@
 #ifndef GrGLFinishCallbacks_DEFINED
 #define GrGLFinishCallbacks_DEFINED
 
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "src/gpu/RefCntedCallback.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "gpu/RefCntedCallback.h"
 
 #include <list>
 

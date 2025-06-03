@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/d3d/GrD3DPipelineState.h"
+#include "gpu/ganesh/d3d/GrD3DPipelineState.h"
 
-#include "include/private/base/SkTemplates.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
-#include "src/gpu/ganesh/GrProgramInfo.h"
-#include "src/gpu/ganesh/GrStencilSettings.h"
-#include "src/gpu/ganesh/GrXferProcessor.h"
-#include "src/gpu/ganesh/d3d/GrD3DBuffer.h"
-#include "src/gpu/ganesh/d3d/GrD3DGpu.h"
-#include "src/gpu/ganesh/d3d/GrD3DPipeline.h"
-#include "src/gpu/ganesh/d3d/GrD3DRootSignature.h"
-#include "src/gpu/ganesh/d3d/GrD3DTexture.h"
-#include "src/gpu/ganesh/effects/GrTextureEffect.h"
+#include "private/base/SkTemplates.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/GrProgramInfo.h"
+#include "gpu/ganesh/GrStencilSettings.h"
+#include "gpu/ganesh/GrXferProcessor.h"
+#include "gpu/ganesh/d3d/GrD3DBuffer.h"
+#include "gpu/ganesh/d3d/GrD3DGpu.h"
+#include "gpu/ganesh/d3d/GrD3DPipeline.h"
+#include "gpu/ganesh/d3d/GrD3DRootSignature.h"
+#include "gpu/ganesh/d3d/GrD3DTexture.h"
+#include "gpu/ganesh/effects/GrTextureEffect.h"
 #include "src/sksl/SkSLCompiler.h"
 
 GrD3DPipelineState::GrD3DPipelineState(

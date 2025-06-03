@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkFeatures.h"
-#include "src/core/SkBlitRow.h"
-#include "src/core/SkOptsTargets.h"
+#include "private/base/SkFeatures.h"
+#include "core/SkBlitRow.h"
+#include "core/SkOptsTargets.h"
 
 #if defined(SK_CPU_X86) && !defined(SK_ENABLE_OPTIMIZE_SIZE)
 

@@ -7,12 +7,12 @@
 
 // Make sure SkUserConfig.h is included so #defines are available on
 // Android.
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #ifdef SK_ENABLE_ANDROID_UTILS
 #include "client_utils/android/BitmapRegionDecoder.h"
-#include "include/codec/SkAndroidCodec.h"
-#include "include/codec/SkCodec.h"
-#include "tests/Test.h"
+#include "codec/SkAndroidCodec.h"
+#include "codec/SkCodec.h"
+#include "Test.h"
 #include "tools/Resources.h"
 
 DEF_TEST(BRD_types, r) {

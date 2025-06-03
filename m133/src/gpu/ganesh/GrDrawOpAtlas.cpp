@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrDrawOpAtlas.h"
+#include "gpu/ganesh/GrDrawOpAtlas.h"
 
-#include "include/core/SkRect.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkPoint_impl.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTPin.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkRect.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkPoint_impl.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTPin.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/base/SkMathPriv.h"
 #include "src/core/SkTraceEvent.h"
-#include "src/gpu/SkBackingFit.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrBackendUtils.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrProxyProvider.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrTextureProxy.h"
+#include "gpu/SkBackingFit.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrBackendUtils.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrProxyProvider.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrTextureProxy.h"
 
 #include <algorithm>
 #include <functional>

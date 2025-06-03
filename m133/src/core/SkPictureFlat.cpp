@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkPictureFlat.h"
+#include "core/SkPictureFlat.h"
 
-#include "include/core/SkTypeface.h"
+#include "core/SkTypeface.h"
 
 #include <memory>
 

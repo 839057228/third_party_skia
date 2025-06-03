@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathUtils.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSurface.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPathUtils.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkSurface.h"
 #include "tools/ToolUtils.h"
 
 #define ZOOM    32

@@ -8,17 +8,17 @@
 #ifndef GrTextureEffect_DEFINED
 #define GrTextureEffect_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSamplingOptions.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
-#include "src/gpu/ganesh/GrProcessorUnitTest.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/GrTextureProxy.h"
-#include "src/gpu/ganesh/glsl/GrGLSLShaderBuilder.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkSamplingOptions.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrProcessorUnitTest.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrTextureProxy.h"
+#include "gpu/ganesh/glsl/GrGLSLShaderBuilder.h"
 
 #include <cstdint>
 #include <memory>

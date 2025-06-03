@@ -6,7 +6,7 @@
  */
 
 #include "src/base/SkStringView.h"
-#include "src/core/SkOpts.h"
+#include "core/SkOpts.h"
 #include "src/sksl/SkSLCompiler.h"
 #include "src/sksl/SkSLFileOutputStream.h"
 #include "src/sksl/SkSLLexer.h"

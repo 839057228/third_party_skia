@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/effects/Sk1DPathEffect.h"
-#include "include/effects/Sk2DPathEffect.h"
-#include "include/effects/SkCornerPathEffect.h"
-#include "include/effects/SkDashPathEffect.h"
-#include "include/effects/SkDiscretePathEffect.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkPathEffect.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "effects/Sk1DPathEffect.h"
+#include "effects/Sk2DPathEffect.h"
+#include "effects/SkCornerPathEffect.h"
+#include "effects/SkDashPathEffect.h"
+#include "effects/SkDiscretePathEffect.h"
+#include "gpu/ganesh/GrDirectContext.h"
 
 #include <initializer_list>
 
@@ -174,8 +174,8 @@ DEF_GM( return new PathEffectGM; )
 
 //////////////////////////////////////////////////////////////////////////////
 
-#include "include/core/SkStrokeRec.h"
-#include "src/core/SkPathEffectBase.h"
+#include "core/SkStrokeRec.h"
+#include "core/SkPathEffectBase.h"
 
 namespace {
 /**

@@ -4,18 +4,18 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "private/base/SkAssert.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkLRUCache.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrProgramDesc.h"
-#include "src/gpu/ganesh/gl/GrGLGpu.h"
-#include "src/gpu/ganesh/gl/GrGLProgram.h"
-#include "src/gpu/ganesh/gl/builders/GrGLProgramBuilder.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrProgramDesc.h"
+#include "gpu/ganesh/gl/GrGLGpu.h"
+#include "gpu/ganesh/gl/GrGLProgram.h"
+#include "gpu/ganesh/gl/builders/GrGLProgramBuilder.h"
 
 #include <memory>
 #include <utility>

@@ -7,9 +7,9 @@
 #ifndef LatticeOp_DEFINED
 #define LatticeOp_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 #include <memory>
 

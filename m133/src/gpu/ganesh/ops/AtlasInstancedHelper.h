@@ -8,18 +8,18 @@
 #ifndef AtlasInstancedHelper_DEFINED
 #define AtlasInstancedHelper_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMacros.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMacros.h"
+#include "private/base/SkTArray.h"
 #include "src/core/SkIPoint16.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
 
 class GrGLSLProgramDataManager;
 class GrShaderVar;

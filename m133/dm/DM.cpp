@@ -5,30 +5,30 @@
  * found in the LICENSE file.
  */
 
-#include "dm/DMJsonWriter.h"
-#include "dm/DMSrcSink.h"
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkEncodedImageFormat.h"
-#include "include/core/SkBBHFactory.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/core/SkDocument.h"
-#include "include/core/SkGraphics.h"
-#include "src/base/SkHalf.h"
-#include "src/base/SkLeanWindows.h"
-#include "src/base/SkNoDestructor.h"
-#include "src/base/SkSpinlock.h"
-#include "src/base/SkTime.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkChecksum.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkMD5.h"
-#include "src/core/SkOSFile.h"
-#include "src/core/SkStringUtils.h"
-#include "src/core/SkTHash.h"
-#include "src/core/SkTaskGroup.h"
-#include "src/utils/SkOSPath.h"
+#include "DMJsonWriter.h"
+#include "DMSrcSink.h"
+#include "codec/SkCodec.h"
+#include "codec/SkEncodedImageFormat.h"
+#include "core/SkBBHFactory.h"
+#include "core/SkColorPriv.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "core/SkDocument.h"
+#include "core/SkGraphics.h"
+#include "base/SkHalf.h"
+#include "base/SkLeanWindows.h"
+#include "base/SkNoDestructor.h"
+#include "base/SkSpinlock.h"
+#include "base/SkTime.h"
+#include "base/SkVx.h"
+#include "core/SkChecksum.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkMD5.h"
+#include "core/SkOSFile.h"
+#include "core/SkStringUtils.h"
+#include "core/SkTHash.h"
+#include "core/SkTaskGroup.h"
+#include "utils/SkOSPath.h"
 #include "tools/AutoreleasePool.h"
 #include "tools/CodecUtils.h"
 #include "tools/HashAndEncode.h"
@@ -54,7 +54,7 @@
 #endif
 
 #if !defined(SK_DISABLE_LEGACY_TESTS)
-    #include "tests/Test.h"
+    #include "Test.h"
     #include "tests/TestHarness.h"
 #endif
 
@@ -72,7 +72,7 @@
 
 #if defined(SK_BUILD_FOR_MAC)
     #include "include/utils/mac/SkCGUtils.h"
-    #include "src/utils/mac/SkUniqueCFRef.h"
+    #include "utils/mac/SkUniqueCFRef.h"
 #endif
 
 #if defined(SK_ENABLE_SVG)

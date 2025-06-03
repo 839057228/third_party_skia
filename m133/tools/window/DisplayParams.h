@@ -7,9 +7,9 @@
 #ifndef DisplayParams_DEFINED
 #define DisplayParams_DEFINED
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkSurfaceProps.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImageInfo.h"
+#include "core/SkSurfaceProps.h"
 #include "include/gpu/ganesh/GrContextOptions.h"
 #include "src/base/SkMathPriv.h"
 

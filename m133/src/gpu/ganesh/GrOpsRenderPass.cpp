@@ -4,25 +4,25 @@
 * Use of this source code is governed by a BSD-style license that can be
 * found in the LICENSE file.
 */
-#include "src/gpu/ganesh/GrOpsRenderPass.h"
+#include "gpu/ganesh/GrOpsRenderPass.h"
 
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTo.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrCpuBuffer.h"
-#include "src/gpu/ganesh/GrDrawIndirectCommand.h"
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
-#include "src/gpu/ganesh/GrPipeline.h"
-#include "src/gpu/ganesh/GrProgramInfo.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/GrScissorState.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/GrUserStencilSettings.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTo.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrCpuBuffer.h"
+#include "gpu/ganesh/GrDrawIndirectCommand.h"
+#include "gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/GrPipeline.h"
+#include "gpu/ganesh/GrProgramInfo.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrScissorState.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/GrUserStencilSettings.h"
 
 #include <algorithm>
 #include <functional>

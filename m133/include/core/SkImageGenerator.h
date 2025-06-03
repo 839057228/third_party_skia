@@ -8,12 +8,12 @@
 #ifndef SkImageGenerator_DEFINED
 #define SkImageGenerator_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkYUVAPixmaps.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
+#include "core/SkRefCnt.h"
+#include "core/SkYUVAPixmaps.h"
+#include "private/base/SkAPI.h"
 
 #include <cstddef>
 #include <cstdint>

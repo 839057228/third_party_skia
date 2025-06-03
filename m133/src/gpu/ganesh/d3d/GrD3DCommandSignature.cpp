@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/d3d/GrD3DCommandSignature.h"
+#include "gpu/ganesh/d3d/GrD3DCommandSignature.h"
 
-#include "src/gpu/ganesh/d3d/GrD3DGpu.h"
+#include "gpu/ganesh/d3d/GrD3DGpu.h"
 
 sk_sp<GrD3DCommandSignature> GrD3DCommandSignature::Make(GrD3DGpu* gpu, ForIndexed forIndexed,
                                                          unsigned int slot) {

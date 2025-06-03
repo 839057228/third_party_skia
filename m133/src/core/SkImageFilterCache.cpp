@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkImageFilterCache.h"
+#include "core/SkImageFilterCache.h"
 
-#include "include/private/base/SkMutex.h"
-#include "include/private/base/SkOnce.h"
-#include "src/base/SkTInternalLList.h"
-#include "src/core/SkChecksum.h"
-#include "src/core/SkImageFilterTypes.h"
-#include "src/core/SkSpecialImage.h"
-#include "src/core/SkTDynamicHash.h"
-#include "src/core/SkTHash.h"
+#include "private/base/SkMutex.h"
+#include "private/base/SkOnce.h"
+#include "base/SkTInternalLList.h"
+#include "core/SkChecksum.h"
+#include "core/SkImageFilterTypes.h"
+#include "core/SkSpecialImage.h"
+#include "core/SkTDynamicHash.h"
+#include "core/SkTHash.h"
 
 #include <vector>
 

@@ -8,12 +8,12 @@
 #ifndef GrCoverageSetOpXP_DEFINED
 #define GrCoverageSetOpXP_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkRegion.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrProcessorAnalysis.h"
-#include "src/gpu/ganesh/GrProcessorUnitTest.h"
-#include "src/gpu/ganesh/GrXferProcessor.h"
+#include "core/SkRefCnt.h"
+#include "core/SkRegion.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrProcessorAnalysis.h"
+#include "gpu/ganesh/GrProcessorUnitTest.h"
+#include "gpu/ganesh/GrXferProcessor.h"
 
 enum class GrClampType;
 

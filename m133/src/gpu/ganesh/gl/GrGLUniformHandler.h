@@ -8,14 +8,14 @@
 #ifndef GrGLUniformHandler_DEFINED
 #define GrGLUniformHandler_DEFINED
 
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/GrShaderVar.h"
-#include "src/gpu/ganesh/gl/GrGLProgramDataManager.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "private/base/SkTArray.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrShaderVar.h"
+#include "gpu/ganesh/gl/GrGLProgramDataManager.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
 
 #include <cstdint>
 

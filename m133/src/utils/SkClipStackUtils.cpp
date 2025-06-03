@@ -7,10 +7,10 @@
 
 #include "src/utils/SkClipStackUtils.h"
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
 #include "include/pathops/SkPathOps.h"
-#include "src/core/SkClipStack.h"
+#include "core/SkClipStack.h"
 
 enum class SkClipOp;
 

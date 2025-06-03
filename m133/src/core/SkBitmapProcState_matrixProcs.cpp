@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkTileMode.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkCPUTypes.h"
-#include "include/private/base/SkFixed.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "include/private/base/SkTPin.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkBitmapProcState.h"
-#include "src/core/SkMemset.h"
+#include "core/SkMatrix.h"
+#include "core/SkPixmap.h"
+#include "core/SkTileMode.h"
+#include "core/SkTypes.h"
+#include "private/base/SkCPUTypes.h"
+#include "private/base/SkFixed.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkTFitsIn.h"
+#include "private/base/SkTPin.h"
+#include "private/base/SkTo.h"
+#include "core/SkBitmapProcState.h"
+#include "core/SkMemset.h"
 
 #include <cstdint>
 #include <cstring>

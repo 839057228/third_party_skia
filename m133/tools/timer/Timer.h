@@ -7,7 +7,7 @@
 #ifndef Timer_DEFINED
 #define Timer_DEFINED
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 
 SkString HumanizeMs(double);
 

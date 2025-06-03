@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColor.h"
-#include "include/core/SkString.h"
+#include "core/SkColor.h"
+#include "core/SkString.h"
 #include "include/utils/SkParse.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <cstring>
 

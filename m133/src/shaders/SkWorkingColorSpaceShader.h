@@ -7,12 +7,12 @@
 #ifndef SkWorkingColorSpaceShader_DEFINED
 #define SkWorkingColorSpaceShader_DEFINED
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
-#include "include/private/base/SkAssert.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkColorSpace.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
+#include "private/base/SkAssert.h"
+#include "shaders/SkShaderBase.h"
 
 #include <utility>
 

@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
+#include "gm.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkColorFilter.h"
+#include "core/SkImageFilter.h"
+#include "core/SkPaint.h"
+#include "core/SkPicture.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "effects/SkImageFilters.h"
+#include "gpu/ganesh/GrDirectContext.h"
 
 constexpr int kTestRectSize = 50;
 constexpr int kDetectorGreenValue = 50;

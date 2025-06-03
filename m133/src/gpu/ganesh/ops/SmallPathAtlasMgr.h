@@ -8,16 +8,16 @@
 #ifndef SmallPathAtlasMgr_DEFINED
 #define SmallPathAtlasMgr_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if !defined(SK_ENABLE_OPTIMIZE_SIZE)
 
 #include "src/base/SkTInternalLList.h"
 #include "src/core/SkTDynamicHash.h"
-#include "src/gpu/AtlasTypes.h"
-#include "src/gpu/ganesh/GrDrawOpAtlas.h"
-#include "src/gpu/ganesh/GrOnFlushResourceProvider.h"
-#include "src/gpu/ganesh/ops/SmallPathShapeData.h"
+#include "gpu/AtlasTypes.h"
+#include "gpu/ganesh/GrDrawOpAtlas.h"
+#include "gpu/ganesh/GrOnFlushResourceProvider.h"
+#include "gpu/ganesh/ops/SmallPathShapeData.h"
 
 #include <memory>
 

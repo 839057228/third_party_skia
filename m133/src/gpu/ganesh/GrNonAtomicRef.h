@@ -8,8 +8,8 @@
 #ifndef GrNonAtomicRef_DEFINED
 #define GrNonAtomicRef_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkNoncopyable.h"
+#include "core/SkTypes.h"
+#include "private/base/SkNoncopyable.h"
 
 #include <cstdint>
 

@@ -4,13 +4,13 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/core/SkStrokerPriv.h"
+#include "core/SkStrokerPriv.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/private/base/SkAssert.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPointPriv.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "private/base/SkAssert.h"
+#include "core/SkGeometry.h"
+#include "core/SkPointPriv.h"
 
 #include <utility>
 

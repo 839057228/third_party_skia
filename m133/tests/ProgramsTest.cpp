@@ -7,22 +7,22 @@
 
 // This is a GPU-backend specific test.
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/core/SkTypes.h"
+#include "core/SkAlphaType.h"
+#include "core/SkBlendMode.h"
+#include "core/SkColorSpace.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "core/SkSurfaceProps.h"
+#include "core/SkTypes.h"
 #include "include/gpu/GpuTypes.h"
 #include "include/gpu/ganesh/GrBackendSurface.h"
 #include "include/gpu/ganesh/GrContextOptions.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/GrTypes.h"
 #include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/base/SkRandom.h"
+#include "private/base/SkDebug.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "base/SkRandom.h"
 #include "src/gpu/KeyBuilder.h"
 #include "src/gpu/SkBackingFit.h"
 #include "src/gpu/Swizzle.h"
@@ -40,8 +40,8 @@
 #include "src/gpu/ganesh/effects/GrBlendFragmentProcessor.h"
 #include "src/gpu/ganesh/effects/GrPorterDuffXferProcessor.h"
 #include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "tests/CtsEnforcement.h"
-#include "tests/Test.h"
+#include "CtsEnforcement.h"
+#include "Test.h"
 
 #include <algorithm>
 #include <array>

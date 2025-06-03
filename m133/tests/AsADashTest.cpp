@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
+#include "core/SkPathEffect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
 #include "include/effects/SkCornerPathEffect.h"
 #include "include/effects/SkDashPathEffect.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/core/SkPathEffectBase.h"
-#include "tests/Test.h"
+#include "private/base/SkTemplates.h"
+#include "core/SkPathEffectBase.h"
+#include "Test.h"
 
 using namespace skia_private;
 

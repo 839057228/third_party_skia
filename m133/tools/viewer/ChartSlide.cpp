@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/private/base/SkTDArray.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkPathBuilder.h"
+#include "private/base/SkTDArray.h"
 #include "src/base/SkRandom.h"
 #include "tools/viewer/Slide.h"
 

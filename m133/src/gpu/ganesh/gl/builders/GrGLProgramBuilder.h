@@ -8,17 +8,17 @@
 #ifndef GrGLProgramBuilder_DEFINED
 #define GrGLProgramBuilder_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkTDArray.h"  // IWYU pragma: keep
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
-#include "src/gpu/ganesh/gl/GrGLProgram.h"
-#include "src/gpu/ganesh/gl/GrGLUniformHandler.h"
-#include "src/gpu/ganesh/gl/GrGLVaryingHandler.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "private/base/SkTDArray.h"  // IWYU pragma: keep
+#include "gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/gl/GrGLProgram.h"
+#include "gpu/ganesh/gl/GrGLUniformHandler.h"
+#include "gpu/ganesh/gl/GrGLVaryingHandler.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
 #include "src/sksl/ir/SkSLProgram.h"
 
 #include <cstddef>

@@ -8,18 +8,18 @@
 #ifndef ClipStack_DEFINED
 #define ClipStack_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTypeTraits.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTypeTraits.h"
 #include "src/base/SkTBlockList.h"
-#include "src/gpu/ResourceKey.h"
-#include "src/gpu/ganesh/GrClip.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
-#include "src/gpu/ganesh/geometry/GrShape.h"
+#include "gpu/ResourceKey.h"
+#include "gpu/ganesh/GrClip.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/geometry/GrShape.h"
 
 #include <cstdint>
 #include <memory>

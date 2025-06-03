@@ -8,12 +8,12 @@
 #ifndef GrVkUtil_DEFINED
 #define GrVkUtil_DEFINED
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMacros.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMacros.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
-#include "src/gpu/vk/VulkanInterface.h"
+#include "gpu/vk/VulkanInterface.h"
 #include "src/sksl/ir/SkSLProgram.h"
 
 #include <string>

@@ -7,9 +7,9 @@
 #ifndef SkAndroidCodecAdapter_DEFINED
 #define SkAndroidCodecAdapter_DEFINED
 
-#include "include/codec/SkAndroidCodec.h"
-#include "include/codec/SkCodec.h"
-#include "include/core/SkSize.h"
+#include "codec/SkAndroidCodec.h"
+#include "codec/SkCodec.h"
+#include "core/SkSize.h"
 
 #include <cstddef>
 

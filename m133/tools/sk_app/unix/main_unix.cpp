@@ -6,8 +6,8 @@
 * found in the LICENSE file.
 */
 
-#include "include/core/SkTypes.h"
-#include "src/core/SkTHash.h"
+#include "core/SkTypes.h"
+#include "core/SkTHash.h"
 #include "tools/sk_app/Application.h"
 #include "tools/sk_app/unix/Window_unix.h"
 #include "tools/timer/Timer.h"

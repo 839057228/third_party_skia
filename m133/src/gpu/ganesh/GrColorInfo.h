@@ -8,10 +8,10 @@
 #ifndef GrColorInfo_DEFINED
 #define GrColorInfo_DEFINED
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrColorSpaceXform.h"
+#include "core/SkAlphaType.h"
+#include "core/SkRefCnt.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrColorSpaceXform.h"
 
 class SkColorInfo;
 class SkColorSpace;

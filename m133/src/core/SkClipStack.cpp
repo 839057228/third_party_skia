@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkClipStack.h"
+#include "core/SkClipStack.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkDebug.h"
-#include "src/core/SkRectPriv.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkBlendMode.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkScalar.h"
+#include "private/base/SkDebug.h"
+#include "core/SkRectPriv.h"
+#include "shaders/SkShaderBase.h"
 
 #include <array>
 #include <atomic>

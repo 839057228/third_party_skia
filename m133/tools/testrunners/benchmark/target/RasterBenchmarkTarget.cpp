@@ -6,7 +6,7 @@
  */
 
 #include "bench/Benchmark.h"
-#include "tools/flags/CommandLineFlags.h"
+#include "flags/CommandLineFlags.h"
 #include "tools/testrunners/benchmark/target/BenchmarkTarget.h"
 #include "tools/testrunners/common/TestRunner.h"
 

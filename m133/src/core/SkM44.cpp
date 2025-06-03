@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkMatrixInvert.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkPathPriv.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFloatingPoint.h"
+#include "base/SkVx.h"
+#include "core/SkMatrixInvert.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkPathPriv.h"
 
 bool SkM44::operator==(const SkM44& other) const {
     if (this == &other) {

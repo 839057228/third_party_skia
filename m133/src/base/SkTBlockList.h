@@ -8,10 +8,10 @@
 #ifndef SkTBlockList_DEFINED
 #define SkTBlockList_DEFINED
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkBlockAllocator.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTo.h"
+#include "base/SkBlockAllocator.h"
 
 #include <algorithm>
 #include <cstring>

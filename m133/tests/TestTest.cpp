@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "tests/CtsEnforcement.h"
-#include "tests/Test.h"
+#include "CtsEnforcement.h"
+#include "Test.h"
 
 struct GrContextOptions;
 

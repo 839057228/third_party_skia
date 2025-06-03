@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/geometry/GrAATriangulator.h"
+#include "gpu/ganesh/geometry/GrAATriangulator.h"
 
 #if !defined(SK_ENABLE_OPTIMIZE_SIZE)
-#include "include/core/SkPathTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMath.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/ganesh/GrEagerVertexAllocator.h"
+#include "core/SkPathTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMath.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/ganesh/GrEagerVertexAllocator.h"
 
 #include <cstddef>
 #include <queue>

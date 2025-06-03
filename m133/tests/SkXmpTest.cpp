@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if defined(SK_XML)
-#include "include/core/SkColor.h"
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkGainmapInfo.h"
-#include "include/private/SkXmp.h"
-#include "tests/Test.h"
+#include "core/SkColor.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "private/SkGainmapInfo.h"
+#include "private/SkXmp.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <memory>

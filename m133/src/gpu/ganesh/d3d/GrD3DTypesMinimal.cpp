@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/gpu/ganesh/GrD3DTypesMinimal.h"
+#include "private/gpu/ganesh/GrD3DTypesMinimal.h"
 
-#include "include/gpu/ganesh/d3d/GrD3DTypes.h"
-#include "src/gpu/ganesh/d3d/GrD3DResourceState.h"
-#include "src/gpu/ganesh/d3d/GrD3DTypesPriv.h"
+#include "gpu/ganesh/d3d/GrD3DTypes.h"
+#include "gpu/ganesh/d3d/GrD3DResourceState.h"
+#include "gpu/ganesh/d3d/GrD3DTypesPriv.h"
 
 GrD3DBackendSurfaceInfo::GrD3DBackendSurfaceInfo(const GrD3DTextureResourceInfo& info,
                                                  GrD3DResourceState* state)

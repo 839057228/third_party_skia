@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/ShaderErrorHandler.h"
+#include "gpu/ShaderErrorHandler.h"
 
-#include "include/private/base/SkDebug.h"
+#include "private/base/SkDebug.h"
 #include "src/utils/SkShaderUtils.h"
 
 #include <functional>

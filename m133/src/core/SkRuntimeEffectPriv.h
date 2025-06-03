@@ -8,16 +8,16 @@
 #ifndef SkRuntimeEffectPriv_DEFINED
 #define SkRuntimeEffectPriv_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/effects/SkRuntimeEffect.h"
-#include "include/private/SkSLSampleUsage.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkSpan_impl.h"
-#include "include/private/base/SkTArray.h"
-#include "src/core/SkEffectPriv.h"
+#include "core/SkColor.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "effects/SkRuntimeEffect.h"
+#include "private/SkSLSampleUsage.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkSpan_impl.h"
+#include "private/base/SkTArray.h"
+#include "core/SkEffectPriv.h"
 #include "src/sksl/codegen/SkSLRasterPipelineBuilder.h"
 
 #include <cstddef>

@@ -8,9 +8,9 @@
 #ifndef skgpu_graphite_ScratchResourceManager_DEFINED
 #define skgpu_graphite_ScratchResourceManager_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "private/base/SkTArray.h"
 #include "src/core/SkTHash.h"
 
 #include <string_view>

@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_MtlGraphicsPipeline_DEFINED
 #define skgpu_graphite_MtlGraphicsPipeline_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
 #include "include/ports/SkCFObject.h"
 #include "src/gpu/graphite/GraphicsPipeline.h"
 #include <memory>

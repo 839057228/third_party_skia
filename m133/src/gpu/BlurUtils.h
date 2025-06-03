@@ -8,8 +8,8 @@
 #ifndef skgpu_BlurUtils_DEFINED
 #define skgpu_BlurUtils_DEFINED
 
-#include "include/core/SkSize.h"
-#include "include/core/SkSpan.h"
+#include "core/SkSize.h"
+#include "core/SkSpan.h"
 #include "src/core/SkBlurEngine.h"
 
 #include <array>

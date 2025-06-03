@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "dm/DMJsonWriter.h"
+#include "DMJsonWriter.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
-#include "include/private/base/SkMutex.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
+#include "private/base/SkMutex.h"
+#include "private/base/SkTArray.h"
 #include "modules/jsonreader/SkJSONReader.h"
-#include "src/core/SkOSFile.h"
-#include "src/utils/SkJSONWriter.h"
-#include "src/utils/SkOSPath.h"
+#include "core/SkOSFile.h"
+#include "utils/SkJSONWriter.h"
+#include "utils/SkOSPath.h"
 #include "tools/ProcStats.h"
 
 using namespace skia_private;

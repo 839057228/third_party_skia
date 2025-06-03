@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkBlendModeBlender.h"
+#include "core/SkBlendModeBlender.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkBlender.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "src/base/SkNoDestructor.h"
-#include "src/core/SkBlendModePriv.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkBlendMode.h"
+#include "core/SkBlender.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "base/SkNoDestructor.h"
+#include "core/SkBlendModePriv.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 
 sk_sp<SkBlender> SkBlender::Mode(SkBlendMode mode) {
 #define RETURN_SINGLETON_BLENDER(m)                            \

@@ -8,11 +8,11 @@
 #ifndef GrYUVABackendTextures_DEFINED
 #define GrYUVABackendTextures_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/core/SkYUVAInfo.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
+#include "core/SkTypes.h"
+#include "core/SkYUVAInfo.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrTypes.h"
 
 #include <array>
 #include <cstddef>

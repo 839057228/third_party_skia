@@ -8,9 +8,9 @@
 #ifndef SkDocument_DEFINED
 #define SkDocument_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAPI.h"
 
 class SkCanvas;
 class SkWStream;

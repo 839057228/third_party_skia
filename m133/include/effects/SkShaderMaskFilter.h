@@ -8,8 +8,8 @@
 #ifndef SkShaderMaskFilter_DEFINED
 #define SkShaderMaskFilter_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
 
 class SkMaskFilter;
 class SkShader;

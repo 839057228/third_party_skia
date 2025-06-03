@@ -8,13 +8,13 @@
 #ifndef SkFontMgr_android_parser_DEFINED
 #define SkFontMgr_android_parser_DEFINED
 
-#include "include/core/SkFontArguments.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTDArray.h"
-#include "src/core/SkTHash.h"
+#include "core/SkFontArguments.h"
+#include "core/SkFontMgr.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTDArray.h"
+#include "core/SkTHash.h"
 
 #include <climits>
 #include <limits>

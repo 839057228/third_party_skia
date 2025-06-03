@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkParseEncodedOrigin.h"
+#include "codec/SkParseEncodedOrigin.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkExif.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "private/SkExif.h"
+#include "private/base/SkAssert.h"
 
 #include <optional>
 

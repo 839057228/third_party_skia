@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathUtils.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
+#include "core/SkPathUtils.h"
 #include "include/utils/SkParsePath.h"
 #include "tools/viewer/ClickHandlerSlide.h"
 
-#include "src/core/SkGeometry.h"
+#include "core/SkGeometry.h"
 
 #include <vector>
 

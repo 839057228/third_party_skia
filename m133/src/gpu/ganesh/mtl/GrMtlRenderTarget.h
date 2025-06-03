@@ -8,12 +8,12 @@
 #ifndef GrMtlRenderTarget_DEFINED
 #define GrMtlRenderTarget_DEFINED
 
-#include "src/gpu/ganesh/GrRenderTarget.h"
+#include "gpu/ganesh/GrRenderTarget.h"
 
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/mtl/GrMtlAttachment.h"
-#include "src/gpu/ganesh/mtl/GrMtlFramebuffer.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/mtl/GrMtlAttachment.h"
+#include "gpu/ganesh/mtl/GrMtlFramebuffer.h"
 
 #import <Metal/Metal.h>
 

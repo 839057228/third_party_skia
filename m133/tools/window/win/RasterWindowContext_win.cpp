@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkSurface.h"
+#include "core/SkSurface.h"
 #include "src/base/SkAutoMalloc.h"
 #include "tools/window/RasterWindowContext.h"
 #include "tools/window/win/WindowContextFactory_win.h"

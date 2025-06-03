@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFGraphicState.h"
+#include "pdf/SkPDFGraphicState.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkData.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkStream.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkTHash.h"
-#include "src/pdf/SkPDFDocumentPriv.h"
-#include "src/pdf/SkPDFUtils.h"
+#include "core/SkBlendMode.h"
+#include "core/SkColor.h"
+#include "core/SkData.h"
+#include "core/SkPaint.h"
+#include "core/SkStream.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "core/SkTHash.h"
+#include "pdf/SkPDFDocumentPriv.h"
+#include "pdf/SkPDFUtils.h"
 
 #include <memory>
 #include <utility>

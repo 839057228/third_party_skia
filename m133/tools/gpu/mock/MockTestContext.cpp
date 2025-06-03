@@ -8,9 +8,9 @@
 #ifndef GLTestContext_DEFINED
 #define GLTestContext_DEFINED
 
-#include "tools/gpu/mock/MockTestContext.h"
+#include "MockTestContext.h"
 
-#include "include/gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrDirectContext.h"
 
 namespace {
 

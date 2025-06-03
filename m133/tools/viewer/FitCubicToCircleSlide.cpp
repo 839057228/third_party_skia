@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "private/base/SkTArray.h"
 #include "tools/fonts/FontToolUtils.h"
 #include "tools/viewer/ClickHandlerSlide.h"
 

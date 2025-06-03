@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkGeometry.h"
+#include "core/SkGeometry.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint3.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkTPin.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkBezierCurves.h"
-#include "src/base/SkCubics.h"
-#include "src/base/SkUtils.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkPointPriv.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint3.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkTPin.h"
+#include "private/base/SkTo.h"
+#include "base/SkBezierCurves.h"
+#include "base/SkCubics.h"
+#include "base/SkUtils.h"
+#include "base/SkVx.h"
+#include "core/SkPointPriv.h"
 
 #include <algorithm>
 #include <array>

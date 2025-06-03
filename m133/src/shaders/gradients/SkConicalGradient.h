@@ -7,11 +7,11 @@
 #ifndef SkConicalGradient_DEFINED
 #define SkConicalGradient_DEFINED
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "src/shaders/gradients/SkGradientBaseShader.h"
+#include "core/SkFlattenable.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "shaders/gradients/SkGradientBaseShader.h"
 
 class SkArenaAlloc;
 class SkMatrix;

@@ -6,9 +6,9 @@
  */
 
 
-#include "src/gpu/ganesh/GrShaderCaps.h"
+#include "gpu/ganesh/GrShaderCaps.h"
 
-#include "include/gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/GrContextOptions.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////
 

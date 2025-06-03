@@ -8,7 +8,7 @@
 #ifndef skgpu_ganesh_DashLinePathRenderer_DEFINED
 #define skgpu_ganesh_DashLinePathRenderer_DEFINED
 
-#include "src/gpu/ganesh/PathRenderer.h"
+#include "gpu/ganesh/PathRenderer.h"
 
 class GrStyledShape;
 

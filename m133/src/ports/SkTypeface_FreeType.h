@@ -9,15 +9,15 @@
 #ifndef SkTypeface_Freetype_DEFINED
 #define SkTypeface_Freetype_DEFINED
 
-#include "include/core/SkFontScanner.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkFixed.h"
-#include "include/private/base/SkMutex.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTArray.h"
-#include "src/utils/SkCharToGlyphCache.h"
+#include "core/SkFontScanner.h"
+#include "core/SkSpan.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
+#include "private/base/SkFixed.h"
+#include "private/base/SkMutex.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTArray.h"
+#include "utils/SkCharToGlyphCache.h"
 
 class SkFontData;
 

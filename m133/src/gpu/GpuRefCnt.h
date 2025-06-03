@@ -8,9 +8,9 @@
 #ifndef GrRefCnt_DEFINED
 #define GrRefCnt_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
 
 #include <cstddef>
 #include <type_traits>

@@ -6,23 +6,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/ports/SkFontHost_FreeType_common.h"
+#include "ports/SkFontHost_FreeType_common.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkDrawable.h"
-#include "include/core/SkGraphics.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkOpenTypeSVGDecoder.h"
-#include "include/core/SkPath.h"
-#include "include/effects/SkGradientShader.h"
-#include "include/pathops/SkPathOps.h"
-#include "include/private/SkColorData.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkFDot6.h"
-#include "src/core/SkSwizzlePriv.h"
-#include "src/core/SkTHash.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkDrawable.h"
+#include "core/SkGraphics.h"
+#include "core/SkImage.h"
+#include "core/SkOpenTypeSVGDecoder.h"
+#include "core/SkPath.h"
+#include "effects/SkGradientShader.h"
+#include "pathops/SkPathOps.h"
+#include "private/SkColorData.h"
+#include "private/base/SkTo.h"
+#include "core/SkFDot6.h"
+#include "core/SkSwizzlePriv.h"
+#include "core/SkTHash.h"
 
 #include <algorithm>
 #include <utility>
@@ -63,7 +63,7 @@ namespace {
     !defined(FT_STATIC_CAST)
 #    undef TT_SUPPORT_COLRV1
 #else
-#    include "src/base/SkScopeExit.h"
+#    include "base/SkScopeExit.h"
 #endif
 #endif
 

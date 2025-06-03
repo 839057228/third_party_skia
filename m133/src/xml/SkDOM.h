@@ -8,11 +8,11 @@
 #ifndef SkDOM_DEFINED
 #define SkDOM_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkArenaAlloc.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkArenaAlloc.h"
 
 class SkDOMParser;
 class SkStream;

@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkPaint.h"
-#include "include/effects/SkImageFilters.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorFilter.h"
+#include "core/SkPaint.h"
+#include "effects/SkImageFilters.h"
 
 typedef sk_sp<SkImageFilter> (*FilterFactory)(const SkIRect* crop);
 

@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_PrecompileInternal_DEFINED
 #define skgpu_graphite_PrecompileInternal_DEFINED
 
-#include "include/gpu/graphite/GraphiteTypes.h"
+#include "gpu/graphite/GraphiteTypes.h"
 
 namespace skgpu::graphite {
 

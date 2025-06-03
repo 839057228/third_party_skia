@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkKeyedImage.h"
+#include "pdf/SkKeyedImage.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/private/base/SkAssert.h"
-#include "src/image/SkImage_Base.h"
+#include "core/SkBitmap.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "private/base/SkAssert.h"
+#include "image/SkImage_Base.h"
 
 #include <utility>
 

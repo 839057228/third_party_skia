@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkAutoMalloc.h"
-#include "src/base/SkRandom.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriter32.h"
-#include "tests/Test.h"
+#include "core/SkData.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkAutoMalloc.h"
+#include "base/SkRandom.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriter32.h"
+#include "Test.h"
 
 #include <array>
 #include <cstdint>

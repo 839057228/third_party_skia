@@ -8,7 +8,7 @@
 #ifndef GrScissorState_DEFINED
 #define GrScissorState_DEFINED
 
-#include "include/core/SkRect.h"
+#include "core/SkRect.h"
 
 /**
  * The scissor state is stored as the scissor rectangle and the backing store bounds of the render

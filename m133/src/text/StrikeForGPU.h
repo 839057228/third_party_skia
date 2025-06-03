@@ -8,10 +8,10 @@
 #ifndef sktext_StrikeForGPU_DEFINED
 #define sktext_StrikeForGPU_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkGlyph.h"
+#include "core/SkPath.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "core/SkGlyph.h"
 
 #include <memory>
 #include <optional>

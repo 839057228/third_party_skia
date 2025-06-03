@@ -8,9 +8,9 @@
 #ifndef SkSGTransformPriv_DEFINED
 #define SkSGTransformPriv_DEFINED
 
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
-#include "modules/sksg/include/SkSGTransform.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
+#include "sksg/include/SkSGTransform.h"
 
 namespace sksg {
 

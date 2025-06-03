@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
+#include "gm.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
+#include "core/SkColorSpace.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
 #include "include/private/SkColorData.h"
-#include "src/core/SkCanvasPriv.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrCanvas.h"
-#include "src/gpu/ganesh/GrRecordingContextPriv.h"
-#include "src/gpu/ganesh/SurfaceFillContext.h"
+#include "core/SkCanvasPriv.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrCanvas.h"
+#include "gpu/ganesh/GrRecordingContextPriv.h"
+#include "gpu/ganesh/SurfaceFillContext.h"
 
 namespace skiagm {
 

@@ -6,18 +6,18 @@
  */
 
 #include "experimental/ffmpeg/SkVideoEncoder.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkGraphics.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkSurface.h"
-#include "include/private/base/SkTPin.h"
+#include "core/SkCanvas.h"
+#include "core/SkGraphics.h"
+#include "core/SkStream.h"
+#include "core/SkSurface.h"
+#include "private/base/SkTPin.h"
 #include "modules/skottie/include/Skottie.h"
 #include "modules/skresources/include/SkResources.h"
 #include "src/base/SkTime.h"
 #include "src/utils/SkOSPath.h"
 
 #include "tools/CodecUtils.h"
-#include "tools/flags/CommandLineFlags.h"
+#include "flags/CommandLineFlags.h"
 #include "tools/gpu/GrContextFactory.h"
 
 #include "include/gpu/ganesh/GrContextOptions.h"

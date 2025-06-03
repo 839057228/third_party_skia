@@ -6,15 +6,15 @@
  */
 
 
-#include "tests/Test.h"
+#include "Test.h"
 
 
 #ifdef SK_GL
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
 #include "include/gpu/GpuTypes.h"
 #include "include/gpu/ganesh/GrBackendSurface.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
@@ -24,9 +24,9 @@
 #include "include/gpu/ganesh/gl/GrGLFunctions.h"
 #include "include/gpu/ganesh/gl/GrGLInterface.h"
 #include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTemplates.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/gpu/RefCntedCallback.h"
 #include "src/gpu/Swizzle.h"
 #include "src/gpu/ganesh/GrCaps.h"
@@ -44,8 +44,8 @@
 #include "src/gpu/ganesh/gl/GrGLDefines.h"
 #include "src/gpu/ganesh/gl/GrGLGpu.h"
 #include "src/gpu/ganesh/gl/GrGLUtil.h"
-#include "tests/CtsEnforcement.h"
-#include "tests/TestUtils.h"
+#include "CtsEnforcement.h"
+#include "TestUtils.h"
 #include "tools/gpu/ManagedBackendTexture.h"
 #include "tools/gpu/gl/GLTestContext.h"
 

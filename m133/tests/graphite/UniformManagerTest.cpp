@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkFloatBits.h"
-#include "src/base/SkHalf.h"
-#include "src/core/SkSLTypeShared.h"
+#include "base/SkFloatBits.h"
+#include "base/SkHalf.h"
+#include "core/SkSLTypeShared.h"
 #include "src/gpu/graphite/PipelineData.h"
 #include "src/gpu/graphite/Uniform.h"
 #include "src/gpu/graphite/UniformManager.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 using namespace skgpu::graphite;
 

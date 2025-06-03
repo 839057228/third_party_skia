@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkPoint3.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTDArray.h"
-#include "include/utils/SkShadowUtils.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkPoint.h"
+#include "core/SkPoint3.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTDArray.h"
+#include "utils/SkShadowUtils.h"
 
 #include <initializer_list>
 
@@ -235,8 +235,8 @@ DEF_SIMPLE_GM(shadow_utils_gray, canvas, kW, kH) {
     draw_paths(canvas, kGrayscale);
 }
 
-#include "include/effects/SkGradientShader.h"
-#include "src/core/SkColorFilterPriv.h"
+#include "effects/SkGradientShader.h"
+#include "core/SkColorFilterPriv.h"
 
 DEF_SIMPLE_GM(shadow_utils_gaussian_colorfilter, canvas, 512, 256) {
     const SkRect r = SkRect::MakeWH(256, 256);

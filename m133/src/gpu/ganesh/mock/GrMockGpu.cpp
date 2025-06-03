@@ -4,21 +4,21 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/mock/GrMockGpu.h"
+#include "gpu/ganesh/mock/GrMockGpu.h"
 
-#include "include/gpu/GpuTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMath.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
-#include "src/gpu/ganesh/GrRenderTarget.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/GrThreadSafePipelineBuilder.h"  // IWYU pragma: keep
-#include "src/gpu/ganesh/mock/GrMockAttachment.h"
-#include "src/gpu/ganesh/mock/GrMockBuffer.h"
-#include "src/gpu/ganesh/mock/GrMockCaps.h"
-#include "src/gpu/ganesh/mock/GrMockOpsRenderPass.h"
-#include "src/gpu/ganesh/mock/GrMockTexture.h"
+#include "gpu/GpuTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMath.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/GrRenderTarget.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/GrThreadSafePipelineBuilder.h"  // IWYU pragma: keep
+#include "gpu/ganesh/mock/GrMockAttachment.h"
+#include "gpu/ganesh/mock/GrMockBuffer.h"
+#include "gpu/ganesh/mock/GrMockCaps.h"
+#include "gpu/ganesh/mock/GrMockOpsRenderPass.h"
+#include "gpu/ganesh/mock/GrMockTexture.h"
 
 #include <atomic>
 

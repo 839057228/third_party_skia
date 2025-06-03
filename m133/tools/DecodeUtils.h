@@ -8,8 +8,8 @@
 #ifndef DecodeUtils_DEFINED
 #define DecodeUtils_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
 #include "tools/Resources.h"
 
 class SkBitmap;

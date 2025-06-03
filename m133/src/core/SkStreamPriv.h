@@ -8,9 +8,9 @@
 #ifndef SkStreamPriv_DEFINED
 #define SkStreamPriv_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "src/base/SkEndian.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "base/SkEndian.h"
 
 #include <cstdint>
 

@@ -8,12 +8,12 @@
 #ifndef skiagm_DEFINED
 #define skiagm_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkMacros.h"
+#include "core/SkColor.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkMacros.h"
 #include "tools/Registry.h"
 
 #include <functional>

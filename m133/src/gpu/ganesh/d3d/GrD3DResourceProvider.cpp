@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/d3d/GrD3DResourceProvider.h"
+#include "gpu/ganesh/d3d/GrD3DResourceProvider.h"
 
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/d3d/GrD3DBuffer.h"
-#include "src/gpu/ganesh/d3d/GrD3DCommandList.h"
-#include "src/gpu/ganesh/d3d/GrD3DGpu.h"
-#include "src/gpu/ganesh/d3d/GrD3DPipelineState.h"
-#include "src/gpu/ganesh/d3d/GrD3DPipelineStateBuilder.h"
-#include "src/gpu/ganesh/d3d/GrD3DRenderTarget.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/d3d/GrD3DBuffer.h"
+#include "gpu/ganesh/d3d/GrD3DCommandList.h"
+#include "gpu/ganesh/d3d/GrD3DGpu.h"
+#include "gpu/ganesh/d3d/GrD3DPipelineState.h"
+#include "gpu/ganesh/d3d/GrD3DPipelineStateBuilder.h"
+#include "gpu/ganesh/d3d/GrD3DRenderTarget.h"
 
 GrD3DResourceProvider::GrD3DResourceProvider(GrD3DGpu* gpu)
         : fGpu(gpu)

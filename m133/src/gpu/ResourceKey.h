@@ -8,14 +8,14 @@
 #ifndef skgpu_ResourceKey_DEFINED
 #define skgpu_ResourceKey_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkAlignedStorage.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkAlignedStorage.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
 
 #include <cstdint>
 #include <cstring>

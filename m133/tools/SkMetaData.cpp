@@ -7,8 +7,8 @@
 
 #include "tools/SkMetaData.h"
 
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTo.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTo.h"
 
 void SkMetaData::reset()
 {

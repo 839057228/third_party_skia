@@ -6,9 +6,9 @@
  */
 
 
-#include "src/base/SkTSearch.h"
+#include "base/SkTSearch.h"
 
-#include "include/private/base/SkMalloc.h"
+#include "private/base/SkMalloc.h"
 
 #include <cstring>
 #include <ctype.h>

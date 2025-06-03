@@ -8,10 +8,10 @@
 #ifndef GrExternalTextureGenerator_DEFINED
 #define GrExternalTextureGenerator_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/private/base/SkAPI.h"
-#include "include/private/gpu/ganesh/GrTextureGenerator.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "private/base/SkAPI.h"
+#include "private/gpu/ganesh/GrTextureGenerator.h"
 
 #include <memory>
 

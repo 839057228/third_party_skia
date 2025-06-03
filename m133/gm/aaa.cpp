@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkScalar.h"
-#include "src/base/SkFloatBits.h"
-#include "src/core/SkPathPriv.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkScalar.h"
+#include "base/SkFloatBits.h"
+#include "core/SkPathPriv.h"
 
 #define W   800
 #define H   800

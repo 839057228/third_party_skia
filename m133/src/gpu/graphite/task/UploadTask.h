@@ -10,10 +10,10 @@
 
 #include "src/gpu/graphite/task/Task.h"
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkTArray.h"
 #include "src/gpu/graphite/CommandTypes.h"
 
 #include <memory>

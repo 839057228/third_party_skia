@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTDArray.h"
-#include "src/base/SkRandom.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTDArray.h"
+#include "base/SkRandom.h"
 #include "src/gpu/ganesh/GrMemoryPool.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <array>
 #include <cstddef>

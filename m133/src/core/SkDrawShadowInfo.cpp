@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkDrawShadowInfo.h"
+#include "core/SkDrawShadowInfo.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/private/base/SkTo.h"
-#include "include/utils/SkShadowUtils.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "private/base/SkTo.h"
+#include "utils/SkShadowUtils.h"
 
 namespace SkDrawShadowMetrics {
 

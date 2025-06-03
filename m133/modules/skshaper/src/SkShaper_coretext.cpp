@@ -18,12 +18,12 @@
 #include <CoreFoundation/CoreFoundation.h>
 #endif
 
-#include "include/ports/SkTypeface_mac.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkUTF.h"
-#include "src/core/SkFontPriv.h"
-#include "src/utils/mac/SkCGBase.h"
-#include "src/utils/mac/SkUniqueCFRef.h"
+#include "ports/SkTypeface_mac.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkUTF.h"
+#include "core/SkFontPriv.h"
+#include "utils/mac/SkCGBase.h"
+#include "utils/mac/SkUniqueCFRef.h"
 
 #include <vector>
 #include <utility>

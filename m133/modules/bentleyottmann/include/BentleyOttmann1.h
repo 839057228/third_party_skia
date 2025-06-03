@@ -4,7 +4,7 @@
 #ifndef BentleyOttman1_DEFINED
 #define BentleyOttman1_DEFINED
 
-#include "include/core/SkSpan.h"
+#include "core/SkSpan.h"
 
 #include <optional>
 #include <vector>

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkRasterPipeline.h"
+#include "core/SkRefCnt.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkRasterPipeline.h"
 #include "src/sksl/SkSLCompiler.h"
 #include "src/sksl/SkSLProgramKind.h"
 #include "src/sksl/SkSLProgramSettings.h"
@@ -19,7 +19,7 @@
 #include "src/sksl/ir/SkSLProgram.h"  // IWYU pragma: keep
 #include "src/sksl/tracing/SkSLDebugTracePlayer.h"
 #include "src/sksl/tracing/SkSLDebugTracePriv.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <memory>

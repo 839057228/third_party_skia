@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkJpegSegmentScan.h"
+#include "codec/SkJpegSegmentScan.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
-#include "include/private/base/SkAssert.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkJpegConstants.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
+#include "private/base/SkAssert.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkJpegConstants.h"
 
 #include <cstring>
 #include <utility>

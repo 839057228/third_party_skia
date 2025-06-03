@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkDescriptor.h"
+#include "core/SkDescriptor.h"
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkChecksum.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkTypes.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
+#include "core/SkChecksum.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 
 #include <cstring>
 

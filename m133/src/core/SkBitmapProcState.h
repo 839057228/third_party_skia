@@ -8,18 +8,18 @@
 #ifndef SkBitmapProcState_DEFINED
 #define SkBitmapProcState_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkCPUTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFixed.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkMatrixPriv.h"
+#include "core/SkColor.h"
+#include "core/SkMatrix.h"
+#include "core/SkPixmap.h"
+#include "core/SkPoint.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkCPUTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFixed.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkMatrixPriv.h"
 
 #include <cstddef>
 #include <cstdint>

@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkSurface.h"
+#include "core/SkSurface.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkCapabilities.h" // IWYU pragma: keep
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkSurfaceProps.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkCapabilities.h" // IWYU pragma: keep
+#include "core/SkColorSpace.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkSurfaceProps.h"
 #include "include/private/base/SkTemplates.h"
-#include "src/core/SkImageInfoPriv.h"
-#include "src/core/SkSurfacePriv.h"
+#include "core/SkImageInfoPriv.h"
+#include "core/SkSurfacePriv.h"
 #include "src/image/SkSurface_Base.h"
 
 #ifdef SK_VK_PARTIALRENDER

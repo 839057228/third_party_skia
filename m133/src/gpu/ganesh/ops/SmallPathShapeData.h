@@ -7,15 +7,15 @@
 #ifndef SmallPathShapeData_DEFINED
 #define SmallPathShapeData_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if !defined(SK_ENABLE_OPTIMIZE_SIZE)
 
-#include "include/core/SkRect.h"
-#include "include/private/base/SkTemplates.h"
+#include "core/SkRect.h"
+#include "private/base/SkTemplates.h"
 #include "src/base/SkTInternalLList.h"
 #include "src/core/SkChecksum.h"
-#include "src/gpu/AtlasTypes.h"
+#include "gpu/AtlasTypes.h"
 
 #include <cstdint>
 #include <cstring>

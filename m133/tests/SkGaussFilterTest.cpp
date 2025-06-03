@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkGaussFilter.h"
-#include "tests/Test.h"
+#include "core/SkGaussFilter.h"
+#include "Test.h"
 
 #include <cmath>
 #include <cstdlib>

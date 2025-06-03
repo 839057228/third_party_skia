@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkQuads.h"
+#include "base/SkQuads.h"
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkFloatingPoint.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkFloatingPoint.h"
 
 #include <cmath>
 #include <limits>

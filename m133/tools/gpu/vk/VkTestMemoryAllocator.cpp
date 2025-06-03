@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/vk/VkTestMemoryAllocator.h"
+#include "vk/VkTestMemoryAllocator.h"
 
-#include "include/gpu/vk/VulkanExtensions.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/vk/VulkanInterface.h"
+#include "gpu/vk/VulkanExtensions.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/vk/VulkanInterface.h"
 
 namespace sk_gpu_test {
 

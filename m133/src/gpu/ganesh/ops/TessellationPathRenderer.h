@@ -8,7 +8,7 @@
 #ifndef TessellationPathRenderer_DEFINED
 #define TessellationPathRenderer_DEFINED
 
-#include "src/gpu/ganesh/PathRenderer.h"
+#include "gpu/ganesh/PathRenderer.h"
 
 class GrCaps;
 class GrStyledShape;

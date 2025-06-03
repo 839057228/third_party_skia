@@ -8,7 +8,7 @@
 #ifndef SkFontStream_DEFINED
 #define SkFontStream_DEFINED
 
-#include "include/core/SkTypeface.h"
+#include "core/SkTypeface.h"
 
 #include <cstddef>
 

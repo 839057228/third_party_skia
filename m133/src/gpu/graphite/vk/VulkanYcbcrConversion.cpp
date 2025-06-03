@@ -7,7 +7,7 @@
 
 #include "src/gpu/graphite/vk/VulkanYcbcrConversion.h"
 
-#include "include/gpu/graphite/vk/VulkanGraphiteTypes.h"
+#include "gpu/graphite/vk/VulkanGraphiteTypes.h"
 #include "src/gpu/graphite/vk/VulkanCaps.h"
 #include "src/gpu/graphite/vk/VulkanGraphiteUtilsPriv.h"
 #include "src/gpu/graphite/vk/VulkanSharedContext.h"

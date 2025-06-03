@@ -8,9 +8,9 @@
 #ifndef SkLRUCache_DEFINED
 #define SkLRUCache_DEFINED
 
-#include "src/base/SkTInternalLList.h"
-#include "src/core/SkChecksum.h"
-#include "src/core/SkTHash.h"
+#include "base/SkTInternalLList.h"
+#include "core/SkChecksum.h"
+#include "core/SkTHash.h"
 
 struct SkNoOpPurge {
     template <typename K, typename V>

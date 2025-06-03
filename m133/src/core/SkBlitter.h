@@ -8,15 +8,15 @@
 #ifndef SkBlitter_DEFINED
 #define SkBlitter_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkRegion.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkCPUTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkAutoMalloc.h"
+#include "core/SkColor.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkRegion.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkCPUTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTo.h"
+#include "base/SkAutoMalloc.h"
 
 #include <cstddef>
 #include <cstdint>

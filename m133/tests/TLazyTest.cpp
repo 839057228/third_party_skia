@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkTLazy.h"
-#include "tests/Test.h"
+#include "base/SkTLazy.h"
+#include "Test.h"
 
 DEF_TEST(TLazy_copy, r) {
     SkTLazy<int> lazy;

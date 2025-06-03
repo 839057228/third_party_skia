@@ -3,13 +3,13 @@
 #ifndef SkPDFDocument_DEFINED
 #define SkPDFDocument_DEFINED
 
-#include "include/core/SkDocument.h"
-#include "include/core/SkMilestone.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkAPI.h"
-#include "include/private/base/SkNoncopyable.h"
+#include "core/SkDocument.h"
+#include "core/SkMilestone.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
+#include "private/base/SkAPI.h"
+#include "private/base/SkNoncopyable.h"
 
 #include <cstdint>
 #include <memory>

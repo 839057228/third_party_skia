@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_PaintParamsKey_DEFINED
 #define skgpu_graphite_PaintParamsKey_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkMacros.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
+#include "private/base/SkMacros.h"
+#include "private/base/SkTArray.h"
 #include "src/core/SkChecksum.h"
 #include "src/gpu/graphite/BuiltInCodeSnippetID.h"
 

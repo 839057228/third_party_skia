@@ -4,7 +4,7 @@
 #ifndef QuadraticCrossings_DEFINED
 #define QuadraticCrossings_DEFINED
 
-#include "include/core/SkSpan.h"
+#include "core/SkSpan.h"
 
 #include <optional>
 #include <vector>

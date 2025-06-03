@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "src/utils/SkOSPath.h"
-#include "tests/Test.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "utils/SkOSPath.h"
+#include "Test.h"
 
 #include <cstddef>
 

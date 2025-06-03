@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/vk/GrVkImage.h"
+#include "gpu/ganesh/vk/GrVkImage.h"
 
-#include "include/core/SkSize.h"
-#include "include/gpu/vk/VulkanMutableTextureState.h"
-#include "src/gpu/ganesh/vk/GrVkCaps.h"
-#include "src/gpu/ganesh/vk/GrVkDescriptorSet.h"
-#include "src/gpu/ganesh/vk/GrVkGpu.h"
-#include "src/gpu/ganesh/vk/GrVkImageView.h"
-#include "src/gpu/ganesh/vk/GrVkResourceProvider.h"
-#include "src/gpu/ganesh/vk/GrVkUniformHandler.h"
-#include "src/gpu/ganesh/vk/GrVkUtil.h"
-#include "src/gpu/vk/VulkanMemory.h"
-#include "src/gpu/vk/VulkanMutableTextureStatePriv.h"
-#include "src/gpu/vk/VulkanUtilsPriv.h"
+#include "core/SkSize.h"
+#include "gpu/vk/VulkanMutableTextureState.h"
+#include "gpu/ganesh/vk/GrVkCaps.h"
+#include "gpu/ganesh/vk/GrVkDescriptorSet.h"
+#include "gpu/ganesh/vk/GrVkGpu.h"
+#include "gpu/ganesh/vk/GrVkImageView.h"
+#include "gpu/ganesh/vk/GrVkResourceProvider.h"
+#include "gpu/ganesh/vk/GrVkUniformHandler.h"
+#include "gpu/ganesh/vk/GrVkUtil.h"
+#include "gpu/vk/VulkanMemory.h"
+#include "gpu/vk/VulkanMutableTextureStatePriv.h"
+#include "gpu/vk/VulkanUtilsPriv.h"
 
 #include <string.h>
 #include <functional>

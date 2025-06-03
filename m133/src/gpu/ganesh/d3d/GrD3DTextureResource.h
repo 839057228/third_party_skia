@@ -8,12 +8,12 @@
 #ifndef GrD3DTextureResource_DEFINED
 #define GrD3DTextureResource_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/d3d/GrD3DTypes.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrManagedResource.h"
-#include "src/gpu/ganesh/d3d/GrD3DResourceState.h"
+#include "core/SkTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/d3d/GrD3DTypes.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrManagedResource.h"
+#include "gpu/ganesh/d3d/GrD3DResourceState.h"
 
 class GrD3DGpu;
 

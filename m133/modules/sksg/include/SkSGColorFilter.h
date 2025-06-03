@@ -8,11 +8,11 @@
 #ifndef SkSGColorFilter_DEFINED
 #define SkSGColorFilter_DEFINED
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "modules/sksg/include/SkSGEffectNode.h"
-#include "modules/sksg/include/SkSGNode.h"
+#include "core/SkColorFilter.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "SkSGEffectNode.h"
+#include "SkSGNode.h"
 
 #include <vector>
 

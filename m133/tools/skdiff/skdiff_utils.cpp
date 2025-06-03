@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 #include "include/codec/SkPngDecoder.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
-#include "include/core/SkPixelRef.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypes.h"
-#include "include/encode/SkPngEncoder.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
+#include "core/SkPixelRef.h"
+#include "core/SkStream.h"
+#include "core/SkTypes.h"
+#include "encode/SkPngEncoder.h"
 #include "tools/skdiff/skdiff.h"
 #include "tools/skdiff/skdiff_utils.h"
 

@@ -8,9 +8,9 @@
 #ifndef GrMtlBackendSemaphore_DEFINED
 #define GrMtlBackendSemaphore_DEFINED
 
-#include "include/gpu/ganesh/GrBackendSemaphore.h"
-#include "include/gpu/ganesh/mtl/GrMtlTypes.h"
-#include "include/private/base/SkAPI.h"
+#include "gpu/ganesh/GrBackendSemaphore.h"
+#include "gpu/ganesh/mtl/GrMtlTypes.h"
+#include "private/base/SkAPI.h"
 
 namespace GrBackendSemaphores {
 // It is the creator's responsibility to ref the MTLEvent passed in here, via __bridge_retained.

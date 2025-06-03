@@ -8,17 +8,17 @@
 #ifndef SkClipStack_DEFINED
 #define SkClipStack_DEFINED
 
-#include "include/core/SkClipOp.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkDeque.h"
-#include "src/base/SkTLazy.h"
+#include "core/SkClipOp.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkDeque.h"
+#include "base/SkTLazy.h"
 
 #include <cstddef>
 #include <cstdint>

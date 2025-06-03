@@ -7,9 +7,9 @@
 
 #include "src/gpu/graphite/mtl/MtlResourceProvider.h"
 
-#include "include/gpu/ShaderErrorHandler.h"
-#include "include/gpu/graphite/BackendTexture.h"
-#include "include/gpu/graphite/mtl/MtlGraphiteTypesUtils.h"
+#include "gpu/ShaderErrorHandler.h"
+#include "gpu/graphite/BackendTexture.h"
+#include "gpu/graphite/mtl/MtlGraphiteTypesUtils.h"
 #include "src/sksl/SkSLProgramKind.h"
 
 #include "src/core/SkSLTypeShared.h"

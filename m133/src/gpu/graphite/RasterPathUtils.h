@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_RasterPathUtils_DEFINED
 #define skgpu_graphite_RasterPathUtils_DEFINED
 
-#include "include/private/base/SkNoncopyable.h"
+#include "private/base/SkNoncopyable.h"
 #include "src/base/SkVx.h"
 #include "src/core/SkAutoPixmapStorage.h"
 #include "src/core/SkDrawBase.h"

@@ -5,14 +5,14 @@
 * found in the LICENSE file.
 */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkSurface.h"
-#include "include/encode/SkPngEncoder.h"
-#include "modules/skcms/skcms.h"
-#include "src/core/SkColorSpacePriv.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkStream.h"
+#include "core/SkSurface.h"
+#include "encode/SkPngEncoder.h"
+#include "skcms/skcms.h"
+#include "core/SkColorSpacePriv.h"
 
 static void write_png(const char* path, sk_sp<SkImage> img) {
     sk_sp<SkData> png = SkPngEncoder::Encode(nullptr, img.get(), {});

@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "src/utils/SkOSPath.h"
-#include "tests/Test.h"
+#include "codec/SkCodec.h"
+#include "core/SkBitmap.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "utils/SkOSPath.h"
+#include "Test.h"
 #include "tools/Resources.h"
 
 #include <array>

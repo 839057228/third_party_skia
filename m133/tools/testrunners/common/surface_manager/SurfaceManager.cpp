@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "src/core/SkColorSpacePriv.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorSpacePriv.h"
 #include "tools/ToolUtils.h"
 #include "tools/testrunners/common/surface_manager/SurfaceManager.h"
 

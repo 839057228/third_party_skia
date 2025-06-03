@@ -12,9 +12,9 @@
 
 #include <optional>
 
-#include "include/encode/SkEncoder.h"
-#include "include/private/SkEncodedInfo.h"
-#include "src/encode/SkImageEncoderFns.h"
+#include "encode/SkEncoder.h"
+#include "private/SkEncodedInfo.h"
+#include "encode/SkImageEncoderFns.h"
 
 struct SkImageInfo;
 class SkPixmap;

@@ -8,7 +8,7 @@
 #include "tests/Test.h"
 #include "tools/skqp/src/skqp.h"
 
-#include "include/core/SkStream.h"
+#include "core/SkStream.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 
 #ifdef SK_VULKAN

@@ -8,13 +8,13 @@
 #ifndef GrRecordingContext_DEFINED
 #define GrRecordingContext_DEFINED
 
-#include "include/core/SkColorType.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h" // IWYU pragma: keep
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/gpu/ganesh/GrContext_Base.h"
-#include "include/private/gpu/ganesh/GrImageContext.h"
+#include "core/SkColorType.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h" // IWYU pragma: keep
+#include "core/SkTypes.h"
+#include "private/base/SkTArray.h"
+#include "private/gpu/ganesh/GrContext_Base.h"
+#include "private/gpu/ganesh/GrImageContext.h"
 
 #include <map>
 #include <memory>

@@ -8,7 +8,7 @@
 #ifndef SKSL_PROGRAMELEMENT
 #define SKSL_PROGRAMELEMENT
 
-#include "include/private/SkSLIRNode.h"
+#include "private/SkSLIRNode.h"
 
 #include <memory>
 

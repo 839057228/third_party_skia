@@ -8,10 +8,10 @@
 #ifndef GrDDLTask_DEFINED
 #define GrDDLTask_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrRenderTask.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrRenderTask.h"
 
 class GrDeferredDisplayList;
 class GrDrawingManager;

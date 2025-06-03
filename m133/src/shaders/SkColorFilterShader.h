@@ -8,11 +8,11 @@
 #ifndef SkColorFilterShader_DEFINED
 #define SkColorFilterShader_DEFINED
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
 #include "src/effects/colorfilters/SkColorFilterBase.h"
-#include "src/shaders/SkShaderBase.h"
+#include "shaders/SkShaderBase.h"
 
 class SkColorFilter;
 class SkReadBuffer;

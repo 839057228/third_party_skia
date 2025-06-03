@@ -8,21 +8,21 @@
 #ifndef GrTestUtils_DEFINED
 #define GrTestUtils_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if defined(GPU_TEST_UTILS)
 
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkStrokeRec.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTemplates.h"
+#include "core/SkPathEffect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkStrokeRec.h"
+#include "core/SkSurfaceProps.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTemplates.h"
 #include "src/core/SkPathEffectBase.h"
-#include "src/gpu/ganesh/GrColor.h"
-#include "src/gpu/ganesh/GrFPArgs.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrColor.h"
+#include "gpu/ganesh/GrFPArgs.h"
+#include "gpu/ganesh/GrSamplerState.h"
 
 #include <cstdint>
 #include <memory>

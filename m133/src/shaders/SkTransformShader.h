@@ -7,9 +7,9 @@
 #ifndef SkTextCoordShader_DEFINED
 #define SkTextCoordShader_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAssert.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAssert.h"
+#include "shaders/SkShaderBase.h"
 
 class SkMatrix;
 struct SkStageRec;

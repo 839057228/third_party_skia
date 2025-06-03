@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/effects/GrBezierEffect.h"
+#include "gpu/ganesh/effects/GrBezierEffect.h"
 
-#include "include/core/SkColor.h"
+#include "core/SkColor.h"
 #include "src/base/SkRandom.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrColor.h"
-#include "src/gpu/ganesh/GrShaderVar.h"
-#include "src/gpu/ganesh/GrTestUtils.h"
-#include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
-#include "src/gpu/ganesh/glsl/GrGLSLVarying.h"
-#include "src/gpu/ganesh/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrColor.h"
+#include "gpu/ganesh/GrShaderVar.h"
+#include "gpu/ganesh/GrTestUtils.h"
+#include "gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/ganesh/glsl/GrGLSLVarying.h"
+#include "gpu/ganesh/glsl/GrGLSLVertexGeoBuilder.h"
 
 #include <iterator>
 

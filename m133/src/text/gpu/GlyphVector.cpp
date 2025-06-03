@@ -7,13 +7,13 @@
 
 #include "src/text/gpu/GlyphVector.h"
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkStrike.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkWriteBuffer.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "core/SkGlyph.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkStrike.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkWriteBuffer.h"
 #include "src/text/StrikeForGPU.h"
 #include "src/text/gpu/SubRunAllocator.h"
 

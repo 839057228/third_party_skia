@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkScalar.h"
+#include "core/SkBitmap.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkRect.h"
+#include "core/SkRegion.h"
+#include "core/SkScalar.h"
 #include "include/pathops/SkPathOps.h"
 #include "include/utils/SkParsePath.h"
-#include "src/base/SkFloatBits.h"
-#include "src/base/SkRandom.h"
-#include "tests/PathOpsExtendedTest.h"
-#include "tests/Test.h"
+#include "base/SkFloatBits.h"
+#include "base/SkRandom.h"
+#include "PathOpsExtendedTest.h"
+#include "Test.h"
 #include "tools/flags/CommandLineFlags.h"
 
 #define DEBUG_SIMPLIFY_FAILS 0

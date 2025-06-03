@@ -8,11 +8,11 @@
 #ifndef D3DTestContext_DEFINED
 #define D3DTestContext_DEFINED
 
-#include "tools/gpu/TestContext.h"
+#include "TestContext.h"
 
 #ifdef SK_DIRECT3D
 
-#include "include/gpu/ganesh/d3d/GrD3DBackendContext.h"
+#include "gpu/ganesh/d3d/GrD3DBackendContext.h"
 
 namespace sk_gpu_test {
 class D3DTestContext : public TestContext {

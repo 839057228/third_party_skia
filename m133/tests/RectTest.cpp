@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkRectPriv.h"
-#include "tests/Test.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkImageInfo.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkSurface.h"
+#include "core/SkTypes.h"
+#include "core/SkRectPriv.h"
+#include "Test.h"
 
 #include <climits>
 #include <initializer_list>

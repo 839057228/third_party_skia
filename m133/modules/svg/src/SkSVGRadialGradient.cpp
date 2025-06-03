@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGRadialGradient.h"
+#include "svg/include/SkSVGRadialGradient.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkShader.h"
-#include "include/effects/SkGradientShader.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
+#include "core/SkColorSpace.h"
+#include "core/SkPoint.h"
+#include "core/SkShader.h"
+#include "effects/SkGradientShader.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGRenderContext.h"
 
 class SkMatrix;
 enum class SkTileMode;

@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkSafeMath.h"
-#include "tests/Test.h"
+#include "base/SkSafeMath.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <limits>

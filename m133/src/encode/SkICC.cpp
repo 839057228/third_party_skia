@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "include/encode/SkICC.h"
+#include "encode/SkICC.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/core/SkFourByteTag.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkFixed.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "modules/skcms/skcms.h"
-#include "src/base/SkAutoMalloc.h"
-#include "src/base/SkEndian.h"
-#include "src/core/SkMD5.h"
-#include "src/core/SkStreamPriv.h"
-#include "src/encode/SkICCPriv.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "core/SkFourByteTag.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkFixed.h"
+#include "private/base/SkFloatingPoint.h"
+#include "skcms/skcms.h"
+#include "base/SkAutoMalloc.h"
+#include "base/SkEndian.h"
+#include "core/SkMD5.h"
+#include "core/SkStreamPriv.h"
+#include "encode/SkICCPriv.h"
 
 #include <algorithm>
 #include <cmath>

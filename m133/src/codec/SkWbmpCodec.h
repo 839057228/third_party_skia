@@ -8,10 +8,10 @@
 #ifndef SkCodec_wbmp_DEFINED
 #define SkCodec_wbmp_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/codec/SkSwizzler.h"
+#include "codec/SkCodec.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTemplates.h"
+#include "codec/SkSwizzler.h"
 
 #include <cstddef>
 #include <cstdint>

@@ -8,9 +8,9 @@
 #ifndef skgpu_KeyBuilder_DEFINED
 #define skgpu_KeyBuilder_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkString.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTArray.h"
 
 #include <cstdint>
 #include <string_view>

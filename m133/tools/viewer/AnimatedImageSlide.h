@@ -8,7 +8,7 @@
 #ifndef AnimatedImageSlide_DEFINED
 #define AnimatedImageSlide_DEFINED
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 #include "modules/skresources/include/SkResources.h"
 #include "tools/viewer/Slide.h"
 

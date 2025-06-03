@@ -7,13 +7,13 @@
 
 #include "src/gpu/graphite/Image_Graphite.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkSurface.h"
-#include "include/gpu/graphite/Image.h"
-#include "include/gpu/graphite/Recorder.h"
-#include "include/gpu/graphite/Surface.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImage.h"
+#include "core/SkSurface.h"
+#include "gpu/graphite/Image.h"
+#include "gpu/graphite/Recorder.h"
+#include "gpu/graphite/Surface.h"
 #include "src/gpu/SkBackingFit.h"
 #include "src/gpu/graphite/Caps.h"
 #include "src/gpu/graphite/Device.h"
@@ -25,7 +25,7 @@
 #include "src/gpu/graphite/task/CopyTask.h"
 
 #if defined(GPU_TEST_UTILS)
-#include "include/gpu/graphite/Context.h"
+#include "gpu/graphite/Context.h"
 #include "src/gpu/graphite/ContextPriv.h"
 #endif
 

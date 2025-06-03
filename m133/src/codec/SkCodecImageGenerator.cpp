@@ -4,17 +4,17 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/codec/SkCodecImageGenerator.h"
+#include "codec/SkCodecImageGenerator.h"
 
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/codec/SkPixmapUtils.h"
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypes.h"
-#include "src/codec/SkPixmapUtilsPriv.h"
+#include "codec/SkEncodedOrigin.h"
+#include "codec/SkPixmapUtils.h"
+#include "core/SkAlphaType.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
+#include "core/SkStream.h"
+#include "core/SkTypes.h"
+#include "codec/SkPixmapUtilsPriv.h"
 
 #include <utility>
 

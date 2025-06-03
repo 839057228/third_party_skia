@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/shaders/SkTransformShader.h"
+#include "shaders/SkTransformShader.h"
 
-#include "include/core/SkMatrix.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpList.h"
+#include "core/SkMatrix.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpList.h"
 
 #include <optional>
 

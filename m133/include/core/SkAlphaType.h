@@ -8,7 +8,7 @@
 #ifndef SkAlphaType_DEFINED
 #define SkAlphaType_DEFINED
 
-#include "include/private/base/SkAPI.h"
+#include "private/base/SkAPI.h"
 
 /** \enum SkAlphaType
     Describes how to interpret the alpha component of a pixel. A pixel may

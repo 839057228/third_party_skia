@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/d3d/GrD3DRenderTarget.h"
+#include "gpu/ganesh/d3d/GrD3DRenderTarget.h"
 
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/d3d/GrD3DTypes.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrRenderTarget.h"
-#include "src/gpu/ganesh/d3d/GrD3DGpu.h"
-#include "src/gpu/ganesh/d3d/GrD3DResourceProvider.h"
-#include "src/gpu/ganesh/d3d/GrD3DTextureResource.h"
-#include "src/gpu/ganesh/d3d/GrD3DUtil.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/d3d/GrD3DTypes.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrRenderTarget.h"
+#include "gpu/ganesh/d3d/GrD3DGpu.h"
+#include "gpu/ganesh/d3d/GrD3DResourceProvider.h"
+#include "gpu/ganesh/d3d/GrD3DTextureResource.h"
+#include "gpu/ganesh/d3d/GrD3DUtil.h"
 
 // We're virtually derived from GrSurface (via GrRenderTarget) so its
 // constructor must be explicitly called.

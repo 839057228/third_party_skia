@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_SUPPORT_PDF
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkRandom.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
+#include "base/SkRandom.h"
 #include "src/pdf/SkDeflate.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <algorithm>
 #include <cstddef>

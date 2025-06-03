@@ -7,8 +7,8 @@
 
 #include "src/gpu/graphite/RasterPathAtlas.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/gpu/graphite/Recorder.h"
+#include "core/SkColorSpace.h"
+#include "gpu/graphite/Recorder.h"
 #include "src/core/SkIPoint16.h"
 #include "src/gpu/graphite/AtlasProvider.h"
 #include "src/gpu/graphite/DrawContext.h"

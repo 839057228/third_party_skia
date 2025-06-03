@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkDistanceFieldGen.h"
+#include "core/SkDistanceFieldGen.h"
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTPin.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkAutoMalloc.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkPointPriv.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTPin.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkAutoMalloc.h"
+#include "core/SkMask.h"
+#include "core/SkPointPriv.h"
 
 #include <cstdint>
 #include <cstring>

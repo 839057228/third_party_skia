@@ -7,8 +7,8 @@
 #ifndef SkBitmapProcShader_DEFINED
 #define SkBitmapProcShader_DEFINED
 
-#include "include/core/SkSamplingOptions.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkSamplingOptions.h"
+#include "shaders/SkShaderBase.h"
 
 class SkArenaAlloc;
 class SkImage_Base;

@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/codec/SkEncodedImageFormat.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/core/SkSurface.h"
-#include "include/encode/SkWebpEncoder.h"
+#include "gm.h"
+#include "codec/SkEncodedImageFormat.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "core/SkSurface.h"
+#include "encode/SkWebpEncoder.h"
 #include "tools/DecodeUtils.h"
 #include "tools/Resources.h"
 

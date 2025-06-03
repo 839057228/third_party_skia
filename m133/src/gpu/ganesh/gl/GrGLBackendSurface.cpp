@@ -4,21 +4,21 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/gpu/ganesh/gl/GrGLBackendSurface.h"
+#include "gpu/ganesh/gl/GrGLBackendSurface.h"
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrBackendSurfacePriv.h"
-#include "src/gpu/ganesh/gl/GrGLBackendSurfacePriv.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
-#include "src/gpu/ganesh/gl/GrGLTypesPriv.h"
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrBackendSurfacePriv.h"
+#include "gpu/ganesh/gl/GrGLBackendSurfacePriv.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
+#include "gpu/ganesh/gl/GrGLTypesPriv.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
 
 #include <algorithm>
 #include <cstddef>

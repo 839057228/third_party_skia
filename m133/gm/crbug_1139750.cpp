@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRRect.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkRRect.h"
 
 DEF_SIMPLE_GM_BG(crbug_1139750, canvas, 50, 50, SK_ColorWHITE) {
     // Draw a round-rect with a (slightly) non-square scale. This forces the GPU backend to use

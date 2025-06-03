@@ -7,15 +7,15 @@
 #ifndef GrGLOpsRenderPass_DEFINED
 #define GrGLOpsRenderPass_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkDebug.h"
-#include "src/gpu/ganesh/GrDeferredUpload.h"
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
-#include "src/gpu/ganesh/GrNativeRect.h"
-#include "src/gpu/ganesh/GrOpFlushState.h"
-#include "src/gpu/ganesh/GrOpsRenderPass.h"
-#include "src/gpu/ganesh/gl/GrGLGpu.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkDebug.h"
+#include "gpu/ganesh/GrDeferredUpload.h"
+#include "gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/GrNativeRect.h"
+#include "gpu/ganesh/GrOpFlushState.h"
+#include "gpu/ganesh/GrOpsRenderPass.h"
+#include "gpu/ganesh/gl/GrGLGpu.h"
 
 #include <array>
 #include <cstddef>

@@ -21,10 +21,10 @@
 #include <mutex>
 #include <json/json.h>
 
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/core/HMSymbol.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "core/HMSymbol.h"
 
 class SK_API HmSymbolConfig_OHOS
 {

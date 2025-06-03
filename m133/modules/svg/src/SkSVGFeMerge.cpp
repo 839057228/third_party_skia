@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGFeMerge.h"
+#include "svg/include/SkSVGFeMerge.h"
 
-#include "include/core/SkImageFilter.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/private/base/SkTArray.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGFilterContext.h"
+#include "core/SkImageFilter.h"
+#include "effects/SkImageFilters.h"
+#include "private/base/SkTArray.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGFilterContext.h"
 
 class SkSVGRenderContext;
 

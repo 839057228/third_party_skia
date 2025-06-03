@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrTransferFromRenderTask.h"
+#include "gpu/ganesh/GrTransferFromRenderTask.h"
 
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/GrOpFlushState.h"
-#include "src/gpu/ganesh/GrResourceAllocator.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/GrOpFlushState.h"
+#include "gpu/ganesh/GrResourceAllocator.h"
 
 void GrTransferFromRenderTask::gatherProxyIntervals(GrResourceAllocator* alloc) const {
     // This renderTask doesn't have "normal" ops. In this case we still need to add an interval (so

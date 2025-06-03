@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkGaussFilter.h"
+#include "core/SkGaussFilter.h"
 
-#include "include/private/base/SkAssert.h"
+#include "private/base/SkAssert.h"
 
 #include <cmath>
 

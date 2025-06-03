@@ -9,11 +9,11 @@
 #ifndef SKFONTHOST_FREETYPE_COMMON_H_
 #define SKFONTHOST_FREETYPE_COMMON_H_
 
-#include "include/core/SkColor.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkScalerContext.h"
+#include "core/SkColor.h"
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
+#include "core/SkGlyph.h"
+#include "core/SkScalerContext.h"
 
 class SkCanvas;
 

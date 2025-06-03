@@ -7,7 +7,7 @@
 
 #include "src/gpu/graphite/render/CoverBoundsRenderStep.h"
 
-#include "include/core/SkM44.h"
+#include "core/SkM44.h"
 #include "src/base/SkEnumBitMask.h"
 #include "src/base/SkVx.h"
 #include "src/core/SkSLTypeShared.h"

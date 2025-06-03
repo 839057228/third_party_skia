@@ -8,15 +8,15 @@
 #ifndef SkImageEncoderFns_DEFINED
 #define SkImageEncoderFns_DEFINED
 
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/encode/SkICC.h"
-#include "include/private/SkExif.h"
-#include "modules/skcms/skcms.h"
+#include "codec/SkEncodedOrigin.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "encode/SkICC.h"
+#include "private/SkExif.h"
+#include "skcms/skcms.h"
 
 #include <cstring>
 #include <optional>

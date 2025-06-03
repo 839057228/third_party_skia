@@ -9,19 +9,19 @@
 // and ./tools/fonts/test_font_<generic name>.inc which are read by
 // ./tools/fonts/TestFontMgr.cpp
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTDArray.h"
+#include "core/SkFont.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkFontMgr.h"
+#include "core/SkFontStyle.h"
+#include "core/SkPath.h"
+#include "core/SkSpan.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTDArray.h"
 #include "src/base/SkUTF.h"
-#include "src/core/SkOSFile.h"
-#include "src/core/SkPathPriv.h"
+#include "core/SkOSFile.h"
+#include "core/SkPathPriv.h"
 #include "src/utils/SkOSPath.h"
 
 #include <stdio.h>

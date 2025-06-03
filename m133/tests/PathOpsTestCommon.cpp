@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkTypes.h"
-#include "src/base/SkTSort.h"
-#include "src/core/SkPathPriv.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkPoint.h"
+#include "core/SkTypes.h"
+#include "base/SkTSort.h"
+#include "core/SkPathPriv.h"
 #include "src/pathops/SkPathOpsBounds.h"
 #include "src/pathops/SkPathOpsConic.h"
 #include "src/pathops/SkPathOpsCubic.h"
@@ -20,7 +20,7 @@
 #include "src/pathops/SkPathOpsTSect.h"
 #include "src/pathops/SkPathOpsTypes.h"
 #include "src/pathops/SkReduceOrder.h"
-#include "tests/PathOpsTestCommon.h"
+#include "PathOpsTestCommon.h"
 
 #include <cmath>
 #include <cstring>

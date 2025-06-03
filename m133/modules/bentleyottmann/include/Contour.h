@@ -4,9 +4,9 @@
 #ifndef Contour_DEFINED
 #define Contour_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkSpan_impl.h"
+#include "core/SkRect.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkSpan_impl.h"
 
 #include <limits.h>
 #include <cstddef>

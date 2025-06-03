@@ -8,9 +8,9 @@
 #ifndef skgpu_graphite_KeyContext_DEFINED
 #define skgpu_graphite_KeyContext_DEFINED
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
+#include "core/SkImageInfo.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
 #include "include/private/SkColorData.h"
 #include "src/core/SkColorSpaceXformSteps.h"
 #include "src/gpu/graphite/TextureProxy.h"

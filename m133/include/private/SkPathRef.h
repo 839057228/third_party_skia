@@ -8,17 +8,17 @@
 #ifndef SkPathRef_DEFINED
 #define SkPathRef_DEFINED
 
-#include "include/core/SkArc.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkIDChangeListener.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkSpan_impl.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkArc.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/SkIDChangeListener.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkSpan_impl.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTo.h"
 
 #include <atomic>
 #include <cstddef>

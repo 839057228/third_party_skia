@@ -9,8 +9,8 @@
 #define SkFloatingPoint_DEFINED
 
 #include "include/core/SkTypes.h"
-#include "include/private/SkFloatBits.h"
-#include "include/private/SkSafe_math.h"
+#include "private/SkFloatBits.h"
+#include "private/SkSafe_math.h"
 #include <float.h>
 #include <math.h>
 #include <cmath>

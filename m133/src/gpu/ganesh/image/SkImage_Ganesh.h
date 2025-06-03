@@ -8,14 +8,14 @@
 #ifndef SkImage_Ganesh_DEFINED
 #define SkImage_Ganesh_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkThreadAnnotations.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkThreadAnnotations.h"
 #include "src/base/SkSpinlock.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/image/SkImage_GaneshBase.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/image/SkImage_GaneshBase.h"
 #include "src/image/SkImage_Base.h"
 
 #include <cstddef>

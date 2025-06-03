@@ -4,11 +4,11 @@
 * Use of this source code is governed by a BSD-style license that can be
 * found in the LICENSE file.
 */
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSpan.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "core/SkSpan.h"
 #include "src/base/SkVx.h"
 #include "src/base/SkZip.h"
 #include "src/gpu/AtlasTypes.h"

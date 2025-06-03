@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkSurface.h"
+#include "core/SkSurface.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/mtl/GrMtlBackendSurface.h"
 #include "src/gpu/ganesh/GrDirectContextPriv.h"
@@ -13,7 +13,7 @@
 #include "src/gpu/ganesh/mtl/GrMtlCaps.h"
 #include "src/gpu/ganesh/mtl/GrMtlGpu.h"
 #include "src/gpu/ganesh/mtl/GrMtlTextureRenderTarget.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #import <Metal/Metal.h>
 #import <MetalKit/MTKView.h>

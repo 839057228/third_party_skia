@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/ganesh/GrYUVABackendTextures.h"
+#include "gpu/ganesh/GrYUVABackendTextures.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkSize.h"
-#include "include/private/base/SkDebug.h"
+#include "core/SkColor.h"
+#include "core/SkSize.h"
+#include "private/base/SkDebug.h"
 #include "src/core/SkYUVAInfoLocation.h"
 
 #include <algorithm>

@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGGradient.h"
+#include "sksg/include/SkSGGradient.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkShader.h"
-#include "include/effects/SkGradientShader.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTPin.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkColorSpace.h"
+#include "core/SkShader.h"
+#include "effects/SkGradientShader.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTPin.h"
+#include "private/base/SkTo.h"
 
 namespace sksg {
 

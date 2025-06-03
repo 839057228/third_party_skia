@@ -7,8 +7,8 @@
 
 #include "src/gpu/graphite/mtl/MtlSharedContext.h"
 
-#include "include/gpu/graphite/BackendTexture.h"
-#include "include/gpu/graphite/TextureInfo.h"
+#include "gpu/graphite/BackendTexture.h"
+#include "gpu/graphite/TextureInfo.h"
 #include "src/gpu/graphite/Caps.h"
 #include "src/gpu/graphite/GlobalCache.h"
 #include "src/gpu/graphite/Log.h"

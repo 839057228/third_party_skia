@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/BackendTextureImageFactory.h"
+#include "BackendTextureImageFactory.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPixmap.h"
-#include "src/core/SkAutoPixmapStorage.h"
-#include "tools/gpu/ManagedBackendTexture.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImage.h"
+#include "core/SkPixmap.h"
+#include "core/SkAutoPixmapStorage.h"
+#include "ManagedBackendTexture.h"
 
 #ifdef SK_GANESH
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/SkImageGanesh.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/SkImageGanesh.h"
 #endif
 
 #ifdef SK_GRAPHITE
-#include "include/core/SkBitmap.h"
-#include "include/gpu/graphite/Image.h"
-#include "include/gpu/graphite/Recorder.h"
-#include "src/gpu/graphite/RecorderPriv.h"
+#include "core/SkBitmap.h"
+#include "gpu/graphite/Image.h"
+#include "gpu/graphite/Recorder.h"
+#include "gpu/graphite/RecorderPriv.h"
 #endif
 
 namespace sk_gpu_test {

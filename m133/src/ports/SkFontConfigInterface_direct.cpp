@@ -7,18 +7,18 @@
 
 /* migrated from chrome/src/skia/ext/SkFontHost_fontconfig_direct.cpp */
 
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/base/SkFixed.h"
-#include "include/private/base/SkMutex.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTDArray.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkAutoMalloc.h"
-#include "src/base/SkBuffer.h"
-#include "src/ports/SkFontConfigInterface_direct.h"
+#include "core/SkFontStyle.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
+#include "private/base/SkFixed.h"
+#include "private/base/SkMutex.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTDArray.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkAutoMalloc.h"
+#include "base/SkBuffer.h"
+#include "ports/SkFontConfigInterface_direct.h"
 
 #include <fontconfig/fontconfig.h>
 #include <unistd.h>

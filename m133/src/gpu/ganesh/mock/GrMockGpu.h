@@ -8,24 +8,24 @@
 #ifndef GrMockGpu_DEFINED
 #define GrMockGpu_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/gpu/ganesh/mock/GrMockTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/ganesh/mock/GrMockTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTArray.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkTHash.h"
-#include "src/gpu/RefCntedCallback.h"
-#include "src/gpu/ganesh/GrAttachment.h"
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/GrOpsRenderPass.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/GrSemaphore.h"  // IWYU pragma: keep
-#include "src/gpu/ganesh/GrXferProcessor.h"
+#include "gpu/RefCntedCallback.h"
+#include "gpu/ganesh/GrAttachment.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/GrOpsRenderPass.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrSemaphore.h"  // IWYU pragma: keep
+#include "gpu/ganesh/GrXferProcessor.h"
 
 #include <array>
 #include <cstddef>

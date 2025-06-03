@@ -7,7 +7,7 @@
 #include <string>
 
 #include "SkTypeface_ohos.h"
-#include "include/core/SkData.h"
+#include "core/SkData.h"
 
 using namespace ErrorCode;
 

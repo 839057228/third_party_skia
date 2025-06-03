@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkTemplates.h"
+#include "codec/SkCodec.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "core/SkTypes.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkTemplates.h"
 #include "modules/skcms/skcms.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "tests/Test.h"
+#include "core/SkColorSpacePriv.h"
+#include "Test.h"
 #include "tools/Resources.h"
 
 #include <climits>

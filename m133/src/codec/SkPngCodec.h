@@ -12,10 +12,10 @@
 #include <memory>
 #include <optional>
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkGainmapInfo.h"
-#include "src/codec/SkPngCodecBase.h"
+#include "codec/SkCodec.h"
+#include "core/SkRefCnt.h"
+#include "private/SkGainmapInfo.h"
+#include "codec/SkPngCodecBase.h"
 
 class SkPngChunkReader;
 class SkStream;

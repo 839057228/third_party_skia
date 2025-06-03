@@ -7,11 +7,11 @@
 
 #include "tools/SvgPathExtractor.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/private/base/SkDebug.h"
+#include "core/SkCanvas.h"
+#include "core/SkPicture.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "private/base/SkDebug.h"
 #include "modules/svg/include/SkSVGDOM.h"
 #include "modules/svg/include/SkSVGNode.h"
 #include "src/xml/SkDOM.h"

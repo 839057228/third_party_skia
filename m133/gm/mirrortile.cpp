@@ -5,14 +5,14 @@
 * found in the LICENSE file.
 */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTileMode.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkPaint.h"
+#include "core/SkPixmap.h"
+#include "core/SkShader.h"
+#include "core/SkSurface.h"
+#include "core/SkTileMode.h"
 
 /**
  * Tests image shader mirror tile mode with scale factors of 1 and -1, with nearest and linear

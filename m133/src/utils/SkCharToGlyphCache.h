@@ -8,9 +8,9 @@
 #ifndef SkCharToGlyphCache_DEFINED
 #define SkCharToGlyphCache_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTDArray.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTDArray.h"
+#include "private/base/SkTo.h"
 
 #include <cstdint>
 

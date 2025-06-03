@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_PrecompileShaderPriv_DEFINED
 #define skgpu_graphite_PrecompileShaderPriv_DEFINED
 
-#include "include/gpu/graphite/precompile/PrecompileShader.h"
+#include "gpu/graphite/precompile/PrecompileShader.h"
 
 namespace skgpu::graphite {
 

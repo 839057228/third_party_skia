@@ -8,9 +8,9 @@
 #ifndef SkMeshGanesh_DEFINED
 #define SkMeshGanesh_DEFINED
 
-#include "include/core/SkMesh.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkMesh.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
 
 #include <cstddef>
 

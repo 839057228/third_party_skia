@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkTime.h"
+#include "base/SkTime.h"
 
 #include <chrono>
 #include <ratio>

@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathBuilder.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkPathBuilder.h"
 
 DEF_SIMPLE_GM(crbug_913349, canvas, 500, 600) {
     SkPaint paint;

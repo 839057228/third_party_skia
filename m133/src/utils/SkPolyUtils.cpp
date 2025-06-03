@@ -7,19 +7,19 @@
 
 #include "src/utils/SkPolyUtils.h"
 
-#include "include/core/SkRect.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTDArray.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkTDPQueue.h"
-#include "src/base/SkTInternalLList.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkPointPriv.h"
-#include "src/core/SkRectPriv.h"
+#include "core/SkRect.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTDArray.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkTDPQueue.h"
+#include "base/SkTInternalLList.h"
+#include "base/SkVx.h"
+#include "core/SkPointPriv.h"
+#include "core/SkRectPriv.h"
 
 #include <algorithm>
 #include <cstdint>

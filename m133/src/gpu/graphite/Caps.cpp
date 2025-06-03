@@ -7,12 +7,12 @@
 
 #include "src/gpu/graphite/Caps.h"
 
-#include "include/core/SkCapabilities.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/ShaderErrorHandler.h"
-#include "include/gpu/graphite/ContextOptions.h"
-#include "include/gpu/graphite/TextureInfo.h"
+#include "core/SkCapabilities.h"
+#include "core/SkPaint.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/ShaderErrorHandler.h"
+#include "gpu/graphite/ContextOptions.h"
+#include "gpu/graphite/TextureInfo.h"
 #include "src/core/SkBlenderBase.h"
 #include "src/gpu/graphite/GraphiteResourceKey.h"
 #include "src/gpu/graphite/ResourceTypes.h"

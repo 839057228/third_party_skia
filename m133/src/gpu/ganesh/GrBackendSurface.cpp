@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrBackendSurface.h"
 
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/MutableTextureState.h"  // IWYU pragma: keep
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/GpuTypesPriv.h"
-#include "src/gpu/ganesh/GrBackendSurfacePriv.h"
-#include "src/gpu/ganesh/GrUtil.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/MutableTextureState.h"  // IWYU pragma: keep
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/GpuTypesPriv.h"
+#include "gpu/ganesh/GrBackendSurfacePriv.h"
+#include "gpu/ganesh/GrUtil.h"
 
 #ifdef SK_DIRECT3D
-#include "include/gpu/ganesh/d3d/GrD3DTypes.h"
-#include "src/gpu/ganesh/d3d/GrD3DResourceState.h"
-#include "src/gpu/ganesh/d3d/GrD3DUtil.h"
+#include "gpu/ganesh/d3d/GrD3DTypes.h"
+#include "gpu/ganesh/d3d/GrD3DResourceState.h"
+#include "gpu/ganesh/d3d/GrD3DUtil.h"
 #endif
 
 #include <algorithm>
@@ -222,7 +222,7 @@ bool GrBackendFormat::operator==(const GrBackendFormat& that) const {
 }
 
 #if defined(SK_DEBUG) || defined(GPU_TEST_UTILS)
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 
 SkString GrBackendFormat::toStr() const {
     SkString str;

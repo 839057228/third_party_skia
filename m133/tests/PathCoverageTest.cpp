@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkSafe32.h"
-#include "src/base/SkMathPriv.h"
-#include "src/core/SkPointPriv.h"
-#include "tests/Test.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkSafe32.h"
+#include "base/SkMathPriv.h"
+#include "core/SkPointPriv.h"
+#include "Test.h"
 
 #include <algorithm>
 #include <array>

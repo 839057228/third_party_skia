@@ -10,13 +10,13 @@
 
 #if !defined(SK_DISABLE_SDF_TEXT)
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
+#include "core/SkMatrix.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
 #include "src/base/SkArenaAlloc.h"
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
-#include "src/gpu/ganesh/GrProcessorUnitTest.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/GrProcessorUnitTest.h"
+#include "gpu/ganesh/GrSamplerState.h"
 
 #include <cstdint>
 #include <memory>

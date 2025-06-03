@@ -8,10 +8,10 @@
 #ifndef SkCompressedDataUtils_DEFINED
 #define SkCompressedDataUtils_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTextureCompressionType.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTextureCompressionType.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTArray.h"
 
 #include <cstddef>
 

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkMathPriv.h"
+#include "base/SkMathPriv.h"
 
-#include "include/private/base/SkAssert.h"
+#include "private/base/SkAssert.h"
 
 #include <cstdint>
 

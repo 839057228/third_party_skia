@@ -4,16 +4,16 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/core/SkMipmap.h"
+#include "core/SkMipmap.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkMathPriv.h"
-#include "src/core/SkImageInfoPriv.h"
-#include "src/core/SkMipmapBuilder.h"
+#include "core/SkBitmap.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTo.h"
+#include "base/SkMathPriv.h"
+#include "core/SkImageInfoPriv.h"
+#include "core/SkMipmapBuilder.h"
 
 #include <new>
 

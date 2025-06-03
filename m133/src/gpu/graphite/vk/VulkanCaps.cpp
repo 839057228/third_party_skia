@@ -7,12 +7,12 @@
 
 #include "src/gpu/graphite/vk/VulkanCaps.h"
 
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/graphite/ContextOptions.h"
-#include "include/gpu/graphite/TextureInfo.h"
-#include "include/gpu/graphite/vk/VulkanGraphiteTypes.h"
-#include "include/gpu/vk/VulkanExtensions.h"
-#include "include/gpu/vk/VulkanTypes.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/graphite/ContextOptions.h"
+#include "gpu/graphite/TextureInfo.h"
+#include "gpu/graphite/vk/VulkanGraphiteTypes.h"
+#include "gpu/vk/VulkanExtensions.h"
+#include "gpu/vk/VulkanTypes.h"
 #include "src/gpu/graphite/ContextUtils.h"
 #include "src/gpu/graphite/GraphicsPipelineDesc.h"
 #include "src/gpu/graphite/GraphiteResourceKey.h"

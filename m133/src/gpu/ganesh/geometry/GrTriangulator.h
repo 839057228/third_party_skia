@@ -10,12 +10,12 @@
 
 #if !defined(SK_ENABLE_OPTIMIZE_SIZE)
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAssert.h"
 #include "src/base/SkArenaAlloc.h"
-#include "src/gpu/BufferWriter.h"
+#include "gpu/BufferWriter.h"
 
 #include <algorithm>
 #include <cmath>

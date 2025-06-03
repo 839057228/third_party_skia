@@ -8,8 +8,8 @@
 #ifndef GrBackendSemaphorePriv_DEFINED
 #define GrBackendSemaphorePriv_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/gpu/ganesh/GrBackendSemaphore.h"
+#include "core/SkTypes.h"
+#include "gpu/ganesh/GrBackendSemaphore.h"
 
 enum class GrBackendApi : unsigned int;
 

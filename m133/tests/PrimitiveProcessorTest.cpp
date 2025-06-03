@@ -7,16 +7,16 @@
 
 // This is a GPU-backend specific test. It relies on static initializers to work
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkString.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/core/SkTypes.h"
+#include "core/SkColorSpace.h"
+#include "core/SkRect.h"
+#include "core/SkString.h"
+#include "core/SkSurfaceProps.h"
+#include "core/SkTypes.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkPointPriv.h"
-#include "src/core/SkSLTypeShared.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkPointPriv.h"
+#include "core/SkSLTypeShared.h"
 #include "src/gpu/KeyBuilder.h"
 #include "src/gpu/SkBackingFit.h"
 #include "src/gpu/ganesh/GrAppliedClip.h"
@@ -35,8 +35,8 @@
 #include "src/gpu/ganesh/ops/GrMeshDrawOp.h"
 #include "src/gpu/ganesh/ops/GrOp.h"
 #include "src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.h"
-#include "tests/CtsEnforcement.h"
-#include "tests/Test.h"
+#include "CtsEnforcement.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <memory>

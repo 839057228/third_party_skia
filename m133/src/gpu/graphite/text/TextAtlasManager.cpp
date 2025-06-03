@@ -7,8 +7,8 @@
 
 #include "src/gpu/graphite/text/TextAtlasManager.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/gpu/graphite/Recorder.h"
+#include "core/SkColorSpace.h"
+#include "gpu/graphite/Recorder.h"
 #include "src/base/SkAutoMalloc.h"
 #include "src/core/SkDistanceFieldGen.h"
 #include "src/core/SkMasks.h"

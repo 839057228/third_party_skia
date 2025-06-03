@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkExif.h"
+#include "private/SkExif.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkTiffUtility.h"
-#include "src/core/SkStreamPriv.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkTiffUtility.h"
+#include "core/SkStreamPriv.h"
 
 #include <algorithm>
 #include <cmath>

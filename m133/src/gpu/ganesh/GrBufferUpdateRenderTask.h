@@ -8,10 +8,10 @@
 #ifndef GrBufferUpdateRenderTask_DEFINED
 #define GrBufferUpdateRenderTask_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrRenderTask.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkDebug.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrRenderTask.h"
 
 #include <cstddef>
 

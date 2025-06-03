@@ -6,10 +6,10 @@
  */
 
 
-#include "src/encode/SkJPEGWriteUtility.h"
+#include "encode/SkJPEGWriteUtility.h"
 
-#include "include/core/SkStream.h"
-#include "src/codec/SkJpegPriv.h"
+#include "core/SkStream.h"
+#include "codec/SkJpegPriv.h"
 
 #include <csetjmp>
 #include <cstddef>

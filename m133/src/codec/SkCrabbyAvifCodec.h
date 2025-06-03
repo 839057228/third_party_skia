@@ -8,13 +8,13 @@
 #ifndef SkCrabbyAvifCodec_DEFINED
 #define SkCrabbyAvifCodec_DEFINED
 
-#include "include/codec/SkEncodedImageFormat.h"
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkEncodedInfo.h"
-#include "src/codec/SkFrameHolder.h"
-#include "src/codec/SkScalingCodec.h"
+#include "codec/SkEncodedImageFormat.h"
+#include "codec/SkEncodedOrigin.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "private/SkEncodedInfo.h"
+#include "codec/SkFrameHolder.h"
+#include "codec/SkScalingCodec.h"
 
 #include <cstddef>
 #include <memory>

@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkMalloc.h"
-#include "src/core/SkCachedData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "private/base/SkMalloc.h"
+#include "core/SkCachedData.h"
 #include "src/lazy/SkDiscardableMemoryPool.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <cstring>
 

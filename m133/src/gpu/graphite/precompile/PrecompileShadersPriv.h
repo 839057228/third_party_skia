@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_precompile_PrecompileShadersPriv_DEFINED
 #define skgpu_graphite_precompile_PrecompileShadersPriv_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "src/base/SkEnumBitMask.h"
 #include "src/gpu/graphite/precompile/PaintOptionsPriv.h"
 

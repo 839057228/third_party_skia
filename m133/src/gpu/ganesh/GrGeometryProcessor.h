@@ -8,22 +8,22 @@
 #ifndef GrGeometryProcessor_DEFINED
 #define GrGeometryProcessor_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkMatrix.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkSLTypeShared.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
-#include "src/gpu/ganesh/GrProcessor.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/GrShaderCaps.h"
-#include "src/gpu/ganesh/GrShaderVar.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
-#include "src/gpu/ganesh/glsl/GrGLSLVarying.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrProcessor.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrShaderCaps.h"
+#include "gpu/ganesh/GrShaderVar.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/ganesh/glsl/GrGLSLVarying.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -510,7 +510,7 @@ private:
 
 /**
  * Returns the size of the attrib type in bytes.
- * This was moved from include/private/gpu/ganesh/GrTypesPriv.h in service of Skia dependents that build
+ * This was moved from private/gpu/ganesh/GrTypesPriv.h in service of Skia dependents that build
  * with C++11.
  */
 static constexpr inline size_t GrVertexAttribTypeSize(GrVertexAttribType type) {

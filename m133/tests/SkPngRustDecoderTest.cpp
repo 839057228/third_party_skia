@@ -6,18 +6,18 @@
  */
 
 #include "experimental/rust_png/decoder/SkPngRustDecoder.h"
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkCodecAnimation.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "tests/FakeStreams.h"
-#include "tests/Test.h"
+#include "codec/SkCodec.h"
+#include "codec/SkCodecAnimation.h"
+#include "core/SkBitmap.h"
+#include "core/SkColor.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "FakeStreams.h"
+#include "Test.h"
 #include "tools/Resources.h"
 
 #include <memory>
@@ -203,19 +203,19 @@ void AssertAnimationRepetitionCount(skiatest::Reporter* r,
 }
 
 // Test based on
-// https://philip.html5.org/tests/apng/tests.html#trivial-static-image
+// https://philip.html5.org/apng/tests.html#trivial-static-image
 DEF_TEST(RustPngCodec_apng_basic_trivial_static_image, r) {
     AssertSingleGreenFrame(r, 128, 64, "images/apng-test-suite--basic--trivial-static-image.png");
 }
 
 // Test based on
-// https://philip.html5.org/tests/apng/tests.html#trivial-animated-image-one-frame-using-default-image
+// https://philip.html5.org/apng/tests.html#trivial-animated-image-one-frame-using-default-image
 DEF_TEST(RustPngCodec_apng_basic_using_default_image, r) {
     AssertSingleGreenFrame(r, 128, 64, "images/apng-test-suite--basic--using-default-image.png");
 }
 
 // Test based on
-// https://philip.html5.org/tests/apng/tests.html#trivial-animated-image-one-frame-ignoring-default-image
+// https://philip.html5.org/apng/tests.html#trivial-animated-image-one-frame-ignoring-default-image
 //
 // The input file contains the following PNG chunks: IHDR, acTL, IDAT, fcTL,
 // fdAT, IEND.  Presence of acTL chunk + no fcTL chunk before IDAT means that
@@ -228,7 +228,7 @@ DEF_TEST(RustPngCodec_apng_basic_ignoring_default_image, r) {
 }
 
 // Test based on
-// https://philip.html5.org/tests/apng/tests.html#apng-dispose-op-none-basic
+// https://philip.html5.org/apng/tests.html#apng-dispose-op-none-basic
 //
 // This test covers two aspects of `SkPngRustCodec` implementation:
 //
@@ -449,7 +449,7 @@ DEF_TEST(RustPngCodec_apng_dispose_op_none_basic_incomplete_input2, r) {
 }
 
 // Test based on
-// https://philip.html5.org/tests/apng/tests.html#apng-blend-op-source-on-solid-colour
+// https://philip.html5.org/apng/tests.html#apng-blend-op-source-on-solid-colour
 DEF_TEST(RustPngCodec_apng_blend_ops_source_on_solid, r) {
     std::unique_ptr<SkCodec> codec =
             SkPngRustDecoderDecode(r, "images/apng-test-suite--blend-ops--source-on-solid.png");
@@ -472,7 +472,7 @@ DEF_TEST(RustPngCodec_apng_blend_ops_source_on_solid, r) {
 }
 
 // Test based on
-// https://philip.html5.org/tests/apng/tests.html#apng-blend-op-source-on-nearly-transparent-colour
+// https://philip.html5.org/apng/tests.html#apng-blend-op-source-on-nearly-transparent-colour
 DEF_TEST(RustPngCodec_apng_blend_ops_source_on_nearly_transparent, r) {
     sk_sp<SkImage> image = DecodeLastFrame(
             r, "images/apng-test-suite--blend-ops--source-on-nearly-transparent.png");
@@ -491,7 +491,7 @@ DEF_TEST(RustPngCodec_apng_blend_ops_source_on_nearly_transparent, r) {
 }
 
 // Test based on
-// https://philip.html5.org/tests/apng/tests.html#apng-blend-op-over-on-solid-and-transparent-colours
+// https://philip.html5.org/apng/tests.html#apng-blend-op-over-on-solid-and-transparent-colours
 DEF_TEST(RustPngCodec_apng_blend_ops_over_on_solid_and_transparent, r) {
     sk_sp<SkImage> image = DecodeLastFrame(
             r, "images/apng-test-suite--blend-ops--over-on-solid-and-transparent.png");
@@ -505,7 +505,7 @@ DEF_TEST(RustPngCodec_apng_blend_ops_over_on_solid_and_transparent, r) {
 }
 
 // Test based on
-// https://philip.html5.org/tests/apng/tests.html#apng-blend-op-over-repeatedly-with-nearly-transparent-colours
+// https://philip.html5.org/apng/tests.html#apng-blend-op-over-repeatedly-with-nearly-transparent-colours
 DEF_TEST(RustPngCodec_apng_blend_ops_over_repeatedly, r) {
     sk_sp<SkImage> image =
             DecodeLastFrame(r, "images/apng-test-suite--blend-ops--over-repeatedly.png");
@@ -519,7 +519,7 @@ DEF_TEST(RustPngCodec_apng_blend_ops_over_repeatedly, r) {
 }
 
 // Test based on
-// https://philip.html5.org/tests/apng/tests.html#apng-dispose-op-none-in-region
+// https://philip.html5.org/apng/tests.html#apng-dispose-op-none-in-region
 DEF_TEST(RustPngCodec_apng_regions_dispose_op_none, r) {
     sk_sp<SkImage> image =
             DecodeLastFrame(r, "images/apng-test-suite--regions--dispose-op-none.png");
@@ -542,26 +542,26 @@ DEF_TEST(RustPngCodec_apng_regions_dispose_op_none, r) {
 }
 
 // Test based on
-// https://philip.html5.org/tests/apng/tests.html#num-plays-0
+// https://philip.html5.org/apng/tests.html#num-plays-0
 DEF_TEST(RustPngCodec_apng_num_plays_0, r) {
     AssertAnimationRepetitionCount(
             r, SkCodec::kRepetitionCountInfinite, "images/apng-test-suite--num-plays--0.png");
 }
 
 // Test based on
-// https://philip.html5.org/tests/apng/tests.html#num-plays-1
+// https://philip.html5.org/apng/tests.html#num-plays-1
 DEF_TEST(RustPngCodec_apng_num_plays_1, r) {
     AssertAnimationRepetitionCount(r, 0, "images/apng-test-suite--num-plays--1.png");
 }
 
 // Test based on
-// https://philip.html5.org/tests/apng/tests.html#num-plays-2
+// https://philip.html5.org/apng/tests.html#num-plays-2
 DEF_TEST(RustPngCodec_apng_num_plays_2, r) {
     AssertAnimationRepetitionCount(r, 1, "images/apng-test-suite--num-plays--2.png");
 }
 
 // Test based on
-// https://philip.html5.org/tests/apng/tests.html#num-frames-outside-valid-range
+// https://philip.html5.org/apng/tests.html#num-frames-outside-valid-range
 //
 // In this test the `acTL` chunk sets `num_frames` to `2147483649u` (or `0x80000001u`):
 //

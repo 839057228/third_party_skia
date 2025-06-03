@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFontArguments.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
-#include "include/ports/SkFontScanner_FreeType.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/ports/SkFontMgr_custom.h"
+#include "core/SkFontArguments.h"
+#include "core/SkFontMgr.h"
+#include "core/SkFontStyle.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
+#include "ports/SkFontScanner_FreeType.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTemplates.h"
+#include "core/SkFontDescriptor.h"
+#include "ports/SkFontMgr_custom.h"
 
 #include <limits>
 #include <memory>

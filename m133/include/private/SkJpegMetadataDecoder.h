@@ -8,9 +8,9 @@
 #ifndef SkJpegMetadataDecoder_DEFINED
 #define SkJpegMetadataDecoder_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
 
 #include <memory>
 #include <vector>

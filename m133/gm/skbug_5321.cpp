@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTextBlob.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkFontTypes.h"
+#include "core/SkPaint.h"
+#include "core/SkScalar.h"
+#include "core/SkTextBlob.h"
 #include "tools/fonts/FontToolUtils.h"
 
 #include <string.h>

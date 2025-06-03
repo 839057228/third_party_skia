@@ -4,11 +4,11 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/gpu/ganesh/mtl/GrMtlBackendSemaphore.h"
+#include "gpu/ganesh/mtl/GrMtlBackendSemaphore.h"
 
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/ganesh/GrBackendSemaphorePriv.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkAssert.h"
+#include "gpu/ganesh/GrBackendSemaphorePriv.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

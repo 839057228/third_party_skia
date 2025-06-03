@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if !defined(SK_BUILD_FOR_GOOGLE3)
 
-#include "include/core/SkRect.h"
-#include "include/private/base/SkTo.h"
-#include "modules/sksg/include/SkSGDraw.h"
-#include "modules/sksg/include/SkSGGroup.h"
-#include "modules/sksg/include/SkSGInvalidationController.h"
-#include "modules/sksg/include/SkSGPaint.h"
-#include "modules/sksg/include/SkSGRect.h"
-#include "modules/sksg/include/SkSGRenderEffect.h"
-#include "modules/sksg/include/SkSGTransform.h"
-#include "src/core/SkRectPriv.h"
+#include "core/SkRect.h"
+#include "private/base/SkTo.h"
+#include "sksg/include/SkSGDraw.h"
+#include "sksg/include/SkSGGroup.h"
+#include "sksg/include/SkSGInvalidationController.h"
+#include "sksg/include/SkSGPaint.h"
+#include "sksg/include/SkSGRect.h"
+#include "sksg/include/SkSGRenderEffect.h"
+#include "sksg/include/SkSGTransform.h"
+#include "core/SkRectPriv.h"
 
 #include "tests/Test.h"
 

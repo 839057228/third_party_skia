@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrStyle.h"
+#include "gpu/ganesh/GrStyle.h"
 
-#include "include/core/SkPath.h"
+#include "core/SkPath.h"
 #include "src/utils/SkDashPathPriv.h"
 
 #include <cstring>

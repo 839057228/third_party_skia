@@ -7,9 +7,9 @@
 
 #include "src/utils/SkShaderUtils.h"
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkTArray.h"
-#include "src/core/SkStringUtils.h"
+#include "core/SkString.h"
+#include "private/base/SkTArray.h"
+#include "core/SkStringUtils.h"
 #include "src/sksl/SkSLProgramSettings.h"
 #include "src/sksl/SkSLString.h"
 

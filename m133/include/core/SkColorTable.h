@@ -8,9 +8,9 @@
 #ifndef SkColorTable_DEFINED
 #define SkColorTable_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkBitmap.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
 
 #include <cstdint>
 

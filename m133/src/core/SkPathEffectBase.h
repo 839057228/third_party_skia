@@ -8,10 +8,10 @@
 #ifndef SkPathEffectBase_DEFINED
 #define SkPathEffectBase_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
+#include "core/SkPath.h"
+#include "core/SkPathEffect.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
 
 class SkPath;
 class SkStrokeRec;

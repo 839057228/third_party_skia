@@ -6,9 +6,9 @@
 #ifndef SkDOMPARSER_DEFINED
 #define SkDOMPARSER_DEFINED
 
-#include "include/private/base/SkTDArray.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/xml/SkXMLParser.h"
+#include "private/base/SkTDArray.h"
+#include "base/SkArenaAlloc.h"
+#include "xml/SkXMLParser.h"
 
 class SkDOMParser : public SkXMLParser {
 public:

@@ -4,11 +4,11 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/codec/SkBmpBaseCodec.h"
+#include "codec/SkBmpBaseCodec.h"
 
-#include "include/core/SkStream.h"
-#include "include/private/SkEncodedInfo.h"
-#include "include/private/base/SkMalloc.h"
+#include "core/SkStream.h"
+#include "private/SkEncodedInfo.h"
+#include "private/base/SkMalloc.h"
 
 #include <utility>
 

@@ -8,8 +8,8 @@
 #ifndef GrD3DAMDMemoryAllocator_DEFINED
 #define GrD3DAMDMemoryAllocator_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/d3d/GrD3DTypes.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/d3d/GrD3DTypes.h"
 
 #if defined(__clang__)
 #pragma clang diagnostic push

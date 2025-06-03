@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGFilterContext.h"
+#include "svg/include/SkSVGFilterContext.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkShader.h"
-#include "include/effects/SkColorMatrix.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGTypes.h"
-#include "src/base/SkTLazy.h"
+#include "core/SkBlendMode.h"
+#include "core/SkColor.h"
+#include "core/SkColorFilter.h"
+#include "core/SkColorSpace.h"
+#include "core/SkPaint.h"
+#include "core/SkShader.h"
+#include "effects/SkColorMatrix.h"
+#include "effects/SkImageFilters.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGTypes.h"
+#include "base/SkTLazy.h"
 
 #include <utility>
 

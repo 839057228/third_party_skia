@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_TextAtlasManager_DEFINED
 #define skgpu_graphite_TextAtlasManager_DEFINED
 
-#include "include/gpu/graphite/TextureInfo.h"
+#include "gpu/graphite/TextureInfo.h"
 #include "src/gpu/AtlasTypes.h"
 #include "src/gpu/graphite/Caps.h"
 #include "src/gpu/graphite/DrawAtlas.h"

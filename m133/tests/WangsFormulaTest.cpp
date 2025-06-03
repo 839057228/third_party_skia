@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "src/base/SkRandom.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkGeometry.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "base/SkRandom.h"
+#include "base/SkVx.h"
+#include "core/SkGeometry.h"
 #include "src/gpu/tessellate/Tessellation.h"
 #include "src/gpu/tessellate/WangsFormula.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <algorithm>
 #include <cmath>

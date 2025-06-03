@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkEnumBitMask.h"
-#include "tests/Test.h"
+#include "base/SkEnumBitMask.h"
+#include "Test.h"
 
 enum class Flags {
     kNone = 0,

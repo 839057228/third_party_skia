@@ -9,15 +9,15 @@
  * be overwritten.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/gl/GrGLAssembleHelpers.h"
-#include "include/gpu/ganesh/gl/GrGLAssembleInterface.h"
-#include "include/gpu/ganesh/gl/GrGLExtensions.h"
-#include "include/gpu/ganesh/gl/GrGLFunctions.h"
-#include "include/gpu/ganesh/gl/GrGLInterface.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/gl/GrGLAssembleHelpers.h"
+#include "gpu/ganesh/gl/GrGLAssembleInterface.h"
+#include "gpu/ganesh/gl/GrGLExtensions.h"
+#include "gpu/ganesh/gl/GrGLFunctions.h"
+#include "gpu/ganesh/gl/GrGLInterface.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
 
 #define GET_PROC(F) functions->f##F = (GrGL##F##Fn*)get(ctx, "gl" #F)
 #define GET_PROC_SUFFIX(F, S) functions->f##F = (GrGL##F##Fn*)get(ctx, "gl" #F #S)

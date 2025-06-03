@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBBHFactory.h"
+#include "core/SkBBHFactory.h"
 
-#include "include/core/SkRect.h"
-#include "src/core/SkRTree.h"
+#include "core/SkRect.h"
+#include "core/SkRTree.h"
 
 sk_sp<SkBBoxHierarchy> SkRTreeFactory::operator()() const {
     return sk_make_sp<SkRTree>();

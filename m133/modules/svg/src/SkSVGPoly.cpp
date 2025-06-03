@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGPoly.h"
+#include "svg/include/SkSVGPoly.h"
 
-#include "include/core/SkCanvas.h"
-#include "modules/svg/include/SkSVGAttribute.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
+#include "core/SkCanvas.h"
+#include "svg/include/SkSVGAttribute.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGRenderContext.h"
 
 class SkPaint;
 enum class SkPathFillType;

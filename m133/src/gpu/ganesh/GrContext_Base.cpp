@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/gpu/ganesh/GrContext_Base.h"
+#include "private/gpu/ganesh/GrContext_Base.h"
 
-#include "include/gpu/ShaderErrorHandler.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "include/gpu/ganesh/GrContextThreadSafeProxy.h"
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/ganesh/GrBaseContextPriv.h"
-#include "src/gpu/ganesh/GrContextThreadSafeProxyPriv.h"
+#include "gpu/ShaderErrorHandler.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/GrContextThreadSafeProxy.h"
+#include "private/base/SkAssert.h"
+#include "gpu/ganesh/GrBaseContextPriv.h"
+#include "gpu/ganesh/GrContextThreadSafeProxyPriv.h"
 
 #include <utility>
 

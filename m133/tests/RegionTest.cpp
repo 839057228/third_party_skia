@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "src/base/SkAutoMalloc.h"
-#include "src/base/SkRandom.h"
-#include "src/core/SkScan.h"
-#include "tests/Test.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkPoint.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "core/SkRegion.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "base/SkAutoMalloc.h"
+#include "base/SkRandom.h"
+#include "core/SkScan.h"
+#include "Test.h"
 
 #include <array>
 #include <cstddef>

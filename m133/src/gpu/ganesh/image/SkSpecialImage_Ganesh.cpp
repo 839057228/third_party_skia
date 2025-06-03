@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/image/SkSpecialImage_Ganesh.h"
+#include "gpu/ganesh/image/SkSpecialImage_Ganesh.h"
 
-#include "include/core/SkColorSpace.h"  // IWYU pragma: keep
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSize.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrRecordingContext.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkColorSpace.h"  // IWYU pragma: keep
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRect.h"
+#include "core/SkSize.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrRecordingContext.h"
+#include "private/base/SkAssert.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkSpecialImage.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrSurfaceProxyPriv.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/image/GrImageUtils.h"
-#include "src/gpu/ganesh/image/SkImage_Ganesh.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrSurfaceProxyPriv.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/image/GrImageUtils.h"
+#include "gpu/ganesh/image/SkImage_Ganesh.h"
 
 #include <cstddef>
 #include <utility>

@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/gl/GrGLUniformHandler.h"
+#include "gpu/ganesh/gl/GrGLUniformHandler.h"
 
-#include "include/core/SkString.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/gl/GrGLFunctions.h"
-#include "include/gpu/ganesh/gl/GrGLInterface.h"
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/ganesh/GrUtil.h"
-#include "src/gpu/ganesh/gl/GrGLCaps.h"
-#include "src/gpu/ganesh/gl/GrGLGpu.h"
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
-#include "src/gpu/ganesh/gl/builders/GrGLProgramBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
+#include "core/SkString.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/gl/GrGLFunctions.h"
+#include "gpu/ganesh/gl/GrGLInterface.h"
+#include "private/base/SkAssert.h"
+#include "gpu/ganesh/GrUtil.h"
+#include "gpu/ganesh/gl/GrGLCaps.h"
+#include "gpu/ganesh/gl/GrGLGpu.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
+#include "gpu/ganesh/gl/builders/GrGLProgramBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
 #include "src/sksl/SkSLCompiler.h"
 
 #include <string.h>

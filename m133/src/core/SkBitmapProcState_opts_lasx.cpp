@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkFeatures.h" // IWYU pragma: keep
-#include "src/core/SkOptsTargets.h" // IWYU pragma: keep
+#include "private/base/SkFeatures.h" // IWYU pragma: keep
+#include "core/SkOptsTargets.h" // IWYU pragma: keep
 
 #if defined(SK_CPU_LOONGARCH) && !defined(SK_ENABLE_OPTIMIZE_SIZE)
 
@@ -18,7 +18,7 @@
 #define SK_OPTS_TARGET SK_OPTS_TARGET_LASX
 #include "src/opts/SkOpts_SetTarget.h"
 
-#include "src/core/SkBitmapProcState.h"
+#include "core/SkBitmapProcState.h"
 #include "src/opts/SkBitmapProcState_opts.h"
 
 #include "src/opts/SkOpts_RestoreTarget.h"

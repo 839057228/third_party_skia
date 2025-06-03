@@ -7,7 +7,7 @@
 
 #include "src/utils/SkOSPath.h"
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #include <string.h>
 

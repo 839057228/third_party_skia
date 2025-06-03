@@ -10,7 +10,7 @@
 
 #include "src/gpu/graphite/QueueManager.h"
 
-#include "include/gpu/vk/VulkanTypes.h"
+#include "gpu/vk/VulkanTypes.h"
 
 namespace skgpu::graphite {
 

@@ -8,8 +8,8 @@
 #ifndef SkShaper_skunicode_DEFINED
 #define SkShaper_skunicode_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "modules/skshaper/include/SkShaper.h"
+#include "core/SkRefCnt.h"
+#include "skshaper/include/SkShaper.h"
 
 #include <cstddef>
 #include <cstdint>

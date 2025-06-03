@@ -8,16 +8,16 @@
 #ifndef SkMaskFilterBase_DEFINED
 #define SkMaskFilterBase_DEFINED
 
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkStrokeRec.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/base/SkTLazy.h"
-#include "src/core/SkMask.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkFlattenable.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkPaint.h"
+#include "core/SkStrokeRec.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "base/SkTLazy.h"
+#include "core/SkMask.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
 
 class GrClip;
 struct GrFPArgs;

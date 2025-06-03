@@ -7,7 +7,7 @@
 
 #include "src/gpu/BlendFormula.h"
 
-#include "include/core/SkBlendMode.h"
+#include "core/SkBlendMode.h"
 
 namespace {
 

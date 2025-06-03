@@ -8,8 +8,8 @@
 #ifndef skgpu_DataUtils_DEFINED
 #define skgpu_DataUtils_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkSize.h"
+#include "core/SkColor.h"
+#include "core/SkSize.h"
 
 #include <cstddef>
 

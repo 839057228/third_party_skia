@@ -8,11 +8,11 @@
 #ifndef GrVkRenderPass_DEFINED
 #define GrVkRenderPass_DEFINED
 
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMacros.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMacros.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
-#include "src/gpu/ganesh/GrManagedResource.h"
-#include "src/gpu/ganesh/vk/GrVkManagedResource.h"
+#include "gpu/ganesh/GrManagedResource.h"
+#include "gpu/ganesh/vk/GrVkManagedResource.h"
 
 #include <cinttypes>
 #include <cstdint>

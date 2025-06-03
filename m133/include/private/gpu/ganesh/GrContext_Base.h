@@ -8,9 +8,9 @@
 #ifndef GrContext_Base_DEFINED
 #define GrContext_Base_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkAPI.h"
 
 #include <cstdint>
 

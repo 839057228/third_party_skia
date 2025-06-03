@@ -8,15 +8,15 @@
 #ifndef GrPixmap_DEFINED
 #define GrPixmap_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/private/base/SkTLogic.h"
-#include "include/private/base/SkTo.h"
-#include "src/gpu/ganesh/GrImageInfo.h"
+#include "core/SkData.h"
+#include "core/SkPixmap.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "private/base/SkTLogic.h"
+#include "private/base/SkTo.h"
+#include "gpu/ganesh/GrImageInfo.h"
 
 #include <cstddef>
 #include <utility>

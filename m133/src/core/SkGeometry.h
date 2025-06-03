@@ -8,11 +8,11 @@
 #ifndef SkGeometry_DEFINED
 #define SkGeometry_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "src/base/SkVx.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkFloatingPoint.h"
+#include "base/SkVx.h"
 
 #include <cstring>
 
@@ -500,7 +500,7 @@ struct SkCubicCoeff {
 
 }  // namespace
 
-#include "include/private/base/SkTemplates.h"
+#include "private/base/SkTemplates.h"
 
 /**
  *  Help class to allocate storage for approximating a conic with N quads.

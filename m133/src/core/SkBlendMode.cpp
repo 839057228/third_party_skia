@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBlendMode.h"
+#include "core/SkBlendMode.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
-#include "include/private/SkColorData.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkBlendModePriv.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpContexts.h"
-#include "src/core/SkRasterPipelineOpList.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
+#include "private/SkColorData.h"
+#include "base/SkVx.h"
+#include "core/SkBlendModePriv.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpContexts.h"
+#include "core/SkRasterPipelineOpList.h"
 
 #include <optional>
 

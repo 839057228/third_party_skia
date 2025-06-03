@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFFormXObject.h"
+#include "pdf/SkPDFFormXObject.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkStream.h"
-#include "src/pdf/SkPDFUtils.h"
+#include "core/SkMatrix.h"
+#include "core/SkStream.h"
+#include "pdf/SkPDFUtils.h"
 
 #include <utility>
 

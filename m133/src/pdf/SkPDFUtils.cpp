@@ -5,33 +5,33 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/docs/SkPDFDocument.h"
-#include "include/private/base/SkFixed.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkPoint_impl.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPathPriv.h"
-#include "src/image/SkImage_Base.h"
-#include "src/pdf/SkPDFResourceDict.h"
-#include "src/pdf/SkPDFTypes.h"
-#include "src/pdf/SkPDFUtils.h"
+#include "core/SkBitmap.h"
+#include "core/SkBlendMode.h"
+#include "core/SkImage.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkRect.h"
+#include "core/SkSize.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "docs/SkPDFDocument.h"
+#include "private/base/SkFixed.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkPoint_impl.h"
+#include "private/base/SkTo.h"
+#include "core/SkGeometry.h"
+#include "core/SkPathPriv.h"
+#include "image/SkImage_Base.h"
+#include "pdf/SkPDFResourceDict.h"
+#include "pdf/SkPDFTypes.h"
+#include "pdf/SkPDFUtils.h"
 
 #include <algorithm>
 #include <ctime>
 #include <utility>
 
 #if defined(SK_BUILD_FOR_WIN)
-#include "src/base/SkLeanWindows.h"
+#include "base/SkLeanWindows.h"
 #endif
 
 const char* SkPDFUtils::BlendModeName(SkBlendMode mode) {

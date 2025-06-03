@@ -8,9 +8,9 @@
 #ifndef GrTTopoSort_DEFINED
 #define GrTTopoSort_DEFINED
 
-#include "include/core/SkRefCnt.h"  // IWYU pragma: keep
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
+#include "core/SkRefCnt.h"  // IWYU pragma: keep
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
 
 #include <cstddef>
 #include <cstdint>

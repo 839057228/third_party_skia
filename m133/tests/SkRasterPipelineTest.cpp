@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkTo.h"
-#include "src/base/SkHalf.h"
-#include "src/base/SkUtils.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineContextUtils.h"
+#include "private/base/SkTo.h"
+#include "base/SkHalf.h"
+#include "base/SkUtils.h"
+#include "core/SkOpts.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineContextUtils.h"
 #include "src/gpu/Swizzle.h"
 #include "src/sksl/tracing/SkSLTraceHook.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <cmath>
 #include <numeric>

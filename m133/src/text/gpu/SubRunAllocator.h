@@ -8,13 +8,13 @@
 #ifndef sktext_gpu_SubRunAllocator_DEFINED
 #define sktext_gpu_SubRunAllocator_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkTLogic.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkArenaAlloc.h"
+#include "core/SkSpan.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkTLogic.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
+#include "base/SkArenaAlloc.h"
 
 #include <algorithm>
 #include <array>

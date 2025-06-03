@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "src/base/SkRandom.h"
-#include "src/core/SkMatrixPriv.h"
-#include "tests/Test.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "base/SkRandom.h"
+#include "core/SkMatrixPriv.h"
+#include "Test.h"
 
 static bool eq(const SkM44& a, const SkM44& b, float tol) {
     float fa[16], fb[16];

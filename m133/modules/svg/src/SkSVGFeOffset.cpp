@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGFeOffset.h"
+#include "svg/include/SkSVGFeOffset.h"
 
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkM44.h"
-#include "include/effects/SkImageFilters.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGFilterContext.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
+#include "core/SkImageFilter.h"
+#include "core/SkM44.h"
+#include "effects/SkImageFilters.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGFilterContext.h"
+#include "svg/include/SkSVGRenderContext.h"
 
 #include <utility>
 

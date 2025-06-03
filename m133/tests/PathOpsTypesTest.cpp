@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 #include "src/pathops/SkPathOpsTypes.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <array>
 #include <cstddef>

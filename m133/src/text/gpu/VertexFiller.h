@@ -7,14 +7,14 @@
 #ifndef sktext_gpu_VertexFiller_DEFINED
 #define sktext_gpu_VertexFiller_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTLogic.h"
-#include "src/base/SkVx.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTLogic.h"
+#include "base/SkVx.h"
 
 #include <optional>
 #include <tuple>

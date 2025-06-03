@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkYUVAInfo.h"
-#include "include/core/SkYUVAPixmaps.h"
-#include "src/core/SkCachedData.h"
-#include "src/core/SkResourceCache.h"
-#include "src/core/SkYUVPlanesCache.h"
-#include "tests/Test.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
+#include "core/SkYUVAInfo.h"
+#include "core/SkYUVAPixmaps.h"
+#include "core/SkCachedData.h"
+#include "core/SkResourceCache.h"
+#include "core/SkYUVPlanesCache.h"
+#include "Test.h"
 
 #include <cstdint>
 #include <cstring>

@@ -5,19 +5,19 @@
  * found in the LICENSE file
  */
 
-#include "src/core/SkSpecialImage.h"
+#include "core/SkSpecialImage.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkShader.h"
-#include "include/private/base/SkAssert.h"
-#include "src/core/SkNextID.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorType.h"
+#include "core/SkImage.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkShader.h"
+#include "private/base/SkAssert.h"
+#include "core/SkNextID.h"
 #include "src/image/SkImage_Base.h"
-#include "src/shaders/SkImageShader.h"
+#include "shaders/SkImageShader.h"
 
 // Currently, the raster imagefilters can only handle certain imageinfos. Call this to know if
 // a given info is supported.

@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "tests/Test.h"
+#include "Test.h"
 
-#include "include/core/SkString.h"
-#include "src/base/SkTime.h"
+#include "core/SkString.h"
+#include "base/SkTime.h"
 #include "tools/flags/CommandLineFlags.h"
 #include "tools/timer/TimeUtils.h"
 

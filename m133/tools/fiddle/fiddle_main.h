@@ -7,12 +7,12 @@
 #ifndef fiddle_main_DEFINED
 #define fiddle_main_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkDocument.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkSurface.h"
+#include "core/SkCanvas.h"
+#include "core/SkDocument.h"
+#include "core/SkFontMgr.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkStream.h"
+#include "core/SkSurface.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/gl/GrGLAssembleInterface.h"
 #include "include/gpu/ganesh/gl/GrGLInterface.h"

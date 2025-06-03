@@ -8,11 +8,11 @@
 #ifndef SkSGClipEffect_DEFINED
 #define SkSGClipEffect_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "modules/sksg/include/SkSGEffectNode.h"
-#include "modules/sksg/include/SkSGGeometryNode.h"
-#include "modules/sksg/include/SkSGRenderNode.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "SkSGEffectNode.h"
+#include "SkSGGeometryNode.h"
+#include "SkSGRenderNode.h"
 
 #include <utility>
 

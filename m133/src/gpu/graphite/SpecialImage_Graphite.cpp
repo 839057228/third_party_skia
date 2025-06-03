@@ -7,8 +7,8 @@
 
 #include "src/gpu/graphite/SpecialImage_Graphite.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorSpace.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorSpace.h"
 #include "src/core/SkSpecialImage.h"
 #include "src/gpu/graphite/Device.h"
 #include "src/gpu/graphite/Image_Graphite.h"

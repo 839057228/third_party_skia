@@ -8,10 +8,10 @@
 #ifndef SkSwizzler_DEFINED
 #define SkSwizzler_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkTypes.h"
-#include "src/codec/SkSampler.h"
+#include "codec/SkCodec.h"
+#include "core/SkColor.h"
+#include "core/SkTypes.h"
+#include "codec/SkSampler.h"
 
 #include <cstddef>
 #include <cstdint>

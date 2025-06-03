@@ -7,11 +7,11 @@
 
 #include "src/gpu/graphite/Surface_Graphite.h"
 
-#include "include/core/SkCapabilities.h"
-#include "include/core/SkColorSpace.h"
-#include "include/gpu/graphite/BackendTexture.h"
-#include "include/gpu/graphite/Recorder.h"
-#include "include/gpu/graphite/Surface.h"
+#include "core/SkCapabilities.h"
+#include "core/SkColorSpace.h"
+#include "gpu/graphite/BackendTexture.h"
+#include "gpu/graphite/Recorder.h"
+#include "gpu/graphite/Surface.h"
 #include "src/core/SkSurfacePriv.h"
 #include "src/gpu/RefCntedCallback.h"
 #include "src/gpu/SkBackingFit.h"

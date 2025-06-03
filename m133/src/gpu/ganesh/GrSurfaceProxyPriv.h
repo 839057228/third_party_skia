@@ -8,11 +8,11 @@
 #ifndef GrSurfaceProxyPriv_DEFINED
 #define GrSurfaceProxyPriv_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "src/gpu/SkBackingFit.h"
-#include "src/gpu/ganesh/GrSurface.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "gpu/SkBackingFit.h"
+#include "gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
 
 #include <utility>
 

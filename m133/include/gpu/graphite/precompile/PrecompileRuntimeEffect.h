@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_precompile_PrecompileRuntimeEffect_DEFINED
 #define skgpu_graphite_precompile_PrecompileRuntimeEffect_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
 
 class SkRuntimeEffect;
 

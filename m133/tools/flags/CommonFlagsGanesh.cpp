@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkExecutor.h"
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "tools/flags/CommonFlagsGanesh.h"
+#include "core/SkExecutor.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "CommonFlagsGanesh.h"
 
 DEFINE_int(gpuThreads,
              2,

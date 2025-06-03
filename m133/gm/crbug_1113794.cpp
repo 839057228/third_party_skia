@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathEffect.h"
-#include "include/effects/SkDashPathEffect.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPathEffect.h"
+#include "effects/SkDashPathEffect.h"
 
 DEF_SIMPLE_GM(crbug_1113794, canvas, 600, 200) {
     SkPath path = SkPath::Line({50.f, 80.f}, {50.f, 20.f});

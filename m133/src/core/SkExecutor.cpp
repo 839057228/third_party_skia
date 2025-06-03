@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkExecutor.h"
-#include "include/private/base/SkMutex.h"
-#include "include/private/base/SkSemaphore.h"
-#include "include/private/base/SkTArray.h"
-#include "src/base/SkNoDestructor.h"
+#include "core/SkExecutor.h"
+#include "private/base/SkMutex.h"
+#include "private/base/SkSemaphore.h"
+#include "private/base/SkTArray.h"
+#include "base/SkNoDestructor.h"
 
 #include <deque>
 #include <thread>
@@ -18,7 +18,7 @@
 using namespace skia_private;
 
 #if defined(SK_BUILD_FOR_WIN)
-    #include "src/base/SkLeanWindows.h"
+    #include "base/SkLeanWindows.h"
     static int num_cores() {
         SYSTEM_INFO sysinfo;
         GetNativeSystemInfo(&sysinfo);

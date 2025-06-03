@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "src/shaders/gradients/SkSweepGradient.h"
+#include "shaders/gradients/SkSweepGradient.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkTileMode.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkMatrix.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
+#include "core/SkTileMode.h"
 #include "include/effects/SkGradientShader.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkTArray.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpList.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/shaders/SkShaderBase.h"
-#include "src/shaders/gradients/SkGradientBaseShader.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkTArray.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpList.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
+#include "shaders/SkShaderBase.h"
+#include "shaders/gradients/SkGradientBaseShader.h"
 
 #include <cstdint>
 #include <tuple>

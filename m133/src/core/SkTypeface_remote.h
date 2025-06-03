@@ -8,15 +8,15 @@
 #ifndef SkRemoteTypeface_DEFINED
 #define SkRemoteTypeface_DEFINED
 
-#include "include/core/SkFontArguments.h"
-#include "include/core/SkFontParameters.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
-#include "include/private/chromium/SkChromeRemoteGlyphCache.h"
-#include "src/core/SkScalerContext.h"
+#include "core/SkFontArguments.h"
+#include "core/SkFontParameters.h"
+#include "core/SkFontStyle.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
+#include "private/chromium/SkChromeRemoteGlyphCache.h"
+#include "core/SkScalerContext.h"
 
 #include <cstddef>
 #include <cstdint>

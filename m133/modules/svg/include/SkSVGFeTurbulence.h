@@ -8,11 +8,11 @@
 #ifndef SkSVGFeTurbulence_DEFINED
 #define SkSVGFeTurbulence_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
-#include "modules/svg/include/SkSVGFe.h"
-#include "modules/svg/include/SkSVGNode.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
+#include "svg/include/SkSVGFe.h"
+#include "svg/include/SkSVGNode.h"
+#include "svg/include/SkSVGTypes.h"
 
 #include <vector>
 

@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/effects/colorfilters/SkGaussianColorFilter.h"
+#include "effects/colorfilters/SkGaussianColorFilter.h"
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkColorFilterPriv.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpList.h"
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "core/SkColorFilter.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "core/SkColorFilterPriv.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpList.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 
 SkGaussianColorFilter::SkGaussianColorFilter() : SkColorFilterBase() {}
 

@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/effects/GrCoverageSetOpXP.h"
+#include "gpu/ganesh/effects/GrCoverageSetOpXP.h"
 
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkAssert.h"
+#include "private/base/SkAssert.h"
 #include "src/base/SkRandom.h"
-#include "src/gpu/Blend.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrXferProcessor.h"
-#include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/Blend.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrXferProcessor.h"
+#include "gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
 
 #include <memory>
 

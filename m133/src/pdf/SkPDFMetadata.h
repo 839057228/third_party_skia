@@ -8,8 +8,8 @@
 #ifndef SkPDFMetadata_DEFINED
 #define SkPDFMetadata_DEFINED
 
-#include "src/pdf/SkPDFTypes.h"
-#include "src/pdf/SkUUID.h"
+#include "pdf/SkPDFTypes.h"
+#include "pdf/SkUUID.h"
 
 #include <memory>
 

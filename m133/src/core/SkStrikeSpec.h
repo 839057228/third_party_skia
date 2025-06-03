@@ -8,17 +8,17 @@
 #ifndef SkStrikeSpec_DEFINED
 #define SkStrikeSpec_DEFINED
 
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/core/SkDescriptor.h"
-#include "src/core/SkScalerContext.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkPathEffect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkSpan.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTemplates.h"
+#include "core/SkDescriptor.h"
+#include "core/SkScalerContext.h"
 
 #include <memory>
 #include <tuple>

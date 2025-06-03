@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_USE_DRAWING_MIPMAP_DOWNSAMPLER
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkScalar.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkMipmap.h"
-#include "src/core/SkRasterClip.h"
+#include "core/SkBitmap.h"
+#include "core/SkBlendMode.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPixmap.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkScalar.h"
+#include "core/SkDraw.h"
+#include "core/SkMipmap.h"
+#include "core/SkRasterClip.h"
 #include <memory>
 
 namespace {

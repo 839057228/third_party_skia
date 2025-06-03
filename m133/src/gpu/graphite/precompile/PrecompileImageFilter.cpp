@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/graphite/precompile/PrecompileImageFilter.h"
+#include "gpu/graphite/precompile/PrecompileImageFilter.h"
 
-#include "include/gpu/graphite/precompile/PrecompileBlender.h"
-#include "include/gpu/graphite/precompile/PrecompileColorFilter.h"
-#include "include/gpu/graphite/precompile/PrecompileShader.h"
+#include "gpu/graphite/precompile/PrecompileBlender.h"
+#include "gpu/graphite/precompile/PrecompileColorFilter.h"
+#include "gpu/graphite/precompile/PrecompileShader.h"
 #include "src/gpu/graphite/Renderer.h"
 #include "src/gpu/graphite/precompile/PrecompileBlenderPriv.h"
 #include "src/gpu/graphite/precompile/PrecompileImageFilterPriv.h"

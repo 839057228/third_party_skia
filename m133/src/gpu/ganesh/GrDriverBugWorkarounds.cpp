@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/ganesh/GrDriverBugWorkarounds.h"
+#include "gpu/ganesh/GrDriverBugWorkarounds.h"
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 GrDriverBugWorkarounds::GrDriverBugWorkarounds(
         const std::vector<int>& enabled_driver_bug_workarounds) {

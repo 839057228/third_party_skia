@@ -8,17 +8,17 @@
 #ifndef SkSVGTextPriv_DEFINED
 #define SkSVGTextPriv_DEFINED
 
-#include "include/core/SkContourMeasure.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTo.h"
-#include "modules/skshaper/include/SkShaper.h"
-#include "src/base/SkTLazy.h"
+#include "core/SkContourMeasure.h"
+#include "core/SkFont.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTo.h"
+#include "skshaper/include/SkShaper.h"
+#include "base/SkTLazy.h"
 
 #include <cstddef>
 #include <cstdint>

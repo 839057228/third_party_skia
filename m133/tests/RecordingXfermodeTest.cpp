@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBBHFactory.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
-#include "include/core/SkSurface.h"
-#include "tests/Test.h"
+#include "core/SkBBHFactory.h"
+#include "core/SkBitmap.h"
+#include "core/SkBlendMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPaint.h"
+#include "core/SkPicture.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
+#include "core/SkSurface.h"
+#include "Test.h"
 
 #include <cstring>
 

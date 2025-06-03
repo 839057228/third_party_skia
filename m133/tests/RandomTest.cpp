@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkMath.h"
-#include "src/base/SkRandom.h"
-#include "src/base/SkTSort.h"
-#include "tests/Test.h"
+#include "core/SkTypes.h"
+#include "private/base/SkMath.h"
+#include "base/SkRandom.h"
+#include "base/SkTSort.h"
+#include "Test.h"
 
 #include <cmath>
 #include <cstring>

@@ -8,7 +8,7 @@
 #ifndef SkATrace_DEFINED
 #define SkATrace_DEFINED
 
-#include "include/utils/SkEventTracer.h"
+#include "utils/SkEventTracer.h"
 
 #include <cstdint>
 

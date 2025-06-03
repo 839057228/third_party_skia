@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_task_ClearBuffersTask_DEFINED
 #define skgpu_graphite_task_ClearBuffersTask_DEFINED
 
-#include "include/private/base/SkTArray.h"
+#include "private/base/SkTArray.h"
 #include "src/gpu/graphite/ResourceTypes.h"
 #include "src/gpu/graphite/task/Task.h"
 

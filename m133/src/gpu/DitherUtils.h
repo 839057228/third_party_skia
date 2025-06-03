@@ -8,7 +8,7 @@
 #ifndef skgpu_DitherUtils_DEFINED
 #define skgpu_DitherUtils_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifndef SK_IGNORE_GPU_DITHER
 

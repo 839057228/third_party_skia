@@ -4,21 +4,21 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/PathRendererChain.h"
+#include "gpu/ganesh/PathRendererChain.h"
 
-#include "include/gpu/ganesh/GrRecordingContext.h"
-#include "src/gpu/ganesh/GrRecordingContextPriv.h"
-#include "src/gpu/ganesh/GrStyle.h"
-#include "src/gpu/ganesh/geometry/GrStyledShape.h"
-#include "src/gpu/ganesh/ops/AAConvexPathRenderer.h"
-#include "src/gpu/ganesh/ops/AAHairLinePathRenderer.h"
-#include "src/gpu/ganesh/ops/AALinearizingConvexPathRenderer.h"
-#include "src/gpu/ganesh/ops/AtlasPathRenderer.h"
-#include "src/gpu/ganesh/ops/DashLinePathRenderer.h"
-#include "src/gpu/ganesh/ops/DefaultPathRenderer.h"
-#include "src/gpu/ganesh/ops/SmallPathRenderer.h"
-#include "src/gpu/ganesh/ops/TessellationPathRenderer.h"
-#include "src/gpu/ganesh/ops/TriangulatingPathRenderer.h"
+#include "gpu/ganesh/GrRecordingContext.h"
+#include "gpu/ganesh/GrRecordingContextPriv.h"
+#include "gpu/ganesh/GrStyle.h"
+#include "gpu/ganesh/geometry/GrStyledShape.h"
+#include "gpu/ganesh/ops/AAConvexPathRenderer.h"
+#include "gpu/ganesh/ops/AAHairLinePathRenderer.h"
+#include "gpu/ganesh/ops/AALinearizingConvexPathRenderer.h"
+#include "gpu/ganesh/ops/AtlasPathRenderer.h"
+#include "gpu/ganesh/ops/DashLinePathRenderer.h"
+#include "gpu/ganesh/ops/DefaultPathRenderer.h"
+#include "gpu/ganesh/ops/SmallPathRenderer.h"
+#include "gpu/ganesh/ops/TessellationPathRenderer.h"
+#include "gpu/ganesh/ops/TriangulatingPathRenderer.h"
 
 #include <utility>
 

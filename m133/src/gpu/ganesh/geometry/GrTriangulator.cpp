@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/geometry/GrTriangulator.h"
+#include "gpu/ganesh/geometry/GrTriangulator.h"
 
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkRect.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkTPin.h"
+#include "core/SkPathTypes.h"
+#include "core/SkRect.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkTPin.h"
 #include "src/base/SkVx.h"
 #include "src/core/SkGeometry.h"
 #include "src/core/SkPointPriv.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/ganesh/GrColor.h"
-#include "src/gpu/ganesh/GrEagerVertexAllocator.h"
-#include "src/gpu/ganesh/geometry/GrPathUtils.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/ganesh/GrColor.h"
+#include "gpu/ganesh/GrEagerVertexAllocator.h"
+#include "gpu/ganesh/geometry/GrPathUtils.h"
 
 #include <algorithm>
 #include <cstddef>

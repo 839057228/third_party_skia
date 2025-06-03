@@ -8,10 +8,10 @@
 #ifndef skiatest_graphite_ContextFactory_DEFINED
 #define skiatest_graphite_ContextFactory_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "include/gpu/graphite/ContextOptions.h"
 #include "include/gpu/graphite/GraphiteTypes.h"
-#include "include/private/base/SkTArray.h"
+#include "private/base/SkTArray.h"
 #include "tools/gpu/ContextType.h"
 #include "tools/graphite/GraphiteTestContext.h"
 #include "tools/graphite/TestOptions.h"

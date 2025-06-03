@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkJpegUtility.h"
+#include "codec/SkJpegUtility.h"
 
-#include "include/core/SkStream.h"
-#include "include/core/SkTypes.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkJpegPriv.h"
+#include "core/SkStream.h"
+#include "core/SkTypes.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkJpegPriv.h"
 
 #include <csetjmp>
 #include <cstddef>

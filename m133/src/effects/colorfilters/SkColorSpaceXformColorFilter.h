@@ -7,11 +7,11 @@
 #ifndef SkColorSpaceXformColorFilter_DEFINED
 #define SkColorSpaceXformColorFilter_DEFINED
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "core/SkColorSpace.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 
 class SkReadBuffer;
 class SkWriteBuffer;

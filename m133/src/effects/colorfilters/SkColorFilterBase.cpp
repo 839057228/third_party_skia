@@ -4,19 +4,19 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h" // IWYU pragma: keep
-#include "include/core/SkColorType.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/private/SkColorData.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h" // IWYU pragma: keep
+#include "core/SkColorType.h"
+#include "core/SkSurfaceProps.h"
+#include "private/SkColorData.h"
+#include "private/base/SkAssert.h"
 #include "src/base/SkArenaAlloc.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpContexts.h"
-#include "src/core/SkRasterPipelineOpList.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpContexts.h"
+#include "core/SkRasterPipelineOpList.h"
 
 #include <cstddef>
 

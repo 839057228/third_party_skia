@@ -5,26 +5,26 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/effects/GrTextureEffect.h"
+#include "gpu/ganesh/effects/GrTextureEffect.h"
 
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkMath.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/base/SkRandom.h"
 #include "src/core/SkSLTypeShared.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrTestUtils.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/effects/GrMatrixEffect.h"
-#include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrTestUtils.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/effects/GrMatrixEffect.h"
+#include "gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
 
 #include <algorithm>
 #include <cmath>

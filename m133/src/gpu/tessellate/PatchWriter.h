@@ -8,14 +8,14 @@
 #ifndef skgpu_tessellate_PatchWriter_DEFINED
 #define skgpu_tessellate_PatchWriter_DEFINED
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
+#include "core/SkAlphaType.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkPoint_impl.h"
-#include "include/private/base/SkTemplates.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkPoint_impl.h"
+#include "private/base/SkTemplates.h"
 #include "src/base/SkUtils.h"
 #include "src/base/SkVx.h"
 #include "src/gpu/BufferWriter.h"

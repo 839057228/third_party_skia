@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGFeFlood.h"
+#include "svg/include/SkSVGFeFlood.h"
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkShader.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/private/base/SkDebug.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
+#include "core/SkScalar.h"
+#include "core/SkShader.h"
+#include "effects/SkImageFilters.h"
+#include "private/base/SkDebug.h"
+#include "svg/include/SkSVGRenderContext.h"
 
 class SkImageFilter;
 class SkSVGFilterContext;

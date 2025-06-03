@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkLRUCache.h"
-#include "tests/Test.h"
+#include "core/SkLRUCache.h"
+#include "Test.h"
 
 #include <memory>
 

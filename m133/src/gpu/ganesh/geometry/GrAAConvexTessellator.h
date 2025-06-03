@@ -8,12 +8,12 @@
 #ifndef GrAAConvexTessellator_DEFINED
 #define GrAAConvexTessellator_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkStrokeRec.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTDArray.h"
+#include "core/SkPaint.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "core/SkStrokeRec.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTDArray.h"
 #include "src/core/SkPointPriv.h"
 
 class SkMatrix;

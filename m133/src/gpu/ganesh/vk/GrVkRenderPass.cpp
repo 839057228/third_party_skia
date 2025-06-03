@@ -5,18 +5,18 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/ganesh/vk/GrVkRenderPass.h"
+#include "gpu/ganesh/vk/GrVkRenderPass.h"
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTo.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/vk/GrVkCaps.h"
-#include "src/gpu/ganesh/vk/GrVkGpu.h"
-#include "src/gpu/ganesh/vk/GrVkRenderTarget.h"
-#include "src/gpu/ganesh/vk/GrVkUtil.h"
-#include "src/gpu/vk/VulkanUtilsPriv.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTo.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/vk/GrVkCaps.h"
+#include "gpu/ganesh/vk/GrVkGpu.h"
+#include "gpu/ganesh/vk/GrVkRenderTarget.h"
+#include "gpu/ganesh/vk/GrVkUtil.h"
+#include "gpu/vk/VulkanUtilsPriv.h"
 
 #include <string.h>
 #include <algorithm>

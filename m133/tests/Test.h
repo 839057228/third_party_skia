@@ -7,13 +7,13 @@
 #ifndef skiatest_Test_DEFINED
 #define skiatest_Test_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTArray.h"
-#include "src/core/SkTraceEvent.h"
-#include "tests/CtsEnforcement.h"
-#include "tests/TestType.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTArray.h"
+#include "core/SkTraceEvent.h"
+#include "CtsEnforcement.h"
+#include "TestType.h"
 #include "tools/Registry.h"
 #include "tools/timer/TimeUtils.h"
 
@@ -268,7 +268,7 @@ private:
 /*
     Use the following macros to make use of the skiatest classes, e.g.
 
-    #include "tests/Test.h"
+    #include "Test.h"
 
     DEF_TEST(TestName, reporter) {
         ...

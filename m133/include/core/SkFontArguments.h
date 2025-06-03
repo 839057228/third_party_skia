@@ -8,9 +8,9 @@
 #ifndef SkFontArguments_DEFINED
 #define SkFontArguments_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkFourByteTag.h"
-#include "include/core/SkTypes.h"
+#include "core/SkColor.h"
+#include "core/SkFourByteTag.h"
+#include "core/SkTypes.h"
 
 #include <cstdint>
 

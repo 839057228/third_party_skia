@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurfaceProps.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImage.h"
+#include "core/SkPicture.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurfaceProps.h"
 #include "src/image/SkImage_Picture.h"
 
 #include <utility>

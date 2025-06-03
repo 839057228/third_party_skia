@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/ops/StrokeTessellateOp.h"
+#include "gpu/ganesh/ops/StrokeTessellateOp.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/gpu/ganesh/GrRecordingContext.h"
+#include "core/SkColor.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "gpu/ganesh/GrRecordingContext.h"
 #include "src/base/SkArenaAlloc.h"
-#include "src/gpu/ganesh/GrAppliedClip.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrOpFlushState.h"
-#include "src/gpu/ganesh/GrPaint.h"
-#include "src/gpu/ganesh/GrProcessorAnalysis.h"
-#include "src/gpu/ganesh/GrProgramInfo.h"
-#include "src/gpu/ganesh/GrRecordingContextPriv.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"
-#include "src/gpu/ganesh/GrShaderCaps.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/GrUserStencilSettings.h"
-#include "src/gpu/ganesh/tessellate/GrStrokeTessellationShader.h"
+#include "gpu/ganesh/GrAppliedClip.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrOpFlushState.h"
+#include "gpu/ganesh/GrPaint.h"
+#include "gpu/ganesh/GrProcessorAnalysis.h"
+#include "gpu/ganesh/GrProgramInfo.h"
+#include "gpu/ganesh/GrRecordingContextPriv.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"
+#include "gpu/ganesh/GrShaderCaps.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrUserStencilSettings.h"
+#include "gpu/ganesh/tessellate/GrStrokeTessellationShader.h"
 
 #include <utility>
 

@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "src/base/SkBlockAllocator.h"
-#include "tests/Test.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "base/SkBlockAllocator.h"
+#include "Test.h"
 
 #include <cstdint>
 #include <cstring>

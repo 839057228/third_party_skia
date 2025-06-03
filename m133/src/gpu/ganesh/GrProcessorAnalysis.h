@@ -9,7 +9,7 @@
 #define GrProcessorAnalysis_DEFINED
 
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkTo.h"
+#include "private/base/SkTo.h"
 
 #include <cstdint>
 #include <memory>

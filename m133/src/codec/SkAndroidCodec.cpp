@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkAndroidCodec.h"
+#include "codec/SkAndroidCodec.h"
 
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkEncodedImageFormat.h"
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkData.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkStream.h"
-#include "modules/skcms/skcms.h"
-#include "src/codec/SkAndroidCodecAdapter.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkSampledCodec.h"
+#include "codec/SkCodec.h"
+#include "codec/SkEncodedImageFormat.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorType.h"
+#include "core/SkData.h"
+#include "core/SkRect.h"
+#include "core/SkStream.h"
+#include "skcms/skcms.h"
+#include "codec/SkAndroidCodecAdapter.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkSampledCodec.h"
 
 #include <algorithm>
 #include <cstdint>

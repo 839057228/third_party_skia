@@ -8,10 +8,10 @@
 #ifndef SKFONTSCANNER_FONTATIONS_PRIV_H_
 #define SKFONTSCANNER_FONTATIONS_PRIV_H_
 
-#include "include/core/SkFontScanner.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
+#include "core/SkFontScanner.h"
+#include "core/SkSpan.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
 
 struct SkAdvancedTypefaceMetrics;
 class SkFontDescriptor;

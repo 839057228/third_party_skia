@@ -8,10 +8,10 @@
 #ifndef GrMeshDrawOp_DEFINED
 #define GrMeshDrawOp_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrAppliedClip.h"
-#include "src/gpu/ganesh/ops/GrDrawOp.h"
+#include "core/SkRefCnt.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrAppliedClip.h"
+#include "gpu/ganesh/ops/GrDrawOp.h"
 
 #include <cstddef>
 #include <cstdint>

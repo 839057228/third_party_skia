@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkRSXform.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTextBlob.h"
-#include "include/core/SkTileMode.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkRSXform.h"
+#include "core/SkShader.h"
+#include "core/SkSurface.h"
+#include "core/SkTextBlob.h"
+#include "core/SkTileMode.h"
 #include "tools/ToolUtils.h"
 #include "tools/fonts/FontToolUtils.h"
 

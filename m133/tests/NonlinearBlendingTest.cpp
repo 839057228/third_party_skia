@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkRefCnt.h"
 #include "modules/skcms/skcms.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "tests/Test.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "Test.h"
 
 #include <cmath>
 

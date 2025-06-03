@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/gl/GrGLBuffer.h"
+#include "gpu/ganesh/gl/GrGLBuffer.h"
 
-#include "include/core/SkString.h"
-#include "include/core/SkTraceMemoryDump.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/gl/GrGLFunctions.h"
-#include "include/gpu/ganesh/gl/GrGLInterface.h"
-#include "include/private/base/SkMalloc.h"
+#include "core/SkString.h"
+#include "core/SkTraceMemoryDump.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/gl/GrGLFunctions.h"
+#include "gpu/ganesh/gl/GrGLInterface.h"
+#include "private/base/SkMalloc.h"
 #include "src/core/SkTraceEvent.h"
-#include "src/gpu/ganesh/GrGpuResourcePriv.h"
-#include "src/gpu/ganesh/gl/GrGLCaps.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
-#include "src/gpu/ganesh/gl/GrGLGpu.h"
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
+#include "gpu/ganesh/GrGpuResourcePriv.h"
+#include "gpu/ganesh/gl/GrGLCaps.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
+#include "gpu/ganesh/gl/GrGLGpu.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
 
 #include <cstdint>
 #include <cstring>

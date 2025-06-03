@@ -8,10 +8,10 @@
 #ifndef SkBlendShader_DEFINED
 #define SkBlendShader_DEFINED
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
+#include "shaders/SkShaderBase.h"
 
 #include <utility>
 

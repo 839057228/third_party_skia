@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "src/effects/colorfilters/SkBlendModeColorFilter.h"
+#include "effects/colorfilters/SkBlendModeColorFilter.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkColorData.h"
-#include "src/core/SkBlendModePriv.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkPicturePriv.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpList.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkValidationUtils.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "core/SkAlphaType.h"
+#include "core/SkBlendMode.h"
+#include "core/SkColorFilter.h"
+#include "core/SkColorSpace.h"
+#include "core/SkRefCnt.h"
+#include "private/SkColorData.h"
+#include "core/SkBlendModePriv.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkPicturePriv.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpList.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkValidationUtils.h"
+#include "core/SkWriteBuffer.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 
 template <SkAlphaType kDstAT = kPremul_SkAlphaType>
 static SkRGBA4f<kDstAT> map_color(const SkColor4f& c, SkColorSpace* src, SkColorSpace* dst) {

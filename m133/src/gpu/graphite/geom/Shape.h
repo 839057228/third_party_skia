@@ -8,13 +8,13 @@
 #ifndef skgpu_graphite_geom_Shape_DEFINED
 #define skgpu_graphite_geom_Shape_DEFINED
 
-#include "include/core/SkArc.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRRect.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkArc.h"
+#include "core/SkM44.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkPoint.h"
+#include "core/SkRRect.h"
+#include "private/base/SkAssert.h"
 #include "src/base/SkVx.h"
 #include "src/gpu/graphite/geom/Rect.h"
 

@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkMacros.h"
-#include "include/private/base/SkTDArray.h"
-#include "tests/PathOpsExtendedTest.h"
-#include "tests/PathOpsThreadedCommon.h"
-#include "tests/Test.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkMacros.h"
+#include "private/base/SkTDArray.h"
+#include "PathOpsExtendedTest.h"
+#include "PathOpsThreadedCommon.h"
+#include "Test.h"
 
 // four rects, of four sizes
 // for 3 smaller sizes, tall, wide

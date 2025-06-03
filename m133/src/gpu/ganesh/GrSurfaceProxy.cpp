@@ -5,35 +5,35 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkPoint.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrRecordingContext.h"
-#include "src/gpu/SkBackingFit.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrGpuResourcePriv.h"
-#include "src/gpu/ganesh/GrImageInfo.h"
-#include "src/gpu/ganesh/GrRecordingContextPriv.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"
-#include "src/gpu/ganesh/GrRenderTask.h"
-#include "src/gpu/ganesh/GrResourceProvider.h"
-#include "src/gpu/ganesh/GrSurface.h"
-#include "src/gpu/ganesh/GrSurfaceProxyPriv.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/GrTextureProxy.h"
-#include "src/gpu/ganesh/SurfaceContext.h"
-#include "src/gpu/ganesh/SurfaceFillContext.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorSpace.h"
+#include "core/SkPoint.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrRecordingContext.h"
+#include "gpu/SkBackingFit.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrGpuResourcePriv.h"
+#include "gpu/ganesh/GrImageInfo.h"
+#include "gpu/ganesh/GrRecordingContextPriv.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"
+#include "gpu/ganesh/GrRenderTask.h"
+#include "gpu/ganesh/GrResourceProvider.h"
+#include "gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/GrSurfaceProxyPriv.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/GrTextureProxy.h"
+#include "gpu/ganesh/SurfaceContext.h"
+#include "gpu/ganesh/SurfaceFillContext.h"
 
 #include <memory>
 
 #ifdef SK_DEBUG
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
 
 static bool is_valid_lazy(const SkISize& dimensions, SkBackingFit fit) {
     // A "fully" lazy proxy's width and height are not known until instantiation time.

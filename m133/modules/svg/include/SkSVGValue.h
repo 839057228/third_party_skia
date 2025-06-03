@@ -8,12 +8,12 @@
 #ifndef SkSVGValue_DEFINED
 #define SkSVGValue_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkColor.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkTypes.h"
+#include "private/base/SkNoncopyable.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SK_API SkSVGValue : public SkNoncopyable {
 public:

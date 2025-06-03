@@ -8,7 +8,7 @@
 #ifndef GrSPIRVVaryingHandler_DEFINED
 #define GrSPIRVVaryingHandler_DEFINED
 
-#include "src/gpu/ganesh/glsl/GrGLSLVarying.h"
+#include "gpu/ganesh/glsl/GrGLSLVarying.h"
 
 class GrGLSLProgramBuilder;
 /*

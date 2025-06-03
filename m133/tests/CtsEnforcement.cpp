@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "tests/CtsEnforcement.h"
+#include "CtsEnforcement.h"
 
 CtsEnforcement::RunMode CtsEnforcement::eval(int apiLevel) const {
     if (apiLevel >= fStrictVersion) {

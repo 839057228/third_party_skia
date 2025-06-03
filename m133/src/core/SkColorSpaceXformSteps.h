@@ -8,7 +8,7 @@
 #ifndef SkColorSpaceXformSteps_DEFINED
 #define SkColorSpaceXformSteps_DEFINED
 
-#include "modules/skcms/skcms.h"
+#include "skcms/skcms.h"
 
 #include <cstdint>
 

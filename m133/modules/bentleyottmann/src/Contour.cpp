@@ -1,13 +1,13 @@
 // Copyright 2023 Google LLC
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "modules/bentleyottmann/include/Contour.h"
+#include "bentleyottmann/include/Contour.h"
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkTo.h"
-#include "modules/bentleyottmann/include/Myers.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "private/base/SkTo.h"
+#include "bentleyottmann/include/Myers.h"
 
 #include <algorithm>
 #include <vector>

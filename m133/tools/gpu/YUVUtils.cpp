@@ -5,31 +5,31 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/YUVUtils.h"
+#include "YUVUtils.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkData.h"
-#include "include/core/SkSurface.h"
-#include "include/gpu/ganesh/GrRecordingContext.h"
-#include "include/gpu/ganesh/GrYUVABackendTextures.h"
-#include "include/gpu/ganesh/SkImageGanesh.h"
-#include "include/gpu/ganesh/SkSurfaceGanesh.h"
-#include "src/codec/SkCodecImageGenerator.h"
-#include "src/core/SkYUVAInfoLocation.h"
-#include "src/core/SkYUVMath.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrRecordingContextPriv.h"
-#include "src/image/SkImage_Base.h"
-#include "tools/gpu/ManagedBackendTexture.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorFilter.h"
+#include "core/SkColorPriv.h"
+#include "core/SkData.h"
+#include "core/SkSurface.h"
+#include "gpu/ganesh/GrRecordingContext.h"
+#include "gpu/ganesh/GrYUVABackendTextures.h"
+#include "gpu/ganesh/SkImageGanesh.h"
+#include "gpu/ganesh/SkSurfaceGanesh.h"
+#include "codec/SkCodecImageGenerator.h"
+#include "core/SkYUVAInfoLocation.h"
+#include "core/SkYUVMath.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrRecordingContextPriv.h"
+#include "image/SkImage_Base.h"
+#include "ManagedBackendTexture.h"
 
 #ifdef SK_GRAPHITE
-#include "include/gpu/graphite/Image.h"
-#include "include/gpu/graphite/YUVABackendTextures.h"
-#include "include/private/base/SkTArray.h"
-#include "src/core/SkAutoPixmapStorage.h"
+#include "gpu/graphite/Image.h"
+#include "gpu/graphite/YUVABackendTextures.h"
+#include "private/base/SkTArray.h"
+#include "core/SkAutoPixmapStorage.h"
 #endif
 
 namespace {

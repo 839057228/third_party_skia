@@ -8,7 +8,7 @@
 #ifndef SkKnownRuntimeEffects_DEFINED
 #define SkKnownRuntimeEffects_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #include <cstdint>
 
 class SkRuntimeEffect;

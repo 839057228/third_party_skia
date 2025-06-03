@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPathUtils.h"
+#include "core/SkPathUtils.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkStrokeRec.h"
-#include "src/core/SkMatrixPriv.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPathEffect.h"
+#include "core/SkStrokeRec.h"
+#include "core/SkMatrixPriv.h"
 
 namespace skpathutils {
 

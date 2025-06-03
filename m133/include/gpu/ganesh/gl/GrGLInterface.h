@@ -8,9 +8,9 @@
 #ifndef GrGLInterface_DEFINED
 #define GrGLInterface_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/gl/GrGLExtensions.h"
-#include "include/gpu/ganesh/gl/GrGLFunctions.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/gl/GrGLExtensions.h"
+#include "gpu/ganesh/gl/GrGLFunctions.h"
 
 ////////////////////////////////////////////////////////////////////////////////
 

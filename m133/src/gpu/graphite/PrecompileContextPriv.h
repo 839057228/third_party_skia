@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_PrecompileContextPriv_DEFINED
 #define skgpu_graphite_PrecompileContextPriv_DEFINED
 
-#include "include/gpu/graphite/PrecompileContext.h"
+#include "gpu/graphite/PrecompileContext.h"
 
 class Caps;
 

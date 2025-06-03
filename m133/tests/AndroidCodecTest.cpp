@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkAndroidCodec.h"
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkEncodedImageFormat.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkGainmapInfo.h"  // IWYU pragma: keep
+#include "codec/SkAndroidCodec.h"
+#include "codec/SkCodec.h"
+#include "codec/SkEncodedImageFormat.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/SkGainmapInfo.h"  // IWYU pragma: keep
 #include "modules/skcms/skcms.h"
-#include "tests/Test.h"
+#include "Test.h"
 #include "tools/Resources.h"
 
 #include <cstdint>

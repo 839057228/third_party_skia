@@ -8,8 +8,8 @@
 #ifndef SkReadPixelsRec_DEFINED
 #define SkReadPixelsRec_DEFINED
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
 
 #include <cstddef>
 

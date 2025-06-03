@@ -5,10 +5,10 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
-#include "include/gpu/ganesh/gl/mac/GrGLMakeMacInterface.h"
-#include "tools/gpu/gl/GLTestContext.h"
+#include "gpu/ganesh/gl/mac/GrGLMakeMacInterface.h"
+#include "gl/GLTestContext.h"
 
 #include <OpenGL/OpenGL.h>
 #include <dlfcn.h>

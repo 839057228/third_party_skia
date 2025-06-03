@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkTypes.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkFont.h"
+#include "core/SkPaint.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkPoint.h"
+#include "core/SkTypes.h"
 #include "tools/fonts/FontToolUtils.h"
 
 // This GM shows off a flaw in delta-based rasterizers (DAA, CCPR, etc.).

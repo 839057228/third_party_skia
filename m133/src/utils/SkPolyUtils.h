@@ -8,8 +8,8 @@
 #ifndef SkOffsetPolygon_DEFINED
 #define SkOffsetPolygon_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
 
 #include <cstdint>
 

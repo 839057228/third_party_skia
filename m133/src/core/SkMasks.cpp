@@ -4,9 +4,9 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/core/SkMasks.h"
+#include "core/SkMasks.h"
 
-#include "include/private/base/SkDebug.h"
+#include "private/base/SkDebug.h"
 
 /*
  *

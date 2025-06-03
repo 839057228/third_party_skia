@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_DrawContext_DEFINED
 #define skgpu_graphite_DrawContext_DEFINED
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurfaceProps.h"
+#include "private/base/SkTArray.h"
 
 #include "src/gpu/graphite/DrawList.h"
 #include "src/gpu/graphite/DrawOrder.h"

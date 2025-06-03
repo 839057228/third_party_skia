@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkRasterPipeline.h"
+#include "core/SkRasterPipeline.h"
 
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkMatrix.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTemplates.h"
-#include "modules/skcms/skcms.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkImageInfoPriv.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkRasterPipelineOpContexts.h"
-#include "src/core/SkRasterPipelineOpList.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkMatrix.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTemplates.h"
+#include "skcms/skcms.h"
+#include "base/SkVx.h"
+#include "core/SkImageInfoPriv.h"
+#include "core/SkOpts.h"
+#include "core/SkRasterPipelineOpContexts.h"
+#include "core/SkRasterPipelineOpList.h"
 
 #include <algorithm>
 #include <cstring>

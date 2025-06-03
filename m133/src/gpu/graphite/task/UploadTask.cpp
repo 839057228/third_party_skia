@@ -7,9 +7,9 @@
 
 #include "src/gpu/graphite/task/UploadTask.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/gpu/graphite/Recorder.h"
-#include "include/private/base/SkAlign.h"
+#include "core/SkColorSpace.h"
+#include "gpu/graphite/Recorder.h"
+#include "private/base/SkAlign.h"
 #include "src/core/SkAutoPixmapStorage.h"
 #include "src/core/SkCompressedDataUtils.h"
 #include "src/core/SkMipmap.h"

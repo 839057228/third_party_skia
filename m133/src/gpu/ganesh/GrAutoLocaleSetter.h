@@ -8,11 +8,11 @@
 #ifndef GrAutoLocaleSetter_DEFINED
 #define GrAutoLocaleSetter_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkNoncopyable.h"
+#include "core/SkTypes.h"
+#include "private/base/SkNoncopyable.h"
 
 #if defined(SK_BUILD_FOR_WIN)
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 #endif
 
 #if !defined(SK_BUILD_FOR_ANDROID)

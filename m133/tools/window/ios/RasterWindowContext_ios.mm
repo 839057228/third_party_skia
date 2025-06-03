@@ -6,8 +6,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorFilter.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorFilter.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/GrRecordingContext.h"
 #include "include/gpu/ganesh/gl/GrGLInterface.h"

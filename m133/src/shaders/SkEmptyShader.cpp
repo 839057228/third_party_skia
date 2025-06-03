@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/shaders/SkEmptyShader.h"
+#include "shaders/SkEmptyShader.h"
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
 
 class SkReadBuffer;
 

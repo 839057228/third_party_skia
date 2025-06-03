@@ -4,25 +4,25 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/GrDistanceFieldGenFromVector.h"
+#include "gpu/ganesh/GrDistanceFieldGenFromVector.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkPoint_impl.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTPin.h"
-#include "include/private/base/SkTemplates.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkPoint_impl.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTPin.h"
+#include "private/base/SkTemplates.h"
 #include "src/base/SkAutoMalloc.h"
 #include "src/core/SkDistanceFieldGen.h"
 #include "src/core/SkGeometry.h"
 #include "src/core/SkPathPriv.h"
 #include "src/core/SkPointPriv.h"
 #include "src/core/SkRectPriv.h"
-#include "src/gpu/ganesh/geometry/GrPathUtils.h"
+#include "gpu/ganesh/geometry/GrPathUtils.h"
 
 #include <algorithm>
 #include <cmath>

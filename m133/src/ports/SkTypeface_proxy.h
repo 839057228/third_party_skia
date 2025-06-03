@@ -7,9 +7,9 @@
 
 #ifndef SkTypeface_proxy_DEFINED
 #define SkTypeface_proxy_DEFINED
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "src/core/SkScalerContext.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkScalerContext.h"
 
 #include <string.h>
 #include <array>

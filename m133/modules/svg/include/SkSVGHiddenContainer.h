@@ -8,7 +8,7 @@
 #ifndef SkSVGHiddenContainer_DEFINED
 #define SkSVGHiddenContainer_DEFINED
 
-#include "modules/svg/include/SkSVGContainer.h"
+#include "svg/include/SkSVGContainer.h"
 
 class SK_API SkSVGHiddenContainer : public SkSVGContainer {
 protected:

@@ -8,14 +8,14 @@
 #ifndef GrSurfaceProxyView_DEFINED
 #define GrSurfaceProxyView_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/base/SkTypeTraits.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkTypes.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkTo.h"
+#include "private/base/SkTypeTraits.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
 
 #include <string_view>
 #include <type_traits>

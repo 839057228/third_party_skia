@@ -8,11 +8,11 @@
 #ifndef skgpu_graphite_ResourceTypes_DEFINED
 #define skgpu_graphite_ResourceTypes_DEFINED
 
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTileMode.h"
-#include "include/gpu/graphite/GraphiteTypes.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkSpan.h"
+#include "core/SkTileMode.h"
+#include "gpu/graphite/GraphiteTypes.h"
+#include "private/base/SkTo.h"
 #include "src/base/SkEnumBitMask.h"
 #include "src/base/SkMathPriv.h"
 

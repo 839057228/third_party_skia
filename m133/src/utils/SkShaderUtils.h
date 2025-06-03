@@ -8,7 +8,7 @@
 #ifndef SkShaderUtils_DEFINED
 #define SkShaderUtils_DEFINED
 
-#include "include/private/base/SkDebug.h"
+#include "private/base/SkDebug.h"
 
 #include <cstdint>
 #include <functional>

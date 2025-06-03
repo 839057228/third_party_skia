@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/mtl/GrMtlTrampoline.h"
+#include "gpu/ganesh/mtl/GrMtlTrampoline.h"
 
-#include "src/gpu/ganesh/mtl/GrMtlGpu.h"
+#include "gpu/ganesh/mtl/GrMtlGpu.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

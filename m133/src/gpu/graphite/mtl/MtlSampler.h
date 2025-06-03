@@ -10,8 +10,8 @@
 
 #include "src/gpu/graphite/Sampler.h"
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTileMode.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTileMode.h"
 #include "include/ports/SkCFObject.h"
 
 #import <Metal/Metal.h>

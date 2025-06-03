@@ -8,13 +8,13 @@
 #ifndef GrAppliedClip_DEFINED
 #define GrAppliedClip_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkRect.h"
+#include "private/base/SkAssert.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkClipStack.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
-#include "src/gpu/ganesh/GrScissorState.h"
-#include "src/gpu/ganesh/GrWindowRectsState.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrScissorState.h"
+#include "gpu/ganesh/GrWindowRectsState.h"
 
 #include <cstdint>
 #include <memory>

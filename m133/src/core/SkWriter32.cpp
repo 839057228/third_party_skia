@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkWriter32.h"
+#include "core/SkWriter32.h"
 
-#include "include/core/SkSamplingOptions.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkMatrixPriv.h"
+#include "core/SkSamplingOptions.h"
+#include "private/base/SkTo.h"
+#include "core/SkMatrixPriv.h"
 
 #include <algorithm>
 

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkFloatingPoint.h"
-#include "src/core/SkScaleToSides.h"
-#include "tests/Test.h"
+#include "private/base/SkFloatingPoint.h"
+#include "core/SkScaleToSides.h"
+#include "Test.h"
 
 #include <algorithm>
 #include <array>

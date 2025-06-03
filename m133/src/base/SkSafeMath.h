@@ -8,9 +8,9 @@
 #ifndef SkSafeMath_DEFINED
 #define SkSafeMath_DEFINED
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h" // IWYU pragma: keep
-#include "include/private/base/SkTFitsIn.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h" // IWYU pragma: keep
+#include "private/base/SkTFitsIn.h"
 
 #include <cstddef>
 #include <cstdint>

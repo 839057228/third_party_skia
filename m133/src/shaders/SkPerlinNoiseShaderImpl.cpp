@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/shaders/SkPerlinNoiseShaderImpl.h"
+#include "shaders/SkPerlinNoiseShaderImpl.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
 #include "include/effects/SkPerlinNoiseShader.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpContexts.h"
-#include "src/core/SkRasterPipelineOpList.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/shaders/SkPerlinNoiseShaderType.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpContexts.h"
+#include "core/SkRasterPipelineOpList.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
+#include "shaders/SkPerlinNoiseShaderType.h"
 
 #include <optional>
 

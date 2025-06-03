@@ -8,8 +8,8 @@
 #ifndef FillRectOp_DEFINED
 #define FillRectOp_DEFINED
 
-#include "src/gpu/ganesh/ops/GrOp.h"
-#include "src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.h"
+#include "gpu/ganesh/ops/GrOp.h"
+#include "gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.h"
 
 #include <cstdint>
 

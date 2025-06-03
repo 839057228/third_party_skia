@@ -8,7 +8,7 @@
 #ifndef SkImageGeneratorPriv_DEFINED
 #define SkImageGeneratorPriv_DEFINED
 
-#include "include/core/SkRefCnt.h" // IWYU pragma: keep
+#include "core/SkRefCnt.h" // IWYU pragma: keep
 
 #include <memory>
 #include <optional>

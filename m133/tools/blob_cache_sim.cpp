@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkSurface.h"
-#include "include/encode/SkPngEncoder.h"
-#include "include/private/chromium/SkChromeRemoteGlyphCache.h"
-#include "src/core/SkScalerContext.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkFontMgr.h"
+#include "core/SkStream.h"
+#include "core/SkSurface.h"
+#include "encode/SkPngEncoder.h"
+#include "private/chromium/SkChromeRemoteGlyphCache.h"
+#include "core/SkScalerContext.h"
 #include "tools/text/SkTextBlobTrace.h"
 
 #include <iostream>

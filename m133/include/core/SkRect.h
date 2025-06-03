@@ -8,12 +8,12 @@
 #ifndef SkRect_DEFINED
 #define SkRect_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkSafe32.h"
-#include "include/private/base/SkTFitsIn.h"
+#include "core/SkPoint.h"
+#include "core/SkSize.h"
+#include "core/SkTypes.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkSafe32.h"
+#include "private/base/SkTFitsIn.h"
 
 #include <algorithm>
 #include <cmath>

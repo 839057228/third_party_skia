@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrPaint.h"
+#include "gpu/ganesh/GrPaint.h"
 
-#include "include/core/SkBlendMode.h"
-#include "src/gpu/ganesh/effects/GrCoverageSetOpXP.h"
-#include "src/gpu/ganesh/effects/GrPorterDuffXferProcessor.h"
+#include "core/SkBlendMode.h"
+#include "gpu/ganesh/effects/GrCoverageSetOpXP.h"
+#include "gpu/ganesh/effects/GrPorterDuffXferProcessor.h"
 
 GrPaint::GrPaint(const GrPaint& that)
         : fXPFactory(that.fXPFactory)

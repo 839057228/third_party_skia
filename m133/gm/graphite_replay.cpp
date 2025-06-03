@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
+#include "gm.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkSurface.h"
-#include "include/effects/SkGradientShader.h"
+#include "core/SkCanvas.h"
+#include "core/SkSurface.h"
+#include "effects/SkGradientShader.h"
 #include "tools/DecodeUtils.h"
 #include "tools/Resources.h"
 #include "tools/ToolUtils.h"
 
 #if defined(SK_GRAPHITE)
-#include "include/gpu/graphite/Context.h"
-#include "include/gpu/graphite/Recorder.h"
-#include "include/gpu/graphite/Recording.h"
-#include "include/gpu/graphite/TextureInfo.h"
-#include "src/gpu/graphite/RecorderPriv.h"
-#include "src/gpu/graphite/Surface_Graphite.h"
+#include "gpu/graphite/Context.h"
+#include "gpu/graphite/Recorder.h"
+#include "gpu/graphite/Recording.h"
+#include "gpu/graphite/TextureInfo.h"
+#include "gpu/graphite/RecorderPriv.h"
+#include "gpu/graphite/Surface_Graphite.h"
 #include "tools/graphite/GraphiteToolUtils.h"
 #endif
 

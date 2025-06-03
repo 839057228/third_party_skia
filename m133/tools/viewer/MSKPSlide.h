@@ -8,10 +8,10 @@
 #ifndef MSKPSlide_DEFINED
 #define MSKPSlide_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
 #include "tools/MSKPPlayer.h"
 #include "tools/viewer/Slide.h"
 

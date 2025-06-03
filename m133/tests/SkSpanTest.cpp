@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkSpan.h"
-#include "tests/Test.h"
+#include "core/SkSpan.h"
+#include "Test.h"
 
 #include <array>
 #include <cstddef>

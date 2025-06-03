@@ -8,19 +8,19 @@
 #ifndef SkGr_DEFINED
 #define SkGr_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkTileMode.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/GpuTypes.h"
+#include "core/SkBlendMode.h"
+#include "core/SkColor.h"
+#include "core/SkColorPriv.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkTileMode.h"
+#include "core/SkTypes.h"
+#include "gpu/GpuTypes.h"
 #include "include/private/SkColorData.h"
-#include "src/gpu/Blend.h"
-#include "src/gpu/SkBackingFit.h"
-#include "src/gpu/ganesh/GrColor.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
+#include "gpu/Blend.h"
+#include "gpu/SkBackingFit.h"
+#include "gpu/ganesh/GrColor.h"
+#include "gpu/ganesh/GrSamplerState.h"
 
 #include <cstdint>
 #include <memory>

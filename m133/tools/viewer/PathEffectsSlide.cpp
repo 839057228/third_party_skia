@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkPathMeasure.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkShader.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorPriv.h"
+#include "core/SkPath.h"
+#include "core/SkPathEffect.h"
+#include "core/SkPathMeasure.h"
+#include "core/SkRegion.h"
+#include "core/SkShader.h"
 #include "include/effects/Sk1DPathEffect.h"
 #include "include/effects/SkCornerPathEffect.h"
 #include "include/effects/SkGradientShader.h"
@@ -66,7 +66,7 @@ static sk_sp<SkPathEffect> make_warp_pe(SkScalar phase) {
 
 ///////////////////////////////////////////////////////////
 
-#include "include/core/SkColorFilter.h"
+#include "core/SkColorFilter.h"
 
 class PathEffectSlide : public Slide {
     SkPath  fPath;

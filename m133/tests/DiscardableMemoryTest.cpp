@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/chromium/SkDiscardableMemory.h"
+#include "core/SkRefCnt.h"
+#include "private/chromium/SkDiscardableMemory.h"
 #include "src/lazy/SkDiscardableMemoryPool.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <cstring>
 #include <memory>

@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
 #include "src/sksl/SkSLPosition.h"
 #include "src/sksl/ir/SkSLType.h"
 #include "src/sksl/tracing/SkSLDebugTracePriv.h"
-#include "tests/Test.h"
+#include "Test.h"
 #include "tools/sksltrace/SkSLTraceUtils.h"
 
 #include <cstddef>

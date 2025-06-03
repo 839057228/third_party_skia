@@ -8,12 +8,12 @@
 #ifndef skgpu_tessellate_StrokeIterator_DEFINED
 #define skgpu_tessellate_StrokeIterator_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkStrokeRec.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPathTypes.h"
+#include "core/SkPoint.h"
+#include "core/SkStrokeRec.h"
+#include "private/base/SkAssert.h"
 #include "src/core/SkPathPriv.h"
 
 #include <array>

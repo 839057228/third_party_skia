@@ -8,11 +8,11 @@
 #ifndef SkCoordClampShader_DEFINED
 #define SkCoordClampShader_DEFINED
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
+#include "shaders/SkShaderBase.h"
 
 #include <utility>
 

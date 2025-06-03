@@ -7,11 +7,11 @@
 
 #include "src/gpu/graphite/vk/VulkanCommandBuffer.h"
 
-#include "include/gpu/MutableTextureState.h"
-#include "include/gpu/graphite/BackendSemaphore.h"
-#include "include/gpu/graphite/vk/VulkanGraphiteTypes.h"
-#include "include/gpu/vk/VulkanMutableTextureState.h"
-#include "include/private/base/SkTArray.h"
+#include "gpu/MutableTextureState.h"
+#include "gpu/graphite/BackendSemaphore.h"
+#include "gpu/graphite/vk/VulkanGraphiteTypes.h"
+#include "gpu/vk/VulkanMutableTextureState.h"
+#include "private/base/SkTArray.h"
 #include "src/gpu/DataUtils.h"
 #include "src/gpu/graphite/ContextUtils.h"
 #include "src/gpu/graphite/DescriptorData.h"

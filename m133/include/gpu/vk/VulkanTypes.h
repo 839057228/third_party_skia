@@ -8,7 +8,7 @@
 #ifndef skgpu_VulkanTypes_DEFINED
 #define skgpu_VulkanTypes_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
 
 #include <cstddef>

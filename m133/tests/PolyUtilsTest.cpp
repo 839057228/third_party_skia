@@ -4,11 +4,11 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkTDArray.h"
-#include "src/utils/SkPolyUtils.h"
-#include "tests/Test.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "private/base/SkTDArray.h"
+#include "utils/SkPolyUtils.h"
+#include "Test.h"
 
 #include <cstdint>
 

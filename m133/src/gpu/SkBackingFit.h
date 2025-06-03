@@ -8,7 +8,7 @@
 #ifndef SkBackingFit_DEFINED
 #define SkBackingFit_DEFINED
 
-#include "include/core/SkSize.h"
+#include "core/SkSize.h"
 
 /** Indicates whether a backing store needs to be an exact match or can be
     larger than is strictly necessary.

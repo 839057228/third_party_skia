@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkStrike.h"
+#include "core/SkStrike.h"
 
-#include "include/core/SkDrawable.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTraceMemoryDump.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/text/StrikeForGPU.h"
+#include "core/SkDrawable.h"
+#include "core/SkFontStyle.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkString.h"
+#include "core/SkTraceMemoryDump.h"
+#include "core/SkTypeface.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTFitsIn.h"
+#include "core/SkGlyph.h"
+#include "core/SkMask.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkScalerContext.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkWriteBuffer.h"
+#include "text/StrikeForGPU.h"
 
 #include <cctype>
 #include <new>

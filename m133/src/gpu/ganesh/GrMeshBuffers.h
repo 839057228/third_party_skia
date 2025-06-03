@@ -8,12 +8,12 @@
 #ifndef GrMeshBuffers_DEFINED
 #define GrMeshBuffers_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "private/base/SkAssert.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkMeshPriv.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
 
 #include <cstddef>
 

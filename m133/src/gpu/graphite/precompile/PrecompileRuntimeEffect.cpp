@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/graphite/precompile/PrecompileRuntimeEffect.h"
+#include "gpu/graphite/precompile/PrecompileRuntimeEffect.h"
 
 #include "include/effects/SkRuntimeEffect.h"
-#include "include/gpu/graphite/precompile/PrecompileBase.h"
-#include "include/gpu/graphite/precompile/PrecompileBlender.h"
-#include "include/gpu/graphite/precompile/PrecompileColorFilter.h"
-#include "include/gpu/graphite/precompile/PrecompileShader.h"
-#include "include/private/base/SkTArray.h"
+#include "gpu/graphite/precompile/PrecompileBase.h"
+#include "gpu/graphite/precompile/PrecompileBlender.h"
+#include "gpu/graphite/precompile/PrecompileColorFilter.h"
+#include "gpu/graphite/precompile/PrecompileShader.h"
+#include "private/base/SkTArray.h"
 #include "src/gpu/graphite/KeyContext.h"
 #include "src/gpu/graphite/KeyHelpers.h"
 #include "src/gpu/graphite/PaintParams.h"

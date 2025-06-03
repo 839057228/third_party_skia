@@ -7,10 +7,10 @@
 
 #include "tools/TestFontDataProvider.h"
 
-#include "include/core/SkData.h"
-#include "include/private/base/SkDebug.h"
+#include "core/SkData.h"
+#include "private/base/SkDebug.h"
 #include "src/utils/SkOSPath.h"
-#include "tools/flags/CommandLineFlags.h"
+#include "flags/CommandLineFlags.h"
 
 const char kTestDataJsonFilename[] = "raster_test.json";
 const char kTestDataBasePath[] = "third_party/externals/googlefonts_testdata/data/";

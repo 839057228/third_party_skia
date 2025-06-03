@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_ImageProvider_DEFINED
 #define skgpu_graphite_ImageProvider_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
 
 namespace skgpu::graphite {
 

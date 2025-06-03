@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkPathMeasure.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/effects/SkDashPathEffect.h"
-#include "include/utils/SkParsePath.h"
-#include "src/base/SkRandom.h"
-#include "src/core/SkOSFile.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkPathEffect.h"
+#include "core/SkPathMeasure.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "effects/SkDashPathEffect.h"
+#include "utils/SkParsePath.h"
+#include "base/SkRandom.h"
+#include "core/SkOSFile.h"
 
 #include <stdio.h>
 

@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_compute_VelloRenderer_DEFINED
 #define skgpu_graphite_compute_VelloRenderer_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStrokeRec.h"
+#include "core/SkColor.h"
+#include "core/SkPath.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStrokeRec.h"
 #include "src/gpu/graphite/compute/VelloComputeSteps.h"
 #include "third_party/vello/cpp/vello.h"
 

@@ -8,8 +8,8 @@
 #ifndef SkNDKConversions_DEFINED
 #define SkNDKConversions_DEFINED
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImageInfo.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImageInfo.h"
 
 #include <android/bitmap.h>
 #include <android/data_space.h>

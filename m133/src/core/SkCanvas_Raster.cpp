@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkRasterHandleAllocator.h"
-#include "include/core/SkRefCnt.h"
-#include "src/core/SkBitmapDevice.h"
-#include "src/core/SkDevice.h"
-#include "src/core/SkSurfacePriv.h"
-#include "src/text/GlyphRun.h" // IWYU pragma: keep
+#include "core/SkCanvas.h"
+#include "core/SkRasterHandleAllocator.h"
+#include "core/SkRefCnt.h"
+#include "core/SkBitmapDevice.h"
+#include "core/SkDevice.h"
+#include "core/SkSurfacePriv.h"
+#include "text/GlyphRun.h" // IWYU pragma: keep
 
 #include <memory>
 #include <utility>
@@ -20,9 +20,9 @@ class SkBitmap;
 class SkSurfaceProps;
 
 #if defined(SK_BUILD_FOR_ANDROID_FRAMEWORK)
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImageInfo.h"
+#include "core/SkBitmap.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImageInfo.h"
 
 #endif
 

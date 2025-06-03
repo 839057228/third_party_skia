@@ -8,14 +8,14 @@
 #ifndef SkSLSlide_DEFINED
 #define SkSLSlide_DEFINED
 
-#include "include/core/SkM44.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkString.h"
+#include "core/SkM44.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkShader.h"
+#include "core/SkString.h"
 #include "include/effects/SkRuntimeEffect.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTemplates.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTemplates.h"
 #include "tools/viewer/Slide.h"
 
 #include <utility>

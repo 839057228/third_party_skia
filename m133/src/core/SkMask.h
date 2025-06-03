@@ -8,11 +8,11 @@
 #ifndef SkMask_DEFINED
 #define SkMask_DEFINED
 
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkRect.h"
-#include "include/private/SkColorData.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTemplates.h"
+#include "core/SkColorPriv.h"
+#include "core/SkRect.h"
+#include "private/SkColorData.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTemplates.h"
 
 #include <cstddef>
 #include <cstdint>

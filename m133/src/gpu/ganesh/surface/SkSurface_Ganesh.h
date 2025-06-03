@@ -8,13 +8,13 @@
 #ifndef SkSurface_Ganesh_DEFINED
 #define SkSurface_Ganesh_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkScalar.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkScalar.h"
+#include "gpu/ganesh/GrBackendSurface.h"
 #include "src/image/SkSurface_Base.h"
 
 class GrBackendSemaphore;

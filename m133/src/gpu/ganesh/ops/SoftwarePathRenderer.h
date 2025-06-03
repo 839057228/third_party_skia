@@ -7,7 +7,7 @@
 #ifndef SoftwarePathRenderer_DEFINED
 #define SoftwarePathRenderer_DEFINED
 
-#include "src/gpu/ganesh/PathRenderer.h"
+#include "gpu/ganesh/PathRenderer.h"
 
 class GrClip;
 class GrPaint;

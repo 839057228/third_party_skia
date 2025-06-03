@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkImageInfo.h"
-#include "tests/Test.h"
+#include "codec/SkCodec.h"
+#include "core/SkAlphaType.h"
+#include "core/SkBitmap.h"
+#include "core/SkImageInfo.h"
+#include "Test.h"
 #include "tools/Resources.h"
 #include "tools/ToolUtils.h"
 

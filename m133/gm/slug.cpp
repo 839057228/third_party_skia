@@ -5,33 +5,33 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTextBlob.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTDArray.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkFont.h"
+#include "core/SkFontStyle.h"
+#include "core/SkFontTypes.h"
+#include "core/SkPaint.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "core/SkTextBlob.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTDArray.h"
 #include "include/private/chromium/Slug.h"
 #include "tools/ToolUtils.h"
 #include "tools/fonts/FontToolUtils.h"
 
 #if defined(SK_GRAPHITE)
-#include "include/gpu/graphite/ContextOptions.h"
+#include "gpu/graphite/ContextOptions.h"
 #endif
 
 #if defined(SK_GANESH) || defined(SK_GRAPHITE)
-#include "include/gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/GrContextOptions.h"
 
 class SlugGM : public skiagm::GM {
 public:

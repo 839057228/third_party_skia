@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrThreadSafeCache.h"
+#include "gpu/ganesh/GrThreadSafeCache.h"
 
-#include "include/core/SkSize.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/GpuTypesPriv.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
-#include "src/gpu/ganesh/GrProxyProvider.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"  // IWYU pragma: keep
-#include "src/gpu/ganesh/GrResourceCache.h"
-#include "src/gpu/ganesh/GrSurface.h"
-#include "src/gpu/ganesh/GrTexture.h"
+#include "core/SkSize.h"
+#include "core/SkTypes.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkTo.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/GpuTypesPriv.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/GrProxyProvider.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"  // IWYU pragma: keep
+#include "gpu/ganesh/GrResourceCache.h"
+#include "gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/GrTexture.h"
 
 #include <chrono>
 #include <functional>

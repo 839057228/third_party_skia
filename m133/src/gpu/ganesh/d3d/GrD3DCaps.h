@@ -8,11 +8,11 @@
 #ifndef GrD3DCaps_DEFINED
 #define GrD3DCaps_DEFINED
 
-#include "src/gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrCaps.h"
 
-#include "include/gpu/ganesh/d3d/GrD3DTypes.h"
-#include "include/private/base/SkTDArray.h"
-#include "src/gpu/ganesh/d3d/GrD3DAttachment.h"
+#include "gpu/ganesh/d3d/GrD3DTypes.h"
+#include "private/base/SkTDArray.h"
+#include "gpu/ganesh/d3d/GrD3DAttachment.h"
 
 enum class SkTextureCompressionType;
 

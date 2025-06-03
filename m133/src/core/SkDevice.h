@@ -8,26 +8,26 @@
 #ifndef SkDevice_DEFINED
 #define SkDevice_DEFINED
 
-#include "include/core/SkBlender.h"  // IWYU pragma: keep
-#include "include/core/SkCanvas.h"
-#include "include/core/SkClipOp.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTArray.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkBlender.h"  // IWYU pragma: keep
+#include "core/SkCanvas.h"
+#include "core/SkClipOp.h"
+#include "core/SkColor.h"
+#include "core/SkImageInfo.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkRegion.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkShader.h"
+#include "core/SkSize.h"
+#include "core/SkSurfaceProps.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTArray.h"
+#include "core/SkMatrixPriv.h"
+#include "shaders/SkShaderBase.h"
 
 #include <cstddef>
 #include <cstdint>

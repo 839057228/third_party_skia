@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/graphite/mtl/MtlGraphiteUtils.h"
+#include "gpu/graphite/mtl/MtlGraphiteUtils.h"
 #include "src/gpu/graphite/mtl/MtlGraphiteUtilsPriv.h"
 
-#include "include/gpu/ShaderErrorHandler.h"
-#include "include/gpu/graphite/Context.h"
+#include "gpu/ShaderErrorHandler.h"
+#include "gpu/graphite/Context.h"
 #include "src/core/SkTraceEvent.h"
 #include "src/gpu/graphite/ContextPriv.h"
 #include "src/gpu/graphite/mtl/MtlQueueManager.h"

@@ -10,9 +10,9 @@
 
 #import <Metal/Metal.h>
 
-#include "include/gpu/ganesh/GrTypes.h"
+#include "gpu/ganesh/GrTypes.h"
 #include "src/core/SkChecksum.h"
-#include "src/gpu/ganesh/GrManagedResource.h"
+#include "gpu/ganesh/GrManagedResource.h"
 #include <atomic>
 
 class GrMtlGpu;

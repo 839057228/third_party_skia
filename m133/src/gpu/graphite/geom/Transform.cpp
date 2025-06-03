@@ -6,10 +6,10 @@
  */
 #include "src/gpu/graphite/geom/Transform_graphite.h"
 
-#include "include/core/SkM44.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkFloatingPoint.h"
+#include "core/SkM44.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkFloatingPoint.h"
 #include "src/base/SkVx.h"
 #include "src/core/SkMatrixInvert.h"
 #include "src/core/SkMatrixPriv.h"

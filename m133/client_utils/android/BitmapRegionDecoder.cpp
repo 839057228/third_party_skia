@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "client_utils/android/BitmapRegionDecoder.h"
-#include "client_utils/android/BitmapRegionDecoderPriv.h"
+#include "BitmapRegionDecoder.h"
+#include "BitmapRegionDecoderPriv.h"
 #include "include/codec/SkAndroidCodec.h"
 #include "include/codec/SkEncodedImageFormat.h"
 #include "src/codec/SkCodecPriv.h"

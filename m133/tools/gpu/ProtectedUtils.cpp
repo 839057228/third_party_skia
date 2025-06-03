@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/ProtectedUtils.h"
+#include "ProtectedUtils.h"
 
-#include "include/gpu/ganesh/SkImageGanesh.h"
-#include "include/gpu/ganesh/SkSurfaceGanesh.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "tools/gpu/BackendSurfaceFactory.h"
-#include "tools/gpu/BackendTextureImageFactory.h"
+#include "gpu/ganesh/SkImageGanesh.h"
+#include "gpu/ganesh/SkSurfaceGanesh.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "BackendSurfaceFactory.h"
+#include "BackendTextureImageFactory.h"
 
 namespace ProtectedUtils {
 

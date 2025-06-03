@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkTArray.h"
-#include "src/base/SkTInternalLList.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
+#include "core/SkString.h"
+#include "private/base/SkTArray.h"
+#include "base/SkTInternalLList.h"
 #include "src/gpu/ganesh/GrRenderTask.h"
 #include "src/gpu/ganesh/GrRenderTaskCluster.h"
 #include "src/gpu/ganesh/GrSurfaceProxy.h"
 #include "src/gpu/ganesh/mock/GrMockRenderTask.h"
 #include "src/gpu/ganesh/mock/GrMockSurfaceProxy.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <array>
 #include <cstddef>

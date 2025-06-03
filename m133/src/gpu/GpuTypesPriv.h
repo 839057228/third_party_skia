@@ -8,12 +8,12 @@
 #ifndef skgpu_GpuTypesPriv_DEFINED
 #define skgpu_GpuTypesPriv_DEFINED
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMacros.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorType.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/GpuTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMacros.h"
 
 #include <chrono>
 

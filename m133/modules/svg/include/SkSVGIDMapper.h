@@ -8,8 +8,8 @@
 #ifndef SkSVGIDMapper_DEFINED
 #define SkSVGIDMapper_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/core/SkTHash.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTHash.h"
 
 class SkString;
 class SkSVGNode;

@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_BufferManager_DEFINED
 #define skgpu_graphite_BufferManager_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkTArray.h"
 #include "src/gpu/BufferWriter.h"
 #include "src/gpu/graphite/Buffer.h"
 #include "src/gpu/graphite/DrawTypes.h"

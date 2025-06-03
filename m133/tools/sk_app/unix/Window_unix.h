@@ -8,8 +8,8 @@
 #ifndef Window_unix_DEFINED
 #define Window_unix_DEFINED
 
-#include "src/core/SkChecksum.h"
-#include "src/core/SkTDynamicHash.h"
+#include "core/SkChecksum.h"
+#include "core/SkTDynamicHash.h"
 #include "tools/sk_app/Window.h"
 
 #include <GL/glx.h>

@@ -7,10 +7,10 @@
 #ifndef SkPngCompositeChunkReader_DEFINED
 #define SkPngCompositeChunkReader_DEFINED
 
-#include "include/codec/SkPngChunkReader.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkGainmapInfo.h"
+#include "codec/SkPngChunkReader.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "private/SkGainmapInfo.h"
 
 #include <cstddef>
 #include <memory>

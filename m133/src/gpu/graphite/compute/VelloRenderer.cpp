@@ -7,9 +7,9 @@
 
 #include "src/gpu/graphite/compute/VelloRenderer.h"
 
-#include "include/core/SkPath.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/graphite/Recorder.h"
+#include "core/SkPath.h"
+#include "core/SkTypes.h"
+#include "gpu/graphite/Recorder.h"
 #include "src/core/SkGeometry.h"
 #include "src/core/SkPathPriv.h"
 #include "src/core/SkTraceEvent.h"

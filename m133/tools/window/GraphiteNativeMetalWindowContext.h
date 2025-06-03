@@ -7,7 +7,7 @@
 #ifndef GraphiteMetalWindowContext_DEFINED
 #define GraphiteMetalWindowContext_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "include/ports/SkCFObject.h"
 
 #include "tools/window/WindowContext.h"

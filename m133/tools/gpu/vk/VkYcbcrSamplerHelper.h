@@ -8,12 +8,12 @@
 #ifndef VkYcbcrSamplerHelper_DEFINED
 #define VkYcbcrSamplerHelper_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_VULKAN
 
 #if defined(SK_GRAPHITE)
-#include "include/gpu/graphite/BackendTexture.h"
+#include "gpu/graphite/BackendTexture.h"
 
 namespace skgpu::graphite {
 class Recorder;
@@ -22,9 +22,9 @@ class VulkanSharedContext;
 #endif
 
 
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/vk/GrVkTypes.h"
-#include "include/gpu/vk/VulkanTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/vk/GrVkTypes.h"
+#include "gpu/vk/VulkanTypes.h"
 
 class GrDirectContext;
 class GrVkGpu;

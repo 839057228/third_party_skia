@@ -7,8 +7,8 @@
 
 #include "src/gpu/graphite/dawn/DawnUtilsPriv.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkTypes.h"
+#include "core/SkColor.h"
+#include "core/SkTypes.h"
 #include "src/gpu/graphite/dawn/DawnSharedContext.h"
 
 #if defined(__EMSCRIPTEN__)

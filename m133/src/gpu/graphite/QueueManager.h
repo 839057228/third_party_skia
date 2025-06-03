@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_QueueManager_DEFINED
 #define skgpu_graphite_QueueManager_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/graphite/GraphiteTypes.h"
-#include "include/private/base/SkDeque.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkRefCnt.h"
+#include "gpu/graphite/GraphiteTypes.h"
+#include "private/base/SkDeque.h"
+#include "private/base/SkTArray.h"
 #include "src/core/SkTHash.h"
 
 #include <memory>

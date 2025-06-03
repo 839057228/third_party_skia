@@ -8,13 +8,13 @@
 #ifndef SkSGPaint_DEFINED
 #define SkSGPaint_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "modules/sksg/include/SkSGNode.h"
+#include "core/SkBlendMode.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "SkSGNode.h"
 
 class SkMatrix;
 

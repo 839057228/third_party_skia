@@ -8,18 +8,18 @@
 #ifndef GrDrawingManager_DEFINED
 #define GrDrawingManager_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTArray.h"
-#include "src/gpu/AtlasTypes.h"
-#include "src/gpu/ganesh/GrBufferAllocPool.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrHashMapWithCache.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/PathRenderer.h"
-#include "src/gpu/ganesh/PathRendererChain.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTArray.h"
+#include "gpu/AtlasTypes.h"
+#include "gpu/ganesh/GrBufferAllocPool.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrHashMapWithCache.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/PathRenderer.h"
+#include "gpu/ganesh/PathRendererChain.h"
 
 #include <cstddef>
 #include <cstdint>

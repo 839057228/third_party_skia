@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkTemplates.h"
-#include "tests/Test.h"
+#include "private/base/SkTemplates.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <utility>

@@ -8,11 +8,11 @@
 #ifndef SkBlurMaskFilterImpl_DEFINED
 #define SkBlurMaskFilterImpl_DEFINED
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkMaskFilterBase.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkMask.h"
+#include "core/SkMaskFilterBase.h"
 
 class SkImageFilter;
 class SkMatrix;

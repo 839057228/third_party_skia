@@ -6,7 +6,7 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/gl/GLTestContext.h"
+#include "gl/GLTestContext.h"
 
 #if defined(_M_ARM64)
 
@@ -20,7 +20,7 @@ GLTestContext* CreatePlatformGLTestContext(GrGLStandard, GLTestContext*) { retur
 
 #include <windows.h>
 #include <GL/GL.h>
-#include "tools/gpu/gl/win/SkWGL.h"
+#include "gl/win/SkWGL.h"
 
 #include <windows.h>
 

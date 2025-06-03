@@ -8,9 +8,9 @@
 #ifndef GrGLSLFragmentShaderBuilder_DEFINED
 #define GrGLSLFragmentShaderBuilder_DEFINED
 
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMacros.h"
-#include "src/gpu/ganesh/glsl/GrGLSLShaderBuilder.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMacros.h"
+#include "gpu/ganesh/glsl/GrGLSLShaderBuilder.h"
 
 #include <cstdint>
 

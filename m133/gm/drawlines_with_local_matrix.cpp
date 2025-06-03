@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/effects/SkGradientShader.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "effects/SkGradientShader.h"
 
 DEF_SIMPLE_GM(drawlines_with_local_matrix, canvas, 500, 500) {
     canvas->clipRect({0,0,500,500});

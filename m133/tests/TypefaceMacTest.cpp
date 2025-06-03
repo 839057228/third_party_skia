@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypeface.h"
+#include "core/SkFontMgr.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypeface.h"
 #include "include/ports/SkTypeface_mac.h"
-#include "src/base/SkZip.h"
-#include "tests/Test.h"
+#include "base/SkZip.h"
+#include "Test.h"
 
 #include <stdarg.h>
 #include <string>

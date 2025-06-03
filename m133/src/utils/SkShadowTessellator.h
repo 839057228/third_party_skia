@@ -10,8 +10,8 @@
 
 #if !defined(SK_ENABLE_OPTIMIZE_SIZE)
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
 
 #include <functional>
 

@@ -8,13 +8,13 @@
 #ifndef SkContourMeasure_DEFINED
 #define SkContourMeasure_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkAPI.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTDArray.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkSpan.h"
+#include "private/base/SkAPI.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTDArray.h"
 
 #include <cstddef>
 #include <memory>

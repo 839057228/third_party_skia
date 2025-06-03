@@ -8,16 +8,16 @@
 #ifndef SkTypeface_Fontations_priv_DEFINED
 #define SkTypeface_Fontations_priv_DEFINED
 
-#include "include/core/SkFontParameters.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/base/SkOnce.h"
-#include "include/private/base/SkTArray.h"
-#include "src/core/SkAdvancedTypefaceMetrics.h"
-#include "src/core/SkScalerContext.h"
-#include "src/ports/fontations/src/ffi.rs.h"
+#include "core/SkFontParameters.h"
+#include "core/SkPath.h"
+#include "core/SkSpan.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "private/base/SkOnce.h"
+#include "private/base/SkTArray.h"
+#include "core/SkAdvancedTypefaceMetrics.h"
+#include "core/SkScalerContext.h"
+#include "ports/fontations/src/ffi.rs.h"
 
 #include <memory>
 

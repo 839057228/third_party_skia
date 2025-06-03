@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPixelRef.h"
+#include "core/SkPixelRef.h"
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "src/core/SkBitmapCache.h"
-#include "src/core/SkNextID.h"
-#include "src/core/SkPixelRefPriv.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "core/SkBitmapCache.h"
+#include "core/SkNextID.h"
+#include "core/SkPixelRefPriv.h"
 
 #include <atomic>
 #include <utility>

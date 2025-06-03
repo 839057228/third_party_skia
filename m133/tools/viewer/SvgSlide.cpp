@@ -9,8 +9,8 @@
 
 #if defined(SK_ENABLE_SVG)
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkStream.h"
+#include "core/SkCanvas.h"
+#include "core/SkStream.h"
 #include "modules/skresources/include/SkResources.h"
 #include "modules/skshaper/utils/FactoryHelpers.h"
 #include "modules/svg/include/SkSVGDOM.h"

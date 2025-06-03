@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/effects/GrModulateAtlasCoverageEffect.h"
+#include "gpu/ganesh/effects/GrModulateAtlasCoverageEffect.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkString.h"
+#include "core/SkAlphaType.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkString.h"
 #include "include/private/SkSLSampleUsage.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkSLTypeShared.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/effects/GrTextureEffect.h"
-#include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/effects/GrTextureEffect.h"
+#include "gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
 
 #include <utility>
 

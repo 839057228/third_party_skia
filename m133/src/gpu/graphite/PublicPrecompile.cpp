@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/gpu/graphite/PrecompileContext.h"
-#include "include/gpu/graphite/precompile/Precompile.h"
-#include "include/gpu/graphite/precompile/PrecompileColorFilter.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "gpu/graphite/PrecompileContext.h"
+#include "gpu/graphite/precompile/Precompile.h"
+#include "gpu/graphite/precompile/PrecompileColorFilter.h"
 #include "src/gpu/graphite/AndroidSpecificPrecompile.h"
 #include "src/gpu/graphite/Caps.h"
 #include "src/gpu/graphite/ContextPriv.h"

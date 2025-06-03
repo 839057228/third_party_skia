@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGSVG.h"
+#include "svg/include/SkSVGSVG.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "modules/svg/include/SkSVGAttribute.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "core/SkCanvas.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "svg/include/SkSVGAttribute.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGValue.h"
 
 void SkSVGSVG::renderNode(const SkSVGRenderContext& ctx, const SkSVGIRI& iri) const {
     SkSVGRenderContext localContext(ctx, this);

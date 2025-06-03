@@ -7,10 +7,10 @@
 
 #include "include/private/chromium/GrSurfaceCharacterization.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrContextThreadSafeProxyPriv.h"
+#include "core/SkColorSpace.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrContextThreadSafeProxyPriv.h"
 
 #ifdef SK_DEBUG
 void GrSurfaceCharacterization::validate() const {

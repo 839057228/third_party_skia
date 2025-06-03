@@ -8,13 +8,13 @@
 #ifndef GrMockRenderTask_DEFINED
 #define GrMockRenderTask_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrRenderTask.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTArray.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrRenderTask.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
 
 #include <utility>
 

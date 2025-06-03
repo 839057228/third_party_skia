@@ -8,7 +8,7 @@
 #ifndef SkOSPath_DEFINED
 #define SkOSPath_DEFINED
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 
 /**
  *  Functions for modifying SkStrings which represent paths on the filesystem.

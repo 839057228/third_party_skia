@@ -8,11 +8,11 @@
 #ifndef SkImage_Base_DEFINED
 #define SkImage_Base_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkMipmap.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "core/SkMipmap.h"
 
 #include <atomic>
 #include <cstddef>

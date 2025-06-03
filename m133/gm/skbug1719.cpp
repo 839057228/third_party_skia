@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkScalar.h"
+#include "gm.h"
+#include "core/SkBlendMode.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorFilter.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkScalar.h"
 
 /**
  * This test exercises bug 1719. An anti-aliased blurred path is rendered through a soft clip. On

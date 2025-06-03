@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkTaskGroup.h"
-#include "tests/PathOpsThreadedCommon.h"
+#include "core/SkTaskGroup.h"
+#include "PathOpsThreadedCommon.h"
 
 #include <functional>
 

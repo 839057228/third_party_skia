@@ -7,9 +7,9 @@
 #ifndef GrGLAssembleInterface_DEFINED
 #define GrGLAssembleInterface_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/gl/GrGLInterface.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/gl/GrGLInterface.h"
+#include "private/base/SkAPI.h"
 
 typedef GrGLFuncPtr (*GrGLGetProc)(void* ctx, const char name[]);
 

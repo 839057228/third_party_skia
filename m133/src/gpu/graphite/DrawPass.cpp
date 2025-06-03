@@ -7,9 +7,9 @@
 
 #include "src/gpu/graphite/DrawPass.h"
 
-#include "include/gpu/graphite/GraphiteTypes.h"
-#include "include/gpu/graphite/Recorder.h"
-#include "include/private/base/SkAlign.h"
+#include "gpu/graphite/GraphiteTypes.h"
+#include "gpu/graphite/Recorder.h"
+#include "private/base/SkAlign.h"
 #include "src/core/SkTraceEvent.h"
 #include "src/gpu/graphite/Buffer.h"
 #include "src/gpu/graphite/BufferManager.h"

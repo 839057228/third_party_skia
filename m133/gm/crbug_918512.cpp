@@ -1,14 +1,14 @@
 // Copyright 2019 Google LLC.
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "gm/gm.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
-#include "include/effects/SkLumaColorFilter.h"
+#include "gm.h"
+#include "core/SkBlendMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkColorFilter.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
+#include "effects/SkLumaColorFilter.h"
 
 // PDF backend should produce correct results.
 DEF_SIMPLE_GM(crbug_918512, canvas, 256, 256) {

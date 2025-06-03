@@ -7,17 +7,17 @@
 #ifndef SkPDFUtils_DEFINED
 #define SkPDFUtils_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkStream.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "src/base/SkUTF.h"
-#include "src/base/SkUtils.h"
-#include "src/shaders/SkShaderBase.h"
-#include "src/utils/SkFloatToDecimal.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkStream.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "base/SkUTF.h"
+#include "base/SkUtils.h"
+#include "shaders/SkShaderBase.h"
+#include "utils/SkFloatToDecimal.h"
 
 #include <cstdint>
 #include <cstring>

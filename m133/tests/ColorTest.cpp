@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColor.h"
-#include "include/core/SkTypes.h"
-#include "include/core/SkUnPreMultiply.h"
-#include "include/private/SkColorData.h"
-#include "include/private/base/SkCPUTypes.h"
-#include "src/base/SkMathPriv.h"
-#include "src/base/SkRandom.h"
-#include "tests/Test.h"
+#include "core/SkColor.h"
+#include "core/SkTypes.h"
+#include "core/SkUnPreMultiply.h"
+#include "private/SkColorData.h"
+#include "private/base/SkCPUTypes.h"
+#include "base/SkMathPriv.h"
+#include "base/SkRandom.h"
+#include "Test.h"
 
 DEF_TEST(ColorPremul, reporter) {
     for (int a = 0; a <= 255; a++) {

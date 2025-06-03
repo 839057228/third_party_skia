@@ -8,7 +8,7 @@
 #ifndef AAConvexPathRenderer_DEFINED
 #define AAConvexPathRenderer_DEFINED
 
-#include "src/gpu/ganesh/PathRenderer.h"
+#include "gpu/ganesh/PathRenderer.h"
 
 namespace skgpu::ganesh {
 

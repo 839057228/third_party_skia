@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "tests/TestHarness.h"
+#include "TestHarness.h"
 
 bool CurrentTestHarnessIsSkQP() {
     return CurrentTestHarness() == TestHarness::kSkQP;

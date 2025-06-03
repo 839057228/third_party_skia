@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_GpuWorkSubmission_DEFINED
 #define skgpu_graphite_GpuWorkSubmission_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 
 #include <memory>
 

@@ -8,12 +8,12 @@
 #ifndef SkJSONWriter_DEFINED
 #define SkJSONWriter_DEFINED
 
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTArray.h"
-#include "src/base/SkUTF.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTArray.h"
+#include "base/SkUTF.h"
 
 #include <cstring>
 #include <cstdint>

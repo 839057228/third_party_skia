@@ -3,9 +3,9 @@
 #ifndef SkPDFUnion_DEFINED
 #define SkPDFUnion_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
+#include "private/base/SkTo.h"
 
 #include <cstddef>
 #include <cstdint>

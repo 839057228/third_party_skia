@@ -8,7 +8,7 @@
 #ifndef skgpu_ganesh_DashOp_DEFINED
 #define skgpu_ganesh_DashOp_DEFINED
 
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 class GrPaint;
 class GrRecordingContext;

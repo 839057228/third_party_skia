@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGShape.h"
+#include "svg/include/SkSVGShape.h"
 
-#include "include/core/SkPaint.h"  // IWYU pragma: keep
-#include "include/private/base/SkDebug.h"
-#include "modules/svg/include/SkSVGAttribute.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGTypes.h"
-#include "src/base/SkTLazy.h"
+#include "core/SkPaint.h"  // IWYU pragma: keep
+#include "private/base/SkDebug.h"
+#include "svg/include/SkSVGAttribute.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGTypes.h"
+#include "base/SkTLazy.h"
 
 class SkSVGNode;
 enum class SkSVGTag;

@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkJpegMetadataDecoderImpl.h"
+#include "codec/SkJpegMetadataDecoderImpl.h"
 
-#include "include/core/SkData.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkJpegConstants.h"
+#include "core/SkData.h"
+#include "private/base/SkTemplates.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkJpegConstants.h"
 
 #include <cstdint>
 #include <cstring>
@@ -18,15 +18,15 @@
 #include <utility>
 
 #ifdef SK_CODEC_DECODES_JPEG_GAINMAPS
-#include "include/core/SkStream.h"
-#include "include/private/SkExif.h"
-#include "include/private/SkGainmapInfo.h"
-#include "include/private/SkXmp.h"
-#include "src/base/SkEndian.h"
-#include "src/codec/SkJpegMultiPicture.h"
-#include "src/codec/SkJpegSegmentScan.h"
-#include "src/codec/SkJpegSourceMgr.h"
-#include "src/codec/SkJpegXmp.h"
+#include "core/SkStream.h"
+#include "private/SkExif.h"
+#include "private/SkGainmapInfo.h"
+#include "private/SkXmp.h"
+#include "base/SkEndian.h"
+#include "codec/SkJpegMultiPicture.h"
+#include "codec/SkJpegSegmentScan.h"
+#include "codec/SkJpegSourceMgr.h"
+#include "codec/SkJpegXmp.h"
 #else
 struct SkGainmapInfo;
 #endif  // SK_CODEC_DECODES_JPEG_GAINMAPS

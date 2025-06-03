@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/utils/SkPaintFilterCanvas.h"
+#include "utils/SkPaintFilterCanvas.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSurface.h" // IWYU pragma: keep
-#include "include/core/SkSurfaceProps.h"
+#include "core/SkBlendMode.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPixmap.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkSurface.h" // IWYU pragma: keep
+#include "core/SkSurfaceProps.h"
 
 #include <optional>
 

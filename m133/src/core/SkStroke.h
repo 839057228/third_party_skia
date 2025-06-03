@@ -8,12 +8,12 @@
 #ifndef SkStroke_DEFINED
 #define SkStroke_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkPaint.h"
+#include "core/SkPathTypes.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTo.h"
 
 #include <cmath>
 #include <cstdint>

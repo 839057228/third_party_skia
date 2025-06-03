@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkGainmapInfo.h"
+#include "private/SkGainmapInfo.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "src/base/SkEndian.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/core/SkStreamPriv.h"
+#include "core/SkColor.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "base/SkEndian.h"
+#include "codec/SkCodecPriv.h"
+#include "core/SkStreamPriv.h"
 
 #include <cmath>
 #include <cstdint>

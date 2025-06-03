@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrMeshBuffers.h"
+#include "gpu/ganesh/GrMeshBuffers.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkMesh.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/SkMeshGanesh.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkData.h"
+#include "core/SkMesh.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/SkMeshGanesh.h"
+#include "private/base/SkAssert.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkMeshPriv.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrDrawingManager.h"
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
-#include "src/gpu/ganesh/GrResourceCache.h"
-#include "src/gpu/ganesh/GrResourceProvider.h"
-#include "src/gpu/ganesh/GrStagingBufferManager.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrDrawingManager.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/GrResourceCache.h"
+#include "gpu/ganesh/GrResourceProvider.h"
+#include "gpu/ganesh/GrStagingBufferManager.h"
 
 #include <cstring>
 #include <utility>

@@ -8,11 +8,11 @@
 #ifndef skgpu_VulkanUtilsPriv_DEFINED
 #define skgpu_VulkanUtilsPriv_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/vk/VulkanTypes.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkColor.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/vk/VulkanTypes.h"
+#include "private/base/SkAssert.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
 #include "src/gpu/SkSLToBackend.h"
 #include "src/sksl/codegen/SkSLSPIRVCodeGenerator.h"

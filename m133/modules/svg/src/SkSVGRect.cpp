@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGRect.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/src/SkSVGRectPriv.h"
+#include "core/SkCanvas.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGRect.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/src/SkSVGRectPriv.h"
 
 #include <algorithm>
 #include <tuple>

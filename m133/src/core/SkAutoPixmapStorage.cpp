@@ -4,11 +4,11 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/core/SkAutoPixmapStorage.h"
+#include "core/SkAutoPixmapStorage.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "private/base/SkAssert.h"
 
 #include <utility>
 

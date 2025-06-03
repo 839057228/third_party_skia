@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/core/SkSurface.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/SkSurfaceGanesh.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImage.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkShader.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "core/SkSurface.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/SkSurfaceGanesh.h"
 
 namespace skiagm {
 

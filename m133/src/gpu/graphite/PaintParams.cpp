@@ -7,12 +7,12 @@
 
 #include "src/gpu/graphite/PaintParams.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkShader.h"
+#include "core/SkColorSpace.h"
+#include "core/SkShader.h"
 #include "src/core/SkBlendModeBlender.h"
 #include "src/core/SkBlenderBase.h"
 #include "src/core/SkColorSpacePriv.h"
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 #include "src/gpu/Blend.h"
 #include "src/gpu/DitherUtils.h"
 #include "src/gpu/graphite/KeyContext.h"

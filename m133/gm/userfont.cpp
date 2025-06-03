@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/utils/SkCustomTypeface.h"
-#include "src/core/SkFontPriv.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkFontMgr.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkSize.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "utils/SkCustomTypeface.h"
+#include "core/SkFontPriv.h"
 #include "tools/Resources.h"
 #include "tools/fonts/FontToolUtils.h"
 
@@ -76,7 +76,7 @@ static sk_sp<SkTypeface> make_tf() {
     return builder.detach();
 }
 
-#include "include/core/SkTextBlob.h"
+#include "core/SkTextBlob.h"
 
 static sk_sp<SkTypeface> round_trip(sk_sp<SkTypeface> tf) {
     auto data = tf->serialize();

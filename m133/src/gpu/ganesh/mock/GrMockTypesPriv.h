@@ -8,10 +8,10 @@
 #ifndef GrMockTypesPriv_DEFINED
 #define GrMockTypesPriv_DEFINED
 
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/gpu/ganesh/mock/GrMockTypes.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/ganesh/mock/GrMockTypes.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 
 #include <cstdint>
 

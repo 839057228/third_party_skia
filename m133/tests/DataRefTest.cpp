@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
-#include "include/core/SkDataTable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkMalloc.h"
-#include "src/core/SkOSFile.h"
-#include "src/utils/SkOSPath.h"
-#include "tests/Test.h"
+#include "core/SkData.h"
+#include "core/SkDataTable.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkMalloc.h"
+#include "core/SkOSFile.h"
+#include "utils/SkOSPath.h"
+#include "Test.h"
 
 #include <array>
 #include <cstdio>

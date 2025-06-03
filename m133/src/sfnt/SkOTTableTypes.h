@@ -8,9 +8,9 @@
 #ifndef SkOTTableTypes_DEFINED
 #define SkOTTableTypes_DEFINED
 
-#include "include/core/SkFourByteTag.h"
-#include "include/core/SkTypes.h"
-#include "src/base/SkEndian.h"
+#include "core/SkFourByteTag.h"
+#include "core/SkTypes.h"
+#include "base/SkEndian.h"
 
 //All SK_OT_ prefixed types should be considered as big endian.
 typedef uint8_t SK_OT_BYTE;

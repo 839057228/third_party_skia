@@ -8,11 +8,11 @@
 #ifndef FontToolUtils_DEFINED
 #define FontToolUtils_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
+#include "core/SkColor.h"
+#include "core/SkFontStyle.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
 
 class SkBitmap;
 class SkImage;

@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/d3d/GrD3DUtil.h"
+#include "gpu/ganesh/d3d/GrD3DUtil.h"
 
-#include "src/gpu/ganesh/GrDataUtils.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/d3d/GrD3DGpu.h"
+#include "gpu/ganesh/GrDataUtils.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/d3d/GrD3DGpu.h"
 #include "src/sksl/SkSLCompiler.h"
 
 bool GrDxgiFormatIsCompressed(DXGI_FORMAT format) {

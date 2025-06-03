@@ -4,11 +4,11 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/ports/SkFontConfigInterface.h"
+#include "ports/SkFontConfigInterface.h"
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkMutex.h"
+#include "core/SkFontMgr.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkMutex.h"
 
 static SkMutex& font_config_interface_mutex() {
     static SkMutex& mutex = *(new SkMutex);

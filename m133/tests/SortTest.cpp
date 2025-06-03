@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkRandom.h"
-#include "src/base/SkTSort.h"
-#include "tests/Test.h"
+#include "base/SkRandom.h"
+#include "base/SkTSort.h"
+#include "Test.h"
 
 #include <cstdlib>
 #include <cstring>

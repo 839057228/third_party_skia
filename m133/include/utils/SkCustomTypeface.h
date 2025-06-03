@@ -8,15 +8,15 @@
 #ifndef SkCustomTypeface_DEFINED
 #define SkCustomTypeface_DEFINED
 
-#include "include/core/SkDrawable.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkFourByteTag.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
+#include "core/SkDrawable.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkFontStyle.h"
+#include "core/SkFourByteTag.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
 
 #include <memory>
 #include <vector>

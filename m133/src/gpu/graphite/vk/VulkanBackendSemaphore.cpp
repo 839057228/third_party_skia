@@ -4,8 +4,8 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkString.h"
-#include "include/gpu/graphite/BackendSemaphore.h"
+#include "core/SkString.h"
+#include "gpu/graphite/BackendSemaphore.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
 #include "src/gpu/graphite/BackendSemaphorePriv.h"
 

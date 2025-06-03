@@ -8,9 +8,9 @@
 #ifndef StatsLayer_DEFINED
 #define StatsLayer_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkColor.h"
+#include "core/SkString.h"
+#include "private/base/SkTArray.h"
 #include "tools/sk_app/Window.h"
 
 class SkSurface;

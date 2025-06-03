@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGPlane.h"
+#include "sksg/include/SkSGPlane.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAssert.h"
 
 class SkMatrix;
 struct SkPoint;

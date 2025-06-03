@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrColorSpaceXform.h"
+#include "gpu/ganesh/GrColorSpaceXform.h"
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 #include "modules/skcms/skcms.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrColorInfo.h"
-#include "src/gpu/ganesh/glsl/GrGLSLColorSpaceXformHelper.h"
-#include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrColorInfo.h"
+#include "gpu/ganesh/glsl/GrGLSLColorSpaceXformHelper.h"
+#include "gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
 
 #include <cstring>
 #include <utility>

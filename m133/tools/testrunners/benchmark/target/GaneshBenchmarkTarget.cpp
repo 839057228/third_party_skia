@@ -6,10 +6,10 @@
  */
 
 #include "bench/Benchmark.h"
-#include "include/core/SkSurface.h"
+#include "core/SkSurface.h"
 #include "include/gpu/ganesh/GrRecordingContext.h"
 #include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "tools/flags/CommandLineFlags.h"
+#include "flags/CommandLineFlags.h"
 #include "tools/gpu/GrContextFactory.h"
 #include "tools/gpu/TestContext.h"
 #include "tools/testrunners/benchmark/target/BenchmarkTarget.h"

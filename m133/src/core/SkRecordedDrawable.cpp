@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkRecordedDrawable.h"
+#include "core/SkRecordedDrawable.h"
 
-#include "include/core/SkPicture.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkSize.h"
-#include "src/core/SkBigPicture.h"
-#include "src/core/SkPictureData.h"
-#include "src/core/SkPicturePlayback.h"
-#include "src/core/SkPictureRecord.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkRecordDraw.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkPicture.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkSize.h"
+#include "core/SkBigPicture.h"
+#include "core/SkPictureData.h"
+#include "core/SkPicturePlayback.h"
+#include "core/SkPictureRecord.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkRecordDraw.h"
+#include "core/SkWriteBuffer.h"
 
 class SkCanvas;
 

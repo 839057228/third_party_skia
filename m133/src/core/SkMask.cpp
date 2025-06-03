@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkMask.h"
+#include "core/SkMask.h"
 
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkSafeMath.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkTFitsIn.h"
+#include "private/base/SkTo.h"
+#include "base/SkSafeMath.h"
 
 #include <array>
 #include <climits>

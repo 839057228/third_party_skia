@@ -8,13 +8,13 @@
 #ifndef SkCanvasPriv_DEFINED
 #define SkCanvasPriv_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTileMode.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkNoncopyable.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkTileMode.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkNoncopyable.h"
 
 #include <cstddef>
 

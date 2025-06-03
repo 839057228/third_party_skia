@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkPngCodec.h"
+#include "codec/SkPngCodec.h"
 
-#include "include/codec/SkPngChunkReader.h"
-#include "include/codec/SkPngDecoder.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkEncodedInfo.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTemplates.h"
-#include "modules/skcms/skcms.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkPngCompositeChunkReader.h"
-#include "src/codec/SkPngPriv.h"
-#include "src/codec/SkSwizzler.h"
+#include "codec/SkPngChunkReader.h"
+#include "codec/SkPngDecoder.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRect.h"
+#include "core/SkSize.h"
+#include "core/SkSpan.h"
+#include "core/SkStream.h"
+#include "core/SkTypes.h"
+#include "private/SkEncodedInfo.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTemplates.h"
+#include "skcms/skcms.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkPngCompositeChunkReader.h"
+#include "codec/SkPngPriv.h"
+#include "codec/SkSwizzler.h"
 
 #include <csetjmp>
 #include <algorithm>

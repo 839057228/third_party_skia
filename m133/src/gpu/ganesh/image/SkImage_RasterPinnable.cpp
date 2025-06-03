@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/image/SkImage_RasterPinnable.h"
+#include "gpu/ganesh/image/SkImage_RasterPinnable.h"
 
 #include "include/android/SkImageAndroid.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrRecordingContext.h"
+#include "core/SkBitmap.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrRecordingContext.h"
 #include "src/core/SkImageInfoPriv.h"
-#include "src/gpu/ganesh/GrRecordingContextPriv.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/SkGr.h"
-#include "src/gpu/ganesh/image/GrImageUtils.h"
+#include "gpu/ganesh/GrRecordingContextPriv.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/SkGr.h"
+#include "gpu/ganesh/image/GrImageUtils.h"
 #include "src/image/SkImage_Base.h"
 
 #include <memory>

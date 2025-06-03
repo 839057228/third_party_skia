@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkStringUtils.h"
+#include "core/SkStringUtils.h"
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTArray.h"
-#include "src/base/SkFloatBits.h"
-#include "src/base/SkUTF.h"
+#include "core/SkString.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTArray.h"
+#include "base/SkFloatBits.h"
+#include "base/SkUTF.h"
 
 #include <cstring>
 

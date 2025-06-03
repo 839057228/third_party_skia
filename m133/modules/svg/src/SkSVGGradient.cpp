@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGGradient.h"
+#include "svg/include/SkSVGGradient.h"
 
-#include "include/core/SkM44.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkShader.h"  // IWYU pragma: keep
-#include "include/core/SkSize.h"
-#include "include/core/SkTileMode.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTPin.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGStop.h"
+#include "core/SkM44.h"
+#include "core/SkPaint.h"
+#include "core/SkShader.h"  // IWYU pragma: keep
+#include "core/SkSize.h"
+#include "core/SkTileMode.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTPin.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGStop.h"
 
 #include <array>
 #include <cstddef>

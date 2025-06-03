@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkVertices.h"
-#include "include/private/base/SkTPin.h"
+#include "core/SkCanvas.h"
+#include "core/SkM44.h"
+#include "core/SkPaint.h"
+#include "core/SkRRect.h"
+#include "core/SkVertices.h"
+#include "private/base/SkTPin.h"
 #include "tools/viewer/ClickHandlerSlide.h"
 
 #include <unordered_set>

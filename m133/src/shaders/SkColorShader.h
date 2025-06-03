@@ -8,11 +8,11 @@
 #ifndef SkColorShader_DEFINED
 #define SkColorShader_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "shaders/SkShaderBase.h"
 
 class SkReadBuffer;
 class SkWriteBuffer;

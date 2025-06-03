@@ -15,7 +15,7 @@
 
 #ifdef SKIA_OHOS
  
-#include "src/core/SkSDFFilter.h"
+#include "core/SkSDFFilter.h"
 #include "src/gpu/SkGr.h"
 #include "src/gpu/effects/GrBlendFragmentProcessor.h"
 

@@ -7,8 +7,8 @@
 #ifndef GrMtlBackendSurface_DEFINED
 #define GrMtlBackendSurface_DEFINED
 
-#include "include/gpu/ganesh/mtl/GrMtlTypes.h"
-#include "include/private/base/SkAPI.h"
+#include "gpu/ganesh/mtl/GrMtlTypes.h"
+#include "private/base/SkAPI.h"
 
 #include <string_view>
 

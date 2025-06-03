@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "src/core/SkPointPriv.h"
+#include "core/SkPoint.h"
+#include "core/SkTypes.h"
+#include "private/base/SkFloatingPoint.h"
+#include "core/SkPointPriv.h"
 
 #include <cmath>
 

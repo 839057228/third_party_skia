@@ -8,9 +8,9 @@
 #ifndef SkLinearGradient_DEFINED
 #define SkLinearGradient_DEFINED
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkPoint.h"
-#include "src/shaders/gradients/SkGradientBaseShader.h"
+#include "core/SkFlattenable.h"
+#include "core/SkPoint.h"
+#include "shaders/gradients/SkGradientBaseShader.h"
 
 class SkArenaAlloc;
 class SkMatrix;

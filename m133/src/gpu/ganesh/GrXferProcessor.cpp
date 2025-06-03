@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrXferProcessor.h"
+#include "gpu/ganesh/GrXferProcessor.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkString.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrShaderCaps.h"
-#include "src/gpu/ganesh/effects/GrCustomXfermode.h"
-#include "src/gpu/ganesh/effects/GrPorterDuffXferProcessor.h"
-#include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "core/SkBlendMode.h"
+#include "core/SkString.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrShaderCaps.h"
+#include "gpu/ganesh/effects/GrCustomXfermode.h"
+#include "gpu/ganesh/effects/GrPorterDuffXferProcessor.h"
+#include "gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
 
 #include <cstdint>
 

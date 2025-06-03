@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_InternalDrawTypeFlags_DEFINED
 #define skgpu_graphite_InternalDrawTypeFlags_DEFINED
 
-#include "include/gpu/graphite/GraphiteTypes.h"
+#include "gpu/graphite/GraphiteTypes.h"
 
 namespace skgpu::graphite {
 

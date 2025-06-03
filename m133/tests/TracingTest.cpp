@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorType.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
-#include "src/core/SkTraceEvent.h"
-#include "tests/Test.h"
+#include "core/SkColorType.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
+#include "core/SkTraceEvent.h"
+#include "Test.h"
 #include "tools/flags/CommandLineFlags.h"
 
 #include <cstdint>

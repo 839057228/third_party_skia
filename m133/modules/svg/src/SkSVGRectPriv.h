@@ -8,7 +8,7 @@
 #ifndef SkSVGRectPriv_DEFINED
 #define SkSVGRectPriv_DEFINED
 
-#include "src/base/SkTLazy.h"  // IWYU pragma: keep
+#include "base/SkTLazy.h"  // IWYU pragma: keep
 
 #include <tuple>
 

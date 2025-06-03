@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/TestCanvas.h"
+#include "TestCanvas.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorSpace.h"  // IWYU pragma: keep
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/chromium/SkChromeRemoteGlyphCache.h"
-#include "include/private/chromium/Slug.h"
-#include "src/core/SkCanvasPriv.h"
-#include "src/core/SkDevice.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorSpace.h"  // IWYU pragma: keep
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRect.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/chromium/SkChromeRemoteGlyphCache.h"
+#include "private/chromium/Slug.h"
+#include "core/SkCanvasPriv.h"
+#include "core/SkDevice.h"
 #include "src/text/GlyphRun.h"
 
 #include <cstdint>

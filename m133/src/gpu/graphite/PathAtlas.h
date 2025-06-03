@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_PathAtlas_DEFINED
 #define skgpu_graphite_PathAtlas_DEFINED
 
-#include "include/core/SkStrokeRec.h"
+#include "core/SkStrokeRec.h"
 #include "src/base/SkTInternalLList.h"
 #include "src/core/SkTHash.h"
 #include "src/gpu/AtlasTypes.h"

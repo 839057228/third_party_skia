@@ -6,7 +6,7 @@
  */
 #pragma once
 
-#include "tools/flags/CommandLineFlags.h"
+#include "CommandLineFlags.h"
 
 namespace skiatest::graphite {
     struct TestOptions;

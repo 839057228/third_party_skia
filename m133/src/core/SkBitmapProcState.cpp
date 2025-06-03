@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkBitmapProcState.h"
+#include "core/SkBitmapProcState.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkTileMode.h"
-#include "include/private/base/SkMacros.h"
-#include "include/private/base/SkTPin.h"
-#include "src/core/SkMemset.h"
-#include "src/core/SkMipmapAccessor.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorPriv.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkTileMode.h"
+#include "private/base/SkMacros.h"
+#include "private/base/SkTPin.h"
+#include "core/SkMemset.h"
+#include "core/SkMipmapAccessor.h"
 
 #include <algorithm>
 #include <cstring>

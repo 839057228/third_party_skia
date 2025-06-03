@@ -8,9 +8,9 @@
 #ifndef skgpu_graphite_geom_Geometry_DEFINED
 #define skgpu_graphite_geom_Geometry_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkVertices.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkRefCnt.h"
+#include "core/SkVertices.h"
+#include "private/base/SkAssert.h"
 #include "src/gpu/graphite/geom/AnalyticBlurMask.h"
 #include "src/gpu/graphite/geom/CoverageMaskShape.h"
 #include "src/gpu/graphite/geom/EdgeAAQuad.h"

@@ -7,12 +7,12 @@
 
 #include "src/gpu/DataUtils.h"
 
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkTPin.h"
-#include "include/private/base/SkTemplates.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/GpuTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkTPin.h"
+#include "private/base/SkTemplates.h"
 #include "src/base/SkMathPriv.h"
 #include "src/core/SkCompressedDataUtils.h"
 #include "src/core/SkMipmap.h"

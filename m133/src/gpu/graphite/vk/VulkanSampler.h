@@ -12,8 +12,8 @@
 #include "src/gpu/graphite/vk/VulkanSharedContext.h"
 #include "src/gpu/graphite/vk/VulkanYcbcrConversion.h"
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTileMode.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTileMode.h"
 
 struct SkSamplingOptions;
 

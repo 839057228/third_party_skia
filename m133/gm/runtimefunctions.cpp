@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/effects/SkRuntimeEffect.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
+#include "core/SkPaint.h"
+#include "core/SkShader.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "effects/SkRuntimeEffect.h"
 
 static const char* RUNTIME_FUNCTIONS_SRC = R"(
 // Source: @notargs https://twitter.com/notargs/status/1250468645030858753

@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTileMode.h"
-#include "src/core/SkPicturePriv.h"
-#include "src/core/SkResourceCache.h"
-#include "tests/Test.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPaint.h"
+#include "core/SkPicture.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkSurface.h"
+#include "core/SkTileMode.h"
+#include "core/SkPicturePriv.h"
+#include "core/SkResourceCache.h"
+#include "Test.h"
 
 #include <cstdint>
 #include <initializer_list>

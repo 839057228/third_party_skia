@@ -9,10 +9,10 @@
 #ifndef SkEdgeClipper_DEFINED
 #define SkEdgeClipper_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkDebug.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "private/base/SkDebug.h"
 
 struct SkRect;
 

@@ -8,16 +8,16 @@
 #ifndef GrD3DGpu_DEFINED
 #define GrD3DGpu_DEFINED
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDeque.h"
-#include "src/gpu/RefCntedCallback.h"
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/GrRenderTarget.h"
-#include "src/gpu/ganesh/GrSemaphore.h"
-#include "src/gpu/ganesh/GrStagingBufferManager.h"
-#include "src/gpu/ganesh/d3d/GrD3DCaps.h"
-#include "src/gpu/ganesh/d3d/GrD3DCommandList.h"
-#include "src/gpu/ganesh/d3d/GrD3DResourceProvider.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDeque.h"
+#include "gpu/RefCntedCallback.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/GrRenderTarget.h"
+#include "gpu/ganesh/GrSemaphore.h"
+#include "gpu/ganesh/GrStagingBufferManager.h"
+#include "gpu/ganesh/d3d/GrD3DCaps.h"
+#include "gpu/ganesh/d3d/GrD3DCommandList.h"
+#include "gpu/ganesh/d3d/GrD3DResourceProvider.h"
 
 #include <optional>
 #include <utility>

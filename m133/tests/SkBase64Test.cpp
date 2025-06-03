@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkBase64.h"
-#include "tests/Test.h"
+#include "core/SkString.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
+#include "base/SkBase64.h"
+#include "Test.h"
 
 #include <cstring>
 

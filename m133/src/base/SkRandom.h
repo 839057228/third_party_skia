@@ -8,9 +8,9 @@
 #ifndef SkRandom_DEFINED
 #define SkRandom_DEFINED
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkFixed.h"
-#include "src/base/SkFloatBits.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkFixed.h"
+#include "base/SkFloatBits.h"
 
 #include <cstdint>
 

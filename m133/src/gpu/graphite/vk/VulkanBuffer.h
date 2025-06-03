@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_VulkanBuffer_DEFINED
 #define skgpu_graphite_VulkanBuffer_DEFINED
 
-#include "include/gpu/vk/VulkanMemoryAllocator.h"
+#include "gpu/vk/VulkanMemoryAllocator.h"
 #include "src/gpu/graphite/Buffer.h"
 #include "src/gpu/graphite/vk/VulkanSharedContext.h"
 

@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkBlitter.h"
-#include "src/core/SkScan.h"
-#include "tests/Test.h"
+#include "core/SkColor.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "core/SkBlitter.h"
+#include "core/SkScan.h"
+#include "Test.h"
 
 #include <cstdint>
 

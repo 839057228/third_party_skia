@@ -1,17 +1,17 @@
 // Copyright 2018 Google LLC.
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "src/pdf/SkPDFSubsetFont.h"
+#include "pdf/SkPDFSubsetFont.h"
 
 #if defined(SK_PDF_USE_HARFBUZZ_SUBSET)
 
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
-#include "src/pdf/SkPDFGlyphUse.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
+#include "pdf/SkPDFGlyphUse.h"
 
 #include "hb.h"  // NO_G3_REWRITE
 #include "hb-subset.h"  // NO_G3_REWRITE

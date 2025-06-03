@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkImageInfo.h"
+#include "core/SkImageInfo.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/private/base/SkAssert.h"
-#include "src/base/SkSafeMath.h"
-#include "src/core/SkImageInfoPriv.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "private/base/SkAssert.h"
+#include "base/SkSafeMath.h"
+#include "core/SkImageInfoPriv.h"
 
 int SkColorTypeBytesPerPixel(SkColorType ct) {
     switch (ct) {

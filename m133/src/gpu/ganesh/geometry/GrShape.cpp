@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/geometry/GrShape.h"
+#include "gpu/ganesh/geometry/GrShape.h"
 
-#include "include/core/SkArc.h"
-#include "include/core/SkScalar.h"
+#include "core/SkArc.h"
+#include "core/SkScalar.h"
 #include "src/core/SkPathPriv.h"
 #include "src/core/SkRRectPriv.h"
 

@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/vk/VulkanMutableTextureState.h"
+#include "gpu/vk/VulkanMutableTextureState.h"
 
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/MutableTextureState.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/MutableTextureState.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
 #include "src/gpu/MutableTextureStatePriv.h"
 #include "src/gpu/vk/VulkanMutableTextureStatePriv.h"
 

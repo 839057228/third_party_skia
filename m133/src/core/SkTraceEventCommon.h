@@ -4,8 +4,8 @@
 #ifndef SkTraceEventCommon_DEFINED
 #define SkTraceEventCommon_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/utils/SkTraceEventPhase.h"
+#include "core/SkTypes.h"
+#include "utils/SkTraceEventPhase.h"
 #include "base/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter/hitrace_meter.h"
 
 // Trace events are for tracking application performance and resource usage.

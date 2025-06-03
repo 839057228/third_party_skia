@@ -8,11 +8,11 @@
 #ifndef GrCpuBuffer_DEFINED
 #define GrCpuBuffer_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
 #include "src/base/SkSafeMath.h"
-#include "src/gpu/ganesh/GrBuffer.h"
-#include "src/gpu/ganesh/GrNonAtomicRef.h"
+#include "gpu/ganesh/GrBuffer.h"
+#include "gpu/ganesh/GrNonAtomicRef.h"
 
 #include <cstddef>
 #include <new>

@@ -8,14 +8,14 @@
 #ifndef SkImageShader_DEFINED
 #define SkImageShader_DEFINED
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkTypes.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkFlattenable.h"
+#include "core/SkImage.h"
+#include "core/SkM44.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkTypes.h"
+#include "shaders/SkShaderBase.h"
 
 class SkArenaAlloc;
 class SkMatrix;

@@ -8,9 +8,9 @@
 #ifndef GrGrModulateAtlasCoverageEffect_DEFINED
 #define GrGrModulateAtlasCoverageEffect_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/private/base/SkMacros.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
+#include "core/SkRect.h"
+#include "private/base/SkMacros.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
 
 #include <memory>
 

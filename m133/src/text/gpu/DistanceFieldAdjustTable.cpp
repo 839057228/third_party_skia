@@ -7,11 +7,11 @@
 
 #include "src/text/gpu/DistanceFieldAdjustTable.h"
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkNoDestructor.h"
-#include "src/core/SkScalerContext.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkNoDestructor.h"
+#include "core/SkScalerContext.h"
 
 #include <cstddef>
 #include <cstdint>

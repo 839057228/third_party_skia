@@ -11,23 +11,23 @@
 #include <set>
 #include <stack>
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTDArray.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTDArray.h"
+#include "private/base/SkTo.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/base/SkTDPQueue.h"
 #include "src/core/SkMessageBus.h"
 #include "src/core/SkTDynamicHash.h"
 #include "src/core/SkTMultiMap.h"
-#include "src/gpu/GpuTypesPriv.h"
-#include "src/gpu/ResourceKey.h"
-#include "src/gpu/ganesh/GrGpuResource.h"
-#include "src/gpu/ganesh/GrGpuResourceCacheAccess.h"
-#include "src/gpu/ganesh/GrGpuResourcePriv.h"
+#include "gpu/GpuTypesPriv.h"
+#include "gpu/ResourceKey.h"
+#include "gpu/ganesh/GrGpuResource.h"
+#include "gpu/ganesh/GrGpuResourceCacheAccess.h"
+#include "gpu/ganesh/GrGpuResourcePriv.h"
 
 #include <cstddef>
 #include <cstdint>

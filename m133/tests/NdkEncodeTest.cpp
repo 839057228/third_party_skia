@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #ifdef SK_ENABLE_NDK_IMAGES
-#include "include/codec/SkEncodedImageFormat.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImageGenerator.h"
-#include "include/core/SkStream.h"
+#include "codec/SkEncodedImageFormat.h"
+#include "core/SkBitmap.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImageGenerator.h"
+#include "core/SkStream.h"
 #include "include/encode/SkJpegEncoder.h"
 #include "include/encode/SkPngEncoder.h"
 #include "include/encode/SkWebpEncoder.h"
-#include "include/private/base/SkMalloc.h"
+#include "private/base/SkMalloc.h"
 #include "src/image/SkImageGeneratorPriv.h"
-#include "tests/Test.h"
+#include "Test.h"
 #include "tools/Resources.h"
 #include "tools/ToolUtils.h"
 

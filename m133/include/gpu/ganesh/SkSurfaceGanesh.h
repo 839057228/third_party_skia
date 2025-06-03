@@ -8,11 +8,11 @@
 #ifndef SkSurfaceGanesh_DEFINED
 #define SkSurfaceGanesh_DEFINED
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkAPI.h"
 
 class GrBackendRenderTarget;
 class GrBackendTexture;

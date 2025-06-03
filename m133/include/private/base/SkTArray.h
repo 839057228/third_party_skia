@@ -8,17 +8,17 @@
 #ifndef SkTArray_DEFINED
 #define SkTArray_DEFINED
 
-#include "include/private/base/SkASAN.h"  // IWYU pragma: keep
-#include "include/private/base/SkAlignedStorage.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkAttributes.h"
-#include "include/private/base/SkContainers.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkSpan_impl.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/base/SkTypeTraits.h"  // IWYU pragma: keep
+#include "private/base/SkASAN.h"  // IWYU pragma: keep
+#include "private/base/SkAlignedStorage.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkAttributes.h"
+#include "private/base/SkContainers.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkSpan_impl.h"
+#include "private/base/SkTo.h"
+#include "private/base/SkTypeTraits.h"  // IWYU pragma: keep
 
 #include <algorithm>
 #include <climits>

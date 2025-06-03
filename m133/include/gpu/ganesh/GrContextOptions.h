@@ -8,13 +8,13 @@
 #ifndef GrContextOptions_DEFINED
 #define GrContextOptions_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/ShaderErrorHandler.h"
-#include "include/gpu/ganesh/GrDriverBugWorkarounds.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkData.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "gpu/ShaderErrorHandler.h"
+#include "gpu/ganesh/GrDriverBugWorkarounds.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 
 #include <optional>
 #include <vector>

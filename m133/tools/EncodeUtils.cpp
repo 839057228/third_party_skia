@@ -7,14 +7,14 @@
 
 #include "tools/EncodeUtils.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
-#include "include/core/SkDataTable.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/encode/SkPngEncoder.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
+#include "core/SkDataTable.h"
+#include "core/SkPixmap.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "encode/SkPngEncoder.h"
 #include "src/base/SkBase64.h"
 
 #include <cstddef>

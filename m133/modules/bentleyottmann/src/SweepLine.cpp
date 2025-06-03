@@ -1,11 +1,11 @@
 // Copyright 2023 Google LLC
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "modules/bentleyottmann/include/SweepLine.h"
+#include "bentleyottmann/include/SweepLine.h"
 
-#include "include/private/base/SkAssert.h"
-#include "modules/bentleyottmann/include/EventQueueInterface.h"
-#include "modules/bentleyottmann/include/Point.h"
+#include "private/base/SkAssert.h"
+#include "bentleyottmann/include/EventQueueInterface.h"
+#include "bentleyottmann/include/Point.h"
 #include <algorithm>
 #include <iterator>
 #include <limits>

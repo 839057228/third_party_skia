@@ -7,17 +7,17 @@
 
 #include <array>
 
-#include "src/sfnt/SkOTUtils.h"
+#include "sfnt/SkOTUtils.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
 #include "include/private/base/SkTo.h"
-#include "src/base/SkEndian.h"
+#include "base/SkEndian.h"
 #include "src/core/SkAdvancedTypefaceMetrics.h"
-#include "src/sfnt/SkOTTableTypes.h"
-#include "src/sfnt/SkOTTable_head.h"
-#include "src/sfnt/SkOTTable_name.h"
-#include "src/sfnt/SkSFNTHeader.h"
+#include "sfnt/SkOTTableTypes.h"
+#include "sfnt/SkOTTable_head.h"
+#include "sfnt/SkOTTable_name.h"
+#include "sfnt/SkSFNTHeader.h"
 
 uint32_t SkOTUtils::CalcTableChecksum(SK_OT_ULONG *data, size_t length) {
     uint32_t sum = 0;

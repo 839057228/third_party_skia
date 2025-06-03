@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGClipEffect.h"
+#include "sksg/include/SkSGClipEffect.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
-#include "include/private/base/SkAssert.h"
-#include "modules/sksg/include/SkSGGeometryNode.h"
-#include "modules/sksg/include/SkSGNode.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
+#include "private/base/SkAssert.h"
+#include "sksg/include/SkSGGeometryNode.h"
+#include "sksg/include/SkSGNode.h"
 
 class SkMatrix;
 struct SkPoint;

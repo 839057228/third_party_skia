@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/private/base/SkTArray.h"
-#include "src/core/SkMessageBus.h"
-#include "tests/Test.h"
+#include "private/base/SkTArray.h"
+#include "core/SkMessageBus.h"
+#include "Test.h"
 
 #include <cstdint>
 #include <utility>

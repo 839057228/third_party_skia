@@ -7,21 +7,21 @@
 #ifndef SurfaceFillContext_DEFINED
 #define SurfaceFillContext_DEFINED
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColor.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkDebug.h"
-#include "src/gpu/ganesh/GrColorInfo.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/SurfaceContext.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
-#include "src/gpu/ganesh/ops/OpsTask.h"
+#include "private/base/SkDebug.h"
+#include "gpu/ganesh/GrColorInfo.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/SurfaceContext.h"
+#include "gpu/ganesh/ops/GrOp.h"
+#include "gpu/ganesh/ops/OpsTask.h"
 
 #include <array>
 #include <memory>

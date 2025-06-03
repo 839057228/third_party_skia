@@ -9,8 +9,8 @@
 #define SkTemplates_DEFINED
 
 #include "include/core/SkTypes.h"
-#include "include/private/SkMalloc.h"
-#include "include/private/SkTLogic.h"
+#include "private/SkMalloc.h"
+#include "private/SkTLogic.h"
 
 #include <string.h>
 #include <array>

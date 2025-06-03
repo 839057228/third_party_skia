@@ -8,7 +8,7 @@
 #ifndef CtsEnforcement_DEFINED
 #define CtsEnforcement_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #include <climits>
 #include <cstdint>

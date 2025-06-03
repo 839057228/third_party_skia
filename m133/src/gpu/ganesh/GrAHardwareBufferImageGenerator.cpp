@@ -5,30 +5,30 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if defined(SK_BUILD_FOR_ANDROID) && __ANDROID_API__ >= 26
 
-#include "src/gpu/ganesh/GrAHardwareBufferImageGenerator.h"
+#include "gpu/ganesh/GrAHardwareBufferImageGenerator.h"
 
 #include "include/android/AHardwareBufferUtils.h"
 #include "include/android/GrAHardwareBufferUtils.h"
-#include "include/core/SkColorSpace.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/GrRecordingContext.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
+#include "core/SkColorSpace.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrRecordingContext.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
 #include "src/core/SkMessageBus.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrProxyProvider.h"
-#include "src/gpu/ganesh/GrRecordingContextPriv.h"
-#include "src/gpu/ganesh/GrResourceCache.h"
-#include "src/gpu/ganesh/GrResourceProvider.h"
-#include "src/gpu/ganesh/GrResourceProviderPriv.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/GrTextureProxy.h"
-#include "src/gpu/ganesh/SkGr.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrProxyProvider.h"
+#include "gpu/ganesh/GrRecordingContextPriv.h"
+#include "gpu/ganesh/GrResourceCache.h"
+#include "gpu/ganesh/GrResourceProvider.h"
+#include "gpu/ganesh/GrResourceProviderPriv.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/GrTextureProxy.h"
+#include "gpu/ganesh/SkGr.h"
 
 #include <android/hardware_buffer.h>
 

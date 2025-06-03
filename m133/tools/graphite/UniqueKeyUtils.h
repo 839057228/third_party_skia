@@ -8,7 +8,7 @@
 #ifndef UniqueKeyUtils_DEFINED
 #define UniqueKeyUtils_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #include <vector>
 

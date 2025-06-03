@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkShader.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorPriv.h"
+#include "core/SkFont.h"
+#include "core/SkPaint.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkRRect.h"
+#include "core/SkShader.h"
 #include "src/base/SkRandom.h"
-#include "src/core/SkPathPriv.h"
+#include "core/SkPathPriv.h"
 #include "tools/DecodeUtils.h"
 #include "tools/Resources.h"
 #include "tools/fonts/FontToolUtils.h"
@@ -211,7 +211,7 @@ struct SkHalfPlane {
     }
 };
 
-#include "src/core/SkEdgeClipper.h"
+#include "core/SkEdgeClipper.h"
 
 static SkPath clip(const SkPath& path, SkPoint p0, SkPoint p1) {
     SkMatrix mx, inv;

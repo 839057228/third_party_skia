@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkRefCnt.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkStrike.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkStrikeSpec.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkData.h"
+#include "core/SkFont.h"
+#include "core/SkRefCnt.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkStrike.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkStrikeSpec.h"
+#include "core/SkWriteBuffer.h"
 #include "src/text/StrikeForGPU.h"
-#include "tests/Test.h"
+#include "Test.h"
 #include "tools/fonts/FontToolUtils.h"
 
 #include <cstdint>

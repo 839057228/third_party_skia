@@ -7,8 +7,8 @@
 
 #include "tools/window/mac/RasterWindowContext_mac.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorFilter.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorFilter.h"
 #include "include/gpu/ganesh/SkSurfaceGanesh.h"
 #include "include/gpu/ganesh/gl/mac/GrGLMakeMacInterface.h"
 #include "include/gpu/ganesh/gl/GrGLInterface.h"

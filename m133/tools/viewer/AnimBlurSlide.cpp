@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkMaskFilter.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorPriv.h"
+#include "core/SkMaskFilter.h"
 #include "src/base/SkRandom.h"
 #include "tools/viewer/Slide.h"
 

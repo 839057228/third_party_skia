@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFeatures.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFeatures.h"
 
 #if defined(SK_BUILD_FOR_WIN)
 
-#include "src/base/SkLeanWindows.h"
+#include "base/SkLeanWindows.h"
 
 #include <stdarg.h>
 #include <stdio.h>

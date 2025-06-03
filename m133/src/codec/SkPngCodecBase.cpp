@@ -5,29 +5,29 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkPngCodecBase.h"
+#include "codec/SkPngCodecBase.h"
 
 #include <cstddef>
 #include <tuple>
 #include <utility>
 
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkEncodedImageFormat.h"
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkEncodedInfo.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkSpan_impl.h"
-#include "modules/skcms/skcms.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkColorPalette.h"
-#include "src/codec/SkSwizzler.h"
-#include "src/core/SkMemset.h"
-#include "src/core/SkSwizzlePriv.h"
+#include "codec/SkCodec.h"
+#include "codec/SkEncodedImageFormat.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColor.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRect.h"
+#include "core/SkStream.h"
+#include "private/SkEncodedInfo.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkSpan_impl.h"
+#include "skcms/skcms.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkColorPalette.h"
+#include "codec/SkSwizzler.h"
+#include "core/SkMemset.h"
+#include "core/SkSwizzlePriv.h"
 
 namespace {
 

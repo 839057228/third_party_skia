@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorType.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkCPUTypes.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkBlitRow.h"
-#include "src/core/SkSpriteBlitter.h"
+#include "core/SkColorType.h"
+#include "core/SkPaint.h"
+#include "core/SkPixmap.h"
+#include "core/SkTypes.h"
+#include "private/base/SkCPUTypes.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkBlitRow.h"
+#include "core/SkSpriteBlitter.h"
 
 #include <cstddef>
 #include <cstdint>

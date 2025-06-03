@@ -8,11 +8,11 @@
 #ifndef GrColorSpaceXform_DEFINED
 #define GrColorSpaceXform_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkColor.h"
+#include "core/SkRefCnt.h"
 #include "include/private/SkColorData.h"
 #include "src/core/SkColorSpaceXformSteps.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
 
 #include <cstdint>
 #include <memory>

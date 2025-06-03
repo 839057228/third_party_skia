@@ -8,7 +8,7 @@
 #ifndef skiatest_graphite_GraphiteTestContext_DEFINED
 #define skiatest_graphite_GraphiteTestContext_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "include/gpu/graphite/GraphiteTypes.h"
 
 namespace skgpu {

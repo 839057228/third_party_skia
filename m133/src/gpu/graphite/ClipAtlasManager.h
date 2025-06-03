@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_ClipAtlasManager_DEFINED
 #define skgpu_graphite_ClipAtlasManager_DEFINED
 
-#include "include/gpu/graphite/TextureInfo.h"
+#include "gpu/graphite/TextureInfo.h"
 #include "src/base/SkTInternalLList.h"
 #include "src/gpu/AtlasTypes.h"
 #include "src/gpu/ResourceKey.h"

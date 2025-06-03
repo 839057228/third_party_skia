@@ -8,10 +8,10 @@
 #ifndef GrContextThreadSafeProxyPriv_DEFINED
 #define GrContextThreadSafeProxyPriv_DEFINED
 
-#include "include/gpu/ganesh/GrContextThreadSafeProxy.h"
-#include "include/private/gpu/ganesh/GrContext_Base.h"
+#include "gpu/ganesh/GrContextThreadSafeProxy.h"
+#include "private/gpu/ganesh/GrContext_Base.h"
 
-#include "src/gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrCaps.h"
 #include "src/text/gpu/TextBlobRedrawCoordinator.h"
 
 /**

@@ -8,13 +8,13 @@
 #ifndef StrokeTessellator_DEFINED
 #define StrokeTessellator_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStrokeRec.h"
+#include "core/SkPath.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStrokeRec.h"
 #include "include/private/SkColorData.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
-#include "src/gpu/ganesh/GrVertexChunkArray.h"
-#include "src/gpu/tessellate/Tessellation.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/GrVertexChunkArray.h"
+#include "gpu/tessellate/Tessellation.h"
 
 class GrMeshDrawTarget;
 class GrOpFlushState;

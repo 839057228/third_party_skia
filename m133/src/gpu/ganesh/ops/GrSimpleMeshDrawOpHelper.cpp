@@ -4,19 +4,19 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.h"
+#include "gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.h"
 
-#include "include/private/base/SkTo.h"
+#include "private/base/SkTo.h"
 #include "src/base/SkArenaAlloc.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrAppliedClip.h"
-#include "src/gpu/ganesh/GrDstProxyView.h"
-#include "src/gpu/ganesh/GrOpFlushState.h"
-#include "src/gpu/ganesh/GrProcessorAnalysis.h"
-#include "src/gpu/ganesh/GrProcessorSet.h"
-#include "src/gpu/ganesh/GrProgramInfo.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/ops/GrMeshDrawOp.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrAppliedClip.h"
+#include "gpu/ganesh/GrDstProxyView.h"
+#include "gpu/ganesh/GrOpFlushState.h"
+#include "gpu/ganesh/GrProcessorAnalysis.h"
+#include "gpu/ganesh/GrProcessorSet.h"
+#include "gpu/ganesh/GrProgramInfo.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/ops/GrMeshDrawOp.h"
 
 enum class GrXferBarrierFlags;
 struct SkRect;

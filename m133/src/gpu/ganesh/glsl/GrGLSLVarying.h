@@ -8,13 +8,13 @@
 #ifndef GrGLSLVarying_DEFINED
 #define GrGLSLVarying_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkString.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/base/SkTBlockList.h"
 #include "src/core/SkSLTypeShared.h"
-#include "src/gpu/ganesh/GrShaderVar.h"
+#include "gpu/ganesh/GrShaderVar.h"
 
 class GrGLSLProgramBuilder;
 class GrGeometryProcessor;

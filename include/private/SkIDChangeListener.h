@@ -9,8 +9,8 @@
 #define SkIDChangeListener_DEFINED
 
 #include "include/core/SkRefCnt.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkTDArray.h"
+#include "private/SkMutex.h"
+#include "private/SkTDArray.h"
 
 #include <atomic>
 

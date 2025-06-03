@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkBmpStandardCodec.h"
+#include "codec/SkBmpStandardCodec.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkStream.h"
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkMathPriv.h"
-#include "src/codec/SkCodecPriv.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColor.h"
+#include "core/SkColorPriv.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkSize.h"
+#include "core/SkStream.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkMathPriv.h"
+#include "codec/SkCodecPriv.h"
 
 #include <algorithm>
 #include <utility>

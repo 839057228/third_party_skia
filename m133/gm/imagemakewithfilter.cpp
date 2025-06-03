@@ -5,28 +5,28 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
+#include "gm.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkPoint3.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTypes.h"
-#include "include/effects/SkImageFilters.h"
+#include "core/SkBlendMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkColorFilter.h"
+#include "core/SkFont.h"
+#include "core/SkImage.h"
+#include "core/SkImageFilter.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPaint.h"
+#include "core/SkPoint.h"
+#include "core/SkPoint3.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkRegion.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "core/SkSurface.h"
+#include "core/SkTypes.h"
+#include "effects/SkImageFilters.h"
 #include "tools/DecodeUtils.h"
 #include "tools/GpuToolUtils.h"
 #include "tools/Resources.h"
@@ -34,12 +34,12 @@
 #include "tools/fonts/FontToolUtils.h"
 
 #if defined(SK_GANESH)
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/SkImageGanesh.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/SkImageGanesh.h"
 #endif
 
 #if defined(SK_GRAPHITE)
-#include "include/gpu/graphite/Image.h"
+#include "gpu/graphite/Image.h"
 #endif
 
 #include <utility>

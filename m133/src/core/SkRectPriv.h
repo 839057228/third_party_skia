@@ -8,9 +8,9 @@
 #ifndef SkRectPriv_DEFINED
 #define SkRectPriv_DEFINED
 
-#include "include/core/SkRect.h"
-#include "src/base/SkMathPriv.h"
-#include "src/base/SkVx.h"
+#include "core/SkRect.h"
+#include "base/SkMathPriv.h"
+#include "base/SkVx.h"
 
 class SkM44;
 class SkMatrix;

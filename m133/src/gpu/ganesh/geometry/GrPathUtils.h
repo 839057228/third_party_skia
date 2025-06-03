@@ -8,9 +8,9 @@
 #ifndef GrPathUtils_DEFINED
 #define GrPathUtils_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "private/base/SkTArray.h"
 
 #include <cstddef>
 #include <cstdint>

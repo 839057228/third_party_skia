@@ -10,7 +10,7 @@
 
 #include "src/core/SkTraceEvent.h"  // IWYU pragma: keep
 #include "src/core/SkTraceEventCommon.h"
-#include "src/gpu/ganesh/GrAuditTrail.h"
+#include "gpu/ganesh/GrAuditTrail.h"
 
 /**
  * Context level GrTracing macros, classname and op are const char*, context is GrContext

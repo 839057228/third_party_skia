@@ -7,10 +7,10 @@
 #ifndef GrUtil_DEFINED
 #define GrUtil_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkSLTypeShared.h"
 
 #include <cstdint>

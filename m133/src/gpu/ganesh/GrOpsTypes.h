@@ -8,10 +8,10 @@
 #ifndef GrOpsTypes_DEFINED
 #define GrOpsTypes_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
 #include "include/private/SkColorData.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
 
 enum SkAlphaType : int;
 enum class GrQuadAAFlags;

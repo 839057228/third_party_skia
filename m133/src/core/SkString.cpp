@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTPin.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkSafeMath.h"
-#include "src/base/SkUTF.h"
-#include "src/base/SkUtils.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTPin.h"
+#include "private/base/SkTo.h"
+#include "base/SkSafeMath.h"
+#include "base/SkUTF.h"
+#include "base/SkUtils.h"
 
 #include <algorithm>
 #include <cstdio>

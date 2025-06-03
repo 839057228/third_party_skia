@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/vk/GrVkCommandPool.h"
+#include "gpu/ganesh/vk/GrVkCommandPool.h"
 
-#include "include/private/base/SkAssert.h"
+#include "private/base/SkAssert.h"
 #include "src/core/SkTraceEvent.h"
-#include "src/gpu/ganesh/vk/GrVkCaps.h"
-#include "src/gpu/ganesh/vk/GrVkCommandBuffer.h"
-#include "src/gpu/ganesh/vk/GrVkGpu.h"
-#include "src/gpu/ganesh/vk/GrVkUtil.h"
+#include "gpu/ganesh/vk/GrVkCaps.h"
+#include "gpu/ganesh/vk/GrVkCommandBuffer.h"
+#include "gpu/ganesh/vk/GrVkGpu.h"
+#include "gpu/ganesh/vk/GrVkUtil.h"
 
 #include <utility>
 

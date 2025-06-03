@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 #include "include/ports/SkFontScanner_Fontations.h"
-#include "src/core/SkWriteBuffer.h"
-#include "tests/FontScanner.h"
-#include "tests/Test.h"
+#include "core/SkWriteBuffer.h"
+#include "FontScanner.h"
+#include "Test.h"
 #include "tools/fonts/FontToolUtils.h"
 
 DEF_TEST(FontScanner_Fontations_VariableFont, reporter) {

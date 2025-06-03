@@ -8,8 +8,8 @@
 #ifndef SkRecordPattern_DEFINED
 #define SkRecordPattern_DEFINED
 
-#include "include/private/base/SkTLogic.h"
-#include "src/core/SkRecord.h"
+#include "private/base/SkTLogic.h"
+#include "core/SkRecord.h"
 
 namespace SkRecords {
 

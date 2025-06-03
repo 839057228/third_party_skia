@@ -8,14 +8,14 @@
 #ifndef SkSVGCircle_DEFINED
 #define SkSVGCircle_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAPI.h"
-#include "modules/svg/include/SkSVGNode.h"
-#include "modules/svg/include/SkSVGShape.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAPI.h"
+#include "svg/include/SkSVGNode.h"
+#include "svg/include/SkSVGShape.h"
+#include "svg/include/SkSVGTypes.h"
 
 #include <tuple>
 

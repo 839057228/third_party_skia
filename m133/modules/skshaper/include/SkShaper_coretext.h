@@ -8,7 +8,7 @@
 #ifndef SkShaper_coretext_DEFINED
 #define SkShaper_coretext_DEFINED
 
-#include "modules/skshaper/include/SkShaper.h"
+#include "skshaper/include/SkShaper.h"
 
 #include <memory>
 

@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_ResourceProvider_DEFINED
 #define skgpu_graphite_ResourceProvider_DEFINED
 
-#include "include/core/SkSize.h"
-#include "include/core/SkTileMode.h"
+#include "core/SkSize.h"
+#include "core/SkTileMode.h"
 #include "src/core/SkLRUCache.h"
 #include "src/gpu/ResourceKey.h"
 #include "src/gpu/graphite/CommandBuffer.h"

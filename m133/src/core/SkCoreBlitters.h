@@ -8,15 +8,15 @@
 #ifndef SkCoreBlitters_DEFINED
 #define SkCoreBlitters_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkCPUTypes.h"
-#include "src/core/SkBlitRow.h"
-#include "src/core/SkBlitter.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
+#include "core/SkPixmap.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkCPUTypes.h"
+#include "core/SkBlitRow.h"
+#include "core/SkBlitter.h"
+#include "shaders/SkShaderBase.h"
 
 #include <cstdint>
 

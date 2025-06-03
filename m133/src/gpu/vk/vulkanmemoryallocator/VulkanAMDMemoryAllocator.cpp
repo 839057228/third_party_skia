@@ -7,10 +7,10 @@
 
 #include "src/gpu/vk/vulkanmemoryallocator/VulkanAMDMemoryAllocator.h"
 
-#include "include/gpu/vk/VulkanBackendContext.h"
-#include "include/gpu/vk/VulkanExtensions.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
+#include "gpu/vk/VulkanBackendContext.h"
+#include "gpu/vk/VulkanExtensions.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
 #include "src/core/SkTraceEvent.h"
 #include "src/gpu/GpuTypesPriv.h"
 #include "src/gpu/vk/VulkanInterface.h"

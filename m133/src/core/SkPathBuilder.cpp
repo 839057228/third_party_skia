@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPathBuilder.h"
+#include "core/SkPathBuilder.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRRect.h"
-#include "include/private/SkPathRef.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkSafe32.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPathEnums.h"
-#include "src/core/SkPathPriv.h"
+#include "core/SkMatrix.h"
+#include "core/SkRRect.h"
+#include "private/SkPathRef.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkSafe32.h"
+#include "base/SkVx.h"
+#include "core/SkGeometry.h"
+#include "core/SkPathEnums.h"
+#include "core/SkPathPriv.h"
 
 #include <algorithm>
 #include <cmath>

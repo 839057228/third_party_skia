@@ -8,7 +8,7 @@
 #ifndef SkMaskCache_DEFINED
 #define SkMaskCache_DEFINED
 
-#include "include/core/SkScalar.h"
+#include "core/SkScalar.h"
 
 class SkCachedData;
 class SkRRect;

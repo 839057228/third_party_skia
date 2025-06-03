@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/vk/VkYcbcrSamplerHelper.h"
+#include "vk/VkYcbcrSamplerHelper.h"
 
 #if defined(SK_VULKAN)
 
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/vk/GrVkBackendSurface.h"
-#include "include/gpu/vk/VulkanTypes.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/vk/GrVkGpu.h"
-#include "src/gpu/ganesh/vk/GrVkUtil.h"
-#include "src/gpu/vk/VulkanInterface.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/vk/GrVkBackendSurface.h"
+#include "gpu/vk/VulkanTypes.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/vk/GrVkGpu.h"
+#include "gpu/ganesh/vk/GrVkUtil.h"
+#include "gpu/vk/VulkanInterface.h"
 
 #if defined(SK_GRAPHITE)
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/graphite/BackendTexture.h"
-#include "include/gpu/graphite/Recorder.h"
-#include "include/gpu/graphite/vk/VulkanGraphiteTypes.h"
-#include "src/gpu/graphite/vk/VulkanGraphiteUtilsPriv.h"
-#include "src/gpu/graphite/vk/VulkanSharedContext.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/graphite/BackendTexture.h"
+#include "gpu/graphite/Recorder.h"
+#include "gpu/graphite/vk/VulkanGraphiteTypes.h"
+#include "gpu/graphite/vk/VulkanGraphiteUtilsPriv.h"
+#include "gpu/graphite/vk/VulkanSharedContext.h"
 #endif
 
 int VkYcbcrSamplerHelper::GetExpectedY(int x, int y, int width, int height) {

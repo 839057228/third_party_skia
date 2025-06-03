@@ -7,10 +7,10 @@
 
 #include "src/gpu/graphite/Image_Base_Graphite.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/gpu/graphite/Image.h"
-#include "include/gpu/graphite/Recorder.h"
-#include "include/gpu/graphite/Surface.h"
+#include "core/SkColorSpace.h"
+#include "gpu/graphite/Image.h"
+#include "gpu/graphite/Recorder.h"
+#include "gpu/graphite/Surface.h"
 #include "src/gpu/graphite/Device.h"
 #include "src/gpu/graphite/DrawContext.h"
 #include "src/gpu/graphite/Image_Graphite.h"

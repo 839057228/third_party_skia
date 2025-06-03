@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
-#include "include/private/SkGainmapInfo.h"
+#include "core/SkData.h"
+#include "private/SkGainmapInfo.h"
 #include "src/codec/SkJpegXmp.h"
-#include "src/core/SkMD5.h"
-#include "tests/Test.h"
+#include "core/SkMD5.h"
+#include "Test.h"
 
 #include <iomanip>
 #include <iostream>

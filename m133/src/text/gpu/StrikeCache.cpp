@@ -6,14 +6,14 @@
  */
 #include "src/text/gpu/StrikeCache.h"
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
 #include "include/private/chromium/SkChromeRemoteGlyphCache.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkStrikeSpec.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkGlyph.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkStrikeSpec.h"
 #include "src/text/StrikeForGPU.h"
 #include "src/text/gpu/Glyph.h"
 

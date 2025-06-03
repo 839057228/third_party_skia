@@ -4,16 +4,16 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkDrawable.h"
+#include "core/SkDrawable.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPicture.h"  // IWYU pragma: keep
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
+#include "core/SkCanvas.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPicture.h"  // IWYU pragma: keep
+#include "core/SkPictureRecorder.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
 
 #include <atomic>
 #include <cstddef>

@@ -8,21 +8,21 @@
 #ifndef SkGlyph_DEFINED
 #define SkGlyph_DEFINED
 
-#include "include/core/SkDrawable.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFixed.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkChecksum.h"
-#include "src/core/SkMask.h"
+#include "core/SkDrawable.h"
+#include "core/SkPath.h"
+#include "core/SkPicture.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFixed.h"
+#include "private/base/SkTo.h"
+#include "base/SkVx.h"
+#include "core/SkChecksum.h"
+#include "core/SkMask.h"
 
 #include <algorithm>
 #include <cmath>

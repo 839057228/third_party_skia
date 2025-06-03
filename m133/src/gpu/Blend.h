@@ -8,10 +8,10 @@
 #ifndef skgpu_Blend_DEFINED
 #define skgpu_Blend_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkDebug.h"
+#include "private/base/SkDebug.h"
 
 #include <cstdint>
 

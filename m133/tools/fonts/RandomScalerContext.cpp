@@ -7,15 +7,15 @@
 
 #include "tools/fonts/RandomScalerContext.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkDrawable.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkStream.h"
-#include "src/core/SkAdvancedTypefaceMetrics.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkRectPriv.h"
-#include "src/core/SkTHash.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkDrawable.h"
+#include "core/SkPath.h"
+#include "core/SkStream.h"
+#include "core/SkAdvancedTypefaceMetrics.h"
+#include "core/SkGlyph.h"
+#include "core/SkRectPriv.h"
+#include "core/SkTHash.h"
 
 using namespace skia_private;
 

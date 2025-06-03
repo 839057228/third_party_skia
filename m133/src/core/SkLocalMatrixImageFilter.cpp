@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkLocalMatrixImageFilter.h"
+#include "core/SkLocalMatrixImageFilter.h"
 
-#include "include/core/SkImageFilter.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkImageFilter.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 
 sk_sp<SkImageFilter> SkLocalMatrixImageFilter::Make(const SkMatrix& localMatrix,
                                                     sk_sp<SkImageFilter> input) {

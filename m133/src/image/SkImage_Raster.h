@@ -8,14 +8,14 @@
 #ifndef SkImage_Raster_DEFINED
 #define SkImage_Raster_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPixelRef.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
+#include "core/SkBitmap.h"
+#include "core/SkImage.h"
+#include "core/SkPixelRef.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
 #include "include/private/base/SkTo.h"
-#include "src/core/SkImagePriv.h"
-#include "src/core/SkMipmap.h"
+#include "core/SkImagePriv.h"
+#include "core/SkMipmap.h"
 #include "src/image/SkImage_Base.h"
 
 #include <cstddef>

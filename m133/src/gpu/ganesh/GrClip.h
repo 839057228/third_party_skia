@@ -8,11 +8,11 @@
 #ifndef GrClip_DEFINED
 #define GrClip_DEFINED
 
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrAppliedClip.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrAppliedClip.h"
 
 class GrDrawOp;
 class GrRecordingContext;

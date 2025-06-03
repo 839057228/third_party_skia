@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
+#include "core/SkPath.h"
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRegion.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMath.h"
-#include "src/core/SkAAClip.h"
-#include "src/core/SkBlitter.h"
-#include "src/core/SkRasterClip.h"
-#include "src/core/SkScan.h"
-#include "src/core/SkScanPriv.h"
+#include "core/SkRect.h"
+#include "core/SkRegion.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMath.h"
+#include "core/SkAAClip.h"
+#include "core/SkBlitter.h"
+#include "core/SkRasterClip.h"
+#include "core/SkScan.h"
+#include "core/SkScanPriv.h"
 
 #include <cstdint>
 

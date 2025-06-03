@@ -8,15 +8,15 @@
 #ifndef SkBitmapDevice_DEFINED
 #define SkBitmapDevice_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "src/core/SkDevice.h"
-#include "src/core/SkGlyphRunPainter.h"
-#include "src/core/SkRasterClipStack.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkDevice.h"
+#include "core/SkGlyphRunPainter.h"
+#include "core/SkRasterClipStack.h"
 
 #include <cstddef>
 

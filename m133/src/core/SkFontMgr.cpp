@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFontMgr.h"
+#include "core/SkFontMgr.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
+#include "core/SkData.h"
+#include "core/SkFontStyle.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
 
 #include <utility>
 

@@ -5,11 +5,11 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint3.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkImage.h"
+#include "core/SkPath.h"
+#include "core/SkPoint3.h"
 #include "include/utils/SkShadowUtils.h"
 #include "tools/Resources.h"
 #include "tools/fonts/FontToolUtils.h"

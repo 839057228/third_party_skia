@@ -1,18 +1,18 @@
 // Copyright 2019 Google LLC.
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "src/pdf/SkPDFGraphicStackState.h"
+#include "pdf/SkPDFGraphicStackState.h"
 
-#include "include/core/SkClipOp.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkStream.h"
-#include "include/pathops/SkPathOps.h"
-#include "include/private/base/SkAssert.h"
-#include "src/pdf/SkPDFUtils.h"
-#include "src/utils/SkClipStackUtils.h"
+#include "core/SkClipOp.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkRect.h"
+#include "core/SkStream.h"
+#include "pathops/SkPathOps.h"
+#include "private/base/SkAssert.h"
+#include "pdf/SkPDFUtils.h"
+#include "utils/SkClipStackUtils.h"
 
 static void emit_pdf_color(SkColor4f color, SkWStream* result) {
     SkASSERT(color.fA == 1);  // We handle alpha elsewhere.

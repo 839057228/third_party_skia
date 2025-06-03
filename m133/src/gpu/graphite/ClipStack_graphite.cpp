@@ -7,9 +7,9 @@
 
 #include "src/gpu/graphite/ClipStack_graphite.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkStrokeRec.h"
+#include "core/SkMatrix.h"
+#include "core/SkShader.h"
+#include "core/SkStrokeRec.h"
 #include "src/base/SkTLazy.h"
 #include "src/core/SkPathPriv.h"
 #include "src/core/SkRRectPriv.h"

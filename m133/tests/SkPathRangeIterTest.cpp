@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkPoint.h"
-#include "src/base/SkRandom.h"
-#include "src/core/SkPathPriv.h"
-#include "tests/Test.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkPoint.h"
+#include "base/SkRandom.h"
+#include "core/SkPathPriv.h"
+#include "Test.h"
 
 SkPoint next_point(SkRandom& rand) { return {rand.nextF(), rand.nextF()}; }
 

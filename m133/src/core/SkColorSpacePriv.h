@@ -7,9 +7,9 @@
 #ifndef SkColorSpacePriv_DEFINED
 #define SkColorSpacePriv_DEFINED
 
-#include "include/core/SkColorSpace.h"
-#include "include/private/base/SkTemplates.h"
-#include "modules/skcms/skcms.h"
+#include "core/SkColorSpace.h"
+#include "private/base/SkTemplates.h"
+#include "skcms/skcms.h"
 
 // A gamut narrower than sRGB, useful for testing.
 static constexpr skcms_Matrix3x3 gNarrow_toXYZD50 = {{

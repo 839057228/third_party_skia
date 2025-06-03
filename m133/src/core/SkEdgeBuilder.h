@@ -7,9 +7,9 @@
 #ifndef SkEdgeBuilder_DEFINED
 #define SkEdgeBuilder_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/private/base/SkTDArray.h"
-#include "src/base/SkArenaAlloc.h"
+#include "core/SkRect.h"
+#include "private/base/SkTDArray.h"
+#include "base/SkArenaAlloc.h"
 
 #include <cstddef>
 

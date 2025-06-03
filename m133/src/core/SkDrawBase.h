@@ -8,16 +8,16 @@
 #ifndef SkDrawBase_DEFINED
 #define SkDrawBase_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkStrokeRec.h"
-#include "include/private/base/SkDebug.h"
-#include "src/base/SkZip.h"
-#include "src/core/SkGlyphRunPainter.h"
-#include "src/core/SkMask.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkPixmap.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkStrokeRec.h"
+#include "private/base/SkDebug.h"
+#include "base/SkZip.h"
+#include "core/SkGlyphRunPainter.h"
+#include "core/SkMask.h"
 
 #include <cstddef>
 

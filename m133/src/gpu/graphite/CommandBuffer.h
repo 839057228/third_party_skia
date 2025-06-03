@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_CommandBuffer_DEFINED
 #define skgpu_graphite_CommandBuffer_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkColor.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkTArray.h"
 #include "src/gpu/GpuRefCnt.h"
 #include "src/gpu/graphite/CommandTypes.h"
 #include "src/gpu/graphite/DrawTypes.h"

@@ -8,14 +8,14 @@
 #ifndef GrSWMaskHelper_DEFINED
 #define GrSWMaskHelper_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkNoncopyable.h"
+#include "core/SkColor.h"
+#include "core/SkPoint.h"
+#include "core/SkTypes.h"
+#include "private/base/SkNoncopyable.h"
 #include "src/core/SkAutoPixmapStorage.h"
 #include "src/core/SkDrawBase.h"
 #include "src/core/SkRasterClip.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
 
 #include <cstdint>
 

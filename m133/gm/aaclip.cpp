@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "src/core/SkCanvasPriv.h"
+#include "gm.h"
+#include "core/SkBitmap.h"
+#include "core/SkBlendMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "core/SkCanvasPriv.h"
 #include "tools/ToolUtils.h"
 
 /** Draw a 2px border around the target, then red behind the target;
@@ -100,7 +100,7 @@ DEF_SIMPLE_GM(aaclip, canvas, 240, 120) {
 
 #ifdef SK_BUILD_FOR_MAC
 
-#include "include/utils/mac/SkCGUtils.h"
+#include "utils/mac/SkCGUtils.h"
 
 static std::unique_ptr<SkCanvas> make_canvas(const SkBitmap& bm) {
     return SkCanvas::MakeRasterDirect(bm.info(), bm.getPixels(), bm.rowBytes());

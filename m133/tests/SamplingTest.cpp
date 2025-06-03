@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTypes.h"
-#include "src/base/SkRandom.h"
-#include "src/core/SkSamplingPriv.h"
-#include "tests/Test.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkSurface.h"
+#include "core/SkTypes.h"
+#include "base/SkRandom.h"
+#include "core/SkSamplingPriv.h"
+#include "Test.h"
 #include "tools/DecodeUtils.h"
 #include "tools/ToolUtils.h"
 

@@ -8,7 +8,7 @@
 #ifndef SurfaceManager_DEFINED
 #define SurfaceManager_DEFINED
 
-#include "include/core/SkSurface.h"
+#include "core/SkSurface.h"
 
 #include <functional>
 #include <map>

@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_precompile_PrecompileImageFilter_DEFINED
 #define skgpu_graphite_precompile_PrecompileImageFilter_DEFINED
 
-#include "include/gpu/graphite/precompile/PrecompileBase.h"
+#include "gpu/graphite/precompile/PrecompileBase.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/gpu/graphite/precompile/PaintOptions.h"
+#include "core/SkBlendMode.h"
+#include "gpu/graphite/precompile/PaintOptions.h"
 #include "include/private/base/SkTemplates.h"
 
 namespace skgpu::graphite {

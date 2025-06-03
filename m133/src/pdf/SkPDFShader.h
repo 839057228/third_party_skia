@@ -7,14 +7,14 @@
 #ifndef SkPDFShader_DEFINED
 #define SkPDFShader_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMacros.h"
-#include "src/core/SkChecksum.h"
-#include "src/pdf/SkBitmapKey.h"
-#include "src/pdf/SkPDFTypes.h"
+#include "core/SkColor.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMacros.h"
+#include "core/SkChecksum.h"
+#include "pdf/SkBitmapKey.h"
+#include "pdf/SkPDFTypes.h"
 
 class SkPDFDocument;
 class SkShader;

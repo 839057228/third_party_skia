@@ -6,12 +6,12 @@
  */
 
 #include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkStream.h"
-#include "include/ports/SkImageGeneratorWIC.h"
-#include "include/private/base/SkTemplates.h"
+#include "core/SkStream.h"
+#include "ports/SkImageGeneratorWIC.h"
+#include "private/base/SkTemplates.h"
 #include "src/codec/SkPixmapUtilsPriv.h"
-#include "src/utils/win/SkIStream.h"
-#include "src/utils/win/SkTScopedComPtr.h"
+#include "utils/win/SkIStream.h"
+#include "utils/win/SkTScopedComPtr.h"
 
 #include <wincodec.h>
 

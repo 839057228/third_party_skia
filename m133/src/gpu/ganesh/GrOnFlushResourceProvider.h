@@ -8,7 +8,7 @@
 #ifndef GrOnFlushResourceProvider_DEFINED
 #define GrOnFlushResourceProvider_DEFINED
 
-#include "src/gpu/AtlasTypes.h"
+#include "gpu/AtlasTypes.h"
 
 class GrCaps;
 class GrDrawingManager;

@@ -8,13 +8,13 @@
 #ifndef SkCodecPriv_DEFINED
 #define SkCodecPriv_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkEncodedInfo.h"
-#include "src/codec/SkColorPalette.h"
+#include "codec/SkCodec.h"
+#include "codec/SkEncodedOrigin.h"
+#include "core/SkImageInfo.h"
+#include "core/SkTypes.h"
+#include "private/SkColorData.h"
+#include "private/SkEncodedInfo.h"
+#include "codec/SkColorPalette.h"
 
 #include <string_view>
 

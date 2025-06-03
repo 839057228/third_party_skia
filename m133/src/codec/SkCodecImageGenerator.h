@@ -7,12 +7,12 @@
 #ifndef SkCodecImageGenerator_DEFINED
 #define SkCodecImageGenerator_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageGenerator.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkYUVAPixmaps.h"
+#include "codec/SkCodec.h"
+#include "core/SkData.h"
+#include "core/SkImageGenerator.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkYUVAPixmaps.h"
 
 #include <cstddef>
 #include <memory>

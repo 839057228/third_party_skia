@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFixed.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkTPin.h"
-#include "src/base/SkEndian.h"
-#include "src/base/SkHalf.h"
-#include "src/base/SkMathPriv.h"
-#include "src/base/SkRandom.h"
-#include "tests/Test.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFixed.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkTPin.h"
+#include "base/SkEndian.h"
+#include "base/SkHalf.h"
+#include "base/SkMathPriv.h"
+#include "base/SkRandom.h"
+#include "Test.h"
 
 #include <array>
 #include <cinttypes>

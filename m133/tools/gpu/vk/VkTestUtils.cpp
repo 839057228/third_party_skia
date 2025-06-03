@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/vk/VulkanInterface.h"
-#include "tools/gpu/vk/VkTestMemoryAllocator.h"
-#include "tools/gpu/vk/VkTestUtils.h"
+#include "gpu/vk/VulkanInterface.h"
+#include "vk/VkTestMemoryAllocator.h"
+#include "vk/VkTestUtils.h"
 
 #ifdef SK_VULKAN
 
@@ -30,9 +30,9 @@
 #if defined(__GLIBC__)
 #include <execinfo.h>
 #endif
-#include "include/gpu/vk/VulkanBackendContext.h"
-#include "include/gpu/vk/VulkanExtensions.h"
-#include "src/base/SkAutoMalloc.h"
+#include "gpu/vk/VulkanBackendContext.h"
+#include "gpu/vk/VulkanExtensions.h"
+#include "base/SkAutoMalloc.h"
 #include "tools/library/LoadDynamicLibrary.h"
 
 #if defined(SK_ENABLE_SCOPED_LSAN_SUPPRESSIONS)

@@ -8,8 +8,8 @@
 #ifndef GrMtlAttachment_DEFINED
 #define GrMtlAttachment_DEFINED
 
-#include "include/gpu/ganesh/mtl/GrMtlTypes.h"
-#include "src/gpu/ganesh/GrAttachment.h"
+#include "gpu/ganesh/mtl/GrMtlTypes.h"
+#include "gpu/ganesh/GrAttachment.h"
 
 #import <Metal/Metal.h>
 

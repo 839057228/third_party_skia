@@ -7,7 +7,7 @@
 
 #include "src/gpu/graphite/QueueManager.h"
 
-#include "include/gpu/graphite/Recording.h"
+#include "gpu/graphite/Recording.h"
 #include "src/core/SkTraceEvent.h"
 #include "src/gpu/GpuTypesPriv.h"
 #include "src/gpu/RefCntedCallback.h"

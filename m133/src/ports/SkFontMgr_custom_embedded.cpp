@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFontScanner.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/ports/SkFontMgr_data.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/ports/SkFontMgr_custom.h"
+#include "core/SkFontScanner.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "ports/SkFontMgr_data.h"
+#include "core/SkFontDescriptor.h"
+#include "ports/SkFontMgr_custom.h"
 
 struct SkEmbeddedResource { const uint8_t* data; size_t size; };
 struct SkEmbeddedResourceHeader { const SkEmbeddedResource* entries; int count; };

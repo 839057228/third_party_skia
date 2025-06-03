@@ -4,7 +4,7 @@
 #ifndef Segment_DEFINED
 #define Segment_DEFINED
 
-#include "modules/bentleyottmann/include/Point.h"
+#include "bentleyottmann/include/Point.h"
 
 #include <cstdint>
 #include <optional>

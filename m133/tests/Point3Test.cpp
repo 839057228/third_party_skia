@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-// Unit tests for src/core/SkPoint3.cpp and its header
+// Unit tests for core/SkPoint3.cpp and its header
 
-#include "include/core/SkPoint3.h"
-#include "include/core/SkScalar.h"
-#include "src/base/SkRandom.h"
-#include "tests/Test.h"
+#include "core/SkPoint3.h"
+#include "core/SkScalar.h"
+#include "base/SkRandom.h"
+#include "Test.h"
 
 #include <array>
 #include <cstddef>

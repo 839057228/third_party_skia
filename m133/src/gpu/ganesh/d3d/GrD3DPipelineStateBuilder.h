@@ -8,12 +8,12 @@
 #ifndef GrD3DPipelineStateBuilder_DEFINED
 #define GrD3DPipelineStateBuilder_DEFINED
 
-#include "src/gpu/SkSLToBackend.h"
-#include "src/gpu/ganesh/GrPipeline.h"
-#include "src/gpu/ganesh/GrSPIRVUniformHandler.h"
-#include "src/gpu/ganesh/GrSPIRVVaryingHandler.h"
-#include "src/gpu/ganesh/d3d/GrD3DPipelineState.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/SkSLToBackend.h"
+#include "gpu/ganesh/GrPipeline.h"
+#include "gpu/ganesh/GrSPIRVUniformHandler.h"
+#include "gpu/ganesh/GrSPIRVVaryingHandler.h"
+#include "gpu/ganesh/d3d/GrD3DPipelineState.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
 #include "src/sksl/codegen/SkSLHLSLCodeGenerator.h"
 #include "src/sksl/ir/SkSLProgram.h"
 

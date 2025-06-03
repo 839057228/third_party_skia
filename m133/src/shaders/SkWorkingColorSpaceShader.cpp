@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/shaders/SkWorkingColorSpaceShader.h"
+#include "shaders/SkWorkingColorSpaceShader.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
+#include "shaders/SkShaderBase.h"
 
 #include <utility>
 

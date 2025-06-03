@@ -10,9 +10,9 @@
 #ifndef SkParse_DEFINED
 #define SkParse_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
+#include "core/SkColor.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
 
 #include <cstddef>
 #include <cstdint>

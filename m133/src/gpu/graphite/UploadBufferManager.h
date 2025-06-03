@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_UploadBufferManager_DEFINED
 #define skgpu_graphite_UploadBufferManager_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "src/gpu/BufferWriter.h"
 #include "src/gpu/graphite/DrawTypes.h"
 

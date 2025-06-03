@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_VulkanImageView_DEFINED
 #define skgpu_graphite_VulkanImageView_DEFINED
 
-#include "include/gpu/vk/VulkanTypes.h"
+#include "gpu/vk/VulkanTypes.h"
 #include "src/gpu/graphite/Resource.h"
 #include "src/gpu/graphite/vk/VulkanYcbcrConversion.h"
 

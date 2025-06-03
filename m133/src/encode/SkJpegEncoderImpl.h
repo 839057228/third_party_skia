@@ -8,11 +8,11 @@
 #ifndef SkJpegEncoderImpl_DEFINED
 #define SkJpegEncoderImpl_DEFINED
 
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkYUVAPixmaps.h"
-#include "include/encode/SkEncoder.h"
+#include "codec/SkEncodedOrigin.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkYUVAPixmaps.h"
+#include "encode/SkEncoder.h"
 
 #include <cstdint>
 #include <memory>

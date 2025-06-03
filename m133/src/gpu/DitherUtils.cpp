@@ -9,9 +9,9 @@
 
 #ifndef SK_IGNORE_GPU_DITHER
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
+#include "core/SkBitmap.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
 
 #include <cstdint>
 

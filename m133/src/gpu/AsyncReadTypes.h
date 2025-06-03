@@ -7,13 +7,13 @@
 #ifndef skgpu_AsyncReadTypes_DEFINED
 #define skgpu_AsyncReadTypes_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTArray.h"
 #include "src/core/SkMessageBus.h"
 
 #include <cstddef>

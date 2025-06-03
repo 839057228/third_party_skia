@@ -9,7 +9,7 @@
 #define GrQuadUtils_DEFINED
 
 #include "src/base/SkVx.h"
-#include "src/gpu/ganesh/geometry/GrQuad.h"
+#include "gpu/ganesh/geometry/GrQuad.h"
 
 #include <cstdint>
 

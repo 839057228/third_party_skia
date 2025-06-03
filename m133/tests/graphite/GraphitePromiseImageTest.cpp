@@ -7,10 +7,10 @@
 
 #include "include/gpu/graphite/BackendTexture.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkSurface.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorFilter.h"
+#include "core/SkColorSpace.h"
+#include "core/SkSurface.h"
 #include "include/gpu/graphite/Context.h"
 #include "include/gpu/graphite/Image.h"
 #include "include/gpu/graphite/Recording.h"
@@ -18,7 +18,7 @@
 #include "src/gpu/graphite/Caps.h"
 #include "src/gpu/graphite/ContextPriv.h"
 #include "src/gpu/graphite/RecordingPriv.h"
-#include "tests/Test.h"
+#include "Test.h"
 #include "tools/graphite/GraphiteTestContext.h"
 
 using namespace skgpu::graphite;

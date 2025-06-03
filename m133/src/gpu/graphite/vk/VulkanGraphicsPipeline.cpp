@@ -7,8 +7,8 @@
 
 #include "src/gpu/graphite/vk/VulkanGraphicsPipeline.h"
 
-#include "include/gpu/ShaderErrorHandler.h"
-#include "include/gpu/graphite/TextureInfo.h"
+#include "gpu/ShaderErrorHandler.h"
+#include "gpu/graphite/TextureInfo.h"
 #include "src/core/SkSLTypeShared.h"
 #include "src/core/SkTraceEvent.h"
 #include "src/gpu/SkSLToBackend.h"

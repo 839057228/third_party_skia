@@ -8,12 +8,12 @@
 #ifndef GrMeshDrawTarget_DEFINED
 #define GrMeshDrawTarget_DEFINED
 
-#include "include/core/SkRefCnt.h"  // IWYU pragma: keep
-#include "include/private/base/SkTArray.h"
+#include "core/SkRefCnt.h"  // IWYU pragma: keep
+#include "private/base/SkTArray.h"
 #include "src/base/SkArenaAlloc.h"
-#include "src/gpu/ganesh/GrAppliedClip.h"
-#include "src/gpu/ganesh/GrDrawIndirectCommand.h"
-#include "src/gpu/ganesh/GrSimpleMesh.h"
+#include "gpu/ganesh/GrAppliedClip.h"
+#include "gpu/ganesh/GrDrawIndirectCommand.h"
+#include "gpu/ganesh/GrSimpleMesh.h"
 
 #include <cstddef>
 #include <cstdint>

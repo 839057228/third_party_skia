@@ -7,10 +7,10 @@
 #ifndef SkComposeColorFilter_DEFINED
 #define SkComposeColorFilter_DEFINED
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "core/SkColorFilter.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 
 class SkReadBuffer;
 class SkWriteBuffer;

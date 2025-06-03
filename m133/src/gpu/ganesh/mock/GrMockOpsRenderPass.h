@@ -8,13 +8,13 @@
 #ifndef GrMockOpsRenderPass_DEFINED
 #define GrMockOpsRenderPass_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrDeferredUpload.h"
-#include "src/gpu/ganesh/GrOpsRenderPass.h"
-#include "src/gpu/ganesh/GrRenderTarget.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/mock/GrMockGpu.h"
+#include "core/SkRefCnt.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrDeferredUpload.h"
+#include "gpu/ganesh/GrOpsRenderPass.h"
+#include "gpu/ganesh/GrRenderTarget.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/mock/GrMockGpu.h"
 
 #include <array>
 #include <cstddef>

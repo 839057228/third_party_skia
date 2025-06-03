@@ -8,7 +8,7 @@
 #ifndef TestFontMgr_DEFINED
 #define TestFontMgr_DEFINED
 
-#include "include/core/SkFontMgr.h"
+#include "core/SkFontMgr.h"
 
 // An SkFontMgr that always uses ToolUtils::CreatePortableTypeface().
 

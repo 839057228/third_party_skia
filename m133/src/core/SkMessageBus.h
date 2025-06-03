@@ -10,13 +10,13 @@
 
 #include <type_traits>
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkMutex.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkOnce.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTDArray.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "private/base/SkMutex.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkOnce.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTDArray.h"
 
 /**
  * The following method must have a specialization for type 'Message':

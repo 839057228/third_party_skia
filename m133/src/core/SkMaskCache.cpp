@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkMaskCache.h"
+#include "core/SkMaskCache.h"
 
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSize.h"
-#include "include/private/base/SkAssert.h"
-#include "src/base/SkTLazy.h"
-#include "src/core/SkCachedData.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkResourceCache.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "core/SkSize.h"
+#include "private/base/SkAssert.h"
+#include "base/SkTLazy.h"
+#include "core/SkCachedData.h"
+#include "core/SkMask.h"
+#include "core/SkResourceCache.h"
 
 #include <cstddef>
 #include <cstdint>

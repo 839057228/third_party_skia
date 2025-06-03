@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkFeatures.h"
-#include "src/core/SkCpu.h"
-#include "src/core/SkOptsTargets.h"
-#include "src/core/SkSwizzlePriv.h"
+#include "private/base/SkFeatures.h"
+#include "core/SkCpu.h"
+#include "core/SkOptsTargets.h"
+#include "core/SkSwizzlePriv.h"
 
 #define SK_OPTS_TARGET SK_OPTS_TARGET_DEFAULT
 #include "src/opts/SkOpts_SetTarget.h"

@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkPath.h"
-#include "include/private/base/SkTDArray.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkPath.h"
+#include "private/base/SkTDArray.h"
 #include "modules/sksg/include/SkSGDraw.h"
 #include "modules/sksg/include/SkSGGroup.h"
 #include "modules/sksg/include/SkSGPaint.h"

@@ -4,21 +4,21 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkData.h"
-#include "include/core/SkDocument.h"
-#include "include/core/SkExecutor.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkImage.h" // IWYU pragma: keep
-#include "include/core/SkPaint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkData.h"
+#include "core/SkDocument.h"
+#include "core/SkExecutor.h"
+#include "core/SkFont.h"
+#include "core/SkImage.h" // IWYU pragma: keep
+#include "core/SkPaint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
 #include "include/docs/SkPDFDocument.h"
-#include "src/utils/SkOSPath.h"
-#include "tests/Test.h"
+#include "utils/SkOSPath.h"
+#include "Test.h"
 #include "tools/fonts/FontToolUtils.h"
 
 #include <cstdint>

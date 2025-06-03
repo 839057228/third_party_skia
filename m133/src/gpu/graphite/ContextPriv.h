@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_ContextPriv_DEFINED
 #define skgpu_graphite_ContextPriv_DEFINED
 
-#include "include/gpu/graphite/Context.h"
+#include "gpu/graphite/Context.h"
 #include "src/gpu/graphite/QueueManager.h"
 #include "src/gpu/graphite/SharedContext.h"
 

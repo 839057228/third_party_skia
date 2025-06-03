@@ -7,9 +7,9 @@
 #ifndef SkBmpBaseCodec_DEFINED
 #define SkBmpBaseCodec_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/codec/SkBmpCodec.h"
+#include "codec/SkCodec.h"
+#include "private/base/SkTemplates.h"
+#include "codec/SkBmpCodec.h"
 
 #include <cstdint>
 #include <memory>

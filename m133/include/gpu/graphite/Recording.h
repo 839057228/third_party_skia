@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_Recording_DEFINED
 #define skgpu_graphite_Recording_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
 #include "include/private/base/SkTArray.h"
 
 #include <memory>

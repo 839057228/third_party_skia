@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
+#include "gm.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/effects/SkGradientShader.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "effects/SkGradientShader.h"
 #include "src/shaders/SkEmptyShader.h"
 
 namespace skiagm {

@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrAuditTrail.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "gpu/ganesh/GrAuditTrail.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 using namespace skia_private;
 

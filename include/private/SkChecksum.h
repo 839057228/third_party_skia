@@ -10,9 +10,9 @@
 
 #include "include/core/SkString.h"
 #include "include/core/SkTypes.h"
-#include "include/private/SkNoncopyable.h"
-#include "include/private/SkOpts_spi.h"
-#include "include/private/SkTLogic.h"
+#include "private/SkNoncopyable.h"
+#include "private/SkOpts_spi.h"
+#include "private/SkTLogic.h"
 
 class SkChecksum : SkNoncopyable {
 public:

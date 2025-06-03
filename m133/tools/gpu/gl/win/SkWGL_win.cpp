@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_WIN) && !defined(_M_ARM64) && !defined(WINUWP)
 
-#include "tools/gpu/gl/win/SkWGL.h"
+#include "gl/win/SkWGL.h"
 
-#include "include/private/base/SkOnce.h"
-#include "include/private/base/SkTDArray.h"
-#include "src/base/SkTSearch.h"
-#include "src/base/SkTSort.h"
+#include "private/base/SkOnce.h"
+#include "private/base/SkTDArray.h"
+#include "base/SkTSearch.h"
+#include "base/SkTSort.h"
 
 bool SkWGLExtensions::hasExtension(HDC dc, const char* ext) const {
     if (nullptr == this->fGetExtensionsString) {

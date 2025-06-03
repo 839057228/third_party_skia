@@ -6,7 +6,7 @@
  */
 
 #include "src/pathops/SkPathOpsTypes.h"
-#include "tests/PathOpsCubicIntersectionTestData.h"
+#include "PathOpsCubicIntersectionTestData.h"
 
 #include <array>
 #include <cfloat>

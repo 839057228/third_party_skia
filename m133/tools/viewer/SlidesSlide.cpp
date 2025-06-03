@@ -4,14 +4,14 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkVertices.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkVertices.h"
 #include "include/effects/SkGradientShader.h"
-#include "src/core/SkBlurMask.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkBlurMask.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 #include "tools/EncodeUtils.h"
 #include "tools/viewer/ClickHandlerSlide.h"
 
@@ -235,9 +235,9 @@ static void gradient_slide(SkCanvas* canvas) {
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "include/core/SkStream.h"
+#include "core/SkStream.h"
 #include "src/base/SkRandom.h"
-#include "src/core/SkOSFile.h"
+#include "core/SkOSFile.h"
 #include "tools/DecodeUtils.h"
 
 static sk_sp<SkShader> make_shader0(SkIPoint* size) {
@@ -387,7 +387,7 @@ static void mesh_slide(SkCanvas* canvas) {
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "include/core/SkTypeface.h"
+#include "core/SkTypeface.h"
 
 ///////////////////////////////////////////////////////////////////////////////
 

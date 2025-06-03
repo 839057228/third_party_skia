@@ -8,9 +8,9 @@
 #ifndef SkPixmapUtils_DEFINED
 #define SkPixmapUtils_DEFINED
 
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkImageInfo.h"
-#include "include/private/base/SkAPI.h"
+#include "codec/SkEncodedOrigin.h"
+#include "core/SkImageInfo.h"
+#include "private/base/SkAPI.h"
 
 class SkPixmap;
 

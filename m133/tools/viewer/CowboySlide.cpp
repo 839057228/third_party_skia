@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if defined(SK_ENABLE_SVG)
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkStream.h"
+#include "core/SkCanvas.h"
+#include "core/SkRect.h"
+#include "core/SkStream.h"
 #include "modules/skshaper/utils/FactoryHelpers.h"
 #include "modules/svg/include/SkSVGDOM.h"
 #include "modules/svg/include/SkSVGNode.h"
-#include "src/core/SkOSFile.h"
+#include "core/SkOSFile.h"
 #include "src/utils/SkOSPath.h"
 #include "src/xml/SkDOM.h"
 #include "tools/Resources.h"

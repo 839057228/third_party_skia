@@ -8,7 +8,7 @@
 #ifndef GrD3DCpuDescriptorManager_DEFINED
 #define GrD3DCpuDescriptorManager_DEFINED
 
-#include "src/gpu/ganesh/d3d/GrD3DDescriptorHeap.h"
+#include "gpu/ganesh/d3d/GrD3DDescriptorHeap.h"
 #include <vector>
 
 class GrD3DGpu;

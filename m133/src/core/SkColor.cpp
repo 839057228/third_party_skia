@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorPriv.h"
-#include "include/private/SkColorData.h"
-#include "include/private/base/SkTPin.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkSwizzlePriv.h"
+#include "core/SkColor.h"
+#include "core/SkColorPriv.h"
+#include "private/SkColorData.h"
+#include "private/base/SkTPin.h"
+#include "base/SkVx.h"
+#include "core/SkSwizzlePriv.h"
 
 #include <algorithm>
 

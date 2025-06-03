@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_Image_DEFINED
 #define skgpu_graphite_Image_DEFINED
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
 #include "include/gpu/GpuTypes.h"
 
 #include <string_view>

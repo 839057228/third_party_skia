@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPoint3.h"
-#include "include/private/base/SkFloatingPoint.h"
+#include "core/SkPoint3.h"
+#include "private/base/SkFloatingPoint.h"
 
 #include <cmath>
 

@@ -6,8 +6,8 @@
  */
 #include <vector>
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
 #include "include/effects/SkGradientShader.h"
 #include "src/base/SkRandom.h"
 #include "tools/Resources.h"

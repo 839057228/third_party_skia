@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGGeometryEffect.h"
+#include "sksg/include/SkSGGeometryEffect.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkClipOp.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkPathUtils.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkStrokeRec.h"
-#include "include/effects/SkCornerPathEffect.h"
-#include "include/effects/SkDashPathEffect.h"
-#include "include/effects/SkTrimPathEffect.h"
-#include "include/pathops/SkPathOps.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTo.h"
-#include "modules/sksg/src/SkSGTransformPriv.h"
-#include "src/core/SkPathPriv.h"
+#include "core/SkCanvas.h"
+#include "core/SkClipOp.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkPathEffect.h"
+#include "core/SkPathUtils.h"
+#include "core/SkPoint.h"
+#include "core/SkStrokeRec.h"
+#include "effects/SkCornerPathEffect.h"
+#include "effects/SkDashPathEffect.h"
+#include "effects/SkTrimPathEffect.h"
+#include "pathops/SkPathOps.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTo.h"
+#include "sksg/src/SkSGTransformPriv.h"
+#include "core/SkPathPriv.h"
 
 #include <algorithm>
 #include <cmath>

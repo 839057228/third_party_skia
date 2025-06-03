@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkSemaphore.h"
+#include "private/base/SkSemaphore.h"
 
-#include "include/private/base/SkFeatures.h" // IWYU pragma: keep
+#include "private/base/SkFeatures.h" // IWYU pragma: keep
 
 #if defined(SK_BUILD_FOR_MAC) || defined(SK_BUILD_FOR_IOS)
     #include <dispatch/dispatch.h>
@@ -22,7 +22,7 @@
         void wait() { dispatch_semaphore_wait(fSemaphore, DISPATCH_TIME_FOREVER); }
     };
 #elif defined(SK_BUILD_FOR_WIN)
-#include "src/base/SkLeanWindows.h"
+#include "base/SkLeanWindows.h"
 
     struct SkSemaphore::OSSemaphore {
         HANDLE fSemaphore;

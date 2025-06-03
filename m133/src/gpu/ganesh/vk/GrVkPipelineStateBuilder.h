@@ -8,12 +8,12 @@
 #ifndef GrVkPipelineStateBuilder_DEFINED
 #define GrVkPipelineStateBuilder_DEFINED
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLShaderBuilder.h"
-#include "src/gpu/ganesh/vk/GrVkUniformHandler.h"
-#include "src/gpu/ganesh/vk/GrVkVaryingHandler.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLShaderBuilder.h"
+#include "gpu/ganesh/vk/GrVkUniformHandler.h"
+#include "gpu/ganesh/vk/GrVkVaryingHandler.h"
 #include "src/sksl/ir/SkSLProgram.h"
 
 #include <string>

@@ -3,7 +3,7 @@
 
 #include "tools/skottie_ios_app/GrContextHolder.h"
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if defined(SK_GANESH)
 

@@ -7,15 +7,15 @@
 
 #include "src/text/GlyphRun.h"
 
-#include "include/core/SkFont.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRSXform.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkTLogic.h"
-#include "src/core/SkFontPriv.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkStrikeSpec.h"
-#include "src/core/SkTextBlobPriv.h"
+#include "core/SkFont.h"
+#include "core/SkMatrix.h"
+#include "core/SkRSXform.h"
+#include "core/SkScalar.h"
+#include "private/base/SkTLogic.h"
+#include "core/SkFontPriv.h"
+#include "core/SkGlyph.h"
+#include "core/SkStrikeSpec.h"
+#include "core/SkTextBlobPriv.h"
 
 #include <cstring>
 

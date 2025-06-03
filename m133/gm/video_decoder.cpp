@@ -6,9 +6,9 @@
  */
 
 #include "experimental/ffmpeg/SkVideoDecoder.h"
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkStream.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkStream.h"
 
 class VideoDecoderGM : public skiagm::GM {
     SkVideoDecoder fDecoder;

@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkTypes.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "core/SkTypes.h"
 #include "include/pathops/SkPathOps.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMath.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/base/SkFloatBits.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMath.h"
+#include "base/SkArenaAlloc.h"
+#include "base/SkFloatBits.h"
 #include "src/pathops/SkIntersections.h"
 #include "src/pathops/SkOpAngle.h"
 #include "src/pathops/SkOpCoincidence.h"
@@ -28,7 +28,7 @@
 #include "src/pathops/SkPathOpsRect.h"
 #include "src/pathops/SkPathOpsTSect.h"
 #include "src/pathops/SkPathOpsTypes.h"
-#include "tests/PathOpsDebug.h"
+#include "PathOpsDebug.h"
 
 #include <algorithm>
 #include <cfloat>

@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/core/SkSurface.h"
-#include "include/effects/SkRuntimeEffect.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
+#include "core/SkPaint.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "core/SkSurface.h"
+#include "effects/SkRuntimeEffect.h"
 #include "tools/DecodeUtils.h"
 #include "tools/Resources.h"
 

@@ -9,7 +9,7 @@
 #define VkTestMemoryAllocator_DEFINED
 
 #include <vk_mem_alloc.h>
-#include "include/gpu/vk/VulkanMemoryAllocator.h"
+#include "gpu/vk/VulkanMemoryAllocator.h"
 
 namespace skgpu {
 class VulkanExtensions;
@@ -19,7 +19,7 @@ struct VulkanInterface;
 namespace sk_gpu_test {
 
 // A test-only Vulkan memory allocator. Based on
-// https://skia.googlesource.com/skia/+/c3fbd20fbc7d3662dd31a0e4139226d2951d1ae4/src/gpu/vk/VulkanAMDMemoryAllocator.h.
+// https://skia.googlesource.com/skia/+/c3fbd20fbc7d3662dd31a0e4139226d2951d1ae4/gpu/vk/VulkanAMDMemoryAllocator.h.
 class SK_API VkTestMemoryAllocator : public skgpu::VulkanMemoryAllocator {
 public:
     static sk_sp<VulkanMemoryAllocator> Make(VkInstance instance,

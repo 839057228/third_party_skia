@@ -7,12 +7,12 @@
 
 #include "src/gpu/TiledTextureUtils.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkSize.h"
+#include "core/SkBitmap.h"
+#include "core/SkColor.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkSize.h"
 #include "src/base/SkSafeMath.h"
 #include "src/core/SkCanvasPriv.h"
 #include "src/core/SkDevice.h"

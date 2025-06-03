@@ -7,13 +7,13 @@
 #ifndef SkRecordedDrawable_DEFINED
 #define SkRecordedDrawable_DEFINED
 
-#include "include/core/SkBBHFactory.h"
-#include "include/core/SkDrawable.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "src/core/SkRecord.h"
-#include "src/core/SkRecorder.h"
+#include "core/SkBBHFactory.h"
+#include "core/SkDrawable.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkRecord.h"
+#include "core/SkRecorder.h"
 
 #include <cstddef>
 #include <memory>

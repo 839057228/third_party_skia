@@ -8,11 +8,11 @@
 #ifndef SkString_DEFINED
 #define SkString_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/base/SkTypeTraits.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTo.h"
+#include "private/base/SkTypeTraits.h"
 
 #include <atomic>
 #include <cstdarg>

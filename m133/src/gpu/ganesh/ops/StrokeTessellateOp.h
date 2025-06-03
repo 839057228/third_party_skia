@@ -8,19 +8,19 @@
 #ifndef StrokeTessellateOp_DEFINED
 #define StrokeTessellateOp_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkStrokeRec.h"
+#include "core/SkMatrix.h"
+#include "core/SkStrokeRec.h"
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMacros.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrProcessorSet.h"
-#include "src/gpu/ganesh/ops/GrDrawOp.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
-#include "src/gpu/ganesh/tessellate/GrTessellationShader.h"
-#include "src/gpu/ganesh/tessellate/StrokeTessellator.h"
-#include "src/gpu/tessellate/Tessellation.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMacros.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrProcessorSet.h"
+#include "gpu/ganesh/ops/GrDrawOp.h"
+#include "gpu/ganesh/ops/GrOp.h"
+#include "gpu/ganesh/tessellate/GrTessellationShader.h"
+#include "gpu/ganesh/tessellate/StrokeTessellator.h"
+#include "gpu/tessellate/Tessellation.h"
 
 class GrAppliedClip;
 class GrDstProxyView;

@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_VulkanGraphicsPipeline_DEFINED
 #define skgpu_graphite_VulkanGraphicsPipeline_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
-#include "include/gpu/vk/VulkanTypes.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
+#include "gpu/vk/VulkanTypes.h"
+#include "private/base/SkTArray.h"
 #include "src/gpu/Blend.h"
 #include "src/gpu/graphite/DrawTypes.h"
 #include "src/gpu/graphite/GraphicsPipeline.h"

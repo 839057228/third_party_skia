@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkTiffUtility.h"
+#include "codec/SkTiffUtility.h"
 
-#include "include/core/SkData.h"
-#include "src/codec/SkCodecPriv.h"
+#include "core/SkData.h"
+#include "codec/SkCodecPriv.h"
 
 #include <cstddef>
 #include <utility>

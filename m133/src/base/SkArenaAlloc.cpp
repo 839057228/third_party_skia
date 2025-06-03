@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkArenaAlloc.h"
+#include "base/SkArenaAlloc.h"
 
-#include "include/private/base/SkMalloc.h"
+#include "private/base/SkMalloc.h"
 
 #include <algorithm>
 #include <cassert>

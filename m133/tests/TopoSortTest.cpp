@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTArray.h"
-#include "src/base/SkRandom.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTArray.h"
+#include "base/SkRandom.h"
 #include "src/gpu/ganesh/GrTTopoSort.h"
-#include "tests/Test.h"
+#include "Test.h"
 #include "tools/ToolUtils.h"
 
 #include <cstddef>

@@ -15,9 +15,9 @@
 #ifndef TestCanvas_DEFINED
 #define TestCanvas_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/chromium/SkChromeRemoteGlyphCache.h"
+#include "core/SkCanvas.h"
+#include "core/SkRefCnt.h"
+#include "private/chromium/SkChromeRemoteGlyphCache.h"
 
 #include <memory>
 

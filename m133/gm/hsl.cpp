@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
+#include "gm.h"
+#include "core/SkBlendMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkFont.h"
+#include "core/SkPaint.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
 #include "tools/DecodeUtils.h"
 #include "tools/Resources.h"
 #include "tools/ToolUtils.h"
@@ -195,7 +195,7 @@ DEF_SIMPLE_GM(hsl, canvas, 600, 100) {
     }
 }
 
-#include "include/effects/SkGradientShader.h"
+#include "effects/SkGradientShader.h"
 
 // Trying to match sample images on https://www.w3.org/TR/compositing-1/#blendingnonseparable
 //

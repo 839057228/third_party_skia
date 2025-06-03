@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkBlitter_A8.h"
+#include "core/SkBlitter_A8.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkShader.h" // IWYU pragma: keep
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkMask.h"
+#include "core/SkBlendMode.h"
+#include "core/SkColorType.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
+#include "core/SkShader.h" // IWYU pragma: keep
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkMask.h"
 
 #include <cstring>
 #include <optional>

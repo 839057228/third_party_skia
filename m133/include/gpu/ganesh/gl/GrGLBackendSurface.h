@@ -8,8 +8,8 @@
 #ifndef GrGLBackendSurface_DEFINED
 #define GrGLBackendSurface_DEFINED
 
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkAPI.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "private/base/SkAPI.h"
 
 #include <string_view>
 

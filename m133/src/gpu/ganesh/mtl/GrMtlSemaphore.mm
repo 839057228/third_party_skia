@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/mtl/GrMtlSemaphore.h"
+#include "gpu/ganesh/mtl/GrMtlSemaphore.h"
 
-#include "include/gpu/ganesh/mtl/GrMtlBackendSemaphore.h"
-#include "src/gpu/ganesh/mtl/GrMtlGpu.h"
+#include "gpu/ganesh/mtl/GrMtlBackendSemaphore.h"
+#include "gpu/ganesh/mtl/GrMtlGpu.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

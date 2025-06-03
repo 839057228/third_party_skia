@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
-#include "include/effects/SkImageFilters.h"
+#include "gm.h"
+#include "core/SkBlendMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkImageFilter.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
+#include "effects/SkImageFilters.h"
 
 DEF_SIMPLE_GM(crbug_905548, canvas, 100, 200) {
     auto surface = canvas->makeSurface(SkImageInfo::MakeN32Premul(100, 100));

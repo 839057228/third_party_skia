@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkXmp.h"
+#include "private/SkXmp.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkData.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkGainmapInfo.h"
-#include "include/utils/SkParse.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/xml/SkDOM.h"
+#include "core/SkColor.h"
+#include "core/SkData.h"
+#include "core/SkScalar.h"
+#include "core/SkStream.h"
+#include "private/SkGainmapInfo.h"
+#include "utils/SkParse.h"
+#include "codec/SkCodecPriv.h"
+#include "xml/SkDOM.h"
 
 #include <cmath>
 #include <cstdint>

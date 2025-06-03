@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkFont.h"
+#include "core/SkFontStyle.h"
+#include "core/SkFontTypes.h"
+#include "core/SkPaint.h"
+#include "core/SkScalar.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
 #include "tools/fonts/FontToolUtils.h"
 
 #include <string.h>
@@ -22,7 +22,7 @@
 
 #ifdef SK_BUILD_FOR_MAC
 
-#include "include/core/SkSurface.h"
+#include "core/SkSurface.h"
 
 #import <ApplicationServices/ApplicationServices.h>
 

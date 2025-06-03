@@ -4,19 +4,19 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/GrRenderTask.h"
+#include "gpu/ganesh/GrRenderTask.h"
 
-#include "include/core/SkRect.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "src/gpu/ganesh/GrDrawingManager.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"
-#include "src/gpu/ganesh/GrSurface.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrTextureProxy.h"
-#include "src/gpu/ganesh/GrTextureProxyPriv.h"
-#include "src/gpu/ganesh/GrTextureResolveManager.h"
-#include "src/gpu/ganesh/GrTextureResolveRenderTask.h"
+#include "core/SkRect.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "gpu/ganesh/GrDrawingManager.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"
+#include "gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrTextureProxy.h"
+#include "gpu/ganesh/GrTextureProxyPriv.h"
+#include "gpu/ganesh/GrTextureResolveManager.h"
+#include "gpu/ganesh/GrTextureResolveRenderTask.h"
 
 #include <algorithm>
 #include <atomic>

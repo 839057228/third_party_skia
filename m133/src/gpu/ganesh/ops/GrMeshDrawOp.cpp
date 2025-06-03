@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/ops/GrMeshDrawOp.h"
+#include "gpu/ganesh/ops/GrMeshDrawOp.h"
 
-#include "include/gpu/ganesh/GrRecordingContext.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMath.h"
-#include "src/gpu/ganesh/GrBuffer.h"
-#include "src/gpu/ganesh/GrMeshDrawTarget.h"
-#include "src/gpu/ganesh/GrOpFlushState.h"
-#include "src/gpu/ganesh/GrRecordingContextPriv.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"
-#include "src/gpu/ganesh/GrResourceProvider.h"
-#include "src/gpu/ganesh/GrSimpleMesh.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrRecordingContext.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMath.h"
+#include "gpu/ganesh/GrBuffer.h"
+#include "gpu/ganesh/GrMeshDrawTarget.h"
+#include "gpu/ganesh/GrOpFlushState.h"
+#include "gpu/ganesh/GrRecordingContextPriv.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"
+#include "gpu/ganesh/GrResourceProvider.h"
+#include "gpu/ganesh/GrSimpleMesh.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
 
 class GrGpuBuffer;
 

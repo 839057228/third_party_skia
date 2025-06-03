@@ -8,8 +8,8 @@
 #ifndef GrInnerFanTriangulator_DEFINED
 #define GrInnerFanTriangulator_DEFINED
 
-#include "include/core/SkRect.h"
-#include "src/gpu/ganesh/geometry/GrTriangulator.h"
+#include "core/SkRect.h"
+#include "gpu/ganesh/geometry/GrTriangulator.h"
 
 #include <utility>
 

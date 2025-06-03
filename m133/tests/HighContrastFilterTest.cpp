@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkColor.h"
+#include "core/SkColorFilter.h"
+#include "core/SkPaint.h"
+#include "core/SkRefCnt.h"
 #include "include/effects/SkHighContrastFilter.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <initializer_list>
 

@@ -7,8 +7,8 @@
 #ifndef MetalWindowContext_DEFINED
 #define MetalWindowContext_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
 #include "include/ports/SkCFObject.h"
 #include "src/gpu/ganesh/mtl/GrMtlTypesPriv.h"
 

@@ -8,10 +8,10 @@
 #ifndef skgpu_Swizzle_DEFINED
 #define skgpu_Swizzle_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTypeTraits.h"
+#include "core/SkColor.h"
+#include "core/SkString.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTypeTraits.h"
 
 #include <array>
 #include <cstddef>

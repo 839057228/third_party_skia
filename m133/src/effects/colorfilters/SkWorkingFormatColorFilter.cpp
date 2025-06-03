@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "src/effects/colorfilters/SkWorkingFormatColorFilter.h"
+#include "effects/colorfilters/SkWorkingFormatColorFilter.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
 #include "modules/skcms/skcms.h"
 #include "src/base/SkArenaAlloc.h"
-#include "src/core/SkColorFilterPriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "core/SkColorFilterPriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 
 #include <utility>
 

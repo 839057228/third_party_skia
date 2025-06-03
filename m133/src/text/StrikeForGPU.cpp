@@ -7,10 +7,10 @@
 
 #include "src/text/StrikeForGPU.h"
 
-#include "src/core/SkDescriptor.h"
-#include "src/core/SkStrike.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkStrikeSpec.h"
+#include "core/SkDescriptor.h"
+#include "core/SkStrike.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkStrikeSpec.h"
 
 #include <memory>
 #include <utility>

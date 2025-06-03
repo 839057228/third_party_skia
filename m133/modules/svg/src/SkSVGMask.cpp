@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGMask.h"
+#include "svg/include/SkSVGMask.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkPaint.h"
-#include "include/effects/SkLumaColorFilter.h"
-#include "include/private/base/SkTArray.h"
-#include "modules/svg/include/SkSVGAttribute.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorFilter.h"
+#include "core/SkM44.h"
+#include "core/SkPaint.h"
+#include "effects/SkLumaColorFilter.h"
+#include "private/base/SkTArray.h"
+#include "svg/include/SkSVGAttribute.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGRenderContext.h"
 
 #include <utility>
 

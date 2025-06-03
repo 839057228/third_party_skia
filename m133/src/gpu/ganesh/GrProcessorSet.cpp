@@ -4,13 +4,13 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/GrProcessorSet.h"
+#include "gpu/ganesh/GrProcessorSet.h"
 
-#include "include/private/base/SkDebug.h"
-#include "src/gpu/ganesh/GrAppliedClip.h"
-#include "src/gpu/ganesh/GrPaint.h"
-#include "src/gpu/ganesh/GrXferProcessor.h"
-#include "src/gpu/ganesh/effects/GrPorterDuffXferProcessor.h"
+#include "private/base/SkDebug.h"
+#include "gpu/ganesh/GrAppliedClip.h"
+#include "gpu/ganesh/GrPaint.h"
+#include "gpu/ganesh/GrXferProcessor.h"
+#include "gpu/ganesh/effects/GrPorterDuffXferProcessor.h"
 
 const GrProcessorSet& GrProcessorSet::EmptySet() {
     static GrProcessorSet gEmpty(GrProcessorSet::Empty::kEmpty);

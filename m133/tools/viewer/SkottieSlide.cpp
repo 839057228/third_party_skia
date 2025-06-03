@@ -9,11 +9,11 @@
 
 #if defined(SK_ENABLE_SKOTTIE)
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkFontMgr.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTPin.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkFontMgr.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTPin.h"
 #include "modules/audioplayer/SkAudioPlayer.h"
 #include "modules/skottie/include/Skottie.h"
 #include "modules/skottie/include/SkottieProperty.h"
@@ -22,7 +22,7 @@
 #include "modules/skottie/utils/TextEditor.h"
 #include "modules/skresources/include/SkResources.h"
 #include "src/base/SkTime.h"
-#include "src/core/SkOSFile.h"
+#include "core/SkOSFile.h"
 #include "src/utils/SkOSPath.h"
 #include "tools/Resources.h"
 #include "tools/fonts/FontToolUtils.h"

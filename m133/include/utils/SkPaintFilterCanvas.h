@@ -8,17 +8,17 @@
 #ifndef SkPaintFilterCanvas_DEFINED
 #define SkPaintFilterCanvas_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkCanvasVirtualEnforcer.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTDArray.h"
-#include "include/utils/SkNWayCanvas.h"
+#include "core/SkCanvas.h"
+#include "core/SkCanvasVirtualEnforcer.h"
+#include "core/SkColor.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTDArray.h"
+#include "utils/SkNWayCanvas.h"
 
 #include <cstddef>
 

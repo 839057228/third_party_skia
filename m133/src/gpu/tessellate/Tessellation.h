@@ -8,11 +8,11 @@
 #ifndef skgpu_tessellate_Tessellation_DEFINED
 #define skgpu_tessellate_Tessellation_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkStrokeRec.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMacros.h"
+#include "core/SkPaint.h"
+#include "core/SkPoint.h"
+#include "core/SkStrokeRec.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMacros.h"
 
 #include <math.h>
 #include <algorithm>

@@ -7,15 +7,15 @@
 #ifndef SkPDFGradientShader_DEFINED
 #define SkPDFGradientShader_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkPoint_impl.h"
-#include "src/pdf/SkPDFTypes.h"
-#include "src/pdf/SkPDFUtils.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkColor.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkPoint_impl.h"
+#include "pdf/SkPDFTypes.h"
+#include "pdf/SkPDFUtils.h"
+#include "shaders/SkShaderBase.h"
 
 #include <cstdint>
 #include <memory>

@@ -8,11 +8,11 @@
 #ifndef SkRecordDraw_DEFINED
 #define SkRecordDraw_DEFINED
 
-#include "include/core/SkBBHFactory.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkPicture.h"
-#include "include/private/base/SkNoncopyable.h"
+#include "core/SkBBHFactory.h"
+#include "core/SkCanvas.h"
+#include "core/SkM44.h"
+#include "core/SkPicture.h"
+#include "private/base/SkNoncopyable.h"
 
 class SkDrawable;
 class SkRecord;

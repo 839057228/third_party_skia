@@ -8,14 +8,14 @@
 #ifndef SkSVGSVG_DEFINED
 #define SkSVGSVG_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/private/base/SkAPI.h"
-#include "modules/svg/include/SkSVGContainer.h"
-#include "modules/svg/include/SkSVGNode.h"
-#include "modules/svg/include/SkSVGTypes.h"
-#include "modules/svg/include/SkSVGValue.h"
-#include "src/base/SkTLazy.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "private/base/SkAPI.h"
+#include "svg/include/SkSVGContainer.h"
+#include "svg/include/SkSVGNode.h"
+#include "svg/include/SkSVGTypes.h"
+#include "svg/include/SkSVGValue.h"
+#include "base/SkTLazy.h"
 
 class SkSVGLengthContext;
 class SkSVGRenderContext;

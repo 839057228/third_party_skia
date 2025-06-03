@@ -10,7 +10,7 @@
 
 #include <functional>
 #include <memory>
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 class SK_API SkExecutor {
 public:

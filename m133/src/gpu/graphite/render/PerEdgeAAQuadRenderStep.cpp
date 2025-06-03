@@ -7,10 +7,10 @@
 
 #include "src/gpu/graphite/render/PerEdgeAAQuadRenderStep.h"
 
-#include "include/core/SkM44.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFloatingPoint.h"
+#include "core/SkM44.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFloatingPoint.h"
 #include "src/base/SkEnumBitMask.h"
 #include "src/base/SkVx.h"
 #include "src/core/SkSLTypeShared.h"

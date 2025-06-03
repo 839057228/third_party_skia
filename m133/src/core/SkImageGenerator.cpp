@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkImageGenerator.h"
+#include "core/SkImageGenerator.h"
 
-#include "include/core/SkColorType.h"
-#include "include/private/base/SkAssert.h"
-#include "src/core/SkNextID.h"
+#include "core/SkColorType.h"
+#include "private/base/SkAssert.h"
+#include "core/SkNextID.h"
 
 SkImageGenerator::SkImageGenerator(const SkImageInfo& info, uint32_t uniqueID)
     : fInfo(info)

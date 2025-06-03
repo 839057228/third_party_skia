@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkString.h"
-#include "include/effects/SkGradientShader.h"
-#include "include/effects/SkRuntimeEffect.h"
-#include "src/core/SkColorFilterPriv.h"
+#include "gm.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "core/SkPaint.h"
+#include "core/SkString.h"
+#include "effects/SkGradientShader.h"
+#include "effects/SkRuntimeEffect.h"
+#include "core/SkColorFilterPriv.h"
 
 static sk_sp<SkShader> color_shader(SkColor4f color) {
     // Why not use SkShaders::Color? We want a shader that inhibits any paint optimization by any

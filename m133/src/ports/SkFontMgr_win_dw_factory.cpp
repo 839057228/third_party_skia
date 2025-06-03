@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_WIN)  // And !SKIA_GDI?
 
-#include "include/core/SkFontMgr.h"
-#include "include/ports/SkTypeface_win.h"
-#include "src/ports/SkFontMgr_preview.h"
+#include "core/SkFontMgr.h"
+#include "ports/SkTypeface_win.h"
+#include "ports/SkFontMgr_preview.h"
 
 std::string SkFontMgr::runtimeOS = "OHOS";
 std::string containerFontPath = "";

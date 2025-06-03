@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkAlign.h"
-#include "src/base/SkRandom.h"
-#include "src/core/SkChecksum.h"
-#include "tests/Test.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkAlign.h"
+#include "base/SkRandom.h"
+#include "core/SkChecksum.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <cstdint>

@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/core/SkOSFile.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTFitsIn.h"
+#include "private/base/SkTemplates.h"
+#include "core/SkOSFile.h"
 
 #include <dirent.h>
 #include <new>
@@ -21,7 +21,7 @@
 #include <unistd.h>
 
 #ifdef SK_BUILD_FOR_IOS
-#include "src/ports/SkOSFile_ios.h"
+#include "ports/SkOSFile_ios.h"
 #endif
 
 void sk_fsync(FILE* f) {

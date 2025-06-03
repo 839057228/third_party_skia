@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkLatticeIter.h"
+#include "core/SkLatticeIter.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
 
 #include <cstdint>
 

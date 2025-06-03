@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkString.h"
+#include "private/base/SkTo.h"
 #include "modules/skunicode/include/SkUnicode.h"
 #include "src/base/SkBitmaskEnum.h"
 #include "src/base/SkTime.h"

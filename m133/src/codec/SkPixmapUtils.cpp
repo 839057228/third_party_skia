@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkPixmapUtils.h"
+#include "codec/SkPixmapUtils.h"
 
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkSurface.h"
+#include "codec/SkEncodedOrigin.h"
+#include "core/SkBitmap.h"
+#include "core/SkBlendMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPixmap.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkSurface.h"
 
 #include <utility>
 

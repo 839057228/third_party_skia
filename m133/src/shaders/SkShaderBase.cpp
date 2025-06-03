@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/shaders/SkShaderBase.h"
+#include "shaders/SkShaderBase.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkColorFilter.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpList.h"
-#include "src/shaders/SkLocalMatrixShader.h"
+#include "core/SkAlphaType.h"
+#include "core/SkBlendMode.h"
+#include "core/SkColorFilter.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpList.h"
+#include "shaders/SkLocalMatrixShader.h"
 
 class SkWriteBuffer;
 

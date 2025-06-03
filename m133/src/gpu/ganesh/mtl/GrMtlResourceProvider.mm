@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/mtl/GrMtlResourceProvider.h"
+#include "gpu/ganesh/mtl/GrMtlResourceProvider.h"
 
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/GrDirectContext.h"
 #include "src/core/SkTraceEvent.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrProgramDesc.h"
-#include "src/gpu/ganesh/mtl/GrMtlCommandBuffer.h"
-#include "src/gpu/ganesh/mtl/GrMtlGpu.h"
-#include "src/gpu/ganesh/mtl/GrMtlPipelineState.h"
-#include "src/gpu/ganesh/mtl/GrMtlUtil.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrProgramDesc.h"
+#include "gpu/ganesh/mtl/GrMtlCommandBuffer.h"
+#include "gpu/ganesh/mtl/GrMtlGpu.h"
+#include "gpu/ganesh/mtl/GrMtlPipelineState.h"
+#include "gpu/ganesh/mtl/GrMtlUtil.h"
 
 #include "src/sksl/SkSLCompiler.h"
 

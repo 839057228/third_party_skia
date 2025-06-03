@@ -8,8 +8,8 @@
 #ifndef SkOpts_DEFINED
 #define SkOpts_DEFINED
 
-#include "include/private/base/SkSpan_impl.h"
-#include "src/core/SkRasterPipelineOpList.h"
+#include "private/base/SkSpan_impl.h"
+#include "core/SkRasterPipelineOpList.h"
 
 #include <cstddef>
 #include <cstdint>

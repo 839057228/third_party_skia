@@ -8,12 +8,12 @@
 #ifndef GrAttachment_DEFINED
 #define GrAttachment_DEFINED
 
-#include "include/core/SkSize.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkMacros.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrSurface.h"
+#include "core/SkSize.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkMacros.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrSurface.h"
 
 #include <cstddef>
 #include <cstdint>

@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkFloatBits.h"
-#include "tests/Test.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkTo.h"
+#include "base/SkFloatBits.h"
+#include "Test.h"
 
 #include <array>
 #include <cmath>

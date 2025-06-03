@@ -8,9 +8,9 @@
 #ifndef ShadowRRectOp_DEFINED
 #define ShadowRRectOp_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "src/gpu/ganesh/GrColor.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "core/SkScalar.h"
+#include "gpu/ganesh/GrColor.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 class GrRecordingContext;
 

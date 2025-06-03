@@ -8,13 +8,13 @@
 #ifndef SkPDFTag_DEFINED
 #define SkPDFTag_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/core/SkString.h"
-#include "include/docs/SkPDFDocument.h"
-#include "include/private/base/SkTArray.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkTHash.h"
-#include "src/pdf/SkPDFTypes.h"
+#include "core/SkSpan.h"
+#include "core/SkString.h"
+#include "docs/SkPDFDocument.h"
+#include "private/base/SkTArray.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkTHash.h"
+#include "pdf/SkPDFTypes.h"
 
 #include <cstddef>
 

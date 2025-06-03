@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
+#include "gm.h"
 
-#include "include/core/SkPath.h"
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "include/gpu/ganesh/GrRecordingContext.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrDrawingManager.h"
-#include "src/gpu/ganesh/GrRecordingContextPriv.h"
+#include "core/SkPath.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/GrRecordingContext.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrDrawingManager.h"
+#include "gpu/ganesh/GrRecordingContextPriv.h"
 #include "tools/ToolUtils.h"
 
 #if defined(SK_GRAPHITE)
-#include "include/gpu/graphite/ContextOptions.h"
-#include "src/gpu/graphite/ContextOptionsPriv.h"
+#include "gpu/graphite/ContextOptions.h"
+#include "gpu/graphite/ContextOptionsPriv.h"
 #endif
 
 namespace skiagm {

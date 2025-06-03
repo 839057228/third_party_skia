@@ -8,11 +8,11 @@
 #ifndef GrMtlPipelineStateBuilder_DEFINED
 #define GrMtlPipelineStateBuilder_DEFINED
 
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "src/gpu/ganesh/GrPipeline.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/ganesh/mtl/GrMtlUniformHandler.h"
-#include "src/gpu/ganesh/mtl/GrMtlVaryingHandler.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/GrPipeline.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/ganesh/mtl/GrMtlUniformHandler.h"
+#include "gpu/ganesh/mtl/GrMtlVaryingHandler.h"
 #include "src/sksl/ir/SkSLProgram.h"
 
 #import <Metal/Metal.h>

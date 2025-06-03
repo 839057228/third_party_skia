@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkStream.h"
-#include "tools/flags/CommandLineFlags.h"
+#include "core/SkBitmap.h"
+#include "core/SkStream.h"
+#include "flags/CommandLineFlags.h"
 
 // HashAndEncode transforms any SkBitmap into a standard format, currently
 // 16-bit unpremul RGBA in the Rec. 2020 color space.  This lets us compare

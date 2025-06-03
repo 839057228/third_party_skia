@@ -10,7 +10,7 @@
 
 #include "webgpu/webgpu_cpp.h"  // NO_G3_REWRITE
 
-#include "include/gpu/graphite/dawn/DawnBackendContext.h"
+#include "gpu/graphite/dawn/DawnBackendContext.h"
 #include "src/gpu/graphite/SharedContext.h"
 #include "src/gpu/graphite/dawn/DawnCaps.h"
 

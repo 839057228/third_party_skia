@@ -4,11 +4,11 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkPath.h"
+#include "core/SkPath.h"
 #include "include/pathops/SkPathOps.h"
-#include "src/base/SkFloatBits.h"
-#include "tests/PathOpsExtendedTest.h"
-#include "tests/Test.h"
+#include "base/SkFloatBits.h"
+#include "PathOpsExtendedTest.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <iterator>

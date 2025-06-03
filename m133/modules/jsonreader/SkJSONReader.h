@@ -8,9 +8,9 @@
 #ifndef SkJSON_DEFINED
 #define SkJSON_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "src/base/SkArenaAlloc.h"
+#include "core/SkTypes.h"
+#include "private/base/SkNoncopyable.h"
+#include "base/SkArenaAlloc.h"
 
 #include <cstdint>
 #include <cstring>

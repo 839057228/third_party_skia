@@ -7,14 +7,14 @@
 #ifndef GrPathTessellationShader_DEFINED
 #define GrPathTessellationShader_DEFINED
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 #include "include/private/SkColorData.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
-#include "src/gpu/ganesh/GrPipeline.h"
-#include "src/gpu/ganesh/GrUserStencilSettings.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
-#include "src/gpu/ganesh/tessellate/GrTessellationShader.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/GrPipeline.h"
+#include "gpu/ganesh/GrUserStencilSettings.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/ganesh/tessellate/GrTessellationShader.h"
 
 #include <cstddef>
 

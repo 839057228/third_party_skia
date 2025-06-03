@@ -7,12 +7,12 @@
 #ifndef GrOvalOpFactory_DEFINED
 #define GrOvalOpFactory_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if !defined(SK_ENABLE_OPTIMIZE_SIZE)
 
-#include "include/core/SkScalar.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "core/SkScalar.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 class GrPaint;
 class GrRecordingContext;

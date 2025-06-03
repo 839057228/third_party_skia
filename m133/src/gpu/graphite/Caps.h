@@ -13,9 +13,9 @@
 #include <string_view>
 #include <utility>
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAlign.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAlign.h"
 #include "src/base/SkEnumBitMask.h"
 #include "src/gpu/ResourceKey.h"
 #include "src/gpu/Swizzle.h"

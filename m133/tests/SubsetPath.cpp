@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "src/base/SkMathPriv.h"
-#include "src/core/SkPathPriv.h"
-#include "tests/SubsetPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkPoint.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "base/SkMathPriv.h"
+#include "core/SkPathPriv.h"
+#include "SubsetPath.h"
 
 SubsetPath::SubsetPath(const SkPath& path)
         : fPath(path)

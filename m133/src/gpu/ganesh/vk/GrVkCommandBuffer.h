@@ -8,17 +8,17 @@
 #ifndef GrVkCommandBuffer_DEFINED
 #define GrVkCommandBuffer_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTo.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
-#include "src/gpu/GpuRefCnt.h"
-#include "src/gpu/RefCntedCallback.h"
-#include "src/gpu/ganesh/GrBuffer.h"
-#include "src/gpu/ganesh/GrManagedResource.h"
-#include "src/gpu/ganesh/GrSurface.h"
-#include "src/gpu/ganesh/vk/GrVkSemaphore.h"
+#include "gpu/GpuRefCnt.h"
+#include "gpu/RefCntedCallback.h"
+#include "gpu/ganesh/GrBuffer.h"
+#include "gpu/ganesh/GrManagedResource.h"
+#include "gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/vk/GrVkSemaphore.h"
 
 #include <cstdint>
 #include <memory>

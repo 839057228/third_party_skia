@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkOnce.h"
-#include "src/core/SkTaskGroup.h"
-#include "tests/Test.h"
+#include "private/base/SkOnce.h"
+#include "core/SkTaskGroup.h"
+#include "Test.h"
 
 #include <functional>
 

@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkDataTable.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkStream.h"
+#include "codec/SkCodec.h"
+#include "core/SkBitmap.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkDataTable.h"
+#include "core/SkImageInfo.h"
+#include "core/SkStream.h"
 #include "include/encode/SkPngEncoder.h"
-#include "tests/Test.h"
+#include "Test.h"
 #include "tools/Resources.h"
 #include "tools/ToolUtils.h"
 

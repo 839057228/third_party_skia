@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrWritePixelsRenderTask.h"
+#include "gpu/ganesh/GrWritePixelsRenderTask.h"
 
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/GrOpFlushState.h"
-#include "src/gpu/ganesh/GrResourceAllocator.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/GrOpFlushState.h"
+#include "gpu/ganesh/GrResourceAllocator.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
 
 #include <algorithm>
 #include <utility>

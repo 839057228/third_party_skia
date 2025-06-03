@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/shaders/SkBitmapProcShader.h"
+#include "shaders/SkBitmapProcShader.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPixmap.h"
-#include "include/private/base/SkAssert.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkBitmapProcState.h"
+#include "core/SkColor.h"
+#include "core/SkMatrix.h"
+#include "core/SkPixmap.h"
+#include "private/base/SkAssert.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkBitmapProcState.h"
 
 #include <algorithm>
 #include <cstdint>

@@ -8,22 +8,22 @@
 #ifndef GrThreadSafeCache_DEFINED
 #define GrThreadSafeCache_DEFINED
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkThreadAnnotations.h"
+#include "core/SkAlphaType.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkThreadAnnotations.h"
 #include "src/base/SkArenaAlloc.h"
 #include "src/base/SkSpinlock.h"
 #include "src/base/SkTInternalLList.h"
 #include "src/core/SkTDynamicHash.h"
-#include "src/gpu/GpuTypesPriv.h"
-#include "src/gpu/ResourceKey.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/GrTextureProxy.h"
+#include "gpu/GpuTypesPriv.h"
+#include "gpu/ResourceKey.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrTextureProxy.h"
 
 #include <cstddef>
 #include <cstdint>

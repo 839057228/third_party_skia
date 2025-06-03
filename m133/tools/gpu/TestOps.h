@@ -8,10 +8,10 @@
 #ifndef TestRectOp_DEFINED
 #define TestRectOp_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrRecordingContext.h"
-#include "src/gpu/ganesh/GrRecordingContextPriv.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrRecordingContext.h"
+#include "gpu/ganesh/GrRecordingContextPriv.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 class GrPaint;
 

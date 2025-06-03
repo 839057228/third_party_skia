@@ -7,10 +7,10 @@
 #ifndef GrGLTextureRenderTarget_DEFINED
 #define GrGLTextureRenderTarget_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "src/gpu/ganesh/gl/GrGLRenderTarget.h"
-#include "src/gpu/ganesh/gl/GrGLTexture.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/gl/GrGLRenderTarget.h"
+#include "gpu/ganesh/gl/GrGLTexture.h"
 
 #include <cstddef>
 #include <string_view>

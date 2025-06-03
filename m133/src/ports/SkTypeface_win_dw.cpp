@@ -4,12 +4,12 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/utils/win/SkDWriteNTDDI_VERSION.h"
+#include "utils/win/SkDWriteNTDDI_VERSION.h"
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_WIN)
 
-#include "src/base/SkLeanWindows.h"
+#include "base/SkLeanWindows.h"
 
 // SkLeanWindows will include Windows.h, which will pull in all of the GDI defines.
 // GDI #defines GetGlyphIndices to GetGlyphIndicesA or GetGlyphIndicesW, but
@@ -17,22 +17,22 @@
 // not use GDI, undefing GetGlyphIndices makes things less confusing.
 #undef GetGlyphIndices
 
-#include "include/core/SkData.h"
-#include "include/core/SkFontTypes.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/core/SkFontStream.h"
-#include "src/core/SkScalerContext.h"
-#include "src/ports/SkScalerContext_win_dw.h"
-#include "src/ports/SkTypeface_win_dw.h"
-#include "src/sfnt/SkOTTable_OS_2.h"
-#include "src/sfnt/SkOTTable_fvar.h"
-#include "src/sfnt/SkOTTable_head.h"
-#include "src/sfnt/SkOTTable_hhea.h"
-#include "src/sfnt/SkOTTable_post.h"
-#include "src/sfnt/SkOTUtils.h"
-#include "src/utils/win/SkDWrite.h"
-#include "src/utils/win/SkDWriteFontFileStream.h"
+#include "core/SkData.h"
+#include "core/SkFontTypes.h"
+#include "private/base/SkTo.h"
+#include "core/SkFontDescriptor.h"
+#include "core/SkFontStream.h"
+#include "core/SkScalerContext.h"
+#include "ports/SkScalerContext_win_dw.h"
+#include "ports/SkTypeface_win_dw.h"
+#include "sfnt/SkOTTable_OS_2.h"
+#include "sfnt/SkOTTable_fvar.h"
+#include "sfnt/SkOTTable_head.h"
+#include "sfnt/SkOTTable_hhea.h"
+#include "sfnt/SkOTTable_post.h"
+#include "sfnt/SkOTUtils.h"
+#include "utils/win/SkDWrite.h"
+#include "utils/win/SkDWriteFontFileStream.h"
 
 using namespace skia_private;
 

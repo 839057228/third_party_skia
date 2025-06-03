@@ -8,8 +8,8 @@
 #ifndef SkDrawProcs_DEFINED
 #define SkDrawProcs_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkScalar.h"
+#include "core/SkPaint.h"
+#include "core/SkScalar.h"
 class SkMatrix;
 
 bool SkDrawTreatAAStrokeAsHairline(SkScalar strokeWidth, const SkMatrix&,

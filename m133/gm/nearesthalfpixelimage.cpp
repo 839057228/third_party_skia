@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSurface.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkPaint.h"
+#include "core/SkPixmap.h"
+#include "core/SkShader.h"
+#include "core/SkSurface.h"
 
 /**
  * Tests drawing images are half pixel offsets in device space with nearest filtering to show how

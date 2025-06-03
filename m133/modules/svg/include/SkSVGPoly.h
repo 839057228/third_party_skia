@@ -8,13 +8,13 @@
 #ifndef SkSVGPoly_DEFINED
 #define SkSVGPoly_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
-#include "modules/svg/include/SkSVGNode.h"
-#include "modules/svg/include/SkSVGShape.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
+#include "svg/include/SkSVGNode.h"
+#include "svg/include/SkSVGShape.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkCanvas;
 class SkPaint;

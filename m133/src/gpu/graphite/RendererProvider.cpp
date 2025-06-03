@@ -7,8 +7,8 @@
 
 #include "src/gpu/graphite/RendererProvider.h"
 
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkVertices.h"
+#include "core/SkPathTypes.h"
+#include "core/SkVertices.h"
 #include "src/gpu/AtlasTypes.h"
 #include "src/gpu/graphite/Caps.h"
 #include "src/gpu/graphite/InternalDrawTypeFlags.h"

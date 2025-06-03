@@ -7,19 +7,19 @@
 #ifndef SkStrike_DEFINED
 #define SkStrike_DEFINED
 
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkMutex.h"
-#include "include/private/base/SkSpan_impl.h"
-#include "include/private/base/SkThreadAnnotations.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkStrikeSpec.h"
-#include "src/core/SkTHash.h"
-#include "src/text/StrikeForGPU.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkMutex.h"
+#include "private/base/SkSpan_impl.h"
+#include "private/base/SkThreadAnnotations.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkGlyph.h"
+#include "core/SkScalerContext.h"
+#include "core/SkStrikeSpec.h"
+#include "core/SkTHash.h"
+#include "text/StrikeForGPU.h"
 
 #include <cstddef>
 #include <memory>

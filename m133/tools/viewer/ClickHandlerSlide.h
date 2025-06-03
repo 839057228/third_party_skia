@@ -11,7 +11,7 @@
 #include "tools/SkMetaData.h"
 #include "tools/viewer/Slide.h"
 
-#include "include/core/SkPoint.h"
+#include "core/SkPoint.h"
 
 #include <functional>
 

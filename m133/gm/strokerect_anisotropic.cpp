@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
 
 static void draw_sqooshed_rect(SkCanvas* canvas, SkVector xlate, const SkPaint& p) {
     canvas->save();

@@ -8,12 +8,12 @@
 #ifndef DDLTileHelper_DEFINED
 #define DDLTileHelper_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/chromium/GrDeferredDisplayList.h"
-#include "include/private/chromium/GrSurfaceCharacterization.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
+#include "private/base/SkTemplates.h"
+#include "private/chromium/GrDeferredDisplayList.h"
+#include "private/chromium/GrSurfaceCharacterization.h"
 
 class DDLPromiseImageHelper;
 class PromiseImageCallbackContext;

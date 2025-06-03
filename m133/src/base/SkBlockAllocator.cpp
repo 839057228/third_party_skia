@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkBlockAllocator.h"
+#include "base/SkBlockAllocator.h"
 
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTo.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTo.h"
 
 #ifdef SK_DEBUG
 #include <vector>

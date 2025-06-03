@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
-#include "src/gpu/ganesh/effects/GrOvalEffect.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAssert.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/effects/GrOvalEffect.h"
 
 #include <utility>
 

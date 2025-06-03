@@ -8,9 +8,9 @@
 #ifndef GrVkBackendSurfacePriv_DEFINED
 #define GrVkBackendSurfacePriv_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/vk/GrVkTypes.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/vk/GrVkTypes.h"
+#include "private/base/SkAPI.h"
 
 class GrBackendTexture;
 class GrBackendRenderTarget;

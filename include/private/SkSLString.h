@@ -9,7 +9,7 @@
 #define SKSL_STRING
 
 #include "include/core/SkStringView.h"
-#include "include/private/SkSLDefines.h"
+#include "private/SkSLDefines.h"
 #include <cstring>
 #include <stdarg.h>
 #include <string>

@@ -7,11 +7,11 @@
 
 #include "src/gpu/graphite/vk/VulkanResourceProvider.h"
 
-#include "include/core/SkSpan.h"
-#include "include/gpu/MutableTextureState.h"
-#include "include/gpu/graphite/BackendTexture.h"
-#include "include/gpu/graphite/vk/VulkanGraphiteTypes.h"
-#include "include/gpu/vk/VulkanMutableTextureState.h"
+#include "core/SkSpan.h"
+#include "gpu/MutableTextureState.h"
+#include "gpu/graphite/BackendTexture.h"
+#include "gpu/graphite/vk/VulkanGraphiteTypes.h"
+#include "gpu/vk/VulkanMutableTextureState.h"
 #include "src/gpu/graphite/Buffer.h"
 #include "src/gpu/graphite/ComputePipeline.h"
 #include "src/gpu/graphite/GraphicsPipeline.h"

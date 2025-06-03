@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "src/base/SkTLazy.h"
-#include "src/core/SkCachedData.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkMaskCache.h"
-#include "src/core/SkResourceCache.h"
-#include "tests/Test.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "base/SkTLazy.h"
+#include "core/SkCachedData.h"
+#include "core/SkMask.h"
+#include "core/SkMaskCache.h"
+#include "core/SkResourceCache.h"
+#include "Test.h"
 
 #include <cstring>
 

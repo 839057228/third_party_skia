@@ -8,10 +8,10 @@
 #ifndef GrMtlFramebuffer_DEFINED
 #define GrMtlFramebuffer_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/gpu/ganesh/mtl/GrMtlTypes.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/ganesh/mtl/GrMtlTypes.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 
 class GrMtlAttachment;
 

@@ -7,11 +7,11 @@
 
 #include "src/text/gpu/TextBlobRedrawCoordinator.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkDevice.h"
-#include "src/core/SkStrikeCache.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkTypes.h"
+#include "core/SkDevice.h"
+#include "core/SkStrikeCache.h"
 #include "src/text/GlyphRun.h"
 
 #include <utility>

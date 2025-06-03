@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_precompile_PaintOption_DEFINED
 #define skgpu_graphite_precompile_PaintOption_DEFINED
 
-#include "include/core/SkColorType.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkColorType.h"
+#include "core/SkRefCnt.h"
 #include "src/gpu/graphite/Caps.h"
 
 namespace skgpu::graphite {

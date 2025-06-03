@@ -8,8 +8,8 @@
 #ifndef SkEffectPriv_DEFINED
 #define SkEffectPriv_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorType.h"
+#include "core/SkColor.h"
+#include "core/SkColorType.h"
 
 class SkArenaAlloc;
 class SkColorSpace;

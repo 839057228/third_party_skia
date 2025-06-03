@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkTraceEvent.h"
+#include "core/SkTraceEvent.h"
 #include "tools/trace/SkDebugfTracer.h"
 
 #include <inttypes.h>

@@ -7,8 +7,8 @@
 #ifndef FontScanner_DEFINED
 #define FontScanner_DEFINED
 
-#include "include/core/SkFontScanner.h"
-#include "tests/Test.h"
+#include "core/SkFontScanner.h"
+#include "Test.h"
 #include "tools/Resources.h"
 
 void FontScanner_VariableFont(skiatest::Reporter* reporter, SkFontScanner* scanner);

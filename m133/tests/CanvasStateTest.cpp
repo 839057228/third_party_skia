@@ -5,33 +5,33 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkClipOp.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkData.h"
-#include "include/core/SkDataTable.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTypes.h"
+#include "core/SkAlphaType.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkClipOp.h"
+#include "core/SkColor.h"
+#include "core/SkColorType.h"
+#include "core/SkData.h"
+#include "core/SkDataTable.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPaint.h"
+#include "core/SkPixmap.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkRegion.h"
+#include "core/SkScalar.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkSurface.h"
+#include "core/SkTypes.h"
 #include "include/encode/SkPngEncoder.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTDArray.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTDArray.h"
 #include "include/utils/SkCanvasStateUtils.h"
-#include "src/base/SkTLazy.h"
-#include "tests/Test.h"
+#include "base/SkTLazy.h"
+#include "Test.h"
 
 #include <array>
 #include <cstdint>
@@ -46,7 +46,7 @@ class SkCanvasState;
 // #define SK_TEST_CANVAS_STATE_CROSS_LIBRARY
 
 // Must be included after SK_TEST_CANVAS_STATE_CROSS_LIBRARY is defined
-#include "tests/CanvasStateHelpers.h"
+#include "CanvasStateHelpers.h"
 
 // dlopen, the library flag and canvas state helpers are only used for tests which require this flag
 #if defined(SK_TEST_CANVAS_STATE_CROSS_LIBRARY)

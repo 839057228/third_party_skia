@@ -9,8 +9,8 @@
 #define skgpu_graphite_DrawParams_DEFINED
 
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
 #include "src/gpu/graphite/DrawOrder.h"
 #include "src/gpu/graphite/geom/AnalyticClip.h"
 #include "src/gpu/graphite/geom/Geometry.h"

@@ -8,17 +8,17 @@
 #ifndef SkImageFilters_DEFINED
 #define SkImageFilters_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkTileMode.h"
-#include "include/core/SkTypes.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImage.h"
+#include "core/SkImageFilter.h"
+#include "core/SkPicture.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkShader.h"
+#include "core/SkTileMode.h"
+#include "core/SkTypes.h"
 
 #include <cstddef>
 #include <optional>

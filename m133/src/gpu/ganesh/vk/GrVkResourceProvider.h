@@ -8,22 +8,22 @@
 #ifndef GrVkResourceProvider_DEFINED
 #define GrVkResourceProvider_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTArray.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
 #include "src/core/SkChecksum.h"
 #include "src/core/SkLRUCache.h"
 #include "src/core/SkTDynamicHash.h"
-#include "src/gpu/ganesh/GrProgramDesc.h"
-#include "src/gpu/ganesh/GrResourceHandle.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/GrThreadSafePipelineBuilder.h"
-#include "src/gpu/ganesh/vk/GrVkDescriptorSetManager.h"
-#include "src/gpu/ganesh/vk/GrVkPipeline.h"
-#include "src/gpu/ganesh/vk/GrVkRenderPass.h"
-#include "src/gpu/ganesh/vk/GrVkSampler.h"
-#include "src/gpu/ganesh/vk/GrVkSamplerYcbcrConversion.h"
+#include "gpu/ganesh/GrProgramDesc.h"
+#include "gpu/ganesh/GrResourceHandle.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrThreadSafePipelineBuilder.h"
+#include "gpu/ganesh/vk/GrVkDescriptorSetManager.h"
+#include "gpu/ganesh/vk/GrVkPipeline.h"
+#include "gpu/ganesh/vk/GrVkRenderPass.h"
+#include "gpu/ganesh/vk/GrVkSampler.h"
+#include "gpu/ganesh/vk/GrVkSamplerYcbcrConversion.h"
 
 #include <cstdint>
 #include <memory>

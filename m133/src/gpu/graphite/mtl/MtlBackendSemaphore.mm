@@ -4,9 +4,9 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkString.h"
-#include "include/gpu/MutableTextureState.h"
-#include "include/gpu/graphite/mtl/MtlGraphiteTypesUtils.h"
+#include "core/SkString.h"
+#include "gpu/MutableTextureState.h"
+#include "gpu/graphite/mtl/MtlGraphiteTypesUtils.h"
 #include "src/gpu/graphite/BackendSemaphorePriv.h"
 #include "src/gpu/graphite/mtl/MtlGraphiteTypesPriv.h"
 #include "src/gpu/mtl/MtlUtilsPriv.h"

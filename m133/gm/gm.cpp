@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
+#include "gm.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkShader.h"  // IWYU pragma: keep
-#include "include/core/SkTileMode.h"
-#include "src/core/SkTraceEvent.h"
+#include "core/SkBitmap.h"
+#include "core/SkBlendMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkFontTypes.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkShader.h"  // IWYU pragma: keep
+#include "core/SkTileMode.h"
+#include "core/SkTraceEvent.h"
 #include "tools/ToolUtils.h"
 #include "tools/fonts/FontToolUtils.h"
 
 #if defined(SK_GANESH)
-#include "include/gpu/ganesh/GrRecordingContext.h"
+#include "gpu/ganesh/GrRecordingContext.h"
 #endif
 
 #include <cstdarg>

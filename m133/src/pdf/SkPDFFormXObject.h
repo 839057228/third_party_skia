@@ -9,7 +9,7 @@
 #ifndef SkPDFFormXObject_DEFINED
 #define SkPDFFormXObject_DEFINED
 
-#include "src/pdf/SkPDFTypes.h"
+#include "pdf/SkPDFTypes.h"
 
 #include <memory>
 

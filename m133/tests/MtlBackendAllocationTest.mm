@@ -9,7 +9,7 @@
 #include "include/gpu/ganesh/mtl/GrMtlBackendSurface.h"
 #include "src/gpu/ganesh/GrDirectContextPriv.h"
 #include "src/gpu/ganesh/mtl/GrMtlCaps.h"
-#include "tests/Test.h"
+#include "Test.h"
 #include "tools/gpu/ManagedBackendTexture.h"
 
 #import <Metal/Metal.h>

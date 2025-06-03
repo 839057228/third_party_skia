@@ -10,9 +10,9 @@
 #ifndef SkTraceEvent_DEFINED
 #define SkTraceEvent_DEFINED
 
-#include "include/utils/SkEventTracer.h"
-#include "src/base/SkUtils.h"
-#include "src/core/SkTraceEventCommon.h"
+#include "utils/SkEventTracer.h"
+#include "base/SkUtils.h"
+#include "core/SkTraceEventCommon.h"
 #include <atomic>
 
 #if defined(SK_ANDROID_FRAMEWORK_USE_PERFETTO)

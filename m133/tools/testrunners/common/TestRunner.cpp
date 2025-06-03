@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkAttributes.h"
-#include "include/private/base/SkDebug.h"
+#include "private/base/SkAttributes.h"
+#include "private/base/SkDebug.h"
 #include "tools/testrunners/common/TestRunner.h"
 
 #include <cstdarg>

@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "src/base/SkFloatBits.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "base/SkFloatBits.h"
 
 // Bad quads dumped from SkiaRenderer in crbug.com/1178833. These should all draw as really thin
 // lines.

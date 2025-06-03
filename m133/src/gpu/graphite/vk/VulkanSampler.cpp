@@ -7,7 +7,7 @@
 
 #include "src/gpu/graphite/vk/VulkanSampler.h"
 
-#include "include/core/SkSamplingOptions.h"
+#include "core/SkSamplingOptions.h"
 #include "src/gpu/graphite/vk/VulkanCaps.h"
 #include "src/gpu/graphite/vk/VulkanGraphiteUtilsPriv.h"
 

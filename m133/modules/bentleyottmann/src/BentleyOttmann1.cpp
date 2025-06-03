@@ -1,11 +1,11 @@
 // Copyright 2023 Google LLC
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "modules/bentleyottmann/include/BentleyOttmann1.h"
+#include "bentleyottmann/include/BentleyOttmann1.h"
 
-#include "modules/bentleyottmann/include/EventQueue.h"
-#include "modules/bentleyottmann/include/Segment.h"
-#include "modules/bentleyottmann/include/SweepLine.h"
+#include "bentleyottmann/include/EventQueue.h"
+#include "bentleyottmann/include/Segment.h"
+#include "bentleyottmann/include/SweepLine.h"
 
 #include <optional>
 #include <utility>

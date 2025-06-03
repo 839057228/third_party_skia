@@ -4,9 +4,9 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/core/SkTaskGroup.h"
+#include "core/SkTaskGroup.h"
 
-#include "include/core/SkExecutor.h"
+#include "core/SkExecutor.h"
 
 #include <type_traits>
 #include <utility>

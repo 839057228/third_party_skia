@@ -8,12 +8,12 @@
 #ifndef SkLatticeIter_DEFINED
 #define SkLatticeIter_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAPI.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAPI.h"
+#include "private/base/SkTArray.h"
 
 class SkMatrix;
 

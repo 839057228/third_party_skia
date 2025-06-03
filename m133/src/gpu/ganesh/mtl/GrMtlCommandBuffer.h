@@ -10,14 +10,14 @@
 
 #import <Metal/Metal.h>
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "src/gpu/GpuRefCnt.h"
-#include "src/gpu/ganesh/GrBuffer.h"
-#include "src/gpu/ganesh/GrManagedResource.h"
-#include "src/gpu/ganesh/GrSurface.h"
-#include "src/gpu/ganesh/mtl/GrMtlRenderCommandEncoder.h"
-#include "src/gpu/ganesh/mtl/GrMtlUtil.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/GpuRefCnt.h"
+#include "gpu/ganesh/GrBuffer.h"
+#include "gpu/ganesh/GrManagedResource.h"
+#include "gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/mtl/GrMtlRenderCommandEncoder.h"
+#include "gpu/ganesh/mtl/GrMtlUtil.h"
 
 class GrMtlEvent;
 class GrMtlGpu;

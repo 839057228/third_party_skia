@@ -8,12 +8,12 @@
 #ifndef GrMtlPipelineState_DEFINED
 #define GrMtlPipelineState_DEFINED
 
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrStencilSettings.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/ganesh/mtl/GrMtlBuffer.h"
-#include "src/gpu/ganesh/mtl/GrMtlPipeline.h"
-#include "src/gpu/ganesh/mtl/GrMtlPipelineStateDataManager.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrStencilSettings.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/ganesh/mtl/GrMtlBuffer.h"
+#include "gpu/ganesh/mtl/GrMtlPipeline.h"
+#include "gpu/ganesh/mtl/GrMtlPipelineStateDataManager.h"
 
 #import <Metal/Metal.h>
 

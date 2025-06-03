@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkFontMetricsPriv.h"
+#include "core/SkFontMetricsPriv.h"
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkTypeface.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkStrikeSpec.h"
-#include "src/core/SkWriteBuffer.h"
-#include "tests/Test.h"
+#include "core/SkFont.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkTypeface.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkScalerContext.h"
+#include "core/SkStrikeSpec.h"
+#include "core/SkWriteBuffer.h"
+#include "Test.h"
 #include "tools/fonts/FontToolUtils.h"
 
 #include <optional>

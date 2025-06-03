@@ -11,8 +11,8 @@
 #include <algorithm>
 #include <vector>
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkFloatingPoint.h"
+#include "core/SkString.h"
+#include "private/base/SkFloatingPoint.h"
 
 #ifdef SK_BUILD_FOR_WIN
     static const char* kBars[] = { ".", "o", "O" };

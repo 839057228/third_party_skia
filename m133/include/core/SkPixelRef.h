@@ -8,11 +8,11 @@
 #ifndef SkPixelRef_DEFINED
 #define SkPixelRef_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/private/SkIDChangeListener.h"
-#include "include/private/base/SkAPI.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "private/SkIDChangeListener.h"
+#include "private/base/SkAPI.h"
+#include "private/base/SkTo.h"
 
 #include <atomic>
 #include <cstddef>

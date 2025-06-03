@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkAnalyticEdge.h"
+#include "core/SkAnalyticEdge.h"
 
-#include "include/core/SkPoint.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkFDot6.h"
+#include "core/SkPoint.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkTo.h"
+#include "core/SkFDot6.h"
 
 #include <algorithm>
 #include <cstddef>

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/vk/VulkanExtensions.h"
+#include "gpu/vk/VulkanExtensions.h"
 
-#include "include/private/base/SkAssert.h"
+#include "private/base/SkAssert.h"
 #include "src/base/SkTSearch.h"
 #include "src/base/SkTSort.h"
 

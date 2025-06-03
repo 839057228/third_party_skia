@@ -8,10 +8,10 @@
 #ifndef GrImageInfo_DEFINED
 #define GrImageInfo_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrColorInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrColorInfo.h"
 
 #include <cstddef>
 
