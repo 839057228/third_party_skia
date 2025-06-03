@@ -516,6 +516,15 @@ private:
     RunBuffer              fCurrentRunBuffer;
 };
 
+#ifdef ENABLE_TEXT_ENHANCE
+/** function GetGlyphIDforTextBlob:
+    Obtain the path of the first glyph from SkTextBlob blob
+*/
+SK_API void GetGlyphIDforTextBlob(const SkTextBlob* blob, std::vector<SkGlyphID>& glyphIds);
+
+SK_API SkPath GetPathforTextBlob(const SkGlyphID& glyphId, const SkTextBlob* blob);
+#endif
+
 SK_API void GetPointsForTextBlob(const SkTextBlob* blob, std::vector<SkPoint>& points);
 
 #endif // SkTextBlob_DEFINED
