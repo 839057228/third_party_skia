@@ -173,6 +173,7 @@ uint32_t hash = 0;
 #endif
     }
 
+    hash = mix(hash, SkGoodHash()(fParagraphStyle.getVerticalAlignment()));
     hash = mix(hash, SkGoodHash()(relax(fParagraphStyle.getHeight())));
     hash = mix(hash, SkGoodHash()(fParagraphStyle.getTextDirection()));
     hash = mix(hash, SkGoodHash()(fParagraphStyle.getReplaceTabCharacters() ? 1 : 0));

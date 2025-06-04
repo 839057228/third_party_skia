@@ -325,6 +325,9 @@ public:
 
 #ifdef OHOS_SUPPORT
     bool needCreateMiddleEllipsis();
+    Placeholder* getPlaceholderByIndex(size_t placeholderIndex);
+    bool IsPlaceholderAlignedWithParagraph(size_t placeholderIndex);
+    bool setPlaceholderAlignMode(size_t placeholderIndex, PlaceholderAlignment alignMode);
 #endif
 #ifndef USE_SKIA_TXT
     bool GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,

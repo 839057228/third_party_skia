@@ -574,6 +574,7 @@ void Run::updateMetrics(InternalLineMetrics* endlineMetrics) {
             fFontMetrics.fDescent = baselineAdjustment - offset;
             break;
 
+        case PlaceholderAlignment::kFollow:
         case PlaceholderAlignment::kAboveBaseline:
             fFontMetrics.fAscent = baselineAdjustment - height;
             fFontMetrics.fDescent = baselineAdjustment;
