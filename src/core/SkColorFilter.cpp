@@ -5,28 +5,28 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/core/SkUnPreMultiply.h"
-#include "include/effects/SkRuntimeEffect.h"
-#include "include/private/SkNx.h"
-#include "include/private/SkTDArray.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkColorFilterBase.h"
-#include "src/core/SkColorFilterPriv.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkRuntimeEffectPriv.h"
-#include "src/core/SkVM.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "core/SkUnPreMultiply.h"
+#include "effects/SkRuntimeEffect.h"
+#include "private/SkNx.h"
+#include "private/SkTDArray.h"
+#include "core/SkArenaAlloc.h"
+#include "SkColorFilterBase.h"
+#include "core/SkColorFilterPriv.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkRuntimeEffectPriv.h"
+#include "core/SkVM.h"
+#include "SkWriteBuffer.h"
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/GrColorInfo.h"
-#include "src/gpu/GrColorSpaceXform.h"
-#include "src/gpu/GrFragmentProcessor.h"
+#include "gpu/GrColorInfo.h"
+#include "gpu/GrColorSpaceXform.h"
+#include "gpu/GrFragmentProcessor.h"
 #endif
 
 bool SkColorFilter::asAColorMode(SkColor* color, SkBlendMode* mode) const {
@@ -494,7 +494,7 @@ sk_sp<SkColorFilter> SkColorFilters::Lerp(float weight, sk_sp<SkColorFilter> cf0
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-#include "src/core/SkModeColorFilter.h"
+#include "core/SkModeColorFilter.h"
 
 void SkColorFilterBase::RegisterFlattenables() {
     SK_REGISTER_FLATTENABLE(SkComposeColorFilter);

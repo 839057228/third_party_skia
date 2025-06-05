@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_WIN)
 
-#include "include/docs/SkXPSDocument.h"
+#include "docs/SkXPSDocument.h"
 
-#include "include/core/SkStream.h"
-#include "src/utils/win/SkHRESULT.h"
-#include "src/utils/win/SkTScopedComPtr.h"
-#include "src/xps/SkXPSDevice.h"
+#include "core/SkStream.h"
+#include "utils/win/SkHRESULT.h"
+#include "utils/win/SkTScopedComPtr.h"
+#include "xps/SkXPSDevice.h"
 
 // #include <XpsObjectModel.h>
 #include <xpsobjectmodel.h>

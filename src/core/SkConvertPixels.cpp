@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkColorData.h"
-#include "include/private/SkHalf.h"
-#include "include/private/SkImageInfoPriv.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkConvertPixels.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkRasterPipeline.h"
+#include "private/SkColorData.h"
+#include "private/SkHalf.h"
+#include "private/SkImageInfoPriv.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkConvertPixels.h"
+#include "core/SkOpts.h"
+#include "core/SkRasterPipeline.h"
 
 static bool rect_memcpy(const SkImageInfo& dstInfo,       void* dstPixels, size_t dstRB,
                         const SkImageInfo& srcInfo, const void* srcPixels, size_t srcRB,

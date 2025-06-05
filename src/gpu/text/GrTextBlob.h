@@ -11,19 +11,19 @@
 #include <algorithm>
 #include <limits>
 
-#include "include/core/SkPoint3.h"
-#include "include/core/SkRefCnt.h"
-#include "src/core/SkGlyphRunPainter.h"
-#include "src/core/SkIPoint16.h"
-#include "src/core/SkMaskFilterBase.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkRectPriv.h"
-#include "src/core/SkStrikeSpec.h"
-#include "src/core/SkTInternalLList.h"
-#include "src/core/SkTLazy.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/GrSubRunAllocator.h"
-#include "src/gpu/ops/GrOp.h"
+#include "core/SkPoint3.h"
+#include "core/SkRefCnt.h"
+#include "core/SkGlyphRunPainter.h"
+#include "core/SkIPoint16.h"
+#include "core/SkMaskFilterBase.h"
+#include "core/SkOpts.h"
+#include "core/SkRectPriv.h"
+#include "core/SkStrikeSpec.h"
+#include "core/SkTInternalLList.h"
+#include "core/SkTLazy.h"
+#include "gpu/GrColor.h"
+#include "gpu/GrSubRunAllocator.h"
+#include "gpu/ops/GrOp.h"
 
 class GrAtlasManager;
 class GrDeferredUploadTarget;

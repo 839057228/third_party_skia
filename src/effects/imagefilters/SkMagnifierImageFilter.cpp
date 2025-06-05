@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkTPin.h"
-#include "src/core/SkImageFilter_Base.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkSpecialImage.h"
-#include "src/core/SkValidationUtils.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkBitmap.h"
+#include "effects/SkImageFilters.h"
+#include "private/SkColorData.h"
+#include "private/SkTPin.h"
+#include "core/SkImageFilter_Base.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkSpecialImage.h"
+#include "core/SkValidationUtils.h"
+#include "core/SkWriteBuffer.h"
 
 ////////////////////////////////////////////////////////////////////////////////
 #if SK_SUPPORT_GPU
-#include "src/core/SkRuntimeEffectPriv.h"
-#include "src/gpu/GrColorSpaceXform.h"
-#include "src/gpu/effects/GrSkSLFP.h"
-#include "src/gpu/effects/GrTextureEffect.h"
+#include "core/SkRuntimeEffectPriv.h"
+#include "gpu/GrColorSpaceXform.h"
+#include "gpu/effects/GrSkSLFP.h"
+#include "gpu/effects/GrTextureEffect.h"
 #endif
 
 namespace {

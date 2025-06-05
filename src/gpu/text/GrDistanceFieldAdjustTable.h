@@ -8,7 +8,7 @@
 #ifndef GrDistanceFieldAdjustTable_DEFINED
 #define GrDistanceFieldAdjustTable_DEFINED
 
-#include "include/core/SkScalar.h"
+#include "core/SkScalar.h"
 
 // Distance field text needs this table to compute a value for use in the fragment shader.
 class GrDistanceFieldAdjustTable {

@@ -8,17 +8,17 @@
 #ifndef SKSL_DSL_CORE
 #define SKSL_DSL_CORE
 
-#include "include/private/SkSLProgramKind.h"
-#include "include/private/SkTArray.h"
-#include "include/sksl/DSLBlock.h"
-#include "include/sksl/DSLCase.h"
-#include "include/sksl/DSLExpression.h"
-#include "include/sksl/DSLFunction.h"
-#include "include/sksl/DSLStatement.h"
-#include "include/sksl/DSLType.h"
-#include "include/sksl/DSLVar.h"
-#include "include/sksl/DSLWrapper.h"
-#include "include/sksl/SkSLErrorReporter.h"
+#include "private/SkSLProgramKind.h"
+#include "private/SkTArray.h"
+#include "sksl/DSLBlock.h"
+#include "sksl/DSLCase.h"
+#include "sksl/DSLExpression.h"
+#include "sksl/DSLFunction.h"
+#include "sksl/DSLStatement.h"
+#include "sksl/DSLType.h"
+#include "sksl/DSLVar.h"
+#include "sksl/DSLWrapper.h"
+#include "sksl/SkSLErrorReporter.h"
 
 namespace SkSL {
 

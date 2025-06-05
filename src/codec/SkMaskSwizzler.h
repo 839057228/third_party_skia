@@ -7,10 +7,10 @@
 #ifndef SkMaskSwizzler_DEFINED
 #define SkMaskSwizzler_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "src/codec/SkMasks.h"
-#include "src/codec/SkSampler.h"
-#include "src/codec/SkSwizzler.h"
+#include "core/SkTypes.h"
+#include "codec/SkMasks.h"
+#include "codec/SkSampler.h"
+#include "codec/SkSwizzler.h"
 
 /*
  *

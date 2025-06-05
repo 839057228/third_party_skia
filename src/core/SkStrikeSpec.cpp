@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkStrikeSpec.h"
+#include "core/SkStrikeSpec.h"
 
-#include "include/core/SkGraphics.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkFontPriv.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkTLazy.h"
+#include "core/SkGraphics.h"
+#include "core/SkDraw.h"
+#include "core/SkFontPriv.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkTLazy.h"
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/text/GrSDFMaskFilter.h"
-#include "src/gpu/text/GrSDFTControl.h"
-#include "src/gpu/text/GrStrikeCache.h"
+#include "gpu/text/GrSDFMaskFilter.h"
+#include "gpu/text/GrSDFTControl.h"
+#include "gpu/text/GrStrikeCache.h"
 #endif
 
 SkStrikeSpec::SkStrikeSpec(const SkDescriptor& descriptor, sk_sp<SkTypeface> typeface)

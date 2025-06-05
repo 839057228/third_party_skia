@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkGlyph.h"
+#include "core/SkGlyph.h"
 
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkScalerContext.h"
-#include "src/pathops/SkPathOpsCubic.h"
-#include "src/pathops/SkPathOpsQuad.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkScalerContext.h"
+#include "pathops/SkPathOpsCubic.h"
+#include "pathops/SkPathOpsQuad.h"
 
 SkMask SkGlyph::mask() const {
     SkMask mask;

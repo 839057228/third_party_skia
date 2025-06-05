@@ -8,14 +8,14 @@
 #ifndef GrSWMaskHelper_DEFINED
 #define GrSWMaskHelper_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkTypes.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/core/SkAutoPixmapStorage.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkRasterClip.h"
-#include "src/gpu/GrSurfaceProxyView.h"
+#include "core/SkMatrix.h"
+#include "core/SkRegion.h"
+#include "core/SkTypes.h"
+#include "private/GrTypesPriv.h"
+#include "core/SkAutoPixmapStorage.h"
+#include "core/SkDraw.h"
+#include "core/SkRasterClip.h"
+#include "gpu/GrSurfaceProxyView.h"
 
 class GrShape;
 class GrStyledShape;

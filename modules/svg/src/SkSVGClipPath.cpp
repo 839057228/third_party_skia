@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGClipPath.h"
+#include "svg/include/SkSVGClipPath.h"
 
-#include "modules/svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGRenderContext.h"
 
 SkSVGClipPath::SkSVGClipPath() : INHERITED(SkSVGTag::kClipPath) {}
 

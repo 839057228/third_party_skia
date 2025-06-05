@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkMalloc.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkDiscardableMemory.h"
-#include "src/core/SkTInternalLList.h"
-#include "src/lazy/SkDiscardableMemoryPool.h"
+#include "private/SkMalloc.h"
+#include "private/SkMutex.h"
+#include "private/SkTemplates.h"
+#include "core/SkDiscardableMemory.h"
+#include "core/SkTInternalLList.h"
+#include "lazy/SkDiscardableMemoryPool.h"
 
 // Note:
 // A PoolDiscardableMemory is memory that is counted in a pool.

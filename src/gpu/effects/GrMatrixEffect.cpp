@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/effects/GrMatrixEffect.h"
+#include "gpu/effects/GrMatrixEffect.h"
 
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/effects/GrTextureEffect.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
-#include "src/sksl/SkSLUtil.h"
+#include "gpu/GrTexture.h"
+#include "gpu/effects/GrTextureEffect.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
+#include "sksl/SkSLUtil.h"
 
 std::unique_ptr<GrFragmentProcessor> GrMatrixEffect::Make(
         const SkMatrix& matrix, std::unique_ptr<GrFragmentProcessor> child) {

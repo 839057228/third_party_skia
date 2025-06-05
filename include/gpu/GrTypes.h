@@ -8,9 +8,9 @@
 #ifndef GrTypes_DEFINED
 #define GrTypes_DEFINED
 
-#include "include/core/SkMath.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/GrConfig.h"
+#include "core/SkMath.h"
+#include "core/SkTypes.h"
+#include "gpu/GrConfig.h"
 
 class GrBackendSemaphore;
 class SkImage;

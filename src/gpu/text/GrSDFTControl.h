@@ -8,8 +8,8 @@
 #ifndef GrSDFTControl_DEFINED
 #define GrSDFTControl_DEFINED
 
-#include "include/core/SkFont.h"
-#include "include/core/SkScalar.h"
+#include "core/SkFont.h"
+#include "core/SkScalar.h"
 
 class SkMatrix;
 class SkSurfaceProps;

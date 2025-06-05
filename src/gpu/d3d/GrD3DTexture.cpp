@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/d3d/GrD3DTexture.h"
+#include "gpu/d3d/GrD3DTexture.h"
 
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/d3d/GrD3DGpu.h"
-#include "src/gpu/d3d/GrD3DUtil.h"
+#include "gpu/GrTexture.h"
+#include "gpu/d3d/GrD3DGpu.h"
+#include "gpu/d3d/GrD3DUtil.h"
 
-#include "include/gpu/d3d/GrD3DTypes.h"
+#include "gpu/d3d/GrD3DTypes.h"
 
 // Because this class is virtually derived from GrSurface we must explicitly call its constructor.
 GrD3DTexture::GrD3DTexture(GrD3DGpu* gpu,

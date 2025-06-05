@@ -8,8 +8,8 @@
 #ifndef SkFontMgr_empty_DEFINED
 #define SkFontMgr_empty_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
 
 class SkFontMgr;
 

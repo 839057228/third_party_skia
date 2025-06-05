@@ -8,13 +8,13 @@
 #ifndef GrVkUniformHandler_DEFINED
 #define GrVkUniformHandler_DEFINED
 
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/core/SkTBlockList.h"
-#include "src/gpu/GrSamplerState.h"
-#include "src/gpu/GrShaderVar.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
-#include "src/gpu/vk/GrVkSampler.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "core/SkTBlockList.h"
+#include "gpu/GrSamplerState.h"
+#include "gpu/GrShaderVar.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/vk/GrVkSampler.h"
 
 class GrVkUniformHandler : public GrGLSLUniformHandler {
 public:

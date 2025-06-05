@@ -7,9 +7,9 @@
  *           Copyright (c) 2021 Huawei Device Co., Ltd. All rights reserved.
  */
 
-#include "src/ports/SkFontMgr_preview.h"
+#include "ports/SkFontMgr_preview.h"
 
-#include "src/core/SkTSearch.h"
+#include "core/SkTSearch.h"
 
 SkFontMgr_Preview::SkFontMgr_Preview()
 {

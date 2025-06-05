@@ -8,8 +8,8 @@
 #ifndef SkSVGEllipse_DEFINED
 #define SkSVGEllipse_DEFINED
 
-#include "modules/svg/include/SkSVGShape.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "svg/include/SkSVGShape.h"
+#include "svg/include/SkSVGTypes.h"
 
 struct SkRect;
 

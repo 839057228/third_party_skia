@@ -8,9 +8,9 @@
 #ifndef SkImageShader_DEFINED
 #define SkImageShader_DEFINED
 
-#include "include/core/SkImage.h"
-#include "src/shaders/SkBitmapProcShader.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkImage.h"
+#include "shaders/SkBitmapProcShader.h"
+#include "shaders/SkShaderBase.h"
 
 class SK_API SkImageShader : public SkShaderBase {
 public:

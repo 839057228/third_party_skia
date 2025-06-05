@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "include/docs/SkPDFDocument.h"
-#include "src/pdf/SkPDFDocumentPriv.h"
+#include "docs/SkPDFDocument.h"
+#include "pdf/SkPDFDocumentPriv.h"
 
-#include "include/core/SkStream.h"
-#include "include/docs/SkPDFDocument.h"
-#include "include/private/SkTo.h"
-#include "src/pdf/SkPDFDevice.h"
-#include "src/pdf/SkPDFFont.h"
-#include "src/pdf/SkPDFGradientShader.h"
-#include "src/pdf/SkPDFGraphicState.h"
-#include "src/pdf/SkPDFShader.h"
-#include "src/pdf/SkPDFTag.h"
-#include "src/pdf/SkPDFUtils.h"
-#include "src/utils/SkUTF.h"
+#include "core/SkStream.h"
+#include "docs/SkPDFDocument.h"
+#include "private/SkTo.h"
+#include "pdf/SkPDFDevice.h"
+#include "pdf/SkPDFFont.h"
+#include "pdf/SkPDFGradientShader.h"
+#include "pdf/SkPDFGraphicState.h"
+#include "pdf/SkPDFShader.h"
+#include "pdf/SkPDFTag.h"
+#include "pdf/SkPDFUtils.h"
+#include "utils/SkUTF.h"
 
 #include <utility>
 

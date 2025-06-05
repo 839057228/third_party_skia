@@ -6,12 +6,12 @@
 
 #include "SkGifImageReader.h"
 
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkCodecAnimation.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImageInfo.h"
-#include "src/codec/SkColorTable.h"
-#include "src/codec/SkSwizzler.h"
+#include "codec/SkCodec.h"
+#include "codec/SkCodecAnimation.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImageInfo.h"
+#include "codec/SkColorTable.h"
+#include "codec/SkSwizzler.h"
 
 /*
  *

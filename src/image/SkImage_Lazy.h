@@ -8,12 +8,12 @@
 #ifndef SkImage_Lazy_DEFINED
 #define SkImage_Lazy_DEFINED
 
-#include "include/private/SkIDChangeListener.h"
-#include "include/private/SkMutex.h"
-#include "src/image/SkImage_Base.h"
+#include "private/SkIDChangeListener.h"
+#include "private/SkMutex.h"
+#include "image/SkImage_Base.h"
 
 #if SK_SUPPORT_GPU
-#include "include/core/SkYUVAPixmaps.h"
+#include "core/SkYUVAPixmaps.h"
 #endif
 
 class SharedGenerator;

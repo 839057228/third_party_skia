@@ -8,10 +8,10 @@
 #ifndef SKSL_CONSTRUCTOR_MATRIX_RESIZE
 #define SKSL_CONSTRUCTOR_MATRIX_RESIZE
 
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/ir/SkSLConstructor.h"
-#include "src/sksl/ir/SkSLExpression.h"
-#include "src/sksl/ir/SkSLLiteral.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/ir/SkSLConstructor.h"
+#include "sksl/ir/SkSLExpression.h"
+#include "sksl/ir/SkSLLiteral.h"
 
 #include <memory>
 

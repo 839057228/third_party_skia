@@ -4,24 +4,24 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkString.h"
-#include "include/core/SkUnPreMultiply.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkBlendModePriv.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkMaskFilterBase.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkStringUtils.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/core/SkXfermodePriv.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkString.h"
+#include "core/SkUnPreMultiply.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkBlendModePriv.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkMaskFilterBase.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkStringUtils.h"
+#include "core/SkWriteBuffer.h"
+#include "core/SkXfermodePriv.h"
 
 #ifdef SK_SUPPORT_LEGACY_DRAWLOOPER
 
-#include "include/effects/SkBlurDrawLooper.h"
-#include "include/effects/SkLayerDrawLooper.h"
+#include "effects/SkBlurDrawLooper.h"
+#include "effects/SkLayerDrawLooper.h"
 
 SkLayerDrawLooper::LayerInfo::LayerInfo() {
     fPaintBits = 0;                     // ignore our paint fields

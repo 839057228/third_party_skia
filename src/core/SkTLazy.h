@@ -8,7 +8,7 @@
 #ifndef SkTLazy_DEFINED
 #define SkTLazy_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #include <new>
 #include <type_traits>
 #include <utility>

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
-#include "src/core/SkFontDescriptor.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
+#include "core/SkFontDescriptor.h"
 
 enum {
     kInvalid        = 0x00,

@@ -8,8 +8,8 @@
 #ifndef GrOnFlushResourceProvider_DEFINED
 #define GrOnFlushResourceProvider_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "src/gpu/GrDeferredUpload.h"
+#include "core/SkSpan.h"
+#include "gpu/GrDeferredUpload.h"
 
 class GrCaps;
 class GrDrawingManager;

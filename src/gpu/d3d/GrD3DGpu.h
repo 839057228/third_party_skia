@@ -8,14 +8,14 @@
 #ifndef GrD3DGpu_DEFINED
 #define GrD3DGpu_DEFINED
 
-#include "include/private/SkDeque.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrSemaphore.h"
-#include "src/gpu/GrStagingBufferManager.h"
-#include "src/gpu/d3d/GrD3DCaps.h"
-#include "src/gpu/d3d/GrD3DCommandList.h"
-#include "src/gpu/d3d/GrD3DResourceProvider.h"
+#include "private/SkDeque.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrSemaphore.h"
+#include "gpu/GrStagingBufferManager.h"
+#include "gpu/d3d/GrD3DCaps.h"
+#include "gpu/d3d/GrD3DCommandList.h"
+#include "gpu/d3d/GrD3DResourceProvider.h"
 
 struct GrD3DBackendContext;
 class GrD3DOpsRenderPass;

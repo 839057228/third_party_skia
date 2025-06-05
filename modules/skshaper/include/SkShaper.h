@@ -8,15 +8,15 @@
 #ifndef SkShaper_DEFINED
 #define SkShaper_DEFINED
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTextBlob.h"
-#include "include/core/SkTypes.h"
+#include "core/SkFontMgr.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkTextBlob.h"
+#include "core/SkTypes.h"
 
 #ifdef USE_SKIA_TXT
-#include "modules/skparagraph/include/drawing.h"
+#include "skparagraph/include/drawing.h"
 #endif
 
 #include <memory>

@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/mtl/GrMtlPipelineState.h"
+#include "gpu/mtl/GrMtlPipelineState.h"
 
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/GrXferProcessor.h"
-#include "src/gpu/effects/GrTextureEffect.h"
-#include "src/gpu/mtl/GrMtlBuffer.h"
-#include "src/gpu/mtl/GrMtlFramebuffer.h"
-#include "src/gpu/mtl/GrMtlGpu.h"
-#include "src/gpu/mtl/GrMtlRenderCommandEncoder.h"
-#include "src/gpu/mtl/GrMtlTexture.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrTexture.h"
+#include "gpu/GrXferProcessor.h"
+#include "gpu/effects/GrTextureEffect.h"
+#include "gpu/mtl/GrMtlBuffer.h"
+#include "gpu/mtl/GrMtlFramebuffer.h"
+#include "gpu/mtl/GrMtlGpu.h"
+#include "gpu/mtl/GrMtlRenderCommandEncoder.h"
+#include "gpu/mtl/GrMtlTexture.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

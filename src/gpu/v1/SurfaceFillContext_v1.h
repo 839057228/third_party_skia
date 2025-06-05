@@ -8,12 +8,12 @@
 #ifndef SurfaceFillContext_v1_DEFINED
 #define SurfaceFillContext_v1_DEFINED
 
-#include "include/core/SkSize.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrImageInfo.h"
-#include "src/gpu/GrSwizzle.h"
-#include "src/gpu/SurfaceFillContext.h"
-#include "src/gpu/ops/OpsTask.h"
+#include "core/SkSize.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrImageInfo.h"
+#include "gpu/GrSwizzle.h"
+#include "gpu/SurfaceFillContext.h"
+#include "gpu/ops/OpsTask.h"
 
 #include <array>
 #include <tuple>

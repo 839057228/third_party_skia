@@ -8,12 +8,12 @@
 #ifndef GrMtlRenderTarget_DEFINED
 #define GrMtlRenderTarget_DEFINED
 
-#include "src/gpu/GrRenderTarget.h"
+#include "gpu/GrRenderTarget.h"
 
-#include "include/gpu/GrBackendSurface.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/mtl/GrMtlAttachment.h"
-#include "src/gpu/mtl/GrMtlFramebuffer.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrGpu.h"
+#include "gpu/mtl/GrMtlAttachment.h"
+#include "gpu/mtl/GrMtlFramebuffer.h"
 
 #import <Metal/Metal.h>
 

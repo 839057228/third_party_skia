@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrGeometryProcessor.h"
+#include "gpu/GrGeometryProcessor.h"
 
-#include "src/core/SkMatrixPriv.h"
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
+#include "core/SkMatrixPriv.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/glsl/GrGLSLVarying.h"
 
 #include <queue>
 

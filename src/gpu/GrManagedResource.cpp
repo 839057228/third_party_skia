@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrManagedResource.h"
+#include "gpu/GrManagedResource.h"
 
-#include "src/gpu/GrGpuResourcePriv.h"
-#include "src/gpu/GrTexture.h"
+#include "gpu/GrGpuResourcePriv.h"
+#include "gpu/GrTexture.h"
 
 
 #ifdef SK_TRACE_MANAGED_RESOURCES

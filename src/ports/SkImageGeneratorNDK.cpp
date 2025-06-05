@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkImageGenerator.h"
-#include "include/core/SkImageInfo.h"
-#include "include/ports/SkImageGeneratorNDK.h"
-#include "src/ports/SkNDKConversions.h"
+#include "core/SkImageGenerator.h"
+#include "core/SkImageInfo.h"
+#include "ports/SkImageGeneratorNDK.h"
+#include "ports/SkNDKConversions.h"
 
 #include <android/bitmap.h>
 #include <android/data_space.h>

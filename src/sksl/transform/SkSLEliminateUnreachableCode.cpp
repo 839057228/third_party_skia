@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkSLStatement.h"
-#include "src/sksl/ir/SkSLFunctionDefinition.h"
-#include "src/sksl/ir/SkSLIfStatement.h"
-#include "src/sksl/ir/SkSLNop.h"
-#include "src/sksl/ir/SkSLProgram.h"
-#include "src/sksl/transform/SkSLProgramWriter.h"
-#include "src/sksl/transform/SkSLTransform.h"
+#include "private/SkSLStatement.h"
+#include "sksl/ir/SkSLFunctionDefinition.h"
+#include "sksl/ir/SkSLIfStatement.h"
+#include "sksl/ir/SkSLNop.h"
+#include "sksl/ir/SkSLProgram.h"
+#include "sksl/transform/SkSLProgramWriter.h"
+#include "sksl/transform/SkSLTransform.h"
 
 #include <stack>
 

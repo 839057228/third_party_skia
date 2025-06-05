@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if defined(SK_BUILD_FOR_ANDROID) && __ANDROID_API__ >= 26
 #define GL_GLEXT_PROTOTYPES
 #define EGL_EGLEXT_PROTOTYPES
 
-#include "src/gpu/GrAHardwareBufferUtils.h"
+#include "gpu/GrAHardwareBufferUtils.h"
 
 #include <android/hardware_buffer.h>
 #include <EGL/egl.h>
@@ -19,15 +19,15 @@
 #include <GLES/gl.h>
 #include <GLES/glext.h>
 
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/gl/GrGLTypes.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/gl/GrGLDefines.h"
-#include "src/gpu/gl/GrGLUtil.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/gl/GrGLTypes.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/gl/GrGLDefines.h"
+#include "gpu/gl/GrGLUtil.h"
 
 #ifdef SK_VULKAN
-#include "src/gpu/vk/GrVkCaps.h"
-#include "src/gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkCaps.h"
+#include "gpu/vk/GrVkGpu.h"
 #endif
 
 #define PROT_CONTENT_EXT_STR "EGL_EXT_protected_content"

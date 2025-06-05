@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRect.h"
+#include "core/SkRect.h"
 
-#include "include/private/SkMalloc.h"
-#include "src/core/SkRectPriv.h"
+#include "private/SkMalloc.h"
+#include "core/SkRectPriv.h"
 
 void SkIRect::dump(std::string& desc, int depth) const {
     std::string split(depth, '\t');
@@ -62,7 +62,7 @@ void SkRect::toQuad(SkPoint quad[4]) const {
     quad[3].set(fLeft, fBottom);
 }
 
-#include "include/private/SkNx.h"
+#include "private/SkNx.h"
 
 bool SkRect::setBoundsCheck(const SkPoint pts[], int count) {
     SkASSERT((pts && count > 0) || count == 0);
@@ -147,8 +147,8 @@ void SkRect::join(const SkRect& r) {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
-#include "include/core/SkString.h"
-#include "src/core/SkStringUtils.h"
+#include "core/SkString.h"
+#include "core/SkStringUtils.h"
 
 static const char* set_scalar(SkString* storage, SkScalar value, SkScalarAsStringType asType) {
     storage->reset();

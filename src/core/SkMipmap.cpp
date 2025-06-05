@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkHalf.h"
-#include "include/private/SkImageInfoPriv.h"
-#include "include/private/SkNx.h"
-#include "include/private/SkTo.h"
-#include "include/private/SkVx.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkMipmap.h"
-#include "src/core/SkMipmapBuilder.h"
+#include "core/SkBitmap.h"
+#include "core/SkTypes.h"
+#include "private/SkColorData.h"
+#include "private/SkHalf.h"
+#include "private/SkImageInfoPriv.h"
+#include "private/SkNx.h"
+#include "private/SkTo.h"
+#include "private/SkVx.h"
+#include "core/SkMathPriv.h"
+#include "core/SkMipmap.h"
+#include "core/SkMipmapBuilder.h"
 #include <new>
 
 //
@@ -822,11 +822,11 @@ bool SkMipmap::getLevel(int index, Level* levelPtr) const {
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
 
-#include "include/core/SkImageGenerator.h"
-#include "include/core/SkStream.h"
-#include "include/encode/SkPngEncoder.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkImageGenerator.h"
+#include "core/SkStream.h"
+#include "encode/SkPngEncoder.h"
+#include "core/SkReadBuffer.h"
+#include "SkWriteBuffer.h"
 
 static sk_sp<SkData> encode_to_data(const SkPixmap& pm) {
     SkDynamicMemoryWStream stream;

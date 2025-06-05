@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFlattenable.h"
+#include "core/SkFlattenable.h"
 
 #if defined(SK_DISABLE_EFFECT_DESERIALIZATION)
 
@@ -14,46 +14,46 @@
 
 #else
 
-    #include "include/core/SkBBHFactory.h"
-    #include "include/core/SkColorFilter.h"
-    #include "include/core/SkPathEffect.h"
-    #include "include/effects/Sk1DPathEffect.h"
-    #include "include/effects/Sk2DPathEffect.h"
-    #include "include/effects/SkCornerPathEffect.h"
-    #include "include/effects/SkDiscretePathEffect.h"
-    #include "include/effects/SkGradientShader.h"
-    #include "include/effects/SkOverdrawColorFilter.h"
-    #include "include/effects/SkPerlinNoiseShader.h"
-    #include "include/effects/SkShaderMaskFilter.h"
-    #include "include/effects/SkTableColorFilter.h"
-    #include "src/core/SkBlendModeBlender.h"
-    #include "src/core/SkColorFilter_Matrix.h"
-    #include "src/core/SkImageFilter_Base.h"
-    #include "src/core/SkRecordedDrawable.h"
-    #include "src/effects/SkDashImpl.h"
-    #include "src/effects/SkEmbossMaskFilter.h"
-    #include "src/effects/SkOpPE.h"
-    #include "src/effects/SkTrimPE.h"
-    #include "src/shaders/SkBitmapProcShader.h"
-    #include "src/shaders/SkColorFilterShader.h"
-    #include "src/shaders/SkColorShader.h"
-    #include "src/shaders/SkComposeShader.h"
-    #include "src/shaders/SkEmptyShader.h"
-    #include "src/shaders/SkImageShader.h"
-    #include "src/shaders/SkLocalMatrixShader.h"
-    #include "src/shaders/SkPictureShader.h"
-    #include "src/shaders/SkShaderBase.h"
+    #include "core/SkBBHFactory.h"
+    #include "core/SkColorFilter.h"
+    #include "core/SkPathEffect.h"
+    #include "effects/Sk1DPathEffect.h"
+    #include "effects/Sk2DPathEffect.h"
+    #include "effects/SkCornerPathEffect.h"
+    #include "effects/SkDiscretePathEffect.h"
+    #include "effects/SkGradientShader.h"
+    #include "effects/SkOverdrawColorFilter.h"
+    #include "effects/SkPerlinNoiseShader.h"
+    #include "effects/SkShaderMaskFilter.h"
+    #include "effects/SkTableColorFilter.h"
+    #include "core/SkBlendModeBlender.h"
+    #include "core/SkColorFilter_Matrix.h"
+    #include "core/SkImageFilter_Base.h"
+    #include "core/SkRecordedDrawable.h"
+    #include "effects/SkDashImpl.h"
+    #include "effects/SkEmbossMaskFilter.h"
+    #include "effects/SkOpPE.h"
+    #include "effects/SkTrimPE.h"
+    #include "shaders/SkBitmapProcShader.h"
+    #include "shaders/SkColorFilterShader.h"
+    #include "shaders/SkColorShader.h"
+    #include "shaders/SkComposeShader.h"
+    #include "shaders/SkEmptyShader.h"
+    #include "shaders/SkImageShader.h"
+    #include "shaders/SkLocalMatrixShader.h"
+    #include "shaders/SkPictureShader.h"
+    #include "shaders/SkShaderBase.h"
 
-    #include "include/effects/SkImageFilters.h"
-    #include "src/core/SkLocalMatrixImageFilter.h"
-    #include "src/core/SkMatrixImageFilter.h"
+    #include "effects/SkImageFilters.h"
+    #include "core/SkLocalMatrixImageFilter.h"
+    #include "core/SkMatrixImageFilter.h"
 
 #ifdef SK_ENABLE_SKSL
-    #include "include/effects/SkRuntimeEffect.h"
+    #include "effects/SkRuntimeEffect.h"
 #endif
 
 #ifdef SK_SUPPORT_LEGACY_DRAWLOOPER
-    #include "include/effects/SkLayerDrawLooper.h"
+    #include "effects/SkLayerDrawLooper.h"
 #endif
 
     /**

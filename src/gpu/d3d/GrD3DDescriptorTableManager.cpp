@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/d3d/GrD3DDescriptorTableManager.h"
+#include "gpu/d3d/GrD3DDescriptorTableManager.h"
 
-#include "src/gpu/d3d/GrD3DGpu.h"
+#include "gpu/d3d/GrD3DGpu.h"
 
 GrD3DDescriptorTableManager::GrD3DDescriptorTableManager(GrD3DGpu* gpu)
     : fShaderViewDescriptorPool(gpu, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV)

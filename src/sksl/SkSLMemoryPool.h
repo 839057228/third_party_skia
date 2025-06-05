@@ -10,11 +10,11 @@
 
 #include <memory>
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if SK_SUPPORT_GPU
 
-#include "src/gpu/GrMemoryPool.h"
+#include "gpu/GrMemoryPool.h"
 
 namespace SkSL {
 using MemoryPool = ::GrMemoryPool;

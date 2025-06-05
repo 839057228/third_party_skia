@@ -8,11 +8,11 @@
 #ifndef GrTriangulator_DEFINED
 #define GrTriangulator_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/private/SkColorData.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/gpu/GrColor.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "private/SkColorData.h"
+#include "core/SkArenaAlloc.h"
+#include "gpu/GrColor.h"
 
 class GrEagerVertexAllocator;
 struct SkRect;

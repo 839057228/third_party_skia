@@ -7,8 +7,8 @@
 #ifndef GrUtil_DEFINED
 #define GrUtil_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
 
 class GrStyle;
 class SkMatrix;

@@ -8,9 +8,9 @@
 #ifndef SkChecksum_opts_DEFINED
 #define SkChecksum_opts_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkChecksum.h"
-#include "src/core/SkUtils.h"   // sk_unaligned_load
+#include "core/SkTypes.h"
+#include "private/SkChecksum.h"
+#include "core/SkUtils.h"   // sk_unaligned_load
 
 // This function is designed primarily to deliver consistent results no matter the platform,
 // but then also is optimized for speed on modern machines with CRC32c instructions.

@@ -4,8 +4,8 @@
 #ifndef SkVM_opts_DEFINED
 #define SkVM_opts_DEFINED
 
-#include "include/private/SkVx.h"
-#include "src/core/SkVM.h"
+#include "private/SkVx.h"
+#include "core/SkVM.h"
 
 template <int N>
 static inline skvx::Vec<N,int> gather32(const int* ptr, const skvx::Vec<N,int>& ix) {

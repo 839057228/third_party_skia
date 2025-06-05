@@ -8,9 +8,9 @@
 #ifndef SkLRUCache_DEFINED
 #define SkLRUCache_DEFINED
 
-#include "include/private/SkChecksum.h"
-#include "include/private/SkTHash.h"
-#include "src/core/SkTInternalLList.h"
+#include "private/SkChecksum.h"
+#include "private/SkTHash.h"
+#include "SkTInternalLList.h"
 
 /**
  * A generic LRU cache.

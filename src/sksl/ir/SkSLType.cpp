@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/ir/SkSLType.h"
+#include "sksl/ir/SkSLType.h"
 
-#include "src/sksl/SkSLConstantFolder.h"
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/ir/SkSLConstructor.h"
-#include "src/sksl/ir/SkSLConstructorArrayCast.h"
-#include "src/sksl/ir/SkSLConstructorCompoundCast.h"
-#include "src/sksl/ir/SkSLConstructorScalarCast.h"
-#include "src/sksl/ir/SkSLProgram.h"
-#include "src/sksl/ir/SkSLSymbolTable.h"
-#include "src/sksl/ir/SkSLType.h"
+#include "sksl/SkSLConstantFolder.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/ir/SkSLConstructor.h"
+#include "sksl/ir/SkSLConstructorArrayCast.h"
+#include "sksl/ir/SkSLConstructorCompoundCast.h"
+#include "sksl/ir/SkSLConstructorScalarCast.h"
+#include "sksl/ir/SkSLProgram.h"
+#include "sksl/ir/SkSLSymbolTable.h"
+#include "sksl/ir/SkSLType.h"
 
 namespace SkSL {
 

@@ -9,12 +9,12 @@
 #ifndef GrTexture_DEFINED
 #define GrTexture_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrSurface.h"
+#include "core/SkImage.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrBackendSurface.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrSurface.h"
 
 class GrTexture : virtual public GrSurface {
 public:

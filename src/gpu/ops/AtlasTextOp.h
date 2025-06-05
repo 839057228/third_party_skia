@@ -8,9 +8,9 @@
 #ifndef AtlasTextOp_DEFINED
 #define AtlasTextOp_DEFINED
 
-#include "src/gpu/effects/GrDistanceFieldGeoProc.h"
-#include "src/gpu/ops/GrMeshDrawOp.h"
-#include "src/gpu/text/GrTextBlob.h"
+#include "gpu/effects/GrDistanceFieldGeoProc.h"
+#include "gpu/ops/GrMeshDrawOp.h"
+#include "gpu/text/GrTextBlob.h"
 
 class GrRecordingContext;
 

@@ -8,8 +8,8 @@
 #ifndef SkColorFilterShader_DEFINED
 #define SkColorFilterShader_DEFINED
 
-#include "src/core/SkColorFilterBase.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkColorFilterBase.h"
+#include "shaders/SkShaderBase.h"
 
 class SkArenaAlloc;
 

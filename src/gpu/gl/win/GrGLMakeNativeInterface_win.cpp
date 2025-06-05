@@ -4,14 +4,14 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_WIN)
 
-#include "src/core/SkLeanWindows.h"
+#include "core/SkLeanWindows.h"
 
-#include "include/gpu/gl/GrGLAssembleInterface.h"
-#include "include/gpu/gl/GrGLInterface.h"
-#include "src/gpu/gl/GrGLUtil.h"
+#include "gpu/gl/GrGLAssembleInterface.h"
+#include "gpu/gl/GrGLInterface.h"
+#include "gpu/gl/GrGLUtil.h"
 
 #include <memory>
 #include <type_traits>

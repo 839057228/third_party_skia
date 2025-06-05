@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/lex/DFA.h"
-#include "src/sksl/lex/TransitionTable.h"
+#include "sksl/lex/DFA.h"
+#include "sksl/lex/TransitionTable.h"
 
 #include <algorithm>
 #include <array>

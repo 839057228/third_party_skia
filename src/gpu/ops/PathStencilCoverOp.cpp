@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/PathStencilCoverOp.h"
+#include "gpu/ops/PathStencilCoverOp.h"
 
-#include "src/gpu/GrEagerVertexAllocator.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelper.h"
-#include "src/gpu/tessellate/AffineMatrix.h"
-#include "src/gpu/tessellate/MiddleOutPolygonTriangulator.h"
-#include "src/gpu/tessellate/PathCurveTessellator.h"
-#include "src/gpu/tessellate/PathWedgeTessellator.h"
-#include "src/gpu/tessellate/Tessellation.h"
-#include "src/gpu/tessellate/shaders/GrPathTessellationShader.h"
+#include "gpu/GrEagerVertexAllocator.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLVarying.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelper.h"
+#include "gpu/tessellate/AffineMatrix.h"
+#include "gpu/tessellate/MiddleOutPolygonTriangulator.h"
+#include "gpu/tessellate/PathCurveTessellator.h"
+#include "gpu/tessellate/PathWedgeTessellator.h"
+#include "gpu/tessellate/Tessellation.h"
+#include "gpu/tessellate/shaders/GrPathTessellationShader.h"
 
 namespace {
 

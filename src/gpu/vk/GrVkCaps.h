@@ -8,8 +8,8 @@
 #ifndef GrVkCaps_DEFINED
 #define GrVkCaps_DEFINED
 
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/GrCaps.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/GrCaps.h"
 
 class GrShaderCaps;
 class GrVkExtensions;

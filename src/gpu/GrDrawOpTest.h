@@ -8,8 +8,8 @@
 #ifndef GrDrawOpTest_DEFINED
 #define GrDrawOpTest_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/gpu/GrTestUtils.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrTestUtils.h"
 
 #if GR_TEST_UTILS
 

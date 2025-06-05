@@ -11,10 +11,10 @@
 #include <map>
 #include <mutex>
 
-#include "include/gpu/vk/GrVkMemoryAllocator.h"
-#include "include/gpu/vk/GrVkTypes.h"
-#include "include/private/GrTypesPriv.h"
-#include "include/private/SkTArray.h"
+#include "gpu/vk/GrVkMemoryAllocator.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "private/GrTypesPriv.h"
+#include "private/SkTArray.h"
 
 class GrVkGpu;
 

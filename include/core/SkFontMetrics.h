@@ -8,7 +8,7 @@
 #ifndef SkFontMetrics_DEFINED
 #define SkFontMetrics_DEFINED
 
-#include "include/core/SkScalar.h"
+#include "SkScalar.h"
 
 /** \class SkFontMetrics
     The metrics of an SkFont.

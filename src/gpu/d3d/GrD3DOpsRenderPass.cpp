@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/d3d/GrD3DOpsRenderPass.h"
+#include "gpu/d3d/GrD3DOpsRenderPass.h"
 
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrStencilSettings.h"
-#include "src/gpu/d3d/GrD3DBuffer.h"
-#include "src/gpu/d3d/GrD3DCommandSignature.h"
-#include "src/gpu/d3d/GrD3DGpu.h"
-#include "src/gpu/d3d/GrD3DPipelineState.h"
-#include "src/gpu/d3d/GrD3DPipelineStateBuilder.h"
-#include "src/gpu/d3d/GrD3DRenderTarget.h"
-#include "src/gpu/d3d/GrD3DTexture.h"
-#include "src/gpu/effects/GrTextureEffect.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrStencilSettings.h"
+#include "gpu/d3d/GrD3DBuffer.h"
+#include "gpu/d3d/GrD3DCommandSignature.h"
+#include "gpu/d3d/GrD3DGpu.h"
+#include "gpu/d3d/GrD3DPipelineState.h"
+#include "gpu/d3d/GrD3DPipelineStateBuilder.h"
+#include "gpu/d3d/GrD3DRenderTarget.h"
+#include "gpu/d3d/GrD3DTexture.h"
+#include "gpu/effects/GrTextureEffect.h"
 
 #ifdef SK_DEBUG
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrDirectContextPriv.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrDirectContextPriv.h"
 #endif
 
 GrD3DOpsRenderPass::GrD3DOpsRenderPass(GrD3DGpu* gpu) : fGpu(gpu) {}

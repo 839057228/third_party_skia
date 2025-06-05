@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLConstantFolder.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/ir/SkSLConstructorCompound.h"
+#include "sksl/SkSLConstantFolder.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/ir/SkSLConstructorCompound.h"
 
 #include <algorithm>
 #include <numeric>

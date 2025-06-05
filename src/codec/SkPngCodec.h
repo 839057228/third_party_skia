@@ -7,13 +7,13 @@
 #ifndef SkPngCodec_DEFINED
 #define SkPngCodec_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkEncodedImageFormat.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPngChunkReader.h"
-#include "include/core/SkRefCnt.h"
-#include "src/codec/SkColorTable.h"
-#include "src/codec/SkSwizzler.h"
+#include "codec/SkCodec.h"
+#include "core/SkEncodedImageFormat.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPngChunkReader.h"
+#include "core/SkRefCnt.h"
+#include "codec/SkColorTable.h"
+#include "codec/SkSwizzler.h"
 
 class SkStream;
 

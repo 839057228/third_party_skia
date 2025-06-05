@@ -5,13 +5,13 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/vk/GrVkFramebuffer.h"
+#include "gpu/vk/GrVkFramebuffer.h"
 
-#include "src/gpu/vk/GrVkCommandBuffer.h"
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkImage.h"
-#include "src/gpu/vk/GrVkImageView.h"
-#include "src/gpu/vk/GrVkRenderPass.h"
+#include "gpu/vk/GrVkCommandBuffer.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkImage.h"
+#include "gpu/vk/GrVkImageView.h"
+#include "gpu/vk/GrVkRenderPass.h"
 
 sk_sp<const GrVkFramebuffer> GrVkFramebuffer::Make(
         GrVkGpu* gpu,

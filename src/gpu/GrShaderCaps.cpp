@@ -6,9 +6,9 @@
  */
 
 
-#include "src/gpu/GrShaderCaps.h"
+#include "gpu/GrShaderCaps.h"
 
-#include "include/gpu/GrContextOptions.h"
+#include "gpu/GrContextOptions.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -82,7 +82,7 @@ GrShaderCaps::GrShaderCaps() {
 }
 
 #ifdef SK_ENABLE_DUMP_GPU
-#include "src/utils/SkJSONWriter.h"
+#include "utils/SkJSONWriter.h"
 
 void GrShaderCaps::dumpJSON(SkJSONWriter* writer) const {
     writer->beginObject();

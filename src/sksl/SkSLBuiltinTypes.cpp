@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLBuiltinTypes.h"
+#include "sksl/SkSLBuiltinTypes.h"
 
-#include "include/private/SkSLModifiers.h"
-#include "src/sksl/SkSLCompiler.h"
-#include "src/sksl/ir/SkSLExpression.h"
-#include "src/sksl/spirv.h"
+#include "private/SkSLModifiers.h"
+#include "sksl/SkSLCompiler.h"
+#include "sksl/ir/SkSLExpression.h"
+#include "sksl/spirv.h"
 
 namespace SkSL {
 

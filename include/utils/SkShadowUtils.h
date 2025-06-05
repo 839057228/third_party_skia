@@ -8,10 +8,10 @@
 #ifndef SkShadowUtils_DEFINED
 #define SkShadowUtils_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPoint3.h"
-#include "include/core/SkScalar.h"
-#include "include/private/SkShadowFlags.h"
+#include "core/SkColor.h"
+#include "core/SkPoint3.h"
+#include "core/SkScalar.h"
+#include "private/SkShadowFlags.h"
 
 class SkCanvas;
 class SkMatrix;

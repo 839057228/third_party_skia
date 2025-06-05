@@ -5,7 +5,7 @@
 #ifndef SkGifCodec_DEFINED
 #define SkGifCodec_DEFINED
 
-#include "include/codec/SkCodec.h"
+#include "codec/SkCodec.h"
 
 namespace SkGifCodec {
 

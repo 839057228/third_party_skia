@@ -8,10 +8,10 @@
 #ifndef GrGlyph_DEFINED
 #define GrGlyph_DEFINED
 
-#include "include/private/GrTypesPriv.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkMask.h"
-#include "src/gpu/GrDrawOpAtlas.h"
+#include "private/GrTypesPriv.h"
+#include "core/SkGlyph.h"
+#include "core/SkMask.h"
+#include "gpu/GrDrawOpAtlas.h"
 
 class GrGlyph {
 public:

@@ -8,7 +8,7 @@
 #ifndef GrFPArgs_DEFINED
 #define GrFPArgs_DEFINED
 
-#include "include/core/SkMatrix.h"
+#include "core/SkMatrix.h"
 
 class GrColorInfo;
 class GrRecordingContext;

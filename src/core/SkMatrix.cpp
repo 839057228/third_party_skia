@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMatrix.h"
+#include "core/SkMatrix.h"
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPoint3.h"
-#include "include/core/SkRSXform.h"
-#include "include/core/SkString.h"
-#include "include/private/SkFloatBits.h"
-#include "include/private/SkNx.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkPathPriv.h"
+#include "core/SkPaint.h"
+#include "core/SkPoint3.h"
+#include "core/SkRSXform.h"
+#include "core/SkString.h"
+#include "private/SkFloatBits.h"
+#include "private/SkNx.h"
+#include "private/SkTo.h"
+#include "core/SkMathPriv.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkPathPriv.h"
 
 #include <cstddef>
 #include <utility>
@@ -1641,8 +1641,8 @@ void SkMatrix::dump(std::string& desc, int depth) const {
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "src/core/SkMatrixUtils.h"
-#include "src/core/SkSamplingPriv.h"
+#include "core/SkMatrixUtils.h"
+#include "SkSamplingPriv.h"
 
 bool SkTreatAsSprite(const SkMatrix& mat, const SkISize& size, const SkSamplingOptions& sampling,
                      const SkPaint& paint) {

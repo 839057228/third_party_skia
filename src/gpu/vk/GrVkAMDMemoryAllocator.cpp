@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/vk/GrVkAMDMemoryAllocator.h"
+#include "gpu/vk/GrVkAMDMemoryAllocator.h"
 
 #include <semaphore>
 #include <thread>
 
-#include "include/core/SkExecutor.h"
-#include "include/core/SkLog.h"
-#include "include/gpu/vk/GrVkExtensions.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/vk/GrVkInterface.h"
-#include "src/gpu/vk/GrVkMemory.h"
-#include "src/gpu/vk/GrVkUtil.h"
-#include "src/core/SkUtils.h"
+#include "core/SkExecutor.h"
+#include "core/SkLog.h"
+#include "gpu/vk/GrVkExtensions.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/vk/GrVkInterface.h"
+#include "gpu/vk/GrVkMemory.h"
+#include "gpu/vk/GrVkUtil.h"
+#include "core/SkUtils.h"
 
 static SkExecutor& GetThreadPool() {
     static std::unique_ptr<SkExecutor> executor = SkExecutor::MakeFIFOThreadPool(1, false);

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrSPIRVUniformHandler.h"
+#include "gpu/GrSPIRVUniformHandler.h"
 
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
 
 GrSPIRVUniformHandler::GrSPIRVUniformHandler(GrGLSLProgramBuilder* program)
     : INHERITED(program)

@@ -7,11 +7,11 @@
 #ifndef GrMockTexture_DEFINED
 #define GrMockTexture_DEFINED
 
-#include "include/gpu/mock/GrMockTypes.h"
-#include "src/gpu/GrAttachment.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/mock/GrMockGpu.h"
+#include "gpu/mock/GrMockTypes.h"
+#include "gpu/GrAttachment.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrTexture.h"
+#include "gpu/mock/GrMockGpu.h"
 
 class GrMockTexture : public GrTexture {
 public:

@@ -75,7 +75,7 @@ mailing address.
 #include "SkGifImageReader.h"
 #include "SkLibGifCodec.h"
 
-#include "include/core/SkColorPriv.h"
+#include "core/SkColorPriv.h"
 
 #include <algorithm>
 #include <string.h>

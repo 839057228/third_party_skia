@@ -4,9 +4,9 @@
 * Use of this source code is governed by a BSD-style license that can be
 * found in the LICENSE file.
 */
-#include "src/pathops/SkOpContour.h"
-#include "src/pathops/SkPathWriter.h"
-#include "src/pathops/SkReduceOrder.h"
+#include "pathops/SkOpContour.h"
+#include "pathops/SkPathWriter.h"
+#include "pathops/SkReduceOrder.h"
 
 void SkOpContour::toPath(SkPathWriter* path) const {
     if (!this->count()) {

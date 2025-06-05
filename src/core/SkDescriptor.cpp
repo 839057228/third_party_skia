@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkDescriptor.h"
+#include "core/SkDescriptor.h"
 
 #include <new>
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkOpts.h"
+#include "core/SkTypes.h"
+#include "private/SkTo.h"
+#include "core/SkOpts.h"
 
 std::unique_ptr<SkDescriptor> SkDescriptor::Alloc(size_t length) {
     SkASSERT(SkAlign4(length) == length);

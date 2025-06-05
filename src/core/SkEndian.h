@@ -8,7 +8,7 @@
 #ifndef SkEndian_DEFINED
 #define SkEndian_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 /** \file SkEndian.h
 

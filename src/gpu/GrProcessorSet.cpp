@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkBlendModePriv.h"
-#include "src/gpu/GrAppliedClip.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrProcessorSet.h"
-#include "src/gpu/GrUserStencilSettings.h"
-#include "src/gpu/GrXferProcessor.h"
-#include "src/gpu/effects/GrPorterDuffXferProcessor.h"
+#include "core/SkBlendModePriv.h"
+#include "gpu/GrAppliedClip.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrProcessorSet.h"
+#include "gpu/GrUserStencilSettings.h"
+#include "gpu/GrXferProcessor.h"
+#include "gpu/effects/GrPorterDuffXferProcessor.h"
 
 const GrProcessorSet& GrProcessorSet::EmptySet() {
     static GrProcessorSet gEmpty(GrProcessorSet::Empty::kEmpty);

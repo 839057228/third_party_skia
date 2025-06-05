@@ -8,9 +8,9 @@
 #ifndef GrPersistentCacheEntry_DEFINED
 #define GrPersistentCacheEntry_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/sksl/ir/SkSLProgram.h"
+#include "core/SkData.h"
+#include "private/GrTypesPriv.h"
+#include "sksl/ir/SkSLProgram.h"
 
 class SkReadBuffer;
 

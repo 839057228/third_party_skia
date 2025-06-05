@@ -8,9 +8,9 @@
 #ifndef GrMtlCppUtil_DEFINED
 #define GrMtlCppUtil_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/gpu/mtl/GrMtlTypes.h"
-#include "include/private/GrTypesPriv.h"
+#include "core/SkImage.h"
+#include "gpu/mtl/GrMtlTypes.h"
+#include "private/GrTypesPriv.h"
 
 class GrBackendFormat;
 

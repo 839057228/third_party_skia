@@ -8,10 +8,10 @@
 #ifndef PathTessellateOp_DEFINED
 #define PathTessellateOp_DEFINED
 
-#include "src/gpu/ops/GrDrawOp.h"
-#include "src/gpu/tessellate/PathTessellator.h"
-#include "src/gpu/tessellate/Tessellation.h"
-#include "src/gpu/tessellate/shaders/GrTessellationShader.h"
+#include "gpu/ops/GrDrawOp.h"
+#include "gpu/tessellate/PathTessellator.h"
+#include "gpu/tessellate/Tessellation.h"
+#include "gpu/tessellate/shaders/GrTessellationShader.h"
 
 namespace skgpu::v1 {
 

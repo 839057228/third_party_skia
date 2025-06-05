@@ -8,9 +8,9 @@
 #ifndef tessellate_StrokeIterator_DEFINED
 #define tessellate_StrokeIterator_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkStrokeRec.h"
-#include "src/core/SkPathPriv.h"
+#include "core/SkPaint.h"
+#include "core/SkStrokeRec.h"
+#include "core/SkPathPriv.h"
 #include <array>
 
 namespace skgpu {

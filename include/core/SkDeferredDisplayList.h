@@ -8,15 +8,15 @@
 #ifndef SkDeferredDisplayList_DEFINED
 #define SkDeferredDisplayList_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurfaceCharacterization.h"
-#include "include/core/SkTypes.h"
+#include "SkRefCnt.h"
+#include "SkSurfaceCharacterization.h"
+#include "SkTypes.h"
 
 class SkDeferredDisplayListPriv;
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrRecordingContext.h"
-#include "include/private/SkTArray.h"
+#include "gpu/GrRecordingContext.h"
+#include "private/SkTArray.h"
 #include <map>
 class GrRenderTask;
 class GrRenderTargetProxy;

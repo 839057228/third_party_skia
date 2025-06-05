@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/sksl/DSLType.h"
+#include "sksl/DSLType.h"
 
-#include "src/sksl/SkSLThreadContext.h"
-#include "src/sksl/ir/SkSLConstructor.h"
-#include "src/sksl/ir/SkSLStructDefinition.h"
+#include "sksl/SkSLThreadContext.h"
+#include "sksl/ir/SkSLConstructor.h"
+#include "sksl/ir/SkSLStructDefinition.h"
 
 namespace SkSL {
 

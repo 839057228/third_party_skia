@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/GrContextOptions.h"
-#include "include/gpu/GrDirectContext.h"
-#include "src/core/SkOpts.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrProcessor.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrStencilSettings.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkPipelineState.h"
-#include "src/gpu/vk/GrVkPipelineStateBuilder.h"
-#include "src/gpu/vk/GrVkResourceProvider.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/GrDirectContext.h"
+#include "core/SkOpts.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrProcessor.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrStencilSettings.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkPipelineState.h"
+#include "gpu/vk/GrVkPipelineStateBuilder.h"
+#include "gpu/vk/GrVkResourceProvider.h"
 
 #ifdef SK_DEBUG
 // Display pipeline state cache usage

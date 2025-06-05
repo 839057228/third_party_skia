@@ -8,16 +8,16 @@
 #ifndef SkTextBlobPriv_DEFINED
 #define SkTextBlobPriv_DEFINED
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkTextBlob.h"
-#include "include/core/SkTypeface.h"
-#include "src/core/SkPaintPriv.h"
-#include "src/core/SkSafeMath.h"
+#include "core/SkColorFilter.h"
+#include "core/SkFont.h"
+#include "core/SkImageFilter.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkPathEffect.h"
+#include "core/SkShader.h"
+#include "core/SkTextBlob.h"
+#include "core/SkTypeface.h"
+#include "SkPaintPriv.h"
+#include "core/SkSafeMath.h"
 
 class SkReadBuffer;
 class SkWriteBuffer;

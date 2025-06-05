@@ -8,12 +8,12 @@
 #ifndef GrGLUtil_DEFINED
 #define GrGLUtil_DEFINED
 
-#include "include/gpu/gl/GrGLInterface.h"
-#include "include/private/GrTypesPriv.h"
-#include "include/private/SkImageInfoPriv.h"
-#include "src/gpu/GrDataUtils.h"
-#include "src/gpu/GrStencilSettings.h"
-#include "src/gpu/gl/GrGLDefines.h"
+#include "gpu/gl/GrGLInterface.h"
+#include "private/GrTypesPriv.h"
+#include "private/SkImageInfoPriv.h"
+#include "gpu/GrDataUtils.h"
+#include "gpu/GrStencilSettings.h"
+#include "gpu/gl/GrGLDefines.h"
 
 class SkMatrix;
 

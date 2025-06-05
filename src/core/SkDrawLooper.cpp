@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
-#include "src/core/SkArenaAlloc.h"
+#include "core/SkCanvas.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
+#include "core/SkArenaAlloc.h"
 
 #ifdef SK_SUPPORT_LEGACY_DRAWLOOPER
 
-#include "include/core/SkDrawLooper.h"
+#include "core/SkDrawLooper.h"
 
 void SkDrawLooper::Context::Info::applyToCTM(SkMatrix* ctm) const {
     if (fApplyPostCTM) {

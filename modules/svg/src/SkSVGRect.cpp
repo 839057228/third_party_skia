@@ -7,11 +7,11 @@
 
 #include <tuple>
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkRect.h"
-#include "modules/svg/include/SkSVGRect.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "core/SkCanvas.h"
+#include "core/SkRect.h"
+#include "svg/include/SkSVGRect.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGValue.h"
 
 SkSVGRect::SkSVGRect() : INHERITED(SkSVGTag::kRect) {}
 

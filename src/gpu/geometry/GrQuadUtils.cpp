@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/geometry/GrQuadUtils.h"
+#include "gpu/geometry/GrQuadUtils.h"
 
-#include "include/core/SkRect.h"
-#include "include/private/GrTypesPriv.h"
-#include "include/private/SkVx.h"
-#include "src/core/SkPathPriv.h"
-#include "src/gpu/geometry/GrQuad.h"
+#include "core/SkRect.h"
+#include "private/GrTypesPriv.h"
+#include "private/SkVx.h"
+#include "core/SkPathPriv.h"
+#include "gpu/geometry/GrQuad.h"
 
 using V4f = skvx::Vec<4, float>;
 using M4f = skvx::Vec<4, int32_t>;

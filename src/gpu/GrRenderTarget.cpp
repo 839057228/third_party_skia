@@ -6,13 +6,13 @@
  */
 
 
-#include "src/gpu/GrRenderTarget.h"
+#include "gpu/GrRenderTarget.h"
 
-#include "src/core/SkRectPriv.h"
-#include "src/gpu/GrAttachment.h"
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrStencilSettings.h"
+#include "core/SkRectPriv.h"
+#include "gpu/GrAttachment.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrStencilSettings.h"
 
 GrRenderTarget::GrRenderTarget(GrGpu* gpu,
                                const SkISize& dimensions,

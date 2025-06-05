@@ -6,9 +6,9 @@
  */
 
 
-#include "src/gpu/GrStencilSettings.h"
+#include "gpu/GrStencilSettings.h"
 
-#include "src/gpu/GrProcessor.h"
+#include "gpu/GrProcessor.h"
 
 constexpr const GrUserStencilSettings gUnused(
     GrUserStencilSettings::StaticInit<

@@ -5,13 +5,13 @@
  * found in the LICENSE file
  */
 
-#include "src/core/SkSpecialSurface.h"
+#include "core/SkSpecialSurface.h"
 
 #include <memory>
 
-#include "include/core/SkCanvas.h"
-#include "src/core/SkSpecialImage.h"
-#include "src/core/SkSurfacePriv.h"
+#include "core/SkCanvas.h"
+#include "core/SkSpecialImage.h"
+#include "core/SkSurfacePriv.h"
 
  ///////////////////////////////////////////////////////////////////////////////
 class SkSpecialSurface_Base : public SkSpecialSurface {
@@ -60,7 +60,7 @@ sk_sp<SkSpecialImage> SkSpecialSurface::makeImageSnapshot() {
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-#include "include/core/SkMallocPixelRef.h"
+#include "core/SkMallocPixelRef.h"
 
 class SkSpecialSurface_Raster : public SkSpecialSurface_Base {
 public:
@@ -118,8 +118,8 @@ sk_sp<SkSpecialSurface> SkSpecialSurface::MakeRaster(const SkImageInfo& info,
 
 #if SK_SUPPORT_GPU
 ///////////////////////////////////////////////////////////////////////////////
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrRecordingContextPriv.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrRecordingContextPriv.h"
 
 class SkSpecialSurface_Gpu : public SkSpecialSurface_Base {
 public:

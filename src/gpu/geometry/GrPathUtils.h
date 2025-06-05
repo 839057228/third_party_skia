@@ -8,12 +8,12 @@
 #ifndef GrPathUtils_DEFINED
 #define GrPathUtils_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/private/SkTArray.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPathPriv.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/GrVx.h"
+#include "core/SkRect.h"
+#include "private/SkTArray.h"
+#include "core/SkGeometry.h"
+#include "core/SkPathPriv.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/GrVx.h"
 
 class SkMatrix;
 

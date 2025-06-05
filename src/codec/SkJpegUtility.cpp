@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkJpegUtility.h"
+#include "codec/SkJpegUtility.h"
 
-#include "src/codec/SkCodecPriv.h"
+#include "codec/SkCodecPriv.h"
 
 /*
  * Call longjmp to continue execution on an error

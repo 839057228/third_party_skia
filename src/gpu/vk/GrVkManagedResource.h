@@ -8,7 +8,7 @@
 #ifndef GrVkManagedResource_DEFINED
 #define GrVkManagedResource_DEFINED
 
-#include "src/gpu/GrManagedResource.h"
+#include "gpu/GrManagedResource.h"
 
 class GrVkGpu;
 

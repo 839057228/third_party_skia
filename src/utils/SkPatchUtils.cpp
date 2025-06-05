@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/utils/SkPatchUtils.h"
+#include "utils/SkPatchUtils.h"
 
-#include "include/core/SkVertices.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkTPin.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkConvertPixels.h"
-#include "src/core/SkGeometry.h"
+#include "core/SkVertices.h"
+#include "private/SkColorData.h"
+#include "private/SkTPin.h"
+#include "private/SkTo.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkConvertPixels.h"
+#include "core/SkGeometry.h"
 
 namespace {
     enum CubicCtrlPts {

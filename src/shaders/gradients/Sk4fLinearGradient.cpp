@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPaint.h"
-#include "include/private/SkTPin.h"
-#include "src/shaders/gradients/Sk4fLinearGradient.h"
+#include "core/SkPaint.h"
+#include "private/SkTPin.h"
+#include "shaders/gradients/Sk4fLinearGradient.h"
 
 #include <cmath>
 #include <utility>

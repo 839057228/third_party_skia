@@ -8,7 +8,7 @@
 #ifndef SkStringView_DEFINED
 #define SkStringView_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "SkTypes.h"
 
 #include <algorithm>
 #include <cstring>

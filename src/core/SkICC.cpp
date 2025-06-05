@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkICC.h"
-#include "include/private/SkFixed.h"
-#include "src/core/SkAutoMalloc.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkEndian.h"
-#include "src/core/SkICCPriv.h"
-#include "src/core/SkMD5.h"
-#include "src/core/SkUtils.h"
+#include "core/SkICC.h"
+#include "private/SkFixed.h"
+#include "core/SkAutoMalloc.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkEndian.h"
+#include "core/SkICCPriv.h"
+#include "core/SkMD5.h"
+#include "core/SkUtils.h"
 #include <securec.h>
 
 static constexpr char kDescriptionTagBodyPrefix[12] =

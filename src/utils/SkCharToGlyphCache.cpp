@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkTFitsIn.h"
-#include "src/utils/SkCharToGlyphCache.h"
+#include "private/SkTFitsIn.h"
+#include "utils/SkCharToGlyphCache.h"
 
 SkCharToGlyphCache::SkCharToGlyphCache() {
     this->reset();

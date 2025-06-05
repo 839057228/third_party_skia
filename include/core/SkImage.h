@@ -8,16 +8,16 @@
 #ifndef SkImage_DEFINED
 #define SkImage_DEFINED
 
-#include "include/core/SkImageEncoder.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkTileMode.h"
+#include "SkImageEncoder.h"
+#include "SkImageInfo.h"
+#include "SkM44.h"
+#include "SkRefCnt.h"
+#include "SkSamplingOptions.h"
+#include "SkScalar.h"
+#include "SkShader.h"
+#include "SkTileMode.h"
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrTypes.h"
+#include "gpu/GrTypes.h"
 #endif
 #include <functional>  // std::function
 

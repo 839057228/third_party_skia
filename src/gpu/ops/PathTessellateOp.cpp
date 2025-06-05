@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/PathTessellateOp.h"
+#include "gpu/ops/PathTessellateOp.h"
 
-#include "src/gpu/GrAppliedClip.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/tessellate/PathWedgeTessellator.h"
-#include "src/gpu/tessellate/shaders/GrPathTessellationShader.h"
+#include "gpu/GrAppliedClip.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/tessellate/PathWedgeTessellator.h"
+#include "gpu/tessellate/shaders/GrPathTessellationShader.h"
 
 namespace skgpu::v1 {
 

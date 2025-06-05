@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImageGenerator.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkSurface.h"
-#include "src/core/SkTLazy.h"
-#include "src/image/SkImage_Base.h"
+#include "core/SkCanvas.h"
+#include "core/SkImageGenerator.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPicture.h"
+#include "core/SkSurface.h"
+#include "core/SkTLazy.h"
+#include "image/SkImage_Base.h"
 
 class SkPictureImageGenerator : public SkImageGenerator {
 public:
@@ -90,9 +90,9 @@ bool SkPictureImageGenerator::onGetPixels(const SkImageInfo& info, void* pixels,
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/SkGr.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/SkGr.h"
 
 GrSurfaceProxyView SkPictureImageGenerator::onGenerateTexture(GrRecordingContext* ctx,
                                                               const SkImageInfo& info,

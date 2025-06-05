@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/sfnt/SkOTTable_name.h"
+#include "sfnt/SkOTTable_name.h"
 
-#include "src/core/SkEndian.h"
-#include "src/core/SkStringUtils.h"
-#include "src/core/SkTSearch.h"
-#include "src/utils/SkUTF.h"
+#include "core/SkEndian.h"
+#include "core/SkStringUtils.h"
+#include "core/SkTSearch.h"
+#include "utils/SkUTF.h"
 
 static SkUnichar next_unichar_UTF16BE(const uint8_t** srcPtr, size_t* length) {
     SkASSERT(srcPtr && *srcPtr && length);

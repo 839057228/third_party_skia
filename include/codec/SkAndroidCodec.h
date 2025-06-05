@@ -8,10 +8,10 @@
 #ifndef SkAndroidCodec_DEFINED
 #define SkAndroidCodec_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkEncodedImageFormat.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypes.h"
+#include "SkCodec.h"
+#include "core/SkEncodedImageFormat.h"
+#include "core/SkStream.h"
+#include "core/SkTypes.h"
 
 /**
  *  Abstract interface defining image codec functionality that is necessary for

@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/encode/SkJpegEncoder.h"
-#include "include/encode/SkPngEncoder.h"
-#include "include/encode/SkWebpEncoder.h"
-#include "src/images/SkImageEncoderPriv.h"
+#include "core/SkBitmap.h"
+#include "encode/SkJpegEncoder.h"
+#include "encode/SkPngEncoder.h"
+#include "encode/SkWebpEncoder.h"
+#include "images/SkImageEncoderPriv.h"
 
 #ifndef SK_ENCODE_JPEG
 bool SkJpegEncoder::Encode(SkWStream*, const SkPixmap&, const Options&) { return false; }

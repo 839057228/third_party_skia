@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/sksl/DSLCase.h"
+#include "sksl/DSLCase.h"
 
-#include "include/private/SkSLStatement.h"
+#include "private/SkSLStatement.h"
 
 namespace SkSL {
 

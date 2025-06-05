@@ -8,7 +8,7 @@
 #ifndef GrWritePixelsTask_DEFINED
 #define GrWritePixelsTask_DEFINED
 
-#include "src/gpu/GrRenderTask.h"
+#include "gpu/GrRenderTask.h"
 
 class GrWritePixelsTask final : public GrRenderTask {
 public:

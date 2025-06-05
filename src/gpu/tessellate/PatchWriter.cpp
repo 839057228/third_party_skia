@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/tessellate/PatchWriter.h"
+#include "gpu/tessellate/PatchWriter.h"
 
-#include "src/gpu/tessellate/PathTessellator.h"
+#include "gpu/tessellate/PathTessellator.h"
 
 namespace skgpu {
 

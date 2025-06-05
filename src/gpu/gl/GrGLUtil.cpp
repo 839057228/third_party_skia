@@ -6,10 +6,10 @@
  */
 
 
-#include "include/core/SkMatrix.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrDataUtils.h"
-#include "src/gpu/gl/GrGLUtil.h"
+#include "core/SkMatrix.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrDataUtils.h"
+#include "gpu/gl/GrGLUtil.h"
 #include <stdio.h>
 
 ///////////////////////////////////////////////////////////////////////////////

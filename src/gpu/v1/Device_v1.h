@@ -8,16 +8,16 @@
 #ifndef SkGpuDevice_DEFINED
 #define SkGpuDevice_DEFINED
 
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkSurface.h"
-#include "include/gpu/GrTypes.h"
-#include "src/gpu/BaseDevice.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/v1/ClipStack.h"
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkBitmap.h"
+#include "core/SkPicture.h"
+#include "core/SkRegion.h"
+#include "core/SkSurface.h"
+#include "gpu/GrTypes.h"
+#include "gpu/BaseDevice.h"
+#include "gpu/SkGr.h"
+#include "gpu/v1/ClipStack.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
 
 class SkSpecialImage;
 class SkSurface;

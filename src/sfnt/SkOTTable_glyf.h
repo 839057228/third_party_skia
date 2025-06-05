@@ -8,10 +8,10 @@
 #ifndef SkOTTable_glyf_DEFINED
 #define SkOTTable_glyf_DEFINED
 
-#include "src/core/SkEndian.h"
-#include "src/sfnt/SkOTTableTypes.h"
-#include "src/sfnt/SkOTTable_head.h"
-#include "src/sfnt/SkOTTable_loca.h"
+#include "core/SkEndian.h"
+#include "sfnt/SkOTTableTypes.h"
+#include "sfnt/SkOTTable_head.h"
+#include "sfnt/SkOTTable_loca.h"
 
 #pragma pack(push, 1)
 

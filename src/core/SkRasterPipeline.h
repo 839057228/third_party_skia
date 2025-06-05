@@ -8,14 +8,14 @@
 #ifndef SkRasterPipeline_DEFINED
 #define SkRasterPipeline_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTileMode.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkTArray.h"
-#include "src/core/SkArenaAlloc.h"
+#include "core/SkColor.h"
+#include "core/SkImageInfo.h"
+#include "core/SkMatrix.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTileMode.h"
+#include "core/SkTypes.h"
+#include "private/SkTArray.h"
+#include "core/SkArenaAlloc.h"
 #include <functional>
 #include <vector>  // TODO: unused
 

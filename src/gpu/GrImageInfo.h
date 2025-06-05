@@ -8,9 +8,9 @@
 #ifndef GrImageInfo_DEFINED
 #define GrImageInfo_DEFINED
 
-#include "include/core/SkImageInfo.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrColorInfo.h"
+#include "core/SkImageInfo.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrColorInfo.h"
 
 class GrImageInfo {
 public:

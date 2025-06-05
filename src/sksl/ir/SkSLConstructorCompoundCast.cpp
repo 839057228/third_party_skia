@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/ir/SkSLConstructorCompoundCast.h"
+#include "sksl/ir/SkSLConstructorCompoundCast.h"
 
-#include "src/sksl/SkSLConstantFolder.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/ir/SkSLConstructor.h"
-#include "src/sksl/ir/SkSLConstructorCompound.h"
-#include "src/sksl/ir/SkSLConstructorDiagonalMatrix.h"
-#include "src/sksl/ir/SkSLConstructorScalarCast.h"
-#include "src/sksl/ir/SkSLConstructorSplat.h"
+#include "sksl/SkSLConstantFolder.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/ir/SkSLConstructor.h"
+#include "sksl/ir/SkSLConstructorCompound.h"
+#include "sksl/ir/SkSLConstructorDiagonalMatrix.h"
+#include "sksl/ir/SkSLConstructorScalarCast.h"
+#include "sksl/ir/SkSLConstructorSplat.h"
 
 namespace SkSL {
 

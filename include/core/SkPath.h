@@ -8,10 +8,10 @@
 #ifndef SkPath_DEFINED
 #define SkPath_DEFINED
 #include <string>
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPathTypes.h"
-#include "include/private/SkPathRef.h"
-#include "include/private/SkTo.h"
+#include "SkMatrix.h"
+#include "SkPathTypes.h"
+#include "private/SkPathRef.h"
+#include "private/SkTo.h"
 
 #include <initializer_list>
 

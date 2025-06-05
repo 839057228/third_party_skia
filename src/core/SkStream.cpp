@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkStream.h"
+#include "core/SkStream.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkFixed.h"
-#include "include/private/SkTFitsIn.h"
-#include "include/private/SkTPin.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkOSFile.h"
-#include "src/core/SkSafeMath.h"
-#include "src/core/SkStreamPriv.h"
+#include "core/SkData.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/SkFixed.h"
+#include "private/SkTFitsIn.h"
+#include "private/SkTPin.h"
+#include "private/SkTo.h"
+#include "core/SkOSFile.h"
+#include "core/SkSafeMath.h"
+#include "core/SkStreamPriv.h"
 
 #include <limits>
 

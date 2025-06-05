@@ -8,10 +8,10 @@
 #ifndef GrResourceProvider_DEFINED
 #define GrResourceProvider_DEFINED
 
-#include "include/gpu/GrContextOptions.h"
-#include "include/private/SkImageInfoPriv.h"
-#include "src/gpu/GrGpuBuffer.h"
-#include "src/gpu/GrResourceCache.h"
+#include "gpu/GrContextOptions.h"
+#include "private/SkImageInfoPriv.h"
+#include "gpu/GrGpuBuffer.h"
+#include "gpu/GrResourceCache.h"
 
 class GrAttachment;
 class GrBackendRenderTarget;

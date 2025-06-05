@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPicture.h"
+#include "core/SkPicture.h"
 
-#include "include/core/SkImageGenerator.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkSerialProcs.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkCanvasPriv.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkPictureCommon.h"
-#include "src/core/SkPictureData.h"
-#include "src/core/SkPicturePlayback.h"
-#include "src/core/SkPicturePriv.h"
-#include "src/core/SkPictureRecord.h"
-#include "src/core/SkResourceCache.h"
+#include "core/SkImageGenerator.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkSerialProcs.h"
+#include "private/SkTo.h"
+#include "core/SkCanvasPriv.h"
+#include "core/SkMathPriv.h"
+#include "core/SkPictureCommon.h"
+#include "core/SkPictureData.h"
+#include "core/SkPicturePlayback.h"
+#include "SkPicturePriv.h"
+#include "core/SkPictureRecord.h"
+#include "core/SkResourceCache.h"
 #include <atomic>
 
 // When we read/write the SkPictInfo via a stream, we have a sentinel byte right after the info.

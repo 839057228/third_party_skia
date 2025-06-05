@@ -8,9 +8,9 @@
 #ifndef DrawVerticesOp_DEFINED
 #define DrawVerticesOp_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/ops/GrOp.h"
+#include "core/SkRefCnt.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/ops/GrOp.h"
 
 class GrColorSpaceXform;
 class GrPaint;

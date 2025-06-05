@@ -8,7 +8,7 @@
 #ifndef SKSL_CONSTRUCTOR_ARRAY
 #define SKSL_CONSTRUCTOR_ARRAY
 
-#include "src/sksl/ir/SkSLConstructor.h"
+#include "sksl/ir/SkSLConstructor.h"
 
 namespace SkSL {
 

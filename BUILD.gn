@@ -90,7 +90,13 @@ config("skia_wno") {
 
 # Skia public API, generally provided by :skia.
 config("skia_public") {
-  include_dirs = [ "." ]
+  #include_dirs = [ "." ]
+  include_dirs = [
+    "${skia_root_dir}/include",
+    "${skia_root_dir}/third_party",
+    "${skia_root_dir}/src",
+    "${skia_root_dir}/modules",
+  ]
   defines = [
     "NEW_SKIA",
     "OHOS_SUPPORT",
@@ -383,9 +389,32 @@ template("optional") {
       if (defined(invoker.public_configs)) {
         configs = invoker.public_configs
       }
-      if (defined(invoker.public_include_dirs)) {
-        include_dirs = invoker.public_include_dirs
+      if (defined(invoker.include_dirs)) {
+        include_dirs = invoker.include_dirs
+        include_dirs += [
+          "${skia_root_dir}/client_utils",
+          "${skia_root_dir}/include",
+          "${skia_root_dir}/src",
+          "${skia_root_dir}/modules",
+        ]
+      } else {
+        include_dirs = [
+          "${skia_root_dir}/client_utils",
+          "${skia_root_dir}/include",
+          "${skia_root_dir}/src",
+          "${skia_root_dir}/modules",
+        ]
       }
+      if (defined(invoker.public_include_dirs)) {
+        if (defined(invoker.include_dirs)) {
+          include_dirs += invoker.public_include_dirs
+        } else {
+          include_dirs = invoker.public_include_dirs
+        }
+      }
+      #if (defined(invoker.public_include_dirs)) {
+      #  include_dirs = invoker.public_include_dirs
+      #}
     }
     skia_source_set(target_name) {
       visibility = [ ":*" ]
@@ -1439,7 +1468,7 @@ optional("gif") {
                   "trim string")) {
     public_defines = [ "SK_USE_LIBGIFCODEC" ]
     public_include_dirs = [
-      ".",
+      #".",
       skia_libgifcodec_path,
     ]
     include_dirs = public_include_dirs
@@ -4343,7 +4372,11 @@ skia_executable("skia_c_api_example") {
 }
 
 config("public_sksl_ext") {
-  include_dirs = [ "." ]
+  #include_dirs = [ "." ]
+  include_dirs = [
+    "${skia_root_dir}/include",
+    "${skia_root_dir}/third_party",
+  ]
 }
 
 ohos_static_library("sksl_ext_static") {
@@ -4416,7 +4449,9 @@ ohos_static_library("sksl_ext_static") {
   }
   config("skia_config") {
     include_dirs = [
-      "${skia_root_dir}",
+      #"${skia_root_dir}",
+      "${skia_root_dir}/include",
+      "${skia_root_dir}/third_party",
       "${skia_root_dir}/include/core",
       "${skia_root_dir}/src/core",
     ]

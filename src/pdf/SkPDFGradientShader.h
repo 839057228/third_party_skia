@@ -7,9 +7,9 @@
 #ifndef SkPDFGradientShader_DEFINED
 #define SkPDFGradientShader_DEFINED
 
-#include "include/core/SkShader.h"
-#include "src/pdf/SkPDFTypes.h"
-#include "src/pdf/SkPDFUtils.h"
+#include "core/SkShader.h"
+#include "pdf/SkPDFTypes.h"
+#include "pdf/SkPDFUtils.h"
 
 class SkMatrix;
 class SkPDFDocument;

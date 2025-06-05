@@ -8,11 +8,11 @@
 #ifndef GrD3DAttachment_DEFINED
 #define GrD3DAttachment_DEFINED
 
-#include "src/gpu/GrAttachment.h"
+#include "gpu/GrAttachment.h"
 
-#include "include/gpu/d3d/GrD3DTypes.h"
-#include "src/gpu/d3d/GrD3DDescriptorHeap.h"
-#include "src/gpu/d3d/GrD3DTextureResource.h"
+#include "gpu/d3d/GrD3DTypes.h"
+#include "gpu/d3d/GrD3DDescriptorHeap.h"
+#include "gpu/d3d/GrD3DTextureResource.h"
 
 class GrD3DGpu;
 

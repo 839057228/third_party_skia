@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkDeque.h"
-#include "include/private/SkMalloc.h"
+#include "private/SkDeque.h"
+#include "private/SkMalloc.h"
 
 struct SkDeque::Block {
     Block*  fNext;

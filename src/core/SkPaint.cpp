@@ -5,37 +5,37 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPaint.h"
+#include "core/SkPaint.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkGraphics.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkStrokeRec.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkBlenderBase.h"
-#include "src/core/SkColorFilterBase.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkMaskGamma.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkPaintDefaults.h"
-#include "src/core/SkPaintPriv.h"
-#include "src/core/SkPathEffectBase.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkSafeRange.h"
-#include "src/core/SkStringUtils.h"
-#include "src/core/SkStroke.h"
-#include "src/core/SkSurfacePriv.h"
-#include "src/core/SkTLazy.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkData.h"
+#include "core/SkGraphics.h"
+#include "core/SkImageFilter.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkPathEffect.h"
+#include "core/SkScalar.h"
+#include "core/SkShader.h"
+#include "core/SkStrokeRec.h"
+#include "core/SkTypeface.h"
+#include "private/SkMutex.h"
+#include "private/SkTo.h"
+#include "SkBlenderBase.h"
+#include "SkColorFilterBase.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkDraw.h"
+#include "core/SkMaskGamma.h"
+#include "core/SkOpts.h"
+#include "core/SkPaintDefaults.h"
+#include "SkPaintPriv.h"
+#include "core/SkPathEffectBase.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkSafeRange.h"
+#include "core/SkStringUtils.h"
+#include "core/SkStroke.h"
+#include "core/SkSurfacePriv.h"
+#include "core/SkTLazy.h"
+#include "SkWriteBuffer.h"
+#include "shaders/SkShaderBase.h"
 
 // define this to get a printf for out-of-range parameter in setters
 // e.g. setTextSize(-1)
@@ -205,7 +205,7 @@ void SkPaint::setStrokeJoin(Join jt) {
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "include/core/SkStream.h"
+#include "core/SkStream.h"
 
 #ifdef SK_DEBUG
     static void ASSERT_FITS_IN(uint32_t value, int bitCount) {

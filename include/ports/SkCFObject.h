@@ -10,7 +10,7 @@
 
 #ifdef __APPLE__
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #include <cstddef>      // std::nullptr_t
 

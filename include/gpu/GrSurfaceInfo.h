@@ -8,25 +8,25 @@
 #ifndef GrSurfaceInfo_DEFINED
 #define GrSurfaceInfo_DEFINED
 
-#include "include/gpu/GrTypes.h"
+#include "gpu/GrTypes.h"
 
 #ifdef SK_GL
-#include "include/private/GrGLTypesPriv.h"
+#include "private/GrGLTypesPriv.h"
 #endif
 #ifdef SK_VULKAN
-#include "include/private/GrVkTypesPriv.h"
+#include "private/GrVkTypesPriv.h"
 #endif
 #ifdef SK_DIRECT3D
-#include "include/private/GrD3DTypesMinimal.h"
+#include "private/GrD3DTypesMinimal.h"
 struct GrD3DSurfaceInfo;
 #endif
 #ifdef SK_METAL
-#include "include/private/GrMtlTypesPriv.h"
+#include "private/GrMtlTypesPriv.h"
 #endif
 #ifdef SK_DAWN
-#include "include/private/GrDawnTypesPriv.h"
+#include "private/GrDawnTypesPriv.h"
 #endif
-#include "include/private/GrMockTypesPriv.h"
+#include "private/GrMockTypesPriv.h"
 
 class GrSurfaceInfo {
 public:

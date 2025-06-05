@@ -9,8 +9,8 @@
 #ifndef SkScan_DEFINED
 #define SkScan_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/private/SkFixed.h"
+#include "core/SkRect.h"
+#include "private/SkFixed.h"
 #include <atomic>
 
 class SkRasterClip;

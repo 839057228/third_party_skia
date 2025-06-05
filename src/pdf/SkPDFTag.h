@@ -8,10 +8,10 @@
 #ifndef SkPDFTag_DEFINED
 #define SkPDFTag_DEFINED
 
-#include "include/docs/SkPDFDocument.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTHash.h"
-#include "src/core/SkArenaAlloc.h"
+#include "docs/SkPDFDocument.h"
+#include "private/SkTArray.h"
+#include "private/SkTHash.h"
+#include "core/SkArenaAlloc.h"
 
 class SkPDFDocument;
 struct SkPDFIndirectReference;

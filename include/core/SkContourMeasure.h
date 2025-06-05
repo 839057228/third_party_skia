@@ -8,9 +8,9 @@
 #ifndef SkContourMeasure_DEFINED
 #define SkContourMeasure_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkTDArray.h"
+#include "SkPath.h"
+#include "SkRefCnt.h"
+#include "private/SkTDArray.h"
 
 struct SkConic;
 

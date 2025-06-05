@@ -3,7 +3,7 @@
 #ifndef SkPDFUnion_DEFINED
 #define SkPDFUnion_DEFINED
 
-#include "src/pdf/SkPDFTypes.h"
+#include "pdf/SkPDFTypes.h"
 
 // Exposed for unit testing.
 void SkPDFWriteString(SkWStream* wStream, const char* cin, size_t len);

@@ -8,7 +8,7 @@
 #ifndef SurfaceFillContext_DEFINED
 #define SurfaceFillContext_DEFINED
 
-#include "src/gpu/SurfaceContext.h"
+#include "gpu/SurfaceContext.h"
 
 namespace skgpu {
 

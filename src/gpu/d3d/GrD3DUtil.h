@@ -8,10 +8,10 @@
 #ifndef GrD3DUtil_DEFINED
 #define GrD3DUtil_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/gpu/GrTypes.h"
-#include "include/gpu/d3d/GrD3DTypes.h"
-#include "include/private/GrTypesPriv.h"
+#include "core/SkImage.h"
+#include "gpu/GrTypes.h"
+#include "gpu/d3d/GrD3DTypes.h"
+#include "private/GrTypesPriv.h"
 
 #define GR_D3D_CALL_ERRCHECK(X)                                         \
     do {                                                                \

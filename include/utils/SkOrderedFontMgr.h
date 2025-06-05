@@ -8,7 +8,7 @@
 #ifndef SkOrderedFontMgr_DEFINED
 #define SkOrderedFontMgr_DEFINED
 
-#include "include/core/SkFontMgr.h"
+#include "core/SkFontMgr.h"
 #include <vector>
 /**
  *  Collects an order list of other font managers, and visits them in order

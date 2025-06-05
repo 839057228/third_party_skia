@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkStrokeRec.h"
-#include "include/effects/SkOpPathEffect.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkRectPriv.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/effects/SkOpPE.h"
+#include "core/SkStrokeRec.h"
+#include "effects/SkOpPathEffect.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkRectPriv.h"
+#include "core/SkWriteBuffer.h"
+#include "effects/SkOpPE.h"
 
 sk_sp<SkPathEffect> SkMergePathEffect::Make(sk_sp<SkPathEffect> one, sk_sp<SkPathEffect> two,
                                             SkPathOp op) {
@@ -175,8 +175,8 @@ sk_sp<SkFlattenable> SkStrokePE::CreateProc(SkReadBuffer& buffer) {
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
 
-#include "include/effects/SkStrokeAndFillPathEffect.h"
-#include "src/core/SkPathPriv.h"
+#include "effects/SkStrokeAndFillPathEffect.h"
+#include "core/SkPathPriv.h"
 
 sk_sp<SkPathEffect> SkStrokeAndFillPathEffect::Make() {
     static SkPathEffect* strokeAndFill = new SkStrokeAndFillPE;

@@ -8,8 +8,8 @@
 #ifndef SKSL_NFA
 #define SKSL_NFA
 
-#include "src/sksl/lex/NFAState.h"
-#include "src/sksl/lex/RegexNode.h"
+#include "sksl/lex/NFAState.h"
+#include "sksl/lex/RegexNode.h"
 
 /**
  * A nondeterministic finite automaton for matching regular expressions. The NFA is initialized with

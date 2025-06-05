@@ -8,7 +8,7 @@
 #ifndef FrontBufferedStream_DEFINED
 #define FrontBufferedStream_DEFINED
 
-#include "include/core/SkStream.h"
+#include "core/SkStream.h"
 
 namespace android {
 namespace skia {

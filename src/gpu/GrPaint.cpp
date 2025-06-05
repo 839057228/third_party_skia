@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrPaint.h"
-#include "src/gpu/GrXferProcessor.h"
-#include "src/gpu/effects/GrCoverageSetOpXP.h"
-#include "src/gpu/effects/GrPorterDuffXferProcessor.h"
-#include "src/gpu/effects/GrTextureEffect.h"
+#include "gpu/GrPaint.h"
+#include "gpu/GrXferProcessor.h"
+#include "gpu/effects/GrCoverageSetOpXP.h"
+#include "gpu/effects/GrPorterDuffXferProcessor.h"
+#include "gpu/effects/GrTextureEffect.h"
 
 GrPaint::GrPaint(const GrPaint& that)
         : fXPFactory(that.fXPFactory)

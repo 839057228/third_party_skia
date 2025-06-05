@@ -8,10 +8,10 @@
 #ifndef GrVkFramebuffer_DEFINED
 #define GrVkFramebuffer_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/vk/GrVkManagedResource.h"
-#include "src/gpu/vk/GrVkResourceProvider.h"
+#include "gpu/GrTypes.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkManagedResource.h"
+#include "gpu/vk/GrVkResourceProvider.h"
 
 #include <cinttypes>
 

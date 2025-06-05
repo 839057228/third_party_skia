@@ -7,7 +7,7 @@
 
 #include <vector>
 
-#include "include/utils/SkNoDrawCanvas.h"
+#include "utils/SkNoDrawCanvas.h"
 #include "modules/svg/src/SkSVGTextPriv.h"
 #include "tests/Test.h"
 

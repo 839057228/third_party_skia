@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrGpuResourcePriv.h"
-#include "src/gpu/GrStagingBufferManager.h"
-#include "src/gpu/mtl/GrMtlBuffer.h"
-#include "src/gpu/mtl/GrMtlCommandBuffer.h"
-#include "src/gpu/mtl/GrMtlGpu.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrGpuResourcePriv.h"
+#include "gpu/GrStagingBufferManager.h"
+#include "gpu/mtl/GrMtlBuffer.h"
+#include "gpu/mtl/GrMtlCommandBuffer.h"
+#include "gpu/mtl/GrMtlGpu.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

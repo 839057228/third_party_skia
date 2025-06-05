@@ -8,7 +8,7 @@
 #ifndef SKSL_MANGLER
 #define SKSL_MANGLER
 
-#include "include/private/SkSLString.h"
+#include "private/SkSLString.h"
 
 namespace SkSL {
 

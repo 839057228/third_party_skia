@@ -8,9 +8,9 @@
 #ifndef SKSL_CHILDCALL
 #define SKSL_CHILDCALL
 
-#include "include/private/SkTArray.h"
-#include "src/sksl/ir/SkSLExpression.h"
-#include "src/sksl/ir/SkSLVariable.h"
+#include "private/SkTArray.h"
+#include "sksl/ir/SkSLExpression.h"
+#include "sksl/ir/SkSLVariable.h"
 
 namespace SkSL {
 

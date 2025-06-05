@@ -7,14 +7,14 @@
 #ifndef SkPictureFlat_DEFINED
 #define SkPictureFlat_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPicture.h"
-#include "include/private/SkChecksum.h"
-#include "src/core/SkPtrRecorder.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkTDynamicHash.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkPicture.h"
+#include "private/SkChecksum.h"
+#include "core/SkPtrRecorder.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkTDynamicHash.h"
+#include "SkWriteBuffer.h"
 
 /*
  * Note: While adding new DrawTypes, it is necessary to add to the end of this list

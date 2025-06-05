@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkTileMode.h"
-#include "include/core/SkUnPreMultiply.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkTPin.h"
-#include "src/core/SkImageFilter_Base.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkSpecialImage.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkBitmap.h"
+#include "core/SkRect.h"
+#include "core/SkTileMode.h"
+#include "core/SkUnPreMultiply.h"
+#include "effects/SkImageFilters.h"
+#include "private/SkColorData.h"
+#include "private/SkTPin.h"
+#include "core/SkImageFilter_Base.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkSpecialImage.h"
+#include "core/SkWriteBuffer.h"
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/effects/GrMatrixConvolutionEffect.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/SkGr.h"
+#include "gpu/effects/GrMatrixConvolutionEffect.h"
 #endif
 
 namespace {

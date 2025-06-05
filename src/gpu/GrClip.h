@@ -8,9 +8,9 @@
 #ifndef GrClip_DEFINED
 #define GrClip_DEFINED
 
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "src/gpu/GrAppliedClip.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "gpu/GrAppliedClip.h"
 
 class GrDrawOp;
 namespace skgpu { namespace v1 { class SurfaceDrawContext; }}

@@ -5,25 +5,26 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/OpsTask.h"
+#include "gpu/ops/OpsTask.h"
 
-#include "include/gpu/GrRecordingContext.h"
-#include "src/core/SkRectPriv.h"
-#include "src/core/SkScopeExit.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/GrAttachment.h"
-#include "src/gpu/GrAuditTrail.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrMemoryPool.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrOpsRenderPass.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrResourceAllocator.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/geometry/GrRect.h"
+#include "gpu/GrRecordingContext.h"
+
+#include "core/SkRectPriv.h"
+#include "core/SkScopeExit.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/GrAttachment.h"
+#include "gpu/GrAuditTrail.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrMemoryPool.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrOpsRenderPass.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrResourceAllocator.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrTexture.h"
+#include "gpu/geometry/GrRect.h"
 
 ////////////////////////////////////////////////////////////////////////////////
 

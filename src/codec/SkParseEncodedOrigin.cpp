@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
-#include "src/codec/SkCodecPriv.h"
+#include "core/SkTypes.h"
+#include "codec/SkCodecPriv.h"
 
 static bool parse_encoded_origin(const uint8_t* exifData, size_t data_length, uint64_t offset,
                                  bool littleEndian, bool is_root, SkEncodedOrigin* orientation) {

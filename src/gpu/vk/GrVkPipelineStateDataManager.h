@@ -8,10 +8,10 @@
 #ifndef GrVkPipelineStateDataManager_DEFINED
 #define GrVkPipelineStateDataManager_DEFINED
 
-#include "src/gpu/GrUniformDataManager.h"
+#include "gpu/GrUniformDataManager.h"
 
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/vk/GrVkUniformHandler.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkUniformHandler.h"
 
 class GrGpuBuffer;
 class GrVkCommandBuffer;

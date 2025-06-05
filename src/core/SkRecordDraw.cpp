@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBBHFactory.h"
-#include "include/core/SkImage.h"
-#include "src/core/SkCanvasPriv.h"
-#include "src/core/SkColorFilterBase.h"
-#include "src/core/SkImageFilter_Base.h"
-#include "src/core/SkRecordDraw.h"
-#include "src/utils/SkPatchUtils.h"
+#include "core/SkBBHFactory.h"
+#include "core/SkImage.h"
+#include "core/SkCanvasPriv.h"
+#include "SkColorFilterBase.h"
+#include "SkImageFilter_Base.h"
+#include "core/SkRecordDraw.h"
+#include "utils/SkPatchUtils.h"
 
 void SkRecordDraw(const SkRecord& record,
                   SkCanvas* canvas,

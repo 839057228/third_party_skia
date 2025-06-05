@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/gl/GrGLAttachment.h"
+#include "gpu/gl/GrGLAttachment.h"
 
-#include "include/core/SkTraceMemoryDump.h"
-#include "src/gpu/gl/GrGLGpu.h"
+#include "core/SkTraceMemoryDump.h"
+#include "gpu/gl/GrGLGpu.h"
 
 #define GL_CALL(X) GR_GL_CALL(gpu->glInterface(), X)
 

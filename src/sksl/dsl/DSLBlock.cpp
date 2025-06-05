@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/sksl/DSLBlock.h"
+#include "sksl/DSLBlock.h"
 
-#include "include/sksl/DSLStatement.h"
-#include "src/sksl/ir/SkSLBlock.h"
+#include "sksl/DSLStatement.h"
+#include "sksl/ir/SkSLBlock.h"
 
 namespace SkSL {
 

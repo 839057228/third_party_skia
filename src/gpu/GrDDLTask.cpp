@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrDDLTask.h"
+#include "gpu/GrDDLTask.h"
 
-#include "include/core/SkDeferredDisplayList.h"
-#include "src/core/SkDeferredDisplayListPriv.h"
-#include "src/gpu/GrResourceAllocator.h"
+#include "core/SkDeferredDisplayList.h"
+#include "core/SkDeferredDisplayListPriv.h"
+#include "gpu/GrResourceAllocator.h"
 
 GrDDLTask::GrDDLTask(GrDrawingManager* drawingMgr,
                      sk_sp<GrRenderTargetProxy> ddlTarget,

@@ -8,10 +8,10 @@
 #ifndef GrBackendSurfaceMutableState_DEFINED
 #define GrBackendSurfaceMutableState_DEFINED
 
-#include "include/gpu/GrTypes.h"
+#include "gpu/GrTypes.h"
 
 #ifdef SK_VULKAN
-#include "include/private/GrVkTypesPriv.h"
+#include "private/GrVkTypesPriv.h"
 #endif
 
 /**

@@ -8,7 +8,7 @@
 #ifndef SkModeColorFilter_DEFINED
 #define SkModeColorFilter_DEFINED
 
-#include "src/core/SkColorFilterBase.h"
+#include "SkColorFilterBase.h"
 
 class SkModeColorFilter : public SkColorFilterBase {
 public:

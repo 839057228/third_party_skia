@@ -8,15 +8,15 @@
 #ifndef GrOp_DEFINED
 #define GrOp_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkString.h"
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrGpuResource.h"
-#include "src/gpu/GrMemoryPool.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrTracing.h"
-#include "src/gpu/GrXferProcessor.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "core/SkString.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrGpuResource.h"
+#include "gpu/GrMemoryPool.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrTracing.h"
+#include "gpu/GrXferProcessor.h"
 #include <atomic>
 #include <new>
 

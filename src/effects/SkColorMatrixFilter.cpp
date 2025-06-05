@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/effects/SkColorMatrixFilter.h"
+#include "effects/SkColorMatrixFilter.h"
 
 static SkScalar byte_to_unit_float(U8CPU byte) {
     if (0xFF == byte) {

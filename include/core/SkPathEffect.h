@@ -8,10 +8,10 @@
 #ifndef SkPathEffect_DEFINED
 #define SkPathEffect_DEFINED
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkScalar.h"
+#include "SkFlattenable.h"
+#include "SkScalar.h"
 // not needed, but some of our clients need it (they don't IWYU)
-#include "include/core/SkPath.h"
+#include "SkPath.h"
 
 class SkPath;
 struct SkRect;

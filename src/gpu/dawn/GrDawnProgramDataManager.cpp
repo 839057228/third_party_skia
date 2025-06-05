@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/dawn/GrDawnProgramDataManager.h"
+#include "gpu/dawn/GrDawnProgramDataManager.h"
 
-#include "src/gpu/dawn/GrDawnGpu.h"
+#include "gpu/dawn/GrDawnGpu.h"
 
 GrDawnProgramDataManager::GrDawnProgramDataManager(const UniformInfoArray& uniforms,
                                                    uint32_t uniformBufferSize)

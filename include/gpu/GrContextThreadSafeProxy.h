@@ -8,13 +8,13 @@
 #ifndef GrContextThreadSafeProxy_DEFINED
 #define GrContextThreadSafeProxy_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 
 #if SK_SUPPORT_GPU
 
-#include "include/core/SkImageInfo.h"
-#include "include/gpu/GrContextOptions.h"
-#include "include/gpu/GrTypes.h"
+#include "core/SkImageInfo.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/GrTypes.h"
 
 #include <atomic>
 

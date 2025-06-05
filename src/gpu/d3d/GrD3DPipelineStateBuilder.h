@@ -8,12 +8,12 @@
 #ifndef GrD3DPipelineStateBuilder_DEFINED
 #define GrD3DPipelineStateBuilder_DEFINED
 
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/GrSPIRVUniformHandler.h"
-#include "src/gpu/GrSPIRVVaryingHandler.h"
-#include "src/gpu/d3d/GrD3DPipelineState.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
-#include "src/sksl/ir/SkSLProgram.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/GrSPIRVUniformHandler.h"
+#include "gpu/GrSPIRVVaryingHandler.h"
+#include "gpu/d3d/GrD3DPipelineState.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
+#include "sksl/ir/SkSLProgram.h"
 
 class GrProgramDesc;
 class GrD3DGpu;

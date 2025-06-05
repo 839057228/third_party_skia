@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if defined(SK_BUILD_FOR_WIN)
 
-#include "include/core/SkData.h"
-#include "include/core/SkImageGenerator.h"
+#include "core/SkData.h"
+#include "core/SkImageGenerator.h"
 
 #include <memory>
 

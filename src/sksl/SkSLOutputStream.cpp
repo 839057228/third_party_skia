@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLOutputStream.h"
+#include "sksl/SkSLOutputStream.h"
 
 #include <memory>
 
