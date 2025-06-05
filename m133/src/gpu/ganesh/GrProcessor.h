@@ -8,7 +8,7 @@
 #ifndef GrProcessor_DEFINED
 #define GrProcessor_DEFINED
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 
 #include <cstddef>
 #include <new>

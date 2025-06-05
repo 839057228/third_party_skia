@@ -4,9 +4,9 @@
 #ifndef SkContainers_DEFINED
 #define SkContainers_DEFINED
 
-#include "include/private/base/SkAPI.h"
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkSpan_impl.h"
+#include "private/base/SkAPI.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkSpan_impl.h"
 
 #include <cstddef>
 #include <cstdint>

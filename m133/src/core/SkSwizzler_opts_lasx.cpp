@@ -6,9 +6,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkFeatures.h" // IWYU pragma: keep
-#include "src/core/SkOptsTargets.h" // IWYU pragma: keep
-#include "src/core/SkSwizzlePriv.h" // IWYU pragma: keep
+#include "private/base/SkFeatures.h" // IWYU pragma: keep
+#include "core/SkOptsTargets.h" // IWYU pragma: keep
+#include "core/SkSwizzlePriv.h" // IWYU pragma: keep
 
 #if defined(SK_CPU_LOONGARCH) && !defined(SK_ENABLE_OPTIMIZE_SIZE)
 

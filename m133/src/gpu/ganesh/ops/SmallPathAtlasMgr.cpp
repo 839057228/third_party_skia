@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/ops/SmallPathAtlasMgr.h"
+#include "gpu/ganesh/ops/SmallPathAtlasMgr.h"
 
-#include "include/core/SkSize.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/ops/SmallPathShapeData.h"
+#include "core/SkSize.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkTo.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/ops/SmallPathShapeData.h"
 
 #include <cstddef>
 

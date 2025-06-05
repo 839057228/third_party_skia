@@ -9,9 +9,9 @@
 #ifndef SkStrokerPriv_DEFINED
 #define SkStrokerPriv_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
+#include "core/SkPaint.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
 
 class SkPath;
 

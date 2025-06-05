@@ -7,9 +7,9 @@
 #ifndef GrGLAssembleHelpers_DEFINED
 #define GrGLAssembleHelpers_DEFINED
 
-#include "include/gpu/ganesh/gl/GrGLAssembleInterface.h"
-#include "include/gpu/ganesh/gl/GrGLFunctions.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
+#include "gpu/ganesh/gl/GrGLAssembleInterface.h"
+#include "gpu/ganesh/gl/GrGLFunctions.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
 
 void GrGetEGLQueryAndDisplay(GrEGLQueryStringFn** queryString, GrEGLDisplay* display,
                              void* ctx, GrGLGetProc get);

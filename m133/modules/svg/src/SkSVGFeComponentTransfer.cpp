@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGFeComponentTransfer.h"
+#include "svg/include/SkSVGFeComponentTransfer.h"
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkRect.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTPin.h"
-#include "include/private/base/SkTo.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGFilterContext.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkColorFilter.h"
+#include "core/SkImageFilter.h"
+#include "core/SkRect.h"
+#include "effects/SkImageFilters.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTPin.h"
+#include "private/base/SkTo.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGFilterContext.h"
+#include "svg/include/SkSVGTypes.h"
 
 #include <cmath>
 #include <cstddef>

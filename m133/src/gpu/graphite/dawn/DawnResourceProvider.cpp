@@ -7,10 +7,10 @@
 
 #include "src/gpu/graphite/dawn/DawnResourceProvider.h"
 
-#include "include/gpu/graphite/BackendTexture.h"
-#include "include/gpu/graphite/TextureInfo.h"
-#include "include/gpu/graphite/dawn/DawnTypes.h"
-#include "include/private/base/SkAlign.h"
+#include "gpu/graphite/BackendTexture.h"
+#include "gpu/graphite/TextureInfo.h"
+#include "gpu/graphite/dawn/DawnTypes.h"
+#include "private/base/SkAlign.h"
 #include "src/gpu/graphite/ComputePipeline.h"
 #include "src/gpu/graphite/RenderPassDesc.h"
 #include "src/gpu/graphite/dawn/DawnBuffer.h"

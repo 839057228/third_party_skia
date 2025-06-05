@@ -8,13 +8,13 @@
 #ifndef Viewer_DEFINED
 #define Viewer_DEFINED
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/core/SkFont.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "core/SkFont.h"
 #include "include/gpu/ganesh/GrContextOptions.h"
-#include "include/private/base/SkTArray.h"
+#include "private/base/SkTArray.h"
 #include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "modules/skcms/skcms.h"
+#include "skcms/skcms.h"
 #include "src/sksl/ir/SkSLProgram.h"
 #include "tools/gpu/MemoryCache.h"
 #include "tools/sk_app/Application.h"

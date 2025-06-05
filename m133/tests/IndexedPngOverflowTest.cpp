@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
-#include "tests/CodecPriv.h"
-#include "tests/Test.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
+#include "CodecPriv.h"
+#include "Test.h"
 
 // A 20x1 image with 8 bits per pixel and a palette size of 2. Pixel values are 255, 254... Run
 // this test with ASAN to make sure we don't try to access before/after any palette-sized buffers.

@@ -8,15 +8,15 @@
 #ifndef SkPixmap_DEFINED
 #define SkPixmap_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkSize.h"
-#include "include/private/base/SkAPI.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkColor.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkSize.h"
+#include "private/base/SkAPI.h"
+#include "private/base/SkAssert.h"
 
 #include <cstddef>
 #include <cstdint>

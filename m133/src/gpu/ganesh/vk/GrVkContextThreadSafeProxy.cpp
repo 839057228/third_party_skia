@@ -4,12 +4,12 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/vk/GrVkContextThreadSafeProxy.h"
+#include "gpu/ganesh/vk/GrVkContextThreadSafeProxy.h"
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "src/gpu/ganesh/vk/GrVkCaps.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/ganesh/vk/GrVkCaps.h"
 
 class GrCaps;
 struct GrContextOptions;

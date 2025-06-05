@@ -8,11 +8,11 @@
 #ifndef GrVkPipelineStateDataManager_DEFINED
 #define GrVkPipelineStateDataManager_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
-#include "src/gpu/ganesh/GrUniformDataManager.h"
-#include "src/gpu/ganesh/vk/GrVkUniformHandler.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/GrUniformDataManager.h"
+#include "gpu/ganesh/vk/GrVkUniformHandler.h"
 
 #include <cstdint>
 #include <utility>

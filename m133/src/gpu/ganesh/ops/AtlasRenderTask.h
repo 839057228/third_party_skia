@@ -7,20 +7,20 @@
 #ifndef AtlasRenderTask_DEFINED
 #define AtlasRenderTask_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkPath.h"
+#include "core/SkRefCnt.h"
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkNoncopyable.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkNoncopyable.h"
 #include "src/base/SkBlockAllocator.h"
 #include "src/base/SkTBlockList.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrDynamicAtlas.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
-#include "src/gpu/ganesh/ops/OpsTask.h"
-#include "src/gpu/ganesh/tessellate/PathTessellator.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrDynamicAtlas.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/ops/GrOp.h"
+#include "gpu/ganesh/ops/OpsTask.h"
+#include "gpu/ganesh/tessellate/PathTessellator.h"
 
 #include <memory>
 #include <utility>

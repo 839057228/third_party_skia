@@ -4,19 +4,19 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkColorFilter.h"
+#include "core/SkColorFilter.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkColorData.h"
-#include "include/private/base/SkTPin.h"
-#include "modules/skcms/skcms.h"
-#include "src/core/SkColorFilterPriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "private/SkColorData.h"
+#include "private/base/SkTPin.h"
+#include "skcms/skcms.h"
+#include "core/SkColorFilterPriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 
 #include <cstddef>
 

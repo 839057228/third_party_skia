@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRegion.h"
+#include "core/SkRegion.h"
 
-#include "include/private/base/SkMacros.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkBuffer.h"
-#include "src/base/SkSafeMath.h"
-#include "src/core/SkRegionPriv.h"
+#include "private/base/SkMacros.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
+#include "base/SkBuffer.h"
+#include "base/SkSafeMath.h"
+#include "core/SkRegionPriv.h"
 
 #include <algorithm>
 #include <atomic>

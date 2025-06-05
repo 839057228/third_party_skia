@@ -6,9 +6,9 @@
  */
 
 
-#include "src/base/SkBase64.h"
+#include "base/SkBase64.h"
 
-#include "include/private/base/SkAssert.h"
+#include "private/base/SkAssert.h"
 
 #include <cstdint>
 

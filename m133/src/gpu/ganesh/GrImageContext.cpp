@@ -4,11 +4,11 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/private/gpu/ganesh/GrImageContext.h"
+#include "private/gpu/ganesh/GrImageContext.h"
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrContextThreadSafeProxy.h"
-#include "src/gpu/ganesh/GrContextThreadSafeProxyPriv.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrContextThreadSafeProxy.h"
+#include "gpu/ganesh/GrContextThreadSafeProxyPriv.h"
 
 #include <utility>
 

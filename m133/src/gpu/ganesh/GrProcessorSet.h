@@ -8,16 +8,16 @@
 #ifndef GrProcessorSet_DEFINED
 #define GrProcessorSet_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
-#include "src/gpu/ganesh/GrProcessorAnalysis.h"
-#include "src/gpu/ganesh/GrXferProcessor.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrProcessorAnalysis.h"
+#include "gpu/ganesh/GrXferProcessor.h"
 
 #include <cstdint>
 #include <memory>

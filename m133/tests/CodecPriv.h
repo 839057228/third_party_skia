@@ -7,12 +7,12 @@
 #ifndef CodecPriv_DEFINED
 #define CodecPriv_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
+#include "codec/SkCodec.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
 #include "include/encode/SkPngEncoder.h"
-#include "src/utils/SkOSPath.h"
+#include "utils/SkOSPath.h"
 #include "tools/flags/CommandLineFlags.h"
 
 static DEFINE_string(codecWritePath, "",

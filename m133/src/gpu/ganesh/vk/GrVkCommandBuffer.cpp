@@ -5,27 +5,27 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/vk/GrVkCommandBuffer.h"
+#include "gpu/ganesh/vk/GrVkCommandBuffer.h"
 
-#include "include/core/SkRect.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
-#include "src/gpu/ganesh/vk/GrVkBuffer.h"
-#include "src/gpu/ganesh/vk/GrVkCaps.h"
-#include "src/gpu/ganesh/vk/GrVkCommandPool.h"
-#include "src/gpu/ganesh/vk/GrVkFramebuffer.h"
-#include "src/gpu/ganesh/vk/GrVkGpu.h"
-#include "src/gpu/ganesh/vk/GrVkImage.h"
-#include "src/gpu/ganesh/vk/GrVkPipeline.h"
-#include "src/gpu/ganesh/vk/GrVkRenderPass.h"
-#include "src/gpu/ganesh/vk/GrVkUtil.h"
+#include "core/SkRect.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkDebug.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/vk/GrVkBuffer.h"
+#include "gpu/ganesh/vk/GrVkCaps.h"
+#include "gpu/ganesh/vk/GrVkCommandPool.h"
+#include "gpu/ganesh/vk/GrVkFramebuffer.h"
+#include "gpu/ganesh/vk/GrVkGpu.h"
+#include "gpu/ganesh/vk/GrVkImage.h"
+#include "gpu/ganesh/vk/GrVkPipeline.h"
+#include "gpu/ganesh/vk/GrVkRenderPass.h"
+#include "gpu/ganesh/vk/GrVkUtil.h"
 
 #ifdef SK_VK_PARTIALRENDER
-#include "src/gpu/vk/GrVkDrawAreaManager.h"
-#include "src/gpu/vk/vulkan_header_ext_huawei.h"
+#include "gpu/vk/GrVkDrawAreaManager.h"
+#include "gpu/vk/vulkan_header_ext_huawei.h"
 #endif
 
 #include <algorithm>

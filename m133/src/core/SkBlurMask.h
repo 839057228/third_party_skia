@@ -8,9 +8,9 @@
 #ifndef SkBlurMask_DEFINED
 #define SkBlurMask_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkMask.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "core/SkMask.h"
 
 #include <cstdint>
 

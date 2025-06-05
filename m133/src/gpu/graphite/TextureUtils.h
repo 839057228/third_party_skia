@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_TextureUtils_DEFINED
 #define skgpu_graphite_TextureUtils_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/graphite/Image.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/graphite/Image.h"
 #include "src/gpu/graphite/TextureProxyView.h"
 
 #include <functional>

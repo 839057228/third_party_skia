@@ -8,16 +8,16 @@
 #ifndef SkShaderBase_DEFINED
 #define SkShaderBase_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkNoncopyable.h"
+#include "core/SkColor.h"
+#include "core/SkFlattenable.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkShader.h"
+#include "core/SkSurfaceProps.h"
+#include "core/SkTypes.h"
+#include "private/base/SkNoncopyable.h"
 
 #include <cstddef>
 #include <cstdint>

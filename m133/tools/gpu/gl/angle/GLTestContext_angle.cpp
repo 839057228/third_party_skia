@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/gl/angle/GLTestContext_angle.h"
+#include "gl/angle/GLTestContext_angle.h"
 
-#include "include/gpu/ganesh/gl/GrGLAssembleInterface.h"
-#include "include/gpu/ganesh/gl/GrGLInterface.h"
-#include "src/base/SkTime.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
+#include "gpu/ganesh/gl/GrGLAssembleInterface.h"
+#include "gpu/ganesh/gl/GrGLInterface.h"
+#include "base/SkTime.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
 #include "tools/library/LoadDynamicLibrary.h"
 #include "third_party/externals/angle2/include/platform/PlatformMethods.h"
 

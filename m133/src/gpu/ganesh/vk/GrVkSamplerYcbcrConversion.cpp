@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/vk/GrVkSamplerYcbcrConversion.h"
+#include "gpu/ganesh/vk/GrVkSamplerYcbcrConversion.h"
 
-#include "include/gpu/vk/VulkanTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/ganesh/vk/GrVkCaps.h"
-#include "src/gpu/ganesh/vk/GrVkGpu.h"
-#include "src/gpu/ganesh/vk/GrVkUtil.h"
-#include "src/gpu/vk/VulkanUtilsPriv.h"
+#include "gpu/vk/VulkanTypes.h"
+#include "private/base/SkAssert.h"
+#include "gpu/ganesh/vk/GrVkCaps.h"
+#include "gpu/ganesh/vk/GrVkGpu.h"
+#include "gpu/ganesh/vk/GrVkUtil.h"
+#include "gpu/vk/VulkanUtilsPriv.h"
 
 GrVkSamplerYcbcrConversion* GrVkSamplerYcbcrConversion::Create(
         GrVkGpu* gpu, const skgpu::VulkanYcbcrConversionInfo& info) {

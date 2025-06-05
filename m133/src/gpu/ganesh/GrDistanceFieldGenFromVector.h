@@ -10,7 +10,7 @@
 
 #if !defined(SK_ENABLE_OPTIMIZE_SIZE)
 
-#include "include/core/SkPathTypes.h"
+#include "core/SkPathTypes.h"
 
 #include <cstddef>
 

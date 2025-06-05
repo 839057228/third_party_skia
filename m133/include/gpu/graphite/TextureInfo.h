@@ -8,9 +8,9 @@
 #ifndef skgpu_graphite_TextureInfo_DEFINED
 #define skgpu_graphite_TextureInfo_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/graphite/GraphiteTypes.h"
+#include "core/SkString.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/graphite/GraphiteTypes.h"
 #include "include/private/base/SkAPI.h"
 #include "include/private/base/SkAnySubclass.h"
 

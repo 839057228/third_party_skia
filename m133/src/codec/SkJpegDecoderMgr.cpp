@@ -4,12 +4,12 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/codec/SkJpegDecoderMgr.h"
+#include "codec/SkJpegDecoderMgr.h"
 
-#include "include/core/SkTypes.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkJpegSourceMgr.h"
-#include "src/codec/SkJpegUtility.h"
+#include "core/SkTypes.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkJpegSourceMgr.h"
+#include "codec/SkJpegUtility.h"
 
 #ifdef SK_BUILD_FOR_ANDROID_FRAMEWORK
     #include "include/android/SkAndroidFrameworkUtils.h"

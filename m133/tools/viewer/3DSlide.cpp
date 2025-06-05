@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkVertices.h"
+#include "core/SkCanvas.h"
+#include "core/SkM44.h"
+#include "core/SkPaint.h"
+#include "core/SkRRect.h"
+#include "core/SkStream.h"
+#include "core/SkVertices.h"
 #include "src/base/SkRandom.h"
 #include "tools/DecodeUtils.h"
 #include "tools/Resources.h"

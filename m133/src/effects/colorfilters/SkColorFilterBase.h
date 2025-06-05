@@ -8,11 +8,11 @@
 #ifndef SkColorFilterBase_DEFINED
 #define SkColorFilterBase_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkColorData.h"
+#include "core/SkColor.h"
+#include "core/SkColorFilter.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "private/SkColorData.h"
 
 #include <cstddef>
 

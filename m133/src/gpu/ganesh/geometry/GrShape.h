@@ -8,15 +8,15 @@
 #ifndef GrShape_DEFINED
 #define GrShape_DEFINED
 
-#include "include/core/SkArc.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/base/SkTypeTraits.h"
+#include "core/SkArc.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkPoint.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "private/base/SkTypeTraits.h"
 
 #include <cstdint>
 #include <new>

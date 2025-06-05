@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_DawnTexture_DEFINED
 #define skgpu_graphite_DawnTexture_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "src/gpu/graphite/Texture.h"
 
 #include "webgpu/webgpu_cpp.h"  // NO_G3_REWRITE

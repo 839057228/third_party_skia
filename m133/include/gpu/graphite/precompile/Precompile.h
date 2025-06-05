@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_precompile_Precompile_DEFINED
 #define skgpu_graphite_precompile_Precompile_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/gpu/graphite/GraphiteTypes.h"
+#include "core/SkSpan.h"
+#include "gpu/graphite/GraphiteTypes.h"
 
 namespace skgpu::graphite {
 

@@ -7,19 +7,19 @@
 #ifndef GrMockTexture_DEFINED
 #define GrMockTexture_DEFINED
 
-#include "include/core/SkSize.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/SkImageGanesh.h"
-#include "include/gpu/ganesh/mock/GrMockTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrAttachment.h"
-#include "src/gpu/ganesh/GrBackendUtils.h"
-#include "src/gpu/ganesh/GrRenderTarget.h"
-#include "src/gpu/ganesh/GrSurface.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/mock/GrMockGpu.h"
+#include "core/SkSize.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/SkImageGanesh.h"
+#include "gpu/ganesh/mock/GrMockTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrAttachment.h"
+#include "gpu/ganesh/GrBackendUtils.h"
+#include "gpu/ganesh/GrRenderTarget.h"
+#include "gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/mock/GrMockGpu.h"
 
 #include <cstddef>
 #include <string_view>

@@ -7,12 +7,12 @@
 #ifndef SkBmpRLECodec_DEFINED
 #define SkBmpRLECodec_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "src/codec/SkBmpCodec.h"
-#include "src/codec/SkColorPalette.h"
-#include "src/codec/SkSampler.h"
+#include "codec/SkCodec.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "codec/SkBmpCodec.h"
+#include "codec/SkColorPalette.h"
+#include "codec/SkSampler.h"
 
 #include <cstddef>
 #include <cstdint>

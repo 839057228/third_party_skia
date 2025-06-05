@@ -17,7 +17,7 @@
 #define SK_SDF_FILTER_DEFINED
 #ifdef SKIA_OHOS
 
-#include "src/core/SkMaskFilterBase.h"
+#include "core/SkMaskFilterBase.h"
 
 #include "src/gpu/effects/GrTextureEffect.h"
 #include "src/gpu/geometry/GrStyledShape.h"

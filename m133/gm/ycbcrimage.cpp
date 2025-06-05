@@ -5,27 +5,27 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
+#include "gm.h"
 
 // This test only works with the Vulkan backend.
 #ifdef SK_VULKAN
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/SkImageGanesh.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImage.h"
+#include "core/SkPaint.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/SkImageGanesh.h"
 #include "tools/gpu/vk/VkYcbcrSamplerHelper.h"
 
 #if defined(SK_GRAPHITE)
-#include "include/gpu/graphite/Image.h"
-#include "include/gpu/graphite/Recorder.h"
-#include "include/gpu/vk/VulkanBackendContext.h"
-#include "src/gpu/graphite/RecorderPriv.h"
-#include "src/gpu/graphite/vk/VulkanSharedContext.h"
+#include "gpu/graphite/Image.h"
+#include "gpu/graphite/Recorder.h"
+#include "gpu/vk/VulkanBackendContext.h"
+#include "gpu/graphite/RecorderPriv.h"
+#include "gpu/graphite/vk/VulkanSharedContext.h"
 #include "tools/graphite/vk/GraphiteVulkanTestContext.h"
 
 using VulkanTestContext = skiatest::graphite::VulkanTestContext;

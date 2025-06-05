@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRegion.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
+#include "core/SkRegion.h"
 
 // This GM exercises the use case found in crbug.com/423834.
 // The following pattern:

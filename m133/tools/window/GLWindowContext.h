@@ -10,8 +10,8 @@
 
 #include "include/gpu/ganesh/gl/GrGLInterface.h"
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
 
 #include "tools/window/WindowContext.h"
 

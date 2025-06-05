@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
+#include "gm.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathBuilder.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkPathBuilder.h"
 
 /**
  * Repro case for https://bugs.chromium.org/p/chromium/issues/detail?id=913223

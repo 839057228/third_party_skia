@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkRect.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkRect.h"
 #include "include/pathops/SkPathOps.h"
-#include "src/base/SkFloatBits.h"
-#include "tests/PathOpsExtendedTest.h"
-#include "tests/Test.h"
+#include "base/SkFloatBits.h"
+#include "PathOpsExtendedTest.h"
+#include "Test.h"
 
 DEF_TEST(PathOpsBuilder, reporter) {
     SkOpBuilder builder;

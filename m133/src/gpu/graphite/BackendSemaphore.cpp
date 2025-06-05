@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/graphite/BackendSemaphore.h"
+#include "gpu/graphite/BackendSemaphore.h"
 
 #include "src/gpu/graphite/BackendSemaphorePriv.h"
 

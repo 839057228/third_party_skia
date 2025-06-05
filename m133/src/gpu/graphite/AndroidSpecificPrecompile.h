@@ -8,9 +8,9 @@
 #ifndef skgpu_graphite_PublicPrecompile_DEFINED
 #define skgpu_graphite_PublicPrecompile_DEFINED
 
-#include "include/gpu/graphite/GraphiteTypes.h"
+#include "gpu/graphite/GraphiteTypes.h"
 
-// TODO: this header should be moved to include/gpu/graphite once the Android-specific
+// TODO: this header should be moved to gpu/graphite once the Android-specific
 //  precompilation API is made public
 namespace skgpu::graphite {
 

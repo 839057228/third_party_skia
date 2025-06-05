@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGFeTurbulence.h"
+#include "svg/include/SkSVGFeTurbulence.h"
 
-#include "include/core/SkShader.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/effects/SkPerlinNoiseShader.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
+#include "core/SkShader.h"
+#include "effects/SkImageFilters.h"
+#include "effects/SkPerlinNoiseShader.h"
+#include "svg/include/SkSVGAttributeParser.h"
 
 class SkImageFilter;
 class SkSVGFilterContext;

@@ -7,7 +7,7 @@
 
 #include "src/gpu/graphite/vk/VulkanRenderPass.h"
 
-#include "include/gpu/graphite/vk/VulkanGraphiteTypes.h"
+#include "gpu/graphite/vk/VulkanGraphiteTypes.h"
 #include "src/gpu/graphite/RenderPassDesc.h"
 #include "src/gpu/graphite/Texture.h"
 #include "src/gpu/graphite/vk/VulkanCommandBuffer.h"

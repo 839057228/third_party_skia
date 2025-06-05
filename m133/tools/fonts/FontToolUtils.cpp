@@ -7,28 +7,28 @@
 
 #include "tools/fonts/FontToolUtils.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkFontScanner.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixelRef.h"  // IWYU pragma: keep
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkFontMgr.h"
+#include "core/SkFontScanner.h"
+#include "core/SkFontStyle.h"
+#include "core/SkFontTypes.h"
+#include "core/SkImage.h"
+#include "core/SkPaint.h"
+#include "core/SkPixelRef.h"  // IWYU pragma: keep
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
 #if defined(SK_TYPEFACE_FACTORY_FONTATIONS)
 #include "include/ports/SkFontScanner_Fontations.h"
 #endif
 #if defined(SK_TYPEFACE_FACTORY_FREETYPE)
 #include "include/ports/SkFontScanner_FreeType.h"
 #endif
-#include "include/private/base/SkMutex.h"
+#include "private/base/SkMutex.h"
 #include "include/utils/SkCustomTypeface.h"
 #include "src/base/SkUTF.h"
-#include "src/core/SkOSFile.h"
+#include "core/SkOSFile.h"
 #include "tools/Resources.h"
 #include "tools/flags/CommandLineFlags.h"
 #include "tools/fonts/TestFontMgr.h"

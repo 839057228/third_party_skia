@@ -8,8 +8,8 @@
 #ifndef SkNoDrawCanvas_DEFINED
 #define SkNoDrawCanvas_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkCanvasVirtualEnforcer.h"
+#include "core/SkCanvas.h"
+#include "core/SkCanvasVirtualEnforcer.h"
 
 struct SkIRect;
 

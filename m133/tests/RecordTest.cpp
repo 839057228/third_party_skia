@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
-#include "src/core/SkRecord.h"
-#include "src/core/SkRecords.h"
-#include "tests/RecordTestUtils.h"
-#include "tests/Test.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
+#include "core/SkRecord.h"
+#include "core/SkRecords.h"
+#include "RecordTestUtils.h"
+#include "Test.h"
 
 #include <cstdint>
 #include <new>

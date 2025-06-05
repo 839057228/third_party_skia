@@ -6,7 +6,7 @@
  */
 
 #include "src/base/SkTime.h"
-#include "tools/flags/CommandLineFlags.h"
+#include "flags/CommandLineFlags.h"
 #include "tools/testrunners/benchmark/target/BenchmarkTarget.h"
 
 DECLARE_int(loops);

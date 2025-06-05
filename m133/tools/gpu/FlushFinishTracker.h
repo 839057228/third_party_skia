@@ -8,8 +8,8 @@
 #ifndef FlushFinishTracker_DEFINED
 #define FlushFinishTracker_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GpuTypes.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GpuTypes.h"
 
 #include <functional>
 

@@ -8,9 +8,9 @@
 #ifndef skgpu_graphite_TextureProxyView_DEFINED
 #define skgpu_graphite_TextureProxyView_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/graphite/GraphiteTypes.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "gpu/graphite/GraphiteTypes.h"
 #include "src/gpu/Swizzle.h"
 #include "src/gpu/graphite/TextureProxy.h"
 

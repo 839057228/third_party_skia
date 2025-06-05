@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathEffect.h"  // IWYU pragma: keep
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTextBlob.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkFont.h"
+#include "core/SkImageInfo.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPathEffect.h"  // IWYU pragma: keep
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkSurface.h"
+#include "core/SkTextBlob.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
 #include "include/effects/SkDashPathEffect.h"
-#include "tests/Test.h"
+#include "Test.h"
 #include "tools/fonts/FontToolUtils.h"
 
 #include <array>

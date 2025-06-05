@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkStream.h"
+#include "core/SkStream.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "include/private/base/SkTPin.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkSafeMath.h"
-#include "src/core/SkOSFile.h"
-#include "src/core/SkStreamPriv.h"
+#include "core/SkData.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTFitsIn.h"
+#include "private/base/SkTPin.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
+#include "base/SkSafeMath.h"
+#include "core/SkOSFile.h"
+#include "core/SkStreamPriv.h"
 
 #include <algorithm>
 #include <cstddef>

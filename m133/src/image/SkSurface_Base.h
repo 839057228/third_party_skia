@@ -8,13 +8,13 @@
 #ifndef SkSurface_Base_DEFINED
 #define SkSurface_Base_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTypes.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkScalar.h"
+#include "core/SkSurface.h"
+#include "core/SkTypes.h"
 
 #include <cstdint>
 #include <memory>

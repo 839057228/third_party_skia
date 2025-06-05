@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColor.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrTypes.h"
+#include "core/SkColor.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrTypes.h"
 
 class SkColorSpace;
 class SkImage;

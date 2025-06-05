@@ -8,9 +8,9 @@
 #ifndef SkMeshPriv_DEFINED
 #define SkMeshPriv_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkMesh.h"
-#include "src/core/SkSLTypeShared.h"
+#include "core/SkData.h"
+#include "core/SkMesh.h"
+#include "core/SkSLTypeShared.h"
 
 struct SkMeshSpecificationPriv {
     using Varying   = SkMeshSpecification::Varying;

@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/utils/SkOrderedFontMgr.h"
+#include "utils/SkOrderedFontMgr.h"
 
-#include "include/core/SkData.h" // IWYU pragma: keep
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkStream.h" // IWYU pragma: keep
-#include "include/core/SkTypeface.h" // IWYU pragma: keep
+#include "core/SkData.h" // IWYU pragma: keep
+#include "core/SkFontStyle.h"
+#include "core/SkStream.h" // IWYU pragma: keep
+#include "core/SkTypeface.h" // IWYU pragma: keep
 
 #include <utility>
 

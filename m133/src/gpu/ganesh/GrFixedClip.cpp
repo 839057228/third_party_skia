@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrFixedClip.h"
+#include "gpu/ganesh/GrFixedClip.h"
 
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrAppliedClip.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrAppliedClip.h"
 
 SkIRect GrFixedClip::getConservativeBounds() const {
     return fScissorState.rect();

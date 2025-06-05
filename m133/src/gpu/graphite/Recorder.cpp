@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/graphite/Recorder.h"
+#include "gpu/graphite/Recorder.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkTraceMemoryDump.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorSpace.h"
+#include "core/SkTraceMemoryDump.h"
 #include "include/effects/SkRuntimeEffect.h"
-#include "include/gpu/graphite/BackendTexture.h"
-#include "include/gpu/graphite/GraphiteTypes.h"
-#include "include/gpu/graphite/ImageProvider.h"
-#include "include/gpu/graphite/Recording.h"
+#include "gpu/graphite/BackendTexture.h"
+#include "gpu/graphite/GraphiteTypes.h"
+#include "gpu/graphite/ImageProvider.h"
+#include "gpu/graphite/Recording.h"
 
 #include "src/core/SkCompressedDataUtils.h"
 #include "src/core/SkConvertPixels.h"

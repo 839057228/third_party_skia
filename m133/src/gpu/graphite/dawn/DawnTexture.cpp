@@ -7,9 +7,9 @@
 
 #include "src/gpu/graphite/dawn/DawnTexture.h"
 
-#include "include/core/SkTraceMemoryDump.h"
-#include "include/gpu/MutableTextureState.h"
-#include "include/gpu/graphite/dawn/DawnTypes.h"
+#include "core/SkTraceMemoryDump.h"
+#include "gpu/MutableTextureState.h"
+#include "gpu/graphite/dawn/DawnTypes.h"
 #include "src/core/SkMipmap.h"
 #include "src/gpu/graphite/Log.h"
 #include "src/gpu/graphite/TextureUtils.h"

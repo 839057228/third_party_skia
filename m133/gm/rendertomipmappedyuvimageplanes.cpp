@@ -7,20 +7,20 @@
 
 // This test only works with Graphite.
 
-#include "gm/gm.h"
-#include "src/core/SkImageInfoPriv.h"
+#include "gm.h"
+#include "core/SkImageInfoPriv.h"
 
 #if defined(SK_GRAPHITE)
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkYUVAInfo.h"
-#include "include/effects/SkColorMatrix.h"
-#include "include/gpu/graphite/Image.h"
-#include "include/gpu/graphite/Recorder.h"
-#include "include/gpu/graphite/Surface.h"
-#include "src/core/SkYUVAInfoLocation.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorFilter.h"
+#include "core/SkPaint.h"
+#include "core/SkSurface.h"
+#include "core/SkYUVAInfo.h"
+#include "effects/SkColorMatrix.h"
+#include "gpu/graphite/Image.h"
+#include "gpu/graphite/Recorder.h"
+#include "gpu/graphite/Surface.h"
+#include "core/SkYUVAInfoLocation.h"
 #include "tools/DecodeUtils.h"
 
 namespace skiagm {

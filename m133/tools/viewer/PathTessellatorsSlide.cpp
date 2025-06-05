@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "src/core/SkPathPriv.h"
+#include "core/SkCanvas.h"
+#include "core/SkPathPriv.h"
 #include "tools/viewer/ClickHandlerSlide.h"
 
 #if defined(SK_GANESH)
 
-#include "include/core/SkFont.h"
-#include "src/core/SkCanvasPriv.h"
+#include "core/SkFont.h"
+#include "core/SkCanvasPriv.h"
 #include "src/gpu/ganesh/GrCanvas.h"
 #include "src/gpu/ganesh/GrCaps.h"
 #include "src/gpu/ganesh/GrOpFlushState.h"

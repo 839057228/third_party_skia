@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkQuads.h"
+#include "base/SkQuads.h"
 
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkFloatingPoint.h"
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
+#include "private/base/SkFloatingPoint.h"
 #include "src/pathops/SkPathOpsQuad.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <algorithm>
 #include <cfloat>

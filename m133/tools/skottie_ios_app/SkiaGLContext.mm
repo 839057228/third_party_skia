@@ -3,8 +3,8 @@
 
 #include "tools/skottie_ios_app/SkiaContext.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkSurface.h"
+#include "core/SkColorSpace.h"
+#include "core/SkSurface.h"
 #include "include/gpu/ganesh/GrBackendSurface.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/SkSurfaceGanesh.h"

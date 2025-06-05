@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMatrix.h"
+#include "core/SkMatrix.h"
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint3.h"
-#include "include/core/SkRSXform.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkFloatBits.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkMatrixUtils.h"
-#include "src/core/SkSamplingPriv.h"
+#include "core/SkPath.h"
+#include "core/SkPoint3.h"
+#include "core/SkRSXform.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkTo.h"
+#include "base/SkFloatBits.h"
+#include "base/SkVx.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkMatrixUtils.h"
+#include "core/SkSamplingPriv.h"
 
 #include <algorithm>
 #include <cmath>

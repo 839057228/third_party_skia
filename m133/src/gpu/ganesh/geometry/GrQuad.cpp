@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/geometry/GrQuad.h"
+#include "gpu/ganesh/geometry/GrQuad.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkMatrix.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 
 using V4f = skvx::Vec<4, float>;
 

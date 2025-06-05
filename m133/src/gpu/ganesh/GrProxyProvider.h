@@ -8,15 +8,15 @@
 #ifndef GrProxyProvider_DEFINED
 #define GrProxyProvider_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkTDynamicHash.h"
-#include "src/gpu/RefCntedCallback.h"
-#include "src/gpu/ResourceKey.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrTextureProxy.h"
+#include "gpu/RefCntedCallback.h"
+#include "gpu/ResourceKey.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrTextureProxy.h"
 
 #include <cstdint>
 #include <string_view>

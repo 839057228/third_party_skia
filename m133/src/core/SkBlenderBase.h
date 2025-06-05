@@ -8,8 +8,8 @@
 #ifndef SkBlenderBase_DEFINED
 #define SkBlenderBase_DEFINED
 
-#include "include/core/SkBlender.h"
-#include "src/base/SkArenaAlloc.h"
+#include "core/SkBlender.h"
+#include "base/SkArenaAlloc.h"
 
 #include <memory>
 #include <optional>

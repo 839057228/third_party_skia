@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_DrawTypes_DEFINED
 #define skgpu_graphite_DrawTypes_DEFINED
 
-#include "include/gpu/graphite/GraphiteTypes.h"
+#include "gpu/graphite/GraphiteTypes.h"
 
 #include "src/gpu/graphite/ResourceTypes.h"
 

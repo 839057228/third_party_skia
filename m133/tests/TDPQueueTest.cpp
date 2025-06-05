@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkTDArray.h"
-#include "src/base/SkRandom.h"
-#include "src/base/SkTDPQueue.h"
-#include "tests/Test.h"
+#include "private/base/SkTDArray.h"
+#include "base/SkRandom.h"
+#include "base/SkTDPQueue.h"
+#include "Test.h"
 
 namespace { bool intless(const int& a, const int& b) { return a < b; } }
 

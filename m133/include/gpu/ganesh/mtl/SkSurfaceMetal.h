@@ -8,11 +8,11 @@
 #ifndef SkSurfaceMetal_DEFINED
 #define SkSurfaceMetal_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/gpu/ganesh/SkSurfaceGanesh.h"
-#include "include/gpu/ganesh/mtl/GrMtlTypes.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/ganesh/SkSurfaceGanesh.h"
+#include "gpu/ganesh/mtl/GrMtlTypes.h"
 
 namespace SkSurfaces {
 /** Creates SkSurface from CAMetalLayer.

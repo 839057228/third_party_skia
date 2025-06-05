@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/mtl/GrMtlCommandBuffer.h"
+#include "gpu/ganesh/mtl/GrMtlCommandBuffer.h"
 
 #include "src/core/SkTraceEvent.h"
-#include "src/gpu/ganesh/mtl/GrMtlGpu.h"
-#include "src/gpu/ganesh/mtl/GrMtlOpsRenderPass.h"
-#include "src/gpu/ganesh/mtl/GrMtlPipelineState.h"
-#include "src/gpu/ganesh/mtl/GrMtlRenderCommandEncoder.h"
-#include "src/gpu/ganesh/mtl/GrMtlSemaphore.h"
-#include "src/gpu/mtl/MtlUtilsPriv.h"
+#include "gpu/ganesh/mtl/GrMtlGpu.h"
+#include "gpu/ganesh/mtl/GrMtlOpsRenderPass.h"
+#include "gpu/ganesh/mtl/GrMtlPipelineState.h"
+#include "gpu/ganesh/mtl/GrMtlRenderCommandEncoder.h"
+#include "gpu/ganesh/mtl/GrMtlSemaphore.h"
+#include "gpu/mtl/MtlUtilsPriv.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

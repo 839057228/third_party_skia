@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "tests/Test.h"
+#include "Test.h"
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkFixed.h"
-#include "src/core/SkBitmapProcState.h"
+#include "core/SkTypes.h"
+#include "private/base/SkFixed.h"
+#include "core/SkBitmapProcState.h"
 #include "src/opts/SkBitmapProcState_opts.h"
 
 #include <cstddef>

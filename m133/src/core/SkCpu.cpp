@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkCpu.h"
+#include "core/SkCpu.h"
 
-#include "include/private/base/SkOnce.h"
+#include "private/base/SkOnce.h"
 
 #if defined(SK_CPU_X86)
     #if defined(_MSC_VER)

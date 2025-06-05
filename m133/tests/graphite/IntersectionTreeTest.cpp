@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkRandom.h"
+#include "base/SkRandom.h"
 #include "src/gpu/graphite/geom/IntersectionTree.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 namespace skgpu::graphite {
 

@@ -8,7 +8,7 @@
 #ifndef SkSGNodePriv_DEFINED
 #define SkSGNodePriv_DEFINED
 
-#include "modules/sksg/include/SkSGNode.h"
+#include "sksg/include/SkSGNode.h"
 
 namespace sksg {
 

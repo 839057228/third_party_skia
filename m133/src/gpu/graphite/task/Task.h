@@ -8,9 +8,9 @@
 #ifndef skgpu_graphite_task_Task_DEFINED
 #define skgpu_graphite_task_Task_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
 
 namespace skgpu::graphite {
 

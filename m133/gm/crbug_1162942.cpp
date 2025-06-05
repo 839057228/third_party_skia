@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "src/base/SkFloatBits.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "base/SkFloatBits.h"
 
 // This tests a scenario where when the 2D projection of a perspective quad is inset we degenerate
 // the inset 2d geometry to a triangle because an inset vertex crosses the opposite edge. When we

@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/private/base/SkTemplates.h"
-#include "modules/skcms/skcms.h"
-#include "src/core/SkChecksum.h"
-#include "src/core/SkColorSpacePriv.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "private/base/SkTemplates.h"
+#include "skcms/skcms.h"
+#include "core/SkChecksum.h"
+#include "core/SkColorSpacePriv.h"
 
 #include <cmath>
 #include <cstring>

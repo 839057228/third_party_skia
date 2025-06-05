@@ -7,7 +7,7 @@
 
 #include "src/gpu/graphite/BufferManager.h"
 
-#include "include/gpu/graphite/Recording.h"
+#include "gpu/graphite/Recording.h"
 #include "src/gpu/graphite/Caps.h"
 #include "src/gpu/graphite/ContextPriv.h"
 #include "src/gpu/graphite/Log.h"

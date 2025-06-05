@@ -7,8 +7,8 @@
 
 #include "tools/sk_app/Window.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkSurface.h"
+#include "core/SkCanvas.h"
+#include "core/SkSurface.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/GrRecordingContext.h"
 #include "tools/window/DisplayParams.h"

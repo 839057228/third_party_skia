@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPathBuilder.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkPathBuilder.h"
 
 namespace {
 

@@ -4,19 +4,19 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTDArray.h"
-#include "include/private/base/SkTemplates.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTDArray.h"
+#include "private/base/SkTemplates.h"
 #include "src/pathops/SkIntersections.h"
 #include "src/pathops/SkPathOpsLine.h"
 #include "src/pathops/SkPathOpsPoint.h"
 #include "src/pathops/SkPathOpsQuad.h"
 #include "src/pathops/SkReduceOrder.h"
-#include "tests/PathOpsExtendedTest.h"
-#include "tests/PathOpsTestCommon.h"
-#include "tests/PathOpsThreadedCommon.h"
-#include "tests/Test.h"
+#include "PathOpsExtendedTest.h"
+#include "PathOpsTestCommon.h"
+#include "PathOpsThreadedCommon.h"
+#include "Test.h"
 
 #include <utility>
 

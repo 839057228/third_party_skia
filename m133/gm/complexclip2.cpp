@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkClipOp.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "src/base/SkRandom.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkClipOp.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "base/SkRandom.h"
 
 namespace skiagm {
 

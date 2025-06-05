@@ -8,9 +8,9 @@
 #ifndef SkSGNode_DEFINED
 #define SkSGNode_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
 
 #include <cstdint>
 #include <vector>

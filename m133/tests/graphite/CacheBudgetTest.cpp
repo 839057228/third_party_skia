@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "tests/Test.h"
+#include "Test.h"
 
 #include "include/gpu/graphite/Context.h"
 #include "include/gpu/graphite/ContextOptions.h"

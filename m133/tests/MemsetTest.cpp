@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkMemset.h"
-#include "tests/Test.h"
+#include "core/SkMemset.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <cstdint>

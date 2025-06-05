@@ -8,10 +8,10 @@
 #ifndef GrEagerVertexAllocator_DEFINED
 #define GrEagerVertexAllocator_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/ganesh/GrThreadSafeCache.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/ganesh/GrThreadSafeCache.h"
 
 #include <cstddef>
 

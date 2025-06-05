@@ -8,12 +8,12 @@
 #ifndef GrPaint_DEFINED
 #define GrPaint_DEFINED
 
-#include "include/core/SkRegion.h"
+#include "core/SkRegion.h"
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTo.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTo.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
 
 #include <memory>
 #include <utility>

@@ -8,8 +8,8 @@
 #ifndef SkSize_DEFINED
 #define SkSize_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkScalar.h"
+#include "private/base/SkTo.h"
 
 #include <cstdint>
 

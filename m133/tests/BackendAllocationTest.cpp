@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTextureCompressionType.h"
-#include "include/core/SkTypes.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkMatrix.h"
+#include "core/SkPixmap.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkString.h"
+#include "core/SkTextureCompressionType.h"
+#include "core/SkTypes.h"
 #include "include/gpu/GpuTypes.h"
 #include "include/gpu/ganesh/GrBackendSurface.h"
 #include "include/gpu/ganesh/GrContextOptions.h"
@@ -25,9 +25,9 @@
 #include "include/gpu/ganesh/GrTypes.h"
 #include "include/gpu/ganesh/SkImageGanesh.h"
 #include "include/gpu/ganesh/SkSurfaceGanesh.h"
-#include "include/private/SkColorData.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/core/SkAutoPixmapStorage.h"
+#include "private/SkColorData.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkAutoPixmapStorage.h"
 #include "src/gpu/RefCntedCallback.h"
 #include "src/gpu/Swizzle.h"
 #include "src/gpu/ganesh/GrCaps.h"
@@ -47,9 +47,9 @@
 #include "src/gpu/ganesh/SurfaceContext.h"
 #include "src/gpu/ganesh/SurfaceFillContext.h"
 #include "src/gpu/ganesh/effects/GrTextureEffect.h"
-#include "tests/CtsEnforcement.h"
-#include "tests/Test.h"
-#include "tests/TestUtils.h"
+#include "CtsEnforcement.h"
+#include "Test.h"
+#include "TestUtils.h"
 #include "tools/ToolUtils.h"
 #include "tools/gpu/ContextType.h"
 #include "tools/gpu/ManagedBackendTexture.h"
@@ -79,7 +79,7 @@
 #endif
 
 #if defined(SK_DIRECT3D)
-#include "include/private/gpu/ganesh/GrD3DTypesMinimal.h"
+#include "private/gpu/ganesh/GrD3DTypesMinimal.h"
 #endif
 
 #if defined(SK_VULKAN)

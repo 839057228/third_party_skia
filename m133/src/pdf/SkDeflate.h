@@ -9,7 +9,7 @@
 #ifndef SkFlate_DEFINED
 #define SkFlate_DEFINED
 
-#include "include/core/SkStream.h"
+#include "core/SkStream.h"
 #include <cstddef>
 
 #include <memory>

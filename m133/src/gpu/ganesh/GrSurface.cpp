@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/GrSurface.h"
 
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrDirectContext.h"
 #include "src/core/SkCompressedDataUtils.h"
-#include "src/gpu/SkBackingFit.h"
-#include "src/gpu/ganesh/GrBackendUtils.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/SkBackingFit.h"
+#include "gpu/ganesh/GrBackendUtils.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
 
 #include <utility>
 

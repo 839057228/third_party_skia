@@ -8,15 +8,15 @@
 #ifndef SkSGGeometryEffect_DEFINED
 #define SkSGGeometryEffect_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/effects/SkTrimPathEffect.h"
-#include "modules/sksg/include/SkSGGeometryNode.h"
-#include "modules/sksg/include/SkSGNode.h"
-#include "modules/sksg/include/SkSGTransform.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "effects/SkTrimPathEffect.h"
+#include "SkSGGeometryNode.h"
+#include "SkSGNode.h"
+#include "SkSGTransform.h"
 
 #include <utility>
 #include <vector>

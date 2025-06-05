@@ -7,9 +7,9 @@
 #ifndef skgpu_graphite_BackendTexturePriv_DEFINED
 #define skgpu_graphite_BackendTexturePriv_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/gpu/graphite/BackendTexture.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkString.h"
+#include "gpu/graphite/BackendTexture.h"
+#include "private/base/SkAssert.h"
 
 #include <cstdint>
 

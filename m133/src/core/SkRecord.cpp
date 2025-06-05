@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkRecord.h"
+#include "core/SkRecord.h"
 
 #include <algorithm>
 

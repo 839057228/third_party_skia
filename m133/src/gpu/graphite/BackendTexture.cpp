@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/graphite/BackendTexture.h"
+#include "gpu/graphite/BackendTexture.h"
 
-#include "include/gpu/MutableTextureState.h"
+#include "gpu/MutableTextureState.h"
 #include "src/gpu/graphite/BackendTexturePriv.h"
 
 namespace skgpu::graphite {

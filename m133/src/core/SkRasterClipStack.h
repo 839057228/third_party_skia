@@ -8,10 +8,10 @@
 #ifndef SkRasterClipStack_DEFINED
 #define SkRasterClipStack_DEFINED
 
-#include "include/core/SkClipOp.h"
-#include "src/base/SkTBlockList.h"
-#include "src/core/SkRasterClip.h"
-#include "src/core/SkScan.h"
+#include "core/SkClipOp.h"
+#include "base/SkTBlockList.h"
+#include "core/SkRasterClip.h"
+#include "core/SkScan.h"
 
 class SkRasterClipStack : SkNoncopyable {
 public:

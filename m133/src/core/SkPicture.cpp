@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPicture.h"
+#include "core/SkPicture.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkSerialProcs.h"
-#include "include/core/SkStream.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkMathPriv.h"
-#include "src/core/SkCanvasPriv.h"
-#include "src/core/SkPictureData.h"
-#include "src/core/SkPicturePlayback.h"
-#include "src/core/SkPicturePriv.h"
-#include "src/core/SkPictureRecord.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkResourceCache.h"
-#include "src/core/SkStreamPriv.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkData.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkSerialProcs.h"
+#include "core/SkStream.h"
+#include "private/base/SkTFitsIn.h"
+#include "private/base/SkTo.h"
+#include "base/SkMathPriv.h"
+#include "core/SkCanvasPriv.h"
+#include "core/SkPictureData.h"
+#include "core/SkPicturePlayback.h"
+#include "core/SkPicturePriv.h"
+#include "core/SkPictureRecord.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkResourceCache.h"
+#include "core/SkStreamPriv.h"
+#include "core/SkWriteBuffer.h"
 
 #include <atomic>
 #include <cstring>

@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorTable.h"
+#include "core/SkColorTable.h"
 
-#include "include/core/SkImageInfo.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkImageInfo.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 
 sk_sp<SkColorTable> SkColorTable::Make(const uint8_t tableA[256],
                                        const uint8_t tableR[256],

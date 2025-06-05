@@ -8,11 +8,11 @@
 #ifndef SkColorSpace_DEFINED
 #define SkColorSpace_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkFixed.h"
-#include "include/private/base/SkOnce.h"
-#include "modules/skcms/skcms.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "private/base/SkFixed.h"
+#include "private/base/SkOnce.h"
+#include "skcms/skcms.h"
 
 #include <cstddef>
 #include <cstdint>

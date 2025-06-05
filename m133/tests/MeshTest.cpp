@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkBlender.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkData.h"
-#include "include/core/SkMesh.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
+#include "core/SkBlendMode.h"
+#include "core/SkBlender.h"
+#include "core/SkColor.h"
+#include "core/SkColorFilter.h"
+#include "core/SkData.h"
+#include "core/SkMesh.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
+#include "core/SkSpan.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
 #include "include/effects/SkRuntimeEffect.h"
-#include "src/base/SkZip.h"
-#include "src/core/SkMeshPriv.h"
-#include "tests/Test.h"
+#include "base/SkZip.h"
+#include "core/SkMeshPriv.h"
+#include "Test.h"
 
 #include <algorithm>
 #include <cstddef>

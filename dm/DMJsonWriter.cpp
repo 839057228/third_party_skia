@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "dm/DMJsonWriter.h"
+#include "DMJsonWriter.h"
 
 #include "include/core/SkData.h"
 #include "include/core/SkStream.h"

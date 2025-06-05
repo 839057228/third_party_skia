@@ -8,7 +8,7 @@
 #ifndef skgpu_VulkanExtensions_DEFINED
 #define skgpu_VulkanExtensions_DEFINED
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 #include "include/gpu/vk/VulkanTypes.h"
 #include "include/private/base/SkAPI.h"
 #include "include/private/base/SkDebug.h"

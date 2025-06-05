@@ -8,11 +8,11 @@
 #ifndef GrContextThreadSafeProxy_DEFINED
 #define GrContextThreadSafeProxy_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "include/gpu/ganesh/GrTypes.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/GrTypes.h"
 
 #include <atomic>
 #include <cstddef>

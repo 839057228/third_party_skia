@@ -4,21 +4,21 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/core/SkRuntimeBlender.h"
+#include "core/SkRuntimeBlender.h"
 
-#include "include/core/SkCapabilities.h"
-#include "include/core/SkData.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkString.h"
-#include "include/effects/SkRuntimeEffect.h"
-#include "include/private/SkSLSampleUsage.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTArray.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkRuntimeEffectPriv.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkCapabilities.h"
+#include "core/SkData.h"
+#include "core/SkMatrix.h"
+#include "core/SkString.h"
+#include "effects/SkRuntimeEffect.h"
+#include "private/SkSLSampleUsage.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTArray.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkRuntimeEffectPriv.h"
+#include "core/SkWriteBuffer.h"
+#include "shaders/SkShaderBase.h"
 #include "src/sksl/codegen/SkSLRasterPipelineBuilder.h"
 
 #include <string>

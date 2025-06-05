@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/ops/ClearOp.h"
+#include "gpu/ganesh/ops/ClearOp.h"
 
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/ganesh/GrOpFlushState.h"
-#include "src/gpu/ganesh/GrOpsRenderPass.h"
+#include "private/base/SkAssert.h"
+#include "gpu/ganesh/GrOpFlushState.h"
+#include "gpu/ganesh/GrOpsRenderPass.h"
 
 namespace {
 

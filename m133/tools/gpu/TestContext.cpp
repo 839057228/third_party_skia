@@ -6,12 +6,12 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/TestContext.h"
+#include "TestContext.h"
 
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "src/core/SkTraceEvent.h"
-#include "tools/gpu/FlushFinishTracker.h"
-#include "tools/gpu/GpuTimer.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "core/SkTraceEvent.h"
+#include "FlushFinishTracker.h"
+#include "GpuTimer.h"
 
 namespace sk_gpu_test {
 TestContext::TestContext() : fGpuTimer(nullptr) {}

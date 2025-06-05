@@ -7,10 +7,10 @@
 
 #include "tools/viewer/TouchGesture.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFloatingPoint.h"
+#include "core/SkMatrix.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFloatingPoint.h"
 #include "src/base/SkTime.h"
 #include "tools/timer/TimeUtils.h"
 

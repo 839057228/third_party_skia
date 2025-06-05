@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/shaders/SkTriColorShader.h"
+#include "shaders/SkTriColorShader.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkColorData.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpList.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkTypes.h"
+#include "private/SkColorData.h"
+#include "base/SkVx.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpList.h"
 
 bool SkTriColorShader::appendStages(const SkStageRec& rec, const SkShaders::MatrixRec&) const {
     rec.fPipeline->append(SkRasterPipelineOp::seed_shader);

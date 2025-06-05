@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelperWithStencil.h"
+#include "gpu/ganesh/ops/GrSimpleMeshDrawOpHelperWithStencil.h"
 
-#include "src/gpu/ganesh/GrProcessorAnalysis.h"
-#include "src/gpu/ganesh/GrUserStencilSettings.h"
+#include "gpu/ganesh/GrProcessorAnalysis.h"
+#include "gpu/ganesh/GrUserStencilSettings.h"
 
 GrSimpleMeshDrawOpHelperWithStencil::GrSimpleMeshDrawOpHelperWithStencil(
                                                     GrProcessorSet* processorSet,

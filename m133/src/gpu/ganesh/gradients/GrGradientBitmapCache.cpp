@@ -4,16 +4,16 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/gradients/GrGradientBitmapCache.h"
+#include "gpu/ganesh/gradients/GrGradientBitmapCache.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTemplates.h"
+#include "core/SkAlphaType.h"
+#include "core/SkBitmap.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImageInfo.h"
+#include "core/SkMatrix.h"
+#include "core/SkTypes.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTemplates.h"
 #include "src/base/SkArenaAlloc.h"
 #include "src/base/SkFloatBits.h"
 #include "src/core/SkRasterPipeline.h"

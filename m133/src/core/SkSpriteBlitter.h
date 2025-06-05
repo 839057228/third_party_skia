@@ -8,9 +8,9 @@
 #ifndef SkSpriteBlitter_DEFINED
 #define SkSpriteBlitter_DEFINED
 
-#include "include/core/SkPixmap.h"
-#include "include/core/SkShader.h"
-#include "src/core/SkBlitter.h"
+#include "core/SkPixmap.h"
+#include "core/SkShader.h"
+#include "core/SkBlitter.h"
 
 class SkPaint;
 

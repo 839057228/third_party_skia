@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkSpan_impl.h"
-#include "src/base/SkBezierCurves.h"
-#include "src/base/SkQuads.h"
-#include "tests/Test.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkSpan_impl.h"
+#include "base/SkBezierCurves.h"
+#include "base/SkQuads.h"
+#include "Test.h"
 
 #include <algorithm>
 #include <cmath>

@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTiledImageUtils.h"
+#include "core/SkTiledImageUtils.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixelRef.h"
+#include "core/SkBitmap.h"
+#include "core/SkPaint.h"
+#include "core/SkPixelRef.h"
 #include "include/private/base/SkAssert.h"
 #include "include/private/base/SkTFitsIn.h"
-#include "src/core/SkCanvasPriv.h"
-#include "src/core/SkDevice.h"
+#include "core/SkCanvasPriv.h"
+#include "core/SkDevice.h"
 #include "src/image/SkImage_Base.h"
 #include "src/image/SkImage_Picture.h"
 

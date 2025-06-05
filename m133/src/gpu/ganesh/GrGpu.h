@@ -8,22 +8,22 @@
 #ifndef GrGpu_DEFINED
 #define GrGpu_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"  // IWYU pragma: keep
-#include "src/gpu/ganesh/GrOpsRenderPass.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/GrXferProcessor.h"
+#include "core/SkData.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "core/SkTypes.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkTArray.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrGpuBuffer.h"  // IWYU pragma: keep
+#include "gpu/ganesh/GrOpsRenderPass.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrXferProcessor.h"
 
 #include <array>
 #include <cstddef>

@@ -7,14 +7,14 @@
 
 #include "src/text/gpu/VertexFiller.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTLogic.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTLogic.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 #include "src/gpu/AtlasTypes.h"
 #include "src/text/gpu/SubRunAllocator.h"
 #include "src/text/gpu/SubRunContainer.h"
@@ -23,8 +23,8 @@
 #include <optional>
 
 #if defined(SK_GANESH) || defined(SK_USE_LEGACY_GANESH_TEXT_APIS)
-#include "include/core/SkPoint3.h"
-#include "src/base/SkZip.h"
+#include "core/SkPoint3.h"
+#include "base/SkZip.h"
 #include "src/gpu/ganesh/ops/AtlasTextOp.h"
 #include "src/text/gpu/Glyph.h"
 #endif

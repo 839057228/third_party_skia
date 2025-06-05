@@ -7,14 +7,14 @@
 
 #include "src/gpu/graphite/render/SDFTextRenderStep.h"
 
-#include "include/core/SkM44.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkTileMode.h"
-#include "include/gpu/graphite/Recorder.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
+#include "core/SkM44.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkSize.h"
+#include "core/SkTileMode.h"
+#include "gpu/graphite/Recorder.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
 #include "src/base/SkEnumBitMask.h"
 #include "src/core/SkSLTypeShared.h"
 #include "src/gpu/graphite/AtlasProvider.h"
@@ -38,7 +38,7 @@
 #include <string_view>
 
 #if defined(SK_GAMMA_APPLY_TO_A8)
-#include "include/private/base/SkCPUTypes.h"
+#include "private/base/SkCPUTypes.h"
 #include "src/core/SkMaskGamma.h"
 #include "src/text/gpu/DistanceFieldAdjustTable.h"
 #endif

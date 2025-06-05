@@ -7,7 +7,7 @@
 
 #include "src/gpu/graphite/mtl/MtlGraphicsPipeline.h"
 
-#include "include/gpu/graphite/TextureInfo.h"
+#include "gpu/graphite/TextureInfo.h"
 #include "src/gpu/graphite/Attribute.h"
 #include "src/gpu/graphite/ContextUtils.h"
 #include "src/gpu/graphite/GraphicsPipelineDesc.h"

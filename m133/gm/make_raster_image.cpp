@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
 #include "tools/DecodeUtils.h"
 #include "tools/Resources.h"
 

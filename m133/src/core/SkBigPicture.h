@@ -8,13 +8,13 @@
 #ifndef SkBigPicture_DEFINED
 #define SkBigPicture_DEFINED
 
-#include "include/core/SkBBHFactory.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/core/SkRecord.h"
+#include "core/SkBBHFactory.h"
+#include "core/SkPicture.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTemplates.h"
+#include "core/SkRecord.h"
 
 #include <cstddef>
 #include <memory>

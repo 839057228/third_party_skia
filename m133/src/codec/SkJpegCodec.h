@@ -8,15 +8,15 @@
 #ifndef SkJpegCodec_DEFINED
 #define SkJpegCodec_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkEncodedImageFormat.h"
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkTypes.h"
-#include "include/core/SkYUVAPixmaps.h"
-#include "include/private/SkEncodedInfo.h"
-#include "include/private/base/SkTemplates.h"
+#include "codec/SkCodec.h"
+#include "codec/SkEncodedImageFormat.h"
+#include "codec/SkEncodedOrigin.h"
+#include "core/SkRect.h"
+#include "core/SkSize.h"
+#include "core/SkTypes.h"
+#include "core/SkYUVAPixmaps.h"
+#include "private/SkEncodedInfo.h"
+#include "private/base/SkTemplates.h"
 
 #include <cstddef>
 #include <cstdint>

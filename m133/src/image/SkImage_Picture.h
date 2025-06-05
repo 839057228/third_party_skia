@@ -7,8 +7,8 @@
 #ifndef SkImage_Picture_DEFINED
 #define SkImage_Picture_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTiledImageUtils.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTiledImageUtils.h"
 #include "src/image/SkImage_Base.h"
 #include "src/image/SkImage_Lazy.h"
 

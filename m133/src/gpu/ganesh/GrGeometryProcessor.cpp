@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/GrGeometryProcessor.h"
 
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkString.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkString.h"
 #include "include/private/SkSLSampleUsage.h"
-#include "include/private/base/SkSafe32.h"
+#include "private/base/SkSafe32.h"
 #include "src/core/SkMatrixPriv.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrPipeline.h"
-#include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
-#include "src/gpu/ganesh/glsl/GrGLSLVarying.h"
-#include "src/gpu/ganesh/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrPipeline.h"
+#include "gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/ganesh/glsl/GrGLSLVarying.h"
+#include "gpu/ganesh/glsl/GrGLSLVertexGeoBuilder.h"
 
 #include <algorithm>
 #include <queue>

@@ -8,9 +8,9 @@
 #ifndef SkImageEncoderPriv_DEFINED
 #define SkImageEncoderPriv_DEFINED
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
-#include "src/core/SkImageInfoPriv.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
+#include "core/SkImageInfoPriv.h"
 
 static inline bool SkPixmapIsValid(const SkPixmap& src) {
     if (!SkImageInfoIsValid(src.info())) {

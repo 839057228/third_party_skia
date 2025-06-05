@@ -8,8 +8,8 @@
 #include "tools/trace/EventTracingPriv.h"
 
 #include "include/utils/SkEventTracer.h"
-#include "src/core/SkATrace.h"
-#include "src/core/SkTraceEvent.h"
+#include "core/SkATrace.h"
+#include "core/SkTraceEvent.h"
 #include "tools/flags/CommandLineFlags.h"
 #include "tools/trace/ChromeTracingTracer.h"
 #include "tools/trace/SkDebugfTracer.h"

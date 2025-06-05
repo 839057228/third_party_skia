@@ -8,9 +8,9 @@
 #ifndef SkTHash_DEFINED
 #define SkTHash_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "src/base/SkMathPriv.h"
-#include "src/core/SkChecksum.h"
+#include "core/SkTypes.h"
+#include "base/SkMathPriv.h"
+#include "core/SkChecksum.h"
 
 #include <initializer_list>
 #include <memory>

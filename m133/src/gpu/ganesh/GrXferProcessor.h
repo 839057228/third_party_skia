@@ -8,17 +8,17 @@
 #ifndef GrXferProcessor_DEFINED
 #define GrXferProcessor_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMacros.h"
-#include "include/private/base/SkTo.h"
-#include "src/gpu/Blend.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrNonAtomicRef.h"
-#include "src/gpu/ganesh/GrProcessor.h"
-#include "src/gpu/ganesh/GrProcessorAnalysis.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMacros.h"
+#include "private/base/SkTo.h"
+#include "gpu/Blend.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrNonAtomicRef.h"
+#include "gpu/ganesh/GrProcessor.h"
+#include "gpu/ganesh/GrProcessorAnalysis.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
 
 #include <memory>
 

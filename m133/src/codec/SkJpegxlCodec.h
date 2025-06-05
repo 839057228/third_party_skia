@@ -8,10 +8,10 @@
 #ifndef SkJpegxlCodec_DEFINED
 #define SkJpegxlCodec_DEFINED
 
-#include "include/codec/SkEncodedImageFormat.h"
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "src/codec/SkScalingCodec.h"
+#include "codec/SkEncodedImageFormat.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "codec/SkScalingCodec.h"
 
 #include <cstddef>
 #include <memory>

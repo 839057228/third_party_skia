@@ -7,7 +7,7 @@
 
 #include "modules/skshaper/include/SkShaper_factory.h"
 
-#include "include/core/SkFontMgr.h" // IWYU pragma: keep
+#include "core/SkFontMgr.h" // IWYU pragma: keep
 
 namespace {
 class PrimitiveFactory final : public SkShapers::Factory {

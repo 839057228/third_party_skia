@@ -4,19 +4,19 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkVertices.h"
+#include "core/SkVertices.h"
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkSafeMath.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkPicturePriv.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkSafeRange.h"
-#include "src/core/SkVerticesPriv.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTo.h"
+#include "base/SkSafeMath.h"
+#include "base/SkVx.h"
+#include "core/SkPicturePriv.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkSafeRange.h"
+#include "core/SkVerticesPriv.h"
+#include "core/SkWriteBuffer.h"
 
 #include <algorithm>
 #include <atomic>

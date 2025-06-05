@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkAAClip.h"
+#include "core/SkAAClip.h"
 
-#include "include/core/SkClipOp.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkColorData.h"
-#include "include/private/base/SkCPUTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMacros.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkTDArray.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkBlitter.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkScan.h"
+#include "core/SkClipOp.h"
+#include "core/SkPath.h"
+#include "core/SkRegion.h"
+#include "core/SkTypes.h"
+#include "private/SkColorData.h"
+#include "private/base/SkCPUTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMacros.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkTDArray.h"
+#include "private/base/SkTo.h"
+#include "core/SkBlitter.h"
+#include "core/SkMask.h"
+#include "core/SkScan.h"
 
 #include <algorithm>
 #include <atomic>

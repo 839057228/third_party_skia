@@ -8,10 +8,10 @@
 #ifndef SkSVGFeMorphology_DEFINED
 #define SkSVGFeMorphology_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "modules/svg/include/SkSVGFe.h"
-#include "modules/svg/include/SkSVGNode.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkRefCnt.h"
+#include "svg/include/SkSVGFe.h"
+#include "svg/include/SkSVGNode.h"
+#include "svg/include/SkSVGTypes.h"
 
 #include <vector>
 

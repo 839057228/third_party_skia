@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "tests/Test.h"
+#include "Test.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImage.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImage.h"
 #include "include/gpu/GpuTypes.h"
 #include "include/gpu/graphite/BackendTexture.h"
 #include "include/gpu/graphite/Context.h"
@@ -16,13 +16,13 @@
 #include "include/gpu/graphite/Recorder.h"
 #include "include/gpu/graphite/Recording.h"
 #include "include/gpu/graphite/Surface.h"
-#include "src/core/SkAutoPixmapStorage.h"
+#include "core/SkAutoPixmapStorage.h"
 #include "src/gpu/graphite/Caps.h"
 #include "src/gpu/graphite/ContextPriv.h"
 #include "src/gpu/graphite/Surface_Graphite.h"
 #include "src/gpu/graphite/Texture.h"
 #include "src/gpu/graphite/TextureProxy.h"
-#include "tests/TestUtils.h"
+#include "TestUtils.h"
 #include "tools/ToolUtils.h"
 
 using namespace skgpu::graphite;

@@ -8,10 +8,10 @@
 #ifndef GrDisableColorXP_DEFINED
 #define GrDisableColorXP_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/gpu/ganesh/GrProcessorAnalysis.h"
-#include "src/gpu/ganesh/GrProcessorUnitTest.h"
-#include "src/gpu/ganesh/GrXferProcessor.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrProcessorAnalysis.h"
+#include "gpu/ganesh/GrProcessorUnitTest.h"
+#include "gpu/ganesh/GrXferProcessor.h"
 
 class GrCaps;
 enum class GrClampType;

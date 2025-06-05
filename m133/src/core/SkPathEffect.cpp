@@ -4,16 +4,16 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkPathEffect.h"
+#include "core/SkPathEffect.h"
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "src/core/SkPathEffectBase.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkFlattenable.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "core/SkPathEffectBase.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 
 #include <cstddef>
 #include <utility>

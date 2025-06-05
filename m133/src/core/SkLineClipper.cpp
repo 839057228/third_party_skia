@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkLineClipper.h"
+#include "core/SkLineClipper.h"
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTo.h"
 
 #include <cstring>
 #include <utility>

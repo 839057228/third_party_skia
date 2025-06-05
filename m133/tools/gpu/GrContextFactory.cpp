@@ -6,27 +6,27 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "tools/gpu/GrContextFactory.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "GrContextFactory.h"
 #ifdef SK_GL
-#include "tools/gpu/gl/GLTestContext.h"
+#include "gl/GLTestContext.h"
 #endif
 
 #if SK_ANGLE
-#include "tools/gpu/gl/angle/GLTestContext_angle.h"
+#include "gl/angle/GLTestContext_angle.h"
 #endif
 #ifdef SK_VULKAN
-#include "tools/gpu/vk/VkTestContext.h"
+#include "vk/VkTestContext.h"
 #endif
 #ifdef SK_METAL
-#include "tools/gpu/mtl/MtlTestContext.h"
+#include "mtl/MtlTestContext.h"
 #endif
 #ifdef SK_DIRECT3D
-#include "tools/gpu/d3d/D3DTestContext.h"
+#include "d3d/D3DTestContext.h"
 #endif
-#include "src/gpu/ganesh/GrCaps.h"
-#include "tools/gpu/mock/MockTestContext.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "mock/MockTestContext.h"
 
 #if defined(SK_BUILD_FOR_WIN) && defined(SK_ENABLE_DISCRETE_GPU)
 extern "C" {

@@ -8,8 +8,8 @@
 #ifndef GrColorTableEffect_DEFINED
 #define GrColorTableEffect_DEFINED
 
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
-#include "src/gpu/ganesh/GrProcessorUnitTest.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrProcessorUnitTest.h"
 
 #include <memory>
 

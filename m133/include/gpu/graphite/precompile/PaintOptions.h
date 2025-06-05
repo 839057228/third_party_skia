@@ -8,9 +8,9 @@
 #ifndef skgpu_graphite_precompile_PaintOptions_DEFINED
 #define skgpu_graphite_precompile_PaintOptions_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
+#include "core/SkBlendMode.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
 #include "include/private/base/SkTArray.h"
 #include "include/private/base/SkTDArray.h"
 

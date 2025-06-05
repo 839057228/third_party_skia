@@ -8,13 +8,13 @@
 #ifndef SkJpegMetadataDecoderImpl_DEFINED
 #define SkJpegMetadataDecoderImpl_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkJpegMetadataDecoder.h"
+#include "core/SkRefCnt.h"
+#include "private/SkJpegMetadataDecoder.h"
 
 #include <vector>
 
 #ifdef SK_CODEC_DECODES_JPEG_GAINMAPS
-#include "include/private/SkXmp.h"
+#include "private/SkXmp.h"
 #endif  // SK_CODEC_DECODES_JPEG_GAINMAPS
 
 class SkData;

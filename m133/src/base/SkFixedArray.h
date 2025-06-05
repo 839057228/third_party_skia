@@ -8,7 +8,7 @@
 #ifndef SkTFixedArray_DEFINED
 #define SkTFixedArray_DEFINED
 
-#include "include/private/base/SkAssert.h"
+#include "private/base/SkAssert.h"
 
 #include <cstdint>
 #include <cstring>

@@ -8,8 +8,8 @@
 #ifndef SkBlendModeBlender_DEFINED
 #define SkBlendModeBlender_DEFINED
 
-#include "include/core/SkFlattenable.h"
-#include "src/core/SkBlenderBase.h"
+#include "core/SkFlattenable.h"
+#include "core/SkBlenderBase.h"
 
 #include <optional>
 

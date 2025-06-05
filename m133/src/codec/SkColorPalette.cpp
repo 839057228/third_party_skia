@@ -4,9 +4,9 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/codec/SkColorPalette.h"
+#include "codec/SkColorPalette.h"
 
-#include "include/private/base/SkMalloc.h"
+#include "private/base/SkMalloc.h"
 
 #include <cstring>
 

@@ -8,10 +8,10 @@
 #ifndef GrClientMappedBufferManager_DEFINED
 #define GrClientMappedBufferManager_DEFINED
 
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/private/base/SkTArray.h"
-#include "src/gpu/AsyncReadTypes.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "private/base/SkTArray.h"
+#include "gpu/AsyncReadTypes.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
 
 #include <forward_list>
 

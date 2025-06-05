@@ -8,11 +8,11 @@
 #ifndef GrWaitRenderTask_DEFINED
 #define GrWaitRenderTask_DEFINED
 
-#include "include/private/base/SkDebug.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrRenderTask.h"
-#include "src/gpu/ganesh/GrSemaphore.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
+#include "private/base/SkDebug.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrRenderTask.h"
+#include "gpu/ganesh/GrSemaphore.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
 
 #include <memory>
 #include <utility>

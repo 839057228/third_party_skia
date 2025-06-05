@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTo.h"
-#include "tests/Test.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTo.h"
+#include "Test.h"
 
 #include <array>
 #include <cstddef>

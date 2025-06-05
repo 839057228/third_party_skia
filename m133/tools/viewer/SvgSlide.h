@@ -8,9 +8,9 @@
 #ifndef SvgSlide_DEFINED
 #define SvgSlide_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
 #include "tools/viewer/Slide.h"
 
 class SkCanvas;

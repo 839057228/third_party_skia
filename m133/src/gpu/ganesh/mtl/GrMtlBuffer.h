@@ -8,8 +8,8 @@
 #ifndef GrMtlBuffer_DEFINED
 #define GrMtlBuffer_DEFINED
 
-#include "src/gpu/ganesh/GrGpuBuffer.h"
-#include "src/gpu/ganesh/mtl/GrMtlUniformHandler.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/mtl/GrMtlUniformHandler.h"
 
 #import <Metal/Metal.h>
 

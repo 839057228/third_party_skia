@@ -8,8 +8,8 @@
 #ifndef SkOTTable_hmtx_DEFINED
 #define SkOTTable_hmtx_DEFINED
 
-#include "src/base/SkEndian.h"
-#include "src/sfnt/SkOTTableTypes.h"
+#include "base/SkEndian.h"
+#include "sfnt/SkOTTableTypes.h"
 
 #pragma pack(push, 1)
 

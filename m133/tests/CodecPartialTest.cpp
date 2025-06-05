@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "tests/CodecPriv.h"
-#include "tests/FakeStreams.h"
-#include "tests/Test.h"
+#include "codec/SkCodec.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "CodecPriv.h"
+#include "FakeStreams.h"
+#include "Test.h"
 #include "tools/Resources.h"
 
 #include <algorithm>

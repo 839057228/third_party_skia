@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkString.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkString.h"
 #include "include/effects/SkGradientShader.h"
 #include "tools/fonts/FontToolUtils.h"
 #include "tools/viewer/Slide.h"

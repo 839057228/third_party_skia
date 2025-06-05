@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkMatrix.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkMatrix.h"
 
 DEF_SIMPLE_GM(crbug_10141204, canvas, 512, 512) {
     // While the coordinates are giant and the transform is not axis-aligned, this should

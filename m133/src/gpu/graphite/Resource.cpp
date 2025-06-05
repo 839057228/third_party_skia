@@ -7,7 +7,7 @@
 
 #include "src/gpu/graphite/Resource.h"
 
-#include "include/core/SkTraceMemoryDump.h"
+#include "core/SkTraceMemoryDump.h"
 #include "src/gpu/graphite/ResourceCache.h"
 
 namespace skgpu::graphite {

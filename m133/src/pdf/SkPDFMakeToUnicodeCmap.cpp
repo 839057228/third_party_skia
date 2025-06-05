@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFMakeToUnicodeCmap.h"
+#include "pdf/SkPDFMakeToUnicodeCmap.h"
 
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkUTF.h"
-#include "src/pdf/SkPDFGlyphUse.h"
-#include "src/pdf/SkPDFUtils.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "private/base/SkTo.h"
+#include "base/SkUTF.h"
+#include "pdf/SkPDFGlyphUse.h"
+#include "pdf/SkPDFUtils.h"
 
 #include <algorithm>
 #include <cstddef>

@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrClientMappedBufferManager.h"
+#include "gpu/ganesh/GrClientMappedBufferManager.h"
 
 #include "src/core/SkMessageBus.h"
 

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFeatures.h"
-#include "include/private/base/SkLoadUserConfig.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFeatures.h"
+#include "private/base/SkLoadUserConfig.h"
 
 #if !defined(SK_BUILD_FOR_WIN) && !defined(SK_BUILD_FOR_ANDROID)
 

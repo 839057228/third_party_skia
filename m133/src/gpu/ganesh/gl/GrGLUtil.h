@@ -8,14 +8,14 @@
 #ifndef GrGLUtil_DEFINED
 #define GrGLUtil_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/gpu/ganesh/gl/GrGLConfig.h"
-#include "include/gpu/ganesh/gl/GrGLInterface.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
+#include "core/SkColor.h"
+#include "gpu/ganesh/gl/GrGLConfig.h"
+#include "gpu/ganesh/gl/GrGLInterface.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
 
 #include <cstddef>
 #include <cstdint>

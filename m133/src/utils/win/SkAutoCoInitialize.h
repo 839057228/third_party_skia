@@ -8,12 +8,12 @@
 #ifndef SkAutoCo_DEFINED
 #define SkAutoCo_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_BUILD_FOR_WIN
 
-#include "include/private/base/SkNoncopyable.h"
-#include "src/base/SkLeanWindows.h"
+#include "private/base/SkNoncopyable.h"
+#include "base/SkLeanWindows.h"
 
 /**
  * An instance of this class initializes COM on creation

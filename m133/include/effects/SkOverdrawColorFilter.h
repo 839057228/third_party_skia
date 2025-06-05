@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
+#include "core/SkColor.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
 
 class SkColorFilter;
 

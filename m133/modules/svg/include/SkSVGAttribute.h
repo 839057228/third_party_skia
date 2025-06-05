@@ -8,7 +8,7 @@
 #ifndef SkSVGAttribute_DEFINED
 #define SkSVGAttribute_DEFINED
 
-#include "modules/svg/include/SkSVGTypes.h"
+#include "svg/include/SkSVGTypes.h"
 
 enum class SkSVGAttribute {
     kClipRule,

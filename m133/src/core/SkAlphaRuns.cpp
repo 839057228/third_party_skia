@@ -4,9 +4,9 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/core/SkAlphaRuns.h"
+#include "core/SkAlphaRuns.h"
 
-#include "src/core/SkMemset.h"
+#include "core/SkMemset.h"
 
 void SkAlphaRuns::reset(int width) {
     SkASSERT(width > 0);

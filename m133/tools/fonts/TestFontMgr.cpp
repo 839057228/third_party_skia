@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPathBuilder.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkPathBuilder.h"
+#include "private/base/SkAssert.h"
 #include "include/utils/SkCustomTypeface.h"
-#include "src/core/SkFontDescriptor.h"
+#include "core/SkFontDescriptor.h"
 #include "tools/ToolUtils.h"
 #include "tools/fonts/TestFontMgr.h"
 #include "tools/fonts/TestTypeface.h"

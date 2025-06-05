@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGTransformableNode.h"
+#include "svg/include/SkSVGTransformableNode.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkRect.h"
-#include "modules/svg/include/SkSVGAttribute.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "core/SkCanvas.h"
+#include "core/SkRect.h"
+#include "svg/include/SkSVGAttribute.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGValue.h"
 
 SkSVGTransformableNode::SkSVGTransformableNode(SkSVGTag tag)
     : INHERITED(tag)

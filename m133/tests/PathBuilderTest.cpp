@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "src/base/SkRandom.h"
-#include "src/core/SkPathPriv.h"
-#include "tests/Test.h"
+#include "core/SkPath.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkPathTypes.h"
+#include "core/SkPoint.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "base/SkRandom.h"
+#include "core/SkPathPriv.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <cstdint>

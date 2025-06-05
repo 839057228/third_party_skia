@@ -8,9 +8,9 @@
 #ifndef SkImage_RasterPinnable_DEFINED
 #define SkImage_RasterPinnable_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
+#include "core/SkTypes.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
 #include "src/image/SkImage_Base.h"
 #include "src/image/SkImage_Raster.h"
 

@@ -8,21 +8,21 @@
 #ifndef SkRuntimeEffect_DEFINED
 #define SkRuntimeEffect_DEFINED
 
-#include "include/core/SkBlender.h"  // IWYU pragma: keep
-#include "include/core/SkColorFilter.h"  // IWYU pragma: keep
-#include "include/core/SkData.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
+#include "core/SkBlender.h"  // IWYU pragma: keep
+#include "core/SkColorFilter.h"  // IWYU pragma: keep
+#include "core/SkData.h"
+#include "core/SkFlattenable.h"
+#include "core/SkMatrix.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
+#include "core/SkSpan.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
 #include "include/private/SkSLSampleUsage.h"
-#include "include/private/base/SkOnce.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/base/SkTypeTraits.h"
+#include "private/base/SkOnce.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
+#include "private/base/SkTypeTraits.h"
 #include "include/sksl/SkSLDebugTrace.h"
 #include "include/sksl/SkSLVersion.h"
 

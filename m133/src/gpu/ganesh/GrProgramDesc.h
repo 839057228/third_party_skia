@@ -8,11 +8,11 @@
 #ifndef GrProgramDesc_DEFINED
 #define GrProgramDesc_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkString.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTFitsIn.h"
+#include "private/base/SkTo.h"
 
 #include <cstdint>
 #include <cstring>

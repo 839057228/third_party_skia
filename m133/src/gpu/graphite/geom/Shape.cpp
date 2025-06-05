@@ -7,12 +7,12 @@
 
 #include "src/gpu/graphite/geom/Shape.h"
 
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMalloc.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMalloc.h"
 #include "src/core/SkPathPriv.h"
 #include "src/core/SkRRectPriv.h"
 

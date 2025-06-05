@@ -3,9 +3,9 @@
 
 #include "tools/skottie_ios_app/SkMetalViewBridge.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkSurface.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkSurface.h"
 #include "include/gpu/ganesh/GrBackendSurface.h"
 #include "include/gpu/ganesh/GrContextOptions.h"
 #include "include/gpu/ganesh/GrDirectContext.h"

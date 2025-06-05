@@ -9,10 +9,10 @@
 #ifndef SkPDFGraphicState_DEFINED
 #define SkPDFGraphicState_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkMacros.h"
-#include "src/core/SkChecksum.h"
-#include "src/pdf/SkPDFTypes.h"
+#include "core/SkScalar.h"
+#include "private/base/SkMacros.h"
+#include "core/SkChecksum.h"
+#include "pdf/SkPDFTypes.h"
 
 #include <cstdint>
 #include <cstring>

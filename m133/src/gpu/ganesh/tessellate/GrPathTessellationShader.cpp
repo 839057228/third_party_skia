@@ -4,24 +4,24 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/tessellate/GrPathTessellationShader.h"
+#include "gpu/ganesh/tessellate/GrPathTessellationShader.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMacros.h"
-#include "include/private/base/SkPoint_impl.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkMatrix.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMacros.h"
+#include "private/base/SkPoint_impl.h"
+#include "private/base/SkTArray.h"
 #include "src/base/SkArenaAlloc.h"
 #include "src/core/SkSLTypeShared.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrShaderCaps.h"
-#include "src/gpu/ganesh/GrShaderVar.h"
-#include "src/gpu/ganesh/effects/GrDisableColorXP.h"
-#include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/ganesh/glsl/GrGLSLVarying.h"
-#include "src/gpu/ganesh/glsl/GrGLSLVertexGeoBuilder.h"
-#include "src/gpu/tessellate/Tessellation.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrShaderCaps.h"
+#include "gpu/ganesh/GrShaderVar.h"
+#include "gpu/ganesh/effects/GrDisableColorXP.h"
+#include "gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/ganesh/glsl/GrGLSLVarying.h"
+#include "gpu/ganesh/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/tessellate/Tessellation.h"
 
 #include <cstdint>
 #include <memory>

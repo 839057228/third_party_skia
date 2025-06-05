@@ -8,10 +8,10 @@
 #ifndef GrThreadSafePipelineBuilder_Base_DEFINED
 #define GrThreadSafePipelineBuilder_Base_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"  // IWYU pragma: keep
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"  // IWYU pragma: keep
+#include "core/SkTypes.h"
+#include "private/base/SkTArray.h"
 
 #include <atomic>
 

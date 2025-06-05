@@ -9,14 +9,14 @@
 #ifndef GrGLRenderTarget_DEFINED
 #define GrGLRenderTarget_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkTo.h"
-#include "src/gpu/ganesh/GrRenderTarget.h"
-#include "src/gpu/ganesh/GrSurface.h"
-#include "src/gpu/ganesh/gl/GrGLAttachment.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "private/base/SkTo.h"
+#include "gpu/ganesh/GrRenderTarget.h"
+#include "gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/gl/GrGLAttachment.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
 
 #include <cstddef>
 #include <string_view>

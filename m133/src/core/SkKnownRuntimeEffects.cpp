@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkKnownRuntimeEffects.h"
+#include "core/SkKnownRuntimeEffects.h"
 
-#include "include/core/SkString.h"
-#include "include/effects/SkRuntimeEffect.h"
-#include "src/core/SkRuntimeEffectPriv.h"
+#include "core/SkString.h"
+#include "effects/SkRuntimeEffect.h"
+#include "core/SkRuntimeEffectPriv.h"
 #include "src/effects/imagefilters/SkMatrixConvolutionImageFilter.h"
 
 namespace SkKnownRuntimeEffects {

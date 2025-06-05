@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
 #include "include/gpu/GpuTypes.h"
 #include "include/gpu/ganesh/GrBackendSurface.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/gpu/SkBackingFit.h"
 #include "src/gpu/ganesh/GrCaps.h"
 #include "src/gpu/ganesh/GrDirectContextPriv.h"
@@ -26,9 +26,9 @@
 #include "src/gpu/ganesh/GrPixmap.h"
 #include "src/gpu/ganesh/GrShaderCaps.h"
 #include "src/gpu/ganesh/SurfaceContext.h"
-#include "tests/CtsEnforcement.h"
-#include "tests/Test.h"
-#include "tests/TestUtils.h"
+#include "CtsEnforcement.h"
+#include "Test.h"
+#include "TestUtils.h"
 
 #include <algorithm>
 #include <cmath>

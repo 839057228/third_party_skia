@@ -7,8 +7,8 @@
 #ifndef GrGLTypesPriv_DEFINED
 #define GrGLTypesPriv_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
 
 #include <cstdint>
 #include <utility>

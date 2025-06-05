@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrDDLTask.h"
+#include "gpu/ganesh/GrDDLTask.h"
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkString.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTArray.h"
 #include "include/private/chromium/GrDeferredDisplayList.h"
-#include "src/gpu/ganesh/GrDeferredDisplayListPriv.h"
-#include "src/gpu/ganesh/GrDrawingManager.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"
-#include "src/gpu/ganesh/GrResourceAllocator.h"
+#include "gpu/ganesh/GrDeferredDisplayListPriv.h"
+#include "gpu/ganesh/GrDrawingManager.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"
+#include "gpu/ganesh/GrResourceAllocator.h"
 
 #include <utility>
 

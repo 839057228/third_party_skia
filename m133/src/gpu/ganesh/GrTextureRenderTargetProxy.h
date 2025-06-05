@@ -7,12 +7,12 @@
 #ifndef GrTextureRenderTargetProxy_DEFINED
 #define GrTextureRenderTargetProxy_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"
-#include "src/gpu/ganesh/GrTextureProxy.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkDebug.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"
+#include "gpu/ganesh/GrTextureProxy.h"
 
 #include <cstddef>
 #include <string_view>

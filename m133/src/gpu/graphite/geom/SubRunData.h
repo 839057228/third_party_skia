@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_geom_SubRunData_DEFINED
 #define skgpu_graphite_geom_SubRunData_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurfaceProps.h"
+#include "core/SkColor.h"
+#include "core/SkM44.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurfaceProps.h"
 #include "src/gpu/graphite/geom/Rect.h"
 #include "src/text/gpu/SubRunContainer.h"
 

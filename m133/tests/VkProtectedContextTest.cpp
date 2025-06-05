@@ -7,29 +7,29 @@
 
 // This is a Vulkan protected memory specific test.
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if defined(SK_VULKAN)
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
+#include "core/SkAlphaType.h"
+#include "core/SkBitmap.h"
+#include "core/SkBlendMode.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
 #include "include/gpu/GpuTypes.h"
 #include "include/gpu/ganesh/GrTypes.h"
-#include "tests/CtsEnforcement.h"
-#include "tests/Test.h"
+#include "CtsEnforcement.h"
+#include "Test.h"
 #include "tools/gpu/vk/VkTestHelper.h"
 
 #if defined(SK_GANESH)

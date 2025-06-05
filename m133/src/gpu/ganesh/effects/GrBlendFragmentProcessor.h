@@ -8,7 +8,7 @@
 #ifndef GrBlendFragmentProcessor_DEFINED
 #define GrBlendFragmentProcessor_DEFINED
 
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
 
 #include <memory>
 #include <utility>

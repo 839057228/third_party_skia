@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/ganesh/gl/GrGLExtensions.h"
+#include "gpu/ganesh/gl/GrGLExtensions.h"
 
-#include "include/private/base/SkAssert.h"
+#include "private/base/SkAssert.h"
 #include "src/base/SkTSearch.h"
 #include "src/base/SkTSort.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
 
 #include <cstring>
 

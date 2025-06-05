@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkRect.h"
-#include "include/effects/SkRuntimeEffect.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkRect.h"
+#include "effects/SkRuntimeEffect.h"
 #include "tools/DecodeUtils.h"
 #include "tools/Resources.h"
 

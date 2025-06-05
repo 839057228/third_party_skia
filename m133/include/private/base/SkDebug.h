@@ -8,9 +8,9 @@
 #ifndef SkDebug_DEFINED
 #define SkDebug_DEFINED
 
-#include "include/private/base/SkAPI.h"
-#include "include/private/base/SkAttributes.h"
-#include "include/private/base/SkLoadUserConfig.h" // IWYU pragma: keep
+#include "private/base/SkAPI.h"
+#include "private/base/SkAttributes.h"
+#include "private/base/SkLoadUserConfig.h" // IWYU pragma: keep
 
 #if !defined(SkDebugf)
     extern void SK_SPI SkDebugf(const char format[], ...) SK_PRINTF_LIKE(1, 2);

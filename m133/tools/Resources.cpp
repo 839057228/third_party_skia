@@ -7,11 +7,11 @@
 
 #include "tools/Resources.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
-#include "include/private/base/SkDebug.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
+#include "private/base/SkDebug.h"
 #include "src/utils/SkOSPath.h"
-#include "tools/flags/CommandLineFlags.h"
+#include "flags/CommandLineFlags.h"
 
 #include <utility>
 

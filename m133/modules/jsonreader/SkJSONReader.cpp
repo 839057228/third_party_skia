@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "modules/jsonreader/SkJSONReader.h"
+#include "jsonreader/SkJSONReader.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTo.h"
-#include "include/utils/SkParse.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/base/SkUTF.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTo.h"
+#include "utils/SkParse.h"
+#include "base/SkArenaAlloc.h"
+#include "base/SkUTF.h"
 
 #include <cmath>
 #include <cstdint>

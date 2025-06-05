@@ -7,8 +7,8 @@
 #ifndef SkPDFMakeToUnicodeCmap_DEFINED
 #define SkPDFMakeToUnicodeCmap_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "src/core/SkTHash.h"
+#include "core/SkTypes.h"
+#include "core/SkTHash.h"
 
 #include <memory>
 

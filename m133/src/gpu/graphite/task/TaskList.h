@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_task_TaskList_DEFINED
 #define skgpu_graphite_task_TaskList_DEFINED
 
-#include "include/private/base/SkTArray.h"
+#include "private/base/SkTArray.h"
 #include "src/gpu/graphite/task/Task.h"
 
 namespace skgpu::graphite {

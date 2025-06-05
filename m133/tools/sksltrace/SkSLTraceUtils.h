@@ -8,7 +8,7 @@
 #ifndef SkSLTraceUtils_DEFINED
 #define SkSLTraceUtils_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 
 class SkStream;
 class SkWStream;

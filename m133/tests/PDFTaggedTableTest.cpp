@@ -4,20 +4,20 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "tests/Test.h"
+#include "Test.h"
 
 #ifdef SK_SUPPORT_PDF
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkDocument.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkDocument.h"
+#include "core/SkFont.h"
+#include "core/SkPaint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
 #include "include/docs/SkPDFDocument.h"
 #include "src/pdf/SkPDFUtils.h"
 #include "tools/fonts/FontToolUtils.h"

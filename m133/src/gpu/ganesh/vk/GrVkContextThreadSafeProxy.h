@@ -8,8 +8,8 @@
 #ifndef GrVkContextThreadSafeProxy_DEFINED
 #define GrVkContextThreadSafeProxy_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrContextThreadSafeProxy.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrContextThreadSafeProxy.h"
 
 class GrCaps;
 struct GrContextOptions;

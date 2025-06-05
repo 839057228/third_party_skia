@@ -7,12 +7,12 @@
 #ifndef SkScalingCodec_DEFINED
 #define SkScalingCodec_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkEncodedInfo.h"
+#include "codec/SkCodec.h"
+#include "codec/SkEncodedOrigin.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkStream.h"
+#include "private/SkEncodedInfo.h"
 
 #include <algorithm>
 #include <memory>

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
 
 // https://crbug.com/772953
 DEF_SIMPLE_GM(circle_sizes, canvas, 128, 128) {

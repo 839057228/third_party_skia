@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_Device_DEFINED
 #define skgpu_graphite_Device_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/gpu/GpuTypes.h"
+#include "core/SkImage.h"
+#include "gpu/GpuTypes.h"
 #include "src/base/SkEnumBitMask.h"
 #include "src/core/SkDevice.h"
 #include "src/gpu/graphite/ClipStack_graphite.h"

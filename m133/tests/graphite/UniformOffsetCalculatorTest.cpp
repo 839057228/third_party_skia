@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkSLTypeShared.h"
+#include "core/SkSLTypeShared.h"
 #include "src/gpu/graphite/Uniform.h"
 #include "src/gpu/graphite/UniformManager.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 using namespace skgpu::graphite;
 

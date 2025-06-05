@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_DrawPass_DEFINED
 #define skgpu_graphite_DrawPass_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkColor.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkTArray.h"
 #include "src/base/SkEnumBitMask.h"
 #include "src/gpu/graphite/DrawCommands.h"
 #include "src/gpu/graphite/DrawTypes.h"

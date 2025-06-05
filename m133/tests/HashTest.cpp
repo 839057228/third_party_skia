@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkTHash.h"
-#include "tests/Test.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "core/SkTHash.h"
+#include "Test.h"
 
 #include <cstdint>
 #include <initializer_list>

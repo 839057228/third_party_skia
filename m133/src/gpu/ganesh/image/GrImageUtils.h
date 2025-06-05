@@ -7,13 +7,13 @@
 #ifndef GrImageUtils_DEFINED
 #define GrImageUtils_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkYUVAPixmaps.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"  // IWYU pragma: keep
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"  // IWYU pragma: keep
-#include "src/gpu/ganesh/SkGr.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkYUVAPixmaps.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"  // IWYU pragma: keep
+#include "gpu/ganesh/GrSurfaceProxyView.h"  // IWYU pragma: keep
+#include "gpu/ganesh/SkGr.h"
 
 #include <cstdint>
 #include <memory>

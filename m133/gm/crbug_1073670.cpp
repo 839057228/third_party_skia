@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/effects/SkGradientShader.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "effects/SkGradientShader.h"
 #include "tools/fonts/FontToolUtils.h"
 
 DEF_SIMPLE_GM(crbug_1073670, canvas, 250, 250) {

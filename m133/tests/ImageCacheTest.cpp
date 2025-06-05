@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/private/chromium/SkDiscardableMemory.h"
-#include "src/core/SkResourceCache.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "private/chromium/SkDiscardableMemory.h"
+#include "core/SkResourceCache.h"
 #include "src/lazy/SkDiscardableMemoryPool.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <cstdint>

@@ -10,7 +10,7 @@
 #include "include/gpu/graphite/Context.h"
 #include "include/gpu/graphite/GraphiteTypes.h"
 #include "include/gpu/graphite/Recording.h"
-#include "src/core/SkTraceEvent.h"
+#include "core/SkTraceEvent.h"
 #include "src/gpu/graphite/Caps.h"
 #include "src/gpu/graphite/ContextPriv.h"
 #include "tools/gpu/FlushFinishTracker.h"

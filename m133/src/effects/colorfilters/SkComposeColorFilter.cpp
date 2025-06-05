@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/effects/colorfilters/SkComposeColorFilter.h"
+#include "effects/colorfilters/SkComposeColorFilter.h"
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 
 #include <utility>
 struct SkStageRec;

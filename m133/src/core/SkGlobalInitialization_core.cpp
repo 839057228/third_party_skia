@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFlattenable.h"
-#include "include/private/base/SkOnce.h"
+#include "core/SkFlattenable.h"
+#include "private/base/SkOnce.h"
 
 void SkFlattenable::RegisterFlattenablesIfNeeded() {
     static SkOnce once;

@@ -7,10 +7,10 @@
 
 #include "experimental/rust_png/encoder/SkPngRustEncoder.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkStream.h"
-#include "tests/Test.h"
+#include "core/SkBitmap.h"
+#include "core/SkPixmap.h"
+#include "core/SkStream.h"
+#include "Test.h"
 #include "tools/DecodeUtils.h"
 #include "tools/ToolUtils.h"
 

@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_Image_Base_Graphite_DEFINED
 #define skgpu_graphite_Image_Base_Graphite_DEFINED
 
-#include "include/gpu/GpuTypes.h"
-#include "include/private/base/SkTArray.h"
+#include "gpu/GpuTypes.h"
+#include "private/base/SkTArray.h"
 #include "src/base/SkSpinlock.h"
 #include "src/image/SkImage_Base.h"
 

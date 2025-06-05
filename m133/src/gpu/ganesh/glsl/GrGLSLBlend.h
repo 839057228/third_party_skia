@@ -8,7 +8,7 @@
 #ifndef GrGLBlend_DEFINED
 #define GrGLBlend_DEFINED
 
-#include "src/gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
 
 #include <string>
 

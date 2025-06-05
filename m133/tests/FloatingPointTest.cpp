@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "src/base/SkUtils.h"
-#include "tests/Test.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkFloatingPoint.h"
+#include "base/SkUtils.h"
+#include "Test.h"
 
 #include <array>
 #include <cfloat>

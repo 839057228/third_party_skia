@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_Log_DEFINED
 #define skgpu_graphite_Log_DEFINED
 
-#include "include/gpu/graphite/LogPriority.h"
+#include "gpu/graphite/LogPriority.h"
 
 // Ensure SkUserConfig.h is loaded, as clients may define SKGPU_GRAPHITE_LOWEST_ACTIVE_LOG_PRIORITY
-#include "include/core/SkTypes.h" // IWYU pragma: keep
+#include "core/SkTypes.h" // IWYU pragma: keep
 
 #if !defined(SKGPU_GRAPHITE_LOWEST_ACTIVE_LOG_PRIORITY)
 #ifdef SK_DEBUG

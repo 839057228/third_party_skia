@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkGeometry.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "core/SkGeometry.h"
 #include "src/gpu/tessellate/Tessellation.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <cmath>
 #include <cstdint>

@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_Image_YUVA_Graphite_DEFINED
 #define skgpu_graphite_Image_YUVA_Graphite_DEFINED
 
-#include "include/core/SkYUVAInfo.h"
+#include "core/SkYUVAInfo.h"
 #include "src/gpu/graphite/Image_Base_Graphite.h"
 #include "src/gpu/graphite/TextureProxyView.h"
 

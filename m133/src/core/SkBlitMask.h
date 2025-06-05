@@ -8,7 +8,7 @@
 #ifndef SkBlitMask_DEFINED
 #define SkBlitMask_DEFINED
 
-#include "include/core/SkColor.h"
+#include "core/SkColor.h"
 
 namespace SkOpts {
     // Optimized mask-blit routine

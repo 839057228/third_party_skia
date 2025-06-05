@@ -8,10 +8,10 @@
 #ifndef PathRenderer_DEFINED
 #define PathRenderer_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "src/gpu/ganesh/GrPaint.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "gpu/ganesh/GrPaint.h"
 
 #include <string.h>
 

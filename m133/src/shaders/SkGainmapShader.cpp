@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkGainmapShader.h"
+#include "private/SkGainmapShader.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkString.h"
+#include "core/SkColor.h"
+#include "core/SkColorFilter.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImage.h"
+#include "core/SkMatrix.h"
+#include "core/SkShader.h"
+#include "core/SkString.h"
 #include "include/effects/SkRuntimeEffect.h"
-#include "include/private/SkGainmapInfo.h"
-#include "include/private/base/SkAssert.h"
-#include "src/core/SkColorFilterPriv.h"
-#include "src/core/SkImageInfoPriv.h"
+#include "private/SkGainmapInfo.h"
+#include "private/base/SkAssert.h"
+#include "core/SkColorFilterPriv.h"
+#include "core/SkImageInfoPriv.h"
 
 #include <cmath>
 #include <cstdint>

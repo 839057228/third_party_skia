@@ -8,9 +8,9 @@
 #ifndef GrBlurUtils_DEFINED
 #define GrBlurUtils_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "src/gpu/SkBackingFit.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "gpu/SkBackingFit.h"
 
 #include <memory>
 

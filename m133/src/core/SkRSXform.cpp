@@ -4,7 +4,7 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkRSXform.h"
+#include "core/SkRSXform.h"
 
 void SkRSXform::toQuad(SkScalar width, SkScalar height, SkPoint quad[4]) const {
 #if 0

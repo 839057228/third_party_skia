@@ -8,8 +8,8 @@
 #ifndef SkRTree_DEFINED
 #define SkRTree_DEFINED
 
-#include "include/core/SkBBHFactory.h"
-#include "include/core/SkRect.h"
+#include "core/SkBBHFactory.h"
+#include "core/SkRect.h"
 
 #include <cstddef>
 #include <cstdint>

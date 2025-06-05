@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/ManagedBackendTexture.h"
+#include "ManagedBackendTexture.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkImageInfo.h"
-#include "src/core/SkMipmap.h"
-#include "src/gpu/RefCntedCallback.h"
+#include "core/SkBitmap.h"
+#include "core/SkImageInfo.h"
+#include "core/SkMipmap.h"
+#include "gpu/RefCntedCallback.h"
 #ifdef SK_GANESH
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #endif
 #ifdef SK_GRAPHITE
-#include "include/gpu/graphite/Recorder.h"
-#include "src/gpu/graphite/Caps.h"
+#include "gpu/graphite/Recorder.h"
+#include "gpu/graphite/Caps.h"
 #endif
 
 using Mipmapped = skgpu::Mipmapped;

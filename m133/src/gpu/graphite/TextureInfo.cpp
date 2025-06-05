@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/graphite/TextureInfo.h"
+#include "gpu/graphite/TextureInfo.h"
 
 #include "src/gpu/graphite/TextureInfoPriv.h"
 

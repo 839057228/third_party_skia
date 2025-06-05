@@ -8,17 +8,17 @@
 #ifndef GrOp_DEFINED
 #define GrOp_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTo.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkTraceEvent.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
 
 #include <atomic>
 #include <cstddef>

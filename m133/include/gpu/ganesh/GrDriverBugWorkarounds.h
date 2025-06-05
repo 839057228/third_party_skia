@@ -17,10 +17,10 @@
 // or invoke `bazel run //tools:generate_workarounds`
 // This is not rebuilt by default to avoid embedders having to have extra
 // build steps.
-#include "include/gpu/ganesh/GrDriverBugWorkaroundsAutogen.h"
+#include "gpu/ganesh/GrDriverBugWorkaroundsAutogen.h"
 #endif
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #include <cstdint>
 #include <vector>

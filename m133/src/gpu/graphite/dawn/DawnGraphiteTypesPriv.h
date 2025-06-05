@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_DawnTypesPriv_DEFINED
 #define skgpu_graphite_DawnTypesPriv_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/gpu/graphite/dawn/DawnTypes.h"
+#include "core/SkString.h"
+#include "gpu/graphite/dawn/DawnTypes.h"
 
 namespace skgpu::graphite {
 #if !defined(__EMSCRIPTEN__)

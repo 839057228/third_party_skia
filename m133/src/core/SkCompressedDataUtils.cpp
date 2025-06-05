@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkCompressedDataUtils.h"
+#include "core/SkCompressedDataUtils.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkData.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/private/SkColorData.h"
-#include "include/private/base/SkTPin.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkMathPriv.h"
-#include "src/core/SkMipmap.h"
+#include "core/SkBitmap.h"
+#include "core/SkColor.h"
+#include "core/SkColorPriv.h"
+#include "core/SkData.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "private/SkColorData.h"
+#include "private/base/SkTPin.h"
+#include "private/base/SkTo.h"
+#include "base/SkMathPriv.h"
+#include "core/SkMipmap.h"
 
 #include <algorithm>
 #include <cstdint>

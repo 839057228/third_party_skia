@@ -8,12 +8,12 @@
 #ifndef ClearOp_DEFINED
 #define ClearOp_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkMacros.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrScissorState.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "core/SkRect.h"
+#include "core/SkString.h"
+#include "private/base/SkMacros.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrScissorState.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 #include <array>
 

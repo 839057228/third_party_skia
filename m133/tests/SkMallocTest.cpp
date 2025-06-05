@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMalloc.h"
-#include "tests/Test.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMalloc.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <cstdint>

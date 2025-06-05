@@ -8,7 +8,7 @@
 #ifndef GrMtlPipeline_DEFINED
 #define GrMtlPipeline_DEFINED
 
-#include "src/gpu/ganesh/GrManagedResource.h"
+#include "gpu/ganesh/GrManagedResource.h"
 
 #import <Metal/Metal.h>
 

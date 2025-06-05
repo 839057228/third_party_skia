@@ -4,9 +4,9 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/gpu/MutableTextureState.h"
+#include "gpu/MutableTextureState.h"
 
-#include "include/gpu/GpuTypes.h"
+#include "gpu/GpuTypes.h"
 #include "src/gpu/MutableTextureStatePriv.h"
 
 namespace skgpu {

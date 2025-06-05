@@ -8,12 +8,12 @@
 #ifndef VkTestContext_DEFINED
 #define VkTestContext_DEFINED
 
-#include "tools/gpu/TestContext.h"
+#include "TestContext.h"
 
 #ifdef SK_VULKAN
 
-#include "include/gpu/vk/VulkanBackendContext.h"
-#include "tools/gpu/vk/GrVulkanDefines.h"
+#include "gpu/vk/VulkanBackendContext.h"
+#include "vk/GrVulkanDefines.h"
 
 namespace skgpu { class VulkanExtensions; }
 

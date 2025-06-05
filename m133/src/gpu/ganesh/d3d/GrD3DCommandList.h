@@ -8,12 +8,12 @@
 #ifndef GrD3DCommandList_DEFINED
 #define GrD3DCommandList_DEFINED
 
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/gpu/ganesh/d3d/GrD3DTypes.h"
-#include "include/private/base/SkTArray.h"
-#include "src/gpu/ganesh/GrManagedResource.h"
-#include "src/gpu/ganesh/GrRingBuffer.h"
-#include "src/gpu/ganesh/d3d/GrD3DRootSignature.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/ganesh/d3d/GrD3DTypes.h"
+#include "private/base/SkTArray.h"
+#include "gpu/ganesh/GrManagedResource.h"
+#include "gpu/ganesh/GrRingBuffer.h"
+#include "gpu/ganesh/d3d/GrD3DRootSignature.h"
 
 #include <memory>
 

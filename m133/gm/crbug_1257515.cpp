@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPathBuilder.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkPathBuilder.h"
 
 DEF_SIMPLE_GM(crbug_1257515, canvas, 1139, 400) {
     // <svg width="1139" height="400" viewBox="0 0 1139 400">

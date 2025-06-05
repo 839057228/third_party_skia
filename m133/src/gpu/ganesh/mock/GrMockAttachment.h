@@ -8,14 +8,14 @@
 #ifndef GrMockAttachment_DEFINED
 #define GrMockAttachment_DEFINED
 
-#include "include/core/SkSize.h"
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrAttachment.h"
-#include "src/gpu/ganesh/mock/GrMockGpu.h"
+#include "core/SkSize.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "private/base/SkAssert.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrAttachment.h"
+#include "gpu/ganesh/mock/GrMockGpu.h"
 
 #include <string_view>
 

@@ -8,13 +8,13 @@
 #ifndef GrGpuResource_DEFINED
 #define GrGpuResource_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/GpuTypesPriv.h"
-#include "src/gpu/ResourceKey.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTo.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/GpuTypesPriv.h"
+#include "gpu/ResourceKey.h"
 
 #include <atomic>
 #include <cstddef>

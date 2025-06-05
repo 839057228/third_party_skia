@@ -8,7 +8,7 @@
 #ifndef AAHairLinePathRenderer_DEFINED
 #define AAHairLinePathRenderer_DEFINED
 
-#include "src/gpu/ganesh/PathRenderer.h"
+#include "gpu/ganesh/PathRenderer.h"
 
 namespace skgpu::ganesh {
 

@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkWeakRefCnt.h"
-#include "include/private/base/SkDebug.h"
-#include "tests/Test.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "private/SkWeakRefCnt.h"
+#include "private/base/SkDebug.h"
+#include "Test.h"
 
 #include <thread>
 #include <utility>

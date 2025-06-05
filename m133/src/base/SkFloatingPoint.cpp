@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkFloatingPoint.h"
+#include "private/base/SkFloatingPoint.h"
 
 #include <algorithm>
 #include <cmath>

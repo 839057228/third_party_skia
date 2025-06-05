@@ -8,7 +8,7 @@
 #ifndef FillRRectOp_DEFINED
 #define FillRRectOp_DEFINED
 
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 class GrPaint;
 class GrRecordingContext;

@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGNode.h"
+#include "svg/include/SkSVGNode.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/pathops/SkPathOps.h"
-#include "include/private/base/SkAssert.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "src/base/SkTLazy.h"  // IWYU pragma: keep
+#include "core/SkColor.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "pathops/SkPathOps.h"
+#include "private/base/SkAssert.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "base/SkTLazy.h"  // IWYU pragma: keep
 
 #include <algorithm>
 #include <array>

@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrCopyRenderTask.h"
+#include "gpu/ganesh/GrCopyRenderTask.h"
 
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/GrNativeRect.h"
-#include "src/gpu/ganesh/GrOpFlushState.h"
-#include "src/gpu/ganesh/GrResourceAllocator.h"
-#include "src/gpu/ganesh/GrSurface.h"
+#include "private/base/SkAssert.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/GrNativeRect.h"
+#include "gpu/ganesh/GrOpFlushState.h"
+#include "gpu/ganesh/GrResourceAllocator.h"
+#include "gpu/ganesh/GrSurface.h"
 
 #include <utility>
 

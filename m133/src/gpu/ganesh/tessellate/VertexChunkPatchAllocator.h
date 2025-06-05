@@ -8,9 +8,9 @@
 #ifndef VertexChunkPatchAllocator_DEFINED
 #define VertexChunkPatchAllocator_DEFINED
 
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/ganesh/GrVertexChunkArray.h"
-#include "src/gpu/tessellate/LinearTolerances.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/ganesh/GrVertexChunkArray.h"
+#include "gpu/tessellate/LinearTolerances.h"
 
 #include <cstddef>
 

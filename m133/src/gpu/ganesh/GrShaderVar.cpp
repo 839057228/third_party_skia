@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrShaderVar.h"
+#include "gpu/ganesh/GrShaderVar.h"
 
 #include "src/core/SkSLTypeShared.h"
 

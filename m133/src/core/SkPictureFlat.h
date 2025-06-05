@@ -7,14 +7,14 @@
 #ifndef SkPictureFlat_DEFINED
 #define SkPictureFlat_DEFINED
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkPicturePriv.h"
-#include "src/core/SkReadBuffer.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "core/SkRegion.h"
+#include "core/SkTypeface.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "core/SkPicturePriv.h"
+#include "core/SkReadBuffer.h"
 
 #include <cstddef>
 #include <cstdint>

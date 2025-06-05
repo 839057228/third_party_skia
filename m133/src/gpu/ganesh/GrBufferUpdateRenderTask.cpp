@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrBufferUpdateRenderTask.h"
+#include "gpu/ganesh/GrBufferUpdateRenderTask.h"
 
-#include "include/core/SkData.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
+#include "core/SkData.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
 
 #include <utility>
 

@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
+#include "gm.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
 #include "include/pathops/SkPathOps.h"
 #include "tools/ToolUtils.h"
 
@@ -115,7 +115,7 @@ DEF_GM( return new PathOpsInverseGM; )
 
 }  // namespace skiagm
 
-#include "include/utils/SkParsePath.h"
+#include "utils/SkParsePath.h"
 
 DEF_SIMPLE_GM(pathops_skbug_10155, canvas, 256, 256) {
     const char* svgStr[] = {

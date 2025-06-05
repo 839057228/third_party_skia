@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/private/base/SkTemplates.h"
+#include "core/SkMatrix.h"
+#include "private/base/SkTemplates.h"
 #include "src/core/SkMatrixPriv.h"
 
 #include <cstddef>

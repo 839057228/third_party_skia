@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_PrecompileBlenderPriv_DEFINED
 #define skgpu_graphite_PrecompileBlenderPriv_DEFINED
 
-#include "include/gpu/graphite/precompile/PrecompileBlender.h"
+#include "gpu/graphite/precompile/PrecompileBlender.h"
 
 #include <vector>
 

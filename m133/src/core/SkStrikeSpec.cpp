@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkStrikeSpec.h"
+#include "core/SkStrikeSpec.h"
 
-#include "include/core/SkFont.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkSurfaceProps.h"
-#include "src/base/SkTLazy.h"
-#include "src/core/SkFontPriv.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkStrike.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/text/StrikeForGPU.h"
+#include "core/SkFont.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPathEffect.h"
+#include "core/SkSurfaceProps.h"
+#include "base/SkTLazy.h"
+#include "core/SkFontPriv.h"
+#include "core/SkGlyph.h"
+#include "core/SkStrike.h"
+#include "core/SkStrikeCache.h"
+#include "text/StrikeForGPU.h"
 
 #include <utility>
 

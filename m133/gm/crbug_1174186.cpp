@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "src/base/SkFloatBits.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "base/SkFloatBits.h"
 
 // Outsetting of very thin, nearly line, quads for AA would go haywire and draw far outside of the
 // quad. Artifacts seemed to occur more when coord values are large, hence the large GM size. At the

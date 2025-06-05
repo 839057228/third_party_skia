@@ -7,10 +7,10 @@
 
 #include "src/gpu/graphite/render/AnalyticBlurRenderStep.h"
 
-#include "include/core/SkM44.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkTileMode.h"
-#include "include/private/base/SkDebug.h"
+#include "core/SkM44.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkTileMode.h"
+#include "private/base/SkDebug.h"
 #include "src/base/SkEnumBitMask.h"
 #include "src/core/SkSLTypeShared.h"
 #include "src/gpu/BufferWriter.h"

@@ -8,10 +8,10 @@
 #ifndef SkSGMerge_DEFINED
 #define SkSGMerge_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "modules/sksg/include/SkSGGeometryNode.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "SkSGGeometryNode.h"
 
 #include <utility>
 #include <vector>

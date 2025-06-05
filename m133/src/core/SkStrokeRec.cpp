@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkStrokeRec.h"
+#include "core/SkStrokeRec.h"
 
-#include "src/core/SkPaintDefaults.h"
-#include "src/core/SkStroke.h"
+#include "core/SkPaintDefaults.h"
+#include "core/SkStroke.h"
 
 #include <algorithm>
 

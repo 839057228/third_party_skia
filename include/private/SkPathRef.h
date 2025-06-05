@@ -13,11 +13,11 @@
 #include "include/core/SkRRect.h"
 #include "include/core/SkRect.h"
 #include "include/core/SkRefCnt.h"
-#include "include/private/SkIDChangeListener.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkTDArray.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
+#include "private/SkIDChangeListener.h"
+#include "private/SkMutex.h"
+#include "private/SkTDArray.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
 
 #include <atomic>
 #include <limits>

@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/mtl/GrMtlOpsRenderPass.h"
+#include "gpu/ganesh/mtl/GrMtlOpsRenderPass.h"
 
-#include "src/gpu/ganesh/GrBackendUtils.h"
-#include "src/gpu/ganesh/GrColor.h"
-#include "src/gpu/ganesh/GrNativeRect.h"
-#include "src/gpu/ganesh/GrRenderTarget.h"
-#include "src/gpu/ganesh/mtl/GrMtlCommandBuffer.h"
-#include "src/gpu/ganesh/mtl/GrMtlPipelineState.h"
-#include "src/gpu/ganesh/mtl/GrMtlPipelineStateBuilder.h"
-#include "src/gpu/ganesh/mtl/GrMtlRenderCommandEncoder.h"
-#include "src/gpu/ganesh/mtl/GrMtlRenderTarget.h"
-#include "src/gpu/ganesh/mtl/GrMtlTexture.h"
+#include "gpu/ganesh/GrBackendUtils.h"
+#include "gpu/ganesh/GrColor.h"
+#include "gpu/ganesh/GrNativeRect.h"
+#include "gpu/ganesh/GrRenderTarget.h"
+#include "gpu/ganesh/mtl/GrMtlCommandBuffer.h"
+#include "gpu/ganesh/mtl/GrMtlPipelineState.h"
+#include "gpu/ganesh/mtl/GrMtlPipelineStateBuilder.h"
+#include "gpu/ganesh/mtl/GrMtlRenderCommandEncoder.h"
+#include "gpu/ganesh/mtl/GrMtlRenderTarget.h"
+#include "gpu/ganesh/mtl/GrMtlTexture.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

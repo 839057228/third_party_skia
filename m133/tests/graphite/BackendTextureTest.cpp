@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "tests/Test.h"
+#include "Test.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkSurface.h"
+#include "core/SkColorSpace.h"
+#include "core/SkSurface.h"
 #include "include/gpu/MutableTextureState.h"
 #include "include/gpu/graphite/BackendTexture.h"
 #include "include/gpu/graphite/Context.h"

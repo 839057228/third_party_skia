@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGContainer.h"
+#include "svg/include/SkSVGContainer.h"
 
-#include "include/core/SkPath.h"
-#include "include/pathops/SkPathOps.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkPath.h"
+#include "pathops/SkPathOps.h"
+#include "private/base/SkAssert.h"
 
 #include <utility>
 class SkSVGRenderContext;

@@ -8,16 +8,16 @@
 #ifndef SkTypeface_DEFINED
 #define SkTypeface_DEFINED
 
-#include "include/core/SkFontArguments.h"
-#include "include/core/SkFontParameters.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkFourByteTag.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkWeakRefCnt.h"
-#include "include/private/base/SkOnce.h"
+#include "core/SkFontArguments.h"
+#include "core/SkFontParameters.h"
+#include "core/SkFontStyle.h"
+#include "core/SkFourByteTag.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/SkWeakRefCnt.h"
+#include "private/base/SkOnce.h"
 
 #include <cstddef>
 #include <cstdint>

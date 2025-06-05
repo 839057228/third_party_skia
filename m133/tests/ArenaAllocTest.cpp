@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
-#include "src/base/SkArenaAlloc.h"
-#include "tests/Test.h"
+#include "core/SkTypes.h"
+#include "base/SkArenaAlloc.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <cstdint>

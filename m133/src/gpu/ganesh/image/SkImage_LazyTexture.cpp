@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/image/SkImage_LazyTexture.h"
+#include "gpu/ganesh/image/SkImage_LazyTexture.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageGenerator.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/SkImageGanesh.h"
-#include "include/private/gpu/ganesh/GrTextureGenerator.h" // IWYU pragma: keep
-#include "src/gpu/ganesh/GrColorInfo.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/SkGr.h"
-#include "src/gpu/ganesh/SurfaceContext.h"
-#include "src/gpu/ganesh/image/GrImageUtils.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImage.h"
+#include "core/SkImageGenerator.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/SkImageGanesh.h"
+#include "private/gpu/ganesh/GrTextureGenerator.h" // IWYU pragma: keep
+#include "gpu/ganesh/GrColorInfo.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/SkGr.h"
+#include "gpu/ganesh/SurfaceContext.h"
+#include "gpu/ganesh/image/GrImageUtils.h"
 
 #include <cstddef>
 #include <memory>

@@ -4,8 +4,8 @@
  * Create: 2023/4/25
  */
 
-#include "src/xml/SkDOM.h"
-#include "src/xml/SkDOMParser.h"
+#include "xml/SkDOM.h"
+#include "xml/SkDOMParser.h"
 
 char* SkDOMParser::dupstr(SkArenaAlloc* chunk, const char src[], size_t srcLen) {
     SkASSERT(chunk && src);

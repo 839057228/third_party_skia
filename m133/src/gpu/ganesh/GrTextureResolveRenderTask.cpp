@@ -4,20 +4,20 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/GrTextureResolveRenderTask.h"
+#include "gpu/ganesh/GrTextureResolveRenderTask.h"
 
-#include "include/gpu/GpuTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMacros.h"
-#include "src/gpu/ganesh/GrDrawingManager.h"
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/GrOpFlushState.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"
-#include "src/gpu/ganesh/GrResourceAllocator.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/GrTextureProxy.h"
-#include "src/gpu/ganesh/GrTextureResolveManager.h"
+#include "gpu/GpuTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMacros.h"
+#include "gpu/ganesh/GrDrawingManager.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/GrOpFlushState.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"
+#include "gpu/ganesh/GrResourceAllocator.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/GrTextureProxy.h"
+#include "gpu/ganesh/GrTextureResolveManager.h"
 
 #include <algorithm>
 #include <cstddef>

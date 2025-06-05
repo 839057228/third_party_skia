@@ -8,13 +8,13 @@
 #ifndef SkRasterPipeline_DEFINED
 #define SkRasterPipeline_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkMacros.h"
-#include "include/private/base/SkSpan_impl.h"
-#include "include/private/base/SkTArray.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkRasterPipelineOpContexts.h"
+#include "core/SkColor.h"
+#include "core/SkTypes.h"
+#include "private/base/SkMacros.h"
+#include "private/base/SkSpan_impl.h"
+#include "private/base/SkTArray.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkRasterPipelineOpContexts.h"
 
 #include <cstddef>
 #include <cstdint>

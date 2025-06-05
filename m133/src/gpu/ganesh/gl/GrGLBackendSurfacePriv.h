@@ -8,12 +8,12 @@
 #ifndef GrGLBackendSurfacePriv_DEFINED
 #define GrGLBackendSurfacePriv_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "src/gpu/ganesh/GrBackendSurfacePriv.h"
-#include "src/gpu/ganesh/gl/GrGLTypesPriv.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkDebug.h"
+#include "gpu/ganesh/GrBackendSurfacePriv.h"
+#include "gpu/ganesh/gl/GrGLTypesPriv.h"
 
 #include <string_view>
 

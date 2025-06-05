@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "include/utils/SkCanvasStateUtils.h"
+#include "utils/SkCanvasStateUtils.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSize.h"
-#include "include/private/base/SkMalloc.h"
-#include "src/core/SkDevice.h"
-#include "src/core/SkWriter32.h"
+#include "core/SkAlphaType.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkMatrix.h"
+#include "core/SkPixmap.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkSize.h"
+#include "private/base/SkMalloc.h"
+#include "core/SkDevice.h"
+#include "core/SkWriter32.h"
 #include "src/utils/SkCanvasStack.h"
 
 #include <cstddef>

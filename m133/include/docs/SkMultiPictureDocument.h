@@ -8,10 +8,10 @@
 #ifndef SkMultiPictureDocument_DEFINED
 #define SkMultiPictureDocument_DEFINED
 
-#include "include/core/SkPicture.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkTypes.h"
+#include "core/SkPicture.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkTypes.h"
 
 #include <functional>
 

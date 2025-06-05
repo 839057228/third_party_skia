@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/android/SkAnimatedImage.h"
-#include "include/codec/SkAndroidCodec.h"
-#include "include/codec/SkCodec.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkRRect.h"
+#include "gm.h"
+#include "android/SkAnimatedImage.h"
+#include "codec/SkAndroidCodec.h"
+#include "codec/SkCodec.h"
+#include "core/SkBlendMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkPathTypes.h"
+#include "core/SkPicture.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkRRect.h"
 #include "tools/Resources.h"
 
 static sk_sp<SkPicture> post_processor(const SkRect& bounds) {

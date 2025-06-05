@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkSwizzler.h"
+#include "codec/SkSwizzler.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRect.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkEncodedInfo.h"
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkCPUTypes.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkHalf.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/core/SkSwizzlePriv.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorPriv.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRect.h"
+#include "private/SkColorData.h"
+#include "private/SkEncodedInfo.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkCPUTypes.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkHalf.h"
+#include "codec/SkCodecPriv.h"
+#include "core/SkSwizzlePriv.h"
 
 #ifdef SK_BUILD_FOR_ANDROID_FRAMEWORK
     #include "include/android/SkAndroidFrameworkUtils.h"

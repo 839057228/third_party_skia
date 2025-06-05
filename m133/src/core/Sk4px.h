@@ -8,9 +8,9 @@
 #ifndef Sk4px_DEFINED
 #define Sk4px_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/private/SkColorData.h"
-#include "src/base/SkVx.h"
+#include "core/SkColor.h"
+#include "private/SkColorData.h"
+#include "base/SkVx.h"
 
 // 1, 2 or 4 SkPMColors, generally vectorized.
 class Sk4px {

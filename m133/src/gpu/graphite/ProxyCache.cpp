@@ -7,9 +7,9 @@
 
 #include "src/gpu/graphite/ProxyCache.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkPixelRef.h"
-#include "include/gpu/GpuTypes.h"
+#include "core/SkBitmap.h"
+#include "core/SkPixelRef.h"
+#include "gpu/GpuTypes.h"
 #include "src/core/SkMipmap.h"
 #include "src/gpu/ResourceKey.h"
 #include "src/gpu/graphite/RecorderPriv.h"

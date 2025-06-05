@@ -8,11 +8,11 @@
 #ifndef SkAlphaRuns_DEFINED
 #define SkAlphaRuns_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkCPUTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkColor.h"
+#include "core/SkTypes.h"
+#include "private/base/SkCPUTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTo.h"
 
 #include <cstdint>
 

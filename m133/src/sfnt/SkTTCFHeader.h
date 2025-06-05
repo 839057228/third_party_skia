@@ -8,8 +8,8 @@
 #ifndef SkTTCFHeader_DEFINED
 #define SkTTCFHeader_DEFINED
 
-#include "src/sfnt/SkOTTableTypes.h"
-#include "src/sfnt/SkSFNTHeader.h"
+#include "sfnt/SkOTTableTypes.h"
+#include "sfnt/SkSFNTHeader.h"
 
 #pragma pack(push, 1)
 

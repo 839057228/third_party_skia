@@ -8,13 +8,13 @@
 #ifndef GrMockBuffer_DEFINED
 #define GrMockBuffer_DEFINED
 
-#include "include/gpu/GpuTypes.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
-#include "src/gpu/ganesh/mock/GrMockGpu.h"
+#include "gpu/GpuTypes.h"
+#include "private/base/SkMalloc.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/mock/GrMockGpu.h"
 
 #include <cstddef>
 #include <string_view>

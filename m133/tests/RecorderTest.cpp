@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSurface.h"
-#include "include/private/base/SkMalloc.h"
-#include "src/core/SkRecord.h"
-#include "src/core/SkRecorder.h"
-#include "src/core/SkRecords.h"
-#include "tests/Test.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkScalar.h"
+#include "core/SkShader.h"
+#include "core/SkSurface.h"
+#include "private/base/SkMalloc.h"
+#include "core/SkRecord.h"
+#include "core/SkRecorder.h"
+#include "core/SkRecords.h"
+#include "Test.h"
 
 #define COUNT(T) + 1
 static const int kRecordTypes = SK_RECORD_TYPES(COUNT);

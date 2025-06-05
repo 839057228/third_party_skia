@@ -8,8 +8,8 @@
 #ifndef DrawAtlasOp_DEFINED
 #define DrawAtlasOp_DEFINED
 
-#include "include/core/SkColor.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "core/SkColor.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 class GrPaint;
 class GrRecordingContext;

@@ -8,11 +8,11 @@
 #ifndef MtlTestContext_h
 #define MtlTestContext_h
 
-#include "tools/gpu/TestContext.h"
+#include "TestContext.h"
 
 #ifdef SK_METAL
 
-#include "include/gpu/ganesh/mtl/GrMtlBackendContext.h"
+#include "gpu/ganesh/mtl/GrMtlBackendContext.h"
 
 namespace sk_gpu_test {
 class MtlTestContext : public TestContext {

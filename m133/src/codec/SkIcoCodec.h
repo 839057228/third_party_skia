@@ -7,11 +7,11 @@
 #ifndef SkIcoCodec_DEFINED
 #define SkIcoCodec_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkEncodedImageFormat.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTArray.h"
+#include "codec/SkCodec.h"
+#include "codec/SkEncodedImageFormat.h"
+#include "core/SkSize.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTArray.h"
 
 #include <cstddef>
 #include <memory>

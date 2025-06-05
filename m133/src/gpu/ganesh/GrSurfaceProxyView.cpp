@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
 
-#include "include/core/SkRect.h"
-#include "include/gpu/GpuTypes.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"
-#include "src/gpu/ganesh/GrTextureProxy.h"
+#include "core/SkRect.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"
+#include "gpu/ganesh/GrTextureProxy.h"
 
 bool GrSurfaceProxyView::operator==(const GrSurfaceProxyView& view) const {
     return fProxy->uniqueID() == view.fProxy->uniqueID() && fOrigin == view.fOrigin &&

@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGClipPath.h"
+#include "svg/include/SkSVGClipPath.h"
 
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGRenderContext.h"
 
 SkSVGClipPath::SkSVGClipPath() : INHERITED(SkSVGTag::kClipPath) {}
 

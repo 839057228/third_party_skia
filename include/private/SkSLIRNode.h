@@ -8,8 +8,8 @@
 #ifndef SKSL_IRNODE
 #define SKSL_IRNODE
 
-#include "include/private/SkSLString.h"
-#include "include/private/SkTArray.h"
+#include "private/SkSLString.h"
+#include "private/SkTArray.h"
 #ifdef SKSL_EXT
 #include "src/sksl/SkSLLexerExt.h"
 #else

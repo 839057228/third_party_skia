@@ -8,7 +8,7 @@
 #ifndef DMJsonWriter_DEFINED
 #define DMJsonWriter_DEFINED
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 #include "tools/flags/CommandLineFlags.h"
 
 namespace DM {

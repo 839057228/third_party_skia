@@ -33,8 +33,8 @@
 #include <string.h>
 
 #include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
 #include "src/base/SkAutoMalloc.h"
 
 static inline void set_u32le(uint8_t* ptr, uint32_t val) {

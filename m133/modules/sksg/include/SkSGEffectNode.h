@@ -8,9 +8,9 @@
 #ifndef SkSGEffectNode_DEFINED
 #define SkSGEffectNode_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "modules/sksg/include/SkSGRenderNode.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "SkSGRenderNode.h"
 
 #include <cstdint>
 

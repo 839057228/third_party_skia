@@ -8,8 +8,8 @@
 #ifndef sktext_gpu_Glyph_DEFINED
 #define sktext_gpu_Glyph_DEFINED
 
-#include "src/core/SkGlyph.h"
-#include "src/core/SkMask.h"
+#include "core/SkGlyph.h"
+#include "core/SkMask.h"
 #include "src/gpu/AtlasTypes.h"
 
 namespace sktext::gpu {

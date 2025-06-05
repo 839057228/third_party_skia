@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkShader.h"
+#include "core/SkString.h"
+#include "private/base/SkTArray.h"
 #include "include/utils/SkCamera.h"
 #include "src/effects/SkEmbossMaskFilter.h"
 #include "tools/DecodeUtils.h"

@@ -7,7 +7,7 @@
 
 #include "src/gpu/graphite/mtl/MtlComputePipeline.h"
 
-#include "include/gpu/ShaderErrorHandler.h"
+#include "gpu/ShaderErrorHandler.h"
 #include "src/gpu/graphite/ComputePipelineDesc.h"
 #include "src/gpu/graphite/ContextUtils.h"
 #include "src/gpu/graphite/Log.h"

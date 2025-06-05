@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/encode/SkJpegEncoder.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "encode/SkJpegEncoder.h"
+#include "private/base/SkAssert.h"
 
 class GrDirectContext;
 class SkImage;

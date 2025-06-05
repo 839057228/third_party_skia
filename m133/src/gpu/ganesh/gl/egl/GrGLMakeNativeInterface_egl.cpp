@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/ganesh/gl/GrGLInterface.h"
-#include "include/gpu/ganesh/gl/egl/GrGLMakeEGLInterface.h"
+#include "gpu/ganesh/gl/GrGLInterface.h"
+#include "gpu/ganesh/gl/egl/GrGLMakeEGLInterface.h"
 
 #if !defined(SK_DISABLE_LEGACY_GL_MAKE_NATIVE_INTERFACE)
 sk_sp<const GrGLInterface> GrGLMakeNativeInterface() { return GrGLMakeEGLInterface(); }

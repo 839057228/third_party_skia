@@ -10,7 +10,7 @@
 
 #include "src/gpu/graphite/task/Task.h"
 
-#include "include/core/SkRect.h"
+#include "core/SkRect.h"
 
 namespace skgpu::graphite {
 

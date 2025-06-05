@@ -8,9 +8,9 @@
 #ifndef SkAdvancedTypefaceMetrics_DEFINED
 #define SkAdvancedTypefaceMetrics_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkString.h"
-#include "src/base/SkBitmaskEnum.h"  // IWYU pragma: keep
+#include "core/SkRect.h"
+#include "core/SkString.h"
+#include "base/SkBitmaskEnum.h"  // IWYU pragma: keep
 
 #include <cstdint>
 #include <type_traits>

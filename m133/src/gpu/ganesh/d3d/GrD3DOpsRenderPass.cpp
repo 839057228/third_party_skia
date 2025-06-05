@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/d3d/GrD3DOpsRenderPass.h"
+#include "gpu/ganesh/d3d/GrD3DOpsRenderPass.h"
 
-#include "src/gpu/ganesh/GrBackendUtils.h"
-#include "src/gpu/ganesh/GrOpFlushState.h"
-#include "src/gpu/ganesh/GrProgramDesc.h"
-#include "src/gpu/ganesh/GrRenderTarget.h"
-#include "src/gpu/ganesh/GrStencilSettings.h"
-#include "src/gpu/ganesh/d3d/GrD3DBuffer.h"
-#include "src/gpu/ganesh/d3d/GrD3DCommandSignature.h"
-#include "src/gpu/ganesh/d3d/GrD3DGpu.h"
-#include "src/gpu/ganesh/d3d/GrD3DPipelineState.h"
-#include "src/gpu/ganesh/d3d/GrD3DPipelineStateBuilder.h"
-#include "src/gpu/ganesh/d3d/GrD3DRenderTarget.h"
-#include "src/gpu/ganesh/d3d/GrD3DTexture.h"
-#include "src/gpu/ganesh/effects/GrTextureEffect.h"
+#include "gpu/ganesh/GrBackendUtils.h"
+#include "gpu/ganesh/GrOpFlushState.h"
+#include "gpu/ganesh/GrProgramDesc.h"
+#include "gpu/ganesh/GrRenderTarget.h"
+#include "gpu/ganesh/GrStencilSettings.h"
+#include "gpu/ganesh/d3d/GrD3DBuffer.h"
+#include "gpu/ganesh/d3d/GrD3DCommandSignature.h"
+#include "gpu/ganesh/d3d/GrD3DGpu.h"
+#include "gpu/ganesh/d3d/GrD3DPipelineState.h"
+#include "gpu/ganesh/d3d/GrD3DPipelineStateBuilder.h"
+#include "gpu/ganesh/d3d/GrD3DRenderTarget.h"
+#include "gpu/ganesh/d3d/GrD3DTexture.h"
+#include "gpu/ganesh/effects/GrTextureEffect.h"
 
 #ifdef SK_DEBUG
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
 #endif
 
 using namespace skia_private;

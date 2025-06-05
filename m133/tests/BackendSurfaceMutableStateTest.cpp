@@ -6,14 +6,14 @@
  */
 
 
-#include "tests/Test.h"
+#include "Test.h"
 
 #ifdef SK_VULKAN
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
 #include "include/gpu/GpuTypes.h"
 #include "include/gpu/MutableTextureState.h"
 #include "include/gpu/ganesh/GrBackendSurface.h"
@@ -30,7 +30,7 @@
 #include "src/gpu/ganesh/vk/GrVkGpu.h"
 #include "src/gpu/ganesh/vk/GrVkImage.h"
 #include "src/gpu/ganesh/vk/GrVkTexture.h"
-#include "tests/CtsEnforcement.h"
+#include "CtsEnforcement.h"
 #include "tools/gpu/ProxyUtils.h"
 
 #include <vulkan/vulkan_core.h>

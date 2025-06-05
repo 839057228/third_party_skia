@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkGraphics.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/base/SkTemplates.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkFont.h"
+#include "core/SkFontMgr.h"
+#include "core/SkGraphics.h"
+#include "core/SkTypeface.h"
+#include "private/base/SkTemplates.h"
 #include "src/base/SkTime.h"
 #include "src/sfnt/SkOTTable_glyf.h"
 #include "src/sfnt/SkOTTable_head.h"

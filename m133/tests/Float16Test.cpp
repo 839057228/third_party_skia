@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkHalf.h"
-#include "src/base/SkRandom.h"
-#include "src/base/SkVx.h"
-#include "tests/Test.h"
+#include "base/SkHalf.h"
+#include "base/SkRandom.h"
+#include "base/SkVx.h"
+#include "Test.h"
 
 #include <cmath>
 #include <cstdint>

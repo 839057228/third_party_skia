@@ -5,45 +5,45 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkCodec.h"
+#include "codec/SkCodec.h"
 
-#include "include/codec/SkCodecAnimation.h"
-#include "include/codec/SkPixmapUtils.h"
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h" // IWYU pragma: keep
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkStream.h"
-#include "include/private/base/SkTemplates.h"
-#include "modules/skcms/skcms.h"
-#include "src/base/SkNoDestructor.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkFrameHolder.h"
-#include "src/codec/SkPixmapUtilsPriv.h"
-#include "src/codec/SkSampler.h"
+#include "codec/SkCodecAnimation.h"
+#include "codec/SkPixmapUtils.h"
+#include "core/SkAlphaType.h"
+#include "core/SkBitmap.h"
+#include "core/SkColorPriv.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkData.h"
+#include "core/SkImage.h" // IWYU pragma: keep
+#include "core/SkImageInfo.h"
+#include "core/SkMatrix.h"
+#include "core/SkStream.h"
+#include "private/base/SkTemplates.h"
+#include "skcms/skcms.h"
+#include "base/SkNoDestructor.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkFrameHolder.h"
+#include "codec/SkPixmapUtilsPriv.h"
+#include "codec/SkSampler.h"
 
 #include <string>
 #include <string_view>
 #include <utility>
 
 #if !defined(SK_DISABLE_LEGACY_INIT_DECODERS)
-#include "include/private/base/SkOnce.h"
+#include "private/base/SkOnce.h"
 
 #if defined(SK_CODEC_DECODES_AVIF)
-#include "include/codec/SkAvifDecoder.h"
+#include "codec/SkAvifDecoder.h"
 #endif
 
 #if defined(SK_CODEC_DECODES_BMP)
-#include "include/codec/SkBmpDecoder.h"
+#include "codec/SkBmpDecoder.h"
 #endif
 
 #if defined(SK_CODEC_DECODES_GIF) || defined(SK_HAS_WUFFS_LIBRARY)
-#include "include/codec/SkGifDecoder.h"
+#include "codec/SkGifDecoder.h"
 #endif
 
 #if defined(SK_HAS_HEIF_LIBRARY)
@@ -51,31 +51,31 @@
 #endif
 
 #if defined(SK_CODEC_DECODES_ICO)
-#include "include/codec/SkIcoDecoder.h"
+#include "codec/SkIcoDecoder.h"
 #endif
 
 #if defined(SK_CODEC_DECODES_JPEG)
-#include "include/codec/SkJpegDecoder.h"
+#include "codec/SkJpegDecoder.h"
 #endif
 
 #if defined(SK_CODEC_DECODES_JPEGXL)
-#include "include/codec/SkJpegxlDecoder.h"
+#include "codec/SkJpegxlDecoder.h"
 #endif
 
 #if defined(SK_CODEC_DECODES_PNG_WITH_LIBPNG)
-#include "include/codec/SkPngDecoder.h"
+#include "codec/SkPngDecoder.h"
 #endif
 
 #if defined(SK_CODEC_DECODES_RAW)
-#include "include/codec/SkRawDecoder.h"
+#include "codec/SkRawDecoder.h"
 #endif
 
 #if defined(SK_CODEC_DECODES_WBMP)
-#include "include/codec/SkWbmpDecoder.h"
+#include "codec/SkWbmpDecoder.h"
 #endif
 
 #if defined(SK_CODEC_DECODES_WEBP)
-#include "include/codec/SkWebpDecoder.h"
+#include "codec/SkWebpDecoder.h"
 #endif
 #endif // !defined(SK_DISABLE_LEGACY_INIT_DECODERS)
 

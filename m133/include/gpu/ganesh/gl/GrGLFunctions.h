@@ -9,8 +9,8 @@
 #define GrGLFunctions_DEFINED
 
 #include <cstring>
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkTLogic.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "private/base/SkTLogic.h"
 
 
 extern "C" {

@@ -14,7 +14,7 @@
  */
 
 #ifdef ENABLE_TEXT_ENHANCE
-#include "src/ports/SkFontScanner_FreeType_priv.h"
+#include "ports/SkFontScanner_FreeType_priv.h"
 
 #include <freetype/freetype.h>
 #include <freetype/ftmm.h>
@@ -24,8 +24,8 @@
 #include <freetype/tttables.h>
 #include <freetype/t1tables.h>
 #include <securec.h>
-#include "src/base/SkTSearch.h"
-#include "src/ports/SkFontHost_FreeType_common.h"
+#include "base/SkTSearch.h"
+#include "ports/SkFontHost_FreeType_common.h"
 
 using namespace skia_private;
 

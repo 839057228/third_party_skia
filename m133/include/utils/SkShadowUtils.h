@@ -8,9 +8,9 @@
 #ifndef SkShadowUtils_DEFINED
 #define SkShadowUtils_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
+#include "core/SkColor.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
 
 #include <cstdint>
 

@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_RendererProvider_DEFINED
 #define skgpu_graphite_RendererProvider_DEFINED
 
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkVertices.h"
+#include "core/SkPathTypes.h"
+#include "core/SkVertices.h"
 #include "src/gpu/AtlasTypes.h"
 #include "src/gpu/graphite/Renderer.h"
 

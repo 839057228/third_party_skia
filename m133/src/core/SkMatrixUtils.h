@@ -8,8 +8,8 @@
 #ifndef SkMatrixUtils_DEFINED
 #define SkMatrixUtils_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkSize.h"
+#include "core/SkPoint.h"
+#include "core/SkSize.h"
 
 class SkMatrix;
 struct SkSamplingOptions;

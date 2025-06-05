@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkPaint.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkPaint.h"
+#include "private/base/SkTArray.h"
 #include "src/base/SkRandom.h"
 #include "src/base/SkUTF.h"
 #include "tools/viewer/Slide.h"

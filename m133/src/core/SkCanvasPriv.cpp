@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkCanvasPriv.h"
+#include "core/SkCanvasPriv.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkAutoMalloc.h"
-#include "src/core/SkMaskFilterBase.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/core/SkWriter32.h"
+#include "core/SkBlendMode.h"
+#include "core/SkColor.h"
+#include "core/SkColorFilter.h"
+#include "core/SkImageFilter.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "base/SkAutoMalloc.h"
+#include "core/SkMaskFilterBase.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
+#include "core/SkWriter32.h"
 
 #include <utility>
 #include <cstdint>

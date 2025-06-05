@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_RuntimeEffectDictionary_DEFINED
 #define skgpu_graphite_RuntimeEffectDictionary_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "include/effects/SkRuntimeEffect.h"
 #include "src/core/SkTHash.h"
 

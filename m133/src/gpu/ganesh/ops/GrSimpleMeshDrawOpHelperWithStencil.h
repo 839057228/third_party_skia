@@ -8,14 +8,14 @@
 #ifndef GrSimpleMeshDrawOpHelperWithStencil_DEFINED
 #define GrSimpleMeshDrawOpHelperWithStencil_DEFINED
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 #include "include/private/SkColorData.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrPaint.h"
-#include "src/gpu/ganesh/GrProcessorSet.h"
-#include "src/gpu/ganesh/ops/GrDrawOp.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
-#include "src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrPaint.h"
+#include "gpu/ganesh/GrProcessorSet.h"
+#include "gpu/ganesh/ops/GrDrawOp.h"
+#include "gpu/ganesh/ops/GrOp.h"
+#include "gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.h"
 
 #include <cstdint>
 #include <utility>

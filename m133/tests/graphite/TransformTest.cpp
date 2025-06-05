@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "tests/Test.h"
+#include "Test.h"
 
 #include "src/gpu/graphite/geom/Transform_graphite.h"
 

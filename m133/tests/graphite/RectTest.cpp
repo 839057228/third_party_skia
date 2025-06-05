@@ -6,7 +6,7 @@
  */
 
 #include "src/gpu/graphite/geom/Rect.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 namespace skgpu::graphite {
 

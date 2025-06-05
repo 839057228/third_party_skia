@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if !defined(SK_TEST_CANVAS_STATE_CROSS_LIBRARY)
 
-#include "tests/CanvasStateHelpers.h"
+#include "CanvasStateHelpers.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkScalar.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
+#include "core/SkRegion.h"
+#include "core/SkScalar.h"
 #include "include/utils/SkCanvasStateUtils.h"
 
 #include <memory>

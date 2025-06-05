@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
+#include "gm.h"
+#include "core/SkBitmap.h"
+#include "core/SkBlendMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkColorPriv.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPaint.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
 
 /**
  * This GM checks that bitmap pixels are unpremultiplied before being exported

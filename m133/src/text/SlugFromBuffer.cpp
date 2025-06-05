@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSerialProcs.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSerialProcs.h"
+#include "private/base/SkAssert.h"
 #include "include/private/chromium/Slug.h"
-#include "src/core/SkReadBuffer.h"
+#include "core/SkReadBuffer.h"
 
 #include <atomic>
 #include <cstdint>

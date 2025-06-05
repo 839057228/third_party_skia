@@ -15,7 +15,7 @@
  */
 
 #ifdef ENABLE_TEXT_ENHANCE
-#include "include/core/HMSymbol.h"
+#include "core/HMSymbol.h"
 
 void HMSymbol::PathOutlineDecompose(const SkPath& path, std::vector<SkPath>& paths)
 {

@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/shaders/SkColorFilterShader.h"
+#include "shaders/SkColorFilterShader.h"
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkShader.h"
-#include "include/private/base/SkAssert.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpList.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkColorFilter.h"
+#include "core/SkShader.h"
+#include "private/base/SkAssert.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpList.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 #include "src/effects/colorfilters/SkColorFilterBase.h"
 
 #include <utility>

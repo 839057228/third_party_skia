@@ -8,15 +8,15 @@
 #ifndef GrContextFactory_DEFINED
 #define GrContextFactory_DEFINED
 
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/GrDirectContext.h"
 
-#include "include/private/base/SkTArray.h"
-#include "tools/gpu/ContextType.h"
-#include "tools/gpu/TestContext.h"
+#include "private/base/SkTArray.h"
+#include "ContextType.h"
+#include "TestContext.h"
 
 #ifdef SK_GL
-#include "tools/gpu/gl/GLTestContext.h"
+#include "gl/GLTestContext.h"
 #endif
 
 namespace skgpu {

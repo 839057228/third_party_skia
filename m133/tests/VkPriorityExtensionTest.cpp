@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if defined(SK_GANESH) && defined(SK_VULKAN)
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #include "include/gpu/vk/VulkanTypes.h"
-#include "src/base/SkAutoMalloc.h"
-#include "tests/CtsEnforcement.h"
-#include "tests/Test.h"
+#include "base/SkAutoMalloc.h"
+#include "CtsEnforcement.h"
+#include "Test.h"
 #include "tools/gpu/vk/VkTestUtils.h"
 
 #include <algorithm>

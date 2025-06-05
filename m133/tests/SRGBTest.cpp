@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpContexts.h"
-#include "src/core/SkRasterPipelineOpList.h"
-#include "tests/Test.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpContexts.h"
+#include "core/SkRasterPipelineOpList.h"
+#include "Test.h"
 
 #include <cstdint>
 #include <cstring>

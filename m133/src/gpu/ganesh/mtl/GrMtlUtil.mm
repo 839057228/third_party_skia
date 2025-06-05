@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/mtl/GrMtlUtil.h"
+#include "gpu/ganesh/mtl/GrMtlUtil.h"
 
 #import <Metal/Metal.h>
 
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/private/base/SkMutex.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "private/base/SkMutex.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkTraceEvent.h"
-#include "src/gpu/ganesh/GrSurface.h"
-#include "src/gpu/ganesh/mtl/GrMtlGpu.h"
-#include "src/gpu/ganesh/mtl/GrMtlRenderTarget.h"
-#include "src/gpu/ganesh/mtl/GrMtlTexture.h"
+#include "gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/mtl/GrMtlGpu.h"
+#include "gpu/ganesh/mtl/GrMtlRenderTarget.h"
+#include "gpu/ganesh/mtl/GrMtlTexture.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

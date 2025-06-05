@@ -10,7 +10,7 @@
 
 #include <cstdint>
 
-#include "src/encode/SkPngEncoderBase.h"
+#include "encode/SkPngEncoderBase.h"
 
 #include <memory>
 

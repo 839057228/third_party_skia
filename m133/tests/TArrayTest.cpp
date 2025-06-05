@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkASAN.h"  // IWYU pragma: keep
-#include "include/private/base/SkTArray.h"
-#include "src/base/SkFixedArray.h"
-#include "src/base/SkRandom.h"
-#include "tests/Test.h"
+#include "private/base/SkASAN.h"  // IWYU pragma: keep
+#include "private/base/SkTArray.h"
+#include "base/SkFixedArray.h"
+#include "base/SkRandom.h"
+#include "Test.h"
 
 #include <array>
 #include <cstdint>

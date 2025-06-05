@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkJpegGainmapEncoder.h"
+#include "private/SkJpegGainmapEncoder.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkStream.h"
-#include "include/encode/SkEncoder.h"
-#include "include/encode/SkJpegEncoder.h"
-#include "include/private/SkGainmapInfo.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkJpegConstants.h"
-#include "src/codec/SkJpegMultiPicture.h"
-#include "src/codec/SkJpegPriv.h"
-#include "src/codec/SkJpegSegmentScan.h"
-#include "src/codec/SkTiffUtility.h"
-#include "src/core/SkStreamPriv.h"
-#include "src/encode/SkJpegEncoderImpl.h"
+#include "core/SkBitmap.h"
+#include "core/SkPixmap.h"
+#include "core/SkStream.h"
+#include "encode/SkEncoder.h"
+#include "encode/SkJpegEncoder.h"
+#include "private/SkGainmapInfo.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkJpegConstants.h"
+#include "codec/SkJpegMultiPicture.h"
+#include "codec/SkJpegPriv.h"
+#include "codec/SkJpegSegmentScan.h"
+#include "codec/SkTiffUtility.h"
+#include "core/SkStreamPriv.h"
+#include "encode/SkJpegEncoderImpl.h"
 
 #include <vector>
 

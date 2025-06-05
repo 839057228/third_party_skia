@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/d3d/GrD3DBuffer.h"
+#include "gpu/ganesh/d3d/GrD3DBuffer.h"
 
-#include "src/gpu/ganesh/d3d/GrD3DGpu.h"
-#include "src/gpu/ganesh/d3d/GrD3DUtil.h"
+#include "gpu/ganesh/d3d/GrD3DGpu.h"
+#include "gpu/ganesh/d3d/GrD3DUtil.h"
 
 #ifdef SK_DEBUG
 #define VALIDATE() this->validate()

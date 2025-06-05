@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrDynamicAtlas.h"
+#include "gpu/ganesh/GrDynamicAtlas.h"
 
-#include "include/core/SkTypes.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
+#include "core/SkTypes.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
 #include "src/base/SkMathPriv.h"
 #include "src/core/SkIPoint16.h"
-#include "src/gpu/Rectanizer.h"
-#include "src/gpu/RectanizerPow2.h"
-#include "src/gpu/RectanizerSkyline.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrOnFlushResourceProvider.h"
-#include "src/gpu/ganesh/GrProxyProvider.h"
-#include "src/gpu/ganesh/GrRenderTarget.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"
-#include "src/gpu/ganesh/GrResourceProvider.h"
-#include "src/gpu/ganesh/GrSurfaceProxyPriv.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/GrTexture.h"
+#include "gpu/Rectanizer.h"
+#include "gpu/RectanizerPow2.h"
+#include "gpu/RectanizerSkyline.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrOnFlushResourceProvider.h"
+#include "gpu/ganesh/GrProxyProvider.h"
+#include "gpu/ganesh/GrRenderTarget.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"
+#include "gpu/ganesh/GrResourceProvider.h"
+#include "gpu/ganesh/GrSurfaceProxyPriv.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrTexture.h"
 
 #include <algorithm>
 #include <functional>

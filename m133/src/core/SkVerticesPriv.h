@@ -8,9 +8,9 @@
 #ifndef SkVerticesPriv_DEFINED
 #define SkVerticesPriv_DEFINED
 
-#include "include/core/SkVertices.h"
+#include "core/SkVertices.h"
 
-#include "include/private/base/SkTo.h"
+#include "private/base/SkTo.h"
 
 class SkReadBuffer;
 class SkWriteBuffer;

@@ -8,20 +8,20 @@
 #ifndef GrCaps_DEFINED
 #define GrCaps_DEFINED
 
-#include "include/core/SkCapabilities.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrDriverBugWorkarounds.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkMacros.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/Blend.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/GrShaderCaps.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
+#include "core/SkCapabilities.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrDriverBugWorkarounds.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkMacros.h"
+#include "private/base/SkTo.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/Blend.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrShaderCaps.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
 
 #include <algorithm>
 #include <cstddef>

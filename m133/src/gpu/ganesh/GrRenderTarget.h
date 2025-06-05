@@ -8,12 +8,12 @@
 #ifndef GrRenderTarget_DEFINED
 #define GrRenderTarget_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkTArray.h"
-#include "src/gpu/ganesh/GrAttachment.h"
-#include "src/gpu/ganesh/GrSurface.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkTArray.h"
+#include "gpu/ganesh/GrAttachment.h"
+#include "gpu/ganesh/GrSurface.h"
 
 #include <string_view>
 

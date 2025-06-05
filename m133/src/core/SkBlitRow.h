@@ -8,8 +8,8 @@
 #ifndef SkBlitRow_DEFINED
 #define SkBlitRow_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColor.h"
+#include "core/SkBitmap.h"
+#include "core/SkColor.h"
 
 class SkBlitRow {
 public:

@@ -4,16 +4,16 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/gl/builders/GrGLShaderStringBuilder.h"
+#include "gpu/ganesh/gl/builders/GrGLShaderStringBuilder.h"
 
-#include "include/gpu/ganesh/gl/GrGLFunctions.h"
-#include "include/gpu/ganesh/gl/GrGLInterface.h"
-#include "include/private/base/SkTo.h"
+#include "gpu/ganesh/gl/GrGLFunctions.h"
+#include "gpu/ganesh/gl/GrGLInterface.h"
+#include "private/base/SkTo.h"
 #include "src/base/SkAutoMalloc.h"
 #include "src/core/SkTraceEvent.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
-#include "src/gpu/ganesh/gl/GrGLGpu.h"
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
+#include "gpu/ganesh/gl/GrGLGpu.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
 #include "src/sksl/SkSLString.h"
 
 #include <cstdint>

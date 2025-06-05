@@ -8,11 +8,11 @@
 #ifndef SkArenaAlloc_DEFINED
 #define SkArenaAlloc_DEFINED
 
-#include "include/private/base/SkASAN.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkSpan_impl.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "include/private/base/SkTo.h"
+#include "private/base/SkASAN.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkSpan_impl.h"
+#include "private/base/SkTFitsIn.h"
+#include "private/base/SkTo.h"
 
 #include <algorithm>
 #include <array>

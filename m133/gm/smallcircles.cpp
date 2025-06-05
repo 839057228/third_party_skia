@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkSurface.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPaint.h"
+#include "core/SkSurface.h"
 
 static void draw_small_circle(SkCanvas* canvas, const SkPaint& p, const float radius) {
     SkRect oval = SkRect::MakeLTRB(radius * -1, radius * -1, radius, radius);

@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_Texture_DEFINED
 #define skgpu_graphite_Texture_DEFINED
 
-#include "include/core/SkSize.h"
-#include "include/gpu/graphite/TextureInfo.h"
+#include "core/SkSize.h"
+#include "gpu/graphite/TextureInfo.h"
 #include "src/gpu/graphite/Resource.h"
 #include "src/gpu/graphite/ResourceTypes.h"
 

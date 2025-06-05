@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkBmpCodec.h"
+#include "codec/SkBmpCodec.h"
 
-#include "include/codec/SkBmpDecoder.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkEncodedInfo.h"
-#include "include/private/base/SkAlign.h"
-#include "src/codec/SkBmpMaskCodec.h"
-#include "src/codec/SkBmpRLECodec.h"
-#include "src/codec/SkBmpStandardCodec.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/core/SkMasks.h"
+#include "codec/SkBmpDecoder.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkStream.h"
+#include "private/SkEncodedInfo.h"
+#include "private/base/SkAlign.h"
+#include "codec/SkBmpMaskCodec.h"
+#include "codec/SkBmpRLECodec.h"
+#include "codec/SkBmpStandardCodec.h"
+#include "codec/SkCodecPriv.h"
+#include "core/SkMasks.h"
 
 #include <cstring>
 #include <memory>

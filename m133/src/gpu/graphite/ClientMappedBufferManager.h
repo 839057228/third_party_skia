@@ -8,7 +8,7 @@
 #ifndef ClientMappedBufferManager_graphite_DEFINED
 #define ClientMappedBufferManager_graphite_DEFINED
 
-#include "include/gpu/graphite/Context.h"
+#include "gpu/graphite/Context.h"
 #include "src/gpu/AsyncReadTypes.h"
 #include "src/gpu/graphite/Buffer.h"
 

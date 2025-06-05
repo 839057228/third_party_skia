@@ -8,7 +8,7 @@
 #ifndef SkRenderEngineAbortf_DEFINED
 #define SkRenderEngineAbortf_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_IN_RENDERENGINE
     #define RENDERENGINE_ABORTF(...) SK_ABORT(__VA_ARGS__)

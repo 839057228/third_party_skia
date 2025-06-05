@@ -8,11 +8,11 @@
 #ifndef SkBlurEngine_DEFINED
 #define SkBlurEngine_DEFINED
 
-#include "include/core/SkM44.h"  // IWYU pragma: keep
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkFloatingPoint.h"
+#include "core/SkM44.h"  // IWYU pragma: keep
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkSpan.h"
+#include "private/base/SkFloatingPoint.h"
 
 #include <algorithm>
 #include <array>

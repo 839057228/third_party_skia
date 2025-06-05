@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGText.h"
+#include "sksg/include/SkSGText.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkTextBlob.h"
-#include "include/core/SkTypeface.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
+#include "core/SkTextBlob.h"
+#include "core/SkTypeface.h"
 
 #include <utility>
 

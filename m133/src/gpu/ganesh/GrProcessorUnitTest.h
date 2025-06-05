@@ -8,15 +8,15 @@
 #ifndef GrProcessorUnitTest_DEFINED
 #define GrProcessorUnitTest_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if defined(GPU_TEST_UTILS)
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTArray.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"  // IWYU pragma: keep
+#include "core/SkString.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTArray.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"  // IWYU pragma: keep
 
 #include <memory>
 #include <tuple>

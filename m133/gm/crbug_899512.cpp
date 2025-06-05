@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
+#include "gm.h"
+#include "core/SkBlendMode.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkColorFilter.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
 
 DEF_SIMPLE_GM(crbug_899512, canvas, 520, 520) {
     // comment this line below to solve the problem

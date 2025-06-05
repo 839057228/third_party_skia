@@ -8,8 +8,8 @@
 #ifndef skgpu_TiledTextureUtils_DEFINED
 #define skgpu_TiledTextureUtils_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkTileMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkTileMode.h"
 
 #include <tuple>
 

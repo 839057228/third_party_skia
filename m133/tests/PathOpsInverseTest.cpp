@@ -4,12 +4,12 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkString.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkString.h"
 #include "include/pathops/SkPathOps.h"
-#include "tests/PathOpsExtendedTest.h"
-#include "tests/Test.h"
+#include "PathOpsExtendedTest.h"
+#include "Test.h"
 
 DEF_TEST(PathOpsInverse, reporter) {
     const SkPathDirection dirs[] = {SkPathDirection::kCW, SkPathDirection::kCCW};

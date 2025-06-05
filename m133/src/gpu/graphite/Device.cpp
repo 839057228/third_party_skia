@@ -7,9 +7,9 @@
 
 #include "src/gpu/graphite/Device.h"
 
-#include "include/gpu/graphite/Recorder.h"
-#include "include/gpu/graphite/Recording.h"
-#include "include/gpu/graphite/Surface.h"
+#include "gpu/graphite/Recorder.h"
+#include "gpu/graphite/Recording.h"
+#include "gpu/graphite/Surface.h"
 #include "src/gpu/AtlasTypes.h"
 #include "src/gpu/BlurUtils.h"
 #include "src/gpu/SkBackingFit.h"
@@ -43,10 +43,10 @@
 #include "src/gpu/graphite/geom/Transform_graphite.h"
 #include "src/gpu/graphite/text/TextAtlasManager.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkStrokeRec.h"
+#include "core/SkColorSpace.h"
+#include "core/SkPath.h"
+#include "core/SkPathEffect.h"
+#include "core/SkStrokeRec.h"
 
 #include "src/core/SkBlenderBase.h"
 #include "src/core/SkBlurMaskFilterImpl.h"

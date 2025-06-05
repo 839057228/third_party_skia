@@ -8,12 +8,12 @@
 #ifndef SkFontConfigTypeface_DEFINED
 #define SkFontConfigTypeface_DEFINED
 
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/ports/SkFontConfigInterface.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/ports/SkTypeface_proxy.h"
+#include "core/SkFontStyle.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "ports/SkFontConfigInterface.h"
+#include "core/SkFontDescriptor.h"
+#include "ports/SkTypeface_proxy.h"
 
 class SkFontDescriptor;
 

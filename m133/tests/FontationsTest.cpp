@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
 #include "include/ports/SkTypeface_fontations.h"
-#include "tests/Test.h"
+#include "Test.h"
 #include "tools/Resources.h"
 
 #include <memory>

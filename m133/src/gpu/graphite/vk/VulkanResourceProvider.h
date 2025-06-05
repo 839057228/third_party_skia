@@ -11,7 +11,7 @@
 #include "src/gpu/graphite/ResourceProvider.h"
 #include "src/gpu/graphite/vk/VulkanGraphicsPipeline.h"
 
-#include "include/gpu/vk/VulkanTypes.h"
+#include "gpu/vk/VulkanTypes.h"
 #include "src/core/SkLRUCache.h"
 #include "src/core/SkTHash.h"
 #include "src/gpu/graphite/DescriptorData.h"

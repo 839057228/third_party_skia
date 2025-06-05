@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkTiledImageUtils.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/GrRecordingContext.h"
+#include "gm.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkImage.h"
+#include "core/SkRect.h"
+#include "core/SkTiledImageUtils.h"
+#include "core/SkTypes.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrRecordingContext.h"
 
 // This test exercises Ganesh's drawing of tiled bitmaps. In particular, that the offsets and the
 // extents of the tiles don't cause gaps between tiles.

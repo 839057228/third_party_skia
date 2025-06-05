@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "src/base/SkNoDestructor.h"
-#include "src/core/SkOSFile.h"
-#include "src/core/SkTHash.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "base/SkNoDestructor.h"
+#include "core/SkOSFile.h"
+#include "core/SkTHash.h"
 #include "src/sksl/SkSLCompiler.h"
 #include "src/sksl/SkSLProgramKind.h"
 #include "src/sksl/SkSLProgramSettings.h"
 #include "src/sksl/SkSLUtil.h"
 #include "src/sksl/ir/SkSLProgram.h"  // IWYU pragma: keep
-#include "src/utils/SkOSPath.h"
-#include "tests/Test.h"
+#include "utils/SkOSPath.h"
+#include "Test.h"
 #include "tools/Resources.h"
 
 #include <cstring>

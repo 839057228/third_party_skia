@@ -12,12 +12,12 @@
 #include <memory>
 #include <optional>
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkEncodedInfo.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTemplates.h"
+#include "codec/SkCodec.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "private/SkEncodedInfo.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTemplates.h"
 
 class SkColorPalette;
 class SkSampler;

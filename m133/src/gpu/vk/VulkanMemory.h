@@ -8,7 +8,7 @@
 #ifndef skgpu_VulkanMemory_DEFINED
 #define skgpu_VulkanMemory_DEFINED
 
-#include "include/gpu/vk/VulkanMemoryAllocator.h"
+#include "gpu/vk/VulkanMemoryAllocator.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
 #include "src/gpu/ganesh/vk/GrVkGpu.h"
 

@@ -7,14 +7,14 @@
 #ifndef GrBackendTextureImageGenerator_DEFINED
 #define GrBackendTextureImageGenerator_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/GrRecordingContext.h"
-#include "include/private/base/SkMutex.h"
-#include "include/private/gpu/ganesh/GrTextureGenerator.h"
-#include "src/gpu/ResourceKey.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrRecordingContext.h"
+#include "private/base/SkMutex.h"
+#include "private/gpu/ganesh/GrTextureGenerator.h"
+#include "gpu/ResourceKey.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
 
 #include <memory>
 

@@ -7,7 +7,7 @@
 
 #include "src/gpu/graphite/AtlasProvider.h"
 
-#include "include/gpu/graphite/Recorder.h"
+#include "gpu/graphite/Recorder.h"
 #include "src/gpu/graphite/ComputePathAtlas.h"
 #include "src/gpu/graphite/DrawContext.h"
 #include "src/gpu/graphite/Log.h"

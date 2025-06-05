@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkData.h"
-#include "include/core/SkGraphics.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageGenerator.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "src/codec/SkCodecImageGenerator.h"
+#include "codec/SkCodec.h"
+#include "core/SkAlphaType.h"
+#include "core/SkData.h"
+#include "core/SkGraphics.h"
+#include "core/SkImage.h"
+#include "core/SkImageGenerator.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "codec/SkCodecImageGenerator.h"
 #include "src/image/SkImageGeneratorPriv.h"
 
 #include <memory>

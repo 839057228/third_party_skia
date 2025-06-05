@@ -10,7 +10,7 @@
 
 #include "src/gpu/graphite/Resource.h"
 
-#include "include/private/base/SkTArray.h"
+#include "private/base/SkTArray.h"
 #include "src/gpu/graphite/vk/VulkanCommandBuffer.h"
 
 namespace skgpu::graphite {

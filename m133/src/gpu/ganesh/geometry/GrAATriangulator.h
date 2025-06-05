@@ -8,13 +8,13 @@
 #ifndef GrAATriangulator_DEFINED
 #define GrAATriangulator_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if !defined(SK_ENABLE_OPTIMIZE_SIZE)
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
 #include "src/base/SkArenaAlloc.h"
-#include "src/gpu/ganesh/geometry/GrTriangulator.h"
+#include "gpu/ganesh/geometry/GrTriangulator.h"
 
 #include <cstdint>
 #include <tuple>

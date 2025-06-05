@@ -6,8 +6,8 @@
  */
 
 #include "src/base/SkSpinlock.h"
-#include "src/gpu/ganesh/GrMemoryPool.h"
-#include "src/gpu/ganesh/GrProcessor.h"
+#include "gpu/ganesh/GrMemoryPool.h"
+#include "gpu/ganesh/GrProcessor.h"
 
 #include <memory>
 

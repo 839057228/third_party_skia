@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkBlitter.h"
-#include "src/core/SkMask.h"
-#include "tests/Test.h"
+#include "core/SkColor.h"
+#include "core/SkRect.h"
+#include "core/SkTypes.h"
+#include "core/SkBlitter.h"
+#include "core/SkMask.h"
+#include "Test.h"
 
 #include <cstdint>
 #include <cstring>

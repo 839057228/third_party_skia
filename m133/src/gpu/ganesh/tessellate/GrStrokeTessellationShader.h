@@ -7,11 +7,11 @@
 #ifndef GrStrokeTessellationShader_DEFINED
 #define GrStrokeTessellationShader_DEFINED
 
-#include "include/core/SkStrokeRec.h"
+#include "core/SkStrokeRec.h"
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkTArray.h"
-#include "src/gpu/ganesh/tessellate/GrTessellationShader.h"
-#include "src/gpu/tessellate/Tessellation.h"
+#include "private/base/SkTArray.h"
+#include "gpu/ganesh/tessellate/GrTessellationShader.h"
+#include "gpu/tessellate/Tessellation.h"
 
 #include <memory>
 

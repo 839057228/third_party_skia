@@ -8,13 +8,13 @@
 #ifndef SkMipmapAccessor_DEFINED
 #define SkMipmapAccessor_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "src/core/SkMipmap.h"
+#include "core/SkBitmap.h"
+#include "core/SkMatrix.h"
+#include "core/SkPixmap.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkNoncopyable.h"
+#include "core/SkMipmap.h"
 
 #include <utility>
 

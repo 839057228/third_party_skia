@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkColorSpaceXformSteps.h"
+#include "core/SkColorSpaceXformSteps.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "modules/skcms/skcms.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpList.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorSpace.h"
+#include "core/SkTypes.h"
+#include "private/base/SkFloatingPoint.h"
+#include "skcms/skcms.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpList.h"
 
 #include <cstring>
 

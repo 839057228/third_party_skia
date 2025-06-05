@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
 
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "src/gpu/ResourceKey.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrGpu.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "gpu/ResourceKey.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrGpu.h"
 
 #include <cstdint>
 

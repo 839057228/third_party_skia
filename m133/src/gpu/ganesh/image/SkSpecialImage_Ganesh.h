@@ -8,9 +8,9 @@
 #ifndef SkSpecialImageGanesh_DEFINED
 #define SkSpecialImageGanesh_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/gpu/ganesh/GrColorInfo.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrColorInfo.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
 
 #include <cstdint>
 

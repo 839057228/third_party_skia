@@ -8,9 +8,9 @@
 #ifndef sktext_gpu_SubRunContainer_DEFINED
 #define sktext_gpu_SubRunContainer_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
+#include "core/SkMatrix.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
 #include "src/text/gpu/SubRunAllocator.h"
 
 #include <cstddef>

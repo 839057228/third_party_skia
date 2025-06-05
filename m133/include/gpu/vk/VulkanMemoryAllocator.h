@@ -8,7 +8,7 @@
 #ifndef skgpu_VulkanMemoryAllocator_DEFINED
 #define skgpu_VulkanMemoryAllocator_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "include/gpu/vk/VulkanTypes.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
 

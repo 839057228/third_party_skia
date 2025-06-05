@@ -8,8 +8,8 @@
 #ifndef skgpu_tessellate_MidpointContourParser_DEFINED
 #define skgpu_tessellate_MidpointContourParser_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
 #include "src/core/SkPathPriv.h"
 
 #include <cstdint>

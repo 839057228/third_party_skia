@@ -8,8 +8,8 @@
 #ifndef SkBitmapCache_DEFINED
 #define SkBitmapCache_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkRect.h"
+#include "private/base/SkAssert.h"
 
 #include <cstdint>
 #include <memory>

@@ -8,11 +8,11 @@
 #ifndef SkFontPriv_DEFINED
 #define SkFontPriv_DEFINED
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/base/SkTemplates.h"
+#include "core/SkFont.h"
+#include "core/SkFontTypes.h"
+#include "core/SkMatrix.h"
+#include "core/SkTypeface.h"
+#include "private/base/SkTemplates.h"
 
 class SkReadBuffer;
 class SkWriteBuffer;

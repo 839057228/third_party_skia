@@ -5,21 +5,21 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/ganesh/vk/GrVkUniformHandler.h"
+#include "gpu/ganesh/vk/GrVkUniformHandler.h"
 
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/vk/GrVkBackendSurface.h"
-#include "include/gpu/vk/VulkanTypes.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/vk/GrVkBackendSurface.h"
+#include "gpu/vk/VulkanTypes.h"
 #include "src/core/SkSLTypeShared.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrUtil.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/ganesh/vk/GrVkGpu.h"
-#include "src/gpu/ganesh/vk/GrVkPipelineStateBuilder.h"
-#include "src/gpu/ganesh/vk/GrVkResourceProvider.h"
-#include "src/gpu/ganesh/vk/GrVkSampler.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrUtil.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/ganesh/vk/GrVkGpu.h"
+#include "gpu/ganesh/vk/GrVkPipelineStateBuilder.h"
+#include "gpu/ganesh/vk/GrVkResourceProvider.h"
+#include "gpu/ganesh/vk/GrVkSampler.h"
 
 #include <string.h>
 #include <algorithm>

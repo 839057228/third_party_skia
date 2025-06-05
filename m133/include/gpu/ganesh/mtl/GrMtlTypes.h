@@ -8,7 +8,7 @@
 #ifndef GrMtlTypes_DEFINED
 #define GrMtlTypes_DEFINED
 
-#include "include/gpu/GpuTypes.h"
+#include "gpu/GpuTypes.h"
 #include "include/ports/SkCFObject.h"
 
 /**

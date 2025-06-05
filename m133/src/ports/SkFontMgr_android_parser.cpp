@@ -7,16 +7,16 @@
 
 // Despite the name and location, this is portable code.
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkStream.h"
-#include "include/private/base/SkFixed.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTDArray.h"
-#include "include/private/base/SkTLogic.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkTSearch.h"
-#include "src/core/SkOSFile.h"
-#include "src/ports/SkFontMgr_android_parser.h"
+#include "core/SkFontMgr.h"
+#include "core/SkStream.h"
+#include "private/base/SkFixed.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTDArray.h"
+#include "private/base/SkTLogic.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkTSearch.h"
+#include "core/SkOSFile.h"
+#include "ports/SkFontMgr_android_parser.h"
 
 #include <expat.h>
 

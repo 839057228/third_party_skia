@@ -4,10 +4,10 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkString.h"
-#include "include/gpu/MutableTextureState.h"
-#include "include/gpu/graphite/vk/VulkanGraphiteTypes.h"
-#include "include/gpu/vk/VulkanMutableTextureState.h"
+#include "core/SkString.h"
+#include "gpu/MutableTextureState.h"
+#include "gpu/graphite/vk/VulkanGraphiteTypes.h"
+#include "gpu/vk/VulkanMutableTextureState.h"
 #include "src/gpu/graphite/BackendTexturePriv.h"
 #include "src/gpu/graphite/vk/VulkanGraphiteTypesPriv.h"
 

@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFTag.h"
+#include "pdf/SkPDFTag.h"
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkZip.h"
-#include "src/pdf/SkPDFDocumentPriv.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "base/SkZip.h"
+#include "pdf/SkPDFDocumentPriv.h"
 
 #include <algorithm>
 #include <memory>

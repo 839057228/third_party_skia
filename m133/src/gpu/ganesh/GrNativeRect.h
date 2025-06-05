@@ -7,9 +7,9 @@
 #ifndef GrNativeRect_DEFINED
 #define GrNativeRect_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkRect.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkAssert.h"
 
 #include <cstddef>
 #include <cstring>

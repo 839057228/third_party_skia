@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTextBlob.h"
-#include "include/core/SkTypeface.h"
+#include "core/SkFont.h"
+#include "core/SkFontMgr.h"
+#include "core/SkPath.h"
+#include "core/SkStream.h"
+#include "core/SkTextBlob.h"
+#include "core/SkTypeface.h"
 #include "include/ports/SkTypeface_fontations.h"
 #include "modules/skshaper/include/SkShaper.h"
 #include "src/ports/SkTypeface_FreeType.h"
-#include "tests/Test.h"
+#include "Test.h"
 #include "tools/TestFontDataProvider.h"
 
 #include <memory>

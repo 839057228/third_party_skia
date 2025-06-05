@@ -8,12 +8,12 @@
 #ifndef SkPathEffect_DEFINED
 #define SkPathEffect_DEFINED
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
 
 // TODO(kjlubick) update clients and remove this unnecessary #include
-#include "include/core/SkPath.h"  // IWYU pragma: keep
+#include "core/SkPath.h"  // IWYU pragma: keep
 
 #include <cstddef>
 

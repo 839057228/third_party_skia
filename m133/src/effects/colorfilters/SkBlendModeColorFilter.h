@@ -7,9 +7,9 @@
 #ifndef SkBlendModeColorFilter_DEFINED
 #define SkBlendModeColorFilter_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkFlattenable.h"
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "core/SkColor.h"
+#include "core/SkFlattenable.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 
 class SkReadBuffer;
 class SkWriteBuffer;

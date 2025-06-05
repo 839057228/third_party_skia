@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/d3d/GrD3DRootSignature.h"
+#include "gpu/ganesh/d3d/GrD3DRootSignature.h"
 
-#include "src/gpu/ganesh/GrSPIRVUniformHandler.h"
-#include "src/gpu/ganesh/d3d/GrD3DGpu.h"
+#include "gpu/ganesh/GrSPIRVUniformHandler.h"
+#include "gpu/ganesh/d3d/GrD3DGpu.h"
 
 using namespace skia_private;
 

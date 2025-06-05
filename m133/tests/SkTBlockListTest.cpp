@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkAlign.h"
-#include "src/base/SkBlockAllocator.h"
-#include "src/base/SkTBlockList.h"
-#include "tests/Test.h"
+#include "core/SkTypes.h"
+#include "private/base/SkAlign.h"
+#include "base/SkBlockAllocator.h"
+#include "base/SkTBlockList.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <cstdint>

@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/vk/VkTestContext.h"
+#include "vk/VkTestContext.h"
 
 #ifdef SK_VULKAN
 
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/vk/GrVkDirectContext.h"
-#include "include/gpu/vk/VulkanBackendContext.h"
-#include "include/gpu/vk/VulkanExtensions.h"
-#include "include/gpu/vk/VulkanMemoryAllocator.h"
-#include "tools/gpu/vk/VkTestUtils.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/vk/GrVkDirectContext.h"
+#include "gpu/vk/VulkanBackendContext.h"
+#include "gpu/vk/VulkanExtensions.h"
+#include "gpu/vk/VulkanMemoryAllocator.h"
+#include "vk/VkTestUtils.h"
 
 extern bool gCreateProtectedContext;
 

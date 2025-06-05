@@ -4,24 +4,24 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/GrProgramDesc.h"
+#include "gpu/ganesh/GrProgramDesc.h"
 
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
-#include "src/gpu/ganesh/GrPipeline.h"
-#include "src/gpu/ganesh/GrProcessor.h"
-#include "src/gpu/ganesh/GrProgramInfo.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/GrXferProcessor.h"
-#include "src/gpu/ganesh/effects/GrTextureEffect.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/GrPipeline.h"
+#include "gpu/ganesh/GrProcessor.h"
+#include "gpu/ganesh/GrProgramInfo.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrXferProcessor.h"
+#include "gpu/ganesh/effects/GrTextureEffect.h"
 
 enum GrSurfaceOrigin : int;
 

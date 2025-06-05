@@ -9,12 +9,12 @@
 #define SKFONTSCANNER_FREE_TYPE_PRIV_H_
 
 #ifdef ENABLE_TEXT_ENHANCE
-#include "include/core/SkFontMgr.h"
+#include "core/SkFontMgr.h"
 #endif
-#include "include/core/SkFontScanner.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
-#include "src/ports/SkTypeface_FreeType.h"
+#include "core/SkFontScanner.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
+#include "ports/SkTypeface_FreeType.h"
 
 class SkFontScanner_FreeType : public SkFontScanner {
 public:

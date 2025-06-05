@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/graphite/vk/VulkanGraphiteUtils.h"
+#include "gpu/graphite/vk/VulkanGraphiteUtils.h"
 #include "src/gpu/graphite/vk/VulkanGraphiteUtilsPriv.h"
 
-#include "include/gpu/ShaderErrorHandler.h"
-#include "include/gpu/graphite/Context.h"
-#include "include/gpu/vk/VulkanBackendContext.h"
+#include "gpu/ShaderErrorHandler.h"
+#include "gpu/graphite/Context.h"
+#include "gpu/vk/VulkanBackendContext.h"
 #include "src/core/SkTraceEvent.h"
 #include "src/gpu/graphite/ContextPriv.h"
 #include "src/gpu/graphite/vk/VulkanQueueManager.h"

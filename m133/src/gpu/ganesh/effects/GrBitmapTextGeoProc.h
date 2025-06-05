@@ -8,15 +8,15 @@
 #ifndef GrBitmapTextGeoProc_DEFINED
 #define GrBitmapTextGeoProc_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
+#include "core/SkMatrix.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
 #include "include/private/SkColorData.h"
 #include "src/base/SkArenaAlloc.h"
-#include "src/gpu/ganesh/GrColorSpaceXform.h"
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
-#include "src/gpu/ganesh/GrProcessorUnitTest.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrColorSpaceXform.h"
+#include "gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/GrProcessorUnitTest.h"
+#include "gpu/ganesh/GrSamplerState.h"
 
 #include <memory>
 #include <utility>

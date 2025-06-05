@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "tests/PathOpsQuadIntersectionTestData.h"
+#include "PathOpsQuadIntersectionTestData.h"
 
 #include <array>
 #include <cfloat>

@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "tests/TestUtils.h"
+#include "TestUtils.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkSize.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
+#include "core/SkSize.h"
 #include "include/gpu/ganesh/GrBackendSurface.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/GrRecordingContext.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/core/SkAutoPixmapStorage.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkAutoPixmapStorage.h"
 #include "src/gpu/ganesh/GrCaps.h"
 #include "src/gpu/ganesh/GrDataUtils.h"
 #include "src/gpu/ganesh/GrDirectContextPriv.h"
@@ -29,8 +29,8 @@
 #include "src/gpu/ganesh/GrSurfaceProxyView.h"
 #include "src/gpu/ganesh/SkGr.h"
 #include "src/gpu/ganesh/SurfaceContext.h"
-#include "src/utils/SkCharToGlyphCache.h"
-#include "tests/Test.h"
+#include "utils/SkCharToGlyphCache.h"
+#include "Test.h"
 
 #include <cmath>
 #include <cstdlib>

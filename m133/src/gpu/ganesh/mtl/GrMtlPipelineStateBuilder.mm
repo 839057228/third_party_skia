@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/mtl/GrMtlPipelineStateBuilder.h"
+#include "gpu/ganesh/mtl/GrMtlPipelineStateBuilder.h"
 
-#include "include/gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrDirectContext.h"
 #include "src/core/SkReadBuffer.h"
 #include "src/core/SkTraceEvent.h"
 #include "src/core/SkWriteBuffer.h"
-#include "src/gpu/SkSLToBackend.h"
-#include "src/gpu/ganesh/GrAutoLocaleSetter.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrPersistentCacheUtils.h"
-#include "src/gpu/ganesh/GrRenderTarget.h"
+#include "gpu/SkSLToBackend.h"
+#include "gpu/ganesh/GrAutoLocaleSetter.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrPersistentCacheUtils.h"
+#include "gpu/ganesh/GrRenderTarget.h"
 #include "src/sksl/SkSLProgramKind.h"
 #include "src/sksl/SkSLProgramSettings.h"
 #include "src/utils/SkShaderUtils.h"
 
-#include "src/gpu/ganesh/mtl/GrMtlGpu.h"
-#include "src/gpu/ganesh/mtl/GrMtlPipelineState.h"
-#include "src/gpu/ganesh/mtl/GrMtlUtil.h"
-#include "src/gpu/mtl/MtlUtilsPriv.h"
+#include "gpu/ganesh/mtl/GrMtlGpu.h"
+#include "gpu/ganesh/mtl/GrMtlPipelineState.h"
+#include "gpu/ganesh/mtl/GrMtlUtil.h"
+#include "gpu/mtl/MtlUtilsPriv.h"
 
 #import <simd/simd.h>
 

@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkYUVAPixmaps.h"
+#include "core/SkYUVAPixmaps.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/private/base/SkDebug.h"
-#include "src/base/SkRectMemcpy.h"
-#include "src/core/SkImageInfoPriv.h"
-#include "src/core/SkYUVAInfoLocation.h"
+#include "core/SkAlphaType.h"
+#include "private/base/SkDebug.h"
+#include "base/SkRectMemcpy.h"
+#include "core/SkImageInfoPriv.h"
+#include "core/SkYUVAInfoLocation.h"
 
 #include <algorithm>
 #include <cstdint>

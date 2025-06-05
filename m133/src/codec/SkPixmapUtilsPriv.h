@@ -8,11 +8,11 @@
 #ifndef SkPixmapUtilsPriv_DEFINED
 #define SkPixmapUtilsPriv_DEFINED
 
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/codec/SkPixmapUtils.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
-#include "src/core/SkAutoPixmapStorage.h"
+#include "codec/SkEncodedOrigin.h"
+#include "codec/SkPixmapUtils.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
+#include "core/SkAutoPixmapStorage.h"
 
 namespace SkPixmapUtils {
 

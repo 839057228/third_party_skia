@@ -8,13 +8,13 @@
 #ifndef GrGLProgramDataManager_DEFINED
 #define GrGLProgramDataManager_DEFINED
 
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTArray.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTArray.h"
 #include "src/base/SkTBlockList.h"
-#include "src/gpu/ganesh/GrShaderVar.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/ganesh/GrShaderVar.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
 
 #include <cstdint>
 

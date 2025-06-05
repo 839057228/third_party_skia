@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
 #include "modules/audioplayer/SkAudioPlayer.h"
 #include "src/base/SkUtils.h"
 #include "tools/Resources.h"

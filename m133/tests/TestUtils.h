@@ -8,9 +8,9 @@
 #ifndef TestUtils_DEFINED
 #define TestUtils_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
+#include "core/SkColor.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
 #include "include/gpu/GpuTypes.h"
 #include "include/gpu/ganesh/GrTypes.h"
 #include "src/gpu/SkBackingFit.h"

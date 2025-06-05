@@ -8,9 +8,9 @@
 #ifndef DrawableOp_DEFINED
 #define DrawableOp_DEFINED
 
-#include "include/core/SkDrawable.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "core/SkDrawable.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 #include <memory>
 

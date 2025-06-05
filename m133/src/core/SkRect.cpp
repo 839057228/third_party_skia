@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRect.h"
+#include "core/SkRect.h"
 
-#include "include/core/SkM44.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTPin.h"
-#include "src/core/SkRectPriv.h"
+#include "core/SkM44.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTPin.h"
+#include "core/SkRectPriv.h"
 
 class SkMatrix;
 
@@ -56,7 +56,7 @@ void SkRect::toQuad(SkPoint quad[4]) const {
     quad[3].set(fLeft, fBottom);
 }
 
-#include "src/base/SkVx.h"
+#include "base/SkVx.h"
 
 bool SkRect::setBoundsCheck(const SkPoint pts[], int count) {
     SkASSERT((pts && count > 0) || count == 0);
@@ -140,8 +140,8 @@ void SkRect::join(const SkRect& r) {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
-#include "include/core/SkString.h"
-#include "src/core/SkStringUtils.h"
+#include "core/SkString.h"
+#include "core/SkStringUtils.h"
 
 static const char* set_scalar(SkString* storage, float value, SkScalarAsStringType asType) {
     storage->reset();

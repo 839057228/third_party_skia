@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
 #include "modules/skresources/include/SkResources.h"
 #include "tools/Resources.h"
 #include "tools/viewer/AnimatedImageSlide.h"

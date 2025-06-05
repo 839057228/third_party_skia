@@ -8,18 +8,18 @@
 #ifndef GrSurfaceCharacterization_DEFINED
 #define GrSurfaceCharacterization_DEFINED
 
-#include "include/core/SkColorSpace.h" // IWYU pragma: keep
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/core/SkTypes.h"
+#include "core/SkColorSpace.h" // IWYU pragma: keep
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkSurfaceProps.h"
+#include "core/SkTypes.h"
 #include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrContextThreadSafeProxy.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkDebug.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrContextThreadSafeProxy.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkDebug.h"
 
 #include <cstddef>
 #include <utility>

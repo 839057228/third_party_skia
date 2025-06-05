@@ -8,11 +8,11 @@
 #ifndef SkSGPath_DEFINED
 #define SkSGPath_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "modules/sksg/include/SkSGGeometryNode.h"
-#include "modules/sksg/include/SkSGNode.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "SkSGGeometryNode.h"
+#include "SkSGNode.h"
 
 class SkCanvas;
 class SkMatrix;

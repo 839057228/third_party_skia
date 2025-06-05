@@ -8,7 +8,7 @@
 #ifndef skgpu_RectanizerSkyline_DEFINED
 #define skgpu_RectanizerSkyline_DEFINED
 
-#include "include/private/base/SkTDArray.h"
+#include "private/base/SkTDArray.h"
 #include "src/gpu/Rectanizer.h"
 
 #include <cstdint>

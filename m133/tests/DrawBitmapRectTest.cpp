@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImage.h" // IWYU pragma: keep
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkShader.h" // IWYU pragma: keep
-#include "include/core/SkSize.h"
-#include "include/core/SkTileMode.h"
-#include "include/core/SkTypes.h"
-#include "src/base/SkRandom.h"
-#include "src/core/SkMatrixUtils.h"
-#include "tests/Test.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkImage.h" // IWYU pragma: keep
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkScalar.h"
+#include "core/SkShader.h" // IWYU pragma: keep
+#include "core/SkSize.h"
+#include "core/SkTileMode.h"
+#include "core/SkTypes.h"
+#include "base/SkRandom.h"
+#include "core/SkMatrixUtils.h"
+#include "Test.h"
 
 #include <array>
 #include <cstddef>

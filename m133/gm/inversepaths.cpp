@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/effects/SkDashPathEffect.h"
-#include "include/effects/SkImageFilters.h"
+#include "gm.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkCanvas.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPathEffect.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "effects/SkDashPathEffect.h"
+#include "effects/SkImageFilters.h"
 
 #include <utility>
 

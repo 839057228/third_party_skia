@@ -4,18 +4,18 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/GrBufferAllocPool.h"
+#include "gpu/ganesh/GrBufferAllocPool.h"
 
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/private/base/SkMacros.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "private/base/SkMacros.h"
 #include "src/base/SkSafeMath.h"
 #include "src/core/SkTraceEvent.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrCpuBuffer.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
-#include "src/gpu/ganesh/GrResourceProvider.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrCpuBuffer.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/GrResourceProvider.h"
 
 #include <algorithm>
 #include <cstdint>

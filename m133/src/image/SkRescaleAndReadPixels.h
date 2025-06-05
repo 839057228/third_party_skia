@@ -7,7 +7,7 @@
 #ifndef SkRescaleAndReadPixels_DEFINED
 #define SkRescaleAndReadPixels_DEFINED
 
-#include "include/core/SkImage.h"
+#include "core/SkImage.h"
 
 class SkBitmap;
 struct SkIRect;

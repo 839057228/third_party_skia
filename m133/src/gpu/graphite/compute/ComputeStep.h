@@ -8,9 +8,9 @@
 #ifndef skgpu_graphite_compute_ComputeStep_DEFINED
 #define skgpu_graphite_compute_ComputeStep_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkSpan.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTo.h"
 #include "src/base/SkEnumBitMask.h"
 #include "src/gpu/graphite/ComputeTypes.h"
 #include "src/gpu/graphite/ResourceTypes.h"

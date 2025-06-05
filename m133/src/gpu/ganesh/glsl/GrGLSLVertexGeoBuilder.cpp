@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLVertexGeoBuilder.h"
 
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLVarying.h"
+#include "private/base/SkAssert.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLVarying.h"
 
 void GrGLSLVertexGeoBuilder::emitNormalizedSkPosition(SkString* out, const char* devPos,
                                                       SkSLType devPosType) {

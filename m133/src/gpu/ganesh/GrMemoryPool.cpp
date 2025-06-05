@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrMemoryPool.h"
+#include "gpu/ganesh/GrMemoryPool.h"
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTPin.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTPin.h"
 
 #include <cstring>
 #include <new>

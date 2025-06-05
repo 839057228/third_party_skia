@@ -8,9 +8,9 @@
 #ifndef skgpu_graphite_GraphiteTypes_DEFINED
 #define skgpu_graphite_GraphiteTypes_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkTypes.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkTypes.h"
 #include "include/gpu/GpuTypes.h"
 
 #include <memory>

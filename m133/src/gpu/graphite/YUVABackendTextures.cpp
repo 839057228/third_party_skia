@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/graphite/YUVABackendTextures.h"
+#include "gpu/graphite/YUVABackendTextures.h"
 
-#include "include/gpu/graphite/Recorder.h"
+#include "gpu/graphite/Recorder.h"
 #include "src/core/SkYUVAInfoLocation.h"
 #include "src/gpu/graphite/Caps.h"
 #include "src/gpu/graphite/RecorderPriv.h"

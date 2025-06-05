@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_VulkanSharedContext_DEFINED
 #define skgpu_graphite_VulkanSharedContext_DEFINED
 
-#include "include/private/base/SkMutex.h"
+#include "private/base/SkMutex.h"
 #include "src/gpu/graphite/SharedContext.h"
 
-#include "include/gpu/vk/VulkanTypes.h"
+#include "gpu/vk/VulkanTypes.h"
 #include "src/gpu/graphite/vk/VulkanCaps.h"
 
 namespace skgpu {

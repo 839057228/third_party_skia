@@ -8,20 +8,20 @@
 #ifndef GrMockCaps_DEFINED
 #define GrMockCaps_DEFINED
 
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/gpu/ganesh/mock/GrMockTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrProgramDesc.h"
-#include "src/gpu/ganesh/GrShaderCaps.h"
-#include "src/gpu/ganesh/GrSurface.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/ganesh/mock/GrMockTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMath.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrProgramDesc.h"
+#include "gpu/ganesh/GrShaderCaps.h"
+#include "gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
 
 #include <algorithm>
 #include <cstdint>

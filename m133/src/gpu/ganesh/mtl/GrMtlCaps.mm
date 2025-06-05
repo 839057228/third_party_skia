@@ -5,30 +5,30 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/mtl/GrMtlCaps.h"
+#include "gpu/ganesh/mtl/GrMtlCaps.h"
 
-#include "include/core/SkRect.h"
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/mtl/GrMtlBackendSurface.h"
+#include "core/SkRect.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/mtl/GrMtlBackendSurface.h"
 #include "src/core/SkCompressedDataUtils.h"
 #include "src/core/SkReadBuffer.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrBackendUtils.h"
-#include "src/gpu/ganesh/GrProcessor.h"
-#include "src/gpu/ganesh/GrProgramDesc.h"
-#include "src/gpu/ganesh/GrProgramInfo.h"
-#include "src/gpu/ganesh/GrRenderTarget.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"
-#include "src/gpu/ganesh/GrShaderCaps.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/mtl/GrMtlRenderTarget.h"
-#include "src/gpu/ganesh/mtl/GrMtlTexture.h"
-#include "src/gpu/ganesh/mtl/GrMtlUtil.h"
-#include "src/gpu/mtl/MtlUtilsPriv.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrBackendUtils.h"
+#include "gpu/ganesh/GrProcessor.h"
+#include "gpu/ganesh/GrProgramDesc.h"
+#include "gpu/ganesh/GrProgramInfo.h"
+#include "gpu/ganesh/GrRenderTarget.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"
+#include "gpu/ganesh/GrShaderCaps.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/mtl/GrMtlRenderTarget.h"
+#include "gpu/ganesh/mtl/GrMtlTexture.h"
+#include "gpu/ganesh/mtl/GrMtlUtil.h"
+#include "gpu/mtl/MtlUtilsPriv.h"
 
 #if defined(GPU_TEST_UTILS)
-    #include "src/gpu/ganesh/TestFormatColorTypeCombination.h"
+    #include "gpu/ganesh/TestFormatColorTypeCombination.h"
 #endif
 
 #if !__has_feature(objc_arc)

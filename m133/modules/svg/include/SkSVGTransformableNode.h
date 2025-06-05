@@ -8,12 +8,12 @@
 #ifndef SkSVGTransformableNode_DEFINED
 #define SkSVGTransformableNode_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/private/base/SkAPI.h"
-#include "modules/svg/include/SkSVGNode.h"
-#include "modules/svg/include/SkSVGTypes.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "private/base/SkAPI.h"
+#include "svg/include/SkSVGNode.h"
+#include "svg/include/SkSVGTypes.h"
+#include "svg/include/SkSVGValue.h"
 
 class SkSVGRenderContext;
 enum class SkSVGAttribute;

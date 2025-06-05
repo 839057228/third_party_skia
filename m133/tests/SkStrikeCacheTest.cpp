@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/core/SkTypeface.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkStrike.h"  // IWYU pragma: keep
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkStrikeSpec.h"
-#include "tests/Test.h"
+#include "core/SkFont.h"
+#include "core/SkFontStyle.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurfaceProps.h"
+#include "core/SkTypeface.h"
+#include "core/SkScalerContext.h"
+#include "core/SkStrike.h"  // IWYU pragma: keep
+#include "core/SkStrikeCache.h"
+#include "core/SkStrikeSpec.h"
+#include "Test.h"
 #include "tools/ToolUtils.h"
 #include "tools/fonts/FontToolUtils.h"
 

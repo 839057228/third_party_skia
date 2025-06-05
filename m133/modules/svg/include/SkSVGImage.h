@@ -8,15 +8,15 @@
 #ifndef SkSVGImage_DEFINED
 #define SkSVGImage_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
-#include "include/private/base/SkDebug.h"
-#include "modules/svg/include/SkSVGNode.h"
-#include "modules/svg/include/SkSVGTransformableNode.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkImage.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
+#include "private/base/SkDebug.h"
+#include "svg/include/SkSVGNode.h"
+#include "svg/include/SkSVGTransformableNode.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkSVGRenderContext;
 

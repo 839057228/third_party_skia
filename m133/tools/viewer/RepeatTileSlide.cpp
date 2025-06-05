@@ -4,10 +4,10 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkTileMode.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkShader.h"
+#include "core/SkTileMode.h"
 #include "tools/viewer/Slide.h"
 
 static void make_bitmap(SkBitmap* bm) {

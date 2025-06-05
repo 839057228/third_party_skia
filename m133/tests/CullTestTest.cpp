@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkTypes.h"
-#include "src/base/SkRandom.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkTypes.h"
+#include "base/SkRandom.h"
 #include "src/gpu/tessellate/CullTest.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <initializer_list>
 

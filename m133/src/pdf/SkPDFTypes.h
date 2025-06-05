@@ -8,10 +8,10 @@
 #ifndef SkPDFTypes_DEFINED
 #define SkPDFTypes_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
-#include "src/pdf/SkPDFUnion.h"
+#include "core/SkScalar.h"
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
+#include "pdf/SkPDFUnion.h"
 
 #include <cstddef>
 #include <cstdint>

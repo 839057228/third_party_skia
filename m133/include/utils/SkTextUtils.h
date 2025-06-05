@@ -8,9 +8,9 @@
 #ifndef SkTextUtils_DEFINED
 #define SkTextUtils_DEFINED
 
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
+#include "core/SkFontTypes.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
 
 #include <cstddef>
 #include <cstring>

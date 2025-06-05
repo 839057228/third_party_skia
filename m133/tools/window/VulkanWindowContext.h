@@ -7,7 +7,7 @@
 #ifndef VulkanWindowContext_DEFINED
 #define VulkanWindowContext_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #include "include/gpu/vk/VulkanBackendContext.h"
 #include "tools/gpu/vk/VkTestUtils.h"

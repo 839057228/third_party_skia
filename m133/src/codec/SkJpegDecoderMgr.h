@@ -8,11 +8,11 @@
 #ifndef SkJpegDecoderMgr_DEFINED
 #define SkJpegDecoderMgr_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/private/SkEncodedInfo.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "src/codec/SkJpegPriv.h"
-#include "src/codec/SkJpegSourceMgr.h"
+#include "codec/SkCodec.h"
+#include "private/SkEncodedInfo.h"
+#include "private/base/SkNoncopyable.h"
+#include "codec/SkJpegPriv.h"
+#include "codec/SkJpegSourceMgr.h"
 
 extern "C" {
     #include "jpeglib.h"  // NO_G3_REWRITE

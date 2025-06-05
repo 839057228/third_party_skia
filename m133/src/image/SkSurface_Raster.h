@@ -8,11 +8,11 @@
 #ifndef SkSurface_Raster_DEFINED
 #define SkSurface_Raster_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkScalar.h"
+#include "core/SkBitmap.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkScalar.h"
 #include "src/image/SkSurface_Base.h"
 
 #include <cstring>

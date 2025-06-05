@@ -9,14 +9,14 @@
  * be overwritten.
  */
 
-#include "include/gpu/ganesh/gl/GrGLConfig.h"
-#include "include/gpu/ganesh/gl/GrGLExtensions.h"
-#include "include/gpu/ganesh/gl/GrGLFunctions.h"
-#include "include/gpu/ganesh/gl/GrGLInterface.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
+#include "gpu/ganesh/gl/GrGLConfig.h"
+#include "gpu/ganesh/gl/GrGLExtensions.h"
+#include "gpu/ganesh/gl/GrGLFunctions.h"
+#include "gpu/ganesh/gl/GrGLInterface.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "private/base/SkDebug.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
 
 GrGLInterface::GrGLInterface() {
     fStandard = kNone_GrGLStandard;

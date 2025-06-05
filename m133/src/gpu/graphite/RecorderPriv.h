@@ -10,7 +10,7 @@
 
 #include <functional>
 
-#include "include/gpu/graphite/Recorder.h"
+#include "gpu/graphite/Recorder.h"
 #include "src/gpu/graphite/ResourceCache.h"
 #include "src/gpu/graphite/ResourceProvider.h"
 #include "src/gpu/graphite/SharedContext.h"

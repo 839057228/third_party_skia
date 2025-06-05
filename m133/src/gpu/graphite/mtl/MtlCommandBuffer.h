@@ -15,7 +15,7 @@
 
 #include <memory>
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #include "include/ports/SkCFObject.h"
 
 #import <Metal/Metal.h>

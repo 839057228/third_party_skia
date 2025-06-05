@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkClusterator.h"
+#include "pdf/SkClusterator.h"
 
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "src/text/GlyphRun.h"
+#include "core/SkSpan.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "text/GlyphRun.h"
 
 static bool is_reversed(const uint32_t* clusters, uint32_t count) {
     // "ReversedChars" is how PDF deals with RTL text.

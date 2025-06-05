@@ -8,14 +8,14 @@
 #ifndef PromiseImageHelper_DEFINED
 #define PromiseImageHelper_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkYUVAPixmaps.h"
+#include "core/SkBitmap.h"
+#include "core/SkRefCnt.h"
+#include "core/SkYUVAPixmaps.h"
 #include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/chromium/GrPromiseImageTexture.h"
+#include "private/base/SkTArray.h"
+#include "private/chromium/GrPromiseImageTexture.h"
 #include "src/base/SkTLazy.h"
-#include "src/core/SkCachedData.h"
+#include "core/SkCachedData.h"
 
 class GrContextThreadSafeProxy;
 class GrDirectContext;

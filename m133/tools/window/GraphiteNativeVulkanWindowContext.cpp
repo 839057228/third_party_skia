@@ -7,7 +7,7 @@
 
 #include "tools/window/GraphiteNativeVulkanWindowContext.h"
 
-#include "include/core/SkSurface.h"
+#include "core/SkSurface.h"
 #include "include/gpu/MutableTextureState.h"
 #include "include/gpu/graphite/BackendSemaphore.h"
 #include "include/gpu/graphite/BackendTexture.h"

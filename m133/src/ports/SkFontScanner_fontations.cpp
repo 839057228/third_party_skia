@@ -4,10 +4,10 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/ports/SkFontScanner_fontations_priv.h"
-#include "src/ports/SkTypeface_fontations_priv.h"
-#include "src/ports/fontations/src/skpath_bridge.h"
-#include "src/sfnt/SkOTUtils.h"
+#include "ports/SkFontScanner_fontations_priv.h"
+#include "ports/SkTypeface_fontations_priv.h"
+#include "ports/fontations/src/skpath_bridge.h"
+#include "sfnt/SkOTUtils.h"
 
 using namespace skia_private;
 

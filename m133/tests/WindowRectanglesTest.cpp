@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRect.h"
-#include "include/core/SkTypes.h"
-#include "src/base/SkRandom.h"
-#include "src/core/SkRectPriv.h"
+#include "core/SkRect.h"
+#include "core/SkTypes.h"
+#include "base/SkRandom.h"
+#include "core/SkRectPriv.h"
 #include "src/gpu/ganesh/GrWindowRectangles.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <cstring>
 

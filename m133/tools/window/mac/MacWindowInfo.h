@@ -8,7 +8,7 @@
 #ifndef MacWindowInfo_DEFINED
 #define MacWindowInfo_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if defined(SK_BUILD_FOR_IOS)
 #error "This is Mac-only code"

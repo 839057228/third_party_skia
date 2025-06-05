@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrColorInfo.h"
+#include "gpu/ganesh/GrColorInfo.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImageInfo.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImageInfo.h"
 #include "src/core/SkColorSpacePriv.h"
 
 #include <utility>

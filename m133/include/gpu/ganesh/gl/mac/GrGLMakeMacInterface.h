@@ -8,8 +8,8 @@
 #ifndef GrGLMakeMacInterface_DEFINED
 #define GrGLMakeMacInterface_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
 
 struct GrGLInterface;
 

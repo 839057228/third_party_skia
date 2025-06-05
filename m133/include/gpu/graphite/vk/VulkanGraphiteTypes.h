@@ -8,9 +8,9 @@
 #ifndef skgpu_graphite_VulkanGraphiteTypes_DEFINED
 #define skgpu_graphite_VulkanGraphiteTypes_DEFINED
 
-#include "include/gpu/graphite/BackendTexture.h"
-#include "include/gpu/graphite/GraphiteTypes.h"
-#include "include/gpu/graphite/TextureInfo.h"
+#include "gpu/graphite/BackendTexture.h"
+#include "gpu/graphite/GraphiteTypes.h"
+#include "gpu/graphite/TextureInfo.h"
 #include "include/gpu/vk/VulkanTypes.h"
 
 namespace skgpu::graphite {

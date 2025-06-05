@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkMD5.h"
-#include "tests/Test.h"
+#include "core/SkMD5.h"
+#include "Test.h"
 
 #include <array>
 #include <cstddef>

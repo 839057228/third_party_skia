@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "tests/Test.h"
+#include "Test.h"
 
 #if defined(SK_GRAPHITE)
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkTextBlob.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkTextBlob.h"
 #include "include/effects/SkGradientShader.h"
 #include "include/gpu/graphite/PrecompileContext.h"
 #include "include/gpu/graphite/Surface.h"

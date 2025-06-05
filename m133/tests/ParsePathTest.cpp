@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
 #include "include/utils/SkParsePath.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <array>
 #include <cstddef>

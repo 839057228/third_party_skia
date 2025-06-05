@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_PaintParams_DEFINED
 #define skgpu_graphite_PaintParams_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
 #include "src/gpu/graphite/Caps.h"
 #include "src/gpu/graphite/geom/AnalyticClip.h"
 #include <functional>  // std::function

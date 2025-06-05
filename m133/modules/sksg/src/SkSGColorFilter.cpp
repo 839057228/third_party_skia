@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGColorFilter.h"
+#include "sksg/include/SkSGColorFilter.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkMatrix.h"
-#include "include/private/SkColorData.h"
-#include "include/private/base/SkAssert.h"
-#include "modules/sksg/include/SkSGPaint.h"
-#include "modules/sksg/include/SkSGRenderNode.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkColorFilter.h"
+#include "core/SkMatrix.h"
+#include "private/SkColorData.h"
+#include "private/base/SkAssert.h"
+#include "sksg/include/SkSGPaint.h"
+#include "sksg/include/SkSGRenderNode.h"
 
 #include <cmath>
 #include <cstddef>

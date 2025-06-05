@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFontScanner.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/ports/SkFontMgr_directory.h"
-#include "src/core/SkOSFile.h"
-#include "src/ports/SkFontMgr_custom.h"
-#include "src/ports/SkTypeface_FreeType.h"
-#include "src/utils/SkOSPath.h"
+#include "core/SkFontScanner.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "ports/SkFontMgr_directory.h"
+#include "core/SkOSFile.h"
+#include "ports/SkFontMgr_custom.h"
+#include "ports/SkTypeface_FreeType.h"
+#include "utils/SkOSPath.h"
 
 class DirectorySystemFontLoader : public SkFontMgr_Custom::SystemFontLoader {
 public:

@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
 #include "tools/viewer/ClickHandlerSlide.h"
 
 // Reproduces https://code.google.com/p/chromium/issues/detail?id=279014

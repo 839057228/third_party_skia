@@ -8,22 +8,22 @@
 #ifndef GrMockOpTarget_DEFINED
 #define GrMockOpTarget_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTArray.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/base/SkArenaAlloc.h"
-#include "src/gpu/ganesh/GrAppliedClip.h"
-#include "src/gpu/ganesh/GrBuffer.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrDrawIndirectCommand.h"
-#include "src/gpu/ganesh/GrDstProxyView.h"
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
-#include "src/gpu/ganesh/GrMeshDrawTarget.h"
-#include "src/gpu/ganesh/GrSimpleMesh.h"
-#include "src/gpu/ganesh/GrXferProcessor.h"
+#include "gpu/ganesh/GrAppliedClip.h"
+#include "gpu/ganesh/GrBuffer.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrDrawIndirectCommand.h"
+#include "gpu/ganesh/GrDstProxyView.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
+#include "gpu/ganesh/GrMeshDrawTarget.h"
+#include "gpu/ganesh/GrSimpleMesh.h"
+#include "gpu/ganesh/GrXferProcessor.h"
 
 #include <cstddef>
 #include <cstdint>

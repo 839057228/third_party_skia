@@ -8,10 +8,10 @@
 #ifndef SkBlitter_A8_DEFINED
 #define SkBlitter_A8_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRefCnt.h"
-#include "src/core/SkBlitter.h"
+#include "core/SkColor.h"
+#include "core/SkPixmap.h"
+#include "core/SkRefCnt.h"
+#include "core/SkBlitter.h"
 
 #include <cstdint>
 

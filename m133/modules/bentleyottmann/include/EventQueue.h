@@ -4,10 +4,10 @@
 #ifndef EventQueue_DEFINED
 #define EventQueue_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "modules/bentleyottmann/include/EventQueueInterface.h"
-#include "modules/bentleyottmann/include/Point.h"
-#include "modules/bentleyottmann/include/Segment.h"
+#include "core/SkSpan.h"
+#include "bentleyottmann/include/EventQueueInterface.h"
+#include "bentleyottmann/include/Point.h"
+#include "bentleyottmann/include/Segment.h"
 
 #include <optional>
 #include <set>

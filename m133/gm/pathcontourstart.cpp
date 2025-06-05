@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/effects/SkDashPathEffect.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTemplates.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPathEffect.h"
+#include "core/SkPoint.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "effects/SkDashPathEffect.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTemplates.h"
 
 using namespace skia_private;
 

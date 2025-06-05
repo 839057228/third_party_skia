@@ -7,8 +7,8 @@
 #ifndef SkImage_LazyTexture_DEFINED
 #define SkImage_LazyTexture_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
 #include "src/image/SkImage_Lazy.h"
 
 class GrDirectContext;

@@ -7,7 +7,7 @@
 import os
 import sys
 
-milestone_file = 'include/core/SkMilestone.h'
+milestone_file = 'core/SkMilestone.h'
 
 usage = '''
 usage:

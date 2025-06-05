@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "tests/Test.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "Test.h"
 
 DEF_TEST(ISize, reporter) {
     SkISize  a, b;

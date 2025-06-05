@@ -10,10 +10,10 @@
 #include <algorithm>
 #include <string>
 
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/graphite/ContextOptions.h"
-#include "include/gpu/graphite/TextureInfo.h"
-#include "include/gpu/graphite/dawn/DawnBackendContext.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/graphite/ContextOptions.h"
+#include "gpu/graphite/TextureInfo.h"
+#include "gpu/graphite/dawn/DawnBackendContext.h"
 #include "src/gpu/SwizzlePriv.h"
 #include "src/gpu/graphite/ComputePipelineDesc.h"
 #include "src/gpu/graphite/GraphicsPipelineDesc.h"

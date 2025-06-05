@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkShader.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTPin.h"
-#include "modules/sksg/include/SkSGPaint.h"
-#include "modules/sksg/include/SkSGRenderEffect.h"
+#include "core/SkShader.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTPin.h"
+#include "sksg/include/SkSGPaint.h"
+#include "sksg/include/SkSGRenderEffect.h"
 
 #include <utility>
 

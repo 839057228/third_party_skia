@@ -4,7 +4,7 @@
 #ifndef SkPixelRefPriv_DEFINED
 #define SkPixelRefPriv_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 
 #include <cstddef>
 

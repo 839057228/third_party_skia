@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if __ANDROID_API__ >= 26
 
 #include "include/android/graphite/SurfaceAndroid.h"
-#include "include/core/SkColorSpace.h"
-#include "include/gpu/graphite/BackendTexture.h"
-#include "include/gpu/graphite/Recorder.h"
-#include "include/gpu/graphite/Surface.h"
+#include "core/SkColorSpace.h"
+#include "gpu/graphite/BackendTexture.h"
+#include "gpu/graphite/Recorder.h"
+#include "gpu/graphite/Surface.h"
 #include "include/android/AHardwareBufferUtils.h"
 
 #include <android/hardware_buffer.h>

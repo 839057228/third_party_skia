@@ -8,11 +8,11 @@
 #ifndef SkBmpMaskCodec_DEFINED
 #define SkBmpMaskCodec_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkTypes.h"
-#include "src/codec/SkBmpBaseCodec.h"
-#include "src/codec/SkMaskSwizzler.h"
-#include "src/core/SkMasks.h"
+#include "codec/SkCodec.h"
+#include "core/SkTypes.h"
+#include "codec/SkBmpBaseCodec.h"
+#include "codec/SkMaskSwizzler.h"
+#include "core/SkMasks.h"
 
 #include <cstddef>
 #include <cstdint>

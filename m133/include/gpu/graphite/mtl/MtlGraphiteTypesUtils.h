@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_MtlGraphiteTypesUtils_DEFINED
 #define skgpu_graphite_MtlGraphiteTypesUtils_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
-#include "include/gpu/graphite/BackendTexture.h"
-#include "include/gpu/graphite/TextureInfo.h"
+#include "gpu/graphite/BackendTexture.h"
+#include "gpu/graphite/TextureInfo.h"
 #include "include/private/base/SkAPI.h"
 
 #import <CoreFoundation/CoreFoundation.h>

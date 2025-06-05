@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_DrawList_DEFINED
 #define skgpu_graphite_DrawList_DEFINED
 
-#include "include/core/SkPaint.h"
+#include "core/SkPaint.h"
 #include "src/base/SkTBlockList.h"
 
 #include "src/gpu/graphite/DrawOrder.h"

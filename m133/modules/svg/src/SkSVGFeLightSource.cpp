@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkScalar.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGFeLightSource.h"
+#include "core/SkScalar.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGFeLightSource.h"
 
 #include <cmath>
 

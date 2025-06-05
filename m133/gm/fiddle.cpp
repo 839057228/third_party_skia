@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
+#include "gm.h"
 #include "skia.h"
 
 static void draw(SkCanvas* canvas);

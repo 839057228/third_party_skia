@@ -7,11 +7,11 @@
 #ifndef SkBmpCodec_DEFINED
 #define SkBmpCodec_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkEncodedImageFormat.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkTypes.h"
-#include "modules/skcms/skcms.h"
+#include "codec/SkCodec.h"
+#include "codec/SkEncodedImageFormat.h"
+#include "core/SkColorType.h"
+#include "core/SkTypes.h"
+#include "skcms/skcms.h"
 
 #include <cstddef>
 #include <cstdint>

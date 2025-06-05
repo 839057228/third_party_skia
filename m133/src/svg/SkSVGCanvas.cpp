@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/svg/SkSVGCanvas.h"
+#include "svg/SkSVGCanvas.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkTo.h"
-#include "src/svg/SkSVGDevice.h"
-#include "src/xml/SkXMLWriter.h"
+#include "core/SkCanvas.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkTo.h"
+#include "svg/SkSVGDevice.h"
+#include "xml/SkXMLWriter.h"
 
 #include <utility>
 

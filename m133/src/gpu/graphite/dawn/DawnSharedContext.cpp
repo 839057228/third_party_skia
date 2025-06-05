@@ -7,9 +7,9 @@
 
 #include "src/gpu/graphite/dawn/DawnSharedContext.h"
 
-#include "include/gpu/graphite/Context.h"
-#include "include/gpu/graphite/ContextOptions.h"
-#include "include/gpu/graphite/dawn/DawnBackendContext.h"
+#include "gpu/graphite/Context.h"
+#include "gpu/graphite/ContextOptions.h"
+#include "gpu/graphite/dawn/DawnBackendContext.h"
 #include "src/gpu/graphite/Log.h"
 #include "src/gpu/graphite/dawn/DawnResourceProvider.h"
 

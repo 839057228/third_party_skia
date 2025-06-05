@@ -8,12 +8,12 @@
 #ifndef SkImage_DEFINED
 #define SkImage_DEFINED
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkAlphaType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "private/base/SkAPI.h"
 
 #include <cstddef>
 #include <cstdint>

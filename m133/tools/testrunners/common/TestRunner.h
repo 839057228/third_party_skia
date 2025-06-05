@@ -8,7 +8,7 @@
 #ifndef TestRunner_DEFINED
 #define TestRunner_DEFINED
 
-#include "tools/flags/CommandLineFlags.h"
+#include "flags/CommandLineFlags.h"
 
 #include <map>
 

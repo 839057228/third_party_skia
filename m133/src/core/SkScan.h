@@ -9,9 +9,9 @@
 #ifndef SkScan_DEFINED
 #define SkScan_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/private/base/SkFixed.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "private/base/SkFixed.h"
 
 class SkBlitter;
 class SkPath;

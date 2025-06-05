@@ -8,14 +8,14 @@
 #ifndef GrYUVATextureProxies_DEFINED
 #define GrYUVATextureProxies_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkYUVAInfo.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrTypes.h"
+#include "core/SkRefCnt.h"
+#include "core/SkYUVAInfo.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrTypes.h"
 #include "src/core/SkYUVAInfoLocation.h"  // IWYU pragma: keep
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
 
 #include <array>
 

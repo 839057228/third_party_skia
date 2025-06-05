@@ -8,14 +8,14 @@
 #ifndef SkMesh_DEFINED
 #define SkMesh_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkString.h"
+#include "core/SkData.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
+#include "core/SkString.h"
 #include "include/effects/SkRuntimeEffect.h"
-#include "include/private/base/SkAPI.h"
-#include "include/private/base/SkTArray.h"
+#include "private/base/SkAPI.h"
+#include "private/base/SkTArray.h"
 
 #include <cstddef>
 #include <cstdint>

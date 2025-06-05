@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/FlushFinishTracker.h"
+#include "FlushFinishTracker.h"
 
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "src/core/SkTraceEvent.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "core/SkTraceEvent.h"
 
 #if defined(SK_GRAPHITE)
-#include "include/gpu/graphite/Context.h"
+#include "gpu/graphite/Context.h"
 #endif
 
 #include <chrono>

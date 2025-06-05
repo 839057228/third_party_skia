@@ -9,8 +9,8 @@
 #define SkOTTable_sbix_DEFINED
 
 #include "include/private/base/SkTemplates.h"
-#include "src/base/SkUtils.h"
-#include "src/sfnt/SkOTTableTypes.h"
+#include "base/SkUtils.h"
+#include "sfnt/SkOTTableTypes.h"
 
 #pragma pack(push, 1)
 

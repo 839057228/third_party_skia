@@ -7,10 +7,10 @@
 #ifndef PathOpsThreadedCommon_DEFINED
 #define PathOpsThreadedCommon_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkTypes.h"
+#include "core/SkBitmap.h"
+#include "core/SkTypes.h"
 #include "include/pathops/SkPathOps.h"
-#include "include/private/base/SkTDArray.h"
+#include "private/base/SkTDArray.h"
 
 #include <cstring>
 #include <string>

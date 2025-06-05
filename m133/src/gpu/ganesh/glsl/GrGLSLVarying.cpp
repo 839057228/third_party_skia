@@ -4,14 +4,14 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/glsl/GrGLSLVarying.h"
+#include "gpu/ganesh/glsl/GrGLSLVarying.h"
 
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
-#include "src/gpu/ganesh/GrShaderCaps.h"
-#include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLShaderBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/GrShaderCaps.h"
+#include "gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLShaderBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLVertexGeoBuilder.h"
 #include "src/sksl/SkSLGLSL.h"
 
 void GrGLSLVaryingHandler::addPassThroughAttribute(const GrShaderVar& vsVar,

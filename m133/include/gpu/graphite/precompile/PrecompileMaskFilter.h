@@ -8,9 +8,9 @@
 #ifndef skgpu_graphite_precompile_PrecompileMaskFilter_DEFINED
 #define skgpu_graphite_precompile_PrecompileMaskFilter_DEFINED
 
-#include "include/gpu/graphite/precompile/PrecompileBase.h"
+#include "gpu/graphite/precompile/PrecompileBase.h"
 
-#include "include/gpu/graphite/precompile/PaintOptions.h"
+#include "gpu/graphite/precompile/PaintOptions.h"
 
 namespace skgpu::graphite {
 

@@ -8,12 +8,12 @@
 #ifndef SkPictureImageGenerator_DEFINED
 #define SkPictureImageGenerator_DEFINED
 
-#include "include/core/SkImageGenerator.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurfaceProps.h"
+#include "core/SkImageGenerator.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPicture.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurfaceProps.h"
 #include "src/base/SkTLazy.h"
 
 #include <cstddef>

@@ -8,18 +8,18 @@
 #ifndef SkTypeface_mac_ct_DEFINED
 #define SkTypeface_mac_ct_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_MAC) || defined(SK_BUILD_FOR_IOS)
 
-#include "include/core/SkFontArguments.h"
-#include "include/core/SkFontParameters.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/base/SkOnce.h"
-#include "src/utils/mac/SkUniqueCFRef.h"
+#include "core/SkFontArguments.h"
+#include "core/SkFontParameters.h"
+#include "core/SkFontStyle.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "private/base/SkOnce.h"
+#include "utils/mac/SkUniqueCFRef.h"
 
 #ifdef SK_BUILD_FOR_MAC
 #import <ApplicationServices/ApplicationServices.h>

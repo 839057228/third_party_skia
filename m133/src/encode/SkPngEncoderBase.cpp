@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/encode/SkPngEncoderBase.h"
+#include "encode/SkPngEncoderBase.h"
 
 #include <utility>
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkSpan.h"
-#include "include/private/SkEncodedInfo.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkMSAN.h"
-#include "src/base/SkSafeMath.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
+#include "core/SkSpan.h"
+#include "private/SkEncodedInfo.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkMSAN.h"
+#include "base/SkSafeMath.h"
 
 namespace {
 

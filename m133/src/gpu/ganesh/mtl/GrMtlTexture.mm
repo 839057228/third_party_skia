@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/mtl/GrMtlTexture.h"
+#include "gpu/ganesh/mtl/GrMtlTexture.h"
 
-#include "include/gpu/ganesh/mtl/GrMtlBackendSurface.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/mtl/GrMtlGpu.h"
-#include "src/gpu/mtl/MtlUtilsPriv.h"
+#include "gpu/ganesh/mtl/GrMtlBackendSurface.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/mtl/GrMtlGpu.h"
+#include "gpu/mtl/MtlUtilsPriv.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

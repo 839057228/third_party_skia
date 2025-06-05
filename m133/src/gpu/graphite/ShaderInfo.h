@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_ShaderInfo_DEFINED
 #define skgpu_graphite_ShaderInfo_DEFINED
 
-#include "include/private/base/SkTArray.h"
+#include "private/base/SkTArray.h"
 #include "src/base/SkArenaAlloc.h"
 #include "src/gpu/Blend.h"
 #include "src/gpu/Swizzle.h"

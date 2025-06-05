@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPaint.h"
-#include "include/effects/SkImageFilters.h"
+#include "gm.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkImage.h"
+#include "core/SkPaint.h"
+#include "effects/SkImageFilters.h"
 
 DEF_SIMPLE_GM_BG(imagefiltersunpremul, canvas, 64, 64, SK_ColorBLACK) {
     // Draw an kUnpremul_SkAlphaType image using SkImageFilters::Image() and

@@ -8,14 +8,14 @@
 #ifndef skgpu_graphite_PipelineData_DEFINED
 #define skgpu_graphite_PipelineData_DEFINED
 
-#include "include/core/SkM44.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTileMode.h"
+#include "core/SkM44.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkSpan.h"
+#include "core/SkTileMode.h"
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkTArray.h"
+#include "private/base/SkTArray.h"
 #include "src/base/SkArenaAlloc.h"
 #include "src/core/SkTHash.h"
 #include "src/gpu/graphite/Caps.h"

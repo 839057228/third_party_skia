@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkStream.h"
-#include "include/encode/SkJpegEncoder.h"
-#include "include/encode/SkPngEncoder.h"
-#include "include/encode/SkWebpEncoder.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkBitmap.h"
+#include "core/SkPixmap.h"
+#include "core/SkStream.h"
+#include "encode/SkJpegEncoder.h"
+#include "encode/SkPngEncoder.h"
+#include "encode/SkWebpEncoder.h"
+#include "private/base/SkTFitsIn.h"
+#include "private/base/SkTo.h"
 #include "src/encode/SkImageEncoderPriv.h"
 #include "src/image/SkImage_Base.h"
-#include "src/ports/SkNDKConversions.h"
+#include "ports/SkNDKConversions.h"
 
 static AndroidBitmapInfo info_for_pixmap(const SkPixmap& pmap) {
     // If any of these values is invalid (e.g. set to zero), the info will be rejected by

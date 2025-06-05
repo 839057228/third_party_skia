@@ -4,15 +4,15 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkPath.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTDArray.h"
-#include "src/base/SkFloatBits.h"
-#include "src/base/SkRandom.h"
-#include "tests/PathOpsExtendedTest.h"
-#include "tests/PathOpsThreadedCommon.h"
-#include "tests/Test.h"
+#include "core/SkPath.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTDArray.h"
+#include "base/SkFloatBits.h"
+#include "base/SkRandom.h"
+#include "PathOpsExtendedTest.h"
+#include "PathOpsThreadedCommon.h"
+#include "Test.h"
 
 #include <array>
 #include <atomic>

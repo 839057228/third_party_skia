@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/ganesh/gl/GrGLDirectContext.h"
+#include "gpu/ganesh/gl/GrGLDirectContext.h"
 
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/gpu/ganesh/gl/GrGLConfig.h"
-#include "include/gpu/ganesh/gl/GrGLFunctions.h"
-#include "include/gpu/ganesh/gl/GrGLInterface.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/ganesh/gl/GrGLConfig.h"
+#include "gpu/ganesh/gl/GrGLFunctions.h"
+#include "gpu/ganesh/gl/GrGLInterface.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
 
-#include "src/gpu/ganesh/GrContextThreadSafeProxyPriv.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
-#include "src/gpu/ganesh/gl/GrGLGpu.h"
+#include "gpu/ganesh/GrContextThreadSafeProxyPriv.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
+#include "gpu/ganesh/gl/GrGLGpu.h"
 
 #include <utility>
 
@@ -30,7 +30,7 @@
 #endif
 
 #if defined(SK_DISABLE_LEGACY_GL_MAKE_NATIVE_INTERFACE)
-#include "include/private/base/SkAssert.h"
+#include "private/base/SkAssert.h"
 #endif
 
 namespace GrDirectContexts {

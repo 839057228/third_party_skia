@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/ganesh/gl/glx/GrGLMakeGLXInterface.h"
-#include "include/private/base/SkOnce.h"
-#include "tools/gpu/gl/GLTestContext.h"
+#include "gpu/ganesh/gl/glx/GrGLMakeGLXInterface.h"
+#include "private/base/SkOnce.h"
+#include "gl/GLTestContext.h"
 
 #include <X11/Xlib.h>
 #include <GL/glx.h>

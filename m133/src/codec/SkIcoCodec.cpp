@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkIcoCodec.h"
+#include "codec/SkIcoCodec.h"
 
-#include "include/codec/SkIcoDecoder.h"
-#include "include/codec/SkPngDecoder.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkEncodedInfo.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkTSort.h"
-#include "src/codec/SkBmpCodec.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/core/SkStreamPriv.h"
+#include "codec/SkIcoDecoder.h"
+#include "codec/SkPngDecoder.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "private/SkEncodedInfo.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkTSort.h"
+#include "codec/SkBmpCodec.h"
+#include "codec/SkCodecPriv.h"
+#include "core/SkStreamPriv.h"
 
-#include "modules/skcms/skcms.h"
+#include "skcms/skcms.h"
 #include <cstdint>
 #include <cstring>
 #include <memory>

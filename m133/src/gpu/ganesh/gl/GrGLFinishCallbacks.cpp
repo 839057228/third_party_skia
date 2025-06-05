@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/gl/GrGLFinishCallbacks.h"
+#include "gpu/ganesh/gl/GrGLFinishCallbacks.h"
 
-#include "include/gpu/GpuTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/ganesh/gl/GrGLGpu.h"
+#include "gpu/GpuTypes.h"
+#include "private/base/SkAssert.h"
+#include "gpu/ganesh/gl/GrGLGpu.h"
 
 #include <utility>
 

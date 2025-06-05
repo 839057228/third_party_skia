@@ -7,17 +7,17 @@
 
 #include "src/image/SkSurface_Base.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkCapabilities.h"
-#include "include/core/SkColorSpace.h" // IWYU pragma: keep
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkCapabilities.h"
+#include "core/SkColorSpace.h" // IWYU pragma: keep
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
 #include "src/image/SkRescaleAndReadPixels.h"
 
 #include <atomic>

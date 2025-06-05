@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorPriv.h"
-#include "include/private/base/SkMath.h"
-#include "tests/Test.h"
+#include "core/SkColorPriv.h"
+#include "private/base/SkMath.h"
+#include "Test.h"
 
 #include <algorithm>
 

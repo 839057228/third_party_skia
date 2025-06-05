@@ -7,7 +7,7 @@
 
 #include "src/gpu/graphite/mtl/MtlSampler.h"
 
-#include "include/core/SkSamplingOptions.h"
+#include "core/SkSamplingOptions.h"
 #include "src/gpu/graphite/mtl/MtlCaps.h"
 #include "src/gpu/graphite/mtl/MtlSharedContext.h"
 

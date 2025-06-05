@@ -9,17 +9,17 @@
 #ifndef GrGLCaps_DEFINED
 #define GrGLCaps_DEFINED
 
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/gl/GrGLBackendSurface.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTDArray.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrProgramDesc.h"
-#include "src/gpu/ganesh/gl/GrGLTypesPriv.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/gl/GrGLBackendSurface.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTDArray.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrProgramDesc.h"
+#include "gpu/ganesh/gl/GrGLTypesPriv.h"
 
 #include <cstdint>
 #include <memory>

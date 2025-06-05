@@ -10,11 +10,11 @@
 #ifndef SkIStream_DEFINED
 #define SkIStream_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_BUILD_FOR_WIN
 
-#include "src/base/SkLeanWindows.h"
+#include "base/SkLeanWindows.h"
 #include "src/utils/win/SkObjBase.h"
 #include <ole2.h>
 

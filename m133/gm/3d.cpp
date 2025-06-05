@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkPictureRecorder.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
+#include "core/SkPicture.h"
+#include "core/SkPictureRecorder.h"
 
 #include <cmath>
 

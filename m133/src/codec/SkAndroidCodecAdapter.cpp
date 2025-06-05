@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkAndroidCodecAdapter.h"
-#include "src/codec/SkCodecPriv.h"
+#include "codec/SkAndroidCodecAdapter.h"
+#include "codec/SkCodecPriv.h"
 
 struct SkIRect;
 struct SkImageInfo;

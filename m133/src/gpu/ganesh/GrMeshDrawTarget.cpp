@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrMeshDrawTarget.h"
+#include "gpu/ganesh/GrMeshDrawTarget.h"
 
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/ganesh/GrResourceProvider.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/ganesh/GrResourceProvider.h"
 
 uint32_t GrMeshDrawTarget::contextUniqueID() const {
     return this->resourceProvider()->contextUniqueID();

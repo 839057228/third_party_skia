@@ -4,19 +4,19 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/GrPipeline.h"
+#include "gpu/ganesh/GrPipeline.h"
 
-#include "include/gpu/GpuTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/Blend.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrAppliedClip.h"
-#include "src/gpu/ganesh/GrProcessorSet.h"
-#include "src/gpu/ganesh/GrScissorState.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/GrXferProcessor.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/GpuTypes.h"
+#include "private/base/SkAssert.h"
+#include "gpu/Blend.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrAppliedClip.h"
+#include "gpu/ganesh/GrProcessorSet.h"
+#include "gpu/ganesh/GrScissorState.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/GrXferProcessor.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
 
 #include <utility>
 

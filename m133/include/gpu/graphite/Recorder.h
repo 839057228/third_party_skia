@@ -8,10 +8,10 @@
 #ifndef skgpu_graphite_Recorder_DEFINED
 #define skgpu_graphite_Recorder_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/gpu/graphite/GraphiteTypes.h"
-#include "include/gpu/graphite/Recording.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "gpu/graphite/GraphiteTypes.h"
+#include "gpu/graphite/Recording.h"
 #include "include/private/base/SingleOwner.h"
 #include "include/private/base/SkTArray.h"
 

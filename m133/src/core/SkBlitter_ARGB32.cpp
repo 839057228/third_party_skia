@@ -5,27 +5,27 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkColorData.h"
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkCPUTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkUtils.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkBlitMask.h"
-#include "src/core/SkBlitRow.h"
-#include "src/core/SkCoreBlitters.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkMemset.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkColor.h"
+#include "core/SkColorPriv.h"
+#include "core/SkColorType.h"
+#include "core/SkPaint.h"
+#include "core/SkPixmap.h"
+#include "core/SkRect.h"
+#include "core/SkTypes.h"
+#include "private/SkColorData.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkCPUTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTo.h"
+#include "base/SkUtils.h"
+#include "base/SkVx.h"
+#include "core/SkBlitMask.h"
+#include "core/SkBlitRow.h"
+#include "core/SkCoreBlitters.h"
+#include "core/SkMask.h"
+#include "core/SkMemset.h"
+#include "shaders/SkShaderBase.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -1538,7 +1538,7 @@ void SkARGB32_Blitter::blitAntiV2(int x, int y, U8CPU a0, U8CPU a1) {
 #define SK_BLITBWMASK_BLIT8(mask, dst)      solid_8_pixels(mask, dst, color)
 #define SK_BLITBWMASK_GETADDR               writable_addr32
 #define SK_BLITBWMASK_DEVTYPE               uint32_t
-#include "src/core/SkBlitBWMaskTemplate.h"
+#include "core/SkBlitBWMaskTemplate.h"
 
 #define blend_8_pixels(mask, dst, sc, dst_scale)                            \
     do {                                                                    \
@@ -1557,7 +1557,7 @@ void SkARGB32_Blitter::blitAntiV2(int x, int y, U8CPU a0, U8CPU a1) {
 #define SK_BLITBWMASK_BLIT8(mask, dst)      blend_8_pixels(mask, dst, sc, dst_scale)
 #define SK_BLITBWMASK_GETADDR               writable_addr32
 #define SK_BLITBWMASK_DEVTYPE               uint32_t
-#include "src/core/SkBlitBWMaskTemplate.h"
+#include "core/SkBlitBWMaskTemplate.h"
 
 void SkARGB32_Blitter::blitMask(const SkMask& mask, const SkIRect& clip) {
     SkASSERT(mask.fBounds.contains(clip));

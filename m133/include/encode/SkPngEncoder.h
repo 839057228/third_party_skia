@@ -8,12 +8,12 @@
 #ifndef SkPngEncoder_DEFINED
 #define SkPngEncoder_DEFINED
 
-#include "include/core/SkDataTable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkDataTable.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
 
 // TODO(kjlubick) update clients to directly include this
-#include "include/encode/SkEncoder.h"  // IWYU pragma: keep
+#include "encode/SkEncoder.h"  // IWYU pragma: keep
 
 #include <memory>
 

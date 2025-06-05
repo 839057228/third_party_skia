@@ -7,15 +7,15 @@
 
 #include "src/text/gpu/SubRunControl.h"
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkScalar.h"
-#include "src/core/SkFontPriv.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkFont.h"
+#include "core/SkFontTypes.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkScalar.h"
+#include "core/SkFontPriv.h"
+#include "core/SkGlyph.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 
 #include <tuple>
 

@@ -7,7 +7,7 @@
 
 #include "src/gpu/graphite/ClipAtlasManager.h"
 
-#include "include/gpu/graphite/Recorder.h"
+#include "gpu/graphite/Recorder.h"
 #include "src/gpu/graphite/AtlasProvider.h"
 #include "src/gpu/graphite/RecorderPriv.h"
 #include "src/gpu/graphite/TextureProxy.h"

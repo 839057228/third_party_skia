@@ -8,7 +8,7 @@
 #ifndef GraphteToolUtils_DEFINED
 #define GraphteToolUtils_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 namespace skgpu::graphite {
 struct RecorderOptions;

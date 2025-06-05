@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColor.h"
-#include "include/core/SkTypes.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkRasterPipeline.h"
+#include "core/SkColor.h"
+#include "core/SkTypes.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkRasterPipeline.h"
 #include "src/sksl/SkSLCompiler.h"
 #include "src/sksl/SkSLProgramKind.h"
 #include "src/sksl/SkSLProgramSettings.h"
@@ -18,7 +18,7 @@
 #include "src/sksl/ir/SkSLFunctionDeclaration.h"
 #include "src/sksl/ir/SkSLProgram.h"
 #include "src/sksl/tracing/SkSLDebugTracePriv.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <memory>
 #include <optional>
@@ -27,7 +27,7 @@
 
 //#define DUMP_PROGRAMS 1
 #if defined(DUMP_PROGRAMS)
-#include "src/core/SkStreamPriv.h"
+#include "core/SkStreamPriv.h"
 #endif
 
 static void test(skiatest::Reporter* r,

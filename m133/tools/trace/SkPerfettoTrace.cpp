@@ -9,9 +9,9 @@
 
 #include <fcntl.h>
 #include <fstream>
-#include "src/core/SkTraceEvent.h"
-#include "src/core/SkTraceEventCommon.h"
-#include "tools/flags/CommandLineFlags.h"
+#include "core/SkTraceEvent.h"
+#include "core/SkTraceEventCommon.h"
+#include "flags/CommandLineFlags.h"
 
 PERFETTO_TRACK_EVENT_STATIC_STORAGE();
 

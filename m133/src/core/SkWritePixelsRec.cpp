@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkWritePixelsRec.h"
+#include "core/SkWritePixelsRec.h"
 
-#include "include/core/SkRect.h"
+#include "core/SkRect.h"
 
 bool SkWritePixelsRec::trim(int dstWidth, int dstHeight) {
     if (nullptr == fPixels || fRowBytes < fInfo.minRowBytes()) {

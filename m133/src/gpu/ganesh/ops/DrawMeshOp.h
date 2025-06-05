@@ -7,9 +7,9 @@
 #ifndef DrawMeshOp_DEFINED
 #define DrawMeshOp_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkTArray.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkTArray.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 #include <cstdint>
 #include <memory>

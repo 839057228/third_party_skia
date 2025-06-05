@@ -6,11 +6,11 @@
  */
 #include "src/gpu/tessellate/Tessellation.h"
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkRect.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkRect.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkTArray.h"
 #include "src/base/SkUtils.h"
 #include "src/base/SkVx.h"
 #include "src/core/SkGeometry.h"

@@ -4,14 +4,14 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
 
-#include "include/core/SkString.h"
-#include "include/gpu/ganesh/gl/GrGLExtensions.h"
-#include "include/gpu/ganesh/gl/GrGLFunctions.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkString.h"
+#include "gpu/ganesh/gl/GrGLExtensions.h"
+#include "gpu/ganesh/gl/GrGLFunctions.h"
+#include "private/base/SkTArray.h"
 #include "src/core/SkStringUtils.h"
-#include "src/gpu/ganesh/GrStencilSettings.h"
+#include "gpu/ganesh/GrStencilSettings.h"
 
 #include <ctype.h>
 #include <array>

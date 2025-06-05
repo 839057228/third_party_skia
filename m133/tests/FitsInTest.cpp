@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "tests/Test.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTFitsIn.h"
+#include "Test.h"
 
 #include <cstdint>
 #include <limits>

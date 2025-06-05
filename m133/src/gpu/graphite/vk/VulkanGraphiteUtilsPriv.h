@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_VulkanGraphiteUtilsPriv_DEFINED
 #define skgpu_graphite_VulkanGraphiteUtilsPriv_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/gpu/vk/VulkanTypes.h"
+#include "core/SkSpan.h"
+#include "gpu/vk/VulkanTypes.h"
 #include "src/gpu/graphite/DescriptorData.h"
 #include "src/gpu/graphite/Log.h"
 #include "src/gpu/vk/VulkanInterface.h"

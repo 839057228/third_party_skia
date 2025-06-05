@@ -4,13 +4,13 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
-#include "include/core/SkPixelRef.h"
-#include "include/core/SkStream.h"
-#include "include/private/base/SkTDArray.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
+#include "core/SkPixelRef.h"
+#include "core/SkStream.h"
+#include "private/base/SkTDArray.h"
 #include "src/base/SkTSearch.h"
-#include "src/core/SkOSFile.h"
+#include "core/SkOSFile.h"
 #include "src/utils/SkOSPath.h"
 #include "tools/skdiff/skdiff.h"
 #include "tools/skdiff/skdiff_html.h"

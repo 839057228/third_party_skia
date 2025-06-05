@@ -12,7 +12,7 @@
 
 #include "include/ports/SkCFObject.h"
 
-#include "include/gpu/graphite/mtl/MtlBackendContext.h"
+#include "gpu/graphite/mtl/MtlBackendContext.h"
 #include "src/gpu/graphite/mtl/MtlCaps.h"
 
 #import <Metal/Metal.h>

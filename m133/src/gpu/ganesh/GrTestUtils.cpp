@@ -4,27 +4,27 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/GrTestUtils.h"
+#include "gpu/ganesh/GrTestUtils.h"
 
 #if defined(GPU_TEST_UTILS)
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/private/base/SkMacros.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorSpace.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "private/base/SkMacros.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/base/SkRandom.h"
 #include "src/core/SkRectPriv.h"
-#include "src/gpu/ganesh/GrColorInfo.h"
-#include "src/gpu/ganesh/GrColorSpaceXform.h"
-#include "src/gpu/ganesh/GrFPArgs.h"
-#include "src/gpu/ganesh/GrProcessorUnitTest.h"
-#include "src/gpu/ganesh/GrStyle.h"
+#include "gpu/ganesh/GrColorInfo.h"
+#include "gpu/ganesh/GrColorSpaceXform.h"
+#include "gpu/ganesh/GrFPArgs.h"
+#include "gpu/ganesh/GrProcessorUnitTest.h"
+#include "gpu/ganesh/GrStyle.h"
 #include "src/utils/SkDashPathPriv.h"
 
 #include <array>

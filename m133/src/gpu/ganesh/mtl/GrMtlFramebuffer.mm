@@ -5,9 +5,9 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/ganesh/mtl/GrMtlFramebuffer.h"
+#include "gpu/ganesh/mtl/GrMtlFramebuffer.h"
 
-#include "src/gpu/ganesh/mtl/GrMtlAttachment.h"
+#include "gpu/ganesh/mtl/GrMtlAttachment.h"
 
 sk_sp<const GrMtlFramebuffer> GrMtlFramebuffer::Make(
         GrMtlAttachment* colorAttachment,

@@ -8,8 +8,8 @@
 #ifndef SkPointPriv_DEFINED
 #define SkPointPriv_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
 
 class SkPointPriv {
 public:

@@ -4,22 +4,22 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/core/SkConvertPixels.h"
+#include "core/SkConvertPixels.h"
 
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkSize.h"
-#include "include/private/SkColorData.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTPin.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkHalf.h"
-#include "src/base/SkRectMemcpy.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkImageInfoPriv.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpContexts.h"
-#include "src/core/SkSwizzlePriv.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkSize.h"
+#include "private/SkColorData.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTPin.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkHalf.h"
+#include "base/SkRectMemcpy.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkImageInfoPriv.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpContexts.h"
+#include "core/SkSwizzlePriv.h"
 
 #include <cstdint>
 #include <cstring>

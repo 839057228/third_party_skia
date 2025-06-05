@@ -7,11 +7,11 @@
 
 #include "include/private/chromium/Slug.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkSerialProcs.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkCanvas.h"
+#include "core/SkPoint.h"
+#include "core/SkSerialProcs.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 
 class SkData;
 

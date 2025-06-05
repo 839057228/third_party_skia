@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGRect.h"
+#include "sksg/include/SkSGRect.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkClipOp.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkCanvas.h"
+#include "core/SkClipOp.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "private/base/SkAssert.h"
 
 class SkMatrix;
 

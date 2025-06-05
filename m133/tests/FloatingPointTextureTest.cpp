@@ -12,23 +12,23 @@
  * have been selected to require 32 bits of precision and full IEEE conformance
  */
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorSpace.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
 #include "include/gpu/GpuTypes.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkTDArray.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/base/SkHalf.h"
+#include "private/base/SkTDArray.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "base/SkHalf.h"
 #include "src/gpu/ganesh/GrDirectContextPriv.h"
 #include "src/gpu/ganesh/GrImageInfo.h"
 #include "src/gpu/ganesh/GrPixmap.h"
 #include "src/gpu/ganesh/GrSurfaceProxyView.h"
 #include "src/gpu/ganesh/SurfaceContext.h"
-#include "tests/CtsEnforcement.h"
-#include "tests/Test.h"
+#include "CtsEnforcement.h"
+#include "Test.h"
 #include "tools/gpu/ProxyUtils.h"
 
 #include <cstring>

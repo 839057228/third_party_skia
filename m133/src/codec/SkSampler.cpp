@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkSampler.h"
+#include "codec/SkSampler.h"
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/core/SkMemset.h"
+#include "codec/SkCodec.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "private/base/SkTemplates.h"
+#include "codec/SkCodecPriv.h"
+#include "core/SkMemset.h"
 
 #include <cstdint>
 #include <cstring>

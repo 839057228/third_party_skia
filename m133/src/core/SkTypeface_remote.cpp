@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkTypeface_remote.h"
+#include "core/SkTypeface_remote.h"
 
-#include "include/core/SkDrawable.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/chromium/SkChromeRemoteGlyphCache.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkDrawable.h"
+#include "core/SkFontMetrics.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMalloc.h"
+#include "private/chromium/SkChromeRemoteGlyphCache.h"
+#include "core/SkGlyph.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkTraceEvent.h"
+#include "core/SkWriteBuffer.h"
 
 #include <optional>
 #include <utility>

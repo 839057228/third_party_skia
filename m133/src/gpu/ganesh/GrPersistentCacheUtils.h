@@ -8,11 +8,11 @@
 #ifndef GrPersistentCacheEntry_DEFINED
 #define GrPersistentCacheEntry_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkFourByteTag.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkData.h"
+#include "core/SkFourByteTag.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTArray.h"
 #include "src/sksl/ir/SkSLProgram.h"
 
 #include <string>

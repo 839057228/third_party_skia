@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/effects/colorfilters/SkColorSpaceXformColorFilter.h"
+#include "effects/colorfilters/SkColorSpaceXformColorFilter.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorFilter.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
 #include "src/base/SkNoDestructor.h"
-#include "src/core/SkColorFilterPriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkRasterPipelineOpList.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "core/SkColorFilterPriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkRasterPipelineOpList.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 
 #include <cstdint>
 #include <utility>

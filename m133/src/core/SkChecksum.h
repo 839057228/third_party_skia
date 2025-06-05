@@ -8,8 +8,8 @@
 #ifndef SkChecksum_DEFINED
 #define SkChecksum_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkString.h"
+#include "private/base/SkAPI.h"
 
 #include <cstddef>
 #include <cstdint>

@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTDArray.h"
-#include "src/base/SkTSort.h"
-#include "tests/Test.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTDArray.h"
+#include "base/SkTSort.h"
+#include "Test.h"
 
 #include <algorithm>
 #include <cstdint>

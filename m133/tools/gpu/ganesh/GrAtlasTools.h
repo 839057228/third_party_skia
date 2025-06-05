@@ -8,8 +8,8 @@
 #ifndef GrAtlasManagerTools_DEFINED
 #define GrAtlasManagerTools_DEFINED
 
-#include "src/gpu/ganesh/GrDrawOpAtlas.h"
-#include "src/gpu/ganesh/text/GrAtlasManager.h"
+#include "gpu/ganesh/GrDrawOpAtlas.h"
+#include "gpu/ganesh/text/GrAtlasManager.h"
 
 #include <cstddef>
 

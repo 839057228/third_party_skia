@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrYUVATextureProxies.h"
+#include "gpu/ganesh/GrYUVATextureProxies.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkColor.h"
+#include "core/SkTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkYUVAInfoLocation.h"
-#include "src/gpu/ganesh/GrTextureProxy.h"
+#include "gpu/ganesh/GrTextureProxy.h"
 
 #include <cstddef>
 #include <cstdint>

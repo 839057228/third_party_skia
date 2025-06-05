@@ -4,10 +4,10 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "modules/sksg/include/SkSGEffectNode.h"
+#include "sksg/include/SkSGEffectNode.h"
 
-#include "include/private/base/SkAssert.h"
-#include "modules/sksg/include/SkSGNode.h"
+#include "private/base/SkAssert.h"
+#include "sksg/include/SkSGNode.h"
 
 #include <utility>
 

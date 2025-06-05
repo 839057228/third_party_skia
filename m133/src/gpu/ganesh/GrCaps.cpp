@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrCaps.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkTextureCompressionType.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkColor.h"
+#include "core/SkRect.h"
+#include "core/SkSize.h"
+#include "core/SkTextureCompressionType.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "private/base/SkDebug.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/core/SkCompressedDataUtils.h"
-#include "src/gpu/ganesh/GrBackendUtils.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"
-#include "src/gpu/ganesh/GrSurface.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrWindowRectangles.h"
+#include "gpu/ganesh/GrBackendUtils.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"
+#include "gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrWindowRectangles.h"
 
 GrCaps::GrCaps(const GrContextOptions& options) {
     fNPOTTextureTileSupport = false;
@@ -178,7 +178,7 @@ void GrCaps::applyOptionsOverrides(const GrContextOptions& options) {
 
 
 #ifdef SK_ENABLE_DUMP_GPU
-#include "src/gpu/ganesh/GrTestUtils.h"
+#include "gpu/ganesh/GrTestUtils.h"
 #include "src/utils/SkJSONWriter.h"
 
 static SkString map_flags_to_string(uint32_t flags) {

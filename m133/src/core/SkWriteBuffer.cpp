@@ -5,28 +5,28 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkWriteBuffer.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkData.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkPoint3.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkMipmap.h"
-#include "src/core/SkPaintPriv.h"
-#include "src/core/SkPtrRecorder.h"
+#include "core/SkAlphaType.h"
+#include "core/SkData.h"
+#include "core/SkFlattenable.h"
+#include "core/SkImage.h"
+#include "core/SkPoint.h"
+#include "core/SkPoint3.h"
+#include "core/SkRect.h"
+#include "core/SkTypeface.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTFitsIn.h"
+#include "private/base/SkTo.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkMipmap.h"
+#include "core/SkPaintPriv.h"
+#include "core/SkPtrRecorder.h"
 #include "src/image/SkImage_Base.h"
 
 #if !defined(SK_DISABLE_LEGACY_PNG_WRITEBUFFER)
-#include "include/core/SkBitmap.h"
-#include "include/core/SkStream.h"
+#include "core/SkBitmap.h"
+#include "core/SkStream.h"
 #include "include/encode/SkPngEncoder.h"
 #endif
 

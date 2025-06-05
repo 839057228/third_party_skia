@@ -8,9 +8,9 @@
 #ifndef SkPicturePriv_DEFINED
 #define SkPicturePriv_DEFINED
 
-#include "include/core/SkFourByteTag.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkFourByteTag.h"
+#include "core/SkPicture.h"
+#include "core/SkRefCnt.h"
 
 #include <atomic>
 #include <cstdint>
@@ -158,7 +158,7 @@ public:
         //
         // Steps on how to find which oldestSupportedSkpVersion to use:
         // 1) Find the git hash when the desired kMin_Version was the kCurrent_Version from the
-        //    git logs: https://skia.googlesource.com/skia/+log/main/src/core/SkPicturePriv.h
+        //    git logs: https://skia.googlesource.com/skia/+log/main/core/SkPicturePriv.h
         //    Eg: https://skia.googlesource.com/skia/+/bfd330d081952424a93d51715653e4d1314d4822%5E%21/#F1
         //
         // 2) Use that git hash to find the SKP asset version number at that time here:

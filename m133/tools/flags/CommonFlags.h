@@ -6,9 +6,9 @@
  */
 #pragma once
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkTArray.h"
-#include "tools/flags/CommandLineFlags.h"
+#include "core/SkString.h"
+#include "private/base/SkTArray.h"
+#include "CommandLineFlags.h"
 
 namespace CommonFlags {
 /**

@@ -8,15 +8,15 @@
 #ifndef SkCanvasStack_DEFINED
 #define SkCanvasStack_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTypeTraits.h"
-#include "include/utils/SkNWayCanvas.h"
+#include "core/SkCanvas.h"
+#include "core/SkM44.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkRegion.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTypeTraits.h"
+#include "utils/SkNWayCanvas.h"
 
 #include <memory>
 #include <type_traits>

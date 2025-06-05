@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkShader.h"
+#include "core/SkBitmap.h"
+#include "core/SkColor.h"
+#include "core/SkFlattenable.h"
+#include "core/SkImage.h"
+#include "core/SkImageFilter.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkShader.h"
 #include "include/effects/SkImageFilters.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 static void test_flattenable(skiatest::Reporter* r,
                              const SkFlattenable* f,

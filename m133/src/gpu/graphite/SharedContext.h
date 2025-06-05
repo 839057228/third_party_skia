@@ -9,10 +9,10 @@
 #define skgpu_graphite_SharedContext_DEFINED
 
 #include <memory>
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
 
-#include "include/gpu/graphite/GraphiteTypes.h"
+#include "gpu/graphite/GraphiteTypes.h"
 #include "src/gpu/graphite/GlobalCache.h"
 #include "src/gpu/graphite/ShaderCodeDictionary.h"
 

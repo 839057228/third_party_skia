@@ -8,12 +8,12 @@
 #ifndef SkSVGNode_DEFINED
 #define SkSVGNode_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
-#include "modules/svg/include/SkSVGAttribute.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
+#include "svg/include/SkSVGAttribute.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGTypes.h"
 
 #include <utility>
 

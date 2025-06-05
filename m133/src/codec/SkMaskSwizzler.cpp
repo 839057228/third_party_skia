@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkMaskSwizzler.h"
+#include "codec/SkMaskSwizzler.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRect.h"
-#include "include/private/SkColorData.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/core/SkMasks.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColor.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRect.h"
+#include "private/SkColorData.h"
+#include "codec/SkCodecPriv.h"
+#include "core/SkMasks.h"
 
 static void swizzle_mask16_to_rgba_opaque(
         void* dstRow, const uint8_t* srcRow, int width, SkMasks* masks,

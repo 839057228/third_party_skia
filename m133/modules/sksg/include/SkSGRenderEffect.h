@@ -8,19 +8,19 @@
 #ifndef SkSGRenderEffect_DEFINED
 #define SkSGRenderEffect_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkBlender.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkTileMode.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/private/base/SkAssert.h"
-#include "modules/sksg/include/SkSGEffectNode.h"
-#include "modules/sksg/include/SkSGNode.h"
+#include "core/SkBlendMode.h"
+#include "core/SkBlender.h"
+#include "core/SkColor.h"
+#include "core/SkImageFilter.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
+#include "core/SkTileMode.h"
+#include "effects/SkImageFilters.h"
+#include "private/base/SkAssert.h"
+#include "SkSGEffectNode.h"
+#include "SkSGNode.h"
 
 #include <optional>
 

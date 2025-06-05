@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathBuilder.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkPathBuilder.h"
 
 DEF_SIMPLE_GM(crbug_847759, canvas, 500, 500) {
     // This path exposed an issue in AAHairlinePathRenderer. When converting from cubics to quads

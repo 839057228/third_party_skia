@@ -4,19 +4,19 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/ops/DashLinePathRenderer.h"
+#include "gpu/ganesh/ops/DashLinePathRenderer.h"
 
-#include "include/core/SkPoint.h"
-#include "include/gpu/ganesh/GrRecordingContext.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrAuditTrail.h"
-#include "src/gpu/ganesh/GrRecordingContextPriv.h"
-#include "src/gpu/ganesh/GrStyle.h"
-#include "src/gpu/ganesh/SurfaceDrawContext.h"
-#include "src/gpu/ganesh/geometry/GrStyledShape.h"
-#include "src/gpu/ganesh/ops/DashOp.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "core/SkPoint.h"
+#include "gpu/ganesh/GrRecordingContext.h"
+#include "private/base/SkAssert.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrAuditTrail.h"
+#include "gpu/ganesh/GrRecordingContextPriv.h"
+#include "gpu/ganesh/GrStyle.h"
+#include "gpu/ganesh/SurfaceDrawContext.h"
+#include "gpu/ganesh/geometry/GrStyledShape.h"
+#include "gpu/ganesh/ops/DashOp.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 #include <utility>
 

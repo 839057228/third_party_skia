@@ -8,10 +8,10 @@
 #ifndef GrDstProxyView_DEFINED
 #define GrDstProxyView_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/private/base/SkTypeTraits.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
+#include "core/SkPoint.h"
+#include "private/base/SkTypeTraits.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
 
 #include <type_traits>
 #include <utility>

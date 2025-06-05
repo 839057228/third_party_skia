@@ -8,7 +8,7 @@
 #ifndef SkSLSampleUsage_DEFINED
 #define SkSLSampleUsage_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 namespace SkSL {
 

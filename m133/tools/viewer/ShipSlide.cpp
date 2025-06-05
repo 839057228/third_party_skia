@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkRSXform.h"
-#include "include/core/SkSurface.h"
-#include "src/core/SkPaintPriv.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkRSXform.h"
+#include "core/SkSurface.h"
+#include "core/SkPaintPriv.h"
 #include "tools/DecodeUtils.h"
 #include "tools/Resources.h"
 #include "tools/timer/Timer.h"

@@ -9,9 +9,9 @@
 #ifndef SkJpegPriv_DEFINED
 #define SkJpegPriv_DEFINED
 
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkStream.h"
-#include "include/private/base/SkTArray.h"
+#include "codec/SkEncodedOrigin.h"
+#include "core/SkStream.h"
+#include "private/base/SkTArray.h"
 
 #include <setjmp.h>
 // stdio is needed for jpeglib

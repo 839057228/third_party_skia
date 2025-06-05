@@ -8,7 +8,7 @@
 #ifndef GrOvalEffect_DEFINED
 #define GrOvalEffect_DEFINED
 
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
 
 #include <memory>
 

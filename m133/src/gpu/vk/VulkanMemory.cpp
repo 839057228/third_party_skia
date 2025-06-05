@@ -5,12 +5,12 @@
 * found in the LICENSE file.
 */
 
-#include "include/core/SkTypes.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/vk/VulkanMemoryAllocator.h"
-#include "include/gpu/vk/VulkanTypes.h"
-#include "src/gpu/ganesh/vk/GrVkUtil.h"
-#include "src/gpu/vk/VulkanMemory.h"
+#include "core/SkTypes.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/vk/VulkanMemoryAllocator.h"
+#include "gpu/vk/VulkanTypes.h"
+#include "gpu/ganesh/vk/GrVkUtil.h"
+#include "gpu/vk/VulkanMemory.h"
 
 #include <cstdint>
 #include <cstring>

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGAttribute.h"
+#include "svg/include/SkSVGAttribute.h"
 
-#include "include/core/SkColor.h"
+#include "core/SkColor.h"
 
 SkSVGPresentationAttributes SkSVGPresentationAttributes::MakeInitial() {
     SkSVGPresentationAttributes result;

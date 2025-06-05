@@ -8,13 +8,13 @@
 #ifndef SkLocalMatrixShader_DEFINED
 #define SkLocalMatrixShader_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkTypes.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkColor.h"
+#include "core/SkFlattenable.h"
+#include "core/SkMatrix.h"
+#include "core/SkRefCnt.h"
+#include "core/SkShader.h"
+#include "core/SkTypes.h"
+#include "shaders/SkShaderBase.h"
 
 #include <type_traits>
 #include <utility>

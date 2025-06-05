@@ -7,8 +7,8 @@
 #ifndef GrAHardwareBufferImageGenerator_DEFINED
 #define GrAHardwareBufferImageGenerator_DEFINED
 
-#include "include/private/gpu/ganesh/GrTextureGenerator.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "private/gpu/ganesh/GrTextureGenerator.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 
 class GrGpuResource;
 class GrSurfaceProxyView;

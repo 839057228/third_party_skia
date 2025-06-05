@@ -9,9 +9,9 @@
 #define GrMtlTexture_DEFINED
 
 #import <Metal/Metal.h>
-#include "include/gpu/ganesh/SkImageGanesh.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/mtl/GrMtlAttachment.h"
+#include "gpu/ganesh/SkImageGanesh.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/mtl/GrMtlAttachment.h"
 
 class GrMtlGpu;
 

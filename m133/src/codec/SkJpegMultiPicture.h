@@ -8,7 +8,7 @@
 #ifndef SkJpegMultiPicture_codec_DEFINED
 #define SkJpegMultiPicture_codec_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 
 #include <cstdint>
 #include <memory>

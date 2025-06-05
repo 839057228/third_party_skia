@@ -8,16 +8,16 @@
 #ifndef GrDirectContextPriv_DEFINED
 #define GrDirectContextPriv_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkSurface.h"
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "include/gpu/ganesh/GrContextThreadSafeProxy.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTArray.h"
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/GrRecordingContextPriv.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
+#include "core/SkSurface.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/GrContextThreadSafeProxy.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTArray.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/GrRecordingContextPriv.h"
 
 #include <cstddef>
 #include <memory>

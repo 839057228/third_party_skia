@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_DrawPassCommands_DEFINED
 #define skgpu_graphite_DrawPassCommands_DEFINED
 
-#include "include/core/SkRect.h"
+#include "core/SkRect.h"
 #include "src/base/SkArenaAlloc.h"
 #include "src/base/SkTBlockList.h"
 #include "src/gpu/graphite/CommandTypes.h"

@@ -8,11 +8,11 @@
 #ifndef SkSVGOpenTypeSVGDecoder_DEFINED
 #define SkSVGOpenTypeSVGDecoder_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkOpenTypeSVGDecoder.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
+#include "core/SkColor.h"
+#include "core/SkOpenTypeSVGDecoder.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
 
 #include <cstddef>
 #include <cstdint>

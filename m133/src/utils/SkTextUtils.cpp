@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/utils/SkTextUtils.h"
+#include "utils/SkTextUtils.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTextBlob.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/core/SkFontPriv.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "core/SkTextBlob.h"
+#include "private/base/SkTemplates.h"
+#include "core/SkFontPriv.h"
 
 using namespace skia_private;
 

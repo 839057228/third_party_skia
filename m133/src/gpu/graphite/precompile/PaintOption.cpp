@@ -7,10 +7,10 @@
 
 #include "src/gpu/graphite/precompile/PaintOption.h"
 
-#include "include/core/SkBlender.h"
-#include "include/gpu/graphite/precompile/PrecompileBlender.h"
-#include "include/gpu/graphite/precompile/PrecompileColorFilter.h"
-#include "include/gpu/graphite/precompile/PrecompileShader.h"
+#include "core/SkBlender.h"
+#include "gpu/graphite/precompile/PrecompileBlender.h"
+#include "gpu/graphite/precompile/PrecompileColorFilter.h"
+#include "gpu/graphite/precompile/PrecompileShader.h"
 #include "src/gpu/graphite/KeyContext.h"
 #include "src/gpu/graphite/KeyHelpers.h"
 #include "src/gpu/graphite/PaintParams.h"

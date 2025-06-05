@@ -4,16 +4,16 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/codec/SkHeifCodec.h"
+#include "codec/SkHeifCodec.h"
 
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkEncodedImageFormat.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkColorData.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkEndian.h"
-#include "src/codec/SkCodecPriv.h"
+#include "codec/SkCodec.h"
+#include "codec/SkEncodedImageFormat.h"
+#include "core/SkStream.h"
+#include "core/SkTypes.h"
+#include "private/SkColorData.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkEndian.h"
+#include "codec/SkCodecPriv.h"
 
 #if !defined(WIN32) && !defined(_WIN32) && !defined(__WIN32__)
 #include <dlfcn.h>

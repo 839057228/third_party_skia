@@ -8,10 +8,10 @@
 #ifndef GrGradientShader_DEFINE
 #define GrGradientShader_DEFINE
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
 #include "src/shaders/gradients/SkLinearGradient.h"
 
 #include <memory>

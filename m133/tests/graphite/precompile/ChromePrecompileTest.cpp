@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "tests/Test.h"
+#include "Test.h"
 
 #if defined(SK_GRAPHITE)
 

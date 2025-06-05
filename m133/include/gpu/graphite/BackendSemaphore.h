@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_BackendSemaphore_DEFINED
 #define skgpu_graphite_BackendSemaphore_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/graphite/GraphiteTypes.h"
+#include "core/SkRefCnt.h"
+#include "gpu/graphite/GraphiteTypes.h"
 #include "include/private/base/SkAnySubclass.h"
 
 namespace skgpu::graphite {

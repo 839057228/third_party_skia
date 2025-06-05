@@ -8,14 +8,14 @@
 #ifndef SkShaper_DEFINED
 #define SkShaper_DEFINED
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFourByteTag.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTextBlob.h"
-#include "include/core/SkTypes.h"
+#include "core/SkFont.h"
+#include "core/SkFourByteTag.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
+#include "core/SkTextBlob.h"
+#include "core/SkTypes.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -27,7 +27,7 @@ class SkFontStyle;
 #if defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
 class SkFontMgr;
 #else
-#include "include/core/SkFontMgr.h"
+#include "core/SkFontMgr.h"
 #endif
 
 #ifdef ENABLE_DRAWING_ADAPTER

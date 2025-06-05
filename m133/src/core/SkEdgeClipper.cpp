@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkEdgeClipper.h"
+#include "core/SkEdgeClipper.h"
 
-#include "include/core/SkRect.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkMacros.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkLineClipper.h"
-#include "src/core/SkPathPriv.h"
+#include "core/SkRect.h"
+#include "core/SkTypes.h"
+#include "private/base/SkMacros.h"
+#include "core/SkGeometry.h"
+#include "core/SkLineClipper.h"
+#include "core/SkPathPriv.h"
 
 #include <algorithm>
 #include <cstring>

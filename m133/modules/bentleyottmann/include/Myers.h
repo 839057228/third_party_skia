@@ -4,8 +4,8 @@
 #ifndef Myers_DEFINED
 #define Myers_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkSpan.h"
+#include "private/base/SkAssert.h"
 
 #include <algorithm>
 #include <cstddef>

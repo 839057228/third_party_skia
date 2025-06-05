@@ -7,13 +7,13 @@
 
 #include "tools/graphite/GraphiteToolUtils.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkTiledImageUtils.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkTiledImageUtils.h"
 #include "include/gpu/graphite/Image.h"
 #include "include/gpu/graphite/ImageProvider.h"
 #include "include/gpu/graphite/Recorder.h"
-#include "src/core/SkLRUCache.h"
+#include "core/SkLRUCache.h"
 
 namespace {
 // Currently, we give each new Recorder its own ImageProvider. This means we don't have to deal

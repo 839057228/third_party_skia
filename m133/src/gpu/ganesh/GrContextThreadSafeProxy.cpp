@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/ganesh/GrContextThreadSafeProxy.h"
+#include "gpu/ganesh/GrContextThreadSafeProxy.h"
 
-#include "include/core/SkImageInfo.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
+#include "core/SkImageInfo.h"
+#include "gpu/ganesh/GrBackendSurface.h"
 #include "include/private/chromium/GrSurfaceCharacterization.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrContextThreadSafeProxyPriv.h"
-#include "src/gpu/ganesh/GrThreadSafeCache.h"
-#include "src/gpu/ganesh/GrThreadSafePipelineBuilder.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrContextThreadSafeProxyPriv.h"
+#include "gpu/ganesh/GrThreadSafeCache.h"
+#include "gpu/ganesh/GrThreadSafePipelineBuilder.h"
 #include "src/text/gpu/TextBlobRedrawCoordinator.h"
 
 #include <memory>

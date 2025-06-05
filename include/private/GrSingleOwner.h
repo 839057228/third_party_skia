@@ -11,8 +11,8 @@
 #include "include/core/SkTypes.h"
 
 #if defined(SK_DEBUG) || defined(SKIA_OHOS_SINGLE_OWNER)
-#include "include/private/SkMutex.h"
-#include "include/private/SkThreadID.h"
+#include "private/SkMutex.h"
+#include "private/SkThreadID.h"
 
 #ifdef SKIA_OHOS_SINGLE_OWNER
 #include <thread>

@@ -7,9 +7,9 @@
 #ifndef SkGaussianColorFilter_DEFINED
 #define SkGaussianColorFilter_DEFINED
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkTypes.h"
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "core/SkFlattenable.h"
+#include "core/SkTypes.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 
 class SkReadBuffer;
 class SkWriteBuffer;

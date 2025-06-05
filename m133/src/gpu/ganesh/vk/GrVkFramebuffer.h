@@ -8,13 +8,13 @@
 #ifndef GrVkFramebuffer_DEFINED
 #define GrVkFramebuffer_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
-#include "src/gpu/ganesh/GrManagedResource.h"
-#include "src/gpu/ganesh/vk/GrVkManagedResource.h"
-#include "src/gpu/ganesh/vk/GrVkResourceProvider.h"
+#include "gpu/ganesh/GrManagedResource.h"
+#include "gpu/ganesh/vk/GrVkManagedResource.h"
+#include "gpu/ganesh/vk/GrVkResourceProvider.h"
 
 #include <cinttypes>
 #include <cstdint>

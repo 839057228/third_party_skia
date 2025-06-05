@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathUtils.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkStrokeRec.h"
-#include "src/base/SkFloatBits.h"
-#include "src/core/SkPathPriv.h"
-#include "tests/Test.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPathUtils.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkStrokeRec.h"
+#include "base/SkFloatBits.h"
+#include "core/SkPathPriv.h"
+#include "Test.h"
 
 #include <array>
 #include <cstddef>

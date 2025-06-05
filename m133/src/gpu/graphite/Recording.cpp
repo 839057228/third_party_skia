@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/graphite/Recording.h"
+#include "gpu/graphite/Recording.h"
 
 #include "src/core/SkChecksum.h"
 #include "src/gpu/RefCntedCallback.h"

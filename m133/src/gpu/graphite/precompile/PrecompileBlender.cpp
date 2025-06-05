@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/graphite/precompile/PrecompileBlender.h"
+#include "gpu/graphite/precompile/PrecompileBlender.h"
 
 #include "include/effects/SkRuntimeEffect.h"
-#include "include/gpu/graphite/precompile/PrecompileRuntimeEffect.h"
+#include "gpu/graphite/precompile/PrecompileRuntimeEffect.h"
 #include "src/core/SkKnownRuntimeEffects.h"
 #include "src/gpu/Blend.h"
 #include "src/gpu/graphite/PaintParams.h"

@@ -6,10 +6,10 @@
  */
 // This file does not have include guards because it is not meant to be used on its own.
 
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRect.h"
-#include "include/private/base/SkAssert.h"
-#include "src/core/SkMask.h"
+#include "core/SkPixmap.h"
+#include "core/SkRect.h"
+#include "private/base/SkAssert.h"
+#include "core/SkMask.h"
 
 #include <cstddef>
 #include <cstdint>

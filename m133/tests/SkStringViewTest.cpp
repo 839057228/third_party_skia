@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkStringView.h"
-#include "tests/Test.h"
+#include "base/SkStringView.h"
+#include "Test.h"
 
 #include <string>
 #include <string_view>

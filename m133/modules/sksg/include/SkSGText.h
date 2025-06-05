@@ -8,17 +8,17 @@
 #ifndef SkSGText_DEFINED
 #define SkSGText_DEFINED
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
-#include "include/utils/SkTextUtils.h"
-#include "modules/sksg/include/SkSGGeometryNode.h"
-#include "modules/sksg/include/SkSGNode.h"
+#include "core/SkFont.h"
+#include "core/SkFontTypes.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
+#include "utils/SkTextUtils.h"
+#include "SkSGGeometryNode.h"
+#include "SkSGNode.h"
 
 class SkCanvas;
 class SkMatrix;

@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrTextureProxy.h"
-#include "src/gpu/ganesh/GrTextureProxyPriv.h"
+#include "gpu/ganesh/GrTextureProxy.h"
+#include "gpu/ganesh/GrTextureProxyPriv.h"
 
-#include "include/core/SkSize.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "src/gpu/SkBackingFit.h"
-#include "src/gpu/ganesh/GrDeferredProxyUploader.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrGpuResourcePriv.h"
-#include "src/gpu/ganesh/GrProxyProvider.h"
-#include "src/gpu/ganesh/GrSurface.h"
-#include "src/gpu/ganesh/GrSurfaceProxyPriv.h"
-#include "src/gpu/ganesh/GrTexture.h"
+#include "core/SkSize.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/SkBackingFit.h"
+#include "gpu/ganesh/GrDeferredProxyUploader.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrGpuResourcePriv.h"
+#include "gpu/ganesh/GrProxyProvider.h"
+#include "gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/GrSurfaceProxyPriv.h"
+#include "gpu/ganesh/GrTexture.h"
 
 #include <utility>
 

@@ -8,12 +8,12 @@
 #ifndef GrBackendSurfacePriv_DEFINED
 #define GrBackendSurfacePriv_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/MutableTextureState.h"  // IWYU pragma: keep
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkRefCnt.h"
+#include "gpu/MutableTextureState.h"  // IWYU pragma: keep
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 
 #include <cstddef>
 #include <cstdint>

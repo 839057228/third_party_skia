@@ -4,13 +4,13 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/gpu/ganesh/mtl/GrMtlDirectContext.h"
+#include "gpu/ganesh/mtl/GrMtlDirectContext.h"
 
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/gpu/ganesh/mtl/GrMtlBackendContext.h"
-#include "src/gpu/ganesh/GrContextThreadSafeProxyPriv.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/mtl/GrMtlTrampoline.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/mtl/GrMtlBackendContext.h"
+#include "gpu/ganesh/GrContextThreadSafeProxyPriv.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/mtl/GrMtlTrampoline.h"
 
 namespace GrDirectContexts {
 sk_sp<GrDirectContext> MakeMetal(const GrMtlBackendContext& backendContext) {

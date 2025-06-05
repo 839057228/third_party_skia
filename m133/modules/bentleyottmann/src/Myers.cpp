@@ -1,12 +1,12 @@
 // Copyright 2023 Google LLC
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "modules/bentleyottmann/include/Myers.h"
+#include "bentleyottmann/include/Myers.h"
 
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "modules/bentleyottmann/include/Int96.h"
+#include "core/SkSpan.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "bentleyottmann/include/Int96.h"
 
 #include <algorithm>
 #include <climits>

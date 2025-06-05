@@ -7,9 +7,9 @@
 #ifndef SkPDFBitmap_DEFINED
 #define SkPDFBitmap_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "src/core/SkChecksum.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkChecksum.h"
 
 #include <cstdint>
 

@@ -8,10 +8,10 @@
 #ifndef GrVkDescriptorSetManager_DEFINED
 #define GrVkDescriptorSetManager_DEFINED
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTArray.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTArray.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
-#include "src/gpu/ganesh/GrResourceHandle.h"
+#include "gpu/ganesh/GrResourceHandle.h"
 
 #include <cstddef>
 #include <cstdint>

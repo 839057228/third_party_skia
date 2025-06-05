@@ -8,13 +8,13 @@
 #ifndef SkRuntimeColorFilter_DEFINED
 #define SkRuntimeColorFilter_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
+#include "core/SkData.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
 #include "include/effects/SkRuntimeEffect.h"
-#include "include/private/base/SkDebug.h"
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "private/base/SkDebug.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 
 #include <vector>
 

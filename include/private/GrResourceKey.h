@@ -11,9 +11,9 @@
 #include "include/core/SkData.h"
 #include "include/core/SkString.h"
 #include "include/gpu/GrTypes.h"
-#include "include/private/SkOnce.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
+#include "private/SkOnce.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
 
 #include <new>
 

@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_precompile_PrecompileColorFilter_DEFINED
 #define skgpu_graphite_precompile_PrecompileColorFilter_DEFINED
 
-#include "include/gpu/graphite/precompile/PrecompileBase.h"
+#include "gpu/graphite/precompile/PrecompileBase.h"
 
 enum class SkBlendMode;
 

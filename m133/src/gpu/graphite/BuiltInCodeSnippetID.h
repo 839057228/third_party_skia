@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_BuiltInCodeSnippetID_DEFINED
 #define skgpu_graphite_BuiltInCodeSnippetID_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 namespace skgpu::graphite {
 

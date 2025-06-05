@@ -21,9 +21,9 @@
 #include "securec.h"
 
 #ifdef USE_M133_SKIA
-#include "include/private/base/SkOnce.h"
+#include "private/base/SkOnce.h"
 #else
-#include "include/private/SkOnce.h"
+#include "private/SkOnce.h"
 #endif
 
 #ifdef SK_BUILD_FONT_MGR_FOR_OHOS

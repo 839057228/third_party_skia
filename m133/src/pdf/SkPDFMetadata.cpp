@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFMetadata.h"
+#include "pdf/SkPDFMetadata.h"
 
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/docs/SkPDFDocument.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkTime.h"
-#include "src/base/SkUtils.h"
-#include "src/core/SkMD5.h"
-#include "src/pdf/SkPDFTypes.h"
-#include "src/pdf/SkPDFUtils.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "docs/SkPDFDocument.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
+#include "base/SkTime.h"
+#include "base/SkUtils.h"
+#include "core/SkMD5.h"
+#include "pdf/SkPDFTypes.h"
+#include "pdf/SkPDFUtils.h"
 
 #include <cstdint>
 #include <cstring>

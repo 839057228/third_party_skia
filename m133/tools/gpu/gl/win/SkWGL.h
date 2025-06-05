@@ -7,8 +7,8 @@
 #ifndef SkWGL_DEFINED
 #define SkWGL_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/base/SkLeanWindows.h"
+#include "core/SkRefCnt.h"
+#include "base/SkLeanWindows.h"
 
 /**
  * Working with WGL extensions can be a pain. Among the reasons is that you must

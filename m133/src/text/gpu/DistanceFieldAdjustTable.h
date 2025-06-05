@@ -8,7 +8,7 @@
 #ifndef sktext_gpu_DistanceFieldAdjustTable_DEFINED
 #define sktext_gpu_DistanceFieldAdjustTable_DEFINED
 
-#include "include/core/SkScalar.h"
+#include "core/SkScalar.h"
 
 template <typename T> class SkNoDestructor;
 

@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkBigPicture.h"
+#include "core/SkBigPicture.h"
 
-#include "include/core/SkBBHFactory.h"
-#include "include/core/SkCanvas.h"
-#include "include/private/base/SkAssert.h"
-#include "src/core/SkRecord.h"
-#include "src/core/SkRecordDraw.h"
-#include "src/core/SkRecords.h"
+#include "core/SkBBHFactory.h"
+#include "core/SkCanvas.h"
+#include "private/base/SkAssert.h"
+#include "core/SkRecord.h"
+#include "core/SkRecordDraw.h"
+#include "core/SkRecords.h"
 
 #include <utility>
 

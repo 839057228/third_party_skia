@@ -8,15 +8,15 @@
 #ifndef AtlasPathRenderer_DEFINED
 #define AtlasPathRenderer_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkTArray.h"
 #include "src/core/SkChecksum.h"
 #include "src/core/SkIPoint16.h"
 #include "src/core/SkTHash.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
-#include "src/gpu/ganesh/GrOnFlushResourceProvider.h"
-#include "src/gpu/ganesh/PathRenderer.h"
-#include "src/gpu/ganesh/ops/AtlasRenderTask.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrOnFlushResourceProvider.h"
+#include "gpu/ganesh/PathRenderer.h"
+#include "gpu/ganesh/ops/AtlasRenderTask.h"
 
 #include <cstdint>
 #include <cstring>

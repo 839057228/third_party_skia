@@ -8,9 +8,9 @@
 #ifndef MemoryCache_DEFINED
 #define MemoryCache_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "src/core/SkChecksum.h"
+#include "core/SkData.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "core/SkChecksum.h"
 
 #include <unordered_map>
 

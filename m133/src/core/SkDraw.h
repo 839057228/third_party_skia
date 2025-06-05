@@ -10,12 +10,12 @@
 #ifndef SkDraw_DEFINED
 #define SkDraw_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "src/base/SkZip.h"
-#include "src/core/SkDrawBase.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "base/SkZip.h"
+#include "core/SkDrawBase.h"
 #include <cstddef>
 
 class SkArenaAlloc;

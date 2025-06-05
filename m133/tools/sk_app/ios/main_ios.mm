@@ -5,7 +5,7 @@
 * found in the LICENSE file.
 */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #include "tools/sk_app/Application.h"
 #include "tools/sk_app/ios/Window_ios.h"
 

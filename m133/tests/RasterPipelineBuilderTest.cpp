@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkStream.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/base/SkStringView.h"
-#include "src/core/SkRasterPipeline.h"
+#include "core/SkStream.h"
+#include "base/SkArenaAlloc.h"
+#include "base/SkStringView.h"
+#include "core/SkRasterPipeline.h"
 #include "src/sksl/codegen/SkSLRasterPipelineBuilder.h"
 #include "src/sksl/tracing/SkSLDebugTracePriv.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 static sk_sp<SkData> get_program_dump(SkSL::RP::Program& program) {
     SkDynamicMemoryWStream stream;

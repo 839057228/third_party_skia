@@ -8,15 +8,15 @@
 #ifndef GrOpsRenderPass_DEFINED
 #define GrOpsRenderPass_DEFINED
 
-#include "include/core/SkDrawable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrBuffer.h"
-#include "src/gpu/ganesh/GrDeferredUpload.h"
-#include "src/gpu/ganesh/GrXferProcessor.h"
+#include "core/SkDrawable.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrBuffer.h"
+#include "gpu/ganesh/GrDeferredUpload.h"
+#include "gpu/ganesh/GrXferProcessor.h"
 
 #include <array>
 #include <cstddef>

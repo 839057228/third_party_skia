@@ -8,15 +8,15 @@
 #ifndef sktext_gpu_TextBlob_DEFINED
 #define sktext_gpu_TextBlob_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkTInternalLList.h"
-#include "src/core/SkMaskFilterBase.h"
+#include "core/SkColor.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkSurfaceProps.h"
+#include "private/base/SkTo.h"
+#include "base/SkTInternalLList.h"
+#include "core/SkMaskFilterBase.h"
 #include "src/text/gpu/SubRunAllocator.h"
 #include "src/text/gpu/SubRunContainer.h"
 

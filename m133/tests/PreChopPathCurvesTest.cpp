@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
 #include "src/gpu/tessellate/Tessellation.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 namespace skgpu::tess {
 

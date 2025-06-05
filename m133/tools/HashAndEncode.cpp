@@ -1,13 +1,13 @@
 // Copyright 2019 Google LLC.
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "tools/HashAndEncode.h"
+#include "HashAndEncode.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkString.h"
-#include "include/encode/SkICC.h"
-#include "modules/skcms/skcms.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkString.h"
+#include "encode/SkICC.h"
+#include "skcms/skcms.h"
 
 #include <png.h>
 

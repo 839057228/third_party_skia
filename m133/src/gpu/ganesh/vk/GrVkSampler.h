@@ -8,14 +8,14 @@
 #ifndef GrVkSampler_DEFINED
 #define GrVkSampler_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMacros.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMacros.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
 #include "src/core/SkChecksum.h"
-#include "src/gpu/ganesh/GrManagedResource.h"
-#include "src/gpu/ganesh/vk/GrVkManagedResource.h"
-#include "src/gpu/ganesh/vk/GrVkSamplerYcbcrConversion.h"
+#include "gpu/ganesh/GrManagedResource.h"
+#include "gpu/ganesh/vk/GrVkManagedResource.h"
+#include "gpu/ganesh/vk/GrVkSamplerYcbcrConversion.h"
 
 #include <atomic>
 #include <cinttypes>

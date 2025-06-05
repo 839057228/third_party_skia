@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPoint.h"
-#include "src/base/SkRandom.h"
-#include "src/base/SkUtils.h"
-#include "src/base/SkVx.h"
-#include "tests/Test.h"
+#include "core/SkPoint.h"
+#include "base/SkRandom.h"
+#include "base/SkUtils.h"
+#include "base/SkVx.h"
+#include "Test.h"
 
 #include <numeric>
 

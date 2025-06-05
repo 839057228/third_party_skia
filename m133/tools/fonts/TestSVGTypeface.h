@@ -8,22 +8,22 @@
 #ifndef TestSVGTypeface_DEFINED
 #define TestSVGTypeface_DEFINED
 
-#include "include/core/SkFontArguments.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
+#include "core/SkFontArguments.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkPaint.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkSpan.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
 #include "include/pathops/SkPathOps.h"
-#include "include/private/base/SkMutex.h"
-#include "include/private/base/SkTArray.h"
-#include "src/core/SkTHash.h"
+#include "private/base/SkMutex.h"
+#include "private/base/SkTArray.h"
+#include "core/SkTHash.h"
 
 #include <memory>
 

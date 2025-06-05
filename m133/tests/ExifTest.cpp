@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/codec/SkWebpDecoder.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkStream.h"
+#include "codec/SkCodec.h"
+#include "codec/SkEncodedOrigin.h"
+#include "codec/SkWebpDecoder.h"
+#include "core/SkBitmap.h"
+#include "core/SkImage.h"
+#include "core/SkSize.h"
+#include "core/SkStream.h"
 #include "include/encode/SkJpegEncoder.h"
-#include "include/private/SkExif.h"
-#include "tests/Test.h"
+#include "private/SkExif.h"
+#include "Test.h"
 #include "tools/Resources.h"
 
 #include <memory>

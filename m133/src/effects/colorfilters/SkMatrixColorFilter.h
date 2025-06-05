@@ -8,9 +8,9 @@
 #ifndef SkMatrixColorFilter_DEFINED
 #define SkMatrixColorFilter_DEFINED
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkFlattenable.h"
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "core/SkColorFilter.h"
+#include "core/SkFlattenable.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 
 #include <cstdint>
 

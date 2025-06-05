@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/mock/GrMockCaps.h"
+#include "gpu/ganesh/mock/GrMockCaps.h"
 
-#include "include/private/base/SkDebug.h"
+#include "private/base/SkDebug.h"
 #include "src/base/SkMathPriv.h"
-#include "src/gpu/ganesh/GrProgramDesc.h"
-#include "src/gpu/ganesh/TestFormatColorTypeCombination.h"
+#include "gpu/ganesh/GrProgramDesc.h"
+#include "gpu/ganesh/TestFormatColorTypeCombination.h"
 
 int GrMockCaps::getRenderTargetSampleCount(int requestCount, GrColorType ct) const {
     requestCount = std::max(requestCount, 1);

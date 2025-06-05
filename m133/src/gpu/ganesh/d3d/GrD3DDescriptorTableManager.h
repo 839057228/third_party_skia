@@ -8,7 +8,7 @@
 #ifndef GrD3DGpuDescriptorTableManager_DEFINED
 #define GrD3DGpuDescriptorTableManager_DEFINED
 
-#include "src/gpu/ganesh/d3d/GrD3DDescriptorHeap.h"
+#include "gpu/ganesh/d3d/GrD3DDescriptorHeap.h"
 #include <vector>
 
 class GrD3DCommandList;

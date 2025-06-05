@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGImage.h"
+#include "svg/include/SkSVGImage.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkAssert.h"
-#include "modules/skresources/include/SkResources.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "src/utils/SkOSPath.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkMatrix.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkString.h"
+#include "private/base/SkAssert.h"
+#include "skresources/include/SkResources.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "utils/SkOSPath.h"
 
 #include <utility>
 

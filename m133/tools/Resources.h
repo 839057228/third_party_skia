@@ -8,9 +8,9 @@
 #ifndef Resources_DEFINED
 #define Resources_DEFINED
 
-#include "include/core/SkData.h"  // IWYU pragma: keep
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
+#include "core/SkData.h"  // IWYU pragma: keep
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
 
 #include <memory>
 #include <string>

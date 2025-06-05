@@ -4,16 +4,16 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkShader.h"
+#include "core/SkShader.h"
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRefCnt.h"
-#include "src/shaders/SkColorFilterShader.h"
-#include "src/shaders/SkLocalMatrixShader.h"
-#include "src/shaders/SkShaderBase.h"
-#include "src/shaders/SkWorkingColorSpaceShader.h"
+#include "core/SkColorFilter.h"
+#include "core/SkColorSpace.h"
+#include "core/SkMatrix.h"
+#include "core/SkRefCnt.h"
+#include "shaders/SkColorFilterShader.h"
+#include "shaders/SkLocalMatrixShader.h"
+#include "shaders/SkShaderBase.h"
+#include "shaders/SkWorkingColorSpaceShader.h"
 
 #include <utility>
 

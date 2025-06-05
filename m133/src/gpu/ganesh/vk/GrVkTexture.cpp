@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/vk/GrVkTexture.h"
+#include "gpu/ganesh/vk/GrVkTexture.h"
 
-#include "include/core/SkSize.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/MutableTextureState.h"
-#include "include/gpu/ganesh/vk/GrVkTypes.h"
-#include "include/gpu/vk/VulkanTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "src/gpu/ganesh/GrAttachment.h"
-#include "src/gpu/ganesh/GrSurface.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/vk/GrVkBackendSurfacePriv.h"
-#include "src/gpu/ganesh/vk/GrVkDescriptorSet.h"
-#include "src/gpu/ganesh/vk/GrVkGpu.h"
-#include "src/gpu/ganesh/vk/GrVkUtil.h"
-#include "src/gpu/vk/VulkanUtilsPriv.h"
+#include "core/SkSize.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/MutableTextureState.h"
+#include "gpu/ganesh/vk/GrVkTypes.h"
+#include "gpu/vk/VulkanTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "gpu/ganesh/GrAttachment.h"
+#include "gpu/ganesh/GrSurface.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/vk/GrVkBackendSurfacePriv.h"
+#include "gpu/ganesh/vk/GrVkDescriptorSet.h"
+#include "gpu/ganesh/vk/GrVkGpu.h"
+#include "gpu/ganesh/vk/GrVkUtil.h"
+#include "gpu/vk/VulkanUtilsPriv.h"
 
 #define VK_CALL(GPU, X) GR_VK_CALL(GPU->vkInterface(), X)
 

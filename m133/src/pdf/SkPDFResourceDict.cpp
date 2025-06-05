@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFResourceDict.h"
+#include "pdf/SkPDFResourceDict.h"
 
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkAssert.h"
-#include "src/pdf/SkPDFTypes.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "private/base/SkAssert.h"
+#include "pdf/SkPDFTypes.h"
 
 #include <cstddef>
 #include <utility>

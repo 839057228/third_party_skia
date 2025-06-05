@@ -8,7 +8,7 @@
 #ifndef SkProcessWorklist_DEFINED
 #define SkProcessWorklist_DEFINED
 
-#include "include/core/SkSpan.h"
+#include "core/SkSpan.h"
 
 #include <functional>
 #include <string>

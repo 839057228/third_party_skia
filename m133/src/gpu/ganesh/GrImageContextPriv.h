@@ -8,10 +8,10 @@
 #ifndef GrImageContextPriv_DEFINED
 #define GrImageContextPriv_DEFINED
 
-#include "include/private/gpu/ganesh/GrImageContext.h"
+#include "private/gpu/ganesh/GrImageContext.h"
 
-#include "include/gpu/ganesh/GrContextThreadSafeProxy.h"
-#include "src/gpu/ganesh/GrBaseContextPriv.h"
+#include "gpu/ganesh/GrContextThreadSafeProxy.h"
+#include "gpu/ganesh/GrBaseContextPriv.h"
 
 /** Class that exposes methods on GrImageContext that are only intended for use internal to Skia.
     This class is purely a privileged window into GrImageContext. It should never have

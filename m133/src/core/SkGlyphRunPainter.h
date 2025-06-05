@@ -8,9 +8,9 @@
 #ifndef SkGlyphRunPainter_DEFINED
 #define SkGlyphRunPainter_DEFINED
 
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkSurfaceProps.h"
-#include "src/base/SkZip.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkSurfaceProps.h"
+#include "base/SkZip.h"
 
 #include <cstdint>
 

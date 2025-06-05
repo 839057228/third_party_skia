@@ -8,9 +8,9 @@
 #ifndef SkTaskGroup_DEFINED
 #define SkTaskGroup_DEFINED
 
-#include "include/core/SkExecutor.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkNoncopyable.h"
+#include "core/SkExecutor.h"
+#include "core/SkTypes.h"
+#include "private/base/SkNoncopyable.h"
 
 #include <atomic>
 #include <cstdint>

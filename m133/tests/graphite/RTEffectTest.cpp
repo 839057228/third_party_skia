@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "tests/Test.h"
+#include "Test.h"
 
 #include "include/effects/SkRuntimeEffect.h"
 #include "include/gpu/graphite/Context.h"
-#include "src/core/SkRuntimeEffectPriv.h"
+#include "core/SkRuntimeEffectPriv.h"
 #include "src/gpu/graphite/ContextPriv.h"
 #include "src/gpu/graphite/KeyHelpers.h"
 #include "src/gpu/graphite/ShaderCodeDictionary.h"

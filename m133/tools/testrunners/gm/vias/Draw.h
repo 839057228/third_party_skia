@@ -9,8 +9,8 @@
 #define Draw_DEFINED
 
 #include "gm/gm.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkSurface.h"
+#include "core/SkBitmap.h"
+#include "core/SkSurface.h"
 
 #include <string>
 

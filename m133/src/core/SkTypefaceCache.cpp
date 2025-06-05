@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkTypefaceCache.h"
+#include "core/SkTypefaceCache.h"
 
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkGraphics.h"
-#include "include/core/SkString.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMutex.h"
+#include "core/SkFontStyle.h"
+#include "core/SkGraphics.h"
+#include "core/SkString.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMutex.h"
 
 #include <atomic>
 #include <cstdint>

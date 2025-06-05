@@ -8,15 +8,15 @@
 #ifndef SkImageInfo_DEFINED
 #define SkImageInfo_DEFINED
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/private/base/SkAPI.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkTFitsIn.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorType.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "private/base/SkAPI.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkTFitsIn.h"
 
 #include <cstddef>
 #include <cstdint>

@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkAdvancedTypefaceMetrics.h"
-#include "src/ports/SkTypeface_proxy.h"
+#include "core/SkAdvancedTypefaceMetrics.h"
+#include "ports/SkTypeface_proxy.h"
 
 #include <memory>
 #include <utility>

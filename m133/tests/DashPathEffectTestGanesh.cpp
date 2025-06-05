@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPathEffect.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkPathEffect.h"
 #include "include/effects/SkDashPathEffect.h"
 #include "include/gpu/ganesh/SkSurfaceGanesh.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 // Draws a dashed circle with circumference 100, with an on-interval of 90 and an off-interval of
 // 10, offset into the intervals by 25. This should draw a dash clockwise from 3:00 ending around

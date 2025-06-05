@@ -6,8 +6,8 @@
  */
 #include "tools/RuntimeBlendUtils.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkBlendMode.h"
+#include "core/SkRefCnt.h"
 #include "include/effects/SkRuntimeEffect.h"
 
 sk_sp<SkBlender> GetRuntimeBlendForBlendMode(SkBlendMode mode) {

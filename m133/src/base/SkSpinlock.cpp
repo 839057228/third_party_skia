@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkSpinlock.h"
+#include "base/SkSpinlock.h"
 
-#include "include/private/base/SkFeatures.h"
-#include "include/private/base/SkThreadAnnotations.h"
+#include "private/base/SkFeatures.h"
+#include "private/base/SkThreadAnnotations.h"
 
 #if 0
-    #include "include/private/base/SkMutex.h"
+    #include "private/base/SkMutex.h"
     #include <execinfo.h>
     #include <stdio.h>
 

@@ -8,11 +8,11 @@
 #ifndef GrGLSLProgramDataManager_DEFINED
 #define GrGLSLProgramDataManager_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
 #include "include/effects/SkRuntimeEffect.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "src/gpu/ganesh/GrResourceHandle.h"
+#include "private/base/SkNoncopyable.h"
+#include "gpu/ganesh/GrResourceHandle.h"
 
 #include <cstdint>
 

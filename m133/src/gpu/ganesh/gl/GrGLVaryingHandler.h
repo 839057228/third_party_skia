@@ -8,9 +8,9 @@
 #ifndef GrGLVaryingHandler_DEFINED
 #define GrGLVaryingHandler_DEFINED
 
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/gl/GrGLProgramDataManager.h"
-#include "src/gpu/ganesh/glsl/GrGLSLVarying.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/gl/GrGLProgramDataManager.h"
+#include "gpu/ganesh/glsl/GrGLSLVarying.h"
 
 class GrGLVaryingHandler : public GrGLSLVaryingHandler {
 public:

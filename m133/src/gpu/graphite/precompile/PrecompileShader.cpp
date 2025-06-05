@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/graphite/precompile/PrecompileShader.h"
+#include "gpu/graphite/precompile/PrecompileShader.h"
 
-#include "include/core/SkColorSpace.h"
+#include "core/SkColorSpace.h"
 #include "include/effects/SkRuntimeEffect.h"
-#include "include/gpu/graphite/precompile/PrecompileBlender.h"
-#include "include/gpu/graphite/precompile/PrecompileColorFilter.h"
+#include "gpu/graphite/precompile/PrecompileBlender.h"
+#include "gpu/graphite/precompile/PrecompileColorFilter.h"
 #include "src/core/SkColorSpacePriv.h"
 #include "src/core/SkKnownRuntimeEffects.h"
 #include "src/gpu/Blend.h"

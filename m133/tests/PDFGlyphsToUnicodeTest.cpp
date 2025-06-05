@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_SUPPORT_PDF
 
-#include "include/core/SkStream.h"
-#include "include/private/base/SkTDArray.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkStream.h"
+#include "private/base/SkTDArray.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
 #include "src/pdf/SkPDFGlyphUse.h"
 #include "src/pdf/SkPDFMakeToUnicodeCmap.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <algorithm>
 #include <cstdint>

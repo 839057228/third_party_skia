@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/vk/GrVkVaryingHandler.h"
+#include "gpu/ganesh/vk/GrVkVaryingHandler.h"
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkString.h"
+#include "private/base/SkAssert.h"
 #include "src/core/SkSLTypeShared.h"
-#include "src/gpu/ganesh/GrShaderVar.h"
+#include "gpu/ganesh/GrShaderVar.h"
 
 /** Returns the number of locations take up by a given SkSLType. We assume that all
     scalar values are 32 bits. */

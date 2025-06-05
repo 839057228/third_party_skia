@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkScalar.h"
-#include "tests/Test.h"
+#include "core/SkScalar.h"
+#include "Test.h"
 #include "tools/SkMetaData.h"
 
 #include <array>

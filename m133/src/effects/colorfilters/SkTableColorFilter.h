@@ -7,12 +7,12 @@
 #ifndef SkTableColorFilter_DEFINED
 #define SkTableColorFilter_DEFINED
 
-#include "include/core/SkColorTable.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "src/effects/colorfilters/SkColorFilterBase.h"
+#include "core/SkColorTable.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "effects/colorfilters/SkColorFilterBase.h"
 
 class SkBitmap;
 class SkReadBuffer;

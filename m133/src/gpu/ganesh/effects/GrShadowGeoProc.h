@@ -9,9 +9,9 @@
 #define GrShadowGeoProc_DEFINED
 
 #include "src/base/SkArenaAlloc.h"
-#include "src/gpu/ganesh/GrColor.h"
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
-#include "src/gpu/ganesh/GrProcessorUnitTest.h"
+#include "gpu/ganesh/GrColor.h"
+#include "gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/GrProcessorUnitTest.h"
 
 #include <memory>
 

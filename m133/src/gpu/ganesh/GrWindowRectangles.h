@@ -8,10 +8,10 @@
 #ifndef GrWindowRectangles_DEFINED
 #define GrWindowRectangles_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/ganesh/GrNonAtomicRef.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
+#include "gpu/ganesh/GrNonAtomicRef.h"
 
 #include <cstring>
 

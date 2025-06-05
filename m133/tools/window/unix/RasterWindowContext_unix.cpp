@@ -6,7 +6,7 @@
  */
 #include "tools/window/unix/RasterWindowContext_unix.h"
 
-#include "include/core/SkSurface.h"
+#include "core/SkSurface.h"
 #include "tools/window/RasterWindowContext.h"
 #include "tools/window/unix/XlibWindowInfo.h"
 

@@ -7,8 +7,8 @@
 
 #include "src/gpu/graphite/dawn/DawnGraphicsPipeline.h"
 
-#include "include/gpu/graphite/TextureInfo.h"
-#include "include/private/base/SkTemplates.h"
+#include "gpu/graphite/TextureInfo.h"
+#include "private/base/SkTemplates.h"
 #include "src/core/SkTraceEvent.h"
 #include "src/gpu/SkSLToBackend.h"
 #include "src/gpu/Swizzle.h"

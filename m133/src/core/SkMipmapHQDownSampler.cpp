@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifndef SK_USE_DRAWING_MIPMAP_DOWNSAMPLER
 
-#include "include/private/SkColorData.h"
-#include "src/base/SkHalf.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkMipmap.h"
+#include "private/SkColorData.h"
+#include "base/SkHalf.h"
+#include "base/SkVx.h"
+#include "core/SkMipmap.h"
 
 namespace {
 

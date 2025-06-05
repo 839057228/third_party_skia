@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
 
 GrShaderVar GrGLSLUniformHandler::getUniformMapping(const GrProcessor& owner,
                                                     SkString rawName) const {

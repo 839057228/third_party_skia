@@ -8,8 +8,8 @@
 #ifndef SkOTTable_gasp_DEFINED
 #define SkOTTable_gasp_DEFINED
 
-#include "src/base/SkEndian.h"
-#include "src/sfnt/SkOTTableTypes.h"
+#include "base/SkEndian.h"
+#include "sfnt/SkOTTableTypes.h"
 
 #pragma pack(push, 1)
 

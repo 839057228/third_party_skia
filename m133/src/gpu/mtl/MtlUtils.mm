@@ -7,7 +7,7 @@
 
 #include "src/gpu/mtl/MtlUtilsPriv.h"
 
-#include "include/gpu/ShaderErrorHandler.h"
+#include "gpu/ShaderErrorHandler.h"
 #include "src/core/SkImageInfoPriv.h"
 #include "src/sksl/SkSLCompiler.h"
 #include "src/sksl/SkSLProgramSettings.h"

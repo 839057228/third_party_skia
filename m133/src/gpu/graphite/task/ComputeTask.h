@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_task_ComputeTask_DEFINED
 #define skgpu_graphite_task_ComputeTask_DEFINED
 
-#include "include/private/base/SkTArray.h"
+#include "private/base/SkTArray.h"
 #include "src/gpu/graphite/task/Task.h"
 #include "src/gpu/graphite/task/TaskList.h"
 

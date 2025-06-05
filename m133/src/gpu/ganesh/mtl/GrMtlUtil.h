@@ -10,11 +10,11 @@
 
 #import <Metal/Metal.h>
 
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrContextOptions.h"
-#include "include/gpu/ganesh/mtl/GrMtlBackendSurface.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/mtl/GrMtlTypesPriv.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrContextOptions.h"
+#include "gpu/ganesh/mtl/GrMtlBackendSurface.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/mtl/GrMtlTypesPriv.h"
 #include "src/sksl/ir/SkSLProgram.h"
 
 class GrMtlGpu;

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkRandom.h"
-#include "src/utils/SkBitSet.h"
-#include "tests/Test.h"
+#include "base/SkRandom.h"
+#include "utils/SkBitSet.h"
+#include "Test.h"
 
 #include <vector>
 

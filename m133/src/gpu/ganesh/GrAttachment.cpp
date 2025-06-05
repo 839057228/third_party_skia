@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrAttachment.h"
+#include "gpu/ganesh/GrAttachment.h"
 
-#include "include/gpu/GpuTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "src/gpu/DataUtils.h"
-#include "src/gpu/ResourceKey.h"
-#include "src/gpu/ganesh/GrBackendUtils.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrGpu.h"
+#include "gpu/GpuTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "gpu/DataUtils.h"
+#include "gpu/ResourceKey.h"
+#include "gpu/ganesh/GrBackendUtils.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrGpu.h"
 
 enum class SkTextureCompressionType;
 

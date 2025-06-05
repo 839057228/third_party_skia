@@ -7,9 +7,9 @@
 #ifndef SkKeyedImage_DEFINED
 #define SkKeyedImage_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
-#include "src/pdf/SkBitmapKey.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
+#include "pdf/SkBitmapKey.h"
 
 class SkBitmap;
 struct SkIRect;

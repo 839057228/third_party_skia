@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/effects/GrDisableColorXP.h"
+#include "gpu/ganesh/effects/GrDisableColorXP.h"
 
-#include "src/gpu/Blend.h"
-#include "src/gpu/ganesh/GrShaderCaps.h"
-#include "src/gpu/ganesh/GrXferProcessor.h"
-#include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/Blend.h"
+#include "gpu/ganesh/GrShaderCaps.h"
+#include "gpu/ganesh/GrXferProcessor.h"
+#include "gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
 
 #include <memory>
 

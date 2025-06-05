@@ -4,12 +4,12 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkFloatingPoint.h"
+#include "core/SkSpan.h"
+#include "private/base/SkFloatingPoint.h"
 #include "src/pathops/SkPathOpsCubic.h"
 #include "src/pathops/SkPathOpsPoint.h"
-#include "tests/PathOpsTestCommon.h"
-#include "tests/Test.h"
+#include "PathOpsTestCommon.h"
+#include "Test.h"
 
 #include <string>
 #include <cstddef>

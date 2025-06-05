@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "tools/flags/CommonFlagsGraphite.h"
+#include "CommonFlagsGraphite.h"
 #include "tools/graphite/TestOptions.h"
 
 namespace CommonFlags {

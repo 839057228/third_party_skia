@@ -8,8 +8,8 @@
 #ifndef SkTiffUtility_codec_DEFINED
 #define SkTiffUtility_codec_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
 
 #include <cstddef>
 #include <cstdint>

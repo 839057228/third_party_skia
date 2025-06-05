@@ -7,9 +7,9 @@
 
 #include "src/gpu/graphite/ResourceProvider.h"
 
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkTileMode.h"
-#include "include/gpu/graphite/BackendTexture.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkTileMode.h"
+#include "gpu/graphite/BackendTexture.h"
 #include "src/core/SkTraceEvent.h"
 #include "src/gpu/graphite/Buffer.h"
 #include "src/gpu/graphite/Caps.h"

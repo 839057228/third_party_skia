@@ -4,25 +4,25 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/ports/SkTypeface_fontations.h"
+#include "ports/SkTypeface_fontations.h"
 
 #include "include/codec/SkCodec.h"
 #include "include/codec/SkPngDecoder.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkStream.h"
-#include "include/effects/SkGradientShader.h"
-#include "include/pathops/SkPathOps.h"
-#include "include/private/base/SkMutex.h"
-#include "src/base/SkScopeExit.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/core/SkFontPriv.h"
-#include "src/ports/SkTypeface_fontations_priv.h"
-#include "src/ports/fontations/src/skpath_bridge.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkImage.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkStream.h"
+#include "effects/SkGradientShader.h"
+#include "pathops/SkPathOps.h"
+#include "private/base/SkMutex.h"
+#include "base/SkScopeExit.h"
+#include "core/SkFontDescriptor.h"
+#include "core/SkFontPriv.h"
+#include "ports/SkTypeface_fontations_priv.h"
+#include "ports/fontations/src/skpath_bridge.h"
 
 namespace {
 

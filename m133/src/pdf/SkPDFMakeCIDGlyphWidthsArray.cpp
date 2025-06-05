@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFMakeCIDGlyphWidthsArray.h"
+#include "pdf/SkPDFMakeCIDGlyphWidthsArray.h"
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkStrikeSpec.h"
-#include "src/pdf/SkPDFFont.h"
-#include "src/pdf/SkPDFGlyphUse.h"
-#include "src/pdf/SkPDFTypes.h"
+#include "core/SkScalar.h"
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTo.h"
+#include "core/SkGlyph.h"
+#include "core/SkStrikeSpec.h"
+#include "pdf/SkPDFFont.h"
+#include "pdf/SkPDFGlyphUse.h"
+#include "pdf/SkPDFTypes.h"
 
 #include <algorithm>
 #include <cstddef>

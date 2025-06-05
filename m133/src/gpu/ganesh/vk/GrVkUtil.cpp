@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/vk/GrVkUtil.h"
+#include "gpu/ganesh/vk/GrVkUtil.h"
 
-#include "include/gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrDirectContext.h"
 #include "src/core/SkTraceEvent.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrShaderCaps.h"
-#include "src/gpu/ganesh/vk/GrVkCaps.h"
-#include "src/gpu/ganesh/vk/GrVkGpu.h"
-#include "src/gpu/vk/VulkanUtilsPriv.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrShaderCaps.h"
+#include "gpu/ganesh/vk/GrVkCaps.h"
+#include "gpu/ganesh/vk/GrVkGpu.h"
+#include "gpu/vk/VulkanUtilsPriv.h"
 #include "src/sksl/SkSLProgramKind.h"
 
 #include <string.h>

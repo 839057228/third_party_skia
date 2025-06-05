@@ -8,10 +8,10 @@
 #ifndef SkSVGShape_DEFINED
 #define SkSVGShape_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
-#include "modules/svg/include/SkSVGTransformableNode.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
+#include "svg/include/SkSVGTransformableNode.h"
 
 class SkCanvas;
 class SkPaint;

@@ -8,11 +8,11 @@
 #ifndef GrDrawOp_DEFINED
 #define GrDrawOp_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkMacros.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrProcessorSet.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "core/SkTypes.h"
+#include "private/base/SkMacros.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrProcessorSet.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 #include <cstdint>
 

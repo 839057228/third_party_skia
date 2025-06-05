@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkMallocPixelRef.h"
-#include "include/core/SkPixelRef.h"
-#include "include/core/SkRefCnt.h"
-#include "src/base/SkAutoMalloc.h"
-#include "src/core/SkPixelRefPriv.h"
-#include "tests/Test.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkMallocPixelRef.h"
+#include "core/SkPixelRef.h"
+#include "core/SkRefCnt.h"
+#include "base/SkAutoMalloc.h"
+#include "core/SkPixelRefPriv.h"
+#include "Test.h"
 
 #include <cstddef>
 #include <cstdint>

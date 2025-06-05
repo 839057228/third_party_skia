@@ -8,12 +8,12 @@
 #ifndef GrDeferredProxyUploader_DEFINED
 #define GrDeferredProxyUploader_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkSemaphore.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkSemaphore.h"
 #include "src/core/SkAutoPixmapStorage.h"
 
-#include "src/gpu/ganesh/GrOpFlushState.h"
-#include "src/gpu/ganesh/GrTextureProxyPriv.h"
+#include "gpu/ganesh/GrOpFlushState.h"
+#include "gpu/ganesh/GrTextureProxyPriv.h"
 
 /**
  * GrDeferredProxyUploader assists with threaded generation of textures. Currently used by both

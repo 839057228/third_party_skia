@@ -8,8 +8,8 @@
 #ifndef GrMtlCppUtil_DEFINED
 #define GrMtlCppUtil_DEFINED
 
-#include "include/gpu/ganesh/mtl/GrMtlTypes.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/mtl/GrMtlTypes.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 
 // Utilities that can be used from cpp files (rather than .mm).
 

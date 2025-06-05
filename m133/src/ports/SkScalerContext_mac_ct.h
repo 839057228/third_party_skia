@@ -8,14 +8,14 @@
 #ifndef SkScalerContext_mac_ct_DEFINED
 #define SkScalerContext_mac_ct_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_MAC) || defined(SK_BUILD_FOR_IOS)
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "src/base/SkAutoMalloc.h"
-#include "src/core/SkScalerContext.h"
-#include "src/utils/mac/SkUniqueCFRef.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "base/SkAutoMalloc.h"
+#include "core/SkScalerContext.h"
+#include "utils/mac/SkUniqueCFRef.h"
 
 #ifdef SK_BUILD_FOR_MAC
 #import <ApplicationServices/ApplicationServices.h>

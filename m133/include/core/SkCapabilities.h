@@ -8,9 +8,9 @@
 #ifndef SkCapabilities_DEFINED
 #define SkCapabilities_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/sksl/SkSLVersion.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "sksl/SkSLVersion.h"
 
 namespace SkSL { struct ShaderCaps; }
 

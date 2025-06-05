@@ -7,17 +7,17 @@
 #ifndef GrRecordingContextPriv_DEFINED
 #define GrRecordingContextPriv_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrRecordingContext.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTArray.h"
-#include "src/gpu/SkBackingFit.h"
-#include "src/gpu/ganesh/Device.h"
-#include "src/gpu/ganesh/GrColorInfo.h"
-#include "src/gpu/ganesh/GrImageContextPriv.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrRecordingContext.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTArray.h"
+#include "gpu/SkBackingFit.h"
+#include "gpu/ganesh/Device.h"
+#include "gpu/ganesh/GrColorInfo.h"
+#include "gpu/ganesh/GrImageContextPriv.h"
 #include "src/text/gpu/SubRunControl.h"
 
 #include <memory>

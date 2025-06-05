@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGFilter.h"
+#include "svg/include/SkSVGFilter.h"
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkRect.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/private/base/SkTArray.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGFe.h"
-#include "modules/svg/include/SkSVGFilterContext.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
+#include "core/SkColorFilter.h"
+#include "core/SkImageFilter.h"
+#include "core/SkRect.h"
+#include "effects/SkImageFilters.h"
+#include "private/base/SkTArray.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGFe.h"
+#include "svg/include/SkSVGFilterContext.h"
+#include "svg/include/SkSVGRenderContext.h"
 
 bool SkSVGFilter::parseAndSetAttribute(const char* name, const char* value) {
     return INHERITED::parseAndSetAttribute(name, value) ||

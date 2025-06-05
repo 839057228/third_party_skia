@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_PaintOptionsPriv_DEFINED
 #define skgpu_graphite_PaintOptionsPriv_DEFINED
 
-#include "include/gpu/graphite/precompile/PaintOptions.h"
+#include "gpu/graphite/precompile/PaintOptions.h"
 
 namespace skgpu::graphite {
 

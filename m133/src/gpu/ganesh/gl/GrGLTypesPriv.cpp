@@ -4,11 +4,11 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/gl/GrGLTypesPriv.h"
+#include "gpu/ganesh/gl/GrGLTypesPriv.h"
 
-#include "include/core/SkScalar.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
+#include "core/SkScalar.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
 
 GrGLTextureParameters::SamplerOverriddenState::SamplerOverriddenState()
         // These are the OpenGL defaults.

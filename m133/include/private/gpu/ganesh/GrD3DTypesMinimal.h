@@ -10,11 +10,11 @@
 
 // Minimal definitions of Direct3D types, without including d3d12.h
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 
 #include <dxgiformat.h>
 
-#include "include/gpu/ganesh/GrTypes.h"
+#include "gpu/ganesh/GrTypes.h"
 
 struct ID3D12Resource;
 class GrD3DResourceState;

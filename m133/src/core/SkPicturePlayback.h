@@ -8,10 +8,10 @@
 #ifndef SkPicturePlayback_DEFINED
 #define SkPicturePlayback_DEFINED
 
-#include "include/core/SkM44.h"
-#include "include/core/SkPicture.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "src/core/SkPictureFlat.h"
+#include "core/SkM44.h"
+#include "core/SkPicture.h"
+#include "private/base/SkNoncopyable.h"
+#include "core/SkPictureFlat.h"
 
 #include <cstddef>
 #include <cstdint>

@@ -8,11 +8,11 @@
 #ifndef sktext_gpu_StrikeCache_DEFINED
 #define sktext_gpu_StrikeCache_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/core/SkDescriptor.h"
-#include "src/core/SkStrikeSpec.h"
-#include "src/core/SkTHash.h"
+#include "core/SkRefCnt.h"
+#include "base/SkArenaAlloc.h"
+#include "core/SkDescriptor.h"
+#include "core/SkStrikeSpec.h"
+#include "core/SkTHash.h"
 
 #include <cstddef>
 #include <cstdint>

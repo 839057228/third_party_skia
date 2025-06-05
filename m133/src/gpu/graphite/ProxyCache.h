@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_ProxyCache_DEFINED
 #define skgpu_graphite_ProxyCache_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "src/core/SkMessageBus.h"
 #include "src/core/SkTHash.h"
 #include "src/gpu/GpuTypesPriv.h"

@@ -8,8 +8,8 @@
 #ifndef StencilClip_DEFINED
 #define StencilClip_DEFINED
 
-#include "src/gpu/ganesh/GrAppliedClip.h"
-#include "src/gpu/ganesh/GrFixedClip.h"
+#include "gpu/ganesh/GrAppliedClip.h"
+#include "gpu/ganesh/GrFixedClip.h"
 
 namespace skgpu::ganesh {
 

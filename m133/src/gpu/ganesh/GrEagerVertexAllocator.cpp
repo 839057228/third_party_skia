@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrEagerVertexAllocator.h"
+#include "gpu/ganesh/GrEagerVertexAllocator.h"
 
-#include "include/private/base/SkMalloc.h"
-#include "src/gpu/ganesh/GrBuffer.h"
-#include "src/gpu/ganesh/GrMeshDrawTarget.h"
+#include "private/base/SkMalloc.h"
+#include "gpu/ganesh/GrBuffer.h"
+#include "gpu/ganesh/GrMeshDrawTarget.h"
 
 #include <utility>
 

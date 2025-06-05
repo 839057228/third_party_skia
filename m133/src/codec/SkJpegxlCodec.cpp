@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkJpegxlCodec.h"
+#include "codec/SkJpegxlCodec.h"
 
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkJpegxlDecoder.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkEncodedInfo.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
-#include "modules/skcms/skcms.h"
-#include "src/codec/SkFrameHolder.h"
-#include "src/core/SkStreamPriv.h"
-#include "src/core/SkSwizzlePriv.h"
+#include "codec/SkCodec.h"
+#include "codec/SkJpegxlDecoder.h"
+#include "core/SkColorType.h"
+#include "core/SkData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "core/SkTypes.h"
+#include "private/SkEncodedInfo.h"
+#include "private/base/SkTFitsIn.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
+#include "skcms/skcms.h"
+#include "codec/SkFrameHolder.h"
+#include "core/SkStreamPriv.h"
+#include "core/SkSwizzlePriv.h"
 
 #include "jxl/codestream_header.h"  // NO_G3_REWRITE
 #include "jxl/decode.h"  // NO_G3_REWRITE

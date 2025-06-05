@@ -8,8 +8,8 @@
 #ifndef GrMtlTextureRenderTarget_DEFINED
 #define GrMtlTextureRenderTarget_DEFINED
 
-#include "src/gpu/ganesh/mtl/GrMtlRenderTarget.h"
-#include "src/gpu/ganesh/mtl/GrMtlTexture.h"
+#include "gpu/ganesh/mtl/GrMtlRenderTarget.h"
+#include "gpu/ganesh/mtl/GrMtlTexture.h"
 
 class GrMtlTextureRenderTarget: public GrMtlTexture, public GrMtlRenderTarget {
 public:

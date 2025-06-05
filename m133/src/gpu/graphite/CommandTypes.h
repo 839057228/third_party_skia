@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_CommandTypes_DEFINED
 #define skgpu_graphite_CommandTypes_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/gpu/graphite/GraphiteTypes.h"
+#include "core/SkRect.h"
+#include "gpu/graphite/GraphiteTypes.h"
 
 namespace skgpu::graphite {
 

@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkColorData.h"
-#include "include/private/base/SkCPUTypes.h"
-#include "src/core/SkBlitRow.h"
-#include "src/core/SkMemset.h"
+#include "core/SkColor.h"
+#include "core/SkColorPriv.h"
+#include "core/SkTypes.h"
+#include "private/SkColorData.h"
+#include "private/base/SkCPUTypes.h"
+#include "core/SkBlitRow.h"
+#include "core/SkMemset.h"
 
 #include <cstring>
 #include <iterator>

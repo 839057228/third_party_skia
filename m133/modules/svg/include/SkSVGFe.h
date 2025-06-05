@@ -8,13 +8,13 @@
 #ifndef SkSVGFe_DEFINED
 #define SkSVGFe_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
-#include "modules/svg/include/SkSVGHiddenContainer.h"
-#include "modules/svg/include/SkSVGNode.h"
-#include "modules/svg/include/SkSVGTypes.h"
-#include "src/base/SkTLazy.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
+#include "svg/include/SkSVGHiddenContainer.h"
+#include "svg/include/SkSVGNode.h"
+#include "svg/include/SkSVGTypes.h"
+#include "base/SkTLazy.h"
 
 #include <vector>
 

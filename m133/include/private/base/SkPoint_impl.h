@@ -8,9 +8,9 @@
 #ifndef SkPoint_DEFINED
 #define SkPoint_DEFINED
 
-#include "include/private/base/SkAPI.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkSafe32.h"
+#include "private/base/SkAPI.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkSafe32.h"
 
 #include <cmath>
 #include <cstdint>

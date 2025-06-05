@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/xml/SkXMLWriter.h"
+#include "xml/SkXMLWriter.h"
 
-#include "include/core/SkStream.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkStream.h"
+#include "private/base/SkTo.h"
 
 SkXMLWriter::SkXMLWriter(bool doEscapeMarkup) : fDoEscapeMarkup(doEscapeMarkup)
 {}
@@ -269,7 +269,7 @@ void SkXMLStreamWriter::tab(int level) {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
-#include "src/xml/SkXMLParser.h"
+#include "xml/SkXMLParser.h"
 
 SkXMLParserWriter::SkXMLParserWriter(SkXMLParser* parser)
     : SkXMLWriter(false), fParser(*parser)

@@ -7,7 +7,7 @@
 
 #include "src/sksl/SkSLBuiltinTypes.h"
 #include "src/sksl/ir/SkSLType.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <cstdint>
 #include <limits>

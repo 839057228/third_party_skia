@@ -8,7 +8,7 @@
 #ifndef SkBlenders_DEFINED
 #define SkBlenders_DEFINED
 
-#include "include/core/SkBlender.h"
+#include "core/SkBlender.h"
 
 class SK_API SkBlenders {
 public:

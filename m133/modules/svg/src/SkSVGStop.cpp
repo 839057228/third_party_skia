@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGStop.h"
+#include "svg/include/SkSVGStop.h"
 
-#include "modules/svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGAttributeParser.h"
 
 SkSVGStop::SkSVGStop() : INHERITED(SkSVGTag::kStop) {}
 

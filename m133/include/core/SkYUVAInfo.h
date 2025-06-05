@@ -8,11 +8,11 @@
 #ifndef SkYUVAInfo_DEFINED
 #define SkYUVAInfo_DEFINED
 
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkTypes.h"
+#include "codec/SkEncodedOrigin.h"
+#include "core/SkImageInfo.h"
+#include "core/SkMatrix.h"
+#include "core/SkSize.h"
+#include "core/SkTypes.h"
 
 #include <array>
 #include <cstddef>

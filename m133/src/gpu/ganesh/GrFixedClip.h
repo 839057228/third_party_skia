@@ -8,11 +8,11 @@
 #ifndef GrFixedClip_DEFINED
 #define GrFixedClip_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/ganesh/GrClip.h"
-#include "src/gpu/ganesh/GrScissorState.h"
-#include "src/gpu/ganesh/GrWindowRectsState.h"
+#include "core/SkRect.h"
+#include "private/base/SkAssert.h"
+#include "gpu/ganesh/GrClip.h"
+#include "gpu/ganesh/GrScissorState.h"
+#include "gpu/ganesh/GrWindowRectsState.h"
 
 class GrAppliedHardClip;
 class GrWindowRectangles;

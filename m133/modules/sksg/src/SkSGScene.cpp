@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMatrix.h"
-#include "modules/sksg/include/SkSGRenderNode.h"
-#include "modules/sksg/include/SkSGScene.h"
+#include "core/SkMatrix.h"
+#include "sksg/include/SkSGRenderNode.h"
+#include "sksg/include/SkSGScene.h"
 
 #include <utility>
 

@@ -7,8 +7,8 @@
 #ifndef GrGLMakeEGLInterface_DEFINED
 #define GrGLMakeEGLInterface_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrTypes.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrTypes.h"
 
 struct GrGLInterface;
 

@@ -7,11 +7,11 @@
 
 #include "include/private/chromium/GrDeferredDisplayList.h"
 
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"
-#include "src/gpu/ganesh/GrRenderTask.h"
-#include "src/gpu/ganesh/surface/SkSurface_Ganesh.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"
+#include "gpu/ganesh/GrRenderTask.h"
+#include "gpu/ganesh/surface/SkSurface_Ganesh.h"
 #include "src/image/SkSurface_Base.h"
 
 #include <utility>

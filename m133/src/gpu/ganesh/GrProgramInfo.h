@@ -8,12 +8,12 @@
 #ifndef GrProgramInfo_DEFINED
 #define GrProgramInfo_DEFINED
 
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrPipeline.h"
-#include "src/gpu/ganesh/GrUserStencilSettings.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "private/base/SkDebug.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrPipeline.h"
+#include "gpu/ganesh/GrUserStencilSettings.h"
 
 #include <cstdint>
 

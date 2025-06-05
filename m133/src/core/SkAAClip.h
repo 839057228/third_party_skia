@@ -8,13 +8,13 @@
 #ifndef SkAAClip_DEFINED
 #define SkAAClip_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRect.h"
-#include "include/private/base/SkAssert.h"
-#include "src/base/SkAutoMalloc.h"
-#include "src/core/SkBlitter.h"
+#include "core/SkColor.h"
+#include "core/SkRect.h"
+#include "private/base/SkAssert.h"
+#include "base/SkAutoMalloc.h"
+#include "core/SkBlitter.h"
 #include <cstdint>
-#include "include/private/base/SkDebug.h"
+#include "private/base/SkDebug.h"
 
 class SkPath;
 class SkRegion;

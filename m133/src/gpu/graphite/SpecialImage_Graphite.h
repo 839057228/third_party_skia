@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_SpecialImage_Graphite_DEFINED
 #define skgpu_graphite_SpecialImage_Graphite_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "src/core/SkSpecialImage.h"
 #include "src/gpu/graphite/TextureProxyView.h"
 

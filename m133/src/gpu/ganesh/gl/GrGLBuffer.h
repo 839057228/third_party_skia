@@ -8,11 +8,11 @@
 #ifndef GrGLBuffer_DEFINED
 #define GrGLBuffer_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "private/base/SkAssert.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
 
 #include <cstddef>
 #include <string_view>

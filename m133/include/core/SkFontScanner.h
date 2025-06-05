@@ -8,13 +8,13 @@
 #ifndef SKFONTSCANNER_H_
 #define SKFONTSCANNER_H_
 
-#include "include/core/SkFontArguments.h"
-#include "include/core/SkFontParameters.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkFixed.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkFontArguments.h"
+#include "core/SkFontParameters.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "private/base/SkFixed.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTArray.h"
 class SkFontStyle;
 class SkStreamAsset;
 class SkString;

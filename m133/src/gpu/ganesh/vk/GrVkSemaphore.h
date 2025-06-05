@@ -8,12 +8,12 @@
 #ifndef GrVkSemaphore_DEFINED
 #define GrVkSemaphore_DEFINED
 
-#include "include/private/base/SkDebug.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "private/base/SkDebug.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
-#include "src/gpu/ganesh/GrManagedResource.h"
-#include "src/gpu/ganesh/GrSemaphore.h"
-#include "src/gpu/ganesh/vk/GrVkManagedResource.h"
+#include "gpu/ganesh/GrManagedResource.h"
+#include "gpu/ganesh/GrSemaphore.h"
+#include "gpu/ganesh/vk/GrVkManagedResource.h"
 
 #include <cinttypes>
 #include <cstdint>

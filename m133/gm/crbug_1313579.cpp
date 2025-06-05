@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/effects/SkImageFilters.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "effects/SkImageFilters.h"
 
 // SkiaRenderer can wind up specifying near-integer scale-and-translate matrices on SkCanvas before
 // applying a backdrop blur image filter via saveLayer() with an integer clip, crop rect, and

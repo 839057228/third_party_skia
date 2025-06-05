@@ -8,8 +8,8 @@
 #ifndef GrTextureProxyPriv_DEFINED
 #define GrTextureProxyPriv_DEFINED
 
-#include "include/private/base/SkTo.h"
-#include "src/gpu/ganesh/GrTextureProxy.h"
+#include "private/base/SkTo.h"
+#include "gpu/ganesh/GrTextureProxy.h"
 
 #include <memory>
 

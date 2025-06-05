@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGRenderNode.h"
+#include "sksg/include/SkSGRenderNode.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkTo.h"
-#include "modules/sksg/src/SkSGNodePriv.h"
+#include "core/SkBlendMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkImageFilter.h"
+#include "core/SkPaint.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "effects/SkImageFilters.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkTo.h"
+#include "sksg/src/SkSGNodePriv.h"
 
 namespace sksg {
 

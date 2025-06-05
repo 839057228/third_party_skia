@@ -8,7 +8,7 @@
 #ifndef SkDWriteToPath_DEFINED
 #define SkDWriteToPath_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #include "src/utils/win/SkObjBase.h"
 
 class SkPath;

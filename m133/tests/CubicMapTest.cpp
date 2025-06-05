@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCubicMap.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "src/base/SkCubics.h"
-#include "src/base/SkVx.h"
-#include "src/core/SkGeometry.h"
-#include "tests/Test.h"
+#include "core/SkCubicMap.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "base/SkCubics.h"
+#include "base/SkVx.h"
+#include "core/SkGeometry.h"
+#include "Test.h"
 
 static float accurate_t(float A, float B, float C, float D) {
     double roots[3];

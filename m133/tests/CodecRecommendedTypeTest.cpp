@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkAndroidCodec.h"
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkData.h"
-#include "include/core/SkDataTable.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkStream.h"
+#include "codec/SkAndroidCodec.h"
+#include "core/SkAlphaType.h"
+#include "core/SkBitmap.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkData.h"
+#include "core/SkDataTable.h"
+#include "core/SkImageInfo.h"
+#include "core/SkStream.h"
 #include "include/encode/SkPngEncoder.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <memory>
 #include <utility>

@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTypes.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkSurface.h"
+#include "core/SkTypes.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/SkSurfaceGanesh.h"
 #include "tools/timer/TimeUtils.h"

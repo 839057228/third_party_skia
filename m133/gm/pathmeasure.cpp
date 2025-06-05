@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkTypes.h"
-#include "include/effects/SkDashPathEffect.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkPathEffect.h"
+#include "core/SkTypes.h"
+#include "effects/SkDashPathEffect.h"
 
 // Repro case for skia:7674.  Requires lots of RAM to run, and currently triggers UB:
-// //include/private/base/SkTDArray.h:382:26:
+// //private/base/SkTDArray.h:382:26:
 //   runtime error: signed integer overflow: 2147483644 + 4 cannot be represented in type 'int'
 
 [[maybe_unused]] static void path_measure_explosion(SkCanvas* canvas) {
@@ -55,7 +55,7 @@
 }
 
 #if 0
-#include "gm/gm.h"
+#include "gm.h"
 DEF_SIMPLE_GM(PathMeasure_explosion, canvas, 500,500) {
     path_measure_explosion(canvas);
 }

@@ -8,16 +8,16 @@
 #ifndef SkGlyphRun_DEFINED
 #define SkGlyphRun_DEFINED
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTextBlob.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkZip.h"
+#include "core/SkFont.h"
+#include "core/SkFontTypes.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
+#include "core/SkTextBlob.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkZip.h"
 
 #include <algorithm>
 #include <cstddef>

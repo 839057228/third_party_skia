@@ -8,8 +8,8 @@
 #ifndef skgpu_MutableTextureStatePriv_DEFINED
 #define skgpu_MutableTextureStatePriv_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/gpu/MutableTextureState.h"
+#include "core/SkTypes.h"
+#include "gpu/MutableTextureState.h"
 
 namespace skgpu {
 enum class BackendApi : unsigned int;

@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRect.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/base/SkRandom.h"
-#include "src/core/SkRTree.h"
-#include "tests/Test.h"
+#include "core/SkRect.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTemplates.h"
+#include "base/SkRandom.h"
+#include "core/SkRTree.h"
+#include "Test.h"
 
 #include <cmath>
 #include <cstddef>

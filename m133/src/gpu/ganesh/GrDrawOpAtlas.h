@@ -8,14 +8,14 @@
 #ifndef GrDrawOpAtlas_DEFINED
 #define GrDrawOpAtlas_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "src/gpu/AtlasTypes.h"
-#include "src/gpu/ganesh/GrDeferredUpload.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "gpu/AtlasTypes.h"
+#include "gpu/ganesh/GrDeferredUpload.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
 
 #include <cstddef>
 #include <cstdint>

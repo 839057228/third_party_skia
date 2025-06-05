@@ -8,7 +8,7 @@
 #ifndef GrDeferredUpload_DEFINED
 #define GrDeferredUpload_DEFINED
 
-#include "src/gpu/AtlasTypes.h"
+#include "gpu/AtlasTypes.h"
 
 #include <cstddef>
 #include <functional>

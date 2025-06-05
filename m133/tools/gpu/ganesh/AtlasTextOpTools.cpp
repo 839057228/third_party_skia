@@ -7,21 +7,21 @@
 
 #include "tools/gpu/ganesh/AtlasTextOpTools.h"
 
-#include "include/core/SkFont.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/gpu/ganesh/GrRecordingContextPriv.h"
-#include "src/gpu/ganesh/SurfaceDrawContext.h"
-#include "src/text/GlyphRun.h"
-#include "src/text/gpu/TextBlob.h"
+#include "core/SkFont.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkScalerContext.h"
+#include "core/SkStrikeCache.h"
+#include "gpu/ganesh/GrRecordingContextPriv.h"
+#include "gpu/ganesh/SurfaceDrawContext.h"
+#include "text/GlyphRun.h"
+#include "text/gpu/TextBlob.h"
 #include "tools/text/gpu/TextBlobTools.h"
 
 #if defined(GPU_TEST_UTILS)
-#include "src/base/SkRandom.h"
-#include "src/gpu/ganesh/GrDrawOpTest.h"
-#include "src/gpu/ganesh/GrTestUtils.h"
+#include "base/SkRandom.h"
+#include "gpu/ganesh/GrDrawOpTest.h"
+#include "gpu/ganesh/GrTestUtils.h"
 #endif
 
 namespace skgpu::ganesh {

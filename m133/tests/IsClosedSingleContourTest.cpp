@@ -4,9 +4,9 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkPathBuilder.h"
-#include "src/core/SkPathPriv.h"
-#include "tests/Test.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkPathPriv.h"
+#include "Test.h"
 
 DEF_TEST(IsClosedSingleContourTest, reporter) {
     SkPathBuilder p;

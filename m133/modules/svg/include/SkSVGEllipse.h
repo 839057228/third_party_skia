@@ -8,13 +8,13 @@
 #ifndef SkSVGEllipse_DEFINED
 #define SkSVGEllipse_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
-#include "modules/svg/include/SkSVGNode.h"
-#include "modules/svg/include/SkSVGShape.h"
-#include "modules/svg/include/SkSVGTypes.h"
-#include "src/base/SkTLazy.h"
+#include "core/SkPath.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
+#include "svg/include/SkSVGNode.h"
+#include "svg/include/SkSVGShape.h"
+#include "svg/include/SkSVGTypes.h"
+#include "base/SkTLazy.h"
 
 class SkCanvas;
 class SkPaint;

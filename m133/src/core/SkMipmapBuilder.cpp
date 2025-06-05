@@ -4,12 +4,12 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/core/SkMipmapBuilder.h"
+#include "core/SkMipmapBuilder.h"
 
-#include "include/core/SkImage.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkMipmap.h"
+#include "core/SkImage.h"
+#include "core/SkPixmap.h"
+#include "core/SkTypes.h"
+#include "core/SkMipmap.h"
 struct SkImageInfo;
 
 SkMipmapBuilder::SkMipmapBuilder(const SkImageInfo& info) {

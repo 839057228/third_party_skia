@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_precompile_PrecompileBaseComplete_DEFINED
 #define skgpu_graphite_precompile_PrecompileBaseComplete_DEFINED
 
-#include "include/gpu/graphite/precompile/PrecompileBase.h"
+#include "gpu/graphite/precompile/PrecompileBase.h"
 
 // This file simply provides the missing implementations of SelectOption and AddToKey.
 // In practice PrecompileBase.h should never be used internally and this header should be

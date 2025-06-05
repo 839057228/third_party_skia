@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/mtl/GrMtlPipelineStateDataManager.h"
+#include "gpu/ganesh/mtl/GrMtlPipelineStateDataManager.h"
 
-#include "src/gpu/ganesh/mtl/GrMtlBuffer.h"
-#include "src/gpu/ganesh/mtl/GrMtlGpu.h"
-#include "src/gpu/ganesh/mtl/GrMtlRenderCommandEncoder.h"
+#include "gpu/ganesh/mtl/GrMtlBuffer.h"
+#include "gpu/ganesh/mtl/GrMtlGpu.h"
+#include "gpu/ganesh/mtl/GrMtlRenderCommandEncoder.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

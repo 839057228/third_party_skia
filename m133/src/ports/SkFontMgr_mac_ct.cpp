@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_MAC) || defined(SK_BUILD_FOR_IOS)
 
 #ifdef SK_BUILD_FOR_MAC
@@ -20,22 +20,22 @@
 #include <dlfcn.h>
 #endif
 
-#include "include/core/SkData.h"
-#include "include/core/SkFontArguments.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
-#include "include/ports/SkFontMgr_mac_ct.h"
-#include "include/private/base/SkFixed.h"
-#include "include/private/base/SkOnce.h"
-#include "include/private/base/SkTPin.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkUTF.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/ports/SkTypeface_mac_ct.h"
+#include "core/SkData.h"
+#include "core/SkFontArguments.h"
+#include "core/SkFontMgr.h"
+#include "core/SkFontStyle.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
+#include "ports/SkFontMgr_mac_ct.h"
+#include "private/base/SkFixed.h"
+#include "private/base/SkOnce.h"
+#include "private/base/SkTPin.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
+#include "base/SkUTF.h"
+#include "core/SkFontDescriptor.h"
+#include "ports/SkTypeface_mac_ct.h"
 
 #include <string.h>
 #include <memory>

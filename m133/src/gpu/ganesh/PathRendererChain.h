@@ -8,13 +8,13 @@
 #ifndef PathRendererChain_DEFINED
 #define PathRendererChain_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/PathRenderer.h"
-#include "src/gpu/ganesh/ops/AtlasRenderTask.h"  // IWYU pragma: keep
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTArray.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/PathRenderer.h"
+#include "gpu/ganesh/ops/AtlasRenderTask.h"  // IWYU pragma: keep
 
 #include <cstddef>
 

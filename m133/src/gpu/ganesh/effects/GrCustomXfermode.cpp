@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/effects/GrCustomXfermode.h"
+#include "gpu/ganesh/effects/GrCustomXfermode.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkBlendMode.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAssert.h"
 #include "src/base/SkRandom.h"
-#include "src/gpu/Blend.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrProcessorAnalysis.h"
-#include "src/gpu/ganesh/GrProcessorUnitTest.h"
-#include "src/gpu/ganesh/GrShaderCaps.h"
-#include "src/gpu/ganesh/GrXferProcessor.h"
-#include "src/gpu/ganesh/glsl/GrGLSLBlend.h"
-#include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/Blend.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrProcessorAnalysis.h"
+#include "gpu/ganesh/GrProcessorUnitTest.h"
+#include "gpu/ganesh/GrShaderCaps.h"
+#include "gpu/ganesh/GrXferProcessor.h"
+#include "gpu/ganesh/glsl/GrGLSLBlend.h"
+#include "gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
 
 #include <memory>
 #include <string>

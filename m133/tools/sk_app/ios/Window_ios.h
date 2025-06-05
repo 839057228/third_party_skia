@@ -8,8 +8,8 @@
 #ifndef Window_ios_DEFINED
 #define Window_ios_DEFINED
 
-#include "src/core/SkChecksum.h"
-#include "src/core/SkTDynamicHash.h"
+#include "core/SkChecksum.h"
+#include "core/SkTDynamicHash.h"
 #include "tools/sk_app/Window.h"
 
 #import <UIKit/UIKit.h>

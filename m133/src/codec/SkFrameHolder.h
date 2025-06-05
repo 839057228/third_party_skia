@@ -8,12 +8,12 @@
 #ifndef SkFrameHolder_DEFINED
 #define SkFrameHolder_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkCodecAnimation.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkEncodedInfo.h"
-#include "include/private/base/SkNoncopyable.h"
+#include "codec/SkCodec.h"
+#include "codec/SkCodecAnimation.h"
+#include "core/SkRect.h"
+#include "core/SkTypes.h"
+#include "private/SkEncodedInfo.h"
+#include "private/base/SkNoncopyable.h"
 
 /**
  *  Base class for a single frame of an animated image.

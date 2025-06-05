@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkRecordOpts.h"
+#include "core/SkRecordOpts.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/core/SkRecord.h"
-#include "src/core/SkRecordPattern.h"
-#include "src/core/SkRecords.h"
+#include "core/SkBlendMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkTemplates.h"
+#include "core/SkRecord.h"
+#include "core/SkRecordPattern.h"
+#include "core/SkRecords.h"
 
 #include <cstdint>
 #include <optional>

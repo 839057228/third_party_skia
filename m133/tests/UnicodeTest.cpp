@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFontTypes.h"
-#include "src/base/SkUTF.h"
-#include "src/core/SkFontPriv.h"
-#include "tests/Test.h"
+#include "core/SkFont.h"
+#include "core/SkFontTypes.h"
+#include "base/SkUTF.h"
+#include "core/SkFontPriv.h"
+#include "Test.h"
 #include "tools/fonts/FontToolUtils.h"
 
 #include <cstdint>

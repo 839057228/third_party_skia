@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/effects/GrBlendFragmentProcessor.h"
+#include "gpu/ganesh/effects/GrBlendFragmentProcessor.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkString.h"
+#include "core/SkBlendMode.h"
+#include "core/SkString.h"
 #include "include/private/SkColorData.h"
 #include "src/base/SkRandom.h"
 #include "src/core/SkBlendModePriv.h"
-#include "src/gpu/Blend.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
-#include "src/gpu/ganesh/GrProcessorUnitTest.h"
-#include "src/gpu/ganesh/glsl/GrGLSLBlend.h"
-#include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/Blend.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrProcessorUnitTest.h"
+#include "gpu/ganesh/glsl/GrGLSLBlend.h"
+#include "gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
 
 #include <string>
 

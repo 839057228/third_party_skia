@@ -8,11 +8,11 @@
 #ifndef GrDeferredDisplayList_DEFINED
 #define GrDeferredDisplayList_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/ganesh/GrRecordingContext.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/chromium/GrSurfaceCharacterization.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "gpu/ganesh/GrRecordingContext.h"
+#include "private/base/SkTArray.h"
+#include "private/chromium/GrSurfaceCharacterization.h"
 
 class GrDirectContext;
 class GrRenderTargetProxy;

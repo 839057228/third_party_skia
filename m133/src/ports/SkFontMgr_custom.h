@@ -8,13 +8,13 @@
 #ifndef SkFontMgr_custom_DEFINED
 #define SkFontMgr_custom_DEFINED
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTArray.h"
-#include "src/ports/SkTypeface_FreeType.h"
+#include "core/SkFontMgr.h"
+#include "core/SkFontStyle.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTArray.h"
+#include "ports/SkTypeface_FreeType.h"
 
 class SkData;
 class SkFontDescriptor;

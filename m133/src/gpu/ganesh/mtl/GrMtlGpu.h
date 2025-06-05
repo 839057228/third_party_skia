@@ -8,22 +8,22 @@
 #ifndef GrMtlGpu_DEFINED
 #define GrMtlGpu_DEFINED
 
-#include "include/gpu/ganesh/mtl/GrMtlBackendContext.h"
-#include "include/private/base/SkDeque.h"
-#include "src/gpu/ganesh/mtl/GrMtlTypesPriv.h"
+#include "gpu/ganesh/mtl/GrMtlBackendContext.h"
+#include "private/base/SkDeque.h"
+#include "gpu/ganesh/mtl/GrMtlTypesPriv.h"
 
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/GrRenderTarget.h"
-#include "src/gpu/ganesh/GrRingBuffer.h"
-#include "src/gpu/ganesh/GrSemaphore.h"
-#include "src/gpu/ganesh/GrStagingBufferManager.h"
-#include "src/gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/GrRenderTarget.h"
+#include "gpu/ganesh/GrRingBuffer.h"
+#include "gpu/ganesh/GrSemaphore.h"
+#include "gpu/ganesh/GrStagingBufferManager.h"
+#include "gpu/ganesh/GrTexture.h"
 
-#include "src/gpu/ganesh/mtl/GrMtlAttachment.h"
-#include "src/gpu/ganesh/mtl/GrMtlCaps.h"
-#include "src/gpu/ganesh/mtl/GrMtlCommandBuffer.h"
-#include "src/gpu/ganesh/mtl/GrMtlResourceProvider.h"
-#include "src/gpu/ganesh/mtl/GrMtlUtil.h"
+#include "gpu/ganesh/mtl/GrMtlAttachment.h"
+#include "gpu/ganesh/mtl/GrMtlCaps.h"
+#include "gpu/ganesh/mtl/GrMtlCommandBuffer.h"
+#include "gpu/ganesh/mtl/GrMtlResourceProvider.h"
+#include "gpu/ganesh/mtl/GrMtlUtil.h"
 
 #import <Metal/Metal.h>
 

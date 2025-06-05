@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkOpts.h"
-#include "tests/Test.h"
+#include "core/SkOpts.h"
+#include "Test.h"
 
 #include <algorithm>
 #include <array>

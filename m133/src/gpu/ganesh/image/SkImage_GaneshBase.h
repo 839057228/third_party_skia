@@ -8,11 +8,11 @@
 #ifndef SkImage_GaneshBase_DEFINED
 #define SkImage_GaneshBase_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/gpu/ganesh/GrRecordingContext.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "gpu/ganesh/GrRecordingContext.h"
 #include "include/private/chromium/SkImageChromium.h"
-#include "include/private/gpu/ganesh/GrImageContext.h"
+#include "private/gpu/ganesh/GrImageContext.h"
 #include "src/image/SkImage_Base.h"
 
 #include <memory>

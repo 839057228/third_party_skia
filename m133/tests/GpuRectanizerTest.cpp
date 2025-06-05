@@ -5,16 +5,16 @@
 * found in the LICENSE file.
 */
 
-#include "include/core/SkSize.h"
+#include "core/SkSize.h"
 #include "include/gpu/GpuTypes.h"
-#include "include/private/base/SkTDArray.h"
-#include "src/base/SkRandom.h"
-#include "src/core/SkIPoint16.h"
+#include "private/base/SkTDArray.h"
+#include "base/SkRandom.h"
+#include "core/SkIPoint16.h"
 #include "src/gpu/Rectanizer.h"
 #include "src/gpu/RectanizerPow2.h"
 #include "src/gpu/RectanizerSkyline.h"
-#include "tests/CtsEnforcement.h"
-#include "tests/Test.h"
+#include "CtsEnforcement.h"
+#include "Test.h"
 
 struct GrContextOptions;
 

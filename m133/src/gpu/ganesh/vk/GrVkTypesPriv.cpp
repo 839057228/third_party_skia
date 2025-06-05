@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/vk/GrVkTypesPriv.h"
+#include "gpu/ganesh/vk/GrVkTypesPriv.h"
 
-#include "include/gpu/vk/VulkanMutableTextureState.h"
-#include "include/private/base/SkAssert.h"
+#include "gpu/vk/VulkanMutableTextureState.h"
+#include "private/base/SkAssert.h"
 
 GrVkImageInfo GrVkImageInfoWithMutableState(const GrVkImageInfo& info,
                                             const skgpu::MutableTextureState* mutableState) {

@@ -15,15 +15,15 @@ const ASSEMBLE_INTERFACE_GL_ES = `/*
  * be overwritten.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/gl/GrGLAssembleHelpers.h"
-#include "include/gpu/ganesh/gl/GrGLAssembleInterface.h"
-#include "include/gpu/ganesh/gl/GrGLExtensions.h"
-#include "include/gpu/ganesh/gl/GrGLFunctions.h"
-#include "include/gpu/ganesh/gl/GrGLInterface.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/gl/GrGLAssembleHelpers.h"
+#include "gpu/ganesh/gl/GrGLAssembleInterface.h"
+#include "gpu/ganesh/gl/GrGLExtensions.h"
+#include "gpu/ganesh/gl/GrGLFunctions.h"
+#include "gpu/ganesh/gl/GrGLInterface.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
 
 #define GET_PROC(F) functions->f##F = (GrGL##F##Fn*)get(ctx, "gl" #F)
 #define GET_PROC_SUFFIX(F, S) functions->f##F = (GrGL##F##Fn*)get(ctx, "gl" #F #S)
@@ -98,15 +98,15 @@ const ASSEMBLE_INTERFACE_GL = `/*
  * be overwritten.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/gl/GrGLAssembleHelpers.h"
-#include "include/gpu/ganesh/gl/GrGLAssembleInterface.h"
-#include "include/gpu/ganesh/gl/GrGLExtensions.h"
-#include "include/gpu/ganesh/gl/GrGLFunctions.h"
-#include "include/gpu/ganesh/gl/GrGLInterface.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/gl/GrGLAssembleHelpers.h"
+#include "gpu/ganesh/gl/GrGLAssembleInterface.h"
+#include "gpu/ganesh/gl/GrGLExtensions.h"
+#include "gpu/ganesh/gl/GrGLFunctions.h"
+#include "gpu/ganesh/gl/GrGLInterface.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
 
 #define GET_PROC(F) functions->f##F = (GrGL##F##Fn*)get(ctx, "gl" #F)
 #define GET_PROC_SUFFIX(F, S) functions->f##F = (GrGL##F##Fn*)get(ctx, "gl" #F #S)
@@ -170,8 +170,8 @@ const ASSEMBLE_INTERFACE_WEBGL = `/*
  * Make edits to tools/gpu/gl/interface/templates.go or they will
  * be overwritten.
  */
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/gl/GrGLAssembleInterface.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/gl/GrGLAssembleInterface.h"
 
 #if SK_DISABLE_WEBGL_INTERFACE || !defined(__EMSCRIPTEN__)
 struct GrGLInterface;
@@ -180,8 +180,8 @@ sk_sp<const GrGLInterface> GrGLMakeAssembledWebGLInterface(void *ctx, GrGLGetPro
 }
 #else
 
-#include "include/gpu/ganesh/gl/GrGLAssembleHelpers.h"
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
+#include "gpu/ganesh/gl/GrGLAssembleHelpers.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
 
 // Located https://github.com/emscripten-core/emscripten/tree/7ba7700902c46734987585409502f3c63beb650f/system/include/webgl
 #include <webgl/webgl1.h>
@@ -230,14 +230,14 @@ const VALIDATE_INTERFACE = `/*
  * be overwritten.
  */
 
-#include "include/gpu/ganesh/gl/GrGLConfig.h"
-#include "include/gpu/ganesh/gl/GrGLExtensions.h"
-#include "include/gpu/ganesh/gl/GrGLFunctions.h"
-#include "include/gpu/ganesh/gl/GrGLInterface.h"
-#include "include/gpu/ganesh/gl/GrGLTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "src/gpu/ganesh/gl/GrGLDefines.h"
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
+#include "gpu/ganesh/gl/GrGLConfig.h"
+#include "gpu/ganesh/gl/GrGLExtensions.h"
+#include "gpu/ganesh/gl/GrGLFunctions.h"
+#include "gpu/ganesh/gl/GrGLInterface.h"
+#include "gpu/ganesh/gl/GrGLTypes.h"
+#include "private/base/SkDebug.h"
+#include "gpu/ganesh/gl/GrGLDefines.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
 
 GrGLInterface::GrGLInterface() {
     fStandard = kNone_GrGLStandard;

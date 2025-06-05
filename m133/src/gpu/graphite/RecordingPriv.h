@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_RecordingPriv_DEFINED
 #define skgpu_graphite_RecordingPriv_DEFINED
 
-#include "include/gpu/graphite/Recording.h"
+#include "gpu/graphite/Recording.h"
 
 namespace skgpu::graphite {
 

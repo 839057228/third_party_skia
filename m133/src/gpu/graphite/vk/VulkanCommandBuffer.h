@@ -10,7 +10,7 @@
 
 #include "src/gpu/graphite/CommandBuffer.h"
 
-#include "include/gpu/vk/VulkanTypes.h"
+#include "gpu/vk/VulkanTypes.h"
 #include "src/gpu/graphite/DrawPass.h"
 #include "src/gpu/graphite/vk/VulkanGraphicsPipeline.h"
 #include "src/gpu/graphite/vk/VulkanResourceProvider.h"

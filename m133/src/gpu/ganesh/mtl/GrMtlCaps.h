@@ -8,9 +8,9 @@
 #ifndef GrMtlCaps_DEFINED
 #define GrMtlCaps_DEFINED
 
-#include "include/private/base/SkTDArray.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/mtl/GrMtlAttachment.h"
+#include "private/base/SkTDArray.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/mtl/GrMtlAttachment.h"
 
 #import <Metal/Metal.h>
 

@@ -7,19 +7,19 @@
 
 #include "src/image/SkImage_Lazy.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageGenerator.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkYUVAInfo.h"
-#include "src/core/SkBitmapCache.h"
-#include "src/core/SkCachedData.h"
-#include "src/core/SkNextID.h"
-#include "src/core/SkResourceCache.h"
-#include "src/core/SkYUVPlanesCache.h"
+#include "core/SkBitmap.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "core/SkImageGenerator.h"
+#include "core/SkPixmap.h"
+#include "core/SkSize.h"
+#include "core/SkSurface.h"
+#include "core/SkYUVAInfo.h"
+#include "core/SkBitmapCache.h"
+#include "core/SkCachedData.h"
+#include "core/SkNextID.h"
+#include "core/SkResourceCache.h"
+#include "core/SkYUVPlanesCache.h"
 
 #include <utility>
 

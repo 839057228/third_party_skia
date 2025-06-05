@@ -8,13 +8,13 @@
 #ifndef GrGLSLShaderBuilder_DEFINED
 #define GrGLSLShaderBuilder_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkSpan.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTArray.h"
 #include "src/base/SkTBlockList.h"
-#include "src/gpu/ganesh/GrShaderVar.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/ganesh/GrShaderVar.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
 #include "src/sksl/SkSLDefines.h"
 #include "src/sksl/ir/SkSLStatement.h"  // IWYU pragma: keep
 

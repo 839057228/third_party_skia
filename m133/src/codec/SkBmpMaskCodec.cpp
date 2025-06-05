@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkBmpMaskCodec.h"
+#include "codec/SkBmpMaskCodec.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkEncodedInfo.h"
-#include "include/private/base/SkTemplates.h"
-#include "src/codec/SkCodecPriv.h"
+#include "core/SkAlphaType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkSize.h"
+#include "core/SkStream.h"
+#include "private/SkEncodedInfo.h"
+#include "private/base/SkTemplates.h"
+#include "codec/SkCodecPriv.h"
 
 #include <utility>
 

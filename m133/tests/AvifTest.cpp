@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_CODEC_DECODES_AVIF
-#include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "tests/Test.h"
+#include "codec/SkCodec.h"
+#include "core/SkBitmap.h"
+#include "Test.h"
 #include "tools/Resources.h"
 #include "tools/ToolUtils.h"
 

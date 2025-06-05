@@ -8,12 +8,12 @@
 #ifndef SkPathMeasure_DEFINED
 #define SkPathMeasure_DEFINED
 
-#include "include/core/SkContourMeasure.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAPI.h"
-#include "include/private/base/SkDebug.h"
+#include "core/SkContourMeasure.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAPI.h"
+#include "private/base/SkDebug.h"
 
 class SkMatrix;
 class SkPath;

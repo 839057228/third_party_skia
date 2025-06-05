@@ -8,11 +8,11 @@
 #ifndef JsonWriteBuffer_DEFINED
 #define JsonWriteBuffer_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkColor.h"
+#include "core/SkM44.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "core/SkWriteBuffer.h"
 
 #include <cstddef>
 #include <cstdint>

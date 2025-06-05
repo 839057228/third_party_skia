@@ -8,9 +8,9 @@
 #ifndef Window_DEFINED
 #define Window_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTDArray.h"
+#include "core/SkRect.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTDArray.h"
 #include "tools/skui/InputState.h"
 #include "tools/skui/Key.h"
 #include "tools/skui/ModifierKey.h"

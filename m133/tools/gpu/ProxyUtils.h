@@ -8,11 +8,11 @@
 #ifndef ProxyUtils_DEFINED
 #define ProxyUtils_DEFINED
 
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
-#include "src/gpu/ganesh/GrImageInfo.h"
-#include "src/gpu/ganesh/GrPipeline.h"
-#include "src/gpu/ganesh/GrTextureProxy.h"
-#include "src/gpu/ganesh/GrUserStencilSettings.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
+#include "gpu/ganesh/GrImageInfo.h"
+#include "gpu/ganesh/GrPipeline.h"
+#include "gpu/ganesh/GrTextureProxy.h"
+#include "gpu/ganesh/GrUserStencilSettings.h"
 
 class GrDirectContext;
 class GrProgramInfo;

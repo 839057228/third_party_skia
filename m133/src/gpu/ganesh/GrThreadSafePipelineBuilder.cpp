@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrThreadSafePipelineBuilder.h"
+#include "gpu/ganesh/GrThreadSafePipelineBuilder.h"
 
 #if GR_GPU_STATS
 #if defined(GPU_TEST_UTILS)
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 
 using namespace skia_private;
 

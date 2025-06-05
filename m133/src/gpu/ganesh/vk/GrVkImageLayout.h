@@ -8,8 +8,8 @@
 #ifndef GrVkImageLayout_DEFINED
 #define GrVkImageLayout_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/vk/GrVkTypes.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/vk/GrVkTypes.h"
 
 class GrVkImageLayout : public SkRefCnt {
 public:

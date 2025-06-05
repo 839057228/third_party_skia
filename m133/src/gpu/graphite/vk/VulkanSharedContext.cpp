@@ -7,11 +7,11 @@
 
 #include "src/gpu/graphite/vk/VulkanSharedContext.h"
 
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/graphite/ContextOptions.h"
-#include "include/gpu/vk/VulkanBackendContext.h"
-#include "include/gpu/vk/VulkanExtensions.h"
-#include "include/private/base/SkMutex.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/graphite/ContextOptions.h"
+#include "gpu/vk/VulkanBackendContext.h"
+#include "gpu/vk/VulkanExtensions.h"
+#include "private/base/SkMutex.h"
 #include "src/gpu/GpuTypesPriv.h"
 #include "src/gpu/graphite/Log.h"
 #include "src/gpu/graphite/ResourceTypes.h"

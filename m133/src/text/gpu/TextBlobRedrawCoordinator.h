@@ -8,13 +8,13 @@
 #ifndef sktext_gpu_TextBlobRedrawCoordinator_DEFINED
 #define sktext_gpu_TextBlobRedrawCoordinator_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkThreadAnnotations.h"
-#include "src/base/SkSpinlock.h"
-#include "src/base/SkTInternalLList.h"
-#include "src/core/SkMessageBus.h"
-#include "src/core/SkTHash.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkThreadAnnotations.h"
+#include "base/SkSpinlock.h"
+#include "base/SkTInternalLList.h"
+#include "core/SkMessageBus.h"
+#include "core/SkTHash.h"
 #include "src/text/gpu/SubRunContainer.h"
 #include "src/text/gpu/TextBlob.h"
 

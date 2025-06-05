@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_WIN)
 
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "src/base/SkLeanWindows.h"
-#include "src/core/SkOSFile.h"
-#include "src/core/SkStringUtils.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkNoncopyable.h"
+#include "private/base/SkTFitsIn.h"
+#include "base/SkLeanWindows.h"
+#include "core/SkOSFile.h"
+#include "core/SkStringUtils.h"
 
 #include <io.h>
 #include <new>

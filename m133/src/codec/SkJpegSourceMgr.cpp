@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkJpegSourceMgr.h"
+#include "codec/SkJpegSourceMgr.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypes.h"
-#include "src/codec/SkCodecPriv.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "core/SkTypes.h"
+#include "codec/SkCodecPriv.h"
 
 #ifdef SK_CODEC_DECODES_JPEG_GAINMAPS
-#include "src/codec/SkJpegConstants.h"
-#include "src/codec/SkJpegSegmentScan.h"
+#include "codec/SkJpegConstants.h"
+#include "codec/SkJpegSegmentScan.h"
 #endif  // SK_CODEC_DECODES_JPEG_GAINMAPS
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

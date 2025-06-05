@@ -8,9 +8,9 @@
 #ifndef SkSGGroup_DEFINED
 #define SkSGGroup_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "modules/sksg/include/SkSGRenderNode.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "SkSGRenderNode.h"
 
 #include <cstddef>
 #include <utility>

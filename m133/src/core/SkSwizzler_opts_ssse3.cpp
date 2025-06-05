@@ -6,9 +6,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkFeatures.h"
-#include "src/core/SkOptsTargets.h"
-#include "src/core/SkSwizzlePriv.h"
+#include "private/base/SkFeatures.h"
+#include "core/SkOptsTargets.h"
+#include "core/SkSwizzlePriv.h"
 
 #if defined(SK_CPU_X86) && \
     !defined(SK_ENABLE_OPTIMIZE_SIZE) && \

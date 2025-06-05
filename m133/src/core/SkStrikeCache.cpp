@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkStrikeCache.h"
+#include "core/SkStrikeCache.h"
 
-#include "include/core/SkGraphics.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTraceMemoryDump.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMutex.h"
-#include "src/core/SkDescriptor.h"
-#include "src/core/SkStrike.h"
-#include "src/core/SkStrikeSpec.h"
+#include "core/SkGraphics.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTraceMemoryDump.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMutex.h"
+#include "core/SkDescriptor.h"
+#include "core/SkStrike.h"
+#include "core/SkStrikeSpec.h"
 
 #include <algorithm>
 #include <utility>

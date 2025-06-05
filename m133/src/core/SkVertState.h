@@ -8,7 +8,7 @@
 #ifndef SkVertState_DEFINED
 #define SkVertState_DEFINED
 
-#include "include/core/SkVertices.h"
+#include "core/SkVertices.h"
 
 #include <cstdint>
 

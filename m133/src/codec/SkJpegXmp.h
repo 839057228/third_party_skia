@@ -8,8 +8,8 @@
 #ifndef SkJpegXmp_codec_DEFINED
 #define SkJpegXmp_codec_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkXmp.h"
+#include "core/SkRefCnt.h"
+#include "private/SkXmp.h"
 
 class SkData;
 

@@ -8,11 +8,11 @@
 #ifndef SkSVGStop_DEFINED
 #define SkSVGStop_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
-#include "modules/svg/include/SkSVGHiddenContainer.h"
-#include "modules/svg/include/SkSVGNode.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
+#include "svg/include/SkSVGHiddenContainer.h"
+#include "svg/include/SkSVGNode.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SK_API SkSVGStop : public SkSVGHiddenContainer {
 public:

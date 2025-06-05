@@ -4,8 +4,8 @@
 #ifndef EventQueueInterface_DEFINED
 #define EventQueueInterface_DEFINED
 
-#include "modules/bentleyottmann/include/Point.h"
-#include "modules/bentleyottmann/include/Segment.h"
+#include "bentleyottmann/include/Point.h"
+#include "bentleyottmann/include/Segment.h"
 
 #include <set>
 

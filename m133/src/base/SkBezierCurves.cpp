@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkBezierCurves.h"
+#include "base/SkBezierCurves.h"
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkPoint_impl.h"
-#include "src/base/SkCubics.h"
-#include "src/base/SkQuads.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkPoint_impl.h"
+#include "base/SkCubics.h"
+#include "base/SkQuads.h"
 
 #include <cstddef>
 

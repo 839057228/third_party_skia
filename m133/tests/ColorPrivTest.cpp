@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkColorData.h"
-#include "tests/Test.h"
+#include "core/SkColor.h"
+#include "core/SkColorPriv.h"
+#include "core/SkTypes.h"
+#include "private/SkColorData.h"
+#include "Test.h"
 
 #include <cstdint>
 

@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkRasterClip.h"
+#include "core/SkRasterClip.h"
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkClipOp.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkDebug.h"
-#include "src/core/SkRegionPriv.h"
+#include "core/SkBlendMode.h"
+#include "core/SkClipOp.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkScalar.h"
+#include "private/base/SkDebug.h"
+#include "core/SkRegionPriv.h"
 
 class SkBlitter;
 

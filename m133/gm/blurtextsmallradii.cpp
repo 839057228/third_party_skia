@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkPaint.h"
+#include "gm.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkFont.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkPaint.h"
 #include "tools/fonts/FontToolUtils.h"
 
 // GM to check the behavior from chrome bug:745290

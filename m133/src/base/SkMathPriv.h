@@ -8,9 +8,9 @@
 #ifndef SkMathPriv_DEFINED
 #define SkMathPriv_DEFINED
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkCPUTypes.h"
-#include "include/private/base/SkTemplates.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkCPUTypes.h"
+#include "private/base/SkTemplates.h"
 
 #include <cstddef>
 #include <cstdint>

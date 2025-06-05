@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_PrecompileContext_DEFINED
 #define skgpu_graphite_PrecompileContext_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "include/private/base/SingleOwner.h"
 
 #include <memory>

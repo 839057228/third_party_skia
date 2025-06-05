@@ -7,7 +7,7 @@
 
 #include "src/gpu/graphite/PathAtlas.h"
 
-#include "include/gpu/graphite/Recorder.h"
+#include "gpu/graphite/Recorder.h"
 #include "src/gpu/graphite/Caps.h"
 #include "src/gpu/graphite/RasterPathUtils.h"
 #include "src/gpu/graphite/RecorderPriv.h"

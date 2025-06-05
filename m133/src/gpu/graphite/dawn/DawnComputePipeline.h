@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_DawnComputePipeline_DEFINED
 #define skgpu_graphite_DawnComputePipeline_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "src/gpu/graphite/ComputePipeline.h"
 
 #include "webgpu/webgpu_cpp.h"  // NO_G3_REWRITE

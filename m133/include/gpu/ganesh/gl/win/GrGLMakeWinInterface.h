@@ -8,8 +8,8 @@
 #ifndef GrGLMakeWinInterface_DEFINED
 #define GrGLMakeWinInterface_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
 
 struct GrGLInterface;
 

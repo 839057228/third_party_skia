@@ -8,13 +8,13 @@
 #ifndef SkImageFilter_Base_DEFINED
 #define SkImageFilter_Base_DEFINED
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkImageInfo.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTemplates.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImageFilter.h"
+#include "core/SkImageInfo.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTemplates.h"
 
-#include "src/core/SkImageFilterTypes.h"
+#include "core/SkImageFilterTypes.h"
 
 #include <optional>
 
@@ -332,7 +332,7 @@ static inline const SkImageFilter_Base* as_IFB(const SkImageFilter* filter) {
 
 
 /**
- * All image filter implementations defined for the include/effects/SkImageFilters.h factories
+ * All image filter implementations defined for the effects/SkImageFilters.h factories
  * are entirely encapsulated within their own CPP files. SkFlattenable deserialization needs a hook
  * into these types, so their registration functions are exposed here.
  */

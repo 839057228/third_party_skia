@@ -8,12 +8,12 @@
 #ifndef GrColor_DEFINED
 #define GrColor_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorPriv.h"
-#include "include/gpu/ganesh/GrTypes.h"
+#include "core/SkColor.h"
+#include "core/SkColorPriv.h"
+#include "gpu/ganesh/GrTypes.h"
 #include "include/private/SkColorData.h"
 #include "src/base/SkHalf.h"
-#include "src/gpu/BufferWriter.h"
+#include "gpu/BufferWriter.h"
 
 /**
  * GrColor is 4 bytes for R, G, B, A, in a specific order defined below. Whether the color is

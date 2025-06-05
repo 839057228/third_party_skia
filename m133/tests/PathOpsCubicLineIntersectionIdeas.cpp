@@ -4,14 +4,14 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "src/base/SkRandom.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "base/SkRandom.h"
 #include "src/pathops/SkPathOpsCubic.h"
 #include "src/pathops/SkPathOpsPoint.h"
 #include "src/pathops/SkPathOpsQuad.h"
-#include "tests/PathOpsTestCommon.h"
-#include "tests/Test.h"
+#include "PathOpsTestCommon.h"
+#include "Test.h"
 
 #include <algorithm>
 #include <array>

@@ -8,8 +8,8 @@
 #ifndef GrShaderVar_DEFINED
 #define GrShaderVar_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/private/base/SkAssert.h"
+#include "core/SkString.h"
+#include "private/base/SkAssert.h"
 #include "src/core/SkSLTypeShared.h"
 
 #include <string.h>

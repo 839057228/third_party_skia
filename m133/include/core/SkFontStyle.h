@@ -8,8 +8,8 @@
 #ifndef SkFontStyle_DEFINED
 #define SkFontStyle_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTPin.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTPin.h"
 
 #include <cstdint>
 

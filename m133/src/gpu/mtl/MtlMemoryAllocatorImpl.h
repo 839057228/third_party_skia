@@ -8,8 +8,8 @@
 #ifndef skgpu_MtlMemoryAllocatorImpl_DEFINED
 #define skgpu_MtlMemoryAllocatorImpl_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/mtl/MtlMemoryAllocator.h"
+#include "core/SkRefCnt.h"
+#include "gpu/mtl/MtlMemoryAllocator.h"
 
 #import <Metal/Metal.h>
 

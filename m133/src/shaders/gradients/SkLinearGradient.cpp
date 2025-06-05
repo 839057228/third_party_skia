@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/shaders/gradients/SkLinearGradient.h"
+#include "shaders/gradients/SkLinearGradient.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkShader.h"
+#include "core/SkColor.h"
+#include "core/SkColorSpace.h"
+#include "core/SkMatrix.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkShader.h"
 #include "include/effects/SkGradientShader.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkTArray.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/shaders/SkShaderBase.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkTArray.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
+#include "shaders/SkShaderBase.h"
 
 #include <cstdint>
 #include <utility>

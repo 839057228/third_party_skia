@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/ports/SkFontMgr_fuchsia.h"
+#include "ports/SkFontMgr_fuchsia.h"
 
 #include <fuchsia/fonts/cpp/fidl.h>
 #include <lib/zx/vmar.h>
@@ -13,16 +13,16 @@
 #include <memory>
 #include <unordered_map>
 
-#include "src/core/SkFontDescriptor.h"
-#include "src/ports/SkFontMgr_custom.h"
-#include "src/ports/SkFontScanner_FreeType_priv.h"
-#include "src/ports/SkTypeface_FreeType.h"
+#include "core/SkFontDescriptor.h"
+#include "ports/SkFontMgr_custom.h"
+#include "ports/SkFontScanner_FreeType_priv.h"
+#include "ports/SkTypeface_FreeType.h"
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/base/SkThreadAnnotations.h"
-#include "src/core/SkTypefaceCache.h"
+#include "core/SkFontMgr.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "private/base/SkThreadAnnotations.h"
+#include "core/SkTypefaceCache.h"
 
 using namespace skia_private;
 

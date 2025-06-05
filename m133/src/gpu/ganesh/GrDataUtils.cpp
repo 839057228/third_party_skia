@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrDataUtils.h"
+#include "gpu/ganesh/GrDataUtils.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkSize.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkMath.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkPixmap.h"
+#include "core/SkSize.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkMath.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "modules/skcms/skcms.h"
 #include "src/base/SkArenaAlloc.h"
 #include "src/base/SkRectMemcpy.h"
@@ -26,9 +26,9 @@
 #include "src/core/SkRasterPipelineOpContexts.h"
 #include "src/core/SkRasterPipelineOpList.h"
 #include "src/core/SkTraceEvent.h"
-#include "src/gpu/Swizzle.h"
-#include "src/gpu/ganesh/GrImageInfo.h"
-#include "src/gpu/ganesh/GrPixmap.h"
+#include "gpu/Swizzle.h"
+#include "gpu/ganesh/GrImageInfo.h"
+#include "gpu/ganesh/GrPixmap.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -39,7 +39,7 @@ using namespace skia_private;
 
 #if defined(GPU_TEST_UTILS)
 
-// The following four helpers are copied from src/gpu/DataUtils.cpp to support the test only
+// The following four helpers are copied from gpu/DataUtils.cpp to support the test only
 // GrTwoColorBC1Compress function. Ideally we would copy the test function into DataUtils.cpp
 // instead, but we're currently trying to avoid using the GPU_TEST_UTILS define in src/gpu.
 

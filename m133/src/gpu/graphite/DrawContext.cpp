@@ -7,12 +7,12 @@
 
 #include "src/gpu/graphite/DrawContext.h"
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkPixmap.h"
+#include "core/SkColorSpace.h"
+#include "core/SkPixmap.h"
 #include "include/private/SkColorData.h"
 
-#include "include/gpu/graphite/Context.h"
-#include "include/gpu/graphite/Recorder.h"
+#include "gpu/graphite/Context.h"
+#include "gpu/graphite/Recorder.h"
 #include "src/core/SkTraceEvent.h"
 #include "src/gpu/graphite/AtlasProvider.h"
 #include "src/gpu/graphite/Buffer.h"

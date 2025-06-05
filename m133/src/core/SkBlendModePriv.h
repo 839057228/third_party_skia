@@ -8,9 +8,9 @@
 #ifndef SkBlendModePriv_DEFINED
 #define SkBlendModePriv_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkColor.h"
-#include "include/private/SkColorData.h"
+#include "core/SkBlendMode.h"
+#include "core/SkColor.h"
+#include "private/SkColorData.h"
 
 class SkRasterPipeline;
 class SkPaint;

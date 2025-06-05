@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkSwizzle.h"
+#include "codec/SkCodec.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkSwizzle.h"
 #include "src/codec/SkSampler.h"
-#include "src/core/SkSwizzlePriv.h"
-#include "tests/Test.h"
+#include "core/SkSwizzlePriv.h"
+#include "Test.h"
 
 #include <cstdint>
 #include <cstring>

@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_ContextUtils_DEFINED
 #define skgpu_graphite_ContextUtils_DEFINED
 
-#include "include/core/SkBlendMode.h"
+#include "core/SkBlendMode.h"
 #include "src/gpu/graphite/PipelineData.h"
 
 #include <optional>

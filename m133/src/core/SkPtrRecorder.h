@@ -9,9 +9,9 @@
 #ifndef SkPtrSet_DEFINED
 #define SkPtrSet_DEFINED
 
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkTDArray.h"
+#include "core/SkFlattenable.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkTDArray.h"
 
 #include <cstdint>
 

@@ -8,9 +8,9 @@
 #ifndef SkExif_DEFINED
 #define SkExif_DEFINED
 
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkAPI.h"
+#include "codec/SkEncodedOrigin.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkAPI.h"
 
 #include <cstdint>
 #include <optional>

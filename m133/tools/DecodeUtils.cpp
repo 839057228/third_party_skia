@@ -7,11 +7,11 @@
 
 #include "tools/DecodeUtils.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImageGenerator.h"
-#include "include/core/SkImageInfo.h"
+#include "core/SkBitmap.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "core/SkImageGenerator.h"
+#include "core/SkImageInfo.h"
 #include "src/image/SkImageGeneratorPriv.h"
 
 #include <memory>

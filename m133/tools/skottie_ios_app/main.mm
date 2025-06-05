@@ -4,7 +4,7 @@
 #include "tools/skottie_ios_app/SkiaContext.h"
 #include "tools/skottie_ios_app/SkottieViewController.h"
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #import <UIKit/UIKit.h>
 

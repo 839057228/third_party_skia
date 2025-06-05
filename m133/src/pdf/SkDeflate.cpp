@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkDeflate.h"
+#include "pdf/SkDeflate.h"
 
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMalloc.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkTraceEvent.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMalloc.h"
+#include "private/base/SkTFitsIn.h"
+#include "private/base/SkTo.h"
+#include "core/SkTraceEvent.h"
 
 #include <algorithm>
 #include <cstdint>

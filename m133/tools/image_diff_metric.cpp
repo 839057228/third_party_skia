@@ -7,10 +7,10 @@
 // that something went wrong.
 
 #include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkSize.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
+#include "core/SkPixmap.h"
+#include "core/SkSize.h"
 
 #include <cmath>
 #include <cstdio>

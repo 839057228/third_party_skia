@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "modules/sksg/include/SkSGNode.h"
+#include "sksg/include/SkSGNode.h"
 
-#include "include/private/base/SkDebug.h"
-#include "modules/sksg/include/SkSGInvalidationController.h"
-#include "src/core/SkRectPriv.h"
+#include "private/base/SkDebug.h"
+#include "sksg/include/SkSGInvalidationController.h"
+#include "core/SkRectPriv.h"
 
 #include <algorithm>
 

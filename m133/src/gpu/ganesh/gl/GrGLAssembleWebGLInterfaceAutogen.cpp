@@ -8,8 +8,8 @@
  * Make edits to tools/gpu/gl/interface/templates.go or they will
  * be overwritten.
  */
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/gl/GrGLAssembleInterface.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/gl/GrGLAssembleInterface.h"
 
 #if SK_DISABLE_WEBGL_INTERFACE || !defined(__EMSCRIPTEN__)
 struct GrGLInterface;
@@ -18,8 +18,8 @@ sk_sp<const GrGLInterface> GrGLMakeAssembledWebGLInterface(void *ctx, GrGLGetPro
 }
 #else
 
-#include "include/gpu/ganesh/gl/GrGLAssembleHelpers.h"
-#include "src/gpu/ganesh/gl/GrGLUtil.h"
+#include "gpu/ganesh/gl/GrGLAssembleHelpers.h"
+#include "gpu/ganesh/gl/GrGLUtil.h"
 
 // Located https://github.com/emscripten-core/emscripten/tree/7ba7700902c46734987585409502f3c63beb650f/system/include/webgl
 #include <webgl/webgl1.h>

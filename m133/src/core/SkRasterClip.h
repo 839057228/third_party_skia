@@ -8,14 +8,14 @@
 #ifndef SkRasterClip_DEFINED
 #define SkRasterClip_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkShader.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkNoncopyable.h"
-#include "src/core/SkAAClip.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkRegion.h"
+#include "core/SkShader.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkNoncopyable.h"
+#include "core/SkAAClip.h"
 
 class SkBlitter;
 class SkMatrix;

@@ -8,8 +8,8 @@
 #ifndef GrStagingBufferManager_DEFINED
 #define GrStagingBufferManager_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/gpu/ganesh/GrGpuBuffer.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrGpuBuffer.h"
 
 #include <cstddef>
 #include <utility>

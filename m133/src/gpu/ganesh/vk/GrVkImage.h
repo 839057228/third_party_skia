@@ -8,25 +8,25 @@
 #ifndef GrVkImage_DEFINED
 #define GrVkImage_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/MutableTextureState.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/gpu/ganesh/vk/GrVkBackendSurface.h"
-#include "include/gpu/ganesh/vk/GrVkTypes.h"
-#include "include/gpu/vk/VulkanMutableTextureState.h"
-#include "include/gpu/vk/VulkanTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTo.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/MutableTextureState.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/ganesh/vk/GrVkBackendSurface.h"
+#include "gpu/ganesh/vk/GrVkTypes.h"
+#include "gpu/vk/VulkanMutableTextureState.h"
+#include "gpu/vk/VulkanTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTo.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "include/private/gpu/vk/SkiaVulkan.h"
-#include "src/gpu/GpuRefCnt.h"
-#include "src/gpu/ganesh/GrAttachment.h"
-#include "src/gpu/ganesh/GrManagedResource.h"
-#include "src/gpu/ganesh/vk/GrVkDescriptorSet.h"  // IWYU pragma: keep
-#include "src/gpu/vk/VulkanMutableTextureStatePriv.h"
+#include "gpu/GpuRefCnt.h"
+#include "gpu/ganesh/GrAttachment.h"
+#include "gpu/ganesh/GrManagedResource.h"
+#include "gpu/ganesh/vk/GrVkDescriptorSet.h"  // IWYU pragma: keep
+#include "gpu/vk/VulkanMutableTextureStatePriv.h"
 
 #include <cinttypes>
 #include <cstdint>

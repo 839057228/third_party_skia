@@ -7,13 +7,13 @@
 #ifndef SkBmpStandardCodec_DEFINED
 #define SkBmpStandardCodec_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkEncodedInfo.h"
-#include "src/codec/SkBmpBaseCodec.h"
-#include "src/codec/SkColorPalette.h"
-#include "src/codec/SkSwizzler.h"
+#include "codec/SkCodec.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "private/SkEncodedInfo.h"
+#include "codec/SkBmpBaseCodec.h"
+#include "codec/SkColorPalette.h"
+#include "codec/SkSwizzler.h"
 
 #include <cstddef>
 #include <cstdint>

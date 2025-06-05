@@ -8,10 +8,10 @@
 #ifndef GrD3DUtil_DEFINED
 #define GrD3DUtil_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/gpu/ganesh/d3d/GrD3DTypes.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "core/SkImage.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "gpu/ganesh/d3d/GrD3DTypes.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 
 #include <string>
 

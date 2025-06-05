@@ -8,8 +8,8 @@
 #ifndef SkJpegSegmentScan_codec_DEFINED
 #define SkJpegSegmentScan_codec_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/codec/SkJpegConstants.h"
+#include "core/SkRefCnt.h"
+#include "codec/SkJpegConstants.h"
 
 #include <cstddef>
 #include <cstdint>

@@ -8,13 +8,13 @@
 #ifndef SkOverdrawCanvas_DEFINED
 #define SkOverdrawCanvas_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkCanvasVirtualEnforcer.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkCanvas.h"
+#include "core/SkCanvasVirtualEnforcer.h"
+#include "core/SkColor.h"
+#include "core/SkPaint.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkScalar.h"
+#include "private/base/SkAPI.h"
 #include "include/utils/SkNWayCanvas.h"
 
 #include <cstddef>

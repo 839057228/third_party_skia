@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkGlyph.h"
+#include "core/SkGlyph.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
-#include "include/core/SkDrawable.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSerialProcs.h"
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkTFitsIn.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkArenaAlloc.h"
-#include "src/base/SkBezierCurves.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/text/StrikeForGPU.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
+#include "core/SkDrawable.h"
+#include "core/SkPicture.h"
+#include "core/SkScalar.h"
+#include "core/SkSerialProcs.h"
+#include "core/SkSpan.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkTFitsIn.h"
+#include "private/base/SkTo.h"
+#include "base/SkArenaAlloc.h"
+#include "base/SkBezierCurves.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkScalerContext.h"
+#include "core/SkWriteBuffer.h"
+#include "text/StrikeForGPU.h"
 
 #include <cstring>
 #include <optional>

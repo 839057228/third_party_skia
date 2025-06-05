@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTileMode.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkShader.h"
+#include "core/SkSurface.h"
+#include "core/SkTileMode.h"
 
 DEF_SIMPLE_GM(bicubic, canvas, 300, 320) {
     canvas->clear(SK_ColorBLACK);

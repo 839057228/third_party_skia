@@ -8,8 +8,8 @@
 #ifndef SkYUVAInfoLocation_DEFINED
 #define SkYUVAInfoLocation_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkYUVAInfo.h"
+#include "core/SkColor.h"
+#include "core/SkYUVAInfo.h"
 
 #include <algorithm>
 

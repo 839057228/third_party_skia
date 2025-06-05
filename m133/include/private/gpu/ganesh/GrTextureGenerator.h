@@ -8,9 +8,9 @@
 #ifndef GrTextureGenerator_DEFINED
 #define GrTextureGenerator_DEFINED
 
-#include "include/core/SkImageGenerator.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkAPI.h"
+#include "core/SkImageGenerator.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkAPI.h"
 
 #include <cstdint>
 

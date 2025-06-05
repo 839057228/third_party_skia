@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkCrabbyAvifCodec.h"
+#include "codec/SkCrabbyAvifCodec.h"
 
-#include "include/codec/SkAndroidCodec.h"
-#include "include/codec/SkAvifDecoder.h"
-#include "include/codec/SkCodec.h"
-#include "include/codec/SkCodecAnimation.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkGainmapInfo.h"
-#include "modules/skcms/skcms.h"
-#include "src/core/SkStreamPriv.h"
+#include "codec/SkAndroidCodec.h"
+#include "codec/SkAvifDecoder.h"
+#include "codec/SkCodec.h"
+#include "codec/SkCodecAnimation.h"
+#include "core/SkColorType.h"
+#include "core/SkImageInfo.h"
+#include "core/SkSize.h"
+#include "core/SkStream.h"
+#include "core/SkTypes.h"
+#include "private/SkGainmapInfo.h"
+#include "skcms/skcms.h"
+#include "core/SkStreamPriv.h"
 
 #include <cstdint>
 #include <cstring>

@@ -10,9 +10,9 @@
 #ifndef SkTypefaceCache_DEFINED
 #define SkTypefaceCache_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypeface.h"
+#include "private/base/SkTArray.h"
 
 class SkTypefaceCache {
 public:

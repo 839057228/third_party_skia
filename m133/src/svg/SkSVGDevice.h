@@ -8,13 +8,13 @@
 #ifndef SkSVGDevice_DEFINED
 #define SkSVGDevice_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTArray.h"
-#include "include/private/base/SkTypeTraits.h"
-#include "include/utils/SkParsePath.h"
-#include "src/core/SkClipStackDevice.h"
+#include "core/SkCanvas.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTArray.h"
+#include "private/base/SkTypeTraits.h"
+#include "utils/SkParsePath.h"
+#include "core/SkClipStackDevice.h"
 
 #include <cstddef>
 #include <cstdint>

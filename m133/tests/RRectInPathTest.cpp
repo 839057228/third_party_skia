@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkPathRef.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkMalloc.h"
-#include "src/base/SkFloatBits.h"
-#include "src/core/SkPathPriv.h"
-#include "tests/Test.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "core/SkPoint.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/SkPathRef.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkMalloc.h"
+#include "base/SkFloatBits.h"
+#include "core/SkPathPriv.h"
+#include "Test.h"
 
 #include <cstdint>
 #include <initializer_list>

@@ -8,9 +8,9 @@
 #ifndef SkAutoPixmapStorage_DEFINED
 #define SkAutoPixmapStorage_DEFINED
 
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/base/SkMalloc.h"
+#include "core/SkPixmap.h"
+#include "core/SkRefCnt.h"
+#include "private/base/SkMalloc.h"
 
 #include <cstddef>
 

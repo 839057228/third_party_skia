@@ -7,11 +7,11 @@
 #ifndef skgpu_ganesh_TextureOp_DEFINED
 #define skgpu_ganesh_TextureOp_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkCanvas.h"
+#include "core/SkRefCnt.h"
 #include "include/private/SkColorData.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 #include <cstdint>
 #include <tuple>

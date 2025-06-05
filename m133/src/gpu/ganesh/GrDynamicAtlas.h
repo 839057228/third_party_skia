@@ -8,16 +8,16 @@
 #ifndef GrDynamicAtlas_DEFINED
 #define GrDynamicAtlas_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/ganesh/GrTypes.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "core/SkTypes.h"
+#include "gpu/ganesh/GrTypes.h"
 #include "src/base/SkArenaAlloc.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/GrTextureProxy.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/GrTextureProxy.h"
 
 class GrOnFlushResourceProvider;
 enum class GrColorType;

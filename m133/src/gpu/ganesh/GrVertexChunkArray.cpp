@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrVertexChunkArray.h"
+#include "gpu/ganesh/GrVertexChunkArray.h"
 
-#include "src/gpu/ganesh/GrMeshDrawTarget.h"
+#include "gpu/ganesh/GrMeshDrawTarget.h"
 
 #include <algorithm>
 

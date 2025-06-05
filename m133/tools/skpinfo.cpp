@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPicture.h"
-#include "include/core/SkStream.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/core/SkPictureData.h"
-#include "src/core/SkPicturePriv.h"
-#include "tools/flags/CommandLineFlags.h"
+#include "core/SkPicture.h"
+#include "core/SkStream.h"
+#include "private/base/SkTo.h"
+#include "core/SkFontDescriptor.h"
+#include "core/SkPictureData.h"
+#include "core/SkPicturePriv.h"
+#include "flags/CommandLineFlags.h"
 
 static DEFINE_string2(input, i, "", "skp on which to report");
 static DEFINE_bool2(version, v, true, "version");

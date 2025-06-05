@@ -4,10 +4,10 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/GrRenderTarget.h"
+#include "gpu/ganesh/GrRenderTarget.h"
 
-#include "src/gpu/ganesh/GrAttachment.h"
-#include "src/gpu/ganesh/GrBackendUtils.h"
+#include "gpu/ganesh/GrAttachment.h"
+#include "gpu/ganesh/GrBackendUtils.h"
 
 #include <utility>
 

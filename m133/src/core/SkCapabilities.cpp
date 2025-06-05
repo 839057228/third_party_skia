@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCapabilities.h"
+#include "core/SkCapabilities.h"
 
 #include "src/sksl/SkSLUtil.h"
 

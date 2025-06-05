@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFlattenable.h"
+#include "core/SkFlattenable.h"
 
 #if defined(SK_DISABLE_EFFECT_DESERIALIZATION)
 
@@ -14,22 +14,22 @@
 
 #else
 
-    #include "include/core/SkBBHFactory.h"
-    #include "include/core/SkColorFilter.h"
-    #include "include/core/SkPathEffect.h"
-    #include "include/effects/Sk1DPathEffect.h"
-    #include "include/effects/Sk2DPathEffect.h"
-    #include "include/effects/SkCornerPathEffect.h"
-    #include "include/effects/SkDiscretePathEffect.h"
-    #include "include/effects/SkImageFilters.h"
-    #include "include/effects/SkOverdrawColorFilter.h"
-    #include "include/effects/SkPerlinNoiseShader.h"
-    #include "include/effects/SkRuntimeEffect.h"
-    #include "include/effects/SkShaderMaskFilter.h"
-    #include "src/core/SkBlendModeBlender.h"
-    #include "src/core/SkImageFilter_Base.h"
-    #include "src/core/SkLocalMatrixImageFilter.h"
-    #include "src/core/SkRecordedDrawable.h"
+    #include "core/SkBBHFactory.h"
+    #include "core/SkColorFilter.h"
+    #include "core/SkPathEffect.h"
+    #include "effects/Sk1DPathEffect.h"
+    #include "effects/Sk2DPathEffect.h"
+    #include "effects/SkCornerPathEffect.h"
+    #include "effects/SkDiscretePathEffect.h"
+    #include "effects/SkImageFilters.h"
+    #include "effects/SkOverdrawColorFilter.h"
+    #include "effects/SkPerlinNoiseShader.h"
+    #include "effects/SkRuntimeEffect.h"
+    #include "effects/SkShaderMaskFilter.h"
+    #include "core/SkBlendModeBlender.h"
+    #include "core/SkImageFilter_Base.h"
+    #include "core/SkLocalMatrixImageFilter.h"
+    #include "core/SkRecordedDrawable.h"
     #include "src/effects/SkDashImpl.h"
     #include "src/effects/SkEmbossMaskFilter.h"
     #include "src/effects/SkTrimPE.h"

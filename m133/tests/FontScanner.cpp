@@ -4,13 +4,13 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkFontScanner.h"
-#include "src/base/SkAutoMalloc.h"
-#include "src/core/SkTHash.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkFontScanner.h"
+#include "base/SkAutoMalloc.h"
+#include "core/SkTHash.h"
+#include "core/SkWriteBuffer.h"
 
-#include "tests/FontScanner.h"
-#include "tests/Test.h"
+#include "FontScanner.h"
+#include "Test.h"
 #include "tools/Resources.h"
 #include "tools/fonts/FontToolUtils.h"
 

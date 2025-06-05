@@ -7,9 +7,9 @@
 #ifndef GrStencilSettings_DEFINED
 #define GrStencilSettings_DEFINED
 
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/ganesh/GrUserStencilSettings.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/base/SkAssert.h"
+#include "gpu/ganesh/GrUserStencilSettings.h"
 
 #include <cstdint>
 

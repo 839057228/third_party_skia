@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkTypes.h"
-#include "include/effects/SkGradientShader.h"
-#include "include/effects/SkImageFilters.h"
-#include "src/core/SkCanvasPriv.h"
-#include "src/core/SkMatrixPriv.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkImageFilter.h"
+#include "core/SkPaint.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkShader.h"
+#include "core/SkTypes.h"
+#include "effects/SkGradientShader.h"
+#include "effects/SkImageFilters.h"
+#include "core/SkCanvasPriv.h"
+#include "core/SkMatrixPriv.h"
 
 #include <initializer_list>
 

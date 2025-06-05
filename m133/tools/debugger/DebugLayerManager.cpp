@@ -7,17 +7,17 @@
 
 #include "tools/debugger/DebugLayerManager.h"
 
-#include "include/core/SkAlphaType.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "src/core/SkTHash.h"
+#include "core/SkAlphaType.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPicture.h"
+#include "core/SkRect.h"
+#include "core/SkSurface.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "core/SkTHash.h"
 #include "tools/debugger/DebugCanvas.h"
 
 #include <cstdint>

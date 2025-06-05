@@ -4,15 +4,15 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_SUPPORT_PDF
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 #include "include/docs/SkPDFDocument.h"
-#include "include/private/base/SkTemplates.h"
-#include "include/private/base/SkTo.h"
+#include "private/base/SkTemplates.h"
+#include "private/base/SkTo.h"
 #include "src/pdf/SkPDFUtils.h"
-#include "tests/Test.h"
+#include "Test.h"
 
 #include <cstdint>
 

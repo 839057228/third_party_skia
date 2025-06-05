@@ -7,15 +7,15 @@
 #ifndef SkPDFFont_DEFINED
 #define SkPDFFont_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "src/base/SkUTF.h"
-#include "src/core/SkAdvancedTypefaceMetrics.h"
-#include "src/core/SkStrikeSpec.h"
-#include "src/core/SkTHash.h"
-#include "src/pdf/SkPDFGlyphUse.h"
-#include "src/pdf/SkPDFTypes.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "base/SkUTF.h"
+#include "core/SkAdvancedTypefaceMetrics.h"
+#include "core/SkStrikeSpec.h"
+#include "core/SkTHash.h"
+#include "pdf/SkPDFGlyphUse.h"
+#include "pdf/SkPDFTypes.h"
 
 #include <cstdint>
 #include <vector>

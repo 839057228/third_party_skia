@@ -7,15 +7,15 @@
 
 // Make sure SkUserConfig.h is included so #defines are available on
 // Android.
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #ifdef SK_ENABLE_ANDROID_UTILS
 #include "client_utils/android/FrontBufferedStream.h"
-#include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "src/base/SkAutoMalloc.h"
-#include "tests/Test.h"
+#include "codec/SkCodec.h"
+#include "core/SkBitmap.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "base/SkAutoMalloc.h"
+#include "Test.h"
 
 static void test_read(skiatest::Reporter* reporter, SkStream* bufferedStream,
                       const void* expectations, size_t bytesToRead) {

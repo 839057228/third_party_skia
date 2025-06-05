@@ -8,8 +8,8 @@
 #ifndef SkRasterPipelineContextUtils_DEFINED
 #define SkRasterPipelineContextUtils_DEFINED
 
-#include "src/base/SkArenaAlloc.h"
-#include "src/base/SkUtils.h"
+#include "base/SkArenaAlloc.h"
+#include "base/SkUtils.h"
 
 #include <cstring>
 #include <type_traits>

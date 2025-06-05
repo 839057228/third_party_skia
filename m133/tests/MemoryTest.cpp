@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/base/SkMalloc.h"
-#include "tests/Test.h"
+#include "private/base/SkMalloc.h"
+#include "Test.h"
 #include <cstddef>
 
 DEF_TEST(memory_calloc, reporter) {

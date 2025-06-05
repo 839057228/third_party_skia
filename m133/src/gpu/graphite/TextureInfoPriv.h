@@ -7,8 +7,8 @@
 #ifndef skgpu_graphite_TextureInfoPriv_DEFINED
 #define skgpu_graphite_TextureInfoPriv_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/gpu/graphite/TextureInfo.h"
+#include "core/SkString.h"
+#include "gpu/graphite/TextureInfo.h"
 
 #include <cstdint>
 

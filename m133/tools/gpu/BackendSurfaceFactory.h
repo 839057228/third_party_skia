@@ -8,12 +8,12 @@
 #ifndef TestSurface_DEFINED
 #define TestSurface_DEFINED
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/gpu/GpuTypes.h"
-#include "include/gpu/ganesh/GrTypes.h"
-#include "include/private/SkColorData.h"
+#include "core/SkColorSpace.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "gpu/GpuTypes.h"
+#include "gpu/ganesh/GrTypes.h"
+#include "private/SkColorData.h"
 
 class GrDirectContext;
 class SkSurface;

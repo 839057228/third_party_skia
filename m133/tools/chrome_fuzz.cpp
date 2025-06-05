@@ -2,11 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "include/core/SkCanvas.h"
+#include "core/SkCanvas.h"
 #include "SkFlattenableSerialization.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkString.h"
-#include "src/core/SkOSFile.h"
+#include "core/SkImageFilter.h"
+#include "core/SkString.h"
+#include "core/SkOSFile.h"
 
 #include <stdio.h>
 

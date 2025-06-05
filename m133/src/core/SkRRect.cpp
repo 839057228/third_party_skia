@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRRect.h"
+#include "core/SkRRect.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "src/base/SkBuffer.h"
-#include "src/core/SkRRectPriv.h"
-#include "src/core/SkRectPriv.h"
-#include "src/core/SkScaleToSides.h"
-#include "src/core/SkStringUtils.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFloatingPoint.h"
+#include "base/SkBuffer.h"
+#include "core/SkRRectPriv.h"
+#include "core/SkRectPriv.h"
+#include "core/SkScaleToSides.h"
+#include "core/SkStringUtils.h"
 
 #include <algorithm>
 #include <cstring>

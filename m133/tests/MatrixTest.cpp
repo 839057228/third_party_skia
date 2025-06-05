@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkPoint3.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkMalloc.h"
-#include "src/base/SkRandom.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkMatrixUtils.h"
-#include "src/core/SkPointPriv.h"
-#include "tests/Test.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkPoint3.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkTypes.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkMalloc.h"
+#include "base/SkRandom.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkMatrixUtils.h"
+#include "core/SkPointPriv.h"
+#include "Test.h"
 
 #include <cstring>
 #include <initializer_list>

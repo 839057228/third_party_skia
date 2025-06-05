@@ -8,11 +8,11 @@
 #ifndef YUVUtils_DEFINED
 #define YUVUtils_DEFINED
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkYUVAPixmaps.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "src/base/SkAutoMalloc.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImage.h"
+#include "core/SkYUVAPixmaps.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "base/SkAutoMalloc.h"
 
 #include <tuple>
 

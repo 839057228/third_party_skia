@@ -5,26 +5,26 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/ProxyUtils.h"
+#include "ProxyUtils.h"
 
-#include "include/core/SkColor.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/gpu/ganesh/GrDirectContext.h"
-#include "include/private/gpu/ganesh/GrImageContext.h"
-#include "src/gpu/ganesh/GrDirectContextPriv.h"
-#include "src/gpu/ganesh/GrDrawingManager.h"
-#include "src/gpu/ganesh/GrGpu.h"
-#include "src/gpu/ganesh/GrImageContextPriv.h"
-#include "src/gpu/ganesh/GrPixmap.h"
-#include "src/gpu/ganesh/GrProgramInfo.h"
-#include "src/gpu/ganesh/GrProxyProvider.h"
-#include "src/gpu/ganesh/SkGr.h"
-#include "src/gpu/ganesh/SurfaceContext.h"
-#include "src/gpu/ganesh/image/GrImageUtils.h"
-#include "src/image/SkImage_Base.h"
+#include "core/SkColor.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "gpu/ganesh/GrDirectContext.h"
+#include "private/gpu/ganesh/GrImageContext.h"
+#include "gpu/ganesh/GrDirectContextPriv.h"
+#include "gpu/ganesh/GrDrawingManager.h"
+#include "gpu/ganesh/GrGpu.h"
+#include "gpu/ganesh/GrImageContextPriv.h"
+#include "gpu/ganesh/GrPixmap.h"
+#include "gpu/ganesh/GrProgramInfo.h"
+#include "gpu/ganesh/GrProxyProvider.h"
+#include "gpu/ganesh/SkGr.h"
+#include "gpu/ganesh/SurfaceContext.h"
+#include "gpu/ganesh/image/GrImageUtils.h"
+#include "image/SkImage_Base.h"
 
 #if defined(SK_GANESH)
-#include "src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.h"
+#include "gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.h"
 #endif
 
 namespace sk_gpu_test {

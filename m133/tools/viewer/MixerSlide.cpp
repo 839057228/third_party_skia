@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkShader.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorFilter.h"
+#include "core/SkImage.h"
+#include "core/SkPath.h"
+#include "core/SkRegion.h"
+#include "core/SkShader.h"
 #include "include/effects/SkGradientShader.h"
 #include "src/base/SkUtils.h"
 #include "tools/DecodeUtils.h"

@@ -8,10 +8,10 @@
 #ifndef GrMtlUniformHandler_DEFINED
 #define GrMtlUniformHandler_DEFINED
 
-#include "include/private/base/SkTArray.h"
+#include "private/base/SkTArray.h"
 #include "src/base/SkTBlockList.h"
-#include "src/gpu/ganesh/GrShaderVar.h"
-#include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#include "gpu/ganesh/GrShaderVar.h"
+#include "gpu/ganesh/glsl/GrGLSLUniformHandler.h"
 
 #include <vector>
 

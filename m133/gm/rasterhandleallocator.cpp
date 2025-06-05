@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRasterHandleAllocator.h"
-#include "include/core/SkSurface.h"
-#include "include/private/base/SkMalloc.h"
+#include "gm.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkPixmap.h"
+#include "core/SkRasterHandleAllocator.h"
+#include "core/SkSurface.h"
+#include "private/base/SkMalloc.h"
 
 class GraphicsPort {
 protected:
@@ -89,7 +89,7 @@ public:
 
 #ifdef SK_BUILD_FOR_MAC
 
-#include "include/utils/mac/SkCGUtils.h"
+#include "utils/mac/SkCGUtils.h"
 class CGGraphicsPort : public GraphicsPort {
 public:
     CGGraphicsPort(SkCanvas* canvas) : GraphicsPort(canvas) {}
@@ -155,7 +155,7 @@ using MyAllocator = CGAllocator;
 
 #elif defined(SK_BUILD_FOR_WIN)
 
-#include "src/base/SkLeanWindows.h"
+#include "base/SkLeanWindows.h"
 
 static RECT toRECT(const SkIRect& r) {
     return { r.left(), r.top(), r.right(), r.bottom() };

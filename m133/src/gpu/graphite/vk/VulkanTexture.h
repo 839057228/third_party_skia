@@ -8,9 +8,9 @@
 #ifndef skgpu_graphite_VulkanTexture_DEFINED
 #define skgpu_graphite_VulkanTexture_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/vk/VulkanTypes.h"
-#include "include/private/base/SkTArray.h"
+#include "core/SkRefCnt.h"
+#include "gpu/vk/VulkanTypes.h"
+#include "private/base/SkTArray.h"
 #include "src/gpu/graphite/Texture.h"
 #include "src/gpu/graphite/vk/VulkanImageView.h"
 

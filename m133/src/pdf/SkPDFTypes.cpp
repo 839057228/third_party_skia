@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFTypes.h"
+#include "pdf/SkPDFTypes.h"
 
-#include "include/core/SkExecutor.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/docs/SkPDFDocument.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkUTF.h"
-#include "src/base/SkUtils.h"
-#include "src/core/SkStreamPriv.h"
-#include "src/pdf/SkDeflate.h"
-#include "src/pdf/SkPDFDocumentPriv.h"
-#include "src/pdf/SkPDFUnion.h"
-#include "src/pdf/SkPDFUtils.h"
+#include "core/SkExecutor.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "docs/SkPDFDocument.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTo.h"
+#include "base/SkUTF.h"
+#include "base/SkUtils.h"
+#include "core/SkStreamPriv.h"
+#include "pdf/SkDeflate.h"
+#include "pdf/SkPDFDocumentPriv.h"
+#include "pdf/SkPDFUnion.h"
+#include "pdf/SkPDFUtils.h"
 
 #include <cstring>
 #include <functional>

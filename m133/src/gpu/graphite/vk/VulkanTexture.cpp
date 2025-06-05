@@ -7,9 +7,9 @@
 
 #include "src/gpu/graphite/vk/VulkanTexture.h"
 
-#include "include/gpu/MutableTextureState.h"
-#include "include/gpu/graphite/vk/VulkanGraphiteTypes.h"
-#include "include/gpu/vk/VulkanMutableTextureState.h"
+#include "gpu/MutableTextureState.h"
+#include "gpu/graphite/vk/VulkanGraphiteTypes.h"
+#include "gpu/vk/VulkanMutableTextureState.h"
 #include "src/core/SkMipmap.h"
 #include "src/gpu/graphite/Log.h"
 #include "src/gpu/graphite/vk/VulkanCaps.h"

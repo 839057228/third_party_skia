@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPathEffect.h"
-#include "include/effects/SkDashPathEffect.h"
+#include "gm.h"
+#include "core/SkCanvas.h"
+#include "core/SkPathEffect.h"
+#include "effects/SkDashPathEffect.h"
 
 // Reproduces skbug.com/9331, drawing differently in debug and release builds.
 DEF_SIMPLE_GM(bug9331, canvas, 256, 256) {

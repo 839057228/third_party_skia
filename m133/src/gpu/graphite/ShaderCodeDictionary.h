@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_ShaderCodeDictionary_DEFINED
 #define skgpu_graphite_ShaderCodeDictionary_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkSpan.h"
+#include "private/base/SkTo.h"
 #include "src/base/SkArenaAlloc.h"
 #include "src/base/SkEnumBitMask.h"
 #include "src/base/SkSpinlock.h"

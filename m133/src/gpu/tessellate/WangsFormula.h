@@ -8,10 +8,10 @@
 #ifndef skgpu_tessellate_WangsFormula_DEFINED
 #define skgpu_tessellate_WangsFormula_DEFINED
 
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkTypes.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkTypes.h"
 #include "src/base/SkFloatBits.h"
 #include "src/base/SkUtils.h"
 #include "src/base/SkVx.h"

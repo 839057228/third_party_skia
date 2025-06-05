@@ -4,8 +4,8 @@
 #ifndef SweepLine_DEFINED
 #define SweepLine_DEFINED
 
-#include "modules/bentleyottmann/include/EventQueueInterface.h"
-#include "modules/bentleyottmann/include/Segment.h"
+#include "bentleyottmann/include/EventQueueInterface.h"
+#include "bentleyottmann/include/Segment.h"
 
 #include <cstdint>
 #include <vector>

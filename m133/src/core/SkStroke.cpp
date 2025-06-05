@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkStroke.h"
+#include "core/SkStroke.h"
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/private/base/SkFloatingPoint.h"
-#include "include/private/base/SkMacros.h"
-#include "include/private/base/SkTo.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPathEnums.h"
-#include "src/core/SkPathPriv.h"
-#include "src/core/SkPointPriv.h"
-#include "src/core/SkStrokerPriv.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "private/base/SkFloatingPoint.h"
+#include "private/base/SkMacros.h"
+#include "private/base/SkTo.h"
+#include "core/SkGeometry.h"
+#include "core/SkPathEnums.h"
+#include "core/SkPathPriv.h"
+#include "core/SkPointPriv.h"
+#include "core/SkStrokerPriv.h"
 
 #include <algorithm>
 #include <array>
@@ -1363,7 +1363,7 @@ void SkPathStroker::cubicTo(const SkPoint& pt1, const SkPoint& pt2,
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "src/core/SkPaintDefaults.h"
+#include "core/SkPaintDefaults.h"
 
 SkStroke::SkStroke() {
     fWidth      = SK_Scalar1;

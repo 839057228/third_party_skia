@@ -9,14 +9,14 @@
 #ifndef GrVkRenderTarget_DEFINED
 #define GrVkRenderTarget_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/ganesh/GrBackendSurface.h"
-#include "include/private/base/SkAssert.h"
-#include "include/private/base/SkTo.h"
-#include "src/gpu/ganesh/GrRenderTarget.h"
-#include "src/gpu/ganesh/vk/GrVkImage.h"
-#include "src/gpu/ganesh/vk/GrVkRenderPass.h"
-#include "src/gpu/ganesh/vk/GrVkResourceProvider.h"
+#include "core/SkRefCnt.h"
+#include "gpu/ganesh/GrBackendSurface.h"
+#include "private/base/SkAssert.h"
+#include "private/base/SkTo.h"
+#include "gpu/ganesh/GrRenderTarget.h"
+#include "gpu/ganesh/vk/GrVkImage.h"
+#include "gpu/ganesh/vk/GrVkRenderPass.h"
+#include "gpu/ganesh/vk/GrVkResourceProvider.h"
 
 #include <cstddef>
 #include <string_view>

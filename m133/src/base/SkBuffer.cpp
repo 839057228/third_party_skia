@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/base/SkBuffer.h"
+#include "base/SkBuffer.h"
 
-#include "include/private/base/SkAlign.h"
-#include "include/private/base/SkMalloc.h"
+#include "private/base/SkAlign.h"
+#include "private/base/SkMalloc.h"
 
 #include <cstdint>
 

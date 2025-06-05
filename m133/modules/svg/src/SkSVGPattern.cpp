@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGPattern.h"
+#include "svg/include/SkSVGPattern.h"
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkTileMode.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGContainer.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
+#include "core/SkPaint.h"
+#include "core/SkPicture.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkRect.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkTileMode.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGContainer.h"
+#include "svg/include/SkSVGRenderContext.h"
 
 class SkMatrix;
 

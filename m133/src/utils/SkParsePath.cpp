@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/utils/SkParse.h"
-#include "include/utils/SkParsePath.h"
-#include "src/core/SkGeometry.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "core/SkScalar.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "utils/SkParse.h"
+#include "utils/SkParsePath.h"
+#include "core/SkGeometry.h"
 
 #include <cstdio>
 

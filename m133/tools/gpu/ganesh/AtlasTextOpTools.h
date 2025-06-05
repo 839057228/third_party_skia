@@ -8,7 +8,7 @@
 #ifndef skgpu_ganesh_AtlasTextOpPriv_DEFINED
 #define skgpu_ganesh_AtlasTextOpPriv_DEFINED
 
-#include "src/gpu/ganesh/ops/GrOp.h"
+#include "gpu/ganesh/ops/GrOp.h"
 
 class SkPaint;
 class SkFont;

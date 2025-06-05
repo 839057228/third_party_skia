@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
-#include "src/core/SkOSFile.h"
+#include "core/SkTypes.h"
+#include "core/SkOSFile.h"
 
 #include <errno.h>
 #include <stdio.h>
@@ -16,11 +16,11 @@
 #include <direct.h>
 #include <io.h>
 #include <vector>
-#include "src/base/SkUTF.h"
+#include "base/SkUTF.h"
 #endif
 
 #ifdef SK_BUILD_FOR_IOS
-#include "src/ports/SkOSFile_ios.h"
+#include "ports/SkOSFile_ios.h"
 #endif
 
 #ifdef _WIN32

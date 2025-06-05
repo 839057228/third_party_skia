@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkGraphics.h"
+#include "core/SkGraphics.h"
 
-#include "src/core/SkBitmapProcState.h"
-#include "src/core/SkBlitMask.h"
-#include "src/core/SkBlitRow.h"
-#include "src/core/SkCpu.h"
-#include "src/core/SkImageFilter_Base.h"
-#include "src/core/SkMemset.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkResourceCache.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkSwizzlePriv.h"
-#include "src/core/SkTypefaceCache.h"
+#include "core/SkBitmapProcState.h"
+#include "core/SkBlitMask.h"
+#include "core/SkBlitRow.h"
+#include "core/SkCpu.h"
+#include "core/SkImageFilter_Base.h"
+#include "core/SkMemset.h"
+#include "core/SkOpts.h"
+#include "core/SkResourceCache.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkSwizzlePriv.h"
+#include "core/SkTypefaceCache.h"
 
 void SkGraphics::Init() {
     // SkGraphics::Init() must be thread-safe and idempotent.

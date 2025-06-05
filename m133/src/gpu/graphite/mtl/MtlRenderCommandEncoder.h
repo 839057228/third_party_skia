@@ -8,7 +8,7 @@
 #ifndef skgpu_graphite_MtlRenderCommandEncoder_DEFINED
 #define skgpu_graphite_MtlRenderCommandEncoder_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "include/ports/SkCFObject.h"
 #include "src/gpu/graphite/Resource.h"
 

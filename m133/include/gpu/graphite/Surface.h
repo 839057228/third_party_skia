@@ -8,8 +8,8 @@
 #ifndef skgpu_graphite_Surface_DEFINED
 #define skgpu_graphite_Surface_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
 #include "include/gpu/GpuTypes.h"
 
 #include <string_view>

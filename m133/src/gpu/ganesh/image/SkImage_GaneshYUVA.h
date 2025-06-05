@@ -8,13 +8,13 @@
 #ifndef SkImage_GaneshYUVA_DEFINED
 #define SkImage_GaneshYUVA_DEFINED
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkColorType.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "src/gpu/ganesh/GrYUVATextureProxies.h"
-#include "src/gpu/ganesh/image/SkImage_GaneshBase.h"
+#include "core/SkColorSpace.h"
+#include "core/SkColorType.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "gpu/ganesh/GrYUVATextureProxies.h"
+#include "gpu/ganesh/image/SkImage_GaneshBase.h"
 #include "src/image/SkImage_Base.h"
 
 #include <cstddef>

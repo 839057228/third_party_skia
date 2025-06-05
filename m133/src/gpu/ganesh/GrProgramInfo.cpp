@@ -4,18 +4,18 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/ganesh/GrProgramInfo.h"
+#include "gpu/ganesh/GrProgramInfo.h"
 
-#include "include/gpu/GpuTypes.h"
-#include "include/private/base/SkAssert.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrRenderTargetProxy.h"
-#include "src/gpu/ganesh/GrSamplerState.h"
-#include "src/gpu/ganesh/GrStencilSettings.h"
-#include "src/gpu/ganesh/GrSurfaceProxy.h"
-#include "src/gpu/ganesh/GrSurfaceProxyView.h"
-#include "src/gpu/ganesh/GrTexture.h"
-#include "src/gpu/ganesh/effects/GrTextureEffect.h"
+#include "gpu/GpuTypes.h"
+#include "private/base/SkAssert.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrRenderTargetProxy.h"
+#include "gpu/ganesh/GrSamplerState.h"
+#include "gpu/ganesh/GrStencilSettings.h"
+#include "gpu/ganesh/GrSurfaceProxy.h"
+#include "gpu/ganesh/GrSurfaceProxyView.h"
+#include "gpu/ganesh/GrTexture.h"
+#include "gpu/ganesh/effects/GrTextureEffect.h"
 
 #include <functional>
 

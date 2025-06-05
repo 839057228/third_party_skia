@@ -6,9 +6,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/ganesh/gl/ios/GrGLMakeIOSInterface.h"
+#include "gpu/ganesh/gl/ios/GrGLMakeIOSInterface.h"
 #include "include/ports/SkCFObject.h"
-#include "tools/gpu/gl/GLTestContext.h"
+#include "gl/GLTestContext.h"
 
 #import <OpenGLES/EAGL.h>
 #include <dlfcn.h>

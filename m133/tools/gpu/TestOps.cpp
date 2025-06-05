@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "tools/gpu/TestOps.h"
+#include "TestOps.h"
 
-#include "src/core/SkPointPriv.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/KeyBuilder.h"
-#include "src/gpu/ganesh/GrCaps.h"
-#include "src/gpu/ganesh/GrGeometryProcessor.h"
-#include "src/gpu/ganesh/GrMemoryPool.h"
-#include "src/gpu/ganesh/GrOpFlushState.h"
-#include "src/gpu/ganesh/GrProgramInfo.h"
-#include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/ganesh/glsl/GrGLSLVarying.h"
-#include "src/gpu/ganesh/glsl/GrGLSLVertexGeoBuilder.h"
-#include "src/gpu/ganesh/ops/GrMeshDrawOp.h"
-#include "src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.h"
+#include "core/SkPointPriv.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/KeyBuilder.h"
+#include "gpu/ganesh/GrCaps.h"
+#include "gpu/ganesh/GrGeometryProcessor.h"
+#include "gpu/ganesh/GrMemoryPool.h"
+#include "gpu/ganesh/GrOpFlushState.h"
+#include "gpu/ganesh/GrProgramInfo.h"
+#include "gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/ganesh/glsl/GrGLSLVarying.h"
+#include "gpu/ganesh/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/ganesh/ops/GrMeshDrawOp.h"
+#include "gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.h"
 
 namespace {
 

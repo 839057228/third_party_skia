@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathUtils.h"
-#include "include/core/SkPoint.h"
-#include "include/private/base/SkAssert.h"
-#include "modules/sksg/include/SkSGDraw.h"
-#include "modules/sksg/include/SkSGGeometryNode.h"
-#include "modules/sksg/include/SkSGNode.h"
-#include "modules/sksg/include/SkSGPaint.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPathUtils.h"
+#include "core/SkPoint.h"
+#include "private/base/SkAssert.h"
+#include "sksg/include/SkSGDraw.h"
+#include "sksg/include/SkSGGeometryNode.h"
+#include "sksg/include/SkSGNode.h"
+#include "sksg/include/SkSGPaint.h"
 
 class SkMatrix;
 

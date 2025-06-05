@@ -8,7 +8,7 @@
 #ifndef SkDebugUtils_DEFINED
 #define SkDebugUtils_DEFINED
 
-#include "include/core/SkTileMode.h"
+#include "core/SkTileMode.h"
 
 static constexpr const char* SkTileModeToStr(SkTileMode tm) {
     switch (tm) {

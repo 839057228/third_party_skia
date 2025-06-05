@@ -3,8 +3,8 @@
 #ifndef SkPDFSubsetFont_DEFINED
 #define SkPDFSubsetFont_DEFINED
 
-#include "include/core/SkData.h" // IWYU pragma: keep
-#include "include/core/SkRefCnt.h"
+#include "core/SkData.h" // IWYU pragma: keep
+#include "core/SkRefCnt.h"
 
 class SkPDFGlyphUse;
 class SkTypeface;

@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkJpegMultiPicture.h"
+#include "codec/SkJpegMultiPicture.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
-#include "src/base/SkEndian.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkJpegConstants.h"
-#include "src/codec/SkJpegSegmentScan.h"
-#include "src/codec/SkTiffUtility.h"
-#include "src/core/SkStreamPriv.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
+#include "base/SkEndian.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkJpegConstants.h"
+#include "codec/SkJpegSegmentScan.h"
+#include "codec/SkTiffUtility.h"
+#include "core/SkStreamPriv.h"
 
 #include <cstring>
 

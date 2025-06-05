@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ganesh/GrProcessorUnitTest.h"
+#include "gpu/ganesh/GrProcessorUnitTest.h"
 
 #if defined(GPU_TEST_UTILS)
 
-#include "include/gpu/ganesh/GrRecordingContext.h"
+#include "gpu/ganesh/GrRecordingContext.h"
 #include "include/private/SkColorData.h"
-#include "include/private/base/SkDebug.h"
-#include "include/private/gpu/ganesh/GrTypesPriv.h"
+#include "private/base/SkDebug.h"
+#include "private/gpu/ganesh/GrTypesPriv.h"
 #include "src/base/SkArenaAlloc.h"
 #include "src/base/SkRandom.h"
-#include "src/gpu/ganesh/GrFragmentProcessor.h"
-#include "src/gpu/ganesh/GrRecordingContextPriv.h"
+#include "gpu/ganesh/GrFragmentProcessor.h"
+#include "gpu/ganesh/GrRecordingContextPriv.h"
 
 #include <cstdint>
 #include <memory>

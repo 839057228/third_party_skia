@@ -8,10 +8,10 @@
 #ifndef GrUniformDataManager_DEFINED
 #define GrUniformDataManager_DEFINED
 
-#include "include/private/base/SkDebug.h"
-#include "include/private/base/SkTArray.h"
+#include "private/base/SkDebug.h"
+#include "private/base/SkTArray.h"
 #include "src/base/SkAutoMalloc.h"
-#include "src/gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/ganesh/glsl/GrGLSLProgramDataManager.h"
 
 #include <cstdint>
 

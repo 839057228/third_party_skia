@@ -8,9 +8,9 @@
 #ifndef GpuToolUtils_DEFINED
 #define GpuToolUtils_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
 
 #if defined(SK_GANESH)
 #include "include/gpu/ganesh/GrDirectContext.h"

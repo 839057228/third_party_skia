@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGFeColorMatrix.h"
+#include "svg/include/SkSVGFeColorMatrix.h"
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkScalar.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/private/SkColorData.h"
-#include "include/private/base/SkAssert.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGFilterContext.h"
+#include "core/SkColorFilter.h"
+#include "core/SkScalar.h"
+#include "effects/SkImageFilters.h"
+#include "private/SkColorData.h"
+#include "private/base/SkAssert.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGFilterContext.h"
 
 #include <tuple>
 

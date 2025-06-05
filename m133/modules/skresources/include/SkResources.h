@@ -8,15 +8,15 @@
 #ifndef SkResources_DEFINED
 #define SkResources_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkMutex.h"
-#include "src/core/SkTHash.h"
+#include "core/SkData.h"
+#include "core/SkMatrix.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
+#include "private/base/SkMutex.h"
+#include "core/SkTHash.h"
 
 #include <memory>
 
