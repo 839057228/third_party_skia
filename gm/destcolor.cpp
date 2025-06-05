@@ -34,6 +34,12 @@ public:
         return std::unique_ptr<GrFragmentProcessor>(new DestColorTestFP(*this));
     }
 
+    SkString getShaderDfxInfo() const override
+    {
+        SkString format;
+        format.printf("DestColorTestFP getShaderDfxInfo");
+        return format;
+    }
 private:
     DestColorTestFP(std::unique_ptr<GrFragmentProcessor> child)
             : INHERITED(kTestFP_ClassID, kNone_OptimizationFlags) {

@@ -158,7 +158,12 @@ public:
                                                      kPremul_SkAlphaType);
             this->registerChild(std::move(atlasEffect));
         }
-
+        SkString getShaderDfxInfo() const override
+        {
+            SkString format;
+            format.printf("ClipFP getShaderDfxInfo");
+            return format;
+        }
     private:
         const char* name() const override { return "LazyProxyTest::ClipFP"; }
         std::unique_ptr<GrFragmentProcessor> clone() const override {

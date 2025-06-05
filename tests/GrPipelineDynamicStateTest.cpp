@@ -63,7 +63,12 @@ public:
         return arena->make(
                 [&](void* ptr) { return new (ptr) PipelineDynamicStateTestProcessor(); });
     }
-
+    SkString getShaderDfxInfo() const override
+    {
+        SkString format;
+        format.printf("GrPipelineDynamicStateTestProcessor getShaderDfxInfo");
+        return format;
+    }
     const char* name() const override { return "GrPipelineDynamicStateTest Processor"; }
 
     void addToKey(const GrShaderCaps&, GrProcessorKeyBuilder*) const final {}

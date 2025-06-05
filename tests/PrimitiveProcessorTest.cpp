@@ -70,7 +70,12 @@ private:
                     return new (ptr) GP(numAttribs);
                 });
             }
-
+            SkString getShaderDfxInfo() const override
+            {
+                SkString format;
+                format.printf("GP getShaderDfxInfo");
+                return format;
+            }
             const char* name() const override { return "Test GP"; }
 
             std::unique_ptr<ProgramImpl> makeProgramImpl(const GrShaderCaps&) const override {

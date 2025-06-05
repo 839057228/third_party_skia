@@ -95,7 +95,12 @@ public:
     static std::unique_ptr<GrFragmentProcessor> Make(const SkTArray<GrSurfaceProxyView>& views) {
         return std::unique_ptr<GrFragmentProcessor>(new TestFP(views));
     }
-
+    SkString getShaderDfxInfo() const override
+    {
+        SkString format;
+        format.printf("TestFP getShaderDfxInfo");
+        return format;
+    }
     const char* name() const override { return "test"; }
 
     void onAddToKey(const GrShaderCaps&, GrProcessorKeyBuilder* b) const override {

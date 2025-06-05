@@ -32,8 +32,13 @@ public:
 
     virtual size_t size() const = 0;
     virtual std::vector<uint16_t> getGlyphs() const = 0;
+#ifndef USE_SKIA_TXT
+    virtual std::vector<SkPoint> getPositions() const = 0;
+    virtual std::vector<SkPoint> getOffsets() const = 0;
+#else
     virtual std::vector<RSPoint> getPositions() const = 0;
     virtual std::vector<RSPoint> getOffsets() const = 0;
+#endif
 
 #ifdef OHOS_SUPPORT
     virtual std::vector<uint16_t> getGlyphs(int64_t start, int64_t length) const = 0;

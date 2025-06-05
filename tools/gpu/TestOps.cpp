@@ -28,7 +28,12 @@ public:
         fInColor = MakeColorAttribute("color", wideColor);
         this->setVertexAttributes(&fInPosition, 3);
     }
-
+    SkString getShaderDfxInfo() const override
+    {
+        SkString format;
+        format.printf("TestRectOp::GP getShaderDfxInfo");
+        return format;
+    }
     const char* name() const override { return "TestRectOp::GP"; }
 
     std::unique_ptr<ProgramImpl> makeProgramImpl(const GrShaderCaps&) const override {

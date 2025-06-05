@@ -135,7 +135,7 @@ with open(skia_h, 'w') as f:
     f.write('#include "third_party/skia/include/effects/SkTableColorFilter.h"\n')
     f.write('#include "third_party/skia/include/effects/SkTableMaskFilter.h"\n')
     f.write('#include "third_party/skia/include/encode/SkJpegEncoder.h"\n')
-    f.write('#include "third_party/skia/include/gpu/GrBackendDrawableInfo.h"\n')
+    # f.write('#include "third_party/skia/include/gpu/GrBackendDrawableInfo.h"\n')
     f.write('#include "third_party/skia/include/gpu/GrBackendSemaphore.h"\n')
     f.write('#include "third_party/skia/include/gpu/GrBackendSurface.h"\n')
     f.write('#include "third_party/skia/include/gpu/GrBackendSurfaceMutableState.h"\n')

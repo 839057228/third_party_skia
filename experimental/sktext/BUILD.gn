@@ -72,6 +72,7 @@ if (skia_enable_sktext && skia_enable_skshaper && skia_use_icu &&
           deps = [
             ":sktext",
             "../..:gpu_tool_utils",
+            # "../..:skia_public",
           ]
         } else {
           deps = [

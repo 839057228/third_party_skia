@@ -36,15 +36,20 @@ if (skia_enable_skrive) {
         configs += [
           "../..:skia_private",
           "../..:tests_config",
+          "../..:skia_public",
         ]
         sources = [
           "tests/BinaryReader.cpp",
           "tests/DomTypes.cpp",
           "tests/JsonReader.cpp",
         ]
-
+        
         if (is_ohos) {
-          external_deps = [ "hitrace:hitrace_meter" ]
+          external_deps = [
+          "hilog:libhilog",
+          "bounds_checking_function:libsec_shared",
+          "hitrace:hitrace_meter",
+         ]
         }
         deps = [
           ":skrive",

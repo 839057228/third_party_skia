@@ -45,7 +45,12 @@ public:
     }
 
     const char* name() const override { return "VisualizeCrossProductSignFP"; }
-
+    SkString getShaderDfxInfo() const override
+    {
+        SkString format;
+        format.printf("VisualizeCrossProductSignFP getShaderDfxInfo");
+        return format;
+    }
     std::unique_ptr<GrFragmentProcessor> clone() const override {
         return std::unique_ptr<GrFragmentProcessor>(new VisualizeCrossProductSignFP(fA, fB));
     }

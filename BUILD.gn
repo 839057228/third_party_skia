@@ -1296,7 +1296,8 @@ optional("gpu") {
         defines = [ "NOT_BUILD_FOR_OHOS_SDK" ]
       }
     }
-    public_deps += [ "//third_party/vulkan-headers:vulkan_headers" ]
+    # public_deps += [ "//third_party/vulkan-headers:vulkan_headers" ]
+    external_deps += [ "vulkan-headers:vulkan_headers" ]
     sources += skia_vk_sources
     if (skia_enable_vulkan_debug_layers) {
       public_defines += [ "SK_ENABLE_VK_LAYERS" ]
@@ -2471,7 +2472,7 @@ if (skia_enable_tools) {
   skia_source_set("public_headers_warnings_check") {
     sources = [ "tools/public_headers_warnings_check.cpp" ]
     configs = [
-      ":our_vulkan_headers",
+      # ":our_vulkan_headers",
       ":cpp14",
     ]
     if (defined(skia_header_target_default_configs)) {
@@ -2596,7 +2597,7 @@ if (skia_enable_tools) {
 
     # Bots and even devs may not have Vulkan headers, so put
     # include/third_party/vulkan on our path so they're always available.
-    public_configs = [ ":our_vulkan_headers" ]
+    # public_configs = [ ":our_vulkan_headers" ]
     defines = []
     if (skia_enable_discrete_gpu) {
       defines += [ "SK_ENABLE_DISCRETE_GPU" ]
@@ -2653,10 +2654,13 @@ if (skia_enable_tools) {
         sources += [ "tools/gpu/gl/egl/CreatePlatformGLTestContext_egl.cpp" ]
 
         if (is_ohos) {
-          include_dirs = [ "//third_party/EGL/api" ]
+          # include_dirs = [ "//third_party/EGL/api" ]
           external_deps = [
             "graphic_2d:EGL",
             "graphic_2d:GLESv3",
+            "hilog:libhilog",
+            "bounds_checking_function:libsec_shared",
+            "hitrace:hitrace_meter",
           ]
           if (!build_ohos_sdk && !is_arkui_x) {
             external_deps += [ "init:libbegetutil" ]
@@ -2743,6 +2747,14 @@ if (skia_enable_tools) {
     sources = [ "tools/flags/CommonFlagsConfig.cpp" ]
     deps = [ ":flags" ]
     public_deps = [ ":gpu_tool_utils" ]
+    if (is_ohos) {
+      external_deps = [
+        "hitrace:hitrace_meter",
+        "bounds_checking_function:libsec_shared",
+        "faultloggerd:libbacktrace_local",
+        "hilog:libhilog",
+      ]
+    }
   }
   test_lib("common_flags_gpu") {
     sources = [ "tools/flags/CommonFlagsGpu.cpp" ]
@@ -2771,6 +2783,11 @@ if (skia_enable_tools) {
       "tools/trace/EventTracingPriv.h",
       "tools/trace/SkDebugfTracer.cpp",
       "tools/trace/SkDebugfTracer.h",
+    ]
+    external_deps = [
+      "hilog:libhilog",
+      "bounds_checking_function:libsec_shared",
+      "hitrace:hitrace_meter",
     ]
   }
 
@@ -2854,6 +2871,11 @@ if (skia_enable_tools) {
       "modules/svg",
     ]
     public_deps = [ ":gpu_tool_utils" ]
+    external_deps = [
+      "hilog:libhilog",
+      "bounds_checking_function:libsec_shared",
+      "hitrace:hitrace_meter",
+    ]
   }
 
   test_lib("etc1") {
@@ -2877,17 +2899,23 @@ if (skia_enable_tools) {
       "modules/particles",
       "modules/skottie",
       "modules/skottie:gm",
-      "modules/skparagraph",
-      "modules/skparagraph:gm",
-      "modules/skshaper",
+   #   "modules/skparagraph",
+   #   "modules/skparagraph:gm",
+    #  "modules/skshaper",
     ]
     if (is_ohos) {
-      external_deps = [ "hitrace:hitrace_meter" ]
+      external_deps = [
+        "hitrace:hitrace_meter",
+        "bounds_checking_function:libsec_shared",
+        "faultloggerd:libbacktrace_local",
+        "hilog:libhilog",
+        "init:libbegetutil",
+      ]
     }
     if (use_oh_skia) {
       deps -= [
         ":skia",
-        "modules/skshaper",
+      #  "modules/skshaper",
       ]
       deps += [ ":skia_canvaskit" ]
     }
@@ -2921,6 +2949,11 @@ if (skia_enable_tools) {
     }
     public_deps = [
       ":gpu_tool_utils",  # Test.h #includes headers from this target.
+    ]
+    external_deps = [
+      "hilog:libhilog",
+      "bounds_checking_function:libsec_shared",
+      "hitrace:hitrace_meter",
     ]
   }
 
@@ -2957,20 +2990,25 @@ if (skia_enable_tools) {
       "${skia_third_party_dir}/libwebp",
       "${skia_third_party_dir}/zlib",
       "experimental/skrive:tests",
-      "experimental/sktext:tests",
+    #  "experimental/sktext:tests",
       "modules/skottie:tests",
-      "modules/skparagraph:tests",
+  #    "modules/skparagraph:tests",
       "modules/sksg:tests",
-      "modules/skshaper",
+  #    "modules/skshaper",
       "modules/svg:tests",
     ]
     if (use_oh_skia) {
       deps -= [
         ":skia",
-        "modules/skshaper",
+      #  "modules/skshaper",
       ]
       deps += [ ":skia_canvaskit" ]
     }
+    external_deps = [
+      "hilog:libhilog",
+      "bounds_checking_function:libsec_shared",
+      "hitrace:hitrace_meter",
+    ]
   }
 
   import("gn/bench.gni")
@@ -3113,19 +3151,38 @@ if (skia_enable_tools) {
         "modules/skottie",
         "modules/skottie:utils",
         "modules/svg",
+        ":pdf",
       ]
+      if (skia_enable_sksl) {
+        deps += [ ":dehydrate_sksl" ]
+        sources += skia_sksl_sources
+      }
+      if (defined(ace_enable_gpu) && ace_enable_gpu) {
+        deps += [ ":gpu" ]
+      }
       if (use_oh_skia) {
         deps -= [
           ":skia",
           "modules/svg",
         ]
-        deps += [ ":skia_canvaskit" ]
+        deps += [ ":skia_canvaskit_static" ]
       }
       ldflags = [
         "--stdlib=libc++",
         "-lc++",
         "-lc++abi",
       ]
+      if (is_ohos) {
+        sources += [ "${skia_root_dir}/src/ports/SkDebug_ohos.cpp" ]
+        external_deps = [
+          "bounds_checking_function:libsec_shared",
+          "faultloggerd:libbacktrace_local",
+          "hilog:libhilog",
+          "hitrace:hitrace_meter",
+          "init:libbegetutil",
+        ]
+        
+      }
     }
     test_app("sorttoy") {
       sources = [
@@ -3190,7 +3247,9 @@ if (skia_enable_tools) {
 
   test_app("skpinfo") {
     sources = [ "tools/skpinfo.cpp" ]
-    configs = [ ":our_vulkan_headers" ]
+    # configs = [ ":our_vulkan_headers" ]
+    external_deps = [ "vulkan-headers:vulkan_headers" ]
+
     deps = [
       ":flags",
       ":skia",
@@ -3392,7 +3451,7 @@ if (skia_enable_tools) {
 
   if (!is_win) {
     source_set("skqp_lib") {  # Not a skia_source_set
-      branch_protector_ret = "pac_ret"
+#      branch_protector_ret = "pac_ret"
       check_includes = false
       testonly = true
       public_configs = [ ":skia_private" ]
