@@ -44,6 +44,7 @@ config("skia_wno") {
     "-Wno-unused-private-field",
     "-Wno-unused-variable",
     "-Wno-c++17-extensions",
+    "-std=c++17",
   ]
   if (is_ohos && is_clang && (target_cpu == "arm" || target_cpu == "arm64")) {
     cflags += [ "-flto=thin" ]
@@ -313,18 +314,6 @@ opts("sse42") {
   }
 }
 
-opts("avx") {
-  enabled = is_x86
-  sources = skia_opts.avx_sources
-  if (is_win && !is_mingw) {
-    cflags = [ "/arch:AVX" ]
-  } else {
-    cflags = [ "-mavx" ]
-    if (is_mac && is_debug) {
-      cflags += [ "-fno-stack-check" ]  # Work around skia:9709
-    }
-  }
-}
 
 opts("hsw") {
   enabled = is_x86
@@ -332,7 +321,7 @@ opts("hsw") {
   if (is_win && !is_mingw) {
     cflags = [ "/arch:AVX2" ]
   } else {
-    cflags = [ "-march=haswell" ]
+    cflags = [ "-march=haswell",  "-mavx"  ]
   }
 }
 
@@ -342,7 +331,7 @@ opts("skx") {
   if (is_win && !is_mingw) {
     cflags = [ "/arch:AVX512" ]
   } else {
-    cflags = [ "-march=skylake-avx512" ]
+    cflags = [ "-march=skylake-avx512",  "-mavx" ]
   }
 }
 
