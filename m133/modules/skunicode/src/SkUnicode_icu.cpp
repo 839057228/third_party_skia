@@ -566,6 +566,18 @@ public:
         return SkUnicode_icu::extractWords((uint16_t*)utf16.c_str(), utf16.size(), locale, results);
     }
 
+#ifdef ENABLE_TEXT_ENHANCE
+    void processPunctuationAndEllipsis(SkTArray<SkUnicode::CodeUnitFlags, true>* results, int i, SkUnichar unichar)
+    {
+        if (SkUnicode_icu::isPunctuation(unichar)) {
+            results->at(i) |= SkUnicode::kPunctuation;
+        }
+        if (SkUnicode_icu::isEllipsis(unichar)) {
+            results->at(i) |= SkUnicode::kEllipsis;
+        }
+    }
+#endif
+
     bool getUtf8Words(const char utf8[],
                       int utf8Units,
                       const char* locale,
@@ -711,7 +723,17 @@ public:
                 if (this->isIdeographic(unichar)) {
                     results->at(i) |= SkUnicode::kIdeographic;
                 }
+#ifdef ENABLE_TEXT_ENHANCE
+                processPunctuationAndEllipsis(results, i, unichar);
+#endif
             }
+
+#ifdef ENABLE_TEXT_ENHANCE
+            if (SkUnicode_icu::isGraphemeExtend(unichar)) {
+                // Current unichar is a combining one.
+                results->at(before) |= SkUnicode::kCombine;
+            }
+#endif
         }
 
         return true;
