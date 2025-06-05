@@ -181,11 +181,11 @@ void GrRecordingContext::registerDrawOpOverCallback(const std::function<void (in
     fDrawOpOverCallback = drawOpOverCallback;
 }
 
+#ifdef SKIA_OHOS
 namespace {
     constexpr int32_t MAX_COUNT = 50000;
 }
 
-#ifdef SKIA_OHOS
 void GrRecordingContext::processDrawOpOverCallback() {
     if (fDrawOpOverCallback && fDrawOpCounter > MAX_COUNT) {
         SK_LOGE("DrawOp [%{public}d] Over Budget.", fDrawOpCounter);
