@@ -9,12 +9,15 @@
 #include "include/gpu/GpuTypes.h"
 #include "include/gpu/vk/VulkanMemoryAllocator.h"
 #include "include/gpu/vk/VulkanTypes.h"
+#include "src/gpu/ganesh/vk/GrVkUtil.h"
 #include "src/gpu/vk/VulkanMemory.h"
 #include "src/core/SkTraceEvent.h"
 #include "src/gpu/ganesh/vk/GrVkUtil.h"
 
 #include <cstdint>
 #include <cstring>
+
+#define VK_CALL(GPU, X) GR_VK_CALL((GPU)->vkInterface(), X)
 
 namespace skgpu {
 
@@ -75,7 +78,9 @@ bool VulkanMemory::ImportAndBindBufferMemory(GrVkGpu* gpu,
                                            OH_NativeBuffer *nativeBuffer,
                                            VkBuffer buffer,
                                            VulkanAlloc* alloc) {
-    // HITRACE_OHOS_NAME_ALWAYS("ImportAndBindBufferMemory");
+#ifdef SKIA_OHOS_FOR_OHOS_TRACE
+    HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, "ImportAndBindBufferMemory");
+#endif
     VkDevice device = gpu->device();
     VkMemoryRequirements memReqs{};
     VK_CALL(gpu, GetBufferMemoryRequirements(device, buffer, &memReqs));
@@ -128,7 +133,18 @@ bool VulkanMemory::ImportAndBindBufferMemory(GrVkGpu* gpu,
 }
 
 void VulkanMemory::FreeBufferMemory(VulkanMemoryAllocator* allocator, const VulkanAlloc& alloc) {
+    SkASSERT(alloc.fBackendMemory);
     allocator->freeMemory(alloc.fBackendMemory);
+}
+
+void VulkanMemory::FreeBufferMemory(const GrVkGpu* gpu, const VulkanAlloc& alloc) {
+    if (alloc.fIsExternalMemory) {
+        VK_CALL(gpu, FreeMemory(gpu->device(), alloc.fMemory, nullptr));
+    } else {
+        SkASSERT(alloc.fBackendMemory);
+        VulkanMemoryAllocator* allocator = gpu->memoryAllocator();
+        allocator->freeMemory(alloc.fBackendMemory);
+    }
 }
 
 bool VulkanMemory::AllocImageMemory(VulkanMemoryAllocator* allocator,

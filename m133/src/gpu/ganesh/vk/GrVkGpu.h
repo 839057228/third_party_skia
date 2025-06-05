@@ -442,6 +442,7 @@ private:
     bool uploadTexDataCompressed(GrVkImage* tex, SkTextureCompressionType compression,
                                  VkFormat vkFormat, SkISize dimensions, skgpu::Mipmapped mipMapped,
                                  OH_NativeBuffer* nativeBuffer, size_t bufferSize);
+
     void resolveImage(GrSurface* dst, GrVkRenderTarget* src, const SkIRect& srcRect,
                       const SkIPoint& dstPoint);
 
