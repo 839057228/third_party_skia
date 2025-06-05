@@ -75,7 +75,10 @@ config("skia_wno") {
 
 # Skia public API, generally provided by :skia.
 config("skia_public") {
-  include_dirs = [ "." ]
+  include_dirs = [
+    "${skia_root_dir}/include",
+    "${skia_root_dir}/third_party",
+  ]
 
   defines = [
     "SK_CODEC_DECODES_BMP",
@@ -382,6 +385,29 @@ template("optional") {
       if (defined(invoker.public_configs)) {
         configs = invoker.public_configs
       }
+      if (defined(invoker.include_dirs)) {
+        include_dirs = invoker.include_dirs
+        include_dirs += [
+          "${skia_root_dir}/client_utils",
+          "${skia_root_dir}/include",
+          "${skia_root_dir}/src",
+          "${skia_root_dir}/modules",
+        ]
+      } else {
+        include_dirs = [
+          "${skia_root_dir}/client_utils",
+          "${skia_root_dir}/include",
+          "${skia_root_dir}/src",
+          "${skia_root_dir}/modules",
+        ]
+      }
+      if (defined(invoker.public_include_dirs)) {
+        if (defined(invoker.include_dirs)) {
+          include_dirs += invoker.public_include_dirs
+        } else {
+          include_dirs = invoker.public_include_dirs
+        }
+      }
     }
     skia_source_set(target_name) {
       # visibility = [ ":*" ]
@@ -471,7 +497,10 @@ template("optional") {
 
 optional("android_utils") {
   enabled = skia_enable_android_utils
-
+  include_dirs = [
+    "${skia_root_dir}",
+    "${skia_root_dir}/src",
+  ]
   public = [
     "client_utils/android/BRDAllocator.h",
     "client_utils/android/BitmapRegionDecoder.h",
@@ -625,6 +654,7 @@ optional("fontmgr_custom_empty_factory") {
 
 skia_source_set("typeface_proxy") {
   configs = [ ":skia_public" ]
+  include_dirs = [ "${skia_root_dir}" ]
   sources = skia_ports_typeface_proxy_sources
 }
 
@@ -649,7 +679,10 @@ optional("fontmgr_fontconfig") {
 
 skia_source_set("fontscanner_tests") {
   testonly = true
-
+  include_dirs = [
+    "${skia_root_dir}",
+    "${skia_root_dir}/tools",
+  ]
   deps = [ ":skia" ]
   sources = [
     "tests/FontScanner.cpp",
@@ -1310,7 +1343,10 @@ group("compile_all_sksl_tests") {
 
 optional("gpu_shared") {
   enabled = skia_enable_ganesh || skia_enable_graphite
-
+  include_dirs = [
+    "${skia_root_dir}",
+    "${skia_root_dir}/src",
+  ]
   configs = []
   deps = []
   libs = []
@@ -1534,7 +1570,6 @@ optional("vello") {
 optional("heif") {
   enabled = skia_use_libheif
   public_defines = [ "SK_HAS_HEIF_LIBRARY" ]
-
   # This HEIF decoding functionality is a part of the Android Framework.
   # https://android.googlesource.com/platform/frameworks/av/+/master/media/libheif/include/HeifDecoderAPI.h
   # There isn't a way to compile that library outside of it, so we just link against
@@ -1579,7 +1614,6 @@ optional("jpeg_mpf") {
 optional("jpeg_decode") {
   enabled = skia_use_libjpeg_turbo_decode
   public_defines = [ "SK_CODEC_DECODES_JPEG" ]
-
   deps = [ "${skia_third_party_dir}/libjpeg-turbo:libjpegm133" ]
   sources = [
     "src/codec/SkJpegCodec.cpp",
@@ -2053,6 +2087,7 @@ import("gn/codec.gni")
 
 skia_component("skia") {
   public_configs = [ ":skia_public" ]
+  include_dirs = [ "${skia_root_dir}" ]
   configs = skia_library_configs
 
   public_deps = [
@@ -2251,8 +2286,7 @@ skia_component("skia") {
 # DebugCanvas used in experimental/wasm-skp-debugger
 if (is_wasm) {
   skia_static_library("debugcanvas") {
-    public_configs = [ ":skia_public" ]
-
+    include_dirs = [ "${skia_root_dir}" ]
     sources = [
       "tools/SkSharingProc.cpp",
       "tools/UrlDataManager.cpp",
@@ -2457,6 +2491,27 @@ if (skia_enable_tools) {
       if (defined(invoker.public_defines)) {
         defines = invoker.public_defines
       }
+      if (defined(invoker.include_dirs)) {
+        include_dirs = invoker.include_dirs
+        include_dirs += [
+          "${skia_root_dir}/client_utils",
+          "${skia_root_dir}/include",
+          "${skia_root_dir}/src",
+        ]
+      } else {
+        include_dirs = [
+          "${skia_root_dir}/client_utils",
+          "${skia_root_dir}/include",
+          "${skia_root_dir}/src",
+        ]
+      }
+      if (defined(invoker.public_include_dirs)) {
+        if (defined(invoker.include_dirs)) {
+          include_dirs += invoker.public_include_dirs
+        } else {
+          include_dirs = invoker.public_include_dirs
+        }
+      }
     }
     skia_source_set(target_name) {
       forward_variables_from(invoker, "*", [])
@@ -2556,7 +2611,7 @@ if (skia_enable_tools) {
 
   test_lib("gpu_tool_utils") {
     public_defines = []
-
+    include_dirs = [ "${skia_root_dir}" ]
     # Bots and even devs may not have Vulkan headers, so put
     # include/third_party/vulkan on our path so they're always available.
     configs = [ ":use_skia_vulkan_headers" ]
@@ -2733,6 +2788,7 @@ if (skia_enable_tools) {
       "tools/flags/CommonFlagsConfig.cpp",
       "tools/flags/CommonFlagsConfig.h",
     ]
+    include_dirs = ["${skia_root_dir}"]
     deps = [ ":flags" ]
     public_deps = [ ":gpu_tool_utils" ]
   }
@@ -2744,6 +2800,7 @@ if (skia_enable_tools) {
   test_lib("common_flags_graphite") {
     sources = [ "tools/flags/CommonFlagsGraphite.cpp" ]
     deps = [ ":flags" ]
+    include_dirs = ["${skia_root_dir}"]
     public_deps = [ ":gpu_tool_utils" ]
   }
   test_lib("common_flags_images") {
@@ -2761,6 +2818,7 @@ if (skia_enable_tools) {
       "tools/trace/SkDebugfTracer.cpp",
       "tools/trace/SkDebugfTracer.h",
     ]
+    include_dirs = [ "${skia_root_dir}" ]
     if (skia_use_perfetto) {
       deps += [ "${skia_third_party_dir}/perfetto" ]
       sources += [
@@ -2891,6 +2949,7 @@ if (skia_enable_tools) {
     if (skia_use_fontations) {
       sources += fontations_gm_sources
     }
+    include_dirs = ["${skia_root_dir}"]
     deps = [
       ":etc1",
       ":flags",
@@ -2976,6 +3035,7 @@ if (skia_enable_tools) {
     }
     if (skia_enable_precompile) {
       sources += precompile_tests_sources
+      include_dirs = [ "${skia_root_dir}/tests" ]
     }
     if (gm_test_enable_font) {
       sources += font_tests_sources
@@ -3105,6 +3165,11 @@ if (skia_enable_tools) {
         "modules/skottie",
         "modules/skottie:utils",
         "modules/skunicode",
+      ]
+      include_dirs = [
+        "${skia_root_dir}",
+        "${skia_root_dir}/tests",
+        "${skia_root_dir}/gm",
       ]
       if (gm_test_enable_font) {
         deps += [ "modules/skshaper", ]
