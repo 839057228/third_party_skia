@@ -11,6 +11,8 @@
 #include "include/gpu/vk/VulkanTypes.h"
 #include "src/gpu/ganesh/vk/GrVkUtil.h"
 #include "src/gpu/vk/VulkanMemory.h"
+#include "src/core/SkTraceEvent.h"
+#include "src/gpu/ganesh/vk/GrVkUtil.h"
 
 #include <cstdint>
 #include <cstring>
@@ -19,6 +21,7 @@
 
 namespace skgpu {
 
+#define VK_CALL(GPU, X) GR_VK_CALL((GPU)->vkInterface(), X)
 using BufferUsage = VulkanMemoryAllocator::BufferUsage;
 
 static bool FindMemoryType(GrVkGpu *gpu, uint32_t typeFilter, VkMemoryPropertyFlags properties, uint32_t &typeIndex)
