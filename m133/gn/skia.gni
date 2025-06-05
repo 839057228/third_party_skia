@@ -15,7 +15,7 @@ is_skia_dev_build = is_skia_standalone && !is_official_build
 declare_args() {
   skia_android_serial = ""
   skia_compile_modules = false
-  skia_compile_sksl_tests = false
+  skia_compile_sksl_tests = true
   skia_dwritecore_sdk = ""
   skia_enable_api_available_macro = true
   skia_enable_android_utils = is_skia_dev_build
@@ -148,7 +148,7 @@ declare_args() {
       skia_vk_enable_partialrender = true
     }
   }
-
+  skia_use_vulkan = true
   skia_build_fuzzers = is_clang && is_linux && target_cpu == "x64"
   skia_use_libfuzzer_defaults = true
 

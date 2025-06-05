@@ -11,8 +11,8 @@
 // The standard libjpeg headers don't seem to contain an 'extern "C"' (so it's
 // required when including them from C++).
 extern "C" {
-#include "jpeglib.h"
-#include "jerror.h"
+#include "third_party/libjpeg-turbo/libjpeg-turbo-2.1.1/jpeglib.h"
+#include "third_party/libjpeg-turbo/libjpeg-turbo-2.1.1/jerror.h"
 }
 
 #endif  // __dng_jpeglib__

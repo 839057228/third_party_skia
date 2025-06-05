@@ -33,7 +33,7 @@
 #include "dng_tag_values.h"
 #include "dng_utils.h"
 
-#include "zlib.h"
+#include "third_party/zlib/zlib.h"
 
 #if qDNGUseLibJPEG
 #include "dng_jpeg_memory_source.h"
