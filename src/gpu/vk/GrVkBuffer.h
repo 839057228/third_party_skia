@@ -8,8 +8,8 @@
 #ifndef GrVkBuffer_DEFINED
 #define GrVkBuffer_DEFINED
 
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/GrGpuBuffer.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/GrGpuBuffer.h"
 
 class GrVkDescriptorSet;
 class GrVkGpu;

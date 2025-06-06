@@ -8,12 +8,12 @@
 #ifndef ClearOp_DEFINED
 #define ClearOp_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "src/gpu/GrScissorState.h"
-#include "src/gpu/ops/GrOp.h"
+#include "gpu/GrTypes.h"
+#include "gpu/GrScissorState.h"
+#include "gpu/ops/GrOp.h"
 
 #ifdef SK_ENABLE_STENCIL_CULLING_OHOS
-#include "src/gpu/GrOpFlushState.h"
+#include "gpu/GrOpFlushState.h"
 #else
 class GrOpFlushState;
 #endif

@@ -10,7 +10,7 @@
 #import <OpenGLES/EAGL.h>
 #include <dlfcn.h>
 
-#include "include/ports/SkCFObject.h"
+#include "ports/SkCFObject.h"
 
 #define EAGLCTX ((EAGLContext*)(fEAGLContext))
 

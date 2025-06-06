@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkPictureRecord.h"
+#include "core/SkPictureRecord.h"
 
-#include "include/core/SkRRect.h"
-#include "include/core/SkRSXform.h"
-#include "include/core/SkTextBlob.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkCanvasPriv.h"
-#include "src/core/SkDrawShadowInfo.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkSamplingPriv.h"
-#include "src/core/SkTSearch.h"
-#include "src/image/SkImage_Base.h"
-#include "src/utils/SkPatchUtils.h"
+#include "core/SkRRect.h"
+#include "core/SkRSXform.h"
+#include "core/SkTextBlob.h"
+#include "private/SkTo.h"
+#include "core/SkCanvasPriv.h"
+#include "core/SkDrawShadowInfo.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkSamplingPriv.h"
+#include "core/SkTSearch.h"
+#include "image/SkImage_Base.h"
+#include "utils/SkPatchUtils.h"
 
 #define HEAP_BLOCK_SIZE 4096
 

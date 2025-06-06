@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "modules/skunicode/src/SkUnicode_icu.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "skunicode/src/SkUnicode_icu.h"
 
 #include <dlfcn.h>
 

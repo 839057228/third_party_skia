@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/vk/GrVkSemaphore.h"
+#include "gpu/vk/GrVkSemaphore.h"
 
-#include "include/gpu/GrBackendSemaphore.h"
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/GrBackendSemaphore.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkUtil.h"
 
 #ifdef VK_USE_PLATFORM_WIN32_KHR
 // windows wants to define this as CreateSemaphoreA or CreateSemaphoreW

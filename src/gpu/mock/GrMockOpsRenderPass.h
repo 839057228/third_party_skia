@@ -8,10 +8,10 @@
 #ifndef GrMockOpsRenderPass_DEFINED
 #define GrMockOpsRenderPass_DEFINED
 
-#include "src/gpu/GrOpsRenderPass.h"
+#include "gpu/GrOpsRenderPass.h"
 
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/mock/GrMockGpu.h"
+#include "gpu/GrTexture.h"
+#include "gpu/mock/GrMockGpu.h"
 
 class GrMockOpsRenderPass : public GrOpsRenderPass {
 public:

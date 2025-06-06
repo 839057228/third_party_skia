@@ -8,10 +8,10 @@
 #ifndef SkOpts_DEFINED
 #define SkOpts_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkOpts_spi.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkXfermodePriv.h"
+#include "core/SkTypes.h"
+#include "private/SkOpts_spi.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkXfermodePriv.h"
 
 struct SkBitmapProcState;
 namespace skvm { struct InterpreterInstruction; }

@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkGeometry.h"
-#include "src/core/SkQuadClipper.h"
+#include "core/SkGeometry.h"
+#include "core/SkQuadClipper.h"
 
 #include <utility>
 

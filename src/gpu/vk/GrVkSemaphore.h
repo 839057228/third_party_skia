@@ -8,10 +8,10 @@
 #ifndef GrVkSemaphore_DEFINED
 #define GrVkSemaphore_DEFINED
 
-#include "src/gpu/GrSemaphore.h"
+#include "gpu/GrSemaphore.h"
 
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/vk/GrVkManagedResource.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkManagedResource.h"
 
 #include <cinttypes>
 

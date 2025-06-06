@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkBlurMask.h"
+#include "core/SkBlurMask.h"
 
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkMath.h"
-#include "include/private/SkTPin.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkEndian.h"
-#include "src/core/SkMaskBlurFilter.h"
-#include "src/core/SkMathPriv.h"
+#include "core/SkColorPriv.h"
+#include "core/SkMath.h"
+#include "private/SkTPin.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
+#include "core/SkEndian.h"
+#include "core/SkMaskBlurFilter.h"
+#include "core/SkMathPriv.h"
 
 // This constant approximates the scaling done in the software path's
 // "high quality" mode, in SkBlurMask::Blur() (1 / sqrt(3)).

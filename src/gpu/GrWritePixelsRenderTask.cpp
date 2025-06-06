@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrWritePixelsRenderTask.h"
+#include "gpu/GrWritePixelsRenderTask.h"
 
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrResourceAllocator.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrResourceAllocator.h"
 
 sk_sp<GrRenderTask> GrWritePixelsTask::Make(GrDrawingManager* dm,
                                             sk_sp<GrSurfaceProxy> dst,

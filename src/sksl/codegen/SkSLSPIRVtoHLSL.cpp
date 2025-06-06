@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/codegen/SkSLSPIRVtoHLSL.h"
+#include "sksl/codegen/SkSLSPIRVtoHLSL.h"
 
 #if defined(SK_DIRECT3D)
 
-#include "third_party/externals/spirv-cross/spirv_hlsl.hpp"
+#include "externals/spirv-cross/spirv_hlsl.hpp"
 
 /*
  * This translation unit serves as a bridge between Skia/SkSL and SPIRV-Cross.

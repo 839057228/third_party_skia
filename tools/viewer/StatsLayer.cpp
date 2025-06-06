@@ -7,11 +7,11 @@
 
 #include "tools/viewer/StatsLayer.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkString.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTime.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkString.h"
+#include "core/SkSurface.h"
+#include "core/SkTime.h"
 
 StatsLayer::StatsLayer()
     : fCurrentMeasurement(-1)

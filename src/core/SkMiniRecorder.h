@@ -8,10 +8,10 @@
 #ifndef SkMiniRecorder_DEFINED
 #define SkMiniRecorder_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkNoncopyable.h"
-#include "src/core/SkRecords.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/SkNoncopyable.h"
+#include "core/SkRecords.h"
 class SkCanvas;
 
 // Records small pictures, but only a limited subset of the canvas API, and may fail.

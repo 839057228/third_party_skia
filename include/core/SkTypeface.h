@@ -12,14 +12,14 @@
 #include <vector>
 #endif
 
-#include "include/core/SkFontArguments.h"
-#include "include/core/SkFontParameters.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkString.h"
-#include "include/private/SkOnce.h"
-#include "include/private/SkWeakRefCnt.h"
+#include "core/SkFontArguments.h"
+#include "core/SkFontParameters.h"
+#include "core/SkFontStyle.h"
+#include "core/SkFontTypes.h"
+#include "core/SkRect.h"
+#include "core/SkString.h"
+#include "private/SkOnce.h"
+#include "private/SkWeakRefCnt.h"
 
 class SkData;
 class SkDescriptor;

@@ -8,12 +8,12 @@
 #ifndef SkString_DEFINED
 #define SkString_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkMalloc.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/SkMalloc.h"
+#include "private/SkTArray.h"
+#include "private/SkTo.h"
 
 #include <stdarg.h>
 #include <string.h>

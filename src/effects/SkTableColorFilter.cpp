@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkString.h"
-#include "include/effects/SkTableColorFilter.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkColorFilterBase.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkVM.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkBitmap.h"
+#include "core/SkString.h"
+#include "effects/SkTableColorFilter.h"
+#include "private/SkColorData.h"
+#include "private/SkTo.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkColorFilterBase.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkVM.h"
+#include "core/SkWriteBuffer.h"
 
 class SkTable_ColorFilter : public SkColorFilterBase {
 public:
@@ -102,13 +102,13 @@ sk_sp<SkFlattenable> SkTable_ColorFilter::CreateProc(SkReadBuffer& buffer) {
 
 #if SK_SUPPORT_GPU
 
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrColorInfo.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/effects/GrTextureEffect.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrColorInfo.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/SkGr.h"
+#include "gpu/effects/GrTextureEffect.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
 
 class ColorTableEffect : public GrFragmentProcessor {
 public:

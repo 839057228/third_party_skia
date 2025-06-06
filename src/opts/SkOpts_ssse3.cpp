@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkOpts.h"
+#include "core/SkOpts.h"
 #define SK_OPTS_NS ssse3
-#include "src/opts/SkBitmapProcState_opts.h"
-#include "src/opts/SkBlitMask_opts.h"
-#include "src/opts/SkSwizzler_opts.h"
-#include "src/opts/SkXfermode_opts.h"
+#include "opts/SkBitmapProcState_opts.h"
+#include "opts/SkBlitMask_opts.h"
+#include "opts/SkSwizzler_opts.h"
+#include "opts/SkXfermode_opts.h"
 
 namespace SkOpts {
     void Init_ssse3() {

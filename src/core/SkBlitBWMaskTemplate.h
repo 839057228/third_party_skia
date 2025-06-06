@@ -6,8 +6,8 @@
  */
 
 
-#include "include/core/SkBitmap.h"
-#include "src/core/SkMask.h"
+#include "core/SkBitmap.h"
+#include "core/SkMask.h"
 
 #ifndef ClearLow3Bits_DEFINED
 #define ClearLow3Bits_DEFINED

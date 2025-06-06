@@ -8,10 +8,10 @@
 #ifndef ProxyUtils_DEFINED
 #define ProxyUtils_DEFINED
 
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrImageInfo.h"
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/GrTextureProxy.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrImageInfo.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/GrTextureProxy.h"
 
 class GrDirectContext;
 class GrProgramInfo;

@@ -8,8 +8,8 @@
 #ifndef GrRectanizerSkyline_DEFINED
 #define GrRectanizerSkyline_DEFINED
 
-#include "include/private/SkTDArray.h"
-#include "src/gpu/GrRectanizer.h"
+#include "private/SkTDArray.h"
+#include "gpu/GrRectanizer.h"
 
 // Pack rectangles and track the current silhouette
 // Based, in part, on Jukka Jylanki's work at http://clb.demon.fi

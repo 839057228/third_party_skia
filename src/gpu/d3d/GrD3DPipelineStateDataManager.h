@@ -8,10 +8,10 @@
 #ifndef GrD3DPipelineStateDataManager_DEFINED
 #define GrD3DPipelineStateDataManager_DEFINED
 
-#include "src/gpu/GrUniformDataManager.h"
+#include "gpu/GrUniformDataManager.h"
 
-#include "include/gpu/d3d/GrD3DTypes.h"
-#include "src/gpu/GrSPIRVUniformHandler.h"
+#include "gpu/d3d/GrD3DTypes.h"
+#include "gpu/GrSPIRVUniformHandler.h"
 
 class GrD3DConstantRingBuffer;
 class GrD3DGpu;

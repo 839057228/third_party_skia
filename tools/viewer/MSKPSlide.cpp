@@ -7,10 +7,10 @@
 
 #include "tools/viewer/MSKPSlide.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkTPin.h"
-#include "src/core/SkOSFile.h"
+#include "core/SkCanvas.h"
+#include "core/SkStream.h"
+#include "private/SkTPin.h"
+#include "core/SkOSFile.h"
 #include "imgui.h"
 
 MSKPSlide::MSKPSlide(const SkString& name, const SkString& path)

@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGMask.h"
+#include "svg/include/SkSVGMask.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/effects/SkLumaColorFilter.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
+#include "core/SkCanvas.h"
+#include "effects/SkLumaColorFilter.h"
+#include "svg/include/SkSVGRenderContext.h"
 
 bool SkSVGMask::parseAndSetAttribute(const char* n, const char* v) {
     return INHERITED::parseAndSetAttribute(n, v) ||

@@ -18,9 +18,9 @@
 
 #include <string>
 #include "include/ParagraphStyle.h"
-#include "include/core/SkSpan.h"
-#include "modules/skparagraph/src/TextLine.h"
-#include "modules/skparagraph/src/TextWrapper.h"
+#include "core/SkSpan.h"
+#include "skparagraph/src/TextLine.h"
+#include "skparagraph/src/TextWrapper.h"
 
 namespace skia {
 namespace textlayout {

@@ -8,8 +8,8 @@
 #ifndef SKSL_DSL_PRIV
 #define SKSL_DSL_PRIV
 
-#include "include/private/SkSLProgramKind.h"
-#include "src/sksl/SkSLParsedModule.h"
+#include "private/SkSLProgramKind.h"
+#include "sksl/SkSLParsedModule.h"
 
 namespace SkSL {
 

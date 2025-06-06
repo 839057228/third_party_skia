@@ -8,8 +8,8 @@
 #ifndef SoftwarePathRenderer_DEFINED
 #define SoftwarePathRenderer_DEFINED
 
-#include "src/gpu/GrSurfaceProxyView.h"
-#include "src/gpu/v1/PathRenderer.h"
+#include "gpu/GrSurfaceProxyView.h"
+#include "gpu/v1/PathRenderer.h"
 
 class GrProxyProvider;
 

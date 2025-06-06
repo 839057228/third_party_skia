@@ -8,11 +8,11 @@
 
 #ifndef SK_NO_COMMAND_BUFFER
 
-#include "include/gpu/gl/GrGLAssembleInterface.h"
-#include "include/gpu/gl/GrGLInterface.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkOnce.h"
-#include "src/ports/SkOSLibrary.h"
+#include "gpu/gl/GrGLAssembleInterface.h"
+#include "gpu/gl/GrGLInterface.h"
+#include "private/SkMutex.h"
+#include "private/SkOnce.h"
+#include "ports/SkOSLibrary.h"
 #include "tools/gpu/gl/command_buffer/GLTestContext_command_buffer.h"
 
 namespace {

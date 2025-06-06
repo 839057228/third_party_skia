@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkGlyphBuffer.h"
-#include "src/core/SkGlyphRunPainter.h"
-#include "src/core/SkStrikeForGPU.h"
+#include "core/SkGlyphBuffer.h"
+#include "core/SkGlyphRunPainter.h"
+#include "core/SkStrikeForGPU.h"
 
 void SkSourceGlyphBuffer::reset() {
     fRejectedGlyphIDs.reset();

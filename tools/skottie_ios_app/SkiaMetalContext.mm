@@ -3,8 +3,8 @@
 
 #include "tools/skottie_ios_app/SkiaContext.h"
 
-#include "include/core/SkSurface.h"
-#include "include/gpu/GrDirectContext.h"
+#include "core/SkSurface.h"
+#include "gpu/GrDirectContext.h"
 #include "tools/skottie_ios_app/SkMetalViewBridge.h"
 
 #import <Metal/Metal.h>

@@ -8,14 +8,14 @@
 #ifndef GrBufferAllocPool_DEFINED
 #define GrBufferAllocPool_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/GrTypesPriv.h"
-#include "include/private/SkNoncopyable.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTDArray.h"
-#include "src/gpu/GrCpuBuffer.h"
-#include "src/gpu/GrDrawIndirectCommand.h"
-#include "src/gpu/GrNonAtomicRef.h"
+#include "core/SkTypes.h"
+#include "private/GrTypesPriv.h"
+#include "private/SkNoncopyable.h"
+#include "private/SkTArray.h"
+#include "private/SkTDArray.h"
+#include "gpu/GrCpuBuffer.h"
+#include "gpu/GrDrawIndirectCommand.h"
+#include "gpu/GrNonAtomicRef.h"
 
 class GrGpu;
 

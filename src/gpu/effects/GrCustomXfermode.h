@@ -8,8 +8,8 @@
 #ifndef GrCustomXfermode_DEFINED
 #define GrCustomXfermode_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkBlendMode.h"
+#include "core/SkRefCnt.h"
 
 class GrTexture;
 class GrXPFactory;

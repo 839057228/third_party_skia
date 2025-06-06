@@ -9,7 +9,7 @@
 #ifndef GrConfig_DEFINED
 #define GrConfig_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 /**
  *  Gr defines are set to 0 or 1, rather than being undefined or defined

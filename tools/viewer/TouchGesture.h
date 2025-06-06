@@ -8,8 +8,8 @@
 #ifndef TouchGesture_DEFINED
 #define TouchGesture_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/private/SkTDArray.h"
+#include "core/SkMatrix.h"
+#include "private/SkTDArray.h"
 
 class TouchGesture {
 public:

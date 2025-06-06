@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkGlyphRun.h"
+#include "core/SkGlyphRun.h"
 
-#include "include/core/SkFont.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRSXform.h"
-#include "include/core/SkTextBlob.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkDevice.h"
-#include "src/core/SkFontPriv.h"
-#include "src/core/SkScalerCache.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkStrikeSpec.h"
-#include "src/core/SkTextBlobPriv.h"
-#include "src/core/SkUtils.h"
+#include "core/SkFont.h"
+#include "core/SkPaint.h"
+#include "core/SkRSXform.h"
+#include "core/SkTextBlob.h"
+#include "private/SkTo.h"
+#include "core/SkDevice.h"
+#include "core/SkFontPriv.h"
+#include "core/SkScalerCache.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkStrikeSpec.h"
+#include "core/SkTextBlobPriv.h"
+#include "core/SkUtils.h"
 
 // -- SkGlyphRun -----------------------------------------------------------------------------------
 SkGlyphRun::SkGlyphRun(const SkFont& font,

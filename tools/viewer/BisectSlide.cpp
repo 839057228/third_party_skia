@@ -7,8 +7,8 @@
 
 #include "tools/viewer/BisectSlide.h"
 
-#include "include/core/SkStream.h"
-#include "src/utils/SkOSPath.h"
+#include "core/SkStream.h"
+#include "utils/SkOSPath.h"
 #include "tools/ToolUtils.h"
 
 #include <utility>

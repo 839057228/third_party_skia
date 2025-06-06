@@ -8,14 +8,14 @@
 #ifndef SkPixelRef_DEFINED
 #define SkPixelRef_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/private/SkIDChangeListener.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkTDArray.h"
+#include "core/SkBitmap.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPixmap.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "private/SkIDChangeListener.h"
+#include "private/SkMutex.h"
+#include "private/SkTDArray.h"
 
 #include <atomic>
 

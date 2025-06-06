@@ -5,15 +5,15 @@
 
 #if !defined(SK_BUILD_FOR_ANDROID_FRAMEWORK) && !defined(SK_BUILD_FOR_GOOGLE3)
 
-#include "modules/skparagraph/include/FontCollection.h"
-#include "modules/skparagraph/include/Paragraph.h"
-#include "modules/skparagraph/src/ParagraphBuilderImpl.h"
-#include "modules/skparagraph/src/ParagraphImpl.h"
+#include "skparagraph/include/FontCollection.h"
+#include "skparagraph/include/Paragraph.h"
+#include "skparagraph/src/ParagraphBuilderImpl.h"
+#include "skparagraph/src/ParagraphImpl.h"
 #include "tools/Resources.h"
 
 #include <cfloat>
-#include "include/core/SkPictureRecorder.h"
-#include "modules/skparagraph/utils/TestFontCollection.h"
+#include "core/SkPictureRecorder.h"
+#include "skparagraph/utils/TestFontCollection.h"
 
 using namespace skia::textlayout;
 namespace {

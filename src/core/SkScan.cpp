@@ -6,9 +6,9 @@
  */
 
 
-#include "src/core/SkBlitter.h"
-#include "src/core/SkRasterClip.h"
-#include "src/core/SkScan.h"
+#include "core/SkBlitter.h"
+#include "core/SkRasterClip.h"
+#include "core/SkScan.h"
 
 std::atomic<bool> gSkUseAnalyticAA{true};
 std::atomic<bool> gSkForceAnalyticAA{false};

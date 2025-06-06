@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrThreadSafePipelineBuilder.h"
+#include "gpu/GrThreadSafePipelineBuilder.h"
 
 #if GR_GPU_STATS
 #if GR_TEST_UTILS
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 
 using Stats = GrThreadSafePipelineBuilder::Stats;
 

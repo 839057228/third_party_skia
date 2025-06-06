@@ -9,8 +9,8 @@
 #define SkPDFMetadata_DEFINED
 
 #include "include/docs/SkPDFDocument.h"
-#include "src/pdf/SkPDFTypes.h"
-#include "src/pdf/SkUUID.h"
+#include "pdf/SkPDFTypes.h"
+#include "pdf/SkUUID.h"
 
 class SkPDFObject;
 

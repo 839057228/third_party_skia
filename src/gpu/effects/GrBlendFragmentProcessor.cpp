@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/effects/GrBlendFragmentProcessor.h"
+#include "gpu/effects/GrBlendFragmentProcessor.h"
 
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/glsl/GrGLSLBlend.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/SkGr.h"
+#include "gpu/glsl/GrGLSLBlend.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
 
 // Some of the CPU implementations of blend modes differ from the GPU enough that
 // we can't use the CPU implementation to implement constantOutputForConstantInput.

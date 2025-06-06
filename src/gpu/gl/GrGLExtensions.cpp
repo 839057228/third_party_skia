@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/gl/GrGLExtensions.h"
-#include "src/gpu/gl/GrGLDefines.h"
-#include "src/gpu/gl/GrGLUtil.h"
+#include "gpu/gl/GrGLExtensions.h"
+#include "gpu/gl/GrGLDefines.h"
+#include "gpu/gl/GrGLUtil.h"
 
-#include "src/core/SkTSearch.h"
-#include "src/core/SkTSort.h"
+#include "core/SkTSearch.h"
+#include "core/SkTSort.h"
 
 namespace { // This cannot be static because it is used as a template parameter.
 inline bool extension_compare(const SkString& a, const SkString& b) {
@@ -154,7 +154,7 @@ void GrGLExtensions::add(const char ext[]) {
 }
 
 #ifdef SK_ENABLE_DUMP_GPU
-#include "src/utils/SkJSONWriter.h"
+#include "utils/SkJSONWriter.h"
 
 void GrGLExtensions::dumpJSON(SkJSONWriter* writer) const {
     writer->beginArray();

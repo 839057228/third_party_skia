@@ -274,3 +274,12 @@ template("skia_component") {
     forward_variables_from(invoker, "*")
   }
 }
+
+skia_public_include_dirs = [
+  "${skia_root_dir}/include",
+  "${skia_root_dir}/modules",
+  "${skia_root_dir}/src",
+  "${skia_root_dir}/third_party",
+  "${skia_root_dir}/tools",
+  "${skia_root_dir}/client_utils",
+]

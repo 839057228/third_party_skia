@@ -8,7 +8,7 @@
 #ifndef SKSL_UNRESOLVEDFUNCTION
 #define SKSL_UNRESOLVEDFUNCTION
 
-#include "src/sksl/ir/SkSLFunctionDeclaration.h"
+#include "sksl/ir/SkSLFunctionDeclaration.h"
 
 namespace SkSL {
 

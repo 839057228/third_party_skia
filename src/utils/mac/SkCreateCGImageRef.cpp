@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_MAC) || defined(SK_BUILD_FOR_IOS)
 
-#include "include/core/SkBitmap.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkMacros.h"
-#include "include/private/SkTo.h"
-#include "include/utils/mac/SkCGUtils.h"
-#include "src/utils/mac/SkUniqueCFRef.h"
+#include "core/SkBitmap.h"
+#include "private/SkColorData.h"
+#include "private/SkMacros.h"
+#include "private/SkTo.h"
+#include "utils/mac/SkCGUtils.h"
+#include "utils/mac/SkUniqueCFRef.h"
 
 #include <climits>
 #include <memory>

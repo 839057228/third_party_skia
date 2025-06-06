@@ -9,8 +9,8 @@
 #ifndef GrStencilSettings_DEFINED
 #define GrStencilSettings_DEFINED
 
-#include "include/core/SkRegion.h"
-#include "src/gpu/GrUserStencilSettings.h"
+#include "core/SkRegion.h"
+#include "gpu/GrUserStencilSettings.h"
 
 class GrProcessorKeyBuilder;
 

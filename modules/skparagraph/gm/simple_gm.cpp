@@ -6,22 +6,22 @@
  */
 
 #include "gm/gm.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkFont.h"
+#include "core/SkFontTypes.h"
+#include "core/SkPaint.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkShader.h"
+#include "core/SkSize.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
 #include "tools/ToolUtils.h"
 
-#include "modules/skparagraph/include/Paragraph.h"
-#include "modules/skparagraph/src/ParagraphBuilderImpl.h"
+#include "skparagraph/include/Paragraph.h"
+#include "skparagraph/src/ParagraphBuilderImpl.h"
 
 static const char* gSpeach = "Five score years ago, a great American, in whose symbolic shadow we stand today, signed the Emancipation Proclamation. This momentous decree came as a great beacon light of hope to millions of Negro slaves who had been seared in the flames of withering injustice. It came as a joyous daybreak to end the long night of their captivity.";
 

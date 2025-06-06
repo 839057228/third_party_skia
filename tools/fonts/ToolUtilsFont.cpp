@@ -7,13 +7,13 @@
 
 #include "tools/ToolUtils.h"
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/SkMutex.h"
-#include "include/utils/SkCustomTypeface.h"
-#include "src/core/SkOSFile.h"
-#include "src/utils/SkUTF.h"
+#include "core/SkFontMgr.h"
+#include "core/SkFontStyle.h"
+#include "core/SkTypeface.h"
+#include "private/SkMutex.h"
+#include "utils/SkCustomTypeface.h"
+#include "core/SkOSFile.h"
+#include "utils/SkUTF.h"
 #include "tools/Resources.h"
 #include "tools/fonts/TestFontMgr.h"
 

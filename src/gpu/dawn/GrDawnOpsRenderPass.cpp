@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/dawn/GrDawnOpsRenderPass.h"
+#include "gpu/dawn/GrDawnOpsRenderPass.h"
 
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/dawn/GrDawnAttachment.h"
-#include "src/gpu/dawn/GrDawnBuffer.h"
-#include "src/gpu/dawn/GrDawnGpu.h"
-#include "src/gpu/dawn/GrDawnProgramBuilder.h"
-#include "src/gpu/dawn/GrDawnRenderTarget.h"
-#include "src/gpu/dawn/GrDawnTexture.h"
-#include "src/gpu/dawn/GrDawnUtil.h"
-#include "src/sksl/SkSLCompiler.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrTexture.h"
+#include "gpu/dawn/GrDawnAttachment.h"
+#include "gpu/dawn/GrDawnBuffer.h"
+#include "gpu/dawn/GrDawnGpu.h"
+#include "gpu/dawn/GrDawnProgramBuilder.h"
+#include "gpu/dawn/GrDawnRenderTarget.h"
+#include "gpu/dawn/GrDawnTexture.h"
+#include "gpu/dawn/GrDawnUtil.h"
+#include "sksl/SkSLCompiler.h"
 
 ////////////////////////////////////////////////////////////////////////////////
 

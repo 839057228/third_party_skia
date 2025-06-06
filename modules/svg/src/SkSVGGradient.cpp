@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkTPin.h"
-#include "modules/svg/include/SkSVGGradient.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGStop.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "private/SkTPin.h"
+#include "svg/include/SkSVGGradient.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGStop.h"
+#include "svg/include/SkSVGValue.h"
 
 bool SkSVGGradient::parseAndSetAttribute(const char* name, const char* value) {
     return INHERITED::parseAndSetAttribute(name, value) ||

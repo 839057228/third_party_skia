@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkShader.h"
-#include "include/private/SkTPin.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkBitmapProcState.h"
-#include "src/core/SkOpts.h"
+#include "core/SkShader.h"
+#include "private/SkTPin.h"
+#include "private/SkTo.h"
+#include "core/SkBitmapProcState.h"
+#include "core/SkOpts.h"
 
 /*
  *  The decal_ functions require that

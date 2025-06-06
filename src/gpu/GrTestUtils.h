@@ -8,20 +8,20 @@
 #ifndef GrTestUtils_DEFINED
 #define GrTestUtils_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if GR_TEST_UTILS
 
-#include "include/core/SkStrokeRec.h"
-#include "include/private/SkMacros.h"
-#include "include/private/SkTemplates.h"
-#include "include/utils/SkRandom.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkPathEffectBase.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/GrFPArgs.h"
-#include "src/gpu/GrSamplerState.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkStrokeRec.h"
+#include "private/SkMacros.h"
+#include "private/SkTemplates.h"
+#include "utils/SkRandom.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkPathEffectBase.h"
+#include "gpu/GrColor.h"
+#include "gpu/GrFPArgs.h"
+#include "gpu/GrSamplerState.h"
+#include "shaders/SkShaderBase.h"
 
 class GrColorInfo;
 class GrColorSpaceXform;

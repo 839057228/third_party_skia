@@ -8,9 +8,9 @@
 #ifndef tessellate_StrokeFixedCountTessellator_DEFINED
 #define tessellate_StrokeFixedCountTessellator_DEFINED
 
-#include "src/gpu/GrGpuBuffer.h"
-#include "src/gpu/GrVertexChunkArray.h"
-#include "src/gpu/tessellate/StrokeTessellator.h"
+#include "gpu/GrGpuBuffer.h"
+#include "gpu/GrVertexChunkArray.h"
+#include "gpu/tessellate/StrokeTessellator.h"
 
 namespace skgpu {
 

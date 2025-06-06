@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkShader.h"
-#include "src/utils/SkCanvasStack.h"
+#include "core/SkShader.h"
+#include "utils/SkCanvasStack.h"
 
 SkCanvasStack::SkCanvasStack(int width, int height)
         : INHERITED(width, height) {}

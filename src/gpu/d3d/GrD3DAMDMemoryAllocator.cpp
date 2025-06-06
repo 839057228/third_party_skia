@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/d3d/GrD3DAMDMemoryAllocator.h"
-#include "src/gpu/d3d/GrD3DUtil.h"
+#include "gpu/d3d/GrD3DAMDMemoryAllocator.h"
+#include "gpu/d3d/GrD3DUtil.h"
 
 sk_sp<GrD3DMemoryAllocator> GrD3DAMDMemoryAllocator::Make(IDXGIAdapter* adapter,
                                                           ID3D12Device* device) {

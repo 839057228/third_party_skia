@@ -10,21 +10,21 @@
 #ifndef SkFontMgr_preview_DEFINED
 #define SkFontMgr_preview_DEFINED
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkData.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTDArray.h"
-#include "include/private/SkFixed.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/core/SkOSFile.h"
-#include "src/ports/SkFontHost_FreeType_common.h"
-#include "src/ports/SkFontMgr_config_parser.h"
+#include "core/SkFontMgr.h"
+#include "core/SkData.h"
+#include "core/SkFontStyle.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
+#include "private/SkTArray.h"
+#include "private/SkTDArray.h"
+#include "private/SkFixed.h"
+#include "private/SkTemplates.h"
+#include "core/SkFontDescriptor.h"
+#include "core/SkOSFile.h"
+#include "ports/SkFontHost_FreeType_common.h"
+#include "ports/SkFontMgr_config_parser.h"
 
 class SkData;
 

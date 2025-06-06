@@ -8,9 +8,9 @@
 #ifndef SkImagePriv_DEFINED
 #define SkImagePriv_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTileMode.h"
+#include "core/SkImage.h"
+#include "core/SkSurface.h"
+#include "core/SkTileMode.h"
 
 class SkPixelRef;
 

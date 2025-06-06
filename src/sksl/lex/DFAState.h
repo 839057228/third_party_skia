@@ -8,7 +8,7 @@
 #ifndef SKSL_DFASTATE
 #define SKSL_DFASTATE
 
-#include "src/sksl/lex/LexUtil.h"
+#include "sksl/lex/LexUtil.h"
 
 #include <vector>
 #include <string>

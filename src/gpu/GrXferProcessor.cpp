@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrXferProcessor.h"
+#include "gpu/GrXferProcessor.h"
 
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
 
 GrXferProcessor::GrXferProcessor(ClassID classID)
         : INHERITED(classID)

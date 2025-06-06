@@ -7,17 +7,17 @@
 
 #include "tools/MSKPPlayer.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkCanvasVirtualEnforcer.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/private/SkTArray.h"
-#include "include/utils/SkNoDrawCanvas.h"
-#include "src/core/SkCanvasPriv.h"
-#include "src/core/SkTLazy.h"
-#include "src/utils/SkMultiPictureDocument.h"
+#include "core/SkCanvas.h"
+#include "core/SkCanvasVirtualEnforcer.h"
+#include "core/SkPicture.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "private/SkTArray.h"
+#include "utils/SkNoDrawCanvas.h"
+#include "core/SkCanvasPriv.h"
+#include "core/SkTLazy.h"
+#include "utils/SkMultiPictureDocument.h"
 #include "tools/SkSharingProc.h"
 
 ///////////////////////////////////////////////////////////////////////////////

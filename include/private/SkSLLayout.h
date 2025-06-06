@@ -8,7 +8,7 @@
 #ifndef SKSL_LAYOUT
 #define SKSL_LAYOUT
 
-#include "include/private/SkSLString.h"
+#include "private/SkSLString.h"
 
 namespace SkSL {
 

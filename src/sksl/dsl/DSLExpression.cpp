@@ -5,26 +5,26 @@
  * found in the LICENSE file.
  */
 
-#include "include/sksl/DSLExpression.h"
+#include "sksl/DSLExpression.h"
 
-#include "include/sksl/DSLCore.h"
-#include "include/sksl/DSLVar.h"
-#include "src/sksl/SkSLCompiler.h"
-#include "src/sksl/SkSLThreadContext.h"
-#include "src/sksl/dsl/priv/DSLWriter.h"
-#include "src/sksl/ir/SkSLBinaryExpression.h"
-#include "src/sksl/ir/SkSLFieldAccess.h"
-#include "src/sksl/ir/SkSLFunctionCall.h"
-#include "src/sksl/ir/SkSLIndexExpression.h"
-#include "src/sksl/ir/SkSLLiteral.h"
-#include "src/sksl/ir/SkSLPoison.h"
-#include "src/sksl/ir/SkSLPostfixExpression.h"
-#include "src/sksl/ir/SkSLPrefixExpression.h"
+#include "sksl/DSLCore.h"
+#include "sksl/DSLVar.h"
+#include "sksl/SkSLCompiler.h"
+#include "sksl/SkSLThreadContext.h"
+#include "sksl/dsl/priv/DSLWriter.h"
+#include "sksl/ir/SkSLBinaryExpression.h"
+#include "sksl/ir/SkSLFieldAccess.h"
+#include "sksl/ir/SkSLFunctionCall.h"
+#include "sksl/ir/SkSLIndexExpression.h"
+#include "sksl/ir/SkSLLiteral.h"
+#include "sksl/ir/SkSLPoison.h"
+#include "sksl/ir/SkSLPostfixExpression.h"
+#include "sksl/ir/SkSLPrefixExpression.h"
 
 #include "math.h"
 
 #if !defined(SKSL_STANDALONE) && SK_SUPPORT_GPU
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
 #endif
 
 namespace SkSL {

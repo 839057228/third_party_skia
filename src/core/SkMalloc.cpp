@@ -1,9 +1,9 @@
 // Copyright 2019 Google LLC.
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "include/private/SkMalloc.h"
+#include "private/SkMalloc.h"
 
-#include "src/core/SkSafeMath.h"
+#include "core/SkSafeMath.h"
 
 void* sk_calloc_throw(size_t count, size_t elemSize) {
     return sk_calloc_throw(SkSafeMath::Mul(count, elemSize));

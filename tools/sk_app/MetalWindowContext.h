@@ -7,10 +7,10 @@
 #ifndef MetalWindowContext_DEFINED
 #define MetalWindowContext_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
-#include "include/ports/SkCFObject.h"
-#include "include/private/GrMtlTypesPriv.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
+#include "ports/SkCFObject.h"
+#include "private/GrMtlTypesPriv.h"
 
 #include "tools/sk_app/WindowContext.h"
 

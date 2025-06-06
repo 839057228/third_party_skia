@@ -8,12 +8,12 @@
 #ifndef SkSVGDOM_DEFINED
 #define SkSVGDOM_DEFINED
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/private/SkTemplates.h"
-#include "modules/skresources/include/SkResources.h"
-#include "modules/svg/include/SkSVGIDMapper.h"
+#include "core/SkFontMgr.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "private/SkTemplates.h"
+#include "skresources/include/SkResources.h"
+#include "svg/include/SkSVGIDMapper.h"
 
 class SkCanvas;
 class SkDOM;

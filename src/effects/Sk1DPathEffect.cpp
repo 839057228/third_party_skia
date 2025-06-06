@@ -6,12 +6,12 @@
  */
 
 
-#include "include/core/SkPathMeasure.h"
-#include "include/core/SkStrokeRec.h"
-#include "include/effects/Sk1DPathEffect.h"
-#include "src/core/SkPathEffectBase.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkPathMeasure.h"
+#include "core/SkStrokeRec.h"
+#include "effects/Sk1DPathEffect.h"
+#include "core/SkPathEffectBase.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 
 // Since we are stepping by a float, the do/while loop might go on forever (or nearly so).
 // Put in a governor to limit crash values from looping too long (and allocating too much ram).

@@ -8,20 +8,20 @@
 #ifndef SkClipStack_DEFINED
 #define SkClipStack_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkShader.h"
-#include "include/private/SkDeque.h"
-#include "src/core/SkMessageBus.h"
-#include "src/core/SkTLazy.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "core/SkRegion.h"
+#include "core/SkShader.h"
+#include "private/SkDeque.h"
+#include "core/SkMessageBus.h"
+#include "core/SkTLazy.h"
 
 #if SK_SUPPORT_GPU
 class GrProxyProvider;
 
-#include "include/private/GrResourceKey.h"
+#include "private/GrResourceKey.h"
 #endif
 
 // Because a single save/restore state can have multiple clips, this class

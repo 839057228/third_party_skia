@@ -16,11 +16,11 @@
 #include <string>
 #include <vector>
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTextBlob.h"
-#include "include/core/SkTypeface.h"
-#include "include/docs/SkPDFDocument.h"
+#include "core/SkCanvas.h"
+#include "core/SkStream.h"
+#include "core/SkTextBlob.h"
+#include "core/SkTypeface.h"
+#include "docs/SkPDFDocument.h"
 #include "modules/skshaper/include/SkShaper.h"
 
 // Options /////////////////////////////////////////////////////////////////////

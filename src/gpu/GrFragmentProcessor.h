@@ -8,11 +8,11 @@
 #ifndef GrFragmentProcessor_DEFINED
 #define GrFragmentProcessor_DEFINED
 
-#include "include/private/SkMacros.h"
-#include "include/private/SkSLSampleUsage.h"
-#include "include/private/SkSLString.h"
-#include "src/gpu/GrProcessor.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "private/SkMacros.h"
+#include "private/SkSLSampleUsage.h"
+#include "private/SkSLString.h"
+#include "gpu/GrProcessor.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
 #include <tuple>
 

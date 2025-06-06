@@ -5,16 +5,16 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/vk/GrVkPipeline.h"
+#include "gpu/vk/GrVkPipeline.h"
 
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/GrStencilSettings.h"
-#include "src/gpu/vk/GrVkCommandBuffer.h"
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkRenderTarget.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/GrStencilSettings.h"
+#include "gpu/vk/GrVkCommandBuffer.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkRenderTarget.h"
+#include "gpu/vk/GrVkUtil.h"
 
 #if defined(SK_ENABLE_SCOPED_LSAN_SUPPRESSIONS)
 #include <sanitizer/lsan_interface.h>

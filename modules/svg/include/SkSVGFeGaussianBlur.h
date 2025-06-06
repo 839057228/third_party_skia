@@ -8,8 +8,8 @@
 #ifndef SkSVGFeGaussianBlur_DEFINED
 #define SkSVGFeGaussianBlur_DEFINED
 
-#include "modules/svg/include/SkSVGFe.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "svg/include/SkSVGFe.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkSVGFeGaussianBlur : public SkSVGFe {
 public:

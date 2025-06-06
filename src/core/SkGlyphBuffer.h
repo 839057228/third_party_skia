@@ -8,9 +8,9 @@
 #ifndef SkGlyphBuffer_DEFINED
 #define SkGlyphBuffer_DEFINED
 
-#include "src/core/SkEnumerate.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkZip.h"
+#include "core/SkEnumerate.h"
+#include "core/SkGlyph.h"
+#include "core/SkZip.h"
 
 class SkStrikeForGPU;
 struct SkGlyphPositionRoundingSpec;

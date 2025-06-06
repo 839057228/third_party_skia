@@ -8,10 +8,10 @@
 #ifndef GrVkSamplerYcbcrConverison_DEFINED
 #define GrVkSamplerYcbcrConverison_DEFINED
 
-#include "src/gpu/vk/GrVkManagedResource.h"
+#include "gpu/vk/GrVkManagedResource.h"
 
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/core/SkOpts.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "core/SkOpts.h"
 
 #include <cinttypes>
 

@@ -5,10 +5,10 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/vk/GrVkDescriptorPool.h"
+#include "gpu/vk/GrVkDescriptorPool.h"
 
-#include "include/private/SkTemplates.h"
-#include "src/gpu/vk/GrVkGpu.h"
+#include "private/SkTemplates.h"
+#include "gpu/vk/GrVkGpu.h"
 
 
 GrVkDescriptorPool* GrVkDescriptorPool::Create(GrVkGpu* gpu, VkDescriptorType type,

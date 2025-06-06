@@ -5,32 +5,32 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/DashOp.h"
+#include "gpu/ops/DashOp.h"
 
-#include "include/gpu/GrRecordingContext.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkPointPriv.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/GrAppliedClip.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrDefaultGeoProcFactory.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrMemoryPool.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrProcessor.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/core/SkSafeMath.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrStyle.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/geometry/GrQuad.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
-#include "src/gpu/ops/GrMeshDrawOp.h"
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelper.h"
+#include "gpu/GrRecordingContext.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkPointPriv.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/GrAppliedClip.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrDefaultGeoProcFactory.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrMemoryPool.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrProcessor.h"
+#include "gpu/GrProgramInfo.h"
+#include "core/SkSafeMath.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrStyle.h"
+#include "gpu/SkGr.h"
+#include "gpu/geometry/GrQuad.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/glsl/GrGLSLVarying.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/ops/GrMeshDrawOp.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelper.h"
 
 using AAMode = skgpu::v1::DashOp::AAMode;
 
@@ -1249,7 +1249,7 @@ bool CanDrawDashLine(const SkPoint pts[2], const GrStyle& style, const SkMatrix&
 
 #if GR_TEST_UTILS
 
-#include "src/gpu/GrDrawOpTest.h"
+#include "gpu/GrDrawOpTest.h"
 
 GR_DRAW_OP_TEST_DEFINE(DashOpImpl) {
     SkMatrix viewMatrix = GrTest::TestMatrixPreservesRightAngles(random);

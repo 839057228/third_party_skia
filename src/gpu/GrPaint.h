@@ -10,12 +10,12 @@
 #ifndef GrPaint_DEFINED
 #define GrPaint_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkRegion.h"
-#include "src/core/SkTLazy.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/GrFragmentProcessor.h"
+#include "core/SkBlendMode.h"
+#include "core/SkRefCnt.h"
+#include "core/SkRegion.h"
+#include "core/SkTLazy.h"
+#include "gpu/GrColor.h"
+#include "gpu/GrFragmentProcessor.h"
 
 class GrTextureProxy;
 class GrXPFactory;

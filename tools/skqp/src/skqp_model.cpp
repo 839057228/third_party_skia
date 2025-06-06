@@ -8,10 +8,10 @@
 #include "tools/skqp/src/skqp.h"
 #include "tools/skqp/src/skqp_model.h"
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkStream.h"
-#include "src/utils/SkOSPath.h"
+#include "codec/SkCodec.h"
+#include "core/SkBitmap.h"
+#include "core/SkStream.h"
+#include "utils/SkOSPath.h"
 
 #include <limits.h>
 

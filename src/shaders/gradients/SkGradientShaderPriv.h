@@ -8,14 +8,14 @@
 #ifndef SkGradientShaderPriv_DEFINED
 #define SkGradientShaderPriv_DEFINED
 
-#include "include/effects/SkGradientShader.h"
+#include "effects/SkGradientShader.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkVM.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkMatrix.h"
+#include "private/SkTArray.h"
+#include "private/SkTemplates.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkVM.h"
+#include "shaders/SkShaderBase.h"
 
 class SkColorSpace;
 class SkRasterPipeline;

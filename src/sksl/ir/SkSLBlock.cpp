@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/ir/SkSLBlock.h"
-#include "src/sksl/ir/SkSLNop.h"
+#include "sksl/ir/SkSLBlock.h"
+#include "sksl/ir/SkSLNop.h"
 
 #include <iterator>
 

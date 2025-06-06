@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/dsl/priv/DSLFPs.h"
+#include "sksl/dsl/priv/DSLFPs.h"
 
-#include "src/sksl/SkSLThreadContext.h"
-#include "src/sksl/dsl/priv/DSLWriter.h"
-#include "src/sksl/ir/SkSLCodeStringExpression.h"
+#include "sksl/SkSLThreadContext.h"
+#include "sksl/dsl/priv/DSLWriter.h"
+#include "sksl/ir/SkSLCodeStringExpression.h"
 
 #if !defined(SKSL_STANDALONE) && SK_SUPPORT_GPU
 

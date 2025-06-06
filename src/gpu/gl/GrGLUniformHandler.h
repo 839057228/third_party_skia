@@ -8,8 +8,8 @@
 #ifndef GrGLUniformHandler_DEFINED
 #define GrGLUniformHandler_DEFINED
 
-#include "src/gpu/gl/GrGLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/gl/GrGLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
 #include <vector>
 

@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkShader.h"
-#include "include/private/SkColorData.h"
-#include "src/core/SkCoreBlitters.h"
-#include "src/core/SkXfermodePriv.h"
+#include "core/SkShader.h"
+#include "private/SkColorData.h"
+#include "core/SkCoreBlitters.h"
+#include "core/SkXfermodePriv.h"
 
 SkA8_Coverage_Blitter::SkA8_Coverage_Blitter(const SkPixmap& device,
                              const SkPaint& paint) : SkRasterBlitter(device) {

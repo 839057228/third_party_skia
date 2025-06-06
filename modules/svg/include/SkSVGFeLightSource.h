@@ -8,9 +8,9 @@
 #ifndef SkSVGFeLightSource_DEFINED
 #define SkSVGFeLightSource_DEFINED
 
-#include "include/core/SkPoint3.h"
-#include "modules/svg/include/SkSVGHiddenContainer.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkPoint3.h"
+#include "svg/include/SkSVGHiddenContainer.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkSVGFeLightSource : public SkSVGHiddenContainer {
 public:

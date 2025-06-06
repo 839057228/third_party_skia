@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
-#include "include/core/SkMath.h"
-#include "include/private/SkPathRef.h"
-#include "include/private/SkTPin.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkBuffer.h"
-#include "src/core/SkPathPriv.h"
-#include "src/core/SkRRectPriv.h"
-#include "src/core/SkSafeMath.h"
+#include "core/SkData.h"
+#include "core/SkMath.h"
+#include "private/SkPathRef.h"
+#include "private/SkTPin.h"
+#include "private/SkTo.h"
+#include "core/SkBuffer.h"
+#include "core/SkPathPriv.h"
+#include "core/SkRRectPriv.h"
+#include "core/SkSafeMath.h"
 
 #include <cmath>
 

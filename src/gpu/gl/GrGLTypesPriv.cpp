@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkScalar.h"
-#include "include/private/GrGLTypesPriv.h"
-#include "src/gpu/GrSwizzle.h"
-#include "src/gpu/gl/GrGLDefines.h"
+#include "core/SkScalar.h"
+#include "private/GrGLTypesPriv.h"
+#include "gpu/GrSwizzle.h"
+#include "gpu/gl/GrGLDefines.h"
 
 GrGLTextureParameters::SamplerOverriddenState::SamplerOverriddenState()
         // These are the OpenGL defaults.

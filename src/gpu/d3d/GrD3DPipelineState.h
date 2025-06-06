@@ -8,12 +8,12 @@
 #ifndef GrD3DPipelineState_DEFINED
 #define GrD3DPipelineState_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GrTypes.h"
-#include "include/gpu/d3d/GrD3DTypes.h"
-#include "src/gpu/GrManagedResource.h"
-#include "src/gpu/d3d/GrD3DPipelineStateDataManager.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrTypes.h"
+#include "gpu/d3d/GrD3DTypes.h"
+#include "gpu/GrManagedResource.h"
+#include "gpu/d3d/GrD3DPipelineStateDataManager.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
 
 #include <vector>
 

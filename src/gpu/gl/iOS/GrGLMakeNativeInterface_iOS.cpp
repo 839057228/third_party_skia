@@ -4,13 +4,13 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #ifdef SK_BUILD_FOR_IOS
 
-#include "include/gpu/gl/GrGLInterface.h"
+#include "gpu/gl/GrGLInterface.h"
 
-#include "include/gpu/gl/GrGLAssembleInterface.h"
-#include "include/private/SkTemplates.h"
+#include "gpu/gl/GrGLAssembleInterface.h"
+#include "private/SkTemplates.h"
 
 #include <dlfcn.h>
 #include <memory>

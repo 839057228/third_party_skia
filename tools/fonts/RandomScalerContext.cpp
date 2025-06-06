@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
-#include "src/core/SkAdvancedTypefaceMetrics.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkRectPriv.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
+#include "core/SkAdvancedTypefaceMetrics.h"
+#include "core/SkGlyph.h"
+#include "core/SkRectPriv.h"
 #include "tools/fonts/RandomScalerContext.h"
 
 class SkDescriptor;

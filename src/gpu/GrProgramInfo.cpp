@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrProgramInfo.h"
+#include "gpu/GrProgramInfo.h"
 
-#include "src/gpu/GrStencilSettings.h"
-#include "src/gpu/effects/GrTextureEffect.h"
+#include "gpu/GrStencilSettings.h"
+#include "gpu/effects/GrTextureEffect.h"
 
 GrStencilSettings GrProgramInfo::nonGLStencilSettings() const {
     GrStencilSettings stencil;
@@ -21,7 +21,7 @@ GrStencilSettings GrProgramInfo::nonGLStencilSettings() const {
 }
 
 #ifdef SK_DEBUG
-#include "src/gpu/GrTexture.h"
+#include "gpu/GrTexture.h"
 
 void GrProgramInfo::validate(bool flushTime) const {
     if (flushTime) {

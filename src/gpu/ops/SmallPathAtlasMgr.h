@@ -8,10 +8,10 @@
 #ifndef SmallPathAtlasMgr_DEFINED
 #define SmallPathAtlasMgr_DEFINED
 
-#include "src/core/SkTDynamicHash.h"
-#include "src/core/SkTInternalLList.h"
-#include "src/gpu/GrDrawOpAtlas.h"
-#include "src/gpu/GrOnFlushResourceProvider.h"
+#include "core/SkTDynamicHash.h"
+#include "core/SkTInternalLList.h"
+#include "gpu/GrDrawOpAtlas.h"
+#include "gpu/GrOnFlushResourceProvider.h"
 
 class GrStyledShape;
 

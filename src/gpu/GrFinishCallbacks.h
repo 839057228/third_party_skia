@@ -8,8 +8,8 @@
 #ifndef GrFinishCallbacks_DEFINED
 #define GrFinishCallbacks_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "include/private/GrTypesPriv.h"
+#include "gpu/GrTypes.h"
+#include "private/GrTypesPriv.h"
 
 #include <list>
 

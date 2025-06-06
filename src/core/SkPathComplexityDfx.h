@@ -16,11 +16,11 @@
 #ifndef SK_PATH_COMPEXITY_DFX_H
 #define SK_PATH_COMPEXITY_DFX_H
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkScalar.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkScalar.h"
 
 #ifdef SK_ENABLE_PATH_COMPLEXITY_DFX
 #include <parameters.h>

@@ -7,19 +7,19 @@
 
 #include <memory>
 
-#include "include/gpu/GrContextThreadSafeProxy.h"
-#include "src/gpu/GrContextThreadSafeProxyPriv.h"
+#include "gpu/GrContextThreadSafeProxy.h"
+#include "gpu/GrContextThreadSafeProxyPriv.h"
 
-#include "include/core/SkSurfaceCharacterization.h"
-#include "src/gpu/GrBaseContextPriv.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrThreadSafeCache.h"
-#include "src/gpu/GrThreadSafePipelineBuilder.h"
-#include "src/gpu/effects/GrSkSLFP.h"
-#include "src/image/SkSurface_Gpu.h"
+#include "core/SkSurfaceCharacterization.h"
+#include "gpu/GrBaseContextPriv.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrThreadSafeCache.h"
+#include "gpu/GrThreadSafePipelineBuilder.h"
+#include "gpu/effects/GrSkSLFP.h"
+#include "image/SkSurface_Gpu.h"
 
 #ifdef SK_VULKAN
-#include "src/gpu/vk/GrVkCaps.h"
+#include "gpu/vk/GrVkCaps.h"
 #endif
 
 static int32_t next_id() {

@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/v1/StencilMaskHelper.h"
+#include "gpu/v1/StencilMaskHelper.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrStencilSettings.h"
-#include "src/gpu/effects/GrDisableColorXP.h"
-#include "src/gpu/geometry/GrShape.h"
-#include "src/gpu/geometry/GrStyledShape.h"
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrStencilSettings.h"
+#include "gpu/effects/GrDisableColorXP.h"
+#include "gpu/geometry/GrShape.h"
+#include "gpu/geometry/GrStyledShape.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
 
 namespace {
 

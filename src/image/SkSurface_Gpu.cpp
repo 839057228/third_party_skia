@@ -5,31 +5,31 @@
  * found in the LICENSE file.
  */
 
-#include "src/image/SkSurface_Gpu.h"
+#include "image/SkSurface_Gpu.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkDeferredDisplayList.h"
-#include "include/core/SkSurfaceCharacterization.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/GrRecordingContext.h"
-#include "src/core/SkImagePriv.h"
-#include "src/core/SkSurfacePriv.h"
-#include "src/gpu/BaseDevice.h"
-#include "src/gpu/GrAHardwareBufferUtils.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrContextThreadSafeProxyPriv.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrTexture.h"
-#include "src/image/SkImage_Base.h"
-#include "src/image/SkImage_Gpu.h"
-#include "src/image/SkSurface_Base.h"
+#include "core/SkCanvas.h"
+#include "core/SkDeferredDisplayList.h"
+#include "core/SkSurfaceCharacterization.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrRecordingContext.h"
+#include "core/SkImagePriv.h"
+#include "core/SkSurfacePriv.h"
+#include "gpu/BaseDevice.h"
+#include "gpu/GrAHardwareBufferUtils.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrContextThreadSafeProxyPriv.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrTexture.h"
+#include "image/SkImage_Base.h"
+#include "image/SkImage_Gpu.h"
+#include "image/SkSurface_Base.h"
 
 #ifdef SK_VK_PARTIALRENDER
-#include "src/gpu/vk/GrVkDrawAreaManager.h"
+#include "gpu/vk/GrVkDrawAreaManager.h"
 #endif
 
 #if SK_SUPPORT_GPU

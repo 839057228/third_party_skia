@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/mtl/GrMtlResourceProvider.h"
+#include "gpu/mtl/GrMtlResourceProvider.h"
 
-#include "include/gpu/GrContextOptions.h"
-#include "include/gpu/GrDirectContext.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/mtl/GrMtlCommandBuffer.h"
-#include "src/gpu/mtl/GrMtlGpu.h"
-#include "src/gpu/mtl/GrMtlPipelineState.h"
-#include "src/gpu/mtl/GrMtlUtil.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/GrDirectContext.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/mtl/GrMtlCommandBuffer.h"
+#include "gpu/mtl/GrMtlGpu.h"
+#include "gpu/mtl/GrMtlPipelineState.h"
+#include "gpu/mtl/GrMtlUtil.h"
 
-#include "src/sksl/SkSLCompiler.h"
+#include "sksl/SkSLCompiler.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

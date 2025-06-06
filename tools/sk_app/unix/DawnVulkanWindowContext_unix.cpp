@@ -9,7 +9,7 @@
 #include "tools/sk_app/unix/WindowContextFactory_unix.h"
 #include "dawn_native/DawnNative.h"
 #include "dawn_native/VulkanBackend.h"
-#include "src/ports/SkOSLibrary.h"
+#include "ports/SkOSLibrary.h"
 #include "tools/gpu/vk/VkTestUtils.h"
 
 #include <vulkan/vulkan.h>

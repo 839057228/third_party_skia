@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkDeflate.h"
+#include "pdf/SkDeflate.h"
 
-#include "include/core/SkData.h"
-#include "include/private/SkMalloc.h"
-#include "include/private/SkTFitsIn.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkTraceEvent.h"
+#include "core/SkData.h"
+#include "private/SkMalloc.h"
+#include "private/SkTFitsIn.h"
+#include "private/SkTo.h"
+#include "core/SkTraceEvent.h"
 
 #include "zlib.h"
 

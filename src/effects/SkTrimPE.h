@@ -8,8 +8,8 @@
 #ifndef SkTrimImpl_DEFINED
 #define SkTrimImpl_DEFINED
 
-#include "include/effects/SkTrimPathEffect.h"
-#include "src/core/SkPathEffectBase.h"
+#include "effects/SkTrimPathEffect.h"
+#include "core/SkPathEffectBase.h"
 
 class SkTrimPE : public SkPathEffectBase {
 public:

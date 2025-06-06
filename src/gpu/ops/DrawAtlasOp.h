@@ -8,9 +8,9 @@
 #ifndef DrawAtlasOp_DEFINED
 #define DrawAtlasOp_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/ops/GrOp.h"
+#include "core/SkRefCnt.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/ops/GrOp.h"
 
 class GrPaint;
 class GrRecordingContext;

@@ -12,7 +12,7 @@
 
 #ifdef SK_VULKAN
 
-#include "include/gpu/vk/GrVkBackendContext.h"
+#include "gpu/vk/GrVkBackendContext.h"
 #include "tools/gpu/vk/GrVulkanDefines.h"
 
 class GrVkExtensions;

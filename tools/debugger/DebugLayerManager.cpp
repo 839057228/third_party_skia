@@ -7,11 +7,11 @@
 
 #include "tools/debugger/DebugLayerManager.h"
 
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkSurface.h"
-#include "include/private/SkTHash.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPicture.h"
+#include "core/SkSurface.h"
+#include "private/SkTHash.h"
 #include "tools/debugger/DebugCanvas.h"
 
 #include <memory>

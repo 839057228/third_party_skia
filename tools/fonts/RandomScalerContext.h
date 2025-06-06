@@ -8,8 +8,8 @@
 #ifndef RandomScalerContext_DEFINED
 #define RandomScalerContext_DEFINED
 
-#include "include/core/SkTypeface.h"
-#include "src/core/SkScalerContext.h"
+#include "core/SkTypeface.h"
+#include "core/SkScalerContext.h"
 
 /*
  * This scaler context is for debug only purposes.  It will 'randomly' but deterministically return

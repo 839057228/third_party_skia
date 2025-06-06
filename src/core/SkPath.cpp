@@ -5,26 +5,26 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
+#include "core/SkPath.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkMath.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkRRect.h"
-#include "include/private/SkMacros.h"
-#include "include/private/SkPathRef.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkBuffer.h"
-#include "src/core/SkCubicClipper.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkPathMakers.h"
-#include "src/core/SkPathPriv.h"
-#include "src/core/SkPointPriv.h"
-#include "src/core/SkSafeMath.h"
-#include "src/core/SkTLazy.h"
+#include "core/SkData.h"
+#include "core/SkMath.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkRRect.h"
+#include "private/SkMacros.h"
+#include "private/SkPathRef.h"
+#include "private/SkTo.h"
+#include "core/SkBuffer.h"
+#include "core/SkCubicClipper.h"
+#include "core/SkGeometry.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkPathMakers.h"
+#include "core/SkPathPriv.h"
+#include "core/SkPointPriv.h"
+#include "core/SkSafeMath.h"
+#include "core/SkTLazy.h"
 // need SkDVector
-#include "src/pathops/SkPathOpsPoint.h"
+#include "pathops/SkPathOpsPoint.h"
 
 #include <cmath>
 #include <utility>
@@ -841,7 +841,7 @@ SkPath& SkPath::addPoly(const SkPoint pts[], int count, bool close) {
     return *this;
 }
 
-#include "src/core/SkGeometry.h"
+#include "core/SkGeometry.h"
 
 static bool arc_is_lone_point(const SkRect& oval, SkScalar startAngle, SkScalar sweepAngle,
                               SkPoint* pt) {
@@ -1858,9 +1858,9 @@ SkPath::Verb SkPath::RawIter::next(SkPoint pts[4]) {
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "src/core/SkStringUtils.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkStringUtils.h"
 
 static void append_params(SkString* str, const char label[], const SkPoint pts[],
                           int count, SkScalarAsStringType strType, SkScalar conicWeight = -12345) {
@@ -3286,7 +3286,7 @@ void SkPathPriv::CreateDrawArcPath(SkPath* path, const SkRect& oval, SkScalar st
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-#include "include/private/SkNx.h"
+#include "private/SkNx.h"
 
 static int compute_quad_extremas(const SkPoint src[3], SkPoint extremas[3]) {
     SkScalar ts[2];
@@ -3677,7 +3677,7 @@ bool SkPathPriv::IsNestedFillRects(const SkPath& path, SkRect rects[2], SkPathDi
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-#include "src/core/SkEdgeClipper.h"
+#include "core/SkEdgeClipper.h"
 
 struct SkHalfPlane {
     SkScalar fA, fB, fC;

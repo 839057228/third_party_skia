@@ -5,26 +5,26 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/LatticeOp.h"
+#include "gpu/ops/LatticeOp.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkRect.h"
-#include "src/core/SkLatticeIter.h"
-#include "src/core/SkSafeMath.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrResourceProviderPriv.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/glsl/GrGLSLColorSpaceXformHelper.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
-#include "src/gpu/ops/GrMeshDrawOp.h"
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelper.h"
+#include "core/SkBitmap.h"
+#include "core/SkRect.h"
+#include "core/SkLatticeIter.h"
+#include "core/SkSafeMath.h"
+#include "core/SkMatrixPriv.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrResourceProviderPriv.h"
+#include "gpu/SkGr.h"
+#include "gpu/glsl/GrGLSLColorSpaceXformHelper.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLVarying.h"
+#include "gpu/ops/GrMeshDrawOp.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelper.h"
 
 namespace skgpu::v1::LatticeOp {
 
@@ -420,9 +420,9 @@ GrOp::Owner MakeNonAA(GrRecordingContext* context,
 }  // namespace skgpu::v1::LatticeOp
 
 #if GR_TEST_UTILS
-#include "src/gpu/GrDrawOpTest.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRecordingContextPriv.h"
+#include "gpu/GrDrawOpTest.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRecordingContextPriv.h"
 
 /** Randomly divides subset into count divs. */
 static void init_random_divs(int divs[], int count, int subsetStart, int subsetStop,

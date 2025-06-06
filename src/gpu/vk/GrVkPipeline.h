@@ -8,11 +8,11 @@
 #ifndef GrVkPipeline_DEFINED
 #define GrVkPipeline_DEFINED
 
-#include "include/gpu/vk/GrVkTypes.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrXferProcessor.h"
-#include "src/gpu/vk/GrVkManagedResource.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrXferProcessor.h"
+#include "gpu/vk/GrVkManagedResource.h"
 
 #include <cinttypes>
 

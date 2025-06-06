@@ -8,13 +8,13 @@
 #ifndef GrSimpleMeshDrawOpHelper_DEFINED
 #define GrSimpleMeshDrawOpHelper_DEFINED
 
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrMemoryPool.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/ops/GrMeshDrawOp.h"
-#include "src/gpu/ops/GrOp.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrMemoryPool.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/ops/GrMeshDrawOp.h"
+#include "gpu/ops/GrOp.h"
 #include <new>
 
 struct SkRect;

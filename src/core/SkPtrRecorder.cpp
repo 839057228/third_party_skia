@@ -4,8 +4,8 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/core/SkPtrRecorder.h"
-#include "src/core/SkTSearch.h"
+#include "core/SkPtrRecorder.h"
+#include "core/SkTSearch.h"
 
 void SkPtrSet::reset() {
     Pair* p = fList.begin();

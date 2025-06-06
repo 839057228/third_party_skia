@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrFixedClip.h"
+#include "gpu/GrFixedClip.h"
 
-#include "src/gpu/GrAppliedClip.h"
+#include "gpu/GrAppliedClip.h"
 
 SkIRect GrFixedClip::getConservativeBounds() const {
     return fScissorState.rect();

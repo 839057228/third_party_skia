@@ -8,14 +8,14 @@
 #ifndef GrGLProgramBuilder_DEFINED
 #define GrGLProgramBuilder_DEFINED
 
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/gl/GrGLProgram.h"
-#include "src/gpu/gl/GrGLProgramDataManager.h"
-#include "src/gpu/gl/GrGLUniformHandler.h"
-#include "src/gpu/gl/GrGLVaryingHandler.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/sksl/ir/SkSLProgram.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/gl/GrGLProgram.h"
+#include "gpu/gl/GrGLProgramDataManager.h"
+#include "gpu/gl/GrGLUniformHandler.h"
+#include "gpu/gl/GrGLVaryingHandler.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "sksl/ir/SkSLProgram.h"
 
 class GrFragmentProcessor;
 class GrGLContextInfo;

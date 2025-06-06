@@ -8,8 +8,8 @@
 #ifndef GrDDLTask_DEFINED
 #define GrDDLTask_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "src/gpu/GrRenderTask.h"
+#include "core/SkPoint.h"
+#include "gpu/GrRenderTask.h"
 
 class GrRenderTargetProxy;
 

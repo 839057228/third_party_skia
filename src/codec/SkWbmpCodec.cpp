@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkWbmpCodec.h"
+#include "codec/SkWbmpCodec.h"
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkTo.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkColorTable.h"
+#include "codec/SkCodec.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
+#include "private/SkColorData.h"
+#include "private/SkTo.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkColorTable.h"
 
 // Each bit represents a pixel, so width is actually a number of bits.
 // A row will always be stored in bytes, so we round width up to the

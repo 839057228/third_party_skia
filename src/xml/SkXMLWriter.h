@@ -8,9 +8,9 @@
 #ifndef SkXMLWriter_DEFINED
 #define SkXMLWriter_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/private/SkTDArray.h"
-#include "src/xml/SkDOM.h"
+#include "core/SkString.h"
+#include "private/SkTDArray.h"
+#include "xml/SkDOM.h"
 
 class SkWStream;
 class SkXMLParser;

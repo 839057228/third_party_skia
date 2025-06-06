@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLUtil.h"
+#include "sksl/SkSLUtil.h"
 
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/SkSLStringStream.h"
-#include "src/sksl/ir/SkSLType.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/SkSLStringStream.h"
+#include "sksl/ir/SkSLType.h"
 
 #ifndef __STDC_FORMAT_MACROS
 #define __STDC_FORMAT_MACROS

@@ -6,7 +6,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/gl/GrGLInterface.h"
+#include "gpu/gl/GrGLInterface.h"
 #include "tools/sk_app/GLWindowContext.h"
 #include "tools/sk_app/ios/WindowContextFactory_ios.h"
 

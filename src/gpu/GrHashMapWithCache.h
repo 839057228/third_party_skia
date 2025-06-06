@@ -8,9 +8,9 @@
 #ifndef GrHashMapWithCache_DEFINED
 #define GrHashMapWithCache_DEFINED
 
-#include "include/private/SkChecksum.h"
-#include "include/private/SkNoncopyable.h"
-#include "include/private/SkTHash.h"
+#include "private/SkChecksum.h"
+#include "private/SkNoncopyable.h"
+#include "private/SkTHash.h"
 
 // Cheaper than SkGoodHash and good enough for UniqueID tables.
 struct GrCheapHash {

@@ -8,8 +8,8 @@
 #ifndef GrDynamicAtlas_DEFINED
 #define GrDynamicAtlas_DEFINED
 
-#include "src/core/SkArenaAlloc.h"
-#include "src/gpu/GrTextureProxy.h"
+#include "core/SkArenaAlloc.h"
+#include "gpu/GrTextureProxy.h"
 
 class GrOnFlushResourceProvider;
 class GrResourceProvider;

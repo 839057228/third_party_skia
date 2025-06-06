@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/d3d/GrD3DSemaphore.h"
+#include "gpu/d3d/GrD3DSemaphore.h"
 
-#include "src/gpu/d3d/GrD3DGpu.h"
+#include "gpu/d3d/GrD3DGpu.h"
 
 
 std::unique_ptr<GrD3DSemaphore> GrD3DSemaphore::Make(GrD3DGpu* gpu) {

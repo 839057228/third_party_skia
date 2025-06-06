@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/gl/GrGLFunctions.h"
-#include "include/gpu/gl/GrGLInterface.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/gl/GrGLFunctions.h"
+#include "gpu/gl/GrGLInterface.h"
 #include "tools/gpu/gl/GLTestContext.h"
 
 #include <EGL/egl.h>

@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPathMeasure.h"
-#include "include/core/SkStrokeRec.h"
-#include "src/core/SkPathPriv.h"
-#include "src/core/SkPointPriv.h"
-#include "src/utils/SkDashPathPriv.h"
+#include "core/SkPathMeasure.h"
+#include "core/SkStrokeRec.h"
+#include "core/SkPathPriv.h"
+#include "core/SkPointPriv.h"
+#include "utils/SkDashPathPriv.h"
 
 #include <utility>
 

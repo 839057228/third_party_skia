@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/effects/GrTextureEffect.h"
+#include "gpu/effects/GrTextureEffect.h"
 
-#include "src/core/SkMatrixPriv.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/effects/GrMatrixEffect.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
-#include "src/sksl/SkSLUtil.h"
+#include "core/SkMatrixPriv.h"
+#include "gpu/GrTexture.h"
+#include "gpu/effects/GrMatrixEffect.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
+#include "sksl/SkSLUtil.h"
 
 using Wrap = GrSamplerState::WrapMode;
 using Filter = GrSamplerState::Filter;

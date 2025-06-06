@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "modules/skparagraph/src/TextLineBaseImpl.h"
+#include "skparagraph/src/TextLineBaseImpl.h"
 
 namespace skia {
 namespace textlayout {

@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/GrRecordingContext.h"
-#include "src/core/SkLRUCache.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrContextThreadSafeProxyPriv.h"
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/effects/GrSkSLFP.h"
+#include "gpu/GrRecordingContext.h"
+#include "core/SkLRUCache.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrContextThreadSafeProxyPriv.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/effects/GrSkSLFP.h"
 
 /**
  * The DDL Context is the one in effect during DDL Recording. It isn't backed by a GrGPU and

@@ -8,9 +8,9 @@
 #ifndef GrCpuBuffer_DEFINED
 #define GrCpuBuffer_DEFINED
 
-#include "src/core/SkSafeMath.h"
-#include "src/gpu/GrBuffer.h"
-#include "src/gpu/GrNonAtomicRef.h"
+#include "core/SkSafeMath.h"
+#include "gpu/GrBuffer.h"
+#include "gpu/GrNonAtomicRef.h"
 
 class GrCpuBuffer final : public GrNonAtomicRef<GrCpuBuffer>, public GrBuffer {
 public:

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkStream.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/ports/SkFontMgr_custom.h"
+#include "core/SkStream.h"
+#include "core/SkFontDescriptor.h"
+#include "ports/SkFontMgr_custom.h"
 
 struct SkEmbeddedResource { const uint8_t* data; size_t size; };
 struct SkEmbeddedResourceHeader { const SkEmbeddedResource* entries; int count; };

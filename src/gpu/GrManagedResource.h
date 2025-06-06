@@ -8,10 +8,10 @@
 #ifndef GrManagedResource_DEFINED
 #define GrManagedResource_DEFINED
 
-#include "include/private/GrTypesPriv.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkTHash.h"
-#include "include/utils/SkRandom.h"
+#include "private/GrTypesPriv.h"
+#include "private/SkMutex.h"
+#include "private/SkTHash.h"
+#include "utils/SkRandom.h"
 #include <atomic>
 
 class GrTexture;

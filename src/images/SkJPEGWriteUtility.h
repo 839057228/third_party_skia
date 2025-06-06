@@ -9,8 +9,8 @@
 #ifndef SkJpegUtility_DEFINED
 #define SkJpegUtility_DEFINED
 
-#include "include/core/SkStream.h"
-#include "src/codec/SkJpegPriv.h"
+#include "core/SkStream.h"
+#include "codec/SkJpegPriv.h"
 
 extern "C" {
     #include "jpeglib.h"

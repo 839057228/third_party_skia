@@ -8,8 +8,8 @@
 #ifndef tessellate_CullTest_DEFINED
 #define tessellate_CullTest_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "src/gpu/tessellate/Tessellation.h"
+#include "core/SkMatrix.h"
+#include "gpu/tessellate/Tessellation.h"
 
 namespace skgpu {
 

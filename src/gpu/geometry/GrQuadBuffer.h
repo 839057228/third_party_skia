@@ -7,8 +7,8 @@
 #ifndef GrQuadBuffer_DEFINED
 #define GrQuadBuffer_DEFINED
 
-#include "include/private/SkTDArray.h"
-#include "src/gpu/geometry/GrQuad.h"
+#include "private/SkTDArray.h"
+#include "gpu/geometry/GrQuad.h"
 
 template<typename T>
 class GrQuadBuffer {

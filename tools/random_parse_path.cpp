@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/utils/SkRandom.h"
+#include "utils/SkRandom.h"
 #include "tools/random_parse_path.h"
 
 const struct Legal {

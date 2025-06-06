@@ -8,13 +8,13 @@
 #ifndef GrStyledShape_DEFINED
 #define GrStyledShape_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkRRect.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkPathPriv.h"
-#include "src/core/SkTLazy.h"
-#include "src/gpu/GrStyle.h"
-#include "src/gpu/geometry/GrShape.h"
+#include "core/SkPath.h"
+#include "core/SkRRect.h"
+#include "private/SkTemplates.h"
+#include "core/SkPathPriv.h"
+#include "core/SkTLazy.h"
+#include "gpu/GrStyle.h"
+#include "gpu/geometry/GrShape.h"
 #include <new>
 
 class SkIDChangeListener;

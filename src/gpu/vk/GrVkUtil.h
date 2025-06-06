@@ -8,13 +8,13 @@
 #ifndef GrVkUtil_DEFINED
 #define GrVkUtil_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "include/gpu/vk/GrVkTypes.h"
-#include "include/private/SkMacros.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/GrDataUtils.h"
-#include "src/gpu/vk/GrVkInterface.h"
-#include "src/sksl/ir/SkSLProgram.h"
+#include "gpu/GrTypes.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "private/SkMacros.h"
+#include "gpu/GrColor.h"
+#include "gpu/GrDataUtils.h"
+#include "gpu/vk/GrVkInterface.h"
+#include "sksl/ir/SkSLProgram.h"
 
 class GrVkGpu;
 

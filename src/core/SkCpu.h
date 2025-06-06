@@ -8,7 +8,7 @@
 #ifndef SkCpu_DEFINED
 #define SkCpu_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 struct SkCpu {
     enum {

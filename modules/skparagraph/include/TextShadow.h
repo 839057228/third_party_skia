@@ -2,8 +2,8 @@
 #ifndef TextShadow_DEFINED
 #define TextShadow_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkPoint.h"
+#include "core/SkColor.h"
+#include "core/SkPoint.h"
 
 namespace skia {
 namespace textlayout {

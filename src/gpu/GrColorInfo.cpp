@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrColorInfo.h"
+#include "gpu/GrColorInfo.h"
 
-#include "src/core/SkColorSpacePriv.h"
+#include "core/SkColorSpacePriv.h"
 
 GrColorInfo::GrColorInfo(
         GrColorType colorType, SkAlphaType alphaType, sk_sp<SkColorSpace> colorSpace)

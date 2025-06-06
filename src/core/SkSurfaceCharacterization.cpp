@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkSurfaceCharacterization.h"
+#include "core/SkSurfaceCharacterization.h"
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrContextThreadSafeProxyPriv.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrContextThreadSafeProxyPriv.h"
 
 #ifdef SK_VULKAN
-#include "include/gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkTypes.h"
 #endif
 
 #ifdef SK_DEBUG

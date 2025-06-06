@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkStream.h"
-#include "src/pdf/SkPDFResourceDict.h"
-#include "src/pdf/SkPDFTypes.h"
+#include "core/SkStream.h"
+#include "pdf/SkPDFResourceDict.h"
+#include "pdf/SkPDFTypes.h"
 
 // Verify that the values of enum ResourceType correspond to the expected values
 // as defined in the arrays below.

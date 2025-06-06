@@ -8,7 +8,7 @@
 #ifndef GrVkVulkan_DEFINED
 #define GrVkVulkan_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #ifdef GRAPHIC_2D_INDEP_BUILD
 #include "vulkan/vulkan_core.h"
 #else
@@ -30,7 +30,7 @@
 #ifdef SK_BUILD_FOR_ANDROID
 // This is needed to get android extensions for external memory
 #if SKIA_IMPLEMENTATION || !defined(SK_VULKAN)
-#include "include/third_party/vulkan/vulkan/vulkan_android.h"
+#include "third_party/vulkan/vulkan/vulkan_android.h"
 #else
 // For google3 builds we don't set SKIA_IMPLEMENTATION so we need to make sure that the vulkan
 // headers stay up to date for our needs
@@ -38,6 +38,6 @@
 #endif
 #endif
 
-#include "src/gpu/vk/vulkan_header_ext_huawei.h"
+#include "gpu/vk/vulkan_header_ext_huawei.h"
 
 #endif

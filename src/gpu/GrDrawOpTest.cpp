@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrDrawOpTest.h"
+#include "gpu/GrDrawOpTest.h"
 
-#include "include/core/SkTypes.h"
-#include "include/private/GrContext_Base.h"
-#include "include/utils/SkRandom.h"
-#include "src/gpu/GrBaseContextPriv.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrUserStencilSettings.h"
+#include "core/SkTypes.h"
+#include "private/GrContext_Base.h"
+#include "utils/SkRandom.h"
+#include "gpu/GrBaseContextPriv.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrUserStencilSettings.h"
 
 #if GR_TEST_UTILS
 

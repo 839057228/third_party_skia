@@ -8,7 +8,7 @@
 #ifndef SkBase64_DEFINED
 #define SkBase64_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 struct SK_API SkBase64 {
 public:

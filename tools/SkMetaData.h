@@ -7,7 +7,7 @@
 #ifndef SkMetaData_DEFINED
 #define SkMetaData_DEFINED
 
-#include "include/core/SkScalar.h"
+#include "core/SkScalar.h"
 
 /** A map from c-string keys to arrays of POD (int32_t, kScalar, void*, or bool)
     values.

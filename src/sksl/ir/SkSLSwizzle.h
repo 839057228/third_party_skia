@@ -8,11 +8,11 @@
 #ifndef SKSL_SWIZZLE
 #define SKSL_SWIZZLE
 
-#include "include/private/SkSLDefines.h"
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/SkSLUtil.h"
-#include "src/sksl/ir/SkSLConstructor.h"
-#include "src/sksl/ir/SkSLExpression.h"
+#include "private/SkSLDefines.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/SkSLUtil.h"
+#include "sksl/ir/SkSLConstructor.h"
+#include "sksl/ir/SkSLExpression.h"
 
 namespace SkSL {
 

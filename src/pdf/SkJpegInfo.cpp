@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkJpegInfo.h"
+#include "pdf/SkJpegInfo.h"
 
-#include "include/private/SkTo.h"
+#include "private/SkTo.h"
 
 #ifndef SK_CODEC_DECODES_JPEG
 

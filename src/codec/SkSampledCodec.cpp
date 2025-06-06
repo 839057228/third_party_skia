@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkMath.h"
-#include "include/private/SkTemplates.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkSampledCodec.h"
-#include "src/codec/SkSampler.h"
-#include "src/core/SkMathPriv.h"
+#include "codec/SkCodec.h"
+#include "core/SkMath.h"
+#include "private/SkTemplates.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkSampledCodec.h"
+#include "codec/SkSampler.h"
+#include "core/SkMathPriv.h"
 
 SkSampledCodec::SkSampledCodec(SkCodec* codec)
     : INHERITED(codec)

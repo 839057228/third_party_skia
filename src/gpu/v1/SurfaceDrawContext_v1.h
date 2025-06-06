@@ -8,21 +8,21 @@
 #ifndef SurfaceDrawContext_v1_DEFINED
 #define SurfaceDrawContext_v1_DEFINED
 
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkDrawable.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/core/SkGlyphRunPainter.h"
-#include "src/gpu/GrPaint.h"
-#include "src/gpu/GrRenderTargetProxy.h"
-#include "src/gpu/GrSurfaceProxyView.h"
-#include "src/gpu/GrXferProcessor.h"
-#include "src/gpu/geometry/GrQuad.h"
-#include "src/gpu/ops/OpsTask.h"
-#include "src/gpu/v1/SurfaceFillContext_v1.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkCanvas.h"
+#include "core/SkDrawable.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
+#include "core/SkSurfaceProps.h"
+#include "private/GrTypesPriv.h"
+#include "core/SkGlyphRunPainter.h"
+#include "gpu/GrPaint.h"
+#include "gpu/GrRenderTargetProxy.h"
+#include "gpu/GrSurfaceProxyView.h"
+#include "gpu/GrXferProcessor.h"
+#include "gpu/geometry/GrQuad.h"
+#include "gpu/ops/OpsTask.h"
+#include "gpu/v1/SurfaceFillContext_v1.h"
 
 class GrBackendSemaphore;
 class GrClip;

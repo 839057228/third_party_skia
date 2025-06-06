@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/utils/SkFloatToDecimal.h"
+#include "utils/SkFloatToDecimal.h"
 
 #include <cfloat>
 #include <climits>
 #include <cmath>
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 // returns `value * pow(base, e)`, assuming `e` is positive.
 static double pow_by_squaring(double value, double base, int e) {

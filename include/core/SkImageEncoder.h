@@ -9,12 +9,12 @@
 #define SkImageEncoder_DEFINED
 
 // TODO: update clients so we can remove this include, they should IWYU
-#include "include/core/SkBitmap.h"
+#include "core/SkBitmap.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkEncodedImageFormat.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkStream.h"
+#include "core/SkData.h"
+#include "core/SkEncodedImageFormat.h"
+#include "core/SkPixmap.h"
+#include "core/SkStream.h"
 
 class SkBitmap;
 

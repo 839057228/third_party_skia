@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/private/SkShadowFlags.h"
-#include "src/core/SkDrawShadowInfo.h"
-#include "src/utils/SkPolyUtils.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "private/SkShadowFlags.h"
+#include "core/SkDrawShadowInfo.h"
+#include "utils/SkPolyUtils.h"
 
 void SkDrawShadowRec::dump(std::string& desc, int depth) const {
     std::string split(depth, '\t');

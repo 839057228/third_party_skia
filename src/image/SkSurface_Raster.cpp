@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkMallocPixelRef.h"
-#include "include/private/SkImageInfoPriv.h"
-#include "src/core/SkDevice.h"
-#include "src/core/SkImagePriv.h"
-#include "src/image/SkSurface_Base.h"
+#include "core/SkCanvas.h"
+#include "core/SkMallocPixelRef.h"
+#include "private/SkImageInfoPriv.h"
+#include "core/SkDevice.h"
+#include "core/SkImagePriv.h"
+#include "image/SkSurface_Base.h"
 
 class SkSurface_Raster : public SkSurface_Base {
 public:

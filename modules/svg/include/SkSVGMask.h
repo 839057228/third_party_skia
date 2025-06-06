@@ -8,8 +8,8 @@
 #ifndef SkSVGMask_DEFINED
 #define SkSVGMask_DEFINED
 
-#include "modules/svg/include/SkSVGHiddenContainer.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "svg/include/SkSVGHiddenContainer.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkSVGMask final : public SkSVGHiddenContainer {
 public:

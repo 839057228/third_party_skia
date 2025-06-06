@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkColorData.h"
-#include "src/codec/SkBmpMaskCodec.h"
-#include "src/codec/SkCodecPriv.h"
+#include "private/SkColorData.h"
+#include "codec/SkBmpMaskCodec.h"
+#include "codec/SkCodecPriv.h"
 
 /*
  * Creates an instance of the decoder

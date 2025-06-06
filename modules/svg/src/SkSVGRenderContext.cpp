@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGRenderContext.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkPath.h"
-#include "include/effects/SkDashPathEffect.h"
-#include "include/private/SkTo.h"
-#include "modules/svg/include/SkSVGAttribute.h"
-#include "modules/svg/include/SkSVGClipPath.h"
-#include "modules/svg/include/SkSVGFilter.h"
-#include "modules/svg/include/SkSVGMask.h"
-#include "modules/svg/include/SkSVGNode.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkCanvas.h"
+#include "core/SkImageFilter.h"
+#include "core/SkPath.h"
+#include "effects/SkDashPathEffect.h"
+#include "private/SkTo.h"
+#include "svg/include/SkSVGAttribute.h"
+#include "svg/include/SkSVGClipPath.h"
+#include "svg/include/SkSVGFilter.h"
+#include "svg/include/SkSVGMask.h"
+#include "svg/include/SkSVGNode.h"
+#include "svg/include/SkSVGTypes.h"
 
 namespace {
 

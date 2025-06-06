@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/AtlasPathRenderer.h"
+#include "gpu/ops/AtlasPathRenderer.h"
 
-#include "include/private/SkVx.h"
-#include "src/core/SkIPoint16.h"
-#include "src/gpu/GrClip.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrVx.h"
-#include "src/gpu/effects/GrModulateAtlasCoverageEffect.h"
-#include "src/gpu/geometry/GrStyledShape.h"
-#include "src/gpu/ops/AtlasRenderTask.h"
-#include "src/gpu/ops/DrawAtlasPathOp.h"
-#include "src/gpu/ops/TessellationPathRenderer.h"
-#include "src/gpu/tessellate/shaders/GrTessellationShader.h"
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "private/SkVx.h"
+#include "core/SkIPoint16.h"
+#include "gpu/GrClip.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrVx.h"
+#include "gpu/effects/GrModulateAtlasCoverageEffect.h"
+#include "gpu/geometry/GrStyledShape.h"
+#include "gpu/ops/AtlasRenderTask.h"
+#include "gpu/ops/DrawAtlasPathOp.h"
+#include "gpu/ops/TessellationPathRenderer.h"
+#include "gpu/tessellate/shaders/GrTessellationShader.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
 
 using grvx::float2;
 using grvx::int2;

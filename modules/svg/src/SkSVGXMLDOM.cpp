@@ -4,12 +4,12 @@
  * Create: 2023/4/25
  */
 
-#include "include/core/SkColor.h"
-#include "src/xml/SkDOM.h"
-#include "src/xml/SkDOMParser.h"
+#include "core/SkColor.h"
+#include "xml/SkDOM.h"
+#include "xml/SkDOMParser.h"
 
-#include "modules/svg/include/CssStyleParser.h"
-#include "modules/svg/include/SkSVGXMLDOM.h"
+#include "svg/include/CssStyleParser.h"
+#include "svg/include/SkSVGXMLDOM.h"
 
 
 class SkSVGDOMParser : public SkDOMParser {
