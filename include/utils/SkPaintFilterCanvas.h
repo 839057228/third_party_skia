@@ -8,8 +8,8 @@
 #ifndef SkPaintFilterCanvas_DEFINED
 #define SkPaintFilterCanvas_DEFINED
 
-#include "include/core/SkCanvasVirtualEnforcer.h"
-#include "include/utils/SkNWayCanvas.h"
+#include "core/SkCanvasVirtualEnforcer.h"
+#include "utils/SkNWayCanvas.h"
 
 class SkAndroidFrameworkUtils;
 

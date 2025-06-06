@@ -10,9 +10,9 @@
 
 #include <vector>
 
-#include "include/private/SkNoncopyable.h"
-#include "modules/svg/include/SkSVGTypes.h"
-#include "src/core/SkTLazy.h"
+#include "private/SkNoncopyable.h"
+#include "svg/include/SkSVGTypes.h"
+#include "core/SkTLazy.h"
 
 class SkSVGAttributeParser : public SkNoncopyable {
 public:

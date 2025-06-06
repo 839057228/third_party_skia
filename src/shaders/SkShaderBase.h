@@ -8,18 +8,18 @@
 #ifndef SkShaderBase_DEFINED
 #define SkShaderBase_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkShader.h"
-#include "include/private/SkNoncopyable.h"
-#include "src/core/SkEffectPriv.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkTLazy.h"
-#include "src/core/SkVM_fwd.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkShader.h"
+#include "private/SkNoncopyable.h"
+#include "core/SkEffectPriv.h"
+#include "core/SkMask.h"
+#include "core/SkTLazy.h"
+#include "core/SkVM_fwd.h"
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/GrFPArgs.h"
+#include "gpu/GrFPArgs.h"
 #endif
 
 class GrFragmentProcessor;

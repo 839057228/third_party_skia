@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkString.h"
-#include "include/effects/SkBlurMaskFilter.h"
-#include "include/private/SkTPin.h"
-#include "src/core/SkBlurMask.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/effects/SkEmbossMask.h"
-#include "src/effects/SkEmbossMaskFilter.h"
+#include "core/SkColorPriv.h"
+#include "core/SkString.h"
+#include "effects/SkBlurMaskFilter.h"
+#include "private/SkTPin.h"
+#include "core/SkBlurMask.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
+#include "effects/SkEmbossMask.h"
+#include "effects/SkEmbossMaskFilter.h"
 
 static void normalize3(SkScalar dst[3], const SkScalar src[3]) {
     SkScalar mag = SkScalarSquare(src[0]) + SkScalarSquare(src[1]) + SkScalarSquare(src[2]);

@@ -9,12 +9,12 @@
 
 #if defined(SK_ENABLE_SVG)
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkStream.h"
+#include "core/SkCanvas.h"
+#include "core/SkStream.h"
 #include "modules/skresources/include/SkResources.h"
 #include "modules/svg/include/SkSVGDOM.h"
 #include "modules/svg/include/SkSVGNode.h"
-#include "src/utils/SkOSPath.h"
+#include "utils/SkOSPath.h"
 
 SvgSlide::SvgSlide(const SkString& name, const SkString& path)
     : fPath(path)

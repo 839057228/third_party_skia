@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrCaps.h"
+#include "gpu/GrCaps.h"
 
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrContextOptions.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrRenderTargetProxy.h"
-#include "src/gpu/GrSurface.h"
-#include "src/gpu/GrSurfaceProxy.h"
-#include "src/gpu/GrWindowRectangles.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrContextOptions.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrRenderTargetProxy.h"
+#include "gpu/GrSurface.h"
+#include "gpu/GrSurfaceProxy.h"
+#include "gpu/GrWindowRectangles.h"
 
 GrCaps::GrCaps(const GrContextOptions& options) {
     fMipmapSupport = false;
@@ -164,8 +164,8 @@ void GrCaps::applyOptionsOverrides(const GrContextOptions& options) {
 
 
 #ifdef SK_ENABLE_DUMP_GPU
-#include "src/gpu/GrTestUtils.h"
-#include "src/utils/SkJSONWriter.h"
+#include "gpu/GrTestUtils.h"
+#include "utils/SkJSONWriter.h"
 
 static SkString map_flags_to_string(uint32_t flags) {
     SkString str;

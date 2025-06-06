@@ -8,13 +8,13 @@
 #ifndef GrVkCommandBuffer_DEFINED
 #define GrVkCommandBuffer_DEFINED
 
-#include "include/core/SkBlurTypes.h"
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/GrManagedResource.h"
-#include "src/gpu/GrRefCnt.h"
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkSemaphore.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "core/SkBlurTypes.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/GrManagedResource.h"
+#include "gpu/GrRefCnt.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkSemaphore.h"
+#include "gpu/vk/GrVkUtil.h"
 
 class GrVkFramebuffer;
 class GrVkImage;

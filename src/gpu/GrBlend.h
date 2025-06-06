@@ -9,7 +9,7 @@
 #ifndef GrBlend_DEFINED
 #define GrBlend_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 /**
  * Equations for alpha-blending.

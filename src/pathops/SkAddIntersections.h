@@ -7,8 +7,8 @@
 #ifndef SkAddIntersections_DEFINED
 #define SkAddIntersections_DEFINED
 
-#include "src/pathops/SkIntersectionHelper.h"
-#include "src/pathops/SkIntersections.h"
+#include "pathops/SkIntersectionHelper.h"
+#include "pathops/SkIntersections.h"
 
 class SkOpCoincidence;
 

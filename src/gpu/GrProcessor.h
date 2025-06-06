@@ -8,16 +8,16 @@
 #ifndef GrProcessor_DEFINED
 #define GrProcessor_DEFINED
 
-#include "include/core/SkMath.h"
-#include "include/core/SkString.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/GrGpuBuffer.h"
-#include "src/gpu/GrProcessorUnitTest.h"
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/GrSamplerState.h"
-#include "src/gpu/GrShaderVar.h"
-#include "src/gpu/GrSurfaceProxyPriv.h"
-#include "src/gpu/GrTextureProxy.h"
+#include "core/SkMath.h"
+#include "core/SkString.h"
+#include "gpu/GrColor.h"
+#include "gpu/GrGpuBuffer.h"
+#include "gpu/GrProcessorUnitTest.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/GrSamplerState.h"
+#include "gpu/GrShaderVar.h"
+#include "gpu/GrSurfaceProxyPriv.h"
+#include "gpu/GrTextureProxy.h"
 
 class GrResourceProvider;
 

@@ -8,8 +8,8 @@
 #ifndef GrTTopoSort_DEFINED
 #define GrTTopoSort_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkTArray.h"
+#include "core/SkRefCnt.h"
+#include "private/SkTArray.h"
 
 #ifdef SK_DEBUG
 template <typename T, typename Traits = T>

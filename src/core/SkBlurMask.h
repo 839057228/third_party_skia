@@ -8,10 +8,10 @@
 #ifndef SkBlurMask_DEFINED
 #define SkBlurMask_DEFINED
 
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkShader.h"
-#include "src/core/SkMask.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkRRect.h"
+#include "core/SkShader.h"
+#include "core/SkMask.h"
 
 class SK_API SkBlurMask {
 public:

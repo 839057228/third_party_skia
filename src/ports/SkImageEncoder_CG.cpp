@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/images/SkImageEncoderPriv.h"
+#include "images/SkImageEncoderPriv.h"
 
 #if defined(SK_BUILD_FOR_MAC) || defined(SK_BUILD_FOR_IOS)
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkUnPreMultiply.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkTemplates.h"
-#include "include/utils/mac/SkCGUtils.h"
-#include "src/core/SkStreamPriv.h"
-#include "src/utils/mac/SkUniqueCFRef.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
+#include "core/SkUnPreMultiply.h"
+#include "private/SkColorData.h"
+#include "private/SkTemplates.h"
+#include "utils/mac/SkCGUtils.h"
+#include "core/SkStreamPriv.h"
+#include "utils/mac/SkUniqueCFRef.h"
 
 #ifdef SK_BUILD_FOR_MAC
 #include <ApplicationServices/ApplicationServices.h>

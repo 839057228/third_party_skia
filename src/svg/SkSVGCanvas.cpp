@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/svg/SkSVGCanvas.h"
-#include "src/svg/SkSVGDevice.h"
-#include "src/xml/SkXMLWriter.h"
+#include "svg/SkSVGCanvas.h"
+#include "svg/SkSVGDevice.h"
+#include "xml/SkXMLWriter.h"
 
 std::unique_ptr<SkCanvas> SkSVGCanvas::Make(const SkRect& bounds, SkWStream* writer,
                                             uint32_t flags) {

@@ -8,14 +8,14 @@
 #ifndef GrProcessorUnitTest_DEFINED
 #define GrProcessorUnitTest_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if GR_TEST_UTILS
 
-#include "include/private/SkTArray.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/gpu/GrTestUtils.h"
-#include "src/gpu/GrTextureProxy.h"
+#include "private/SkTArray.h"
+#include "core/SkArenaAlloc.h"
+#include "gpu/GrTestUtils.h"
+#include "gpu/GrTextureProxy.h"
 
 #include <tuple>
 

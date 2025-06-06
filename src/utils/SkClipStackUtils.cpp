@@ -6,7 +6,7 @@
 */
 
 #include "include/pathops/SkPathOps.h"
-#include "src/core/SkClipStack.h"
+#include "core/SkClipStack.h"
 
 void SkClipStack_AsPath(const SkClipStack& cs, SkPath* path) {
     path->reset();

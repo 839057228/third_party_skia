@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/utils/SkBase64.h"
-#include "src/core/SkMD5.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/gpu/GrPersistentCacheUtils.h"
+#include "utils/SkBase64.h"
+#include "core/SkMD5.h"
+#include "core/SkReadBuffer.h"
+#include "gpu/GrPersistentCacheUtils.h"
 #include "tools/gpu/MemoryCache.h"
 
 #if defined(SK_VULKAN)
-#include "src/gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkGpu.h"
 #endif
 
 // Change this to 1 to log cache hits/misses/stores using SkDebugf.

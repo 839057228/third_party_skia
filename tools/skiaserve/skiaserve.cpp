@@ -8,7 +8,7 @@
 #include "tools/skiaserve/Request.h"
 #include "tools/skiaserve/Response.h"
 
-#include "include/core/SkGraphics.h"
+#include "core/SkGraphics.h"
 #include "tools/flags/CommandLineFlags.h"
 
 #include "tools/skiaserve/urlhandlers/UrlHandler.h"

@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkTSort.h"
-#include "src/pathops/SkPathOpsTSect.h"
+#include "core/SkTSort.h"
+#include "pathops/SkPathOpsTSect.h"
 
 #define COINCIDENT_SPAN_COUNT 9
 

@@ -8,13 +8,13 @@
 #ifndef Request_DEFINED
 #define Request_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #include "tools/gpu/GrContextFactory.h"
 
-#include "include/core/SkPicture.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkSurface.h"
+#include "core/SkPicture.h"
+#include "core/SkStream.h"
+#include "core/SkSurface.h"
 #include "tools/debugger/DebugCanvas.h"
 
 #include "tools/UrlDataManager.h"

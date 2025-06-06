@@ -8,7 +8,7 @@
 #ifndef SkPicturePlayback_DEFINED
 #define SkPicturePlayback_DEFINED
 
-#include "src/core/SkPictureFlat.h"
+#include "core/SkPictureFlat.h"
 
 class SkBitmap;
 class SkCanvas;

@@ -8,11 +8,11 @@
 #ifndef GrQuad_DEFINED
 #define GrQuad_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkPoint3.h"
-#include "include/private/SkVx.h"
-#include "src/gpu/BufferWriter.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkPoint3.h"
+#include "private/SkVx.h"
+#include "gpu/BufferWriter.h"
 
 enum class GrQuadAAFlags;
 

@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrContextOptions.h"
-#include "include/gpu/d3d/GrD3DBackendContext.h"
-#include "include/gpu/d3d/GrD3DTypes.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/d3d/GrD3DBackendContext.h"
+#include "gpu/d3d/GrD3DTypes.h"
 
-#include "src/core/SkCompressedDataUtils.h"
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/GrStencilSettings.h"
-#include "src/gpu/d3d/GrD3DCaps.h"
-#include "src/gpu/d3d/GrD3DGpu.h"
-#include "src/gpu/d3d/GrD3DRenderTarget.h"
-#include "src/gpu/d3d/GrD3DTexture.h"
-#include "src/gpu/d3d/GrD3DUtil.h"
+#include "core/SkCompressedDataUtils.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/GrStencilSettings.h"
+#include "gpu/d3d/GrD3DCaps.h"
+#include "gpu/d3d/GrD3DGpu.h"
+#include "gpu/d3d/GrD3DRenderTarget.h"
+#include "gpu/d3d/GrD3DTexture.h"
+#include "gpu/d3d/GrD3DUtil.h"
 
 GrD3DCaps::GrD3DCaps(const GrContextOptions& contextOptions, IDXGIAdapter1* adapter,
                      ID3D12Device* device)

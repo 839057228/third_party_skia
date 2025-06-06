@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "include/gpu/vk/GrVulkanTracker.h"
-#include "include/gpu/vk/GrVulkanTrackerInterface.h"
-#include "src/gpu/vk/GrVkImage.h"
+#include "gpu/vk/GrVulkanTracker.h"
+#include "gpu/vk/GrVulkanTrackerInterface.h"
+#include "gpu/vk/GrVkImage.h"
 #include <deque>
 
 static thread_local ParallelDebug::VkImageInvokeRecord CALLER_;

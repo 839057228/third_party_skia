@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkStream.h"
+#include "codec/SkCodec.h"
+#include "core/SkStream.h"
 #include "FrontBufferedStream.h"
 
 #include <algorithm>

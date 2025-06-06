@@ -8,7 +8,7 @@
 #ifndef GrGLBlend_DEFINED
 #define GrGLBlend_DEFINED
 
-#include "include/core/SkBlendMode.h"
+#include "core/SkBlendMode.h"
 
 class GrGLSLShaderBuilder;
 

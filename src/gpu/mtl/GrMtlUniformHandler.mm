@@ -5,11 +5,11 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/mtl/GrMtlUniformHandler.h"
+#include "gpu/mtl/GrMtlUniformHandler.h"
 
-#include "include/private/GrMtlTypesPriv.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
+#include "private/GrMtlTypesPriv.h"
+#include "gpu/GrTexture.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skparagraph/tests/SkShaperJSONWriter.h"
+#include "skparagraph/tests/SkShaperJSONWriter.h"
 
-#include "include/core/SkFont.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/base/SkTo.h"
-#include "src/base/SkUTF.h"
-#include "src/utils/SkJSONWriter.h"
+#include "core/SkFont.h"
+#include "core/SkSpan.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
+#include "private/base/SkTo.h"
+#include "base/SkUTF.h"
+#include "utils/SkJSONWriter.h"
 
 #include <algorithm>
 #include <cstddef>

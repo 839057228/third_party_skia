@@ -8,8 +8,8 @@
 #ifndef GrMtlTrampoline_DEFINED
 #define GrMtlTrampoline_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GrTypes.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrTypes.h"
 
 class GrDirectContext;
 class GrGpu;

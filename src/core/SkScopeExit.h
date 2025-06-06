@@ -8,8 +8,8 @@
 #ifndef SkScopeExit_DEFINED
 #define SkScopeExit_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkMacros.h"
+#include "core/SkTypes.h"
+#include "private/SkMacros.h"
 
 #include <functional>
 

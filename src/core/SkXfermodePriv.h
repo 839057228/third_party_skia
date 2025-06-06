@@ -8,9 +8,9 @@
 #ifndef SkXfermodePriv_DEFINED
 #define SkXfermodePriv_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkBlendMode.h"
+#include "core/SkColor.h"
+#include "core/SkRefCnt.h"
 
 class GrFragmentProcessor;
 class GrTexture;

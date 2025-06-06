@@ -8,10 +8,10 @@
 #ifndef GrAtlasManager_DEFINED
 #define GrAtlasManager_DEFINED
 
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrDrawOpAtlas.h"
-#include "src/gpu/GrOnFlushResourceProvider.h"
-#include "src/gpu/GrProxyProvider.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrDrawOpAtlas.h"
+#include "gpu/GrOnFlushResourceProvider.h"
+#include "gpu/GrProxyProvider.h"
 
 class GrGlyph;
 class GrResourceProvider;

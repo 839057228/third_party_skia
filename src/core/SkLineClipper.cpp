@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkTo.h"
-#include "src/core/SkLineClipper.h"
+#include "private/SkTo.h"
+#include "core/SkLineClipper.h"
 
 #include <utility>
 

@@ -8,11 +8,11 @@
 #ifndef SkGpuBlurUtils_DEFINED
 #define SkGpuBlurUtils_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if SK_SUPPORT_GPU
-#include "include/core/SkRefCnt.h"
-#include "include/private/GrTypesPriv.h"
+#include "core/SkRefCnt.h"
+#include "private/GrTypesPriv.h"
 
 class GrRecordingContext;
 namespace skgpu { namespace v1 { class SurfaceDrawContext; }}

@@ -8,18 +8,18 @@
 #ifndef SkDevice_DEFINED
 #define SkDevice_DEFINED
 
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/private/SkNoncopyable.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkRasterClip.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkRefCnt.h"
+#include "core/SkRegion.h"
+#include "core/SkShader.h"
+#include "core/SkSurfaceProps.h"
+#include "private/SkNoncopyable.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkRasterClip.h"
+#include "shaders/SkShaderBase.h"
 
 class SkBitmap;
 struct SkDrawShadowRec;

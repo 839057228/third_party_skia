@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkStrikeSpec.h"
-#include "src/gpu/GrGlyph.h"
-#include "src/gpu/text/GrStrikeCache.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkStrikeSpec.h"
+#include "gpu/GrGlyph.h"
+#include "gpu/text/GrStrikeCache.h"
 
 GrStrikeCache::~GrStrikeCache() {
     this->freeAll();

@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/AtlasRenderTask.h"
+#include "gpu/ops/AtlasRenderTask.h"
 
-#include "src/core/SkBlendModePriv.h"
-#include "src/core/SkIPoint16.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrOpsTypes.h"
-#include "src/gpu/geometry/GrQuad.h"
-#include "src/gpu/ops/FillRectOp.h"
-#include "src/gpu/ops/PathStencilCoverOp.h"
+#include "core/SkBlendModePriv.h"
+#include "core/SkIPoint16.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrOpsTypes.h"
+#include "gpu/geometry/GrQuad.h"
+#include "gpu/ops/FillRectOp.h"
+#include "gpu/ops/PathStencilCoverOp.h"
 
 namespace skgpu::v1 {
 

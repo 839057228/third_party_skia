@@ -5,27 +5,27 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/private/SkColorData.h"
-#include "src/core/SkBlendModePriv.h"
-#include "src/core/SkBlenderBase.h"
-#include "src/core/SkImageFilter_Base.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkSpecialImage.h"
-#include "src/core/SkSpecialSurface.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkCanvas.h"
+#include "effects/SkImageFilters.h"
+#include "private/SkColorData.h"
+#include "core/SkBlendModePriv.h"
+#include "core/SkBlenderBase.h"
+#include "core/SkImageFilter_Base.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkSpecialImage.h"
+#include "core/SkSpecialSurface.h"
+#include "core/SkWriteBuffer.h"
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrColorSpaceXform.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/SurfaceFillContext.h"
-#include "src/gpu/effects/GrTextureEffect.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrColorSpaceXform.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/SkGr.h"
+#include "gpu/SurfaceFillContext.h"
+#include "gpu/effects/GrTextureEffect.h"
 #endif
 
 namespace {
@@ -252,7 +252,7 @@ void SkBlendImageFilter::drawForeground(SkCanvas* canvas, SkSpecialImage* img,
 
 #if SK_SUPPORT_GPU
 
-#include "src/gpu/effects/GrBlendFragmentProcessor.h"
+#include "gpu/effects/GrBlendFragmentProcessor.h"
 
 sk_sp<SkSpecialImage> SkBlendImageFilter::filterImageGPU(const Context& ctx,
                                                          sk_sp<SkSpecialImage> background,

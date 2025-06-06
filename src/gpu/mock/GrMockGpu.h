@@ -8,11 +8,11 @@
 #ifndef GrMockGpu_DEFINED
 #define GrMockGpu_DEFINED
 
-#include "include/private/SkTHash.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrSemaphore.h"
-#include "src/gpu/GrTexture.h"
+#include "private/SkTHash.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrSemaphore.h"
+#include "gpu/GrTexture.h"
 
 class GrMockOpsRenderPass;
 struct GrMockOptions;

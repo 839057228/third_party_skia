@@ -4,8 +4,8 @@
 
 #include <string>
 #include "include/ParagraphStyle.h"
-#include "include/core/SkSpan.h"
-#include "modules/skparagraph/src/TextLine.h"
+#include "core/SkSpan.h"
+#include "skparagraph/src/TextLine.h"
 
 namespace skia {
 namespace textlayout {

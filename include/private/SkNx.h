@@ -8,9 +8,9 @@
 #ifndef SkNx_DEFINED
 #define SkNx_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkSafe_math.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/SkSafe_math.h"
 
 #include <algorithm>
 #include <limits>
@@ -406,9 +406,9 @@ typedef SkNx<4, uint32_t> Sk4u;
 
 // Include platform specific specializations if available.
 #if !defined(SKNX_NO_SIMD) && SK_CPU_SSE_LEVEL >= SK_CPU_SSE_LEVEL_SSE2
-    #include "include/private/SkNx_sse.h"
+    #include "private/SkNx_sse.h"
 #elif !defined(SKNX_NO_SIMD) && defined(SK_ARM_HAS_NEON)
-    #include "include/private/SkNx_neon.h"
+    #include "private/SkNx_neon.h"
 #else
 
 AI static Sk4i Sk4f_round(const Sk4f& x) {

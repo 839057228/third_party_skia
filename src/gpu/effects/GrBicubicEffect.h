@@ -8,7 +8,7 @@
 #ifndef GrBicubicTextureEffect_DEFINED
 #define GrBicubicTextureEffect_DEFINED
 
-#include "src/gpu/GrFragmentProcessor.h"
+#include "gpu/GrFragmentProcessor.h"
 
 class GrInvariantOutput;
 

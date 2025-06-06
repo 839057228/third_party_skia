@@ -8,9 +8,9 @@
 #ifndef BufferWriter_DEFINED
 #define BufferWriter_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/private/SkNx.h"
-#include "include/private/SkTemplates.h"
+#include "core/SkRect.h"
+#include "private/SkNx.h"
+#include "private/SkTemplates.h"
 #include <type_traits>
 
 namespace skgpu {

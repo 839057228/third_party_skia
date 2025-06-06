@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_WIN)
 
-#include "src/core/SkLeanWindows.h"
+#include "core/SkLeanWindows.h"
 
 #ifndef UNICODE
 #define UNICODE
@@ -25,38 +25,38 @@
 #include <FontSub.h>
 #include <limits>
 
-#include "include/core/SkColor.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageEncoder.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkVertices.h"
+#include "core/SkColor.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkImageEncoder.h"
+#include "core/SkPaint.h"
+#include "core/SkPathEffect.h"
+#include "core/SkPoint.h"
+#include "core/SkShader.h"
+#include "core/SkSize.h"
+#include "core/SkStream.h"
+#include "core/SkVertices.h"
 #include "include/pathops/SkPathOps.h"
-#include "include/private/SkTDArray.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkEndian.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkImagePriv.h"
-#include "src/core/SkMaskFilterBase.h"
-#include "src/core/SkRasterClip.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkTLazy.h"
-#include "src/core/SkUtils.h"
-#include "src/image/SkImage_Base.h"
-#include "src/sfnt/SkSFNTHeader.h"
-#include "src/sfnt/SkTTCFHeader.h"
-#include "src/shaders/SkShaderBase.h"
-#include "src/utils/SkClipStackUtils.h"
-#include "src/utils/win/SkHRESULT.h"
-#include "src/utils/win/SkIStream.h"
-#include "src/utils/win/SkTScopedComPtr.h"
-#include "src/xps/SkXPSDevice.h"
+#include "private/SkTDArray.h"
+#include "private/SkTo.h"
+#include "core/SkDraw.h"
+#include "core/SkEndian.h"
+#include "core/SkGeometry.h"
+#include "core/SkImagePriv.h"
+#include "core/SkMaskFilterBase.h"
+#include "core/SkRasterClip.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkTLazy.h"
+#include "core/SkUtils.h"
+#include "image/SkImage_Base.h"
+#include "sfnt/SkSFNTHeader.h"
+#include "sfnt/SkTTCFHeader.h"
+#include "shaders/SkShaderBase.h"
+#include "utils/SkClipStackUtils.h"
+#include "utils/win/SkHRESULT.h"
+#include "utils/win/SkIStream.h"
+#include "utils/win/SkTScopedComPtr.h"
+#include "xps/SkXPSDevice.h"
 
 //Windows defines a FLOAT type,
 //make it clear when converting a scalar that this is what is wanted.

@@ -8,8 +8,8 @@
 #ifndef SkCubicSolver_DEFINED
 #define SkCubicSolver_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkFloatingPoint.h"
+#include "core/SkTypes.h"
+#include "private/SkFloatingPoint.h"
 
 //#define CUBICMAP_TRACK_MAX_ERROR
 

@@ -8,7 +8,7 @@
 #ifndef SkCropImageFilter_DEFINED
 #define SkCropImageFilter_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 
 class SkImageFilter;
 struct SkRect;

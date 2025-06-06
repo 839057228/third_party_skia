@@ -10,9 +10,9 @@
 
 #import <Metal/Metal.h>
 
-#include "include/gpu/GrTypes.h"
-#include "src/core/SkOpts.h"
-#include "src/gpu/GrManagedResource.h"
+#include "gpu/GrTypes.h"
+#include "core/SkOpts.h"
+#include "gpu/GrManagedResource.h"
 #include <atomic>
 
 class GrMtlGpu;

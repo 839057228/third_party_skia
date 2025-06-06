@@ -13,10 +13,10 @@
 #include <unordered_map>
 #include <unordered_set>
 
-#include "src/core/SkOpts.h"
-#include "src/sksl/SkSLMemoryLayout.h"
-#include "src/sksl/SkSLStringStream.h"
-#include "src/sksl/codegen/SkSLCodeGenerator.h"
+#include "core/SkOpts.h"
+#include "sksl/SkSLMemoryLayout.h"
+#include "sksl/SkSLStringStream.h"
+#include "sksl/codegen/SkSLCodeGenerator.h"
 
 namespace SkSL {
 

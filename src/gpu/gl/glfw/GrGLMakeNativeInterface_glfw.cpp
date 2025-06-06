@@ -6,9 +6,9 @@
  */
 
 
-#include "include/gpu/gl/GrGLAssembleInterface.h"
-#include "include/gpu/gl/GrGLInterface.h"
-#include "src/gpu/gl/GrGLUtil.h"
+#include "gpu/gl/GrGLAssembleInterface.h"
+#include "gpu/gl/GrGLInterface.h"
+#include "gpu/gl/GrGLUtil.h"
 
 #include <GLFW/glfw3.h>
 

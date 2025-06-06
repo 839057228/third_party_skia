@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkFontPriv.h"
-#include "src/core/SkPaintDefaults.h"
-#include "src/core/SkScalerCache.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkStrikeSpec.h"
-#include "src/core/SkTLazy.h"
-#include "src/core/SkUtils.h"
-#include "src/utils/SkUTF.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkTypeface.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
+#include "core/SkDraw.h"
+#include "core/SkFontPriv.h"
+#include "core/SkPaintDefaults.h"
+#include "core/SkScalerCache.h"
+#include "core/SkScalerContext.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkStrikeSpec.h"
+#include "core/SkTLazy.h"
+#include "core/SkUtils.h"
+#include "utils/SkUTF.h"
 
 #define kDefault_Size       SkPaintDefaults_TextSize
 #define kDefault_Flags      SkFont::kBaselineSnap_PrivFlag

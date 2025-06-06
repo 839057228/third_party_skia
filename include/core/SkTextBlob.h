@@ -8,11 +8,11 @@
 #ifndef SkTextBlob_DEFINED
 #define SkTextBlob_DEFINED
 
-#include "include/core/SkFont.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/private/SkTemplates.h"
+#include "core/SkFont.h"
+#include "core/SkPaint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "private/SkTemplates.h"
 
 #include <atomic>
 #include <string>

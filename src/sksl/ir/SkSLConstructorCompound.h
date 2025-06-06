@@ -8,9 +8,9 @@
 #ifndef SKSL_CONSTRUCTOR_COMPOUND
 #define SKSL_CONSTRUCTOR_COMPOUND
 
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/ir/SkSLConstructor.h"
-#include "src/sksl/ir/SkSLExpression.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/ir/SkSLConstructor.h"
+#include "sksl/ir/SkSLExpression.h"
 
 #include <memory>
 

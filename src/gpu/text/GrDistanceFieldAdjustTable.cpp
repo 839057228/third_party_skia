@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/text/GrDistanceFieldAdjustTable.h"
+#include "gpu/text/GrDistanceFieldAdjustTable.h"
 
-#include "src/core/SkScalerContext.h"
+#include "core/SkScalerContext.h"
 
 SkDEBUGCODE(static const int kExpectedDistanceAdjustTableSize = 8;)
 

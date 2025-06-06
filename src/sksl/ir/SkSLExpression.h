@@ -8,10 +8,10 @@
 #ifndef SKSL_EXPRESSION
 #define SKSL_EXPRESSION
 
-#include "include/private/SkSLStatement.h"
-#include "include/private/SkTHash.h"
-#include "include/private/SkTOptional.h"
-#include "src/sksl/ir/SkSLType.h"
+#include "private/SkSLStatement.h"
+#include "private/SkTHash.h"
+#include "private/SkTOptional.h"
+#include "sksl/ir/SkSLType.h"
 
 #include <unordered_map>
 

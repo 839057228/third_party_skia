@@ -1,9 +1,9 @@
 // Copyright 2019 Google LLC.
 
-#include "modules/skparagraph/include/DartTypes.h"
-#include "modules/skparagraph/include/ParagraphStyle.h"
-#include "src/utils/SkUTF.h"
-#include "src/core/SkStringUtils.h"
+#include "skparagraph/include/DartTypes.h"
+#include "skparagraph/include/ParagraphStyle.h"
+#include "utils/SkUTF.h"
+#include "core/SkStringUtils.h"
 
 namespace skia {
 namespace textlayout {

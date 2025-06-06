@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/SmallPathAtlasMgr.h"
+#include "gpu/ops/SmallPathAtlasMgr.h"
 
-#include "src/gpu/geometry/GrStyledShape.h"
-#include "src/gpu/ops/SmallPathShapeData.h"
+#include "gpu/geometry/GrStyledShape.h"
+#include "gpu/ops/SmallPathShapeData.h"
 
 #ifdef DF_PATH_TRACKING
 static int g_NumCachedShapes = 0;

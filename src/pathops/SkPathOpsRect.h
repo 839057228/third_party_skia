@@ -7,7 +7,7 @@
 #ifndef SkPathOpsRect_DEFINED
 #define SkPathOpsRect_DEFINED
 
-#include "src/pathops/SkPathOpsPoint.h"
+#include "pathops/SkPathOpsPoint.h"
 
 class SkTCurve;
 

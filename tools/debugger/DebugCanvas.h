@@ -8,13 +8,13 @@
 #ifndef SKDEBUGCANVAS_H_
 #define SKDEBUGCANVAS_H_
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkCanvasVirtualEnforcer.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkString.h"
-#include "include/core/SkVertices.h"
-#include "include/pathops/SkPathOps.h"
-#include "include/private/SkTArray.h"
+#include "core/SkCanvas.h"
+#include "core/SkCanvasVirtualEnforcer.h"
+#include "core/SkPath.h"
+#include "core/SkString.h"
+#include "core/SkVertices.h"
+#include "pathops/SkPathOps.h"
+#include "private/SkTArray.h"
 #include "tools/UrlDataManager.h"
 #include "tools/debugger/DebugLayerManager.h"
 #include "tools/debugger/DrawCommand.h"

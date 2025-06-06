@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkSLSampleUsage.h"
+#include "private/SkSLSampleUsage.h"
 
 #include <algorithm>
 

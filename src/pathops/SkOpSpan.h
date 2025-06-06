@@ -7,9 +7,9 @@
 #ifndef SkOpSpan_DEFINED
 #define SkOpSpan_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "src/pathops/SkPathOpsDebug.h"
-#include "src/pathops/SkPathOpsTypes.h"
+#include "core/SkPoint.h"
+#include "pathops/SkPathOpsDebug.h"
+#include "pathops/SkPathOpsTypes.h"
 
 class SkArenaAlloc;
 class SkOpAngle;

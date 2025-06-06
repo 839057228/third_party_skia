@@ -10,9 +10,9 @@
 
 #include "tools/gpu/d3d/D3DTestUtils.h"
 
-#include "include/core/SkSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/d3d/GrD3DBackendContext.h"
+#include "core/SkSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/d3d/GrD3DBackendContext.h"
 
 #include <d3d12.h>
 #include <dxgi1_4.h>

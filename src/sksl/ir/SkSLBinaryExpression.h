@@ -9,16 +9,16 @@
 #define SKSL_BINARYEXPRESSION
 
 #ifdef SKSL_EXT
-#include "src/sksl/SkSLLexerExt.h"
+#include "sksl/SkSLLexerExt.h"
 #else
-#include "src/sksl/SkSLLexer.h"
+#include "sksl/SkSLLexer.h"
 #endif
-#include "src/sksl/SkSLOperators.h"
-#include "src/sksl/ir/SkSLExpression.h"
-#include "src/sksl/ir/SkSLFieldAccess.h"
-#include "src/sksl/ir/SkSLIndexExpression.h"
-#include "src/sksl/ir/SkSLSwizzle.h"
-#include "src/sksl/ir/SkSLTernaryExpression.h"
+#include "sksl/SkSLOperators.h"
+#include "sksl/ir/SkSLExpression.h"
+#include "sksl/ir/SkSLFieldAccess.h"
+#include "sksl/ir/SkSLIndexExpression.h"
+#include "sksl/ir/SkSLSwizzle.h"
+#include "sksl/ir/SkSLTernaryExpression.h"
 
 #include <memory>
 

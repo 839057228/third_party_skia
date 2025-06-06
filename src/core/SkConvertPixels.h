@@ -8,8 +8,8 @@
 #ifndef SkConvertPixels_DEFINED
 #define SkConvertPixels_DEFINED
 
-#include "include/core/SkImageInfo.h"
-#include "include/private/SkTemplates.h"
+#include "core/SkImageInfo.h"
+#include "private/SkTemplates.h"
 
 class SkColorTable;
 

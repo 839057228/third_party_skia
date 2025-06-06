@@ -8,10 +8,10 @@
 #ifndef SkSVGTextPriv_DEFINED
 #define SkSVGTextPriv_DEFINED
 
-#include "modules/skshaper/include/SkShaper.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGText.h"
-#include "src/core/SkTLazy.h"
+#include "skshaper/include/SkShaper.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGText.h"
+#include "core/SkTLazy.h"
 
 #include <functional>
 #include <tuple>

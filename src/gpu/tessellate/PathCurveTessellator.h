@@ -8,7 +8,7 @@
 #ifndef tessellate_PathCurveTessellator_DEFINED
 #define tessellate_PathCurveTessellator_DEFINED
 
-#include "src/gpu/tessellate/PathTessellator.h"
+#include "gpu/tessellate/PathTessellator.h"
 
 namespace skgpu {
 

@@ -8,11 +8,11 @@
 #ifndef GrAppliedClip_DEFINED
 #define GrAppliedClip_DEFINED
 
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrScissorState.h"
-#include "src/gpu/GrWindowRectsState.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrScissorState.h"
+#include "gpu/GrWindowRectsState.h"
 
-#include "src/core/SkClipStack.h"
+#include "core/SkClipStack.h"
 
 
 /**

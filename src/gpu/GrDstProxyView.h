@@ -8,9 +8,9 @@
 #ifndef GrDstProxyView_DEFINED
 #define GrDstProxyView_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrSurfaceProxyView.h"
+#include "gpu/GrTypes.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrSurfaceProxyView.h"
 
 /**
  * GrDstProxyView holds a texture containing the destination pixel values, and an integer-coordinate

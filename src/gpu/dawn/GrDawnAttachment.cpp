@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/dawn/GrDawnAttachment.h"
+#include "gpu/dawn/GrDawnAttachment.h"
 
-#include "src/gpu/dawn/GrDawnGpu.h"
-#include "src/gpu/dawn/GrDawnUtil.h"
+#include "gpu/dawn/GrDawnGpu.h"
+#include "gpu/dawn/GrDawnUtil.h"
 
 #define VK_CALL(GPU, X) GR_VK_CALL(GPU->vkInterface(), X)
 

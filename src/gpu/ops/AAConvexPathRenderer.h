@@ -8,7 +8,7 @@
 #ifndef AAConvexPathRenderer_DEFINED
 #define AAConvexPathRenderer_DEFINED
 
-#include "src/gpu/v1/PathRenderer.h"
+#include "gpu/v1/PathRenderer.h"
 
 namespace skgpu::v1 {
 

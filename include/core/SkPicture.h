@@ -8,12 +8,12 @@
 #ifndef SkPicture_DEFINED
 #define SkPicture_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkTileMode.h"
-#include "include/core/SkTypes.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkShader.h"
+#include "core/SkTileMode.h"
+#include "core/SkTypes.h"
 
 class SkCanvas;
 class SkData;

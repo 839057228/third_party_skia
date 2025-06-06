@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/third_party/skcms/skcms.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkVM.h"
+#include "third_party/skcms/skcms.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkVM.h"
 
 // See skia.org/user/color  (== site/user/color.md).
 

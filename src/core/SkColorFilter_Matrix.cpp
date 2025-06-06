@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/core/SkUnPreMultiply.h"
-#include "include/effects/SkColorMatrix.h"
-#include "include/effects/SkRuntimeEffect.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkNx.h"
-#include "src/core/SkColorFilter_Matrix.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkRuntimeEffectPriv.h"
-#include "src/core/SkVM.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "core/SkUnPreMultiply.h"
+#include "effects/SkColorMatrix.h"
+#include "effects/SkRuntimeEffect.h"
+#include "private/SkColorData.h"
+#include "private/SkNx.h"
+#include "core/SkColorFilter_Matrix.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkRuntimeEffectPriv.h"
+#include "core/SkVM.h"
+#include "core/SkWriteBuffer.h"
 
 static bool is_alpha_unchanged(const float matrix[20]) {
     const float* srcA = matrix + 15;
@@ -150,7 +150,7 @@ skvm::Color SkColorFilter_Matrix::onProgram(skvm::Builder* p, skvm::Color c,
 }
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/effects/GrSkSLFP.h"
+#include "gpu/effects/GrSkSLFP.h"
 
 // Convert RGBA -> HSLA (including unpremul).
 //

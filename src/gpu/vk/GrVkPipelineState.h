@@ -9,12 +9,12 @@
 #ifndef GrVkPipelineState_DEFINED
 #define GrVkPipelineState_DEFINED
 
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/GrRefCnt.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/vk/GrVkDescriptorSet.h"
-#include "src/gpu/vk/GrVkDescriptorSetManager.h"
-#include "src/gpu/vk/GrVkPipelineStateDataManager.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/GrRefCnt.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/vk/GrVkDescriptorSet.h"
+#include "gpu/vk/GrVkDescriptorSetManager.h"
+#include "gpu/vk/GrVkPipelineStateDataManager.h"
 
 class GrPipeline;
 class GrStencilSettings;

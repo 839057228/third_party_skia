@@ -8,9 +8,9 @@
 #ifndef SkPoint_DEFINED
 #define SkPoint_DEFINED
 
-#include "include/core/SkMath.h"
-#include "include/core/SkScalar.h"
-#include "include/private/SkSafe32.h"
+#include "core/SkMath.h"
+#include "core/SkScalar.h"
+#include "private/SkSafe32.h"
 
 #include <string>
 

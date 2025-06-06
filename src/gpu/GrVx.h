@@ -8,8 +8,8 @@
 #ifndef GrVx_DEFINED
 #define GrVx_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkVx.h"
+#include "core/SkTypes.h"
+#include "private/SkVx.h"
 
 // grvx is Ganesh's addendum to skvx, Skia's SIMD library. Here we introduce functions that are
 // approximate and/or have LSB differences from platform to platform (e.g., by using hardware FMAs

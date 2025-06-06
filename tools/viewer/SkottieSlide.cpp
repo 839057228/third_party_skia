@@ -9,15 +9,15 @@
 
 #if defined(SK_ENABLE_SKOTTIE)
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkTime.h"
-#include "include/private/SkTPin.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "core/SkTime.h"
+#include "private/SkTPin.h"
 #include "modules/audioplayer/SkAudioPlayer.h"
 #include "modules/skottie/include/Skottie.h"
 #include "modules/skottie/utils/SkottieUtils.h"
 #include "modules/skresources/include/SkResources.h"
-#include "src/utils/SkOSPath.h"
+#include "utils/SkOSPath.h"
 #include "tools/timer/TimeUtils.h"
 
 #include <cmath>

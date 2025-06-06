@@ -8,7 +8,7 @@
 #ifndef GrTextureResolveRenderTask_DEFINED
 #define GrTextureResolveRenderTask_DEFINED
 
-#include "src/gpu/GrRenderTask.h"
+#include "gpu/GrRenderTask.h"
 
 class GrTextureResolveRenderTask final : public GrRenderTask {
 public:

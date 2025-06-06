@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/glsl/GrGLSLShaderBuilder.h"
+#include "gpu/glsl/GrGLSLShaderBuilder.h"
 
-#include "include/sksl/DSL.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/GrShaderVar.h"
-#include "src/gpu/GrSwizzle.h"
-#include "src/gpu/glsl/GrGLSLBlend.h"
-#include "src/gpu/glsl/GrGLSLColorSpaceXformHelper.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
-#include "src/sksl/SkSLThreadContext.h"
-#include "src/sksl/ir/SkSLVarDeclarations.h"
+#include "sksl/DSL.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/GrShaderVar.h"
+#include "gpu/GrSwizzle.h"
+#include "gpu/glsl/GrGLSLBlend.h"
+#include "gpu/glsl/GrGLSLColorSpaceXformHelper.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
+#include "sksl/SkSLThreadContext.h"
+#include "sksl/ir/SkSLVarDeclarations.h"
 
 GrGLSLShaderBuilder::GrGLSLShaderBuilder(GrGLSLProgramBuilder* program)
     : fProgramBuilder(program)

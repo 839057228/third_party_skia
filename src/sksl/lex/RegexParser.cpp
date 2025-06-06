@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/lex/RegexParser.h"
+#include "sksl/lex/RegexParser.h"
 
-#include "src/sksl/lex/LexUtil.h"
+#include "sksl/lex/LexUtil.h"
 
 RegexNode RegexParser::parse(std::string source) {
     fSource = source;

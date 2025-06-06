@@ -7,10 +7,10 @@
 #ifndef SkOpAngle_DEFINED
 #define SkOpAngle_DEFINED
 
-#include "src/pathops/SkLineParameters.h"
-#include "src/pathops/SkPathOpsCurve.h"
+#include "pathops/SkLineParameters.h"
+#include "pathops/SkPathOpsCurve.h"
 #if DEBUG_ANGLE
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 #endif
 
 class SkOpContour;

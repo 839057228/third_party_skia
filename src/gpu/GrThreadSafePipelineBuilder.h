@@ -8,13 +8,13 @@
 #ifndef GrThreadSafePipelineBuilder_Base_DEFINED
 #define GrThreadSafePipelineBuilder_Base_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GrConfig.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrConfig.h"
 #include <array>
 #include <atomic>
 
 #if GR_TEST_UTILS
-#include "include/private/SkTArray.h"
+#include "private/SkTArray.h"
 class SkString;
 #endif
 

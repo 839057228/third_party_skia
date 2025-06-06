@@ -8,9 +8,9 @@
 #ifndef SkImageFilterTypes_DEFINED
 #define SkImageFilterTypes_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "src/core/SkSpecialImage.h"
-#include "src/core/SkSpecialSurface.h"
+#include "core/SkMatrix.h"
+#include "core/SkSpecialImage.h"
+#include "core/SkSpecialSurface.h"
 
 class GrRecordingContext;
 class SkImageFilter;

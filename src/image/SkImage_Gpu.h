@@ -8,12 +8,12 @@
 #ifndef SkImage_Gpu_DEFINED
 #define SkImage_Gpu_DEFINED
 
-#include "include/private/SkSpinlock.h"
-#include "src/core/SkImagePriv.h"
-#include "src/gpu/GrGpuResourcePriv.h"
-#include "src/gpu/GrSurfaceProxyPriv.h"
-#include "src/gpu/GrSurfaceProxyView.h"
-#include "src/image/SkImage_GpuBase.h"
+#include "private/SkSpinlock.h"
+#include "core/SkImagePriv.h"
+#include "gpu/GrGpuResourcePriv.h"
+#include "gpu/GrSurfaceProxyPriv.h"
+#include "gpu/GrSurfaceProxyView.h"
+#include "image/SkImage_GpuBase.h"
 
 class GrDirectContext;
 class GrRecordingContext;

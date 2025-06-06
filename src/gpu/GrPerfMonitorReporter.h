@@ -22,7 +22,7 @@
 #include <vector>
 #include <mutex>
 
-#include "include/private/SkNoncopyable.h"
+#include "private/SkNoncopyable.h"
 
 enum COUNTER_TYPE {
     COUNTER_INVALID_TYPE= -1,

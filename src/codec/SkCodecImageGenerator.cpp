@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkCodecImageGenerator.h"
+#include "codec/SkCodecImageGenerator.h"
 
-#include "src/core/SkPixmapPriv.h"
+#include "core/SkPixmapPriv.h"
 
 std::unique_ptr<SkImageGenerator> SkCodecImageGenerator::MakeFromEncodedCodec(sk_sp<SkData> data) {
     auto codec = SkCodec::MakeFromData(data);

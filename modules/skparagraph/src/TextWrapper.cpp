@@ -1,11 +1,11 @@
 // Copyright 2019 Google LLC.
-#include "modules/skparagraph/src/ParagraphImpl.h"
-#include "modules/skparagraph/src/TextWrapper.h"
+#include "skparagraph/src/ParagraphImpl.h"
+#include "skparagraph/src/TextWrapper.h"
 
 #ifdef OHOS_SUPPORT
 #include "log.h"
-#include "modules/skparagraph/include/Hyphenator.h"
-#include "modules/skparagraph/src/TextTabAlign.h"
+#include "skparagraph/include/Hyphenator.h"
+#include "skparagraph/src/TextTabAlign.h"
 #include "TextParameter.h"
 #endif
 

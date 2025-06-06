@@ -8,8 +8,8 @@
 #ifndef tessellate_StrokeHardwareTessellator_DEFINED
 #define tessellate_StrokeHardwareTessellator_DEFINED
 
-#include "src/gpu/GrVertexChunkArray.h"
-#include "src/gpu/tessellate/StrokeTessellator.h"
+#include "gpu/GrVertexChunkArray.h"
+#include "gpu/tessellate/StrokeTessellator.h"
 
 namespace skgpu {
 

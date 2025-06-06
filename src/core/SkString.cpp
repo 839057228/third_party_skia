@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkString.h"
-#include "include/core/SkStringView.h"
-#include "include/private/SkTPin.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkSafeMath.h"
-#include "src/core/SkUtils.h"
-#include "src/utils/SkUTF.h"
+#include "core/SkString.h"
+#include "core/SkStringView.h"
+#include "private/SkTPin.h"
+#include "private/SkTo.h"
+#include "core/SkSafeMath.h"
+#include "core/SkUtils.h"
+#include "utils/SkUTF.h"
 
 #include <cstdio>
 #include <new>

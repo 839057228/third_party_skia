@@ -8,12 +8,12 @@
 #ifndef GrMockOpTarget_DEFINED
 #define GrMockOpTarget_DEFINED
 
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrAppliedClip.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrDstProxyView.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrMeshDrawTarget.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrAppliedClip.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrDstProxyView.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrMeshDrawTarget.h"
 
 // This is a mock GrMeshDrawTarget implementation that just gives back pointers into
 // pre-allocated CPU buffers, rather than allocating and mapping GPU buffers.

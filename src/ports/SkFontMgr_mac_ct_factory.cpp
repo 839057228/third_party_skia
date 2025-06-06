@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_MAC) || defined(SK_BUILD_FOR_IOS)
 
-#include "include/core/SkFontMgr.h"
-#include "include/ports/SkFontMgr_mac_ct.h"
-#include "src/ports/SkFontMgr_preview.h"
+#include "core/SkFontMgr.h"
+#include "ports/SkFontMgr_mac_ct.h"
+#include "ports/SkFontMgr_preview.h"
 
 std::string SkFontMgr::runtimeOS = "OHOS";
 std::string containerFontPath = "";

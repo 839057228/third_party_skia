@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/effects/SkImageFilters.h"
-#include "include/effects/SkPerlinNoiseShader.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGFeTurbulence.h"
-#include "modules/svg/include/SkSVGFilterContext.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "effects/SkImageFilters.h"
+#include "effects/SkPerlinNoiseShader.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGFeTurbulence.h"
+#include "svg/include/SkSVGFilterContext.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGValue.h"
 
 bool SkSVGFeTurbulence::parseAndSetAttribute(const char* name, const char* value) {
     return INHERITED::parseAndSetAttribute(name, value) ||

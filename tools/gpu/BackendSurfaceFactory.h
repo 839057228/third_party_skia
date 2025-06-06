@@ -8,10 +8,10 @@
 #ifndef TestSurface_DEFINED
 #define TestSurface_DEFINED
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkSize.h"
-#include "include/gpu/GrTypes.h"
-#include "include/private/SkColorData.h"
+#include "core/SkImageInfo.h"
+#include "core/SkSize.h"
+#include "gpu/GrTypes.h"
+#include "private/SkColorData.h"
 
 class GrDirectContext;
 class SkSurface;

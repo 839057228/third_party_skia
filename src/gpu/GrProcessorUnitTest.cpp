@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrProcessorUnitTest.h"
+#include "gpu/GrProcessorUnitTest.h"
 
 #include <memory>
 
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrSurfaceProxyView.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrSurfaceProxyView.h"
 
 #if GR_TEST_UTILS
 

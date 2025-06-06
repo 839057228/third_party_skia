@@ -8,9 +8,9 @@
 #ifndef GrBitmapTextGeoProc_DEFINED
 #define GrBitmapTextGeoProc_DEFINED
 
-#include "src/core/SkArenaAlloc.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrProcessor.h"
+#include "core/SkArenaAlloc.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrProcessor.h"
 
 class GrGLBitmapTextGeoProc;
 class GrInvariantOutput;

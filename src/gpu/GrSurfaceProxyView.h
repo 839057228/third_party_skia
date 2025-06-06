@@ -8,12 +8,12 @@
 #ifndef GrSurfaceProxyView_DEFINED
 #define GrSurfaceProxyView_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GrTypes.h"
-#include "src/gpu/GrRenderTargetProxy.h"
-#include "src/gpu/GrSurfaceProxy.h"
-#include "src/gpu/GrSwizzle.h"
-#include "src/gpu/GrTextureProxy.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrTypes.h"
+#include "gpu/GrRenderTargetProxy.h"
+#include "gpu/GrSurfaceProxy.h"
+#include "gpu/GrSwizzle.h"
+#include "gpu/GrTextureProxy.h"
 
 class GrSurfaceProxyView {
 public:

@@ -8,11 +8,11 @@
 #ifndef GrMtlPipelineStateBuilder_DEFINED
 #define GrMtlPipelineStateBuilder_DEFINED
 
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/mtl/GrMtlUniformHandler.h"
-#include "src/gpu/mtl/GrMtlVaryingHandler.h"
-#include "src/sksl/SkSLCompiler.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/mtl/GrMtlUniformHandler.h"
+#include "gpu/mtl/GrMtlVaryingHandler.h"
+#include "sksl/SkSLCompiler.h"
 
 #import <Metal/Metal.h>
 

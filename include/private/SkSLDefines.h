@@ -10,8 +10,8 @@
 
 #include <cstdint>
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkTArray.h"
+#include "core/SkTypes.h"
+#include "private/SkTArray.h"
 
 using SKSL_INT = int64_t;
 using SKSL_FLOAT = float;

@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkString.h"
-#include "include/gpu/GrContextOptions.h"
-#include "include/private/SkSLString.h"
-#include "src/gpu/GrShaderUtils.h"
+#include "core/SkString.h"
+#include "gpu/GrContextOptions.h"
+#include "private/SkSLString.h"
+#include "gpu/GrShaderUtils.h"
 
 namespace GrShaderUtils {
 

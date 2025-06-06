@@ -8,11 +8,11 @@
 #ifndef SkImageGeneratorNDK_DEFINED
 #define SkImageGeneratorNDK_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #ifdef SK_ENABLE_NDK_IMAGES
 
-#include "include/core/SkData.h"
-#include "include/core/SkImageGenerator.h"
+#include "core/SkData.h"
+#include "core/SkImageGenerator.h"
 
 #include <memory>
 

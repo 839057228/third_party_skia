@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkAndroidCodec.h"
-#include "include/codec/SkCodec.h"
-#include "include/core/SkPixmap.h"
-#include "src/codec/SkAndroidCodecAdapter.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkSampledCodec.h"
+#include "codec/SkAndroidCodec.h"
+#include "codec/SkCodec.h"
+#include "core/SkPixmap.h"
+#include "codec/SkAndroidCodecAdapter.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkSampledCodec.h"
 
 static bool is_valid_sample_size(int sampleSize) {
     // FIXME: As Leon has mentioned elsewhere, surely there is also a maximum sampleSize?

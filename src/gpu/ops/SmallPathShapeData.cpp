@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/SmallPathShapeData.h"
+#include "gpu/ops/SmallPathShapeData.h"
 
-#include "src/gpu/geometry/GrStyledShape.h"
+#include "gpu/geometry/GrStyledShape.h"
 
 namespace skgpu::v1 {
 

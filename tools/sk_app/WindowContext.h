@@ -7,9 +7,9 @@
 #ifndef WindowContext_DEFINED
 #define WindowContext_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/gpu/GrTypes.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurfaceProps.h"
+#include "gpu/GrTypes.h"
 #include "tools/sk_app/DisplayParams.h"
 
 class GrDirectContext;

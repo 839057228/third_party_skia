@@ -8,10 +8,10 @@
 #ifndef GrContext_Base_DEFINED
 #define GrContext_Base_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrContextOptions.h"
-#include "include/gpu/GrTypes.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/GrTypes.h"
 
 class GrBaseContextPriv;
 class GrCaps;

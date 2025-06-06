@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint3.h"
-#include "include/core/SkVertices.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkTPin.h"
-#include "src/core/SkDrawShadowInfo.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPointPriv.h"
-#include "src/utils/SkPolyUtils.h"
-#include "src/utils/SkShadowTessellator.h"
+#include "core/SkPath.h"
+#include "core/SkPoint3.h"
+#include "core/SkVertices.h"
+#include "private/SkColorData.h"
+#include "private/SkTPin.h"
+#include "core/SkDrawShadowInfo.h"
+#include "core/SkGeometry.h"
+#include "core/SkPointPriv.h"
+#include "utils/SkPolyUtils.h"
+#include "utils/SkShadowTessellator.h"
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/geometry/GrPathUtils.h"
+#include "gpu/geometry/GrPathUtils.h"
 #endif
 
 

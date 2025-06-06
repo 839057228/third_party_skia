@@ -8,9 +8,9 @@
 #ifndef tessellate_Tessellation_DEFINED
 #define tessellate_Tessellation_DEFINED
 
-#include "include/core/SkStrokeRec.h"
-#include "include/gpu/GrTypes.h"
-#include "include/private/SkVx.h"
+#include "core/SkStrokeRec.h"
+#include "gpu/GrTypes.h"
+#include "private/SkVx.h"
 
 class SkMatrix;
 class SkPath;

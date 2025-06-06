@@ -9,14 +9,14 @@
 #ifndef SKFONTHOST_FREETYPE_COMMON_H_
 #define SKFONTHOST_FREETYPE_COMMON_H_
 
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkSharedMutex.h"
-#include "src/utils/SkCharToGlyphCache.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
+#include "core/SkGlyph.h"
+#include "core/SkScalerContext.h"
+#include "core/SkSharedMutex.h"
+#include "utils/SkCharToGlyphCache.h"
 
-#include "include/core/SkFontMgr.h"
+#include "core/SkFontMgr.h"
 
 // These are forward declared to avoid pimpl but also hide the FreeType implementation.
 typedef struct FT_LibraryRec_* FT_Library;

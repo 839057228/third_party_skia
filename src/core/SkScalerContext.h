@@ -10,19 +10,19 @@
 
 #include <memory>
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/SkMacros.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkMaskGamma.h"
-#include "src/core/SkStrikeForGPU.h"
-#include "src/core/SkSurfacePriv.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkFont.h"
+#include "core/SkFontTypes.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkTypeface.h"
+#include "private/SkMacros.h"
+#include "core/SkGlyph.h"
+#include "core/SkMask.h"
+#include "core/SkMaskGamma.h"
+#include "core/SkStrikeForGPU.h"
+#include "core/SkSurfacePriv.h"
+#include "core/SkWriteBuffer.h"
 
 class SkAutoDescriptor;
 class SkDescriptor;

@@ -8,7 +8,7 @@
 #ifndef SkSize_DEFINED
 #define SkSize_DEFINED
 
-#include "include/core/SkScalar.h"
+#include "core/SkScalar.h"
 
 struct SkISize {
     int32_t fWidth;

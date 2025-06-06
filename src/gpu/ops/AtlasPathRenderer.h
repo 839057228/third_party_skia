@@ -8,13 +8,13 @@
 #ifndef AtlasPathRenderer_DEFINED
 #define AtlasPathRenderer_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "include/private/SkTHash.h"
-#include "src/core/SkIPoint16.h"
-#include "src/gpu/GrDynamicAtlas.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrOnFlushResourceProvider.h"
-#include "src/gpu/v1/PathRenderer.h"
+#include "gpu/GrTypes.h"
+#include "private/SkTHash.h"
+#include "core/SkIPoint16.h"
+#include "gpu/GrDynamicAtlas.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrOnFlushResourceProvider.h"
+#include "gpu/v1/PathRenderer.h"
 
 class GrOp;
 class GrRecordingContext;

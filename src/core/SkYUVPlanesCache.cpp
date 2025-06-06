@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkYUVPlanesCache.h"
+#include "core/SkYUVPlanesCache.h"
 
-#include "include/core/SkYUVAPixmaps.h"
-#include "src/core/SkBitmapCache.h"
-#include "src/core/SkCachedData.h"
-#include "src/core/SkResourceCache.h"
+#include "core/SkYUVAPixmaps.h"
+#include "core/SkBitmapCache.h"
+#include "core/SkCachedData.h"
+#include "core/SkResourceCache.h"
 
 #define CHECK_LOCAL(localCache, localName, globalName, ...) \
     ((localCache) ? localCache->localName(__VA_ARGS__) : SkResourceCache::globalName(__VA_ARGS__))

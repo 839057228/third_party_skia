@@ -8,10 +8,10 @@
 #ifndef SkBitSet_DEFINED
 #define SkBitSet_DEFINED
 
-#include "include/private/SkMalloc.h"
-#include "include/private/SkTOptional.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkMathPriv.h"
+#include "private/SkMalloc.h"
+#include "private/SkTOptional.h"
+#include "private/SkTemplates.h"
+#include "core/SkMathPriv.h"
 #include <climits>
 #include <cstring>
 #include <limits>

@@ -8,8 +8,8 @@
 #ifndef SKSL_OUTPUTSTREAM
 #define SKSL_OUTPUTSTREAM
 
-#include "include/private/SkSLDefines.h"
-#include "include/private/SkSLString.h"
+#include "private/SkSLDefines.h"
+#include "private/SkSLString.h"
 
 namespace SkSL {
 

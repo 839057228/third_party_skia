@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGFeLightSource.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGFeLightSource.h"
+#include "svg/include/SkSVGValue.h"
 
 SkPoint3 SkSVGFeDistantLight::computeDirection() const {
     // Computing direction from azimuth+elevation is two 3D rotations:

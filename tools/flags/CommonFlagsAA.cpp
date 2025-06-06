@@ -1,7 +1,7 @@
 // Copyright 2019 Google LLC.
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "src/core/SkScan.h"
+#include "core/SkScan.h"
 #include "tools/flags/CommonFlags.h"
 
 namespace CommonFlags {

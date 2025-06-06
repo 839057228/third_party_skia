@@ -8,7 +8,7 @@
 #ifndef SkRuntimeImageFilter_DEFINED
 #define SkRuntimeImageFilter_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 
 class SkData;
 class SkImageFilter;

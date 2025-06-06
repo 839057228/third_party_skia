@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/DrawAtlasOp.h"
+#include "gpu/ops/DrawAtlasOp.h"
 
-#include "include/core/SkRSXform.h"
-#include "include/gpu/GrRecordingContext.h"
-#include "include/utils/SkRandom.h"
-#include "src/core/SkSafeMath.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkRectPriv.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrDefaultGeoProcFactory.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelper.h"
+#include "core/SkRSXform.h"
+#include "gpu/GrRecordingContext.h"
+#include "utils/SkRandom.h"
+#include "core/SkSafeMath.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkRectPriv.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrDefaultGeoProcFactory.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/SkGr.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelper.h"
 
 namespace {
 
@@ -333,7 +333,7 @@ GrOp::Owner Make(GrRecordingContext* context,
 } // namespace skgpu::v1::DrawAtlasOp
 
 #if GR_TEST_UTILS
-#include "src/gpu/GrDrawOpTest.h"
+#include "gpu/GrDrawOpTest.h"
 
 static SkRSXform random_xform(SkRandom* random) {
     static const SkScalar kMinExtent = -100.f;

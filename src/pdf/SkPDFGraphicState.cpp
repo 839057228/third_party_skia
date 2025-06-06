@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFGraphicState.h"
+#include "pdf/SkPDFGraphicState.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkPaint.h"
+#include "core/SkData.h"
+#include "core/SkPaint.h"
 #include "include/docs/SkPDFDocument.h"
-#include "include/private/SkTo.h"
-#include "src/pdf/SkPDFDocumentPriv.h"
-#include "src/pdf/SkPDFFormXObject.h"
-#include "src/pdf/SkPDFUtils.h"
+#include "private/SkTo.h"
+#include "pdf/SkPDFDocumentPriv.h"
+#include "pdf/SkPDFFormXObject.h"
+#include "pdf/SkPDFUtils.h"
 
 static const char* as_pdf_blend_mode_name(SkBlendMode mode) {
     const char* name = SkPDFUtils::BlendModeName(mode);

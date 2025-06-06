@@ -8,9 +8,9 @@
 #ifndef GrOvalOpFactory_DEFINED
 #define GrOvalOpFactory_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/ops/GrOp.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrColor.h"
+#include "gpu/ops/GrOp.h"
 
 class GrDrawOp;
 class GrPaint;

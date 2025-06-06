@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrUniformDataManager.h"
+#include "gpu/GrUniformDataManager.h"
 
-#include "include/private/SkHalf.h"
-#include "src/gpu/GrShaderVar.h"
+#include "private/SkHalf.h"
+#include "gpu/GrShaderVar.h"
 
 // ensure that these types are the sizes the uniform data is expecting
 static_assert(sizeof(int32_t) == 4);

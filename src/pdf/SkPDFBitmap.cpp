@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFBitmap.h"
+#include "pdf/SkPDFBitmap.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
-#include "include/core/SkExecutor.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkImageInfoPriv.h"
-#include "include/private/SkTo.h"
-#include "src/pdf/SkDeflate.h"
-#include "src/pdf/SkJpegInfo.h"
-#include "src/pdf/SkPDFDocumentPriv.h"
-#include "src/pdf/SkPDFTypes.h"
-#include "src/pdf/SkPDFUtils.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
+#include "core/SkExecutor.h"
+#include "core/SkImage.h"
+#include "core/SkStream.h"
+#include "private/SkColorData.h"
+#include "private/SkImageInfoPriv.h"
+#include "private/SkTo.h"
+#include "pdf/SkDeflate.h"
+#include "pdf/SkJpegInfo.h"
+#include "pdf/SkPDFDocumentPriv.h"
+#include "pdf/SkPDFTypes.h"
+#include "pdf/SkPDFUtils.h"
 
 ////////////////////////////////////////////////////////////////////////////////
 

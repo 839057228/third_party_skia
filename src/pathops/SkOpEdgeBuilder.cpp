@@ -4,11 +4,11 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPathPriv.h"
-#include "src/core/SkTSort.h"
-#include "src/pathops/SkOpEdgeBuilder.h"
-#include "src/pathops/SkReduceOrder.h"
+#include "core/SkGeometry.h"
+#include "core/SkPathPriv.h"
+#include "core/SkTSort.h"
+#include "pathops/SkOpEdgeBuilder.h"
+#include "pathops/SkReduceOrder.h"
 
 void SkOpEdgeBuilder::init() {
     fOperand = false;

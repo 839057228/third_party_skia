@@ -8,12 +8,12 @@
 #ifndef SkSpecialSurface_DEFINED
 #define SkSpecialSurface_DEFINED
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurfaceProps.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurfaceProps.h"
 
 #if SK_SUPPORT_GPU
-#include "include/private/GrTypesPriv.h"
+#include "private/GrTypesPriv.h"
 #endif
 
 class GrBackendFormat;

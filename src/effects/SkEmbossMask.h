@@ -9,7 +9,7 @@
 #ifndef SkEmbossMask_DEFINED
 #define SkEmbossMask_DEFINED
 
-#include "src/effects/SkEmbossMaskFilter.h"
+#include "effects/SkEmbossMaskFilter.h"
 
 class SkEmbossMask {
 public:

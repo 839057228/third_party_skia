@@ -10,12 +10,12 @@
 
 #ifdef SKSL_STANDALONE
 
-#include "include/core/SkSpan.h"
-#include "include/private/SkSLModifiers.h"
-#include "include/private/SkSLSymbol.h"
-#include "include/private/SkTHash.h"
-#include "src/sksl/SkSLOutputStream.h"
-#include "src/sksl/SkSLStringStream.h"
+#include "core/SkSpan.h"
+#include "private/SkSLModifiers.h"
+#include "private/SkSLSymbol.h"
+#include "private/SkTHash.h"
+#include "sksl/SkSLOutputStream.h"
+#include "sksl/SkSLStringStream.h"
 
 #include <set>
 #include <unordered_map>

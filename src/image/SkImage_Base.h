@@ -8,16 +8,16 @@
 #ifndef SkImage_Base_DEFINED
 #define SkImage_Base_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/core/SkSurface.h"
-#include "src/core/SkMipmap.h"
+#include "core/SkImage.h"
+#include "core/SkSurface.h"
+#include "core/SkMipmap.h"
 #include <atomic>
 
 #if SK_SUPPORT_GPU
-#include "include/private/SkTDArray.h"
-#include "src/gpu/GrSurfaceProxyView.h"
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/SkGr.h"
+#include "private/SkTDArray.h"
+#include "gpu/GrSurfaceProxyView.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/SkGr.h"
 
 class GrTexture;
 #endif

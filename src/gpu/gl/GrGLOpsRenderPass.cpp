@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/gl/GrGLOpsRenderPass.h"
+#include "gpu/gl/GrGLOpsRenderPass.h"
 
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrRenderTarget.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrRenderTarget.h"
 
 #ifdef SK_DEBUG
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrDirectContextPriv.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrDirectContextPriv.h"
 #endif
 
 #define GL_CALL(X) GR_GL_CALL(fGpu->glInterface(), X)

@@ -10,8 +10,8 @@
 
 #include <memory>
 
-#include "include/private/SkSLDefines.h"
-#include "src/sksl/SkSLOperators.h"
+#include "private/SkSLDefines.h"
+#include "sksl/SkSLOperators.h"
 
 namespace SkSL {
 

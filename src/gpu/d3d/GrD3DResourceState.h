@@ -8,8 +8,8 @@
 #ifndef GrD3DResourceState_DEFINED
 #define GrD3DResourceState_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/d3d/GrD3DTypes.h"
+#include "core/SkRefCnt.h"
+#include "gpu/d3d/GrD3DTypes.h"
 
 class GrD3DResourceState : public SkRefCnt {
 public:

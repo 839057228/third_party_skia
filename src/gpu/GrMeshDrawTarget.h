@@ -8,8 +8,8 @@
 #ifndef GrMeshDrawTarget_DEFINED
 #define GrMeshDrawTarget_DEFINED
 
-#include "src/gpu/GrDrawIndirectCommand.h"
-#include "src/gpu/GrSimpleMesh.h"
+#include "gpu/GrDrawIndirectCommand.h"
+#include "gpu/GrSimpleMesh.h"
 
 class GrAtlasManager;
 class GrStrikeCache;

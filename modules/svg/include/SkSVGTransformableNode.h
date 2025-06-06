@@ -8,8 +8,8 @@
 #ifndef SkSVGTransformableNode_DEFINED
 #define SkSVGTransformableNode_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "modules/svg/include/SkSVGNode.h"
+#include "core/SkMatrix.h"
+#include "svg/include/SkSVGNode.h"
 
 class SkSVGTransformableNode : public SkSVGNode {
 public:

@@ -8,10 +8,10 @@
 #ifndef GrVkRenderPass_DEFINED
 #define GrVkRenderPass_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "include/gpu/vk/GrVkTypes.h"
-#include "include/private/SkMacros.h"
-#include "src/gpu/vk/GrVkManagedResource.h"
+#include "gpu/GrTypes.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "private/SkMacros.h"
+#include "gpu/vk/GrVkManagedResource.h"
 
 #include <cinttypes>
 
