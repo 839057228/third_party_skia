@@ -8,9 +8,9 @@
 #ifndef SkVertices_DEFINED
 #define SkVertices_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkColor.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
 
 class SkData;
 struct SkPoint;

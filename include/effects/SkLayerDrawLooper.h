@@ -8,10 +8,10 @@
 #ifndef SkLayerDrawLooper_DEFINED
 #define SkLayerDrawLooper_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkDrawLooper.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPoint.h"
+#include "core/SkBlendMode.h"
+#include "core/SkDrawLooper.h"
+#include "core/SkPaint.h"
+#include "core/SkPoint.h"
 
 #ifndef SK_SUPPORT_LEGACY_DRAWLOOPER
 #error "SkDrawLooper is unsupported"

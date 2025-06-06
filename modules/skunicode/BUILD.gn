@@ -33,6 +33,7 @@ if (skia_use_icu || skia_use_client_icu) {
       deps = [ "../..:skia" ]
     } else {
       include_dirs = [ "${skia_root_dir}" ]
+      include_dirs += skia_public_include_dirs
       deps = []
     }
     defines = [ "SKUNICODE_IMPLEMENTATION=1" ]

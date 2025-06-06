@@ -8,9 +8,9 @@
 #ifndef SkFont_DEFINED
 #define SkFont_DEFINED
 
-#include "include/core/SkFontTypes.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypeface.h"
+#include "core/SkFontTypes.h"
+#include "core/SkScalar.h"
+#include "core/SkTypeface.h"
 
 #include <vector>
 

@@ -8,8 +8,8 @@
 #ifndef GrYUVABackendTextures_DEFINED
 #define GrYUVABackendTextures_DEFINED
 
-#include "include/core/SkYUVAInfo.h"
-#include "include/gpu/GrBackendSurface.h"
+#include "core/SkYUVAInfo.h"
+#include "gpu/GrBackendSurface.h"
 
 #include <tuple>
 

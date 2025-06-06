@@ -9,13 +9,13 @@
 #define GrTypesPriv_DEFINED
 
 #include <chrono>
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GrTypes.h"
-#include "include/private/SkImageInfoPriv.h"
-#include "include/private/SkMacros.h"
+#include "core/SkImage.h"
+#include "core/SkImageInfo.h"
+#include "core/SkPath.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrTypes.h"
+#include "private/SkImageInfoPriv.h"
+#include "private/SkMacros.h"
 
 class GrBackendFormat;
 class GrCaps;
