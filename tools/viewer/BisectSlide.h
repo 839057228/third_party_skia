@@ -8,8 +8,8 @@
 #ifndef BisectSlide_DEFINED
 #define BisectSlide_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
 #include "tools/viewer/Slide.h"
 
 #include <stack>

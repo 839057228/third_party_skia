@@ -8,10 +8,10 @@
 #ifndef ChromeTracingTracer_DEFINED
 #define ChromeTracingTracer_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/private/SkSpinlock.h"
-#include "include/private/SkTHash.h"
-#include "include/utils/SkEventTracer.h"
+#include "core/SkString.h"
+#include "private/SkSpinlock.h"
+#include "private/SkTHash.h"
+#include "utils/SkEventTracer.h"
 #include "tools/trace/EventTracingPriv.h"
 
 class SkJSONWriter;

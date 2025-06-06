@@ -1,8 +1,8 @@
 // Copyright 2019 Google LLC.
-#include "modules/skparagraph/src/ParagraphImpl.h"
-#include "modules/skparagraph/utils/TestFontCollection.h"
-#include "src/base/SkUTF.h"
-#include "src/core/SkOSFile.h"
+#include "skparagraph/src/ParagraphImpl.h"
+#include "skparagraph/utils/TestFontCollection.h"
+#include "base/SkUTF.h"
+#include "core/SkOSFile.h"
 #include "tools/Resources.h"
 
 namespace skia {

@@ -8,17 +8,17 @@
 #ifndef SkSVGRenderContext_DEFINED
 #define SkSVGRenderContext_DEFINED
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkTypes.h"
-#include "modules/skresources/include/SkResources.h"
-#include "modules/svg/include/SkSVGAttribute.h"
-#include "modules/svg/include/SkSVGIDMapper.h"
-#include "src/core/SkTLazy.h"
+#include "core/SkFontMgr.h"
+#include "core/SkM44.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkRect.h"
+#include "core/SkSize.h"
+#include "core/SkTypes.h"
+#include "skresources/include/SkResources.h"
+#include "svg/include/SkSVGAttribute.h"
+#include "svg/include/SkSVGIDMapper.h"
+#include "core/SkTLazy.h"
 
 static constexpr float DEFAULT_RESIZE_PERCENTAGE = 100;
 class SkCanvas;

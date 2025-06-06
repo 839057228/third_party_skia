@@ -8,9 +8,9 @@
 #ifndef SkSVGGradient_DEFINED
 #define SkSVGGradient_DEFINED
 
-#include "include/core/SkShader.h"
-#include "modules/svg/include/SkSVGHiddenContainer.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkShader.h"
+#include "svg/include/SkSVGHiddenContainer.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkMatrix;
 class SkSVGRenderContext;

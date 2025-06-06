@@ -16,9 +16,9 @@
 #ifndef ParagraphLineFetcherImpl_DEFINED
 #define ParagraphLineFetcherImpl_DEFINED
 #include <iostream>
-#include "include/core/SkScalar.h"
-#include "modules/skparagraph/include/Paragraph.h"
-#include "modules/skparagraph/include/ParagraphLineFetcher.h"
+#include "core/SkScalar.h"
+#include "skparagraph/include/Paragraph.h"
+#include "skparagraph/include/ParagraphLineFetcher.h"
 namespace skia {
 namespace textlayout {
 class ParagraphLineFetcherImpl final : public ParagraphLineFetcher {

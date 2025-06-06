@@ -8,10 +8,10 @@
 #ifndef TestEmptyTypeface_DEFINED
 #define TestEmptyTypeface_DEFINED
 
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "src/core/SkAdvancedTypefaceMetrics.h"
-#include "src/core/SkScalerContext.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "core/SkAdvancedTypefaceMetrics.h"
+#include "core/SkScalerContext.h"
 
 class TestEmptyTypeface : public SkTypeface {
 public:

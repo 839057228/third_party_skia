@@ -8,9 +8,9 @@
 #ifndef DEBUGLAYERMANAGER_H_
 #define DEBUGLAYERMANAGER_H_
 
-#include "include/core/SkImage.h"
-#include "include/private/SkTHash.h"
-#include "src/utils/SkJSONWriter.h"
+#include "core/SkImage.h"
+#include "private/SkTHash.h"
+#include "utils/SkJSONWriter.h"
 #include "tools/debugger/DebugCanvas.h"
 
 #include <vector>

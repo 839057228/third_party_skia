@@ -8,7 +8,7 @@
 #ifndef CommandSet_DEFINED
 #define CommandSet_DEFINED
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 #include "tools/sk_app/Window.h"
 
 #include <functional>

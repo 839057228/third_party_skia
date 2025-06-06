@@ -9,10 +9,10 @@
 
 #include "tools/mdbviz/Model.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkStream.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkPicture.h"
+#include "core/SkStream.h"
 #include "tools/debugger/DebugCanvas.h"
 
 Model::Model() : fCurOp(0) {

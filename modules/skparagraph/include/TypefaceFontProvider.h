@@ -2,14 +2,14 @@
 #ifndef TypefaceFontProvider_DEFINED
 #define TypefaceFontProvider_DEFINED
 
-#include "include/private/SkTArray.h"
-#include "include/private/SkTHash.h"
+#include "private/SkTArray.h"
+#include "private/SkTHash.h"
 #include <string>
 #include <unordered_map>
 #include <vector>
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
+#include "core/SkFontMgr.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
 
 namespace skia {
 namespace textlayout {

@@ -6,8 +6,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkSurface.h"
-#include "include/core/SkTypes.h"
+#include "core/SkSurface.h"
+#include "core/SkTypes.h"
 #include "tools/sk_app/RasterWindowContext.h"
 #include "tools/sk_app/android/WindowContextFactory_android.h"
 

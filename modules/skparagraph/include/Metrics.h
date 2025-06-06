@@ -3,7 +3,7 @@
 #define Metrics_DEFINED
 
 #include <map>
-#include "modules/skparagraph/include/TextStyle.h"
+#include "skparagraph/include/TextStyle.h"
 #include "drawing.h"
 
 namespace skia {

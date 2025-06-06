@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/SkTo.h"
-#include "modules/skshaper/include/SkShaper.h"
-#include "src/utils/SkUTF.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "private/SkTo.h"
+#include "skshaper/include/SkShaper.h"
+#include "utils/SkUTF.h"
 
 #ifdef USE_SKIA_TXT
 namespace SkiaRsText{

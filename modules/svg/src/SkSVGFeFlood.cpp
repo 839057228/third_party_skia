@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/effects/SkImageFilters.h"
-#include "modules/svg/include/SkSVGFeFlood.h"
-#include "modules/svg/include/SkSVGFilterContext.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "effects/SkImageFilters.h"
+#include "svg/include/SkSVGFeFlood.h"
+#include "svg/include/SkSVGFilterContext.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGValue.h"
 
 SkColor SkSVGFeFlood::resolveFloodColor(const SkSVGRenderContext& ctx) const {
     const auto floodColor = this->getFloodColor();

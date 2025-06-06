@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skshaper/include/SkShaper.h"
+#include "skshaper/include/SkShaper.h"
 
 #ifdef SK_BUILD_FOR_MAC
 #import <ApplicationServices/ApplicationServices.h>
@@ -18,11 +18,11 @@
 #include <CoreFoundation/CoreFoundation.h>
 #endif
 
-#include "include/ports/SkTypeface_mac.h"
-#include "include/private/SkTemplates.h"
-#include "src/utils/SkUTF.h"
-#include "src/utils/mac/SkCGBase.h"
-#include "src/utils/mac/SkUniqueCFRef.h"
+#include "ports/SkTypeface_mac.h"
+#include "private/SkTemplates.h"
+#include "utils/SkUTF.h"
+#include "utils/mac/SkCGBase.h"
+#include "utils/mac/SkUniqueCFRef.h"
 
 #include <vector>
 #include <utility>

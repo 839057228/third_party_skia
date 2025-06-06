@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skparagraph/tests/SkShaperJSONWriter.h"
+#include "skparagraph/tests/SkShaperJSONWriter.h"
 
 #include "tests/Test.h"
 
-#include "include/core/SkSpan.h"
-#include "src/base/SkUTF.h"
-#include "src/utils/SkJSONWriter.h"
+#include "core/SkSpan.h"
+#include "base/SkUTF.h"
+#include "utils/SkJSONWriter.h"
 
 DEF_TEST(SkShaperTest_cluster, reporter) {
 

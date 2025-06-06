@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPoint3.h"
-#include "include/effects/SkImageFilters.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGFeLightSource.h"
-#include "modules/svg/include/SkSVGFeLighting.h"
-#include "modules/svg/include/SkSVGFilterContext.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "core/SkPoint3.h"
+#include "effects/SkImageFilters.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGFeLightSource.h"
+#include "svg/include/SkSVGFeLighting.h"
+#include "svg/include/SkSVGFilterContext.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGValue.h"
 
 bool SkSVGFeLighting::parseAndSetAttribute(const char* n, const char* v) {
     return INHERITED::parseAndSetAttribute(n, v) ||

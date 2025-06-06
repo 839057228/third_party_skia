@@ -3,10 +3,10 @@
 
 #include "tools/skottie_ios_app/SkottieViewController.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTime.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkSurface.h"
+#include "core/SkTime.h"
 #include "modules/skottie/include/Skottie.h"
 
 #include <cmath>

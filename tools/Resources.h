@@ -8,8 +8,8 @@
 #ifndef Resources_DEFINED
 #define Resources_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/core/SkString.h"
+#include "core/SkImage.h"
+#include "core/SkString.h"
 
 class SkBitmap;
 class SkData;

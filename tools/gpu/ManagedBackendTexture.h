@@ -8,9 +8,9 @@
 #ifndef ManagedBackendTexture_DEFINED
 #define ManagedBackendTexture_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkYUVAInfo.h"
-#include "include/gpu/GrDirectContext.h"
+#include "core/SkRefCnt.h"
+#include "core/SkYUVAInfo.h"
+#include "gpu/GrDirectContext.h"
 
 class GrRefCntedCallback;
 struct SkImageInfo;

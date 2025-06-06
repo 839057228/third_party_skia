@@ -7,7 +7,7 @@
 #ifndef SkUnicode_icu_bidi_DEFINED
 #define SkUnicode_icu_bidi_DEFINED
 
-#include "modules/skunicode/include/SkUnicode.h"
+#include "skunicode/include/SkUnicode.h"
 #include <unicode/ubidi.h>
 #include <unicode/umachine.h>
 #include <unicode/utypes.h>

@@ -8,16 +8,16 @@
 
 #include "tools/sk_app/VulkanWindowContext.h"
 
-#include "include/core/SkSurface.h"
-#include "include/gpu/GrBackendSemaphore.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "src/core/SkAutoMalloc.h"
+#include "core/SkSurface.h"
+#include "gpu/GrBackendSemaphore.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "core/SkAutoMalloc.h"
 
-#include "include/gpu/vk/GrVkExtensions.h"
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/vk/GrVkImage.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/vk/GrVkExtensions.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkImage.h"
+#include "gpu/vk/GrVkUtil.h"
 
 #ifdef VK_USE_PLATFORM_WIN32_KHR
 // windows wants to define this as CreateSemaphoreA or CreateSemaphoreW

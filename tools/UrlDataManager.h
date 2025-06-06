@@ -8,11 +8,11 @@
 #ifndef SkUrlDataManager_DEFINED
 #define SkUrlDataManager_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkString.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkTDynamicHash.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkString.h"
+#include "core/SkOpts.h"
+#include "core/SkTDynamicHash.h"
 
 #include <unordered_map>
 

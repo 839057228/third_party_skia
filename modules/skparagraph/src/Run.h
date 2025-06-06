@@ -2,17 +2,17 @@
 #ifndef Run_DEFINED
 #define Run_DEFINED
 
-#include "include/core/SkFont.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkTArray.h"
-#include "modules/skparagraph/include/DartTypes.h"
-#include "modules/skparagraph/include/TextStyle.h"
-#include "modules/skshaper/include/SkShaper.h"
+#include "core/SkFont.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
+#include "private/SkTArray.h"
+#include "skparagraph/include/DartTypes.h"
+#include "skparagraph/include/TextStyle.h"
+#include "skshaper/include/SkShaper.h"
 
 #include <math.h>
 #include <algorithm>

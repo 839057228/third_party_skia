@@ -8,9 +8,9 @@
 #ifndef SkSVGFeComposite_DEFINED
 #define SkSVGFeComposite_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "modules/svg/include/SkSVGFe.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkBlendMode.h"
+#include "svg/include/SkSVGFe.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkSVGFeComposite final : public SkSVGFe {
 public:

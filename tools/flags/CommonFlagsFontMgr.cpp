@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkFontMgrPriv.h"
+#include "core/SkFontMgrPriv.h"
 #include "tools/flags/CommandLineFlags.h"
 #include "tools/flags/CommonFlags.h"
 #include "tools/fonts/TestFontMgr.h"
 
 #if defined(SK_BUILD_FOR_WIN)
-#include "include/ports/SkTypeface_win.h"
+#include "ports/SkTypeface_win.h"
 #endif
 SK_API sk_sp<SkFontMgr> SkFontMgr_New_OHOS();
 

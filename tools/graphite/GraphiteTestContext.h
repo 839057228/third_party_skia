@@ -9,7 +9,7 @@
 #define skiatest_graphite_GraphiteTestContext_DEFINED
 
 #include "experimental/graphite/include/GraphiteTypes.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 
 namespace skgpu { class Context; }
 

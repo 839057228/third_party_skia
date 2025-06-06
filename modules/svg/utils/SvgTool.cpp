@@ -7,13 +7,13 @@
 
 #include <iostream>
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkSurface.h"
-#include "include/encode/SkPngEncoder.h"
-#include "modules/skresources/include/SkResources.h"
-#include "modules/svg/include/SkSVGDOM.h"
-#include "src/utils/SkOSPath.h"
+#include "core/SkMatrix.h"
+#include "core/SkStream.h"
+#include "core/SkSurface.h"
+#include "encode/SkPngEncoder.h"
+#include "skresources/include/SkResources.h"
+#include "svg/include/SkSVGDOM.h"
+#include "utils/SkOSPath.h"
 #include "tools/flags/CommandLineFlags.h"
 
 static DEFINE_string2(input , i, nullptr, "Input SVG file.");

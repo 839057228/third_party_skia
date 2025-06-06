@@ -7,10 +7,10 @@
 
 #include "tools/gpu/BackendSurfaceFactory.h"
 
-#include "include/core/SkSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrGpu.h"
+#include "core/SkSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrGpu.h"
 #include "tools/gpu/ManagedBackendTexture.h"
 
 namespace sk_gpu_test {

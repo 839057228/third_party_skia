@@ -6,13 +6,13 @@
  */
 #ifndef SkUnicode_DEFINED
 #define SkUnicode_DEFINED
-#include "include/core/SkSpan.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkBitmaskEnum.h" // IWYU pragma: keep
-#include "include/private/SkTArray.h"
-#include "include/private/SkTo.h"
-#include "src/utils/SkUTF.h"
+#include "core/SkSpan.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/SkBitmaskEnum.h" // IWYU pragma: keep
+#include "private/SkTArray.h"
+#include "private/SkTo.h"
+#include "utils/SkUTF.h"
 
 #include <cstddef>
 #include <cstdint>

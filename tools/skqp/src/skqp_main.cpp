@@ -10,8 +10,8 @@
 
 #include "tools/skqp/src/skqp.h"
 
-#include "include/core/SkData.h"
-#include "src/core/SkOSFile.h"
+#include "core/SkData.h"
+#include "core/SkOSFile.h"
 #include "tools/Resources.h"
 
 ////////////////////////////////////////////////////////////////////////////////

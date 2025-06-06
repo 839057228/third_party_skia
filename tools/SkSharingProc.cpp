@@ -7,10 +7,10 @@
 
 #include "tools/SkSharingProc.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkSerialProcs.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkSerialProcs.h"
 
 namespace {
     sk_sp<SkData> collectNonTextureImagesProc(SkImage* img, void* ctx) {
