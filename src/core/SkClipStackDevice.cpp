@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkClipStackDevice.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkRasterClip.h"
+#include "core/SkClipStackDevice.h"
+#include "core/SkDraw.h"
+#include "core/SkRasterClip.h"
 
 SkIRect SkClipStackDevice::onDevClipBounds() const {
     SkIRect r = fClipStack.bounds(this->imageInfo().bounds()).roundOut();

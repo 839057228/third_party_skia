@@ -8,8 +8,8 @@
 #ifndef SkPictureShader_DEFINED
 #define SkPictureShader_DEFINED
 
-#include "include/core/SkTileMode.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkTileMode.h"
+#include "shaders/SkShaderBase.h"
 #include <atomic>
 
 class SkArenaAlloc;

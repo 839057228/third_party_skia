@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkDistanceFieldGen.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/effects/GrAtlasedShaderHelpers.h"
-#include "src/gpu/effects/GrDistanceFieldGeoProc.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "core/SkDistanceFieldGen.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/GrTexture.h"
+#include "gpu/effects/GrAtlasedShaderHelpers.h"
+#include "gpu/effects/GrDistanceFieldGeoProc.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/glsl/GrGLSLVarying.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
 
 // Assuming a radius of a little less than the diagonal of the fragment
 #define SK_DistanceFieldAAFactor     "0.65"

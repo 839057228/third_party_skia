@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/ir/SkSLFunctionDeclaration.h"
+#include "sksl/ir/SkSLFunctionDeclaration.h"
 
-#include "src/sksl/SkSLCompiler.h"
-#include "src/sksl/ir/SkSLUnresolvedFunction.h"
+#include "sksl/SkSLCompiler.h"
+#include "sksl/ir/SkSLUnresolvedFunction.h"
 
 namespace SkSL {
 

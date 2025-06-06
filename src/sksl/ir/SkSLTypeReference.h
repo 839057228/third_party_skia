@@ -8,8 +8,8 @@
 #ifndef SKSL_TYPEREFERENCE
 #define SKSL_TYPEREFERENCE
 
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/ir/SkSLExpression.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/ir/SkSLExpression.h"
 
 namespace SkSL {
 

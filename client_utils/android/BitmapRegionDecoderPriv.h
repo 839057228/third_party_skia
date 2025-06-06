@@ -8,7 +8,7 @@
 #ifndef BitmapRegionDecoderPriv_DEFINED
 #define BitmapRegionDecoderPriv_DEFINED
 
-#include "include/core/SkRect.h"
+#include "core/SkRect.h"
 
 enum SubsetType {
     kFullyInside_SubsetType,

@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrSWMaskHelper.h"
+#include "gpu/GrSWMaskHelper.h"
 
-#include "include/gpu/GrRecordingContext.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/SurfaceContext.h"
-#include "src/gpu/geometry/GrStyledShape.h"
+#include "gpu/GrRecordingContext.h"
+#include "core/SkMatrixProvider.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/SkGr.h"
+#include "gpu/SurfaceContext.h"
+#include "gpu/geometry/GrStyledShape.h"
 
 /*
  * Convert a boolean operation into a transfer mode code

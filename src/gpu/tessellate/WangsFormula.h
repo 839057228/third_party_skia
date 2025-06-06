@@ -8,11 +8,11 @@
 #ifndef tessellate_WangsFormula_DEFINED
 #define tessellate_WangsFormula_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkString.h"
-#include "include/private/SkFloatingPoint.h"
-#include "src/gpu/tessellate/Tessellation.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint.h"
+#include "core/SkString.h"
+#include "private/SkFloatingPoint.h"
+#include "gpu/tessellate/Tessellation.h"
 
 #define AI SK_MAYBE_UNUSED SK_ALWAYS_INLINE
 

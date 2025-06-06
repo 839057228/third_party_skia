@@ -16,8 +16,8 @@
 #ifndef SKPARAGRAPH_SRC_TEXT_LINE_BASE_IMPL_H
 #define SKPARAGRAPH_SRC_TEXT_LINE_BASE_IMPL_H
 
-#include "modules/skparagraph/include/TextLineBase.h"
-#include "modules/skparagraph/src/TextLine.h"
+#include "skparagraph/include/TextLineBase.h"
+#include "skparagraph/src/TextLine.h"
 
 namespace skia {
 namespace textlayout {

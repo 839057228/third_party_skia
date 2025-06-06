@@ -8,9 +8,9 @@
 #ifndef GrBackendUtils_DEFINED
 #define GrBackendUtils_DEFINED
 
-#include "include/core/SkImage.h"
+#include "core/SkImage.h"
 
-#include "include/gpu/GrBackendSurface.h"
+#include "gpu/GrBackendSurface.h"
 
 SkImage::CompressionType GrBackendFormatToCompressionType(const GrBackendFormat& format);
 

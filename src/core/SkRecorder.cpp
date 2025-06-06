@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkRecorder.h"
+#include "core/SkRecorder.h"
 
-#include "include/core/SkImage.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkSurface.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkBigPicture.h"
-#include "src/core/SkCanvasPriv.h"
-#include "src/core/SkGlyphRun.h"
-#include "src/utils/SkPatchUtils.h"
+#include "core/SkImage.h"
+#include "core/SkPicture.h"
+#include "core/SkSurface.h"
+#include "private/SkTo.h"
+#include "core/SkBigPicture.h"
+#include "core/SkCanvasPriv.h"
+#include "core/SkGlyphRun.h"
+#include "utils/SkPatchUtils.h"
 
 #include <memory>
 #include <new>

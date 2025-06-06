@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkScalar.h"
-#include "include/private/SkFixed.h"
-#include "include/private/SkFloatBits.h"
-#include "include/private/SkFloatingPoint.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkSafeMath.h"
+#include "core/SkScalar.h"
+#include "private/SkFixed.h"
+#include "private/SkFloatBits.h"
+#include "private/SkFloatingPoint.h"
+#include "core/SkMathPriv.h"
+#include "core/SkSafeMath.h"
 
 ///////////////////////////////////////////////////////////////////////////////
 

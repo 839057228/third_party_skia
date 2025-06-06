@@ -9,10 +9,10 @@
 #ifndef GrGLTexture_DEFINED
 #define GrGLTexture_DEFINED
 
-#include "include/private/GrGLTypesPriv.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/gl/GrGLUtil.h"
+#include "private/GrGLTypesPriv.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrTexture.h"
+#include "gpu/gl/GrGLUtil.h"
 
 class GrGLGpu;
 

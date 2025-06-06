@@ -8,9 +8,9 @@
 #ifndef SkPictureRecorder_DEFINED
 #define SkPictureRecorder_DEFINED
 
-#include "include/core/SkBBHFactory.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkBBHFactory.h"
+#include "core/SkPicture.h"
+#include "core/SkRefCnt.h"
 
 #ifdef SK_BUILD_FOR_ANDROID_FRAMEWORK
 namespace android {

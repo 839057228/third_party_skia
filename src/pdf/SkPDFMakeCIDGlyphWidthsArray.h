@@ -7,7 +7,7 @@
 #ifndef SkPDFMakeCIDGlyphWidthsArray_DEFINED
 #define SkPDFMakeCIDGlyphWidthsArray_DEFINED
 
-#include "src/pdf/SkPDFTypes.h"
+#include "pdf/SkPDFTypes.h"
 
 class SkPDFGlyphUse;
 class SkTypeface;

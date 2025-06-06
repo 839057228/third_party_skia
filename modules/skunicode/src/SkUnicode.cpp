@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skunicode/include/SkUnicode.h"
+#include "skunicode/include/SkUnicode.h"
 
-#include "include/private/SkBitmaskEnum.h"
-#include "include/private/SkTemplates.h"
+#include "private/SkBitmaskEnum.h"
+#include "private/SkTemplates.h"
 
 
 std::unique_ptr<SkUnicode> SkUnicode::Make() {

@@ -7,8 +7,8 @@
 #ifndef SkPDFMakeToUnicodeCmap_DEFINED
 #define SkPDFMakeToUnicodeCmap_DEFINED
 
-#include "include/core/SkStream.h"
-#include "src/pdf/SkPDFFont.h"
+#include "core/SkStream.h"
+#include "pdf/SkPDFFont.h"
 
 std::unique_ptr<SkStreamAsset> SkPDFMakeToUnicodeCmap(
         const SkUnichar* glyphToUnicode,

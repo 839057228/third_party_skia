@@ -10,7 +10,7 @@
 
 #include <vector>
 #include "experimental/graphite/include/GraphiteTypes.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 #include "tools/graphite/GraphiteTestContext.h"
 
 namespace skgpu {

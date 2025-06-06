@@ -4,8 +4,8 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/pathops/SkIntersections.h"
-#include "src/pathops/SkPathOpsLine.h"
+#include "pathops/SkIntersections.h"
+#include "pathops/SkPathOpsLine.h"
 
 #include <utility>
 

@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkCodec.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkSampler.h"
-#include "src/core/SkOpts.h"
+#include "codec/SkCodec.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkSampler.h"
+#include "core/SkOpts.h"
 
 void SkSampler::Fill(const SkImageInfo& info, void* dst, size_t rowBytes,
                      SkCodec::ZeroInitialized zeroInit) {

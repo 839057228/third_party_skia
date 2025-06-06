@@ -8,7 +8,7 @@
 #ifndef AALinearizingConvexPathRenderer_DEFINED
 #define AALinearizingConvexPathRenderer_DEFINED
 
-#include "src/gpu/v1/PathRenderer.h"
+#include "gpu/v1/PathRenderer.h"
 
 namespace skgpu::v1 {
 

@@ -6,7 +6,7 @@
  */
 
 
-#include "include/utils/SkParse.h"
+#include "utils/SkParse.h"
 
 #include <stdlib.h>
 

@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkOverdrawCanvas.h"
+#include "core/SkOverdrawCanvas.h"
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkDrawable.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRSXform.h"
-#include "include/core/SkTextBlob.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkDevice.h"
-#include "src/core/SkDrawShadowInfo.h"
-#include "src/core/SkGlyphRunPainter.h"
-#include "src/core/SkImagePriv.h"
-#include "src/core/SkLatticeIter.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkTextBlobPriv.h"
-#include "src/utils/SkPatchUtils.h"
+#include "core/SkColorFilter.h"
+#include "core/SkDrawable.h"
+#include "core/SkPath.h"
+#include "core/SkRRect.h"
+#include "core/SkRSXform.h"
+#include "core/SkTextBlob.h"
+#include "private/SkTo.h"
+#include "core/SkDevice.h"
+#include "core/SkDrawShadowInfo.h"
+#include "core/SkGlyphRunPainter.h"
+#include "core/SkImagePriv.h"
+#include "core/SkLatticeIter.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkTextBlobPriv.h"
+#include "utils/SkPatchUtils.h"
 
 SkOverdrawCanvas::SkOverdrawCanvas(SkCanvas* canvas)
     : INHERITED(canvas->onImageInfo().width(), canvas->onImageInfo().height())

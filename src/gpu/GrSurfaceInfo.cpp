@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/GrSurfaceInfo.h"
+#include "gpu/GrSurfaceInfo.h"
 
 #ifdef SK_DIRECT3D
-#include "include/gpu/d3d/GrD3DTypes.h"
+#include "gpu/d3d/GrD3DTypes.h"
 #endif
 
 #ifdef SK_DIRECT3D

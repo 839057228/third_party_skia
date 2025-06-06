@@ -5,47 +5,47 @@
  * found in the LICENSE file.
  */
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkHalf.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkFrameHolder.h"
+#include "codec/SkCodec.h"
+#include "core/SkBitmap.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkStream.h"
+#include "private/SkHalf.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkFrameHolder.h"
 
 // We always include and compile in these BMP codecs
-#include "src/codec/SkBmpCodec.h"
-#include "src/codec/SkWbmpCodec.h"
+#include "codec/SkBmpCodec.h"
+#include "codec/SkWbmpCodec.h"
 
 #ifdef SK_HAS_ANDROID_CODEC
-#include "include/codec/SkAndroidCodec.h"
+#include "codec/SkAndroidCodec.h"
 #endif
 
 #ifdef SK_HAS_HEIF_LIBRARY
-#include "src/codec/SkHeifCodec.h"
+#include "codec/SkHeifCodec.h"
 #endif
 
 #ifdef SK_CODEC_DECODES_JPEG
-#include "src/codec/SkJpegCodec.h"
+#include "codec/SkJpegCodec.h"
 #endif
 
 #ifdef SK_CODEC_DECODES_PNG
-#include "src/codec/SkIcoCodec.h"
-#include "src/codec/SkPngCodec.h"
+#include "codec/SkIcoCodec.h"
+#include "codec/SkPngCodec.h"
 #endif
 
 #ifdef SK_CODEC_DECODES_RAW
-#include "src/codec/SkRawCodec.h"
+#include "codec/SkRawCodec.h"
 #endif
 
 #ifdef SK_CODEC_DECODES_WEBP
-#include "src/codec/SkWebpCodec.h"
+#include "codec/SkWebpCodec.h"
 #endif
 
 #ifdef SK_HAS_WUFFS_LIBRARY
-#include "src/codec/SkWuffsCodec.h"
+#include "codec/SkWuffsCodec.h"
 #elif defined(SK_USE_LIBGIFCODEC)
 #include "SkGifCodec.h"
 #endif

@@ -8,9 +8,9 @@
 #ifndef SKSL_INDEX
 #define SKSL_INDEX
 
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/SkSLUtil.h"
-#include "src/sksl/ir/SkSLExpression.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/SkSLUtil.h"
+#include "sksl/ir/SkSLExpression.h"
 
 namespace SkSL {
 

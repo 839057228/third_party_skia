@@ -8,11 +8,11 @@
 #ifndef GrGLVertexArray_DEFINED
 #define GrGLVertexArray_DEFINED
 
-#include "include/gpu/gl/GrGLTypes.h"
-#include "include/private/GrTypesPriv.h"
-#include "include/private/SkTArray.h"
-#include "src/gpu/GrGpuResource.h"
-#include "src/gpu/gl/GrGLDefines.h"
+#include "gpu/gl/GrGLTypes.h"
+#include "private/GrTypesPriv.h"
+#include "private/SkTArray.h"
+#include "gpu/GrGpuResource.h"
+#include "gpu/gl/GrGLDefines.h"
 
 class GrBuffer;
 class GrGLGpu;

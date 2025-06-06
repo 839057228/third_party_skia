@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkMaskBlurFilter.h"
+#include "core/SkMaskBlurFilter.h"
 
-#include "include/core/SkColorPriv.h"
-#include "include/private/SkMalloc.h"
-#include "include/private/SkNx.h"
-#include "include/private/SkTPin.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkGaussFilter.h"
+#include "core/SkColorPriv.h"
+#include "private/SkMalloc.h"
+#include "private/SkNx.h"
+#include "private/SkTPin.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkGaussFilter.h"
 
 #include <cmath>
 #include <climits>

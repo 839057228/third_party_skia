@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkMaskGamma.h"
+#include "core/SkMaskGamma.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkFloatingPoint.h"
-#include "include/private/SkTo.h"
+#include "core/SkColor.h"
+#include "core/SkTypes.h"
+#include "private/SkFloatingPoint.h"
+#include "private/SkTo.h"
 
 class SkLinearColorSpaceLuminance : public SkColorSpaceLuminance {
     SkScalar toLuma(SkScalar SkDEBUGCODE(gamma), SkScalar luminance) const override {

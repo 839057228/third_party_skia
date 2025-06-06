@@ -5,26 +5,26 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/private/SkNx.h"
-#include "src/core/SkImageFilter_Base.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkSpecialImage.h"
-#include "src/core/SkSpecialSurface.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "effects/SkImageFilters.h"
+#include "private/SkNx.h"
+#include "core/SkImageFilter_Base.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkSpecialImage.h"
+#include "core/SkSpecialSurface.h"
+#include "core/SkWriteBuffer.h"
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrRecordingContext.h"
-#include "src/core/SkRuntimeEffectPriv.h"
-#include "src/gpu/GrColorSpaceXform.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/SurfaceFillContext.h"
-#include "src/gpu/effects/GrSkSLFP.h"
-#include "src/gpu/effects/GrTextureEffect.h"
+#include "gpu/GrRecordingContext.h"
+#include "core/SkRuntimeEffectPriv.h"
+#include "gpu/GrColorSpaceXform.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/SkGr.h"
+#include "gpu/SurfaceFillContext.h"
+#include "gpu/effects/GrSkSLFP.h"
+#include "gpu/effects/GrTextureEffect.h"
 #endif
 
 namespace {

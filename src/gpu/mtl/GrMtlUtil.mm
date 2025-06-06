@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/mtl/GrMtlUtil.h"
+#include "gpu/mtl/GrMtlUtil.h"
 
-#include "include/gpu/GrBackendSurface.h"
-#include "include/private/GrTypesPriv.h"
-#include "include/private/SkMutex.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/GrShaderUtils.h"
-#include "src/gpu/GrSurface.h"
-#include "src/gpu/mtl/GrMtlGpu.h"
-#include "src/gpu/mtl/GrMtlRenderTarget.h"
-#include "src/gpu/mtl/GrMtlTexture.h"
-#include "src/sksl/SkSLCompiler.h"
+#include "gpu/GrBackendSurface.h"
+#include "private/GrTypesPriv.h"
+#include "private/SkMutex.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/GrShaderUtils.h"
+#include "gpu/GrSurface.h"
+#include "gpu/mtl/GrMtlGpu.h"
+#include "gpu/mtl/GrMtlRenderTarget.h"
+#include "gpu/mtl/GrMtlTexture.h"
+#include "sksl/SkSLCompiler.h"
 
 #import <Metal/Metal.h>
 #ifdef SK_BUILD_FOR_IOS

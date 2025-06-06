@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkResourceCache.h"
+#include "core/SkResourceCache.h"
 
-#include "include/core/SkTraceMemoryDump.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkDiscardableMemory.h"
-#include "src/core/SkImageFilter_Base.h"
-#include "src/core/SkMessageBus.h"
-#include "src/core/SkMipmap.h"
-#include "src/core/SkOpts.h"
+#include "core/SkTraceMemoryDump.h"
+#include "private/SkMutex.h"
+#include "private/SkTo.h"
+#include "core/SkDiscardableMemory.h"
+#include "core/SkImageFilter_Base.h"
+#include "core/SkMessageBus.h"
+#include "core/SkMipmap.h"
+#include "core/SkOpts.h"
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -61,7 +61,7 @@ void SkResourceCache::Key::init(void* nameSpace, uint64_t sharedID, size_t dataS
                          (fCount32 - kUnhashedLocal32s) << 2);
 }
 
-#include "include/private/SkTHash.h"
+#include "private/SkTHash.h"
 
 namespace {
     struct HashTraits {
@@ -550,8 +550,8 @@ void SkResourceCache::PostPurgeSharedID(uint64_t sharedID) {
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "include/core/SkGraphics.h"
-#include "include/core/SkImageFilter.h"
+#include "core/SkGraphics.h"
+#include "core/SkImageFilter.h"
 
 size_t SkGraphics::GetResourceCacheTotalBytesUsed() {
     return SkResourceCache::GetTotalBytesUsed();

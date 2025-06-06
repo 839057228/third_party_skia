@@ -20,9 +20,9 @@
 #include <android/looper.h>
 #include <android/native_window_jni.h>
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkTo.h"
-#include "src/utils/SkUTF.h"
+#include "core/SkTypes.h"
+#include "private/SkTo.h"
+#include "utils/SkUTF.h"
 #include "tools/ResourceFactory.h"
 #include "tools/sk_app/Application.h"
 #include "tools/sk_app/android/Window_android.h"

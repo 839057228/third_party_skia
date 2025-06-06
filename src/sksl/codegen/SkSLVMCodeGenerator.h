@@ -8,10 +8,10 @@
 #ifndef SKSL_VMGENERATOR
 #define SKSL_VMGENERATOR
 
-#include "include/core/SkSpan.h"
-#include "include/private/SkSLString.h"
-#include "src/core/SkVM.h"
-#include "src/sksl/ir/SkSLType.h"
+#include "core/SkSpan.h"
+#include "private/SkSLString.h"
+#include "core/SkVM.h"
+#include "sksl/ir/SkSLType.h"
 
 #include <functional>
 

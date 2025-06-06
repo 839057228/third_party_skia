@@ -8,10 +8,10 @@
 #ifndef SkAutoMalloc_DEFINED
 #define SkAutoMalloc_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkMacros.h"
-#include "include/private/SkMalloc.h"
-#include "include/private/SkNoncopyable.h"
+#include "core/SkTypes.h"
+#include "private/SkMacros.h"
+#include "private/SkMalloc.h"
+#include "private/SkNoncopyable.h"
 
 #include <memory>
 

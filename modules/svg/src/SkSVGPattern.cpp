@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGPattern.h"
+#include "svg/include/SkSVGPattern.h"
 
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkShader.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkShader.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGValue.h"
 
 SkSVGPattern::SkSVGPattern() : INHERITED(SkSVGTag::kPattern) {}
 

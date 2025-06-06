@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/effects/SkEmbossMask.h"
+#include "effects/SkEmbossMask.h"
 
-#include "include/core/SkMath.h"
-#include "include/private/SkFixed.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkMathPriv.h"
+#include "core/SkMath.h"
+#include "private/SkFixed.h"
+#include "private/SkTo.h"
+#include "core/SkMathPriv.h"
 
 static inline int nonzero_to_one(int x) {
 #if 0

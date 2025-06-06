@@ -7,12 +7,12 @@
 #ifndef SkOpSegment_DEFINE
 #define SkOpSegment_DEFINE
 
-#include "src/core/SkArenaAlloc.h"
-#include "src/pathops/SkOpAngle.h"
-#include "src/pathops/SkOpSpan.h"
-#include "src/pathops/SkPathOpsBounds.h"
-#include "src/pathops/SkPathOpsCubic.h"
-#include "src/pathops/SkPathOpsCurve.h"
+#include "core/SkArenaAlloc.h"
+#include "pathops/SkOpAngle.h"
+#include "pathops/SkOpSpan.h"
+#include "pathops/SkPathOpsBounds.h"
+#include "pathops/SkPathOpsCubic.h"
+#include "pathops/SkPathOpsCurve.h"
 
 struct SkDCurve;
 class SkOpCoincidence;

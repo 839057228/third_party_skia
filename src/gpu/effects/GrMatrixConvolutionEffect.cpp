@@ -4,20 +4,20 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/gpu/effects/GrMatrixConvolutionEffect.h"
+#include "gpu/effects/GrMatrixConvolutionEffect.h"
 
-#include "include/private/SkHalf.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/GrThreadSafeCache.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/effects/GrTextureEffect.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "private/SkHalf.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrTexture.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/GrThreadSafeCache.h"
+#include "gpu/SkGr.h"
+#include "gpu/effects/GrTextureEffect.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
 class GrMatrixConvolutionEffect::Impl : public ProgramImpl {
 public:

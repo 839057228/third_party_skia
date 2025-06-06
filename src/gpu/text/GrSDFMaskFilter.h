@@ -8,7 +8,7 @@
 #ifndef GrSDFMaskFilter_DEFINED
 #define GrSDFMaskFilter_DEFINED
 
-#include "include/core/SkMaskFilter.h"
+#include "core/SkMaskFilter.h"
 
 /** \class GrSDFMaskFilter
 

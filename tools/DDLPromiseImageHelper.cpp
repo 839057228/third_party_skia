@@ -7,18 +7,18 @@
 
 #include "tools/DDLPromiseImageHelper.h"
 
-#include "include/core/SkDeferredDisplayListRecorder.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkSerialProcs.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/GrYUVABackendTextures.h"
-#include "src/codec/SkCodecImageGenerator.h"
-#include "src/core/SkCachedData.h"
-#include "src/core/SkMipmap.h"
-#include "src/core/SkTaskGroup.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/image/SkImage_Base.h"
-#include "src/image/SkImage_GpuYUVA.h"
+#include "core/SkDeferredDisplayListRecorder.h"
+#include "core/SkPicture.h"
+#include "core/SkSerialProcs.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrYUVABackendTextures.h"
+#include "codec/SkCodecImageGenerator.h"
+#include "core/SkCachedData.h"
+#include "core/SkMipmap.h"
+#include "core/SkTaskGroup.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "image/SkImage_Base.h"
+#include "image/SkImage_GpuYUVA.h"
 
 DDLPromiseImageHelper::PromiseImageInfo::PromiseImageInfo(int index,
                                                           uint32_t originalUniqueID,

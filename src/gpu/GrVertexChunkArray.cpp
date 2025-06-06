@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrVertexChunkArray.h"
+#include "gpu/GrVertexChunkArray.h"
 
-#include "src/gpu/GrMeshDrawTarget.h"
+#include "gpu/GrMeshDrawTarget.h"
 
 GrVertexChunkBuilder::~GrVertexChunkBuilder() {
     if (!fChunks->empty()) {

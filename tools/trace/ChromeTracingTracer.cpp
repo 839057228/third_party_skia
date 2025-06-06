@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkStream.h"
-#include "include/private/SkThreadID.h"
-#include "src/core/SkOSFile.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/utils/SkJSONWriter.h"
-#include "src/utils/SkOSPath.h"
+#include "core/SkStream.h"
+#include "private/SkThreadID.h"
+#include "core/SkOSFile.h"
+#include "core/SkTraceEvent.h"
+#include "utils/SkJSONWriter.h"
+#include "utils/SkOSPath.h"
 #include "tools/trace/ChromeTracingTracer.h"
 
 #include <chrono>

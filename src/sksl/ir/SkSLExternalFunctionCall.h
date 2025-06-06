@@ -8,10 +8,10 @@
 #ifndef SKSL_EXTERNALFUNCTIONCALL
 #define SKSL_EXTERNALFUNCTIONCALL
 
-#include "include/private/SkTArray.h"
-#include "src/sksl/ir/SkSLExpression.h"
-#include "src/sksl/ir/SkSLExternalFunction.h"
-#include "src/sksl/ir/SkSLFunctionDeclaration.h"
+#include "private/SkTArray.h"
+#include "sksl/ir/SkSLExpression.h"
+#include "sksl/ir/SkSLExternalFunction.h"
+#include "sksl/ir/SkSLFunctionDeclaration.h"
 
 namespace SkSL {
 

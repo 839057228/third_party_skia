@@ -8,13 +8,13 @@
 #ifndef GrXferProcessor_DEFINED
 #define GrXferProcessor_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "src/gpu/GrBlend.h"
-#include "src/gpu/GrNonAtomicRef.h"
-#include "src/gpu/GrProcessor.h"
-#include "src/gpu/GrProcessorAnalysis.h"
-#include "src/gpu/GrSurfaceProxyView.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/GrTypes.h"
+#include "gpu/GrBlend.h"
+#include "gpu/GrNonAtomicRef.h"
+#include "gpu/GrProcessor.h"
+#include "gpu/GrProcessorAnalysis.h"
+#include "gpu/GrSurfaceProxyView.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
 class GrGLSLXPFragmentBuilder;
 class GrGLSLProgramDataManager;

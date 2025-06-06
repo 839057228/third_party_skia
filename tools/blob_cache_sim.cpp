@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColor.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkSurface.h"
-#include "src/core/SkRemoteGlyphCache.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkTextBlobTrace.h"
+#include "core/SkColor.h"
+#include "core/SkStream.h"
+#include "core/SkSurface.h"
+#include "core/SkRemoteGlyphCache.h"
+#include "core/SkScalerContext.h"
+#include "core/SkTextBlobTrace.h"
 
 #include <iostream>
 #include <string>

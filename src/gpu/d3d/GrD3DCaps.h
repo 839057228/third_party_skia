@@ -9,10 +9,10 @@
 #ifndef GrD3DCaps_DEFINED
 #define GrD3DCaps_DEFINED
 
-#include "src/gpu/GrCaps.h"
+#include "gpu/GrCaps.h"
 
-#include "include/gpu/d3d/GrD3DTypes.h"
-#include "src/gpu/d3d/GrD3DAttachment.h"
+#include "gpu/d3d/GrD3DTypes.h"
+#include "gpu/d3d/GrD3DAttachment.h"
 
 class GrShaderCaps;
 

@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPaint.h"
-#include "src/core/SkRemoteGlyphCache.h"
-#include "src/core/SkScalerCache.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/core/SkTypeface_remote.h"
+#include "core/SkPaint.h"
+#include "core/SkRemoteGlyphCache.h"
+#include "core/SkScalerCache.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkTraceEvent.h"
+#include "core/SkTypeface_remote.h"
 
 SkScalerContextProxy::SkScalerContextProxy(sk_sp<SkTypeface> tf,
                                            const SkScalerContextEffects& effects,

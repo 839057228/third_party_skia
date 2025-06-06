@@ -3,11 +3,11 @@
 
 #include "tools/skottie_ios_app/SkMetalViewBridge.h"
 
-#include "include/core/SkSurface.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrContextOptions.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/mtl/GrMtlTypes.h"
+#include "core/SkSurface.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/mtl/GrMtlTypes.h"
 
 #import <Metal/Metal.h>
 #import <MetalKit/MetalKit.h>

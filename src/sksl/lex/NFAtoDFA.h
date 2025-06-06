@@ -7,10 +7,10 @@
 #ifndef NFAtoDFA_DEFINED
 #define NFAtoDFA_DEFINED
 
-#include "src/sksl/lex/DFA.h"
-#include "src/sksl/lex/DFAState.h"
-#include "src/sksl/lex/NFA.h"
-#include "src/sksl/lex/NFAState.h"
+#include "sksl/lex/DFA.h"
+#include "sksl/lex/DFAState.h"
+#include "sksl/lex/NFA.h"
+#include "sksl/lex/NFAState.h"
 
 #include <algorithm>
 #include <climits>

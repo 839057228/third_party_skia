@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/ir/SkSLSymbolTable.h"
+#include "sksl/ir/SkSLSymbolTable.h"
 
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/ir/SkSLSymbolAlias.h"
-#include "src/sksl/ir/SkSLType.h"
-#include "src/sksl/ir/SkSLUnresolvedFunction.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/ir/SkSLSymbolAlias.h"
+#include "sksl/ir/SkSLType.h"
+#include "sksl/ir/SkSLUnresolvedFunction.h"
 
 namespace SkSL {
 

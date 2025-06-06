@@ -16,13 +16,13 @@
 #ifndef GrVkMemoryReclaimer_DEFINED
 #define GrVkMemoryReclaimer_DEFINED
 
-#include "include/gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkTypes.h"
 
-#include "include/core/SkExecutor.h"
+#include "core/SkExecutor.h"
 
-#include "src/gpu/vk/GrVkImage.h"
-#include "src/gpu/vk/GrVkImageView.h"
-#include "src/gpu/vk/GrVkBuffer.h"
+#include "gpu/vk/GrVkImage.h"
+#include "gpu/vk/GrVkImageView.h"
+#include "gpu/vk/GrVkBuffer.h"
 
 enum class ItemType {
     BUFFER,

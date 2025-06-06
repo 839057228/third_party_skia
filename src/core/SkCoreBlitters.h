@@ -8,12 +8,12 @@
 #ifndef SkCoreBlitters_DEFINED
 #define SkCoreBlitters_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "src/core/SkBlitRow.h"
-#include "src/core/SkBlitter.h"
-#include "src/core/SkXfermodePriv.h"
-#include "src/shaders/SkBitmapProcShader.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkPaint.h"
+#include "core/SkBlitRow.h"
+#include "core/SkBlitter.h"
+#include "core/SkXfermodePriv.h"
+#include "shaders/SkBitmapProcShader.h"
+#include "shaders/SkShaderBase.h"
 
 class SkRasterBlitter : public SkBlitter {
 public:

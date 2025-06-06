@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/sksl/DSLSymbols.h"
+#include "sksl/DSLSymbols.h"
 
-#include "src/sksl/SkSLCompiler.h"
-#include "src/sksl/SkSLThreadContext.h"
-#include "src/sksl/dsl/priv/DSLWriter.h"
-#include "src/sksl/ir/SkSLVariable.h"
+#include "sksl/SkSLCompiler.h"
+#include "sksl/SkSLThreadContext.h"
+#include "sksl/dsl/priv/DSLWriter.h"
+#include "sksl/ir/SkSLVariable.h"
 
 namespace SkSL {
 

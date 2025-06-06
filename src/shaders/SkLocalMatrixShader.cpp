@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkTLazy.h"
-#include "src/core/SkVM.h"
-#include "src/shaders/SkLocalMatrixShader.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkTLazy.h"
+#include "core/SkVM.h"
+#include "shaders/SkLocalMatrixShader.h"
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/effects/GrMatrixEffect.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/effects/GrMatrixEffect.h"
 #endif
 
 #if SK_SUPPORT_GPU

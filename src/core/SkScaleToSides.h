@@ -8,8 +8,8 @@
 #ifndef SkScaleToSides_DEFINED
 #define SkScaleToSides_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
 
 #include <cmath>
 #include <utility>

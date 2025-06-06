@@ -8,7 +8,7 @@
 #ifndef GrMockRenderTask_DEFINED
 #define GrMockRenderTask_DEFINED
 
-#include "src/gpu/GrRenderTask.h"
+#include "gpu/GrRenderTask.h"
 
 class GrMockRenderTask : public GrRenderTask {
 public:

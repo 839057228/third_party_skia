@@ -8,9 +8,9 @@
 #ifndef GrVkSecondaryCBDrawContext_DEFINED
 #define GrVkSecondaryCBDrawContext_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/core/SkTypes.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurfaceProps.h"
+#include "core/SkTypes.h"
 
 class GrBackendSemaphore;
 class GrRecordingContext;

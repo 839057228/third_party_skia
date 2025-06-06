@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/ports/SkFontMgr_empty.h"
-#include "src/ports/SkFontMgr_custom.h"
+#include "ports/SkFontMgr_empty.h"
+#include "ports/SkFontMgr_custom.h"
 
 class EmptyFontLoader : public SkFontMgr_Custom::SystemFontLoader {
 public:

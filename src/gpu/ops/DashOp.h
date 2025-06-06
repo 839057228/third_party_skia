@@ -8,8 +8,8 @@
 #ifndef DashOp_DEFINED
 #define DashOp_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "src/gpu/ops/GrOp.h"
+#include "gpu/GrTypes.h"
+#include "gpu/ops/GrOp.h"
 
 class GrPaint;
 class GrRecordingContext;

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/lex/NFAtoDFA.h"
-#include "src/sksl/lex/RegexParser.h"
-#include "src/sksl/lex/TransitionTable.h"
+#include "sksl/lex/NFAtoDFA.h"
+#include "sksl/lex/RegexParser.h"
+#include "sksl/lex/TransitionTable.h"
 
 #include <fstream>
 #include <sstream>

@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkData.h"
-#include "include/private/SkTemplates.h"
-#include "include/third_party/skcms/skcms.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkOpts.h"
+#include "core/SkColorSpace.h"
+#include "core/SkData.h"
+#include "private/SkTemplates.h"
+#include "third_party/skcms/skcms.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkOpts.h"
 
 bool SkColorSpacePrimaries::toXYZD50(skcms_Matrix3x3* toXYZ_D50) const {
     return skcms_PrimariesToXYZD50(fRX, fRY, fGX, fGY, fBX, fBY, fWX, fWY, toXYZ_D50);

@@ -7,12 +7,12 @@
 #ifndef GrBackendTextureImageGenerator_DEFINED
 #define GrBackendTextureImageGenerator_DEFINED
 
-#include "include/core/SkImageGenerator.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/private/GrResourceKey.h"
-#include "include/private/SkMutex.h"
-#include "src/gpu/GrTexture.h"
+#include "core/SkImageGenerator.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "private/GrResourceKey.h"
+#include "private/SkMutex.h"
+#include "gpu/GrTexture.h"
 
 class GrSemaphore;
 

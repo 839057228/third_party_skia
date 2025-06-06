@@ -8,8 +8,8 @@
 #ifndef SkBlender_DEFINED
 #define SkBlender_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkFlattenable.h"
+#include "core/SkBlendMode.h"
+#include "core/SkFlattenable.h"
 
 /**
  * SkBlender represents a custom blend function in the Skia pipeline. When an SkBlender is

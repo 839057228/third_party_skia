@@ -18,7 +18,7 @@
 
 #include <stddef.h>
 
-#include "modules/skparagraph/include/DartTypes.h"
+#include "skparagraph/include/DartTypes.h"
 #include "RunBase.h"
 
 namespace skia {

@@ -7,17 +7,17 @@
 
 #include "tools/gpu/TestOps.h"
 
-#include "src/core/SkPointPriv.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrMemoryPool.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelper.h"
+#include "core/SkPointPriv.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrMemoryPool.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLVarying.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelper.h"
 
 namespace {
 

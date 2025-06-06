@@ -8,9 +8,9 @@
 #ifndef GrRenderTaskCluster_DEFINED
 #define GrRenderTaskCluster_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
-#include "src/core/SkTInternalLList.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
+#include "core/SkTInternalLList.h"
 
 class GrRenderTask;
 

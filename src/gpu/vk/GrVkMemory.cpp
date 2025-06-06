@@ -4,17 +4,17 @@
 * Use of this source code is governed by a BSD-style license that can be
 * found in the LICENSE file.
 */
-#include "src/gpu/vk/GrVkMemory.h"
+#include "gpu/vk/GrVkMemory.h"
 
 #ifdef NOT_BUILD_FOR_OHOS_SDK
 #include <parameters.h>
 #endif
 
-#include "include/core/SkExecutor.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/core/SkUtils.h"
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "core/SkExecutor.h"
+#include "core/SkTraceEvent.h"
+#include "core/SkUtils.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkUtil.h"
 
 #define VK_CALL(GPU, X) GR_VK_CALL((GPU)->vkInterface(), X)
 

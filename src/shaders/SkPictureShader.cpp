@@ -5,34 +5,34 @@
  * found in the LICENSE file.
  */
 
-#include "src/shaders/SkPictureShader.h"
+#include "shaders/SkPictureShader.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/private/SkImageInfoPriv.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkImagePriv.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkMatrixUtils.h"
-#include "src/core/SkPicturePriv.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkResourceCache.h"
-#include "src/core/SkVM.h"
-#include "src/shaders/SkBitmapProcShader.h"
-#include "src/shaders/SkImageShader.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "private/SkImageInfoPriv.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkImagePriv.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkMatrixUtils.h"
+#include "core/SkPicturePriv.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkResourceCache.h"
+#include "core/SkVM.h"
+#include "shaders/SkBitmapProcShader.h"
+#include "shaders/SkImageShader.h"
 #include <atomic>
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrColorInfo.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/effects/GrTextureEffect.h"
-#include "src/image/SkImage_Base.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrColorInfo.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/SkGr.h"
+#include "gpu/effects/GrTextureEffect.h"
+#include "image/SkImage_Base.h"
 #endif
 
 sk_sp<SkShader> SkPicture::makeShader(SkTileMode tmx, SkTileMode tmy, SkFilterMode filter,
@@ -361,7 +361,7 @@ void SkPictureShader::PictureShaderContext::shadeSpan(int x, int y, SkPMColor ds
 
 #if SK_SUPPORT_GPU
 
-#include "src/gpu/GrProxyProvider.h"
+#include "gpu/GrProxyProvider.h"
 
 std::unique_ptr<GrFragmentProcessor> SkPictureShader::asFragmentProcessor(
         const GrFPArgs& args) const {

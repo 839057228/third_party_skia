@@ -3,9 +3,9 @@
 
 #include "tools/skottie_ios_app/SkiaContext.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkTime.h"
-#include "include/utils/mac/SkCGUtils.h"
+#include "core/SkCanvas.h"
+#include "core/SkTime.h"
+#include "utils/mac/SkCGUtils.h"
 
 #import <UIKit/UIKit.h>
 

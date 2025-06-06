@@ -8,9 +8,9 @@
 #ifndef SkStrokeAndFillPathEffect_DEFINED
 #define SkStrokeAndFillPathEffect_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathEffect.h"
-#include "include/pathops/SkPathOps.h"
+#include "core/SkPaint.h"
+#include "core/SkPathEffect.h"
+#include "pathops/SkPathOps.h"
 
 class SK_API SkStrokeAndFillPathEffect {
 public:

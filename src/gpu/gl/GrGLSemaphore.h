@@ -8,9 +8,9 @@
 #ifndef GrGLSemaphore_DEFINED
 #define GrGLSemaphore_DEFINED
 
-#include "include/gpu/GrBackendSemaphore.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrSemaphore.h"
+#include "gpu/GrBackendSemaphore.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrSemaphore.h"
 
 class GrGLGpu;
 

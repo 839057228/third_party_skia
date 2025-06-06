@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFGradientShader.h"
+#include "pdf/SkPDFGradientShader.h"
 
 #include "include/docs/SkPDFDocument.h"
-#include "src/core/SkOpts.h"
-#include "src/pdf/SkPDFDocumentPriv.h"
-#include "src/pdf/SkPDFFormXObject.h"
-#include "src/pdf/SkPDFGraphicState.h"
-#include "src/pdf/SkPDFResourceDict.h"
-#include "src/pdf/SkPDFTypes.h"
-#include "src/pdf/SkPDFUtils.h"
+#include "core/SkOpts.h"
+#include "pdf/SkPDFDocumentPriv.h"
+#include "pdf/SkPDFFormXObject.h"
+#include "pdf/SkPDFGraphicState.h"
+#include "pdf/SkPDFResourceDict.h"
+#include "pdf/SkPDFTypes.h"
+#include "pdf/SkPDFUtils.h"
 
 static uint32_t hash(const SkShader::GradientInfo& v) {
     uint32_t buffer[] = {

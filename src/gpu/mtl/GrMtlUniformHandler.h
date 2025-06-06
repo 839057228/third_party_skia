@@ -8,9 +8,9 @@
 #ifndef GrMtlUniformHandler_DEFINED
 #define GrMtlUniformHandler_DEFINED
 
-#include "src/core/SkTBlockList.h"
-#include "src/gpu/GrShaderVar.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "core/SkTBlockList.h"
+#include "gpu/GrShaderVar.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
 #include <vector>
 

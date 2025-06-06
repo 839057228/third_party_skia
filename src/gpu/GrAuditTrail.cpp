@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrAuditTrail.h"
-#include "src/gpu/ops/GrOp.h"
+#include "gpu/GrAuditTrail.h"
+#include "gpu/ops/GrOp.h"
 
 const int GrAuditTrail::kGrAuditTrailInvalidID = -1;
 
@@ -136,7 +136,7 @@ void GrAuditTrail::fullReset() {
 }
 
 #ifdef SK_ENABLE_DUMP_GPU
-#include "src/utils/SkJSONWriter.h"
+#include "utils/SkJSONWriter.h"
 
 template <typename T>
 void GrAuditTrail::JsonifyTArray(SkJSONWriter& writer, const char* name, const T& array) {

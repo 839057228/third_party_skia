@@ -7,7 +7,7 @@
 
 #include "tools/sk_app/WindowContext.h"
 
-#include "include/gpu/GrDirectContext.h"
+#include "gpu/GrDirectContext.h"
 #ifdef SK_GRAPHITE_ENABLED
 #include "experimental/graphite/include/Context.h"
 #endif

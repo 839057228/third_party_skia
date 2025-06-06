@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkMacros.h"
-#include "src/core/SkEdgeClipper.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkLineClipper.h"
+#include "private/SkMacros.h"
+#include "core/SkEdgeClipper.h"
+#include "core/SkGeometry.h"
+#include "core/SkLineClipper.h"
 
 #include <utility>
 
@@ -558,7 +558,7 @@ void sk_assert_monotonic_x(const SkPoint pts[], int count) {
 }
 #endif
 
-#include "src/core/SkPathPriv.h"
+#include "core/SkPathPriv.h"
 
 void SkEdgeClipper::ClipPath(const SkPath& path, const SkRect& clip, bool canCullToTheRight,
                              void (*consume)(SkEdgeClipper*, bool newCtr, void* ctx), void* ctx) {

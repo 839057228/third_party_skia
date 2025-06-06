@@ -12,7 +12,7 @@
 
 #include <android/native_window_jni.h>
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 
 #include "tools/sk_app/Application.h"
 #include "tools/sk_app/Window.h"

@@ -7,10 +7,10 @@
 #ifndef SkPathOpsCurve_DEFINE
 #define SkPathOpsCurve_DEFINE
 
-#include "src/pathops/SkIntersections.h"
+#include "pathops/SkIntersections.h"
 
 #ifndef SK_RELEASE
-#include "include/core/SkPath.h"
+#include "core/SkPath.h"
 #endif
 
 struct SkPathOpsBounds;

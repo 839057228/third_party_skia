@@ -5,34 +5,34 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkDevice.h"
+#include "core/SkDevice.h"
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkDrawable.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkPathMeasure.h"
-#include "include/core/SkRSXform.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkVertices.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkGlyphRun.h"
-#include "src/core/SkImageFilterCache.h"
-#include "src/core/SkImageFilter_Base.h"
-#include "src/core/SkImagePriv.h"
-#include "src/core/SkLatticeIter.h"
-#include "src/core/SkMarkerStack.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkPathPriv.h"
-#include "src/core/SkRasterClip.h"
-#include "src/core/SkRectPriv.h"
-#include "src/core/SkSpecialImage.h"
-#include "src/core/SkTLazy.h"
-#include "src/core/SkTextBlobPriv.h"
-#include "src/image/SkImage_Base.h"
-#include "src/shaders/SkLocalMatrixShader.h"
-#include "src/utils/SkPatchUtils.h"
+#include "core/SkColorFilter.h"
+#include "core/SkDrawable.h"
+#include "core/SkImageFilter.h"
+#include "core/SkPathMeasure.h"
+#include "core/SkRSXform.h"
+#include "core/SkShader.h"
+#include "core/SkVertices.h"
+#include "private/SkTo.h"
+#include "core/SkDraw.h"
+#include "core/SkGlyphRun.h"
+#include "core/SkImageFilterCache.h"
+#include "core/SkImageFilter_Base.h"
+#include "core/SkImagePriv.h"
+#include "core/SkLatticeIter.h"
+#include "core/SkMarkerStack.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkOpts.h"
+#include "core/SkPathPriv.h"
+#include "core/SkRasterClip.h"
+#include "core/SkRectPriv.h"
+#include "core/SkSpecialImage.h"
+#include "core/SkTLazy.h"
+#include "core/SkTextBlobPriv.h"
+#include "image/SkImage_Base.h"
+#include "shaders/SkLocalMatrixShader.h"
+#include "utils/SkPatchUtils.h"
 
 SkBaseDevice::SkBaseDevice(const SkImageInfo& info, const SkSurfaceProps& surfaceProps)
         : SkMatrixProvider(/* localToDevice = */ SkMatrix::I())
@@ -396,7 +396,7 @@ bool SkBaseDevice::peekPixels(SkPixmap* pmap) {
 
 //////////////////////////////////////////////////////////////////////////////////////////
 
-#include "src/core/SkUtils.h"
+#include "core/SkUtils.h"
 
 
 // TODO: This does not work for arbitrary shader DAGs (when there is no single leaf local matrix).

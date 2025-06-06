@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkCompressedDataUtils.h"
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrSurface.h"
-#include "src/gpu/GrTexture.h"
+#include "core/SkCompressedDataUtils.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrSurface.h"
+#include "gpu/GrTexture.h"
 
-#include "src/core/SkMathPriv.h"
-#include "src/gpu/SkGr.h"
+#include "core/SkMathPriv.h"
+#include "gpu/SkGr.h"
 
 size_t GrSurface::ComputeSize(const GrBackendFormat& format,
                               SkISize dimensions,

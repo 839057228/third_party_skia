@@ -8,11 +8,11 @@
 #ifndef SkRasterClip_DEFINED
 #define SkRasterClip_DEFINED
 
-#include "include/core/SkClipOp.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkShader.h"
-#include "include/private/SkMacros.h"
-#include "src/core/SkAAClip.h"
+#include "core/SkClipOp.h"
+#include "core/SkRegion.h"
+#include "core/SkShader.h"
+#include "private/SkMacros.h"
+#include "core/SkAAClip.h"
 
 class SkRRect;
 

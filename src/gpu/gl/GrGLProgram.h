@@ -9,12 +9,12 @@
 #ifndef GrGLProgram_DEFINED
 #define GrGLProgram_DEFINED
 
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrXferProcessor.h"
-#include "src/gpu/gl/GrGLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrXferProcessor.h"
+#include "gpu/gl/GrGLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
 #include <vector>
 

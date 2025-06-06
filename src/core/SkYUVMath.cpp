@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkM44.h"
-#include "src/core/SkYUVMath.h"
+#include "core/SkM44.h"
+#include "core/SkYUVMath.h"
 
 // in SkColorMatrix order (row-major)
 // Created by running SkColorMatrix_DumpYUVMatrixTables()

@@ -8,7 +8,7 @@
 #ifndef SkSVGDefs_DEFINED
 #define SkSVGDefs_DEFINED
 
-#include "modules/svg/include/SkSVGHiddenContainer.h"
+#include "svg/include/SkSVGHiddenContainer.h"
 
 class SkSVGDefs : public SkSVGHiddenContainer {
 public:

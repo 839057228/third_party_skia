@@ -8,12 +8,12 @@
 #ifndef SkPromiseImageTexture_DEFINED
 #define SkPromiseImageTexture_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if SK_SUPPORT_GPU
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/private/GrResourceKey.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrBackendSurface.h"
+#include "private/GrResourceKey.h"
 /**
  * This type is used to fulfill textures for PromiseImages. Once an instance is returned from a
  * PromiseImageTextureFulfillProc the GrBackendTexture it wraps must remain valid until the

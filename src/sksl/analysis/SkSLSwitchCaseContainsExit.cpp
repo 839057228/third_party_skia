@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLAnalysis.h"
+#include "sksl/SkSLAnalysis.h"
 
-#include "include/private/SkSLStatement.h"
-#include "src/sksl/analysis/SkSLProgramVisitor.h"
+#include "private/SkSLStatement.h"
+#include "sksl/analysis/SkSLProgramVisitor.h"
 
 namespace SkSL {
 namespace {

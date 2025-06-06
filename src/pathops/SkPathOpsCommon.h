@@ -7,8 +7,8 @@
 #ifndef SkPathOpsCommon_DEFINED
 #define SkPathOpsCommon_DEFINED
 
-#include "include/private/SkTDArray.h"
-#include "src/pathops/SkOpAngle.h"
+#include "private/SkTDArray.h"
+#include "pathops/SkOpAngle.h"
 
 class SkOpCoincidence;
 class SkOpContour;

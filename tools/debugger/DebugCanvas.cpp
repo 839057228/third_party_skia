@@ -7,24 +7,24 @@
 
 #include "tools/debugger/DebugCanvas.h"
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkTextBlob.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/utils/SkPaintFilterCanvas.h"
-#include "src/core/SkCanvasPriv.h"
-#include "src/core/SkRectPriv.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/utils/SkJSONWriter.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPicture.h"
+#include "core/SkPoint.h"
+#include "core/SkTextBlob.h"
+#include "gpu/GrDirectContext.h"
+#include "utils/SkPaintFilterCanvas.h"
+#include "core/SkCanvasPriv.h"
+#include "core/SkRectPriv.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "utils/SkJSONWriter.h"
 #include "tools/debugger/DebugLayerManager.h"
 #include "tools/debugger/DrawCommand.h"
 
 #include <string>
 
 #if SK_GPU_V1
-#include "src/gpu/GrAuditTrail.h"
+#include "gpu/GrAuditTrail.h"
 #endif
 
 #define SKDEBUGCANVAS_VERSION 1

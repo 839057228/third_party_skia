@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/gl/GrGLGLSL.h"
-#include "src/gpu/gl/GrGLUtil.h"
+#include "gpu/gl/GrGLGLSL.h"
+#include "gpu/gl/GrGLUtil.h"
 
 bool GrGLGetGLSLGeneration(const GrGLDriverInfo& info, GrGLSLGeneration* generation) {
     SkASSERT(generation);

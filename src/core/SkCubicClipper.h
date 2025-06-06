@@ -9,8 +9,8 @@
 #ifndef SkCubicClipper_DEFINED
 #define SkCubicClipper_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
 
 /** This class is initialized with a clip rectangle, and then can be fed cubics,
     which must already be monotonic in Y.

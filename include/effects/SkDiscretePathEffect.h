@@ -8,7 +8,7 @@
 #ifndef SkDiscretePathEffect_DEFINED
 #define SkDiscretePathEffect_DEFINED
 
-#include "include/core/SkPathEffect.h"
+#include "core/SkPathEffect.h"
 
 /** \class SkDiscretePathEffect
 

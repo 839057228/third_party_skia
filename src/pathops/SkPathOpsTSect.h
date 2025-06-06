@@ -7,12 +7,12 @@
 #ifndef SkPathOpsTSect_DEFINED
 #define SkPathOpsTSect_DEFINED
 
-#include "include/private/SkMacros.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/pathops/SkIntersections.h"
-#include "src/pathops/SkPathOpsBounds.h"
-#include "src/pathops/SkPathOpsRect.h"
-#include "src/pathops/SkPathOpsTCurve.h"
+#include "private/SkMacros.h"
+#include "core/SkArenaAlloc.h"
+#include "pathops/SkIntersections.h"
+#include "pathops/SkPathOpsBounds.h"
+#include "pathops/SkPathOpsRect.h"
+#include "pathops/SkPathOpsTCurve.h"
 
 #include <utility>
 

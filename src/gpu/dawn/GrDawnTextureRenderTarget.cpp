@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/dawn/GrDawnTextureRenderTarget.h"
+#include "gpu/dawn/GrDawnTextureRenderTarget.h"
 
-#include "include/core/SkTraceMemoryDump.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/dawn/GrDawnGpu.h"
+#include "core/SkTraceMemoryDump.h"
+#include "gpu/GrTexture.h"
+#include "gpu/dawn/GrDawnGpu.h"
 
 GrDawnTextureRenderTarget::GrDawnTextureRenderTarget(GrDawnGpu* gpu,
                                                      SkISize dimensions,

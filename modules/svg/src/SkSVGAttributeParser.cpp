@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkTPin.h"
-#include "include/utils/SkParse.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "private/SkTPin.h"
+#include "utils/SkParse.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGTypes.h"
 
 namespace {
 

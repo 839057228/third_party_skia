@@ -12,8 +12,8 @@
 #include <jni.h>
 #include <sys/stat.h>
 
-#include "include/core/SkStream.h"
-#include "include/private/SkTo.h"
+#include "core/SkStream.h"
+#include "private/SkTo.h"
 #include "tools/ResourceFactory.h"
 
 #include "tools/skqp/src/skqp.h"

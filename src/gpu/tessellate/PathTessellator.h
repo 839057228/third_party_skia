@@ -8,14 +8,14 @@
 #ifndef tessellate_PathTessellator_DEFINED
 #define tessellate_PathTessellator_DEFINED
 
-#include "src/gpu/tessellate/Tessellation.h"
+#include "gpu/tessellate/Tessellation.h"
 
 class SkPath;
 
 #if SK_GPU_V1
 
-#include "src/gpu/GrVertexChunkArray.h"
-#include "src/gpu/tessellate/PatchWriter.h"
+#include "gpu/GrVertexChunkArray.h"
+#include "gpu/tessellate/PatchWriter.h"
 
 class GrGpuBuffer;
 class GrMeshDrawTarget;

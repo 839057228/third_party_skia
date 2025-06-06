@@ -8,10 +8,10 @@
 #ifndef GrMatrixEffect_DEFINED
 #define GrMatrixEffect_DEFINED
 
-#include "include/core/SkM44.h"
-#include "include/core/SkTypes.h"
+#include "core/SkM44.h"
+#include "core/SkTypes.h"
 
-#include "src/gpu/GrFragmentProcessor.h"
+#include "gpu/GrFragmentProcessor.h"
 
 class GrMatrixEffect : public GrFragmentProcessor {
 public:

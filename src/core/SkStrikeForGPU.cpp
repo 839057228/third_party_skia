@@ -7,9 +7,9 @@
 
 
 
-#include "src/core/SkStrikeForGPU.h"
+#include "core/SkStrikeForGPU.h"
 
-#include "src/core/SkGlyphRunPainter.h"
+#include "core/SkGlyphRunPainter.h"
 
 bool SkStrikeForGPU::CanDrawAsMask(const SkGlyph& glyph) {
     return FitsInAtlas(glyph);

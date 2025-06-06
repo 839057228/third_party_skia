@@ -8,11 +8,11 @@
 #ifndef GrMtlSemaphore_DEFINED
 #define GrMtlSemaphore_DEFINED
 
-#include "include/gpu/GrBackendSemaphore.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrManagedResource.h"
-#include "src/gpu/GrSemaphore.h"
-#include "src/gpu/mtl/GrMtlUtil.h"
+#include "gpu/GrBackendSemaphore.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrManagedResource.h"
+#include "gpu/GrSemaphore.h"
+#include "gpu/mtl/GrMtlUtil.h"
 
 #include <Metal/Metal.h>
 

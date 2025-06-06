@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/xml/SkDOM.h"
+#include "xml/SkDOM.h"
 
 #include <memory>
 
-#include "include/core/SkStream.h"
-#include "include/private/SkTo.h"
-#include "src/xml/SkXMLParser.h"
-#include "src/xml/SkXMLWriter.h"
+#include "core/SkStream.h"
+#include "private/SkTo.h"
+#include "xml/SkXMLParser.h"
+#include "xml/SkXMLWriter.h"
 
 bool SkXMLParser::parse(const SkDOM& dom, const SkDOMNode* node) {
     const char* elemName = dom.getName(node);
@@ -151,7 +151,7 @@ const char* SkDOM::AttrIter::next(const char** value) {
 
 //////////////////////////////////////////////////////////////////////////////
 
-#include "src/xml/SkDOMParser.h"
+#include "xml/SkDOMParser.h"
 
 const SkDOM::Node* SkDOM::build(SkStream& docStream) {
     SkDOMParser parser(&fAlloc);
@@ -233,7 +233,7 @@ int SkDOM::countChildren(const Node* node, const char elem[]) const {
 
 //////////////////////////////////////////////////////////////////////////
 
-#include "include/utils/SkParse.h"
+#include "utils/SkParse.h"
 
 bool SkDOM::findS32(const Node* node, const char name[], int32_t* value) const {
     const char* vstr = this->findAttr(node, name);

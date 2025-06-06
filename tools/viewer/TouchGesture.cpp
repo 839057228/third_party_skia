@@ -7,8 +7,8 @@
 
 #include <algorithm>
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkTime.h"
+#include "core/SkMatrix.h"
+#include "core/SkTime.h"
 #include "tools/viewer/TouchGesture.h"
 
 #define DISCRETIZE_TRANSLATE_TO_AVOID_FLICKER   true

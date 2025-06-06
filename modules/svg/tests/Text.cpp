@@ -7,8 +7,8 @@
 
 #include <vector>
 
-#include "include/utils/SkNoDrawCanvas.h"
-#include "modules/svg/src/SkSVGTextPriv.h"
+#include "utils/SkNoDrawCanvas.h"
+#include "svg/src/SkSVGTextPriv.h"
 #include "tests/Test.h"
 
 DEF_TEST(Svg_Text_PosProvider, r) {

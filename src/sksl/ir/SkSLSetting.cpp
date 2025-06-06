@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/ir/SkSLSetting.h"
+#include "sksl/ir/SkSLSetting.h"
 
-#include "include/sksl/SkSLErrorReporter.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/ir/SkSLLiteral.h"
-#include "src/sksl/ir/SkSLVariableReference.h"
+#include "sksl/SkSLErrorReporter.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/ir/SkSLLiteral.h"
+#include "sksl/ir/SkSLVariableReference.h"
 
 namespace SkSL {
 

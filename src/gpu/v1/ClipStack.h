@@ -8,14 +8,14 @@
 #ifndef ClipStack_DEFINED
 #define ClipStack_DEFINED
 
-#include "include/core/SkClipOp.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkShader.h"
-#include "include/private/GrResourceKey.h"
-#include "src/core/SkTBlockList.h"
-#include "src/gpu/GrClip.h"
-#include "src/gpu/GrSurfaceProxyView.h"
-#include "src/gpu/geometry/GrShape.h"
+#include "core/SkClipOp.h"
+#include "core/SkMatrix.h"
+#include "core/SkShader.h"
+#include "private/GrResourceKey.h"
+#include "core/SkTBlockList.h"
+#include "gpu/GrClip.h"
+#include "gpu/GrSurfaceProxyView.h"
+#include "gpu/geometry/GrShape.h"
 
 class GrAppliedClip;
 class GrProxyProvider;

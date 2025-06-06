@@ -8,7 +8,7 @@
 #ifndef SkTBlockList_DEFINED
 #define SkTBlockList_DEFINED
 
-#include "src/core/SkBlockAllocator.h"
+#include "core/SkBlockAllocator.h"
 
 #include <type_traits>
 

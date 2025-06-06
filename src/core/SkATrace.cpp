@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkATrace.h"
+#include "core/SkATrace.h"
 
-#include "src/core/SkTraceEvent.h"
+#include "core/SkTraceEvent.h"
 
-#include "src/core/SkTraceEventCommon.h"
+#include "core/SkTraceEventCommon.h"
 
 #ifdef SK_BUILD_FOR_ANDROID
 #include <dlfcn.h>

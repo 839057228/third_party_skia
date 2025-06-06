@@ -7,13 +7,13 @@
 
 #include "tools/viewer/ImGuiLayer.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkSwizzle.h"
-#include "include/core/SkTime.h"
-#include "include/core/SkVertices.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkPixmap.h"
+#include "core/SkSurface.h"
+#include "core/SkSwizzle.h"
+#include "core/SkTime.h"
+#include "core/SkVertices.h"
 
 #include "imgui.h"
 

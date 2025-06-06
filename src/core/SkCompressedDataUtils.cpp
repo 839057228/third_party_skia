@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkCompressedDataUtils.h"
+#include "core/SkCompressedDataUtils.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkData.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkTPin.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkMipmap.h"
+#include "core/SkBitmap.h"
+#include "core/SkColorPriv.h"
+#include "core/SkData.h"
+#include "private/SkColorData.h"
+#include "private/SkTPin.h"
+#include "core/SkMathPriv.h"
+#include "core/SkMipmap.h"
 
 struct ETC1Block {
     uint32_t fHigh;

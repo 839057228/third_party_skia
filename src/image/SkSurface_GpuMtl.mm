@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/mtl/GrMtlTypes.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrResourceProviderPriv.h"
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
-#include "src/image/SkSurface_Gpu.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/mtl/GrMtlTypes.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrResourceProviderPriv.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
+#include "image/SkSurface_Gpu.h"
 
 #if SK_SUPPORT_GPU
 
-#include "src/gpu/GrSurface.h"
-#include "src/gpu/mtl/GrMtlTextureRenderTarget.h"
+#include "gpu/GrSurface.h"
+#include "gpu/mtl/GrMtlTextureRenderTarget.h"
 
 #ifdef SK_METAL
 #import <Metal/Metal.h>

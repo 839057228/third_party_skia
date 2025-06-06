@@ -11,12 +11,12 @@
 #include <unordered_map>
 #include <unordered_set>
 
-#include "include/private/SkSpinlock.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkDescriptor.h"
-#include "src/core/SkScalerCache.h"
-#include "src/core/SkStrikeForGPU.h"
-#include "src/core/SkStrikeSpec.h"
+#include "private/SkSpinlock.h"
+#include "private/SkTemplates.h"
+#include "core/SkDescriptor.h"
+#include "core/SkScalerCache.h"
+#include "core/SkStrikeForGPU.h"
+#include "core/SkStrikeSpec.h"
 
 class SkTraceMemoryDump;
 class SkStrikeCache;

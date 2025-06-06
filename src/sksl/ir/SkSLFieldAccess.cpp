@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/ir/SkSLFieldAccess.h"
-#include "src/sksl/ir/SkSLMethodReference.h"
-#include "src/sksl/ir/SkSLSetting.h"
-#include "src/sksl/ir/SkSLSymbolTable.h"
-#include "src/sksl/ir/SkSLUnresolvedFunction.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/ir/SkSLFieldAccess.h"
+#include "sksl/ir/SkSLMethodReference.h"
+#include "sksl/ir/SkSLSetting.h"
+#include "sksl/ir/SkSLSymbolTable.h"
+#include "sksl/ir/SkSLUnresolvedFunction.h"
 
 namespace SkSL {
 

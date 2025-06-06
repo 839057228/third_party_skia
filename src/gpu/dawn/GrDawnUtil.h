@@ -8,7 +8,7 @@
 #ifndef GrDawnUtil_DEFINED
 #define GrDawnUtil_DEFINED
 
-#include "include/private/GrTypesPriv.h"
+#include "private/GrTypesPriv.h"
 #include "dawn/webgpu_cpp.h"
 
 size_t GrDawnBytesPerBlock(wgpu::TextureFormat format);

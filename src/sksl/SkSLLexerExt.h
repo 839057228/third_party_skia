@@ -17,7 +17,7 @@
  *****************************************************************************************/
 #ifndef SKSL_Lexer
 #define SKSL_Lexer
-#include "include/core/SkStringView.h"
+#include "core/SkStringView.h"
 #include <cstddef>
 #include <cstdint>
 namespace SkSL {

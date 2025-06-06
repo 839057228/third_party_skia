@@ -7,7 +7,7 @@
 
 #include "tools/CrashHandler.h"
 
-#include "src/core/SkLeanWindows.h"
+#include "core/SkLeanWindows.h"
 
 #include <stdlib.h>
 
@@ -153,7 +153,7 @@
     #elif defined(SK_BUILD_FOR_WIN)
 
         #include <DbgHelp.h>
-        #include "include/private/SkMalloc.h"
+        #include "private/SkMalloc.h"
 
         static const struct {
             const char* name;

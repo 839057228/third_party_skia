@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLPool.h"
+#include "sksl/SkSLPool.h"
 
-#include "include/private/SkSLDefines.h"
+#include "private/SkSLDefines.h"
 
 #define VLOG(...) // printf(__VA_ARGS__)
 

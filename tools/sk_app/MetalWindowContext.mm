@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkSurface.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/mtl/GrMtlBackendContext.h"
-#include "include/gpu/mtl/GrMtlTypes.h"
-#include "src/core/SkMathPriv.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/image/SkImage_Base.h"
+#include "core/SkCanvas.h"
+#include "core/SkSurface.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/mtl/GrMtlBackendContext.h"
+#include "gpu/mtl/GrMtlTypes.h"
+#include "core/SkMathPriv.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "image/SkImage_Base.h"
 #include "tools/sk_app/MetalWindowContext.h"
 
 using sk_app::DisplayParams;

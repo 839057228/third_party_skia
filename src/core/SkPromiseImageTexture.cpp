@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPromiseImageTexture.h"
+#include "core/SkPromiseImageTexture.h"
 
 #if SK_SUPPORT_GPU
-#include "src/core/SkMessageBus.h"
+#include "core/SkMessageBus.h"
 
 std::atomic<uint32_t> SkPromiseImageTexture::gUniqueID{1};
 

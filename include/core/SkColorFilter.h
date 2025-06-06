@@ -8,9 +8,9 @@
 #ifndef SkColorFilter_DEFINED
 #define SkColorFilter_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkFlattenable.h"
+#include "core/SkBlendMode.h"
+#include "core/SkColor.h"
+#include "core/SkFlattenable.h"
 
 class SkColorMatrix;
 

@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/geometry/GrPathUtils.h"
+#include "gpu/geometry/GrPathUtils.h"
 
-#include "include/gpu/GrTypes.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkPointPriv.h"
-#include "src/core/SkUtils.h"
-#include "src/gpu/tessellate/WangsFormula.h"
+#include "gpu/GrTypes.h"
+#include "core/SkMathPriv.h"
+#include "core/SkPointPriv.h"
+#include "core/SkUtils.h"
+#include "gpu/tessellate/WangsFormula.h"
 
 static const SkScalar kMinCurveTol = 0.0001f;
 

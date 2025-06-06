@@ -2,9 +2,9 @@
 #ifndef ParagraphPainter_DEFINED
 #define ParagraphPainter_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkTextBlob.h"
+#include "core/SkPaint.h"
+#include "core/SkRRect.h"
+#include "core/SkTextBlob.h"
 #include "drawing.h"
 
 #include <optional>

@@ -8,9 +8,9 @@
 #ifndef GrGLSLProgramDataManager_DEFINED
 #define GrGLSLProgramDataManager_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkNoncopyable.h"
-#include "src/gpu/GrResourceHandle.h"
+#include "core/SkTypes.h"
+#include "private/SkNoncopyable.h"
+#include "gpu/GrResourceHandle.h"
 
 class SkMatrix;
 class SkM44;

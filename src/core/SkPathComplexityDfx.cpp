@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "src/core/SkPathComplexityDfx.h"
-#include "src/core/SkTraceEvent.h"
+#include "core/SkPathComplexityDfx.h"
+#include "core/SkTraceEvent.h"
 
 #ifdef SK_ENABLE_PATH_COMPLEXITY_DFX
 constexpr int PATH_TRACE_LEVEL = 1;

@@ -8,9 +8,9 @@
 #ifndef GrGLSLUniformHandler_DEFINED
 #define GrGLSLUniformHandler_DEFINED
 
-#include "src/gpu/GrShaderVar.h"
-#include "src/gpu/GrSwizzle.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/GrShaderVar.h"
+#include "gpu/GrSwizzle.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
 
 // variable names beginning with this prefix will not be mangled
 #define GR_NO_MANGLE_PREFIX "sk_"

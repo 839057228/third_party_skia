@@ -10,10 +10,10 @@
 #ifndef SkDrawLooper_DEFINED
 #define SkDrawLooper_DEFINED
 
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkPoint.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkColor.h"
+#include "core/SkFlattenable.h"
+#include "core/SkPoint.h"
 #include <functional>  // std::function
 
 #ifndef SK_SUPPORT_LEGACY_DRAWLOOPER

@@ -9,12 +9,12 @@
 
 #include <float.h>  // for FLT_EPSILON
 
-#include "include/core/SkPath.h"
-#include "include/core/SkScalar.h"
+#include "core/SkPath.h"
+#include "core/SkScalar.h"
 #include "include/pathops/SkPathOps.h"
-#include "include/private/SkFloatingPoint.h"
-#include "include/private/SkSafe_math.h"
-#include "src/pathops/SkPathOpsDebug.h"
+#include "private/SkFloatingPoint.h"
+#include "private/SkSafe_math.h"
+#include "pathops/SkPathOpsDebug.h"
 
 enum SkPathOpsMask {
     kWinding_PathOpsMask = -1,

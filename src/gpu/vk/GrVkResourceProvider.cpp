@@ -5,20 +5,20 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/vk/GrVkResourceProvider.h"
+#include "gpu/vk/GrVkResourceProvider.h"
 
-#include "include/gpu/GrDirectContext.h"
-#include "src/core/SkTaskGroup.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrSamplerState.h"
-#include "src/gpu/GrStencilSettings.h"
-#include "src/gpu/vk/GrVkCommandBuffer.h"
-#include "src/gpu/vk/GrVkCommandPool.h"
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkPipeline.h"
-#include "src/gpu/vk/GrVkRenderTarget.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/GrDirectContext.h"
+#include "core/SkTaskGroup.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrSamplerState.h"
+#include "gpu/GrStencilSettings.h"
+#include "gpu/vk/GrVkCommandBuffer.h"
+#include "gpu/vk/GrVkCommandPool.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkPipeline.h"
+#include "gpu/vk/GrVkRenderTarget.h"
+#include "gpu/vk/GrVkUtil.h"
 
 GrVkResourceProvider::GrVkResourceProvider(GrVkGpu* gpu)
     : fGpu(gpu)

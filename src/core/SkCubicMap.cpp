@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCubicMap.h"
-#include "include/private/SkNx.h"
-#include "include/private/SkTPin.h"
-#include "src/core/SkOpts.h"
+#include "core/SkCubicMap.h"
+#include "private/SkNx.h"
+#include "private/SkTPin.h"
+#include "core/SkOpts.h"
 
 //#define CUBICMAP_TRACK_MAX_ERROR
 
 #ifdef CUBICMAP_TRACK_MAX_ERROR
-#include "src/pathops/SkPathOpsCubic.h"
+#include "pathops/SkPathOpsCubic.h"
 #endif
 
 static inline bool nearly_zero(SkScalar x) {

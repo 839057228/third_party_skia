@@ -7,15 +7,15 @@
 
 #include <memory>
 
-#include "src/gpu/gl/GrGLGpu.h"
+#include "gpu/gl/GrGLGpu.h"
 
-#include "include/gpu/GrContextOptions.h"
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrProcessor.h"
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/gl/builders/GrGLProgramBuilder.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrProcessor.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/gl/builders/GrGLProgramBuilder.h"
 
 struct GrGLGpu::ProgramCache::Entry {
     Entry(sk_sp<GrGLProgram> program)

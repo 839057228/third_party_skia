@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkMatrix.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkBitmapCache.h"
-#include "src/core/SkMipmap.h"
-#include "src/core/SkMipmapAccessor.h"
-#include "src/image/SkImage_Base.h"
+#include "core/SkBitmap.h"
+#include "core/SkMatrix.h"
+#include "private/SkTemplates.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkBitmapCache.h"
+#include "core/SkMipmap.h"
+#include "core/SkMipmapAccessor.h"
+#include "image/SkImage_Base.h"
 
 // Try to load from the base image, or from the cache
 static sk_sp<const SkMipmap> try_load_mips(const SkImage_Base* image) {

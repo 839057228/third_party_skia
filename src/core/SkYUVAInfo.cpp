@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkYUVAInfo.h"
-#include "src/core/SkSafeMath.h"
-#include "src/core/SkYUVAInfoLocation.h"
+#include "core/SkYUVAInfo.h"
+#include "core/SkSafeMath.h"
+#include "core/SkYUVAInfoLocation.h"
 
 #include <algorithm>
 

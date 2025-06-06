@@ -8,9 +8,9 @@
 #ifndef GrMtlFramebuffer_DEFINED
 #define GrMtlFramebuffer_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "include/gpu/mtl/GrMtlTypes.h"
-#include "include/private/GrTypesPriv.h"
+#include "gpu/GrTypes.h"
+#include "gpu/mtl/GrMtlTypes.h"
+#include "private/GrTypesPriv.h"
 
 class GrMtlAttachment;
 

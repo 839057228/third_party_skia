@@ -8,11 +8,11 @@
 #ifndef SkSurface_Base_DEFINED
 #define SkSurface_Base_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkDeferredDisplayList.h"
-#include "include/core/SkSurface.h"
-#include "src/core/SkImagePriv.h"
-#include "src/core/SkSurfacePriv.h"
+#include "core/SkCanvas.h"
+#include "core/SkDeferredDisplayList.h"
+#include "core/SkSurface.h"
+#include "core/SkImagePriv.h"
+#include "core/SkSurfacePriv.h"
 
 class SkSurface_Base : public SkSurface {
 public:

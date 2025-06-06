@@ -8,8 +8,8 @@
 #ifndef GrStagingBufferManager_DEFINED
 #define GrStagingBufferManager_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/gpu/GrGpuBuffer.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrGpuBuffer.h"
 #include <vector>
 
 class GrGpu;

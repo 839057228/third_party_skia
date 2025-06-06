@@ -10,7 +10,7 @@
 #include <cstdint>
 #include <string>
 
-#include "include/core/SkBitmap.h"
+#include "core/SkBitmap.h"
 
 #include "tools/skqp/src/skqp.h"
 

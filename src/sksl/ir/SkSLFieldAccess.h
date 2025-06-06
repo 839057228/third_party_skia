@@ -8,8 +8,8 @@
 #ifndef SKSL_FIELDACCESS
 #define SKSL_FIELDACCESS
 
-#include "src/sksl/SkSLUtil.h"
-#include "src/sksl/ir/SkSLExpression.h"
+#include "sksl/SkSLUtil.h"
+#include "sksl/ir/SkSLExpression.h"
 
 namespace SkSL {
 

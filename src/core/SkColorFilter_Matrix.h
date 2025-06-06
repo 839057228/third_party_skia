@@ -8,7 +8,7 @@
 #ifndef SkColorFilter_Matrix_DEFINED
 #define SkColorFilter_Matrix_DEFINED
 
-#include "src/core/SkColorFilterBase.h"
+#include "core/SkColorFilterBase.h"
 
 class SkColorFilter_Matrix : public SkColorFilterBase {
 public:

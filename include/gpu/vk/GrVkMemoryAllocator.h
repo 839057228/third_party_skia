@@ -8,10 +8,10 @@
 #ifndef GrVkMemoryAllocator_DEFINED
 #define GrVkMemoryAllocator_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/gpu/GrTypes.h"
-#include "include/gpu/vk/GrVkTypes.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "gpu/GrTypes.h"
+#include "gpu/vk/GrVkTypes.h"
 
 class GrVkMemoryAllocator : public SkRefCnt {
 public:

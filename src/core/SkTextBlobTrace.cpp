@@ -1,14 +1,14 @@
 // Copyright 2019 Google LLC.
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "src/core/SkTextBlobTrace.h"
+#include "core/SkTextBlobTrace.h"
 
-#include "include/core/SkTextBlob.h"
-#include "src/core/SkFontPriv.h"
-#include "src/core/SkPtrRecorder.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkTextBlobPriv.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkTextBlob.h"
+#include "core/SkFontPriv.h"
+#include "core/SkPtrRecorder.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkTextBlobPriv.h"
+#include "core/SkWriteBuffer.h"
 
 std::vector<SkTextBlobTrace::Record> SkTextBlobTrace::CreateBlobTrace(SkStream* stream) {
     std::vector<SkTextBlobTrace::Record> trace;

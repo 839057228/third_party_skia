@@ -8,8 +8,8 @@
 #ifndef SkPngEncoder_DEFINED
 #define SkPngEncoder_DEFINED
 
-#include "include/core/SkDataTable.h"
-#include "include/encode/SkEncoder.h"
+#include "core/SkDataTable.h"
+#include "encode/SkEncoder.h"
 
 class SkPngEncoderMgr;
 class SkWStream;

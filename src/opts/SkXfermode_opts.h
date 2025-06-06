@@ -8,10 +8,10 @@
 #ifndef Sk4pxXfermode_DEFINED
 #define Sk4pxXfermode_DEFINED
 
-#include "include/private/SkNx.h"
-#include "src/core/Sk4px.h"
-#include "src/core/SkMSAN.h"
-#include "src/core/SkXfermodePriv.h"
+#include "private/SkNx.h"
+#include "core/Sk4px.h"
+#include "core/SkMSAN.h"
+#include "core/SkXfermodePriv.h"
 
 #ifdef SK_FORCE_RASTER_PIPELINE_BLITTER
 

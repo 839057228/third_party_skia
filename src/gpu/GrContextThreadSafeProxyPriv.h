@@ -8,11 +8,11 @@
 #ifndef GrContextThreadSafeProxyPriv_DEFINED
 #define GrContextThreadSafeProxyPriv_DEFINED
 
-#include "include/gpu/GrContextThreadSafeProxy.h"
-#include "include/private/GrContext_Base.h"
+#include "gpu/GrContextThreadSafeProxy.h"
+#include "private/GrContext_Base.h"
 
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/text/GrTextBlobCache.h"
+#include "gpu/GrCaps.h"
+#include "gpu/text/GrTextBlobCache.h"
 
 /**
  * Class that adds methods to GrContextThreadSafeProxy that are only intended for use internal to

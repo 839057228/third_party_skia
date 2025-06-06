@@ -6,8 +6,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/gl/GrGLInterface.h"
-#include "src/utils/win/SkWGL.h"
+#include "gpu/gl/GrGLInterface.h"
+#include "utils/win/SkWGL.h"
 #include "tools/sk_app/GLWindowContext.h"
 #include "tools/sk_app/win/WindowContextFactory_win.h"
 

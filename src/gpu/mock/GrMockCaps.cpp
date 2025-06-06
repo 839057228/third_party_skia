@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/mock/GrMockCaps.h"
+#include "gpu/mock/GrMockCaps.h"
 
-#include "src/core/SkMathPriv.h"
-#include "src/gpu/GrProgramDesc.h"
+#include "core/SkMathPriv.h"
+#include "gpu/GrProgramDesc.h"
 
 int GrMockCaps::getRenderTargetSampleCount(int requestCount, GrColorType ct) const {
     requestCount = std::max(requestCount, 1);

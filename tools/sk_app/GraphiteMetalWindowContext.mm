@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkSurface.h"
-#include "src/core/SkMathPriv.h"
+#include "core/SkSurface.h"
+#include "core/SkMathPriv.h"
 #include "tools/sk_app/GraphiteMetalWindowContext.h"
 
 #include "experimental/graphite/include/Context.h"

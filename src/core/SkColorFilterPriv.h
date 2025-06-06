@@ -8,7 +8,7 @@
 #ifndef SkColorFilterPriv_DEFINED
 #define SkColorFilterPriv_DEFINED
 
-#include "include/core/SkColorFilter.h"
+#include "core/SkColorFilter.h"
 
 class SkColorFilterPriv {
 public:

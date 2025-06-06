@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFlattenable.h"
-#include "src/core/SkPtrRecorder.h"
-#include "src/core/SkReadBuffer.h"
+#include "core/SkFlattenable.h"
+#include "core/SkPtrRecorder.h"
+#include "core/SkReadBuffer.h"
 
 #include <algorithm>
 

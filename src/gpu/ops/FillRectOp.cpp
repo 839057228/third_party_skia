@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/FillRectOp.h"
+#include "gpu/ops/FillRectOp.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrOpsTypes.h"
-#include "src/gpu/GrPaint.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/geometry/GrQuad.h"
-#include "src/gpu/geometry/GrQuadBuffer.h"
-#include "src/gpu/geometry/GrQuadUtils.h"
-#include "src/gpu/glsl/GrGLSLColorSpaceXformHelper.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
-#include "src/gpu/ops/GrMeshDrawOp.h"
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelperWithStencil.h"
-#include "src/gpu/ops/QuadPerEdgeAA.h"
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrOpsTypes.h"
+#include "gpu/GrPaint.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/SkGr.h"
+#include "gpu/geometry/GrQuad.h"
+#include "gpu/geometry/GrQuadBuffer.h"
+#include "gpu/geometry/GrQuadUtils.h"
+#include "gpu/glsl/GrGLSLColorSpaceXformHelper.h"
+#include "gpu/glsl/GrGLSLVarying.h"
+#include "gpu/ops/GrMeshDrawOp.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelperWithStencil.h"
+#include "gpu/ops/QuadPerEdgeAA.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
 
 namespace {
 
@@ -575,8 +575,8 @@ uint32_t skgpu::v1::FillRectOp::ClassID() {
     return FillRectOpImpl::ClassID();
 }
 
-#include "src/gpu/GrDrawOpTest.h"
-#include "src/gpu/SkGr.h"
+#include "gpu/GrDrawOpTest.h"
+#include "gpu/SkGr.h"
 
 GR_DRAW_OP_TEST_DEFINE(FillRectOp) {
     SkMatrix viewMatrix = GrTest::TestMatrixInvertible(random);

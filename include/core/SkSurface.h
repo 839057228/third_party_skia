@@ -8,13 +8,13 @@
 #ifndef SkSurface_DEFINED
 #define SkSurface_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurfaceProps.h"
+#include "core/SkImage.h"
+#include "core/SkPixmap.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurfaceProps.h"
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrTypes.h"
+#include "gpu/GrTypes.h"
 #endif
 
 #if defined(SK_BUILD_FOR_ANDROID) && __ANDROID_API__ >= 26
@@ -22,7 +22,7 @@
 #endif
 
 #ifdef SK_METAL
-#include "include/gpu/mtl/GrMtlTypes.h"
+#include "gpu/mtl/GrMtlTypes.h"
 #endif
 
 class SkCanvas;

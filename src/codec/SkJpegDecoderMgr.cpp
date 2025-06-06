@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkJpegDecoderMgr.h"
+#include "codec/SkJpegDecoderMgr.h"
 
-#include "src/codec/SkJpegUtility.h"
+#include "codec/SkJpegUtility.h"
 
 #ifdef SK_BUILD_FOR_ANDROID_FRAMEWORK
     #include "include/android/SkAndroidFrameworkUtils.h"

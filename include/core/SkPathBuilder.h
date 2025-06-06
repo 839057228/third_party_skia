@@ -8,10 +8,10 @@
 #ifndef SkPathBuilder_DEFINED
 #define SkPathBuilder_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathTypes.h"
-#include "include/private/SkTDArray.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkPathTypes.h"
+#include "private/SkTDArray.h"
 
 class SK_API SkPathBuilder {
 public:
