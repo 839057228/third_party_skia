@@ -24,6 +24,7 @@ static_library("skresources") {
   ]
   if (use_oh_skia) {
     include_dirs = [ "${skia_root_dir}" ]
+    include_dirs += skia_public_include_dirs
     deps -= [ "../..:skia" ]
   }
 }
