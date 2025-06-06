@@ -8,13 +8,13 @@
 #ifndef GrDawnProgramDataManager_DEFINED
 #define GrDawnProgramDataManager_DEFINED
 
-#include "src/gpu/GrUniformDataManager.h"
+#include "gpu/GrUniformDataManager.h"
 
-#include "src/gpu/GrSPIRVUniformHandler.h"
-#include "src/gpu/dawn/GrDawnRingBuffer.h"
+#include "gpu/GrSPIRVUniformHandler.h"
+#include "gpu/dawn/GrDawnRingBuffer.h"
 #include "dawn/webgpu_cpp.h"
 
-#include "src/core/SkAutoMalloc.h"
+#include "core/SkAutoMalloc.h"
 
 class GrDawnGpu;
 class GrDawnUniformBuffer;

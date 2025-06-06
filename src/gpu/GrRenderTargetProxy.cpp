@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrRenderTargetProxy.h"
+#include "gpu/GrRenderTargetProxy.h"
 
-#include "src/core/SkMathPriv.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrGpuResourcePriv.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrSurface.h"
-#include "src/gpu/GrSurfaceProxyPriv.h"
-#include "src/gpu/GrTextureRenderTargetProxy.h"
+#include "core/SkMathPriv.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrGpuResourcePriv.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrSurface.h"
+#include "gpu/GrSurfaceProxyPriv.h"
+#include "gpu/GrTextureRenderTargetProxy.h"
 
 #ifdef SK_DEBUG
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrDirectContextPriv.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrDirectContextPriv.h"
 #endif
 
 // Deferred version

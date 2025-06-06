@@ -8,8 +8,8 @@
 #ifndef GrDawnTextureRenderTarget_DEFINED
 #define GrDawnTextureRenderTarget_DEFINED
 
-#include "src/gpu/dawn/GrDawnRenderTarget.h"
-#include "src/gpu/dawn/GrDawnTexture.h"
+#include "gpu/dawn/GrDawnRenderTarget.h"
+#include "gpu/dawn/GrDawnTexture.h"
 
 class GrDawnGpu;
 

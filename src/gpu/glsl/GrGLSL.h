@@ -8,7 +8,7 @@
 #ifndef GrGLSL_DEFINED
 #define GrGLSL_DEFINED
 
-#include "include/private/GrTypesPriv.h"
+#include "private/GrTypesPriv.h"
 
 class GrShaderCaps;
 

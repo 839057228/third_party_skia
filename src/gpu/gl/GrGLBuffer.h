@@ -8,8 +8,8 @@
 #ifndef GrGLBuffer_DEFINED
 #define GrGLBuffer_DEFINED
 
-#include "include/gpu/gl/GrGLTypes.h"
-#include "src/gpu/GrGpuBuffer.h"
+#include "gpu/gl/GrGLTypes.h"
+#include "gpu/GrGpuBuffer.h"
 
 class GrGLGpu;
 class GrGLCaps;

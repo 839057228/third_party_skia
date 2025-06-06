@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkSurface.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkSurface.h"
 
-#include "include/c/sk_canvas.h"
-#include "include/c/sk_data.h"
-#include "include/c/sk_image.h"
-#include "include/c/sk_paint.h"
-#include "include/c/sk_path.h"
-#include "include/c/sk_picture.h"
-#include "include/c/sk_surface.h"
-#include "src/c/sk_types_priv.h"
+#include "c/sk_canvas.h"
+#include "c/sk_data.h"
+#include "c/sk_image.h"
+#include "c/sk_paint.h"
+#include "c/sk_path.h"
+#include "c/sk_picture.h"
+#include "c/sk_surface.h"
+#include "c/sk_types_priv.h"
 
 const struct {
     sk_pixelgeometry_t fC;

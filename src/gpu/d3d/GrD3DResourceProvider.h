@@ -8,18 +8,18 @@
 #ifndef GrD3DResourceProvider_DEFINED
 #define GrD3DResourceProvider_DEFINED
 
-#include "include/gpu/d3d/GrD3DTypes.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTHash.h"
-#include "src/core/SkLRUCache.h"
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/GrRingBuffer.h"
-#include "src/gpu/d3d/GrD3DCommandSignature.h"
-#include "src/gpu/d3d/GrD3DCpuDescriptorManager.h"
-#include "src/gpu/d3d/GrD3DDescriptorTableManager.h"
-#include "src/gpu/d3d/GrD3DPipeline.h"
-#include "src/gpu/d3d/GrD3DRootSignature.h"
-#include "src/gpu/d3d/GrD3DUtil.h"
+#include "gpu/d3d/GrD3DTypes.h"
+#include "private/SkTArray.h"
+#include "private/SkTHash.h"
+#include "core/SkLRUCache.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/GrRingBuffer.h"
+#include "gpu/d3d/GrD3DCommandSignature.h"
+#include "gpu/d3d/GrD3DCpuDescriptorManager.h"
+#include "gpu/d3d/GrD3DDescriptorTableManager.h"
+#include "gpu/d3d/GrD3DPipeline.h"
+#include "gpu/d3d/GrD3DRootSignature.h"
+#include "gpu/d3d/GrD3DUtil.h"
 
 #include <memory>
 

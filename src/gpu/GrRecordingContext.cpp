@@ -5,26 +5,26 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/GrRecordingContext.h"
+#include "gpu/GrRecordingContext.h"
 
-#include "include/gpu/GrContextThreadSafeProxy.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/gpu/GrAuditTrail.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrContextThreadSafeProxyPriv.h"
-#include "src/gpu/GrDrawingManager.h"
-#include "src/gpu/GrMemoryPool.h"
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/SurfaceContext.h"
-#include "src/gpu/effects/GrSkSLFP.h"
-#include "src/gpu/text/GrTextBlob.h"
-#include "src/gpu/text/GrTextBlobCache.h"
+#include "gpu/GrContextThreadSafeProxy.h"
+#include "core/SkArenaAlloc.h"
+#include "gpu/GrAuditTrail.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrContextThreadSafeProxyPriv.h"
+#include "gpu/GrDrawingManager.h"
+#include "gpu/GrMemoryPool.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/SkGr.h"
+#include "gpu/SurfaceContext.h"
+#include "gpu/effects/GrSkSLFP.h"
+#include "gpu/text/GrTextBlob.h"
+#include "gpu/text/GrTextBlobCache.h"
 
 #if SK_GPU_V1
-#include "src/gpu/ops/AtlasTextOp.h"
+#include "gpu/ops/AtlasTextOp.h"
 #endif
 
 GrRecordingContext::ProgramData::ProgramData(std::unique_ptr<const GrProgramDesc> desc,
@@ -180,7 +180,7 @@ bool GrRecordingContext::colorTypeSupportedAsImage(SkColorType colorType) const 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 #ifdef SK_ENABLE_DUMP_GPU
-#include "src/utils/SkJSONWriter.h"
+#include "utils/SkJSONWriter.h"
 
 void GrRecordingContext::dumpJSON(SkJSONWriter* writer) const {
     writer->beginObject();

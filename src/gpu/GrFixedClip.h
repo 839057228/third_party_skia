@@ -8,9 +8,9 @@
 #ifndef GrFixedClip_DEFINED
 #define GrFixedClip_DEFINED
 
-#include "src/gpu/GrClip.h"
-#include "src/gpu/GrScissorState.h"
-#include "src/gpu/GrWindowRectsState.h"
+#include "gpu/GrClip.h"
+#include "gpu/GrScissorState.h"
+#include "gpu/GrWindowRectsState.h"
 
 /**
  * Implements GrHardClip with scissor and window rectangles.

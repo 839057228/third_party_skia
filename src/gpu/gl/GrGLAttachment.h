@@ -8,8 +8,8 @@
 #ifndef GrGLMtlAttachment_DEFINED
 #define GrGLMtlAttachment_DEFINED
 
-#include "include/gpu/gl/GrGLInterface.h"
-#include "src/gpu/GrAttachment.h"
+#include "gpu/gl/GrGLInterface.h"
+#include "gpu/GrAttachment.h"
 
 class GrGLGpu;
 

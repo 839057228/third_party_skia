@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/dawn/GrDawnRingBuffer.h"
+#include "gpu/dawn/GrDawnRingBuffer.h"
 
-#include "src/gpu/dawn/GrDawnGpu.h"
-#include "src/gpu/dawn/GrDawnUtil.h"
+#include "gpu/dawn/GrDawnGpu.h"
+#include "gpu/dawn/GrDawnUtil.h"
 
 namespace {
     const int kDefaultSize = 64 * 1024;

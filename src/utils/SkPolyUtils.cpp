@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/utils/SkPolyUtils.h"
+#include "utils/SkPolyUtils.h"
 
 #include <limits>
 
-#include "include/private/SkNx.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkPointPriv.h"
-#include "src/core/SkTDPQueue.h"
-#include "src/core/SkTInternalLList.h"
+#include "private/SkNx.h"
+#include "private/SkTArray.h"
+#include "private/SkTemplates.h"
+#include "core/SkPointPriv.h"
+#include "core/SkTDPQueue.h"
+#include "core/SkTInternalLList.h"
 
 //////////////////////////////////////////////////////////////////////////////////
 // Helper data structures and functions

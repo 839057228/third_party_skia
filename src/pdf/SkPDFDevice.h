@@ -8,20 +8,20 @@
 #ifndef SkPDFDevice_DEFINED
 #define SkPDFDevice_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkTHash.h"
-#include "src/core/SkClipStack.h"
-#include "src/core/SkClipStackDevice.h"
-#include "src/core/SkTextBlobPriv.h"
-#include "src/pdf/SkKeyedImage.h"
-#include "src/pdf/SkPDFGraphicStackState.h"
-#include "src/pdf/SkPDFTypes.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
+#include "core/SkPaint.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkStream.h"
+#include "private/SkTHash.h"
+#include "core/SkClipStack.h"
+#include "core/SkClipStackDevice.h"
+#include "core/SkTextBlobPriv.h"
+#include "pdf/SkKeyedImage.h"
+#include "pdf/SkPDFGraphicStackState.h"
+#include "pdf/SkPDFTypes.h"
 
 #include <vector>
 

@@ -7,11 +7,11 @@
 #ifndef SkIntersections_DEFINE
 #define SkIntersections_DEFINE
 
-#include "src/pathops/SkPathOpsConic.h"
-#include "src/pathops/SkPathOpsCubic.h"
-#include "src/pathops/SkPathOpsLine.h"
-#include "src/pathops/SkPathOpsPoint.h"
-#include "src/pathops/SkPathOpsQuad.h"
+#include "pathops/SkPathOpsConic.h"
+#include "pathops/SkPathOpsCubic.h"
+#include "pathops/SkPathOpsLine.h"
+#include "pathops/SkPathOpsPoint.h"
+#include "pathops/SkPathOpsQuad.h"
 
 class SkIntersections {
 public:

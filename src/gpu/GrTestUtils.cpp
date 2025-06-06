@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrTestUtils.h"
+#include "gpu/GrTestUtils.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkRRect.h"
-#include "src/core/SkRectPriv.h"
-#include "src/gpu/GrColorInfo.h"
-#include "src/gpu/GrProcessorUnitTest.h"
-#include "src/gpu/GrStyle.h"
-#include "src/utils/SkDashPathPriv.h"
+#include "core/SkMatrix.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkRRect.h"
+#include "core/SkRectPriv.h"
+#include "gpu/GrColorInfo.h"
+#include "gpu/GrProcessorUnitTest.h"
+#include "gpu/GrStyle.h"
+#include "utils/SkDashPathPriv.h"
 
 #if GR_TEST_UTILS
 

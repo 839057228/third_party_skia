@@ -8,8 +8,8 @@
 #ifndef SkSafeMath_DEFINED
 #define SkSafeMath_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkTFitsIn.h"
+#include "core/SkTypes.h"
+#include "private/SkTFitsIn.h"
 #include <limits>
 
 // SkSafeMath always check that a series of operations do not overflow.

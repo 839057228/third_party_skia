@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPoint3.h"
-#include "include/private/SkNx.h"
-#include "include/private/SkTPin.h"
-#include "include/private/SkVx.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPointPriv.h"
+#include "core/SkMatrix.h"
+#include "core/SkPoint3.h"
+#include "private/SkNx.h"
+#include "private/SkTPin.h"
+#include "private/SkVx.h"
+#include "core/SkGeometry.h"
+#include "core/SkPointPriv.h"
 
 #include <algorithm>
 #include <tuple>
@@ -1135,7 +1135,7 @@ SkScalar SkFindCubicCusp(const SkPoint src[4]) {
     return -1;
 }
 
-#include "src/pathops/SkPathOpsCubic.h"
+#include "pathops/SkPathOpsCubic.h"
 
 typedef int (SkDCubic::*InterceptProc)(double intercept, double roots[3]) const;
 

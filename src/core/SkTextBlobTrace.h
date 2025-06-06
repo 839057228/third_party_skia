@@ -3,14 +3,14 @@
 #ifndef SkTextBlobTrace_DEFINED
 #define SkTextBlobTrace_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTextBlob.h"
-#include "src/core/SkGlyphRun.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkPaint.h"
+#include "core/SkPoint.h"
+#include "core/SkStream.h"
+#include "core/SkTextBlob.h"
+#include "core/SkGlyphRun.h"
+#include "core/SkWriteBuffer.h"
 
 #include <cstdint>
 #include <vector>

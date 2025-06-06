@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkExecutor.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkSemaphore.h"
-#include "include/private/SkSpinlock.h"
-#include "include/private/SkTArray.h"
+#include "core/SkExecutor.h"
+#include "private/SkMutex.h"
+#include "private/SkSemaphore.h"
+#include "private/SkSpinlock.h"
+#include "private/SkTArray.h"
 #include <deque>
 #include <thread>
 
 #if defined(SK_BUILD_FOR_WIN)
-    #include "src/core/SkLeanWindows.h"
+    #include "core/SkLeanWindows.h"
     static int num_cores() {
         SYSTEM_INFO sysinfo;
         GetNativeSystemInfo(&sysinfo);

@@ -8,9 +8,9 @@
 #ifndef GrStrikeCache_DEFINED
 #define GrStrikeCache_DEFINED
 
-#include "include/private/SkTHash.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkStrikeSpec.h"
+#include "private/SkTHash.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkStrikeSpec.h"
 
 class GrGlyph;
 class GrStrikeCache;

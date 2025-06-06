@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "src/shaders/SkImageShader.h"
+#include "shaders/SkImageShader.h"
 
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkMipmapAccessor.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkSamplingPriv.h"
-#include "src/core/SkScopeExit.h"
-#include "src/core/SkVM.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/image/SkImage_Base.h"
-#include "src/shaders/SkBitmapProcShader.h"
-#include "src/shaders/SkEmptyShader.h"
-#include "src/shaders/SkTransformShader.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkMipmapAccessor.h"
+#include "core/SkOpts.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkSamplingPriv.h"
+#include "core/SkScopeExit.h"
+#include "core/SkVM.h"
+#include "core/SkWriteBuffer.h"
+#include "image/SkImage_Base.h"
+#include "shaders/SkBitmapProcShader.h"
+#include "shaders/SkEmptyShader.h"
+#include "shaders/SkTransformShader.h"
 
 SkM44 SkImageShader::CubicResamplerMatrix(float B, float C) {
 #if 0
@@ -271,8 +271,8 @@ sk_sp<SkShader> SkImageShader::Make(sk_sp<SkImage> image,
 
 #if SK_SUPPORT_GPU
 
-#include "src/gpu/GrColorInfo.h"
-#include "src/gpu/effects/GrBlendFragmentProcessor.h"
+#include "gpu/GrColorInfo.h"
+#include "gpu/effects/GrBlendFragmentProcessor.h"
 
 std::unique_ptr<GrFragmentProcessor> SkImageShader::asFragmentProcessor(
         const GrFPArgs& args) const {
@@ -306,7 +306,7 @@ std::unique_ptr<GrFragmentProcessor> SkImageShader::asFragmentProcessor(
 #endif
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-#include "src/core/SkImagePriv.h"
+#include "core/SkImagePriv.h"
 
 sk_sp<SkShader> SkMakeBitmapShaderForPaint(const SkPaint& paint, const SkBitmap& src,
                                            SkTileMode tmx, SkTileMode tmy,

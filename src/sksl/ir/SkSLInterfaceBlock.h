@@ -10,10 +10,10 @@
 
 #include <memory>
 
-#include "include/core/SkStringView.h"
-#include "include/private/SkSLProgramElement.h"
-#include "src/sksl/ir/SkSLSymbolTable.h"
-#include "src/sksl/ir/SkSLVarDeclarations.h"
+#include "core/SkStringView.h"
+#include "private/SkSLProgramElement.h"
+#include "sksl/ir/SkSLSymbolTable.h"
+#include "sksl/ir/SkSLVarDeclarations.h"
 
 namespace SkSL {
 

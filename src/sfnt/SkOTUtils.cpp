@@ -7,17 +7,17 @@
 
 #include <array>
 
-#include "src/sfnt/SkOTUtils.h"
+#include "sfnt/SkOTUtils.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkAdvancedTypefaceMetrics.h"
-#include "src/core/SkEndian.h"
-#include "src/sfnt/SkOTTableTypes.h"
-#include "src/sfnt/SkOTTable_head.h"
-#include "src/sfnt/SkOTTable_name.h"
-#include "src/sfnt/SkSFNTHeader.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
+#include "private/SkTo.h"
+#include "core/SkAdvancedTypefaceMetrics.h"
+#include "core/SkEndian.h"
+#include "sfnt/SkOTTableTypes.h"
+#include "sfnt/SkOTTable_head.h"
+#include "sfnt/SkOTTable_name.h"
+#include "sfnt/SkSFNTHeader.h"
 
 extern const uint8_t SK_OT_GlyphData_NoOutline[] = {
     0x0,0x0, //SkOTTableGlyphData::numberOfContours

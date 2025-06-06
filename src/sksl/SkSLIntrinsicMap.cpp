@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkSLProgramElement.h"
-#include "include/private/SkSLString.h"
-#include "src/sksl/SkSLIntrinsicMap.h"
+#include "private/SkSLProgramElement.h"
+#include "private/SkSLString.h"
+#include "sksl/SkSLIntrinsicMap.h"
 
 namespace SkSL {
 

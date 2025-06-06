@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPaint.h"
-#include "src/core/SkBlitter.h"
-#include "src/core/SkFDot6.h"
-#include "src/core/SkLineClipper.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkPathPriv.h"
-#include "src/core/SkRasterClip.h"
-#include "src/core/SkScan.h"
+#include "core/SkPaint.h"
+#include "core/SkBlitter.h"
+#include "core/SkFDot6.h"
+#include "core/SkLineClipper.h"
+#include "core/SkMathPriv.h"
+#include "core/SkPathPriv.h"
+#include "core/SkRasterClip.h"
+#include "core/SkScan.h"
 
 #include <utility>
 
@@ -211,9 +211,9 @@ void SkScan::HairRect(const SkRect& rect, const SkRasterClip& clip, SkBlitter* b
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "include/core/SkPath.h"
-#include "include/private/SkNx.h"
-#include "src/core/SkGeometry.h"
+#include "core/SkPath.h"
+#include "private/SkNx.h"
+#include "core/SkGeometry.h"
 
 #define kMaxCubicSubdivideLevel 9
 #define kMaxQuadSubdivideLevel  5

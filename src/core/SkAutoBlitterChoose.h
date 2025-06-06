@@ -8,11 +8,11 @@
 #ifndef SkAutoBlitterChoose_DEFINED
 #define SkAutoBlitterChoose_DEFINED
 
-#include "include/private/SkMacros.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkBlitter.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkRasterClip.h"
+#include "private/SkMacros.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkBlitter.h"
+#include "core/SkDraw.h"
+#include "core/SkRasterClip.h"
 
 class SkMatrix;
 class SkPaint;

@@ -9,9 +9,9 @@
 #define LatticeOp_DEFINED
 
 #include <memory>
-#include "include/core/SkRefCnt.h"
-#include "src/gpu/GrSamplerState.h"
-#include "src/gpu/ops/GrOp.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrSamplerState.h"
+#include "gpu/ops/GrOp.h"
 
 class GrColorSpaceXform;
 class GrPaint;

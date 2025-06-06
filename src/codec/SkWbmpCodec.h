@@ -8,9 +8,9 @@
 #ifndef SkCodec_wbmp_DEFINED
 #define SkCodec_wbmp_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkColorSpace.h"
-#include "src/codec/SkSwizzler.h"
+#include "codec/SkCodec.h"
+#include "core/SkColorSpace.h"
+#include "codec/SkSwizzler.h"
 
 class SkWbmpCodec final : public SkCodec {
 public:

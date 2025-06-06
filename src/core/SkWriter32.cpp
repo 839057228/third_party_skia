@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkTo.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkWriter32.h"
+#include "private/SkTo.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkWriter32.h"
 
 void SkWriter32::writeMatrix(const SkMatrix& matrix) {
     size_t size = SkMatrixPriv::WriteToMemory(matrix, nullptr);

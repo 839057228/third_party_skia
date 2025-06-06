@@ -8,11 +8,11 @@
 #ifndef GrGLOpsRenderPass_DEFINED
 #define GrGLOpsRenderPass_DEFINED
 
-#include "src/gpu/GrOpsRenderPass.h"
+#include "gpu/GrOpsRenderPass.h"
 
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/gl/GrGLGpu.h"
-#include "src/gpu/gl/GrGLRenderTarget.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/gl/GrGLGpu.h"
+#include "gpu/gl/GrGLRenderTarget.h"
 
 class GrGLGpu;
 class GrGLRenderTarget;

@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkIDChangeListener.h"
+#include "private/SkIDChangeListener.h"
 
 /**
  * Used to be notified when a gen/unique ID is invalidated, typically to preemptively purge

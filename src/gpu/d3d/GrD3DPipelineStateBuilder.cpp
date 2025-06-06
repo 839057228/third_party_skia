@@ -7,24 +7,24 @@
 
 //#include <d3dcompiler.h>
 
-#include "src/gpu/d3d/GrD3DPipelineStateBuilder.h"
+#include "gpu/d3d/GrD3DPipelineStateBuilder.h"
 
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/d3d/GrD3DTypes.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/GrAutoLocaleSetter.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrPersistentCacheUtils.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/GrShaderUtils.h"
-#include "src/gpu/GrStencilSettings.h"
-#include "src/gpu/d3d/GrD3DGpu.h"
-#include "src/gpu/d3d/GrD3DPipeline.h"
-#include "src/gpu/d3d/GrD3DRenderTarget.h"
-#include "src/gpu/d3d/GrD3DRootSignature.h"
-#include "src/gpu/d3d/GrD3DUtil.h"
-#include "src/sksl/SkSLCompiler.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/d3d/GrD3DTypes.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/GrAutoLocaleSetter.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrPersistentCacheUtils.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/GrShaderUtils.h"
+#include "gpu/GrStencilSettings.h"
+#include "gpu/d3d/GrD3DGpu.h"
+#include "gpu/d3d/GrD3DPipeline.h"
+#include "gpu/d3d/GrD3DRenderTarget.h"
+#include "gpu/d3d/GrD3DRootSignature.h"
+#include "gpu/d3d/GrD3DUtil.h"
+#include "sksl/SkSLCompiler.h"
 
 #include <d3dcompiler.h>
 

@@ -5,26 +5,26 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/FillRRectOp.h"
+#include "gpu/ops/FillRRectOp.h"
 
-#include "include/gpu/GrRecordingContext.h"
-#include "src/core/SkRRectPriv.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrMemoryPool.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrOpsRenderPass.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrVx.h"
-#include "src/gpu/geometry/GrShape.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
-#include "src/gpu/ops/GrMeshDrawOp.h"
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelper.h"
+#include "gpu/GrRecordingContext.h"
+#include "core/SkRRectPriv.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrMemoryPool.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrOpsRenderPass.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrVx.h"
+#include "gpu/geometry/GrShape.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLVarying.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/ops/GrMeshDrawOp.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelper.h"
 
 namespace skgpu::v1::FillRRectOp {
 
@@ -870,7 +870,7 @@ GrOp::Owner Make(GrRecordingContext* ctx,
 
 #if GR_TEST_UTILS
 
-#include "src/gpu/GrDrawOpTest.h"
+#include "gpu/GrDrawOpTest.h"
 
 GR_DRAW_OP_TEST_DEFINE(FillRRectOp) {
     SkArenaAlloc arena(64 * sizeof(float));

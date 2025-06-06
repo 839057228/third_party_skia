@@ -8,7 +8,7 @@
 #ifndef SkASAN_DEFINED
 #define SkASAN_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #include <string.h>
 

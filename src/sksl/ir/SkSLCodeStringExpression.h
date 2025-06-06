@@ -8,7 +8,7 @@
 #ifndef SKSL_CODESTRINGEXPRESSION
 #define SKSL_CODESTRINGEXPRESSION
 
-#include "src/sksl/ir/SkSLExpression.h"
+#include "sksl/ir/SkSLExpression.h"
 
 namespace SkSL {
 

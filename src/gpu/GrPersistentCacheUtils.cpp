@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrPersistentCacheUtils.h"
+#include "gpu/GrPersistentCacheUtils.h"
 
-#include "include/private/SkSLString.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "private/SkSLString.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
 
 namespace GrPersistentCacheUtils {
 

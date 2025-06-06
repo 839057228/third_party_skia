@@ -8,9 +8,9 @@
 #ifndef SkRuntimeEffectPriv_DEFINED
 #define SkRuntimeEffectPriv_DEFINED
 
-#include "include/effects/SkRuntimeEffect.h"
-#include "include/private/SkColorData.h"
-#include "src/core/SkVM.h"
+#include "effects/SkRuntimeEffect.h"
+#include "private/SkColorData.h"
+#include "core/SkVM.h"
 
 #include <functional>
 

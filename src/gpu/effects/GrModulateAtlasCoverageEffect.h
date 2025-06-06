@@ -8,7 +8,7 @@
 #ifndef GrGrModulateAtlasCoverageEffect_DEFINED
 #define GrGrModulateAtlasCoverageEffect_DEFINED
 
-#include "src/gpu/GrFragmentProcessor.h"
+#include "gpu/GrFragmentProcessor.h"
 
 // Multiplies 'inputFP' by the coverage value in an atlas, optionally inverting or clamping to 0.
 class GrModulateAtlasCoverageEffect : public GrFragmentProcessor {

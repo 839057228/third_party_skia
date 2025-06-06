@@ -7,18 +7,18 @@
 
 // Despite the name and location, this is portable code.
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkFixed.h"
-#include "include/private/SkMalloc.h"
-#include "include/private/SkTDArray.h"
-#include "include/private/SkTLogic.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkOSFile.h"
-#include "src/core/SkTSearch.h"
-#include "src/ports/SkFontMgr_android_parser.h"
+#include "core/SkFontMgr.h"
+#include "core/SkStream.h"
+#include "private/SkFixed.h"
+#include "private/SkMalloc.h"
+#include "private/SkTDArray.h"
+#include "private/SkTLogic.h"
+#include "private/SkTemplates.h"
+#include "core/SkOSFile.h"
+#include "core/SkTSearch.h"
+#include "ports/SkFontMgr_android_parser.h"
 #if defined(CROSS_PLATFORM)
-#include "src/ports/skia_ohos/HmSymbolConfig_ohos.h"
+#include "ports/skia_ohos/HmSymbolConfig_ohos.h"
 #endif
 
 #include <expat.h>

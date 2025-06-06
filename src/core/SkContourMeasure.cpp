@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkContourMeasure.h"
-#include "include/core/SkPath.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPathMeasurePriv.h"
-#include "src/core/SkPathPriv.h"
-#include "src/core/SkTSearch.h"
+#include "core/SkContourMeasure.h"
+#include "core/SkPath.h"
+#include "core/SkGeometry.h"
+#include "core/SkPathMeasurePriv.h"
+#include "core/SkPathPriv.h"
+#include "core/SkTSearch.h"
 
 #define kMaxTValue  0x3FFFFFFF
 

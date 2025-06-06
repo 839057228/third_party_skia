@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/sksl/DSLRuntimeEffects.h"
+#include "sksl/DSLRuntimeEffects.h"
 
-#include "include/effects/SkRuntimeEffect.h"
-#include "include/sksl/DSLCore.h"
-#include "src/sksl/SkSLCompiler.h"
-#include "src/sksl/SkSLThreadContext.h"
+#include "effects/SkRuntimeEffect.h"
+#include "sksl/DSLCore.h"
+#include "sksl/SkSLCompiler.h"
+#include "sksl/SkSLThreadContext.h"
 
 namespace SkSL {
 

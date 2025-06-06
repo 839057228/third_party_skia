@@ -7,8 +7,8 @@
 #ifndef SkTextCoordShader_DEFINED
 #define SkTextCoordShader_DEFINED
 
-#include "src/core/SkVM.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkVM.h"
+#include "shaders/SkShaderBase.h"
 
 // SkTransformShader allows the transform used by the shader to change without regenerating the
 // jitted code. This supports the drawVertices call to change the mapping as the texture

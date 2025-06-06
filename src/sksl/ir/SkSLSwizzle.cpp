@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/ir/SkSLSwizzle.h"
+#include "sksl/ir/SkSLSwizzle.h"
 
-#include "include/private/SkTOptional.h"
-#include "include/sksl/SkSLErrorReporter.h"
-#include "src/sksl/SkSLAnalysis.h"
-#include "src/sksl/SkSLConstantFolder.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/ir/SkSLConstructor.h"
-#include "src/sksl/ir/SkSLConstructorScalarCast.h"
-#include "src/sksl/ir/SkSLConstructorSplat.h"
-#include "src/sksl/ir/SkSLLiteral.h"
+#include "private/SkTOptional.h"
+#include "sksl/SkSLErrorReporter.h"
+#include "sksl/SkSLAnalysis.h"
+#include "sksl/SkSLConstantFolder.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/ir/SkSLConstructor.h"
+#include "sksl/ir/SkSLConstructorScalarCast.h"
+#include "sksl/ir/SkSLConstructorSplat.h"
+#include "sksl/ir/SkSLLiteral.h"
 
 namespace SkSL {
 

@@ -8,11 +8,11 @@
 #ifndef GrGLShaderStringBuilder_DEFINED
 #define GrGLShaderStringBuilder_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/gpu/GrContextOptions.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/gl/GrGLContext.h"
-#include "src/sksl/codegen/SkSLGLSLCodeGenerator.h"
+#include "core/SkTypes.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/GrGpu.h"
+#include "gpu/gl/GrGLContext.h"
+#include "sksl/codegen/SkSLGLSLCodeGenerator.h"
 
 std::unique_ptr<SkSL::Program> GrSkSLtoGLSL(const GrGLGpu* gpu,
                                             SkSL::ProgramKind programKind,

@@ -7,20 +7,20 @@
 
 #include <atomic>
 #include <cmath>
-#include "include/core/SkCanvas.h"
-#include "src/core/SkAutoPixmapStorage.h"
-#include "src/core/SkImagePriv.h"
-#include "src/core/SkPaintPriv.h"
-#include "src/image/SkImage_Base.h"
-#include "src/image/SkRescaleAndReadPixels.h"
-#include "src/image/SkSurface_Base.h"
+#include "core/SkCanvas.h"
+#include "core/SkAutoPixmapStorage.h"
+#include "core/SkImagePriv.h"
+#include "core/SkPaintPriv.h"
+#include "image/SkImage_Base.h"
+#include "image/SkRescaleAndReadPixels.h"
+#include "image/SkSurface_Base.h"
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrBackendSurface.h"
+#include "gpu/GrBackendSurface.h"
 #endif
 
 #ifdef SK_VK_PARTIALRENDER
-#include "src/gpu/vk/GrVkDrawAreaManager.h"
+#include "gpu/vk/GrVkDrawAreaManager.h"
 #endif
 
 SkSurfaceProps::SkSurfaceProps() : fFlags(0), fPixelGeometry(kUnknown_SkPixelGeometry) {}
@@ -395,7 +395,7 @@ void SkSurface::clearDrawingArea() {
 #endif
 
 //////////////////////////////////////////////////////////////////////////////////////
-#include "include/utils/SkNoDrawCanvas.h"
+#include "utils/SkNoDrawCanvas.h"
 
 class SkNullSurface : public SkSurface_Base {
 public:

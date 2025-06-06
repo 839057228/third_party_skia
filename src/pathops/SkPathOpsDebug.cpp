@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "include/core/SkString.h"
-#include "include/private/SkMutex.h"
-#include "src/core/SkOSFile.h"
-#include "src/core/SkPathPriv.h"
-#include "src/pathops/SkOpCoincidence.h"
-#include "src/pathops/SkOpContour.h"
-#include "src/pathops/SkPathOpsDebug.h"
+#include "core/SkPath.h"
+#include "core/SkString.h"
+#include "private/SkMutex.h"
+#include "core/SkOSFile.h"
+#include "core/SkPathPriv.h"
+#include "pathops/SkOpCoincidence.h"
+#include "pathops/SkOpContour.h"
+#include "pathops/SkPathOpsDebug.h"
 
 #include <utility>
 
@@ -546,9 +546,9 @@ void SkPathOpsDebug::ShowPath(const SkPath& a, const SkPath& b, SkPathOp shapeOp
     show_op(shapeOp, "path", "pathB");
 }
 
-#include "src/pathops/SkIntersectionHelper.h"
-#include "src/pathops/SkIntersections.h"
-#include "src/pathops/SkPathOpsTypes.h"
+#include "pathops/SkIntersectionHelper.h"
+#include "pathops/SkIntersections.h"
+#include "pathops/SkPathOpsTypes.h"
 
 #if DEBUG_COIN
 
@@ -682,8 +682,8 @@ void SkIntersections::debugResetLoopCount() {
 }
 #endif
 
-#include "src/pathops/SkPathOpsConic.h"
-#include "src/pathops/SkPathOpsCubic.h"
+#include "pathops/SkPathOpsConic.h"
+#include "pathops/SkPathOpsCubic.h"
 
 SkDCubic SkDQuad::debugToCubic() const {
     SkDCubic cubic;
@@ -716,8 +716,8 @@ void SkDRect::debugInit() {
     fLeft = fTop = fRight = fBottom = SK_ScalarNaN;
 }
 
-#include "src/pathops/SkOpAngle.h"
-#include "src/pathops/SkOpSegment.h"
+#include "pathops/SkOpAngle.h"
+#include "pathops/SkOpSegment.h"
 
 #if DEBUG_COIN
 // commented-out lines keep this in sync with addT()
@@ -2694,7 +2694,7 @@ int SkIntersections::debugCoincidentUsed() const {
     return count;
 }
 
-#include "src/pathops/SkOpContour.h"
+#include "pathops/SkOpContour.h"
 
 // Commented-out lines keep this in sync with addOpp()
 void SkOpPtT::debugAddOpp(const SkOpPtT* opp, const SkOpPtT* oppPrev) const {
@@ -2912,8 +2912,8 @@ void SkPathOpsDebug::ShowOnePath(const SkPath& path, const char* name, bool incl
 }
 
 #if DEBUG_DUMP_VERIFY
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
 
 static void dump_path(FILE* file, const SkPath& path, bool force, bool dumpAsHex) {
     SkDynamicMemoryWStream wStream;
@@ -2967,9 +2967,9 @@ void SkPathOpsDebug::DumpSimplify(FILE* file, const SkPath& path, const char* te
     fclose(file);
 }
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
 
 const int bitWidth = 64;
 const int bitHeight = 64;

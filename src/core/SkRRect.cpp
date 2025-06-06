@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkString.h"
-#include "include/private/SkMalloc.h"
-#include "src/core/SkBuffer.h"
-#include "src/core/SkRRectPriv.h"
-#include "src/core/SkRectPriv.h"
-#include "src/core/SkScaleToSides.h"
+#include "core/SkMatrix.h"
+#include "core/SkString.h"
+#include "private/SkMalloc.h"
+#include "core/SkBuffer.h"
+#include "core/SkRRectPriv.h"
+#include "core/SkRectPriv.h"
+#include "core/SkScaleToSides.h"
 
 #include <cmath>
 #include <utility>
@@ -614,8 +614,8 @@ bool SkRRectPriv::ReadFromBuffer(SkRBuffer* buffer, SkRRect* rr) {
            (rr->readFromMemory(&storage, SkRRect::kSizeInMemory) == SkRRect::kSizeInMemory);
 }
 
-#include "include/core/SkString.h"
-#include "src/core/SkStringUtils.h"
+#include "core/SkString.h"
+#include "core/SkStringUtils.h"
 
 SkString SkRRect::dumpToString(bool asHex) const {
     SkScalarAsStringType asType = asHex ? kHex_SkScalarAsStringType : kDec_SkScalarAsStringType;

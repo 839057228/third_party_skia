@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkGpuBlurUtils.h"
+#include "core/SkGpuBlurUtils.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkRect.h"
-#include "src/core/SkMathPriv.h"
+#include "core/SkBitmap.h"
+#include "core/SkRect.h"
+#include "core/SkMathPriv.h"
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/effects/GrGaussianConvolutionFragmentProcessor.h"
-#include "src/gpu/effects/GrMatrixConvolutionEffect.h"
-#include "src/gpu/effects/GrTextureEffect.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/SkGr.h"
+#include "gpu/effects/GrGaussianConvolutionFragmentProcessor.h"
+#include "gpu/effects/GrMatrixConvolutionEffect.h"
+#include "gpu/effects/GrTextureEffect.h"
 
 #if SK_GPU_V1
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
 
 using Direction = GrGaussianConvolutionFragmentProcessor::Direction;
 

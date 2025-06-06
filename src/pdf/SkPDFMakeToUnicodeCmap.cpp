@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFMakeToUnicodeCmap.h"
+#include "pdf/SkPDFMakeToUnicodeCmap.h"
 
-#include "include/private/SkTo.h"
-#include "src/pdf/SkPDFUtils.h"
-#include "src/utils/SkUTF.h"
+#include "private/SkTo.h"
+#include "pdf/SkPDFUtils.h"
+#include "utils/SkUTF.h"
 
 static void append_tounicode_header(SkDynamicMemoryWStream* cmap,
                                     bool multibyte) {

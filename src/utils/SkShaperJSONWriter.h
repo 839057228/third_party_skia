@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 
-#include "include/core/SkSpan.h"
+#include "core/SkSpan.h"
 #include "modules/skshaper/include/SkShaper.h"
 
 class SkJSONWriter;

@@ -8,9 +8,9 @@
 #ifndef SKSL_FUNCTIONREFERENCE
 #define SKSL_FUNCTIONREFERENCE
 
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/ir/SkSLExpression.h"
-#include "src/sksl/ir/SkSLFunctionDeclaration.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/ir/SkSLExpression.h"
+#include "sksl/ir/SkSLFunctionDeclaration.h"
 
 namespace SkSL {
 

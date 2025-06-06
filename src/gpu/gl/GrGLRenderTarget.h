@@ -9,10 +9,10 @@
 #ifndef GrGLRenderTarget_DEFINED
 #define GrGLRenderTarget_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/gl/GrGLDefines.h"
+#include "core/SkScalar.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/gl/GrGLDefines.h"
 
 class GrGLCaps;
 class GrGLGpu;

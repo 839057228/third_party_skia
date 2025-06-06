@@ -8,11 +8,11 @@
 #ifndef GrOpsTypes_DEFINED
 #define GrOpsTypes_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkRect.h"
-#include "include/private/GrTypesPriv.h"
-#include "include/private/SkColorData.h"
-#include "src/gpu/GrSurfaceProxyView.h"
+#include "core/SkMatrix.h"
+#include "core/SkRect.h"
+#include "private/GrTypesPriv.h"
+#include "private/SkColorData.h"
+#include "gpu/GrSurfaceProxyView.h"
 
 /** Used by SDC::drawQuadSet and FillRectOp */
 struct GrQuadSetEntry {

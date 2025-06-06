@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/private/SkHalf.h"
-#include "include/private/SkTFitsIn.h"
-#include "include/private/SkThreadID.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkCpu.h"
-#include "src/core/SkEnumerate.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkVM.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "private/SkHalf.h"
+#include "private/SkTFitsIn.h"
+#include "private/SkThreadID.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkCpu.h"
+#include "core/SkEnumerate.h"
+#include "core/SkOpts.h"
+#include "core/SkVM.h"
 #include <algorithm>
 #include <atomic>
 #include <queue>
@@ -42,7 +42,7 @@ bool gSkVMJITViaDylib{false};
 
 #if defined(SKVM_JIT)
     #if defined(SK_BUILD_FOR_WIN)
-        #include "src/core/SkLeanWindows.h"
+        #include "core/SkLeanWindows.h"
         #include <memoryapi.h>
 
         static void* alloc_jit_buffer(size_t* len) {

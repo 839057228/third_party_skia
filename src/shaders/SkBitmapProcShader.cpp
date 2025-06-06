@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/shaders/SkBitmapProcShader.h"
+#include "shaders/SkBitmapProcShader.h"
 
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkBitmapProcState.h"
-#include "src/core/SkPaintPriv.h"
-#include "src/core/SkXfermodePriv.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkBitmapProcState.h"
+#include "core/SkPaintPriv.h"
+#include "core/SkXfermodePriv.h"
 
 class BitmapProcShaderContext : public SkShaderBase::Context {
 public:

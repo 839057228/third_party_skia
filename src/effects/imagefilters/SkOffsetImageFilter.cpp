@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/effects/SkImageFilters.h"
-#include "src/core/SkImageFilter_Base.h"
-#include "src/core/SkPointPriv.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkSpecialImage.h"
-#include "src/core/SkSpecialSurface.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkCanvas.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "effects/SkImageFilters.h"
+#include "core/SkImageFilter_Base.h"
+#include "core/SkPointPriv.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkSpecialImage.h"
+#include "core/SkSpecialSurface.h"
+#include "core/SkWriteBuffer.h"
 
 namespace {
 

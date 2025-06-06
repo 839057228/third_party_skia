@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkBlockAllocator.h"
+#include "core/SkBlockAllocator.h"
 
 #ifdef SK_DEBUG
 #include <vector>

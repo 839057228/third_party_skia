@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrDataUtils.h"
+#include "gpu/GrDataUtils.h"
 
-#include "include/private/SkTPin.h"
-#include "include/third_party/skcms/skcms.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkCompressedDataUtils.h"
-#include "src/core/SkConvertPixels.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkMipmap.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkTLazy.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/core/SkUtils.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/GrImageInfo.h"
-#include "src/gpu/GrPixmap.h"
-#include "src/gpu/GrSwizzle.h"
+#include "private/SkTPin.h"
+#include "third_party/skcms/skcms.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkCompressedDataUtils.h"
+#include "core/SkConvertPixels.h"
+#include "core/SkMathPriv.h"
+#include "core/SkMipmap.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkTLazy.h"
+#include "core/SkTraceEvent.h"
+#include "core/SkUtils.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrColor.h"
+#include "gpu/GrImageInfo.h"
+#include "gpu/GrPixmap.h"
+#include "gpu/GrSwizzle.h"
 
 struct ETC1Block {
     uint32_t fHigh;

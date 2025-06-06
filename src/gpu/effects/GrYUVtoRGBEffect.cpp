@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/effects/GrYUVtoRGBEffect.h"
+#include "gpu/effects/GrYUVtoRGBEffect.h"
 
-#include "include/core/SkYUVAInfo.h"
-#include "src/core/SkYUVMath.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/GrYUVATextureProxies.h"
-#include "src/gpu/effects/GrMatrixEffect.h"
-#include "src/gpu/effects/GrTextureEffect.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
-#include "src/sksl/SkSLUtil.h"
+#include "core/SkYUVAInfo.h"
+#include "core/SkYUVMath.h"
+#include "gpu/GrTexture.h"
+#include "gpu/GrYUVATextureProxies.h"
+#include "gpu/effects/GrMatrixEffect.h"
+#include "gpu/effects/GrTextureEffect.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
+#include "sksl/SkSLUtil.h"
 
 static void border_colors(const GrYUVATextureProxies& yuvaProxies, float planeBorders[4][4]) {
     float m[20];

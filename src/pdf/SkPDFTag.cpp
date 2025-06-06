@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFDocumentPriv.h"
-#include "src/pdf/SkPDFTag.h"
+#include "pdf/SkPDFDocumentPriv.h"
+#include "pdf/SkPDFTag.h"
 
 // The struct parent tree consists of one entry per page, followed by
 // entries for individual struct tree nodes corresponding to

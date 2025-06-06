@@ -5,19 +5,19 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/GrOpsRenderPass.h"
+#include "gpu/GrOpsRenderPass.h"
 
-#include "include/core/SkRect.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrCpuBuffer.h"
-#include "src/gpu/GrDrawIndirectCommand.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrScissorState.h"
-#include "src/gpu/GrSimpleMesh.h"
-#include "src/gpu/GrTexture.h"
+#include "core/SkRect.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrCpuBuffer.h"
+#include "gpu/GrDrawIndirectCommand.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrScissorState.h"
+#include "gpu/GrSimpleMesh.h"
+#include "gpu/GrTexture.h"
 
 void GrOpsRenderPass::begin() {
     fDrawPipelineStatus = DrawPipelineStatus::kNotConfigured;

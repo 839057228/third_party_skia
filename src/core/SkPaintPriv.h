@@ -8,7 +8,7 @@
 #ifndef SkPaintPriv_DEFINED
 #define SkPaintPriv_DEFINED
 
-#include "include/core/SkPaint.h"
+#include "core/SkPaint.h"
 
 class SkReadBuffer;
 class SkWriteBuffer;

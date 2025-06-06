@@ -7,12 +7,12 @@
 #ifndef TextureOp_DEFINED
 #define TextureOp_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/GrSamplerState.h"
-#include "src/gpu/ops/GrOp.h"
+#include "core/SkCanvas.h"
+#include "core/SkRefCnt.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrColor.h"
+#include "gpu/GrSamplerState.h"
+#include "gpu/ops/GrOp.h"
 
 struct DrawQuad;
 class GrClip;

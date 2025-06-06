@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/utils/SkCamera.h"
+#include "utils/SkCamera.h"
 
 static SkScalar SkScalarDotDiv(int count, const SkScalar a[], int step_a,
                                const SkScalar b[], int step_b,
@@ -227,7 +227,7 @@ void Sk3DView::getMatrix(SkMatrix* matrix) const {
     }
 }
 
-#include "include/core/SkCanvas.h"
+#include "core/SkCanvas.h"
 
 void Sk3DView::applyToCanvas(SkCanvas* canvas) const {
     SkMatrix    matrix;

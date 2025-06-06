@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/ir/SkSLConstructorStruct.h"
+#include "sksl/ir/SkSLConstructorStruct.h"
 
-#include "include/sksl/SkSLErrorReporter.h"
-#include "src/sksl/SkSLContext.h"
+#include "sksl/SkSLErrorReporter.h"
+#include "sksl/SkSLContext.h"
 
 namespace SkSL {
 

@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/gl/GrGLProgram.h"
+#include "gpu/gl/GrGLProgram.h"
 
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/GrProcessor.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/GrXferProcessor.h"
-#include "src/gpu/effects/GrTextureEffect.h"
-#include "src/gpu/gl/GrGLBuffer.h"
-#include "src/gpu/gl/GrGLGpu.h"
-#include "src/sksl/SkSLCompiler.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/GrProcessor.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrTexture.h"
+#include "gpu/GrXferProcessor.h"
+#include "gpu/effects/GrTextureEffect.h"
+#include "gpu/gl/GrGLBuffer.h"
+#include "gpu/gl/GrGLGpu.h"
+#include "sksl/SkSLCompiler.h"
 
 #define GL_CALL(X) GR_GL_CALL(fGpu->glInterface(), X)
 #define GL_CALL_RET(R, X) GR_GL_CALL_RET(fGpu->glInterface(), R, X)

@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/DashLinePathRenderer.h"
+#include "gpu/ops/DashLinePathRenderer.h"
 
-#include "src/gpu/GrAuditTrail.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/geometry/GrStyledShape.h"
-#include "src/gpu/ops/DashOp.h"
-#include "src/gpu/ops/GrMeshDrawOp.h"
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "gpu/GrAuditTrail.h"
+#include "gpu/GrGpu.h"
+#include "gpu/geometry/GrStyledShape.h"
+#include "gpu/ops/DashOp.h"
+#include "gpu/ops/GrMeshDrawOp.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
 
 namespace skgpu::v1 {
 

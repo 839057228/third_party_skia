@@ -8,10 +8,10 @@
 #ifndef tessellate_PatchWriter_DEFINED
 #define tessellate_PatchWriter_DEFINED
 
-#include "src/gpu/GrVertexChunkArray.h"
-#include "src/gpu/tessellate/MiddleOutPolygonTriangulator.h"
-#include "src/gpu/tessellate/Tessellation.h"
-#include "src/gpu/tessellate/shaders/GrTessellationShader.h"
+#include "gpu/GrVertexChunkArray.h"
+#include "gpu/tessellate/MiddleOutPolygonTriangulator.h"
+#include "gpu/tessellate/Tessellation.h"
+#include "gpu/tessellate/shaders/GrTessellationShader.h"
 
 namespace skgpu {
 

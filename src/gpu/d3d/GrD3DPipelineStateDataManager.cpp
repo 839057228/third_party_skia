@@ -5,10 +5,10 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/d3d/GrD3DPipelineStateDataManager.h"
+#include "gpu/d3d/GrD3DPipelineStateDataManager.h"
 
-#include "src/gpu/d3d/GrD3DGpu.h"
-#include "src/gpu/d3d/GrD3DResourceProvider.h"
+#include "gpu/d3d/GrD3DGpu.h"
+#include "gpu/d3d/GrD3DResourceProvider.h"
 
 GrD3DPipelineStateDataManager::GrD3DPipelineStateDataManager(const UniformInfoArray& uniforms,
                                                              uint32_t uniformSize)

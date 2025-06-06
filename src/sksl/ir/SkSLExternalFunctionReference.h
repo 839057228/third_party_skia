@@ -8,8 +8,8 @@
 #ifndef SKSL_EXTERNALFUNCTIONREFERENCE
 #define SKSL_EXTERNALFUNCTIONREFERENCE
 
-#include "src/sksl/ir/SkSLExpression.h"
-#include "src/sksl/ir/SkSLExternalFunction.h"
+#include "sksl/ir/SkSLExpression.h"
+#include "sksl/ir/SkSLExternalFunction.h"
 
 namespace SkSL {
 

@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkAutoMalloc.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/GrShaderUtils.h"
-#include "src/gpu/gl/GrGLGpu.h"
-#include "src/gpu/gl/builders/GrGLShaderStringBuilder.h"
-#include "src/sksl/SkSLCompiler.h"
-#include "src/sksl/codegen/SkSLGLSLCodeGenerator.h"
-#include "src/sksl/ir/SkSLProgram.h"
+#include "core/SkAutoMalloc.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/GrShaderUtils.h"
+#include "gpu/gl/GrGLGpu.h"
+#include "gpu/gl/builders/GrGLShaderStringBuilder.h"
+#include "sksl/SkSLCompiler.h"
+#include "sksl/codegen/SkSLGLSLCodeGenerator.h"
+#include "sksl/ir/SkSLProgram.h"
 
 // Print the source code for all shaders generated.
 static const bool gPrintSKSL = false;

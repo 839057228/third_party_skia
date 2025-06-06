@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/vk/GrVkCommandBuffer.h"
+#include "gpu/vk/GrVkCommandBuffer.h"
 
-#include "include/core/SkRect.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/vk/GrVkBuffer.h"
-#include "src/gpu/vk/GrVkCommandPool.h"
-#include "src/gpu/vk/GrVkFramebuffer.h"
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkImage.h"
-#include "src/gpu/vk/GrVkImageView.h"
-#include "src/gpu/vk/GrVkPipeline.h"
-#include "src/gpu/vk/GrVkPipelineState.h"
-#include "src/gpu/vk/GrVkPipelineState.h"
-#include "src/gpu/vk/GrVkRenderPass.h"
-#include "src/gpu/vk/GrVkRenderTarget.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "core/SkRect.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/vk/GrVkBuffer.h"
+#include "gpu/vk/GrVkCommandPool.h"
+#include "gpu/vk/GrVkFramebuffer.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkImage.h"
+#include "gpu/vk/GrVkImageView.h"
+#include "gpu/vk/GrVkPipeline.h"
+#include "gpu/vk/GrVkPipelineState.h"
+#include "gpu/vk/GrVkPipelineState.h"
+#include "gpu/vk/GrVkRenderPass.h"
+#include "gpu/vk/GrVkRenderTarget.h"
+#include "gpu/vk/GrVkUtil.h"
 #ifdef SK_VK_PARTIALRENDER
-#include "src/gpu/vk/GrVkDrawAreaManager.h"
-#include "src/gpu/vk/vulkan_header_ext_huawei.h"
+#include "gpu/vk/GrVkDrawAreaManager.h"
+#include "gpu/vk/vulkan_header_ext_huawei.h"
 #endif
 
 void GrVkCommandBuffer::invalidateState() {

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrGpuBuffer.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrGpuBuffer.h"
 
 GrGpuBuffer::GrGpuBuffer(GrGpu* gpu, size_t sizeInBytes, GrGpuBufferType type,
                          GrAccessPattern pattern)

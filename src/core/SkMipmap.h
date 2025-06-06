@@ -8,12 +8,12 @@
 #ifndef SkMipmap_DEFINED
 #define SkMipmap_DEFINED
 
-#include "include/core/SkPixmap.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/private/SkImageInfoPriv.h"
-#include "src/core/SkCachedData.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkPixmap.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "private/SkImageInfoPriv.h"
+#include "core/SkCachedData.h"
+#include "shaders/SkShaderBase.h"
 
 class SkBitmap;
 class SkData;

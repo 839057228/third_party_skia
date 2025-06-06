@@ -8,8 +8,8 @@
 #define GrVkDrawAreaManager_DEFINED
 
 #include <map>
-#include "include/core/SkSurface.h"
-#include "include/private/SkMutex.h"
+#include "core/SkSurface.h"
+#include "private/SkMutex.h"
 
 class SK_API GrVkDrawAreaManager {
 public:

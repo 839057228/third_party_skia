@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkString.h"
-#include "include/private/SkColorData.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkBlendModePriv.h"
-#include "src/core/SkBlenderBase.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkRuntimeEffectPriv.h"
-#include "src/core/SkVM.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/shaders/SkColorShader.h"
-#include "src/shaders/SkComposeShader.h"
+#include "core/SkColorFilter.h"
+#include "core/SkString.h"
+#include "private/SkColorData.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkBlendModePriv.h"
+#include "core/SkBlenderBase.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkRuntimeEffectPriv.h"
+#include "core/SkVM.h"
+#include "core/SkWriteBuffer.h"
+#include "shaders/SkColorShader.h"
+#include "shaders/SkComposeShader.h"
 
 namespace {
 
@@ -159,9 +159,9 @@ skvm::Color SkShader_Blend::onProgram(skvm::Builder* p,
 
 #if SK_SUPPORT_GPU
 
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/effects/GrBlendFragmentProcessor.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/effects/GrBlendFragmentProcessor.h"
 
 std::unique_ptr<GrFragmentProcessor> SkShader_Blend::asFragmentProcessor(
         const GrFPArgs& orig_args) const {

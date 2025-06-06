@@ -8,8 +8,8 @@
 #ifndef GrAttachment_DEFINED
 #define GrAttachment_DEFINED
 
-#include "src/core/SkClipStack.h"
-#include "src/gpu/GrSurface.h"
+#include "core/SkClipStack.h"
+#include "gpu/GrSurface.h"
 
 class GrRenderTarget;
 class GrResourceKey;

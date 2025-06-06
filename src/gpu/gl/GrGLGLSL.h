@@ -8,7 +8,7 @@
 #ifndef GrGLGLSL_DEFINED
 #define GrGLGLSL_DEFINED
 
-#include "src/gpu/glsl/GrGLSL.h"
+#include "gpu/glsl/GrGLSL.h"
 
 struct GrGLDriverInfo;
 

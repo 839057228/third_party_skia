@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPaint.h"
-#include "src/shaders/gradients/Sk4fGradientBase.h"
+#include "core/SkPaint.h"
+#include "shaders/gradients/Sk4fGradientBase.h"
 #include <functional>
 
 namespace {

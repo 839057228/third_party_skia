@@ -8,7 +8,7 @@
 #ifndef SkSurfacePriv_DEFINED
 #define SkSurfacePriv_DEFINED
 
-#include "include/core/SkSurfaceProps.h"
+#include "core/SkSurfaceProps.h"
 
 struct SkImageInfo;
 

@@ -8,8 +8,8 @@
 #ifndef GrWindowRectangles_DEFINED
 #define GrWindowRectangles_DEFINED
 
-#include "include/core/SkRect.h"
-#include "src/gpu/GrNonAtomicRef.h"
+#include "core/SkRect.h"
+#include "gpu/GrNonAtomicRef.h"
 
 class GrWindowRectangles {
 public:

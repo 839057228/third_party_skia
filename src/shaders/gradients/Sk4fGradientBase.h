@@ -8,13 +8,13 @@
 #ifndef Sk4fGradientBase_DEFINED
 #define Sk4fGradientBase_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/private/SkNx.h"
-#include "include/private/SkTArray.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/shaders/SkShaderBase.h"
-#include "src/shaders/gradients/Sk4fGradientPriv.h"
-#include "src/shaders/gradients/SkGradientShaderPriv.h"
+#include "core/SkColor.h"
+#include "private/SkNx.h"
+#include "private/SkTArray.h"
+#include "core/SkMatrixPriv.h"
+#include "shaders/SkShaderBase.h"
+#include "shaders/gradients/Sk4fGradientPriv.h"
+#include "shaders/gradients/SkGradientShaderPriv.h"
 
 struct Sk4fGradientInterval {
     Sk4fGradientInterval(const Sk4f& c0, SkScalar t0,

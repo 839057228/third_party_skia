@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/mtl/GrMtlPipelineStateDataManager.h"
+#include "gpu/mtl/GrMtlPipelineStateDataManager.h"
 
-#include "src/gpu/mtl/GrMtlBuffer.h"
-#include "src/gpu/mtl/GrMtlGpu.h"
-#include "src/gpu/mtl/GrMtlRenderCommandEncoder.h"
+#include "gpu/mtl/GrMtlBuffer.h"
+#include "gpu/mtl/GrMtlGpu.h"
+#include "gpu/mtl/GrMtlRenderCommandEncoder.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

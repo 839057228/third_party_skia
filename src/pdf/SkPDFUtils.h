@@ -7,15 +7,15 @@
 #ifndef SkPDFUtils_DEFINED
 #define SkPDFUtils_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkStream.h"
-#include "src/core/SkUtils.h"
-#include "src/pdf/SkPDFTypes.h"
-#include "src/shaders/SkShaderBase.h"
-#include "src/utils/SkFloatToDecimal.h"
-#include "src/utils/SkUTF.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkShader.h"
+#include "core/SkStream.h"
+#include "core/SkUtils.h"
+#include "pdf/SkPDFTypes.h"
+#include "shaders/SkShaderBase.h"
+#include "utils/SkFloatToDecimal.h"
+#include "utils/SkUTF.h"
 
 class SkMatrix;
 class SkPDFArray;

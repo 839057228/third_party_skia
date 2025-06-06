@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/vk/GrVkRenderTarget.h"
+#include "gpu/vk/GrVkRenderTarget.h"
 
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrBackendSurfaceMutableStateImpl.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/vk/GrVkCommandBuffer.h"
-#include "src/gpu/vk/GrVkDescriptorSet.h"
-#include "src/gpu/vk/GrVkFramebuffer.h"
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkImageView.h"
-#include "src/gpu/vk/GrVkResourceProvider.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrBackendSurfaceMutableStateImpl.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/vk/GrVkCommandBuffer.h"
+#include "gpu/vk/GrVkDescriptorSet.h"
+#include "gpu/vk/GrVkFramebuffer.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkImageView.h"
+#include "gpu/vk/GrVkResourceProvider.h"
+#include "gpu/vk/GrVkUtil.h"
 
-#include "include/gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkTypes.h"
 
 #define VK_CALL(GPU, X) GR_VK_CALL(GPU->vkInterface(), X)
 

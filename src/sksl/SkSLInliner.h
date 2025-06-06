@@ -11,9 +11,9 @@
 #include <memory>
 #include <unordered_map>
 
-#include "src/sksl/SkSLMangler.h"
-#include "src/sksl/ir/SkSLProgram.h"
-#include "src/sksl/ir/SkSLVariableReference.h"
+#include "sksl/SkSLMangler.h"
+#include "sksl/ir/SkSLProgram.h"
+#include "sksl/ir/SkSLVariableReference.h"
 
 namespace SkSL {
 

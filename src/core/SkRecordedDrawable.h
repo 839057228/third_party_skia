@@ -7,9 +7,9 @@
 #ifndef SkRecordedDrawable_DEFINED
 #define SkRecordedDrawable_DEFINED
 
-#include "include/core/SkDrawable.h"
-#include "src/core/SkRecord.h"
-#include "src/core/SkRecorder.h"
+#include "core/SkDrawable.h"
+#include "core/SkRecord.h"
+#include "core/SkRecorder.h"
 
 class SkRecordedDrawable : public SkDrawable {
 public:

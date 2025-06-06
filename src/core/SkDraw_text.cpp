@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkFontPriv.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkPaintPriv.h"
-#include "src/core/SkRasterClip.h"
-#include "src/core/SkScalerCache.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkUtils.h"
+#include "core/SkBitmap.h"
+#include "core/SkDraw.h"
+#include "core/SkFontPriv.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkPaintPriv.h"
+#include "core/SkRasterClip.h"
+#include "core/SkScalerCache.h"
+#include "core/SkScalerContext.h"
+#include "core/SkUtils.h"
 #include <climits>
 
 // disable warning : local variable used without having been initialized

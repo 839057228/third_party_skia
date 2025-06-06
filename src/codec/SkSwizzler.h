@@ -8,10 +8,10 @@
 #ifndef SkSwizzler_DEFINED
 #define SkSwizzler_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImageInfo.h"
-#include "src/codec/SkSampler.h"
+#include "codec/SkCodec.h"
+#include "core/SkColor.h"
+#include "core/SkImageInfo.h"
+#include "codec/SkSampler.h"
 
 class SkSwizzler : public SkSampler {
 public:

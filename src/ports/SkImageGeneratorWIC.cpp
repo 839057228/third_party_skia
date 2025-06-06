@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkStream.h"
-#include "include/ports/SkImageGeneratorWIC.h"
-#include "include/private/SkTemplates.h"
-#include "src/utils/win/SkIStream.h"
-#include "src/utils/win/SkTScopedComPtr.h"
+#include "core/SkStream.h"
+#include "ports/SkImageGeneratorWIC.h"
+#include "private/SkTemplates.h"
+#include "utils/win/SkIStream.h"
+#include "utils/win/SkTScopedComPtr.h"
 
 #include <wincodec.h>
 

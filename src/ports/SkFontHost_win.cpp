@@ -5,37 +5,37 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_WIN)
 
-#include "include/core/SkData.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/ports/SkTypeface_win.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkMacros.h"
-#include "include/private/SkOnce.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
-#include "include/utils/SkBase64.h"
-#include "src/core/SkAdvancedTypefaceMetrics.h"
-#include "src/core/SkDescriptor.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/core/SkGlyph.h"
-#include "src/core/SkLeanWindows.h"
-#include "src/core/SkMaskGamma.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkTypefaceCache.h"
-#include "src/sfnt/SkOTTable_OS_2.h"
-#include "src/sfnt/SkOTTable_maxp.h"
-#include "src/sfnt/SkOTTable_name.h"
-#include "src/sfnt/SkOTUtils.h"
-#include "src/sfnt/SkSFNTHeader.h"
-#include "src/utils/SkMatrix22.h"
-#include "src/utils/SkUTF.h"
-#include "src/utils/win/SkHRESULT.h"
+#include "core/SkData.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkPath.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "ports/SkTypeface_win.h"
+#include "private/SkColorData.h"
+#include "private/SkMacros.h"
+#include "private/SkOnce.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
+#include "utils/SkBase64.h"
+#include "core/SkAdvancedTypefaceMetrics.h"
+#include "core/SkDescriptor.h"
+#include "core/SkFontDescriptor.h"
+#include "core/SkGlyph.h"
+#include "core/SkLeanWindows.h"
+#include "core/SkMaskGamma.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkTypefaceCache.h"
+#include "sfnt/SkOTTable_OS_2.h"
+#include "sfnt/SkOTTable_maxp.h"
+#include "sfnt/SkOTTable_name.h"
+#include "sfnt/SkOTUtils.h"
+#include "sfnt/SkSFNTHeader.h"
+#include "utils/SkMatrix22.h"
+#include "utils/SkUTF.h"
+#include "utils/win/SkHRESULT.h"
 
 #include <tchar.h>
 #include <usp10.h>
@@ -1030,7 +1030,7 @@ static const uint8_t* getInverseGammaTableClearType() {
     return gTableClearType;
 }
 
-#include "include/private/SkColorData.h"
+#include "private/SkColorData.h"
 
 //Cannot assume that the input rgb is gray due to possible setting of kGenA8FromLCD_Flag.
 template<bool APPLY_PREBLEND>
@@ -2148,8 +2148,8 @@ void LogFontTypeface::onFilterRec(SkScalerContextRec* rec) const {
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "include/core/SkDataTable.h"
-#include "include/core/SkFontMgr.h"
+#include "core/SkDataTable.h"
+#include "core/SkFontMgr.h"
 
 static bool valid_logfont_for_enum(const LOGFONT& lf) {
     // TODO: Vector FON is unsupported and should not be listed.

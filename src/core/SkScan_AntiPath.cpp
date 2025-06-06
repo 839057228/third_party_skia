@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkScanPriv.h"
+#include "core/SkScanPriv.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkRegion.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkAntiRun.h"
-#include "src/core/SkBlitter.h"
-#include "src/core/SkPathPriv.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkRegion.h"
+#include "private/SkTo.h"
+#include "core/SkAntiRun.h"
+#include "core/SkBlitter.h"
+#include "core/SkPathPriv.h"
 
 #ifdef SK_ENABLE_PATH_COMPLEXITY_DFX
-#include "src/core/SkPathComplexityDfx.h"
+#include "core/SkPathComplexityDfx.h"
 #endif
 
 #define SHIFT   SK_SUPERSAMPLE_SHIFT
@@ -813,7 +813,7 @@ void SkScan::AntiFillPath(const SkPath& path, const SkRegion& origClip,
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "src/core/SkRasterClip.h"
+#include "core/SkRasterClip.h"
 
 void SkScan::FillPath(const SkPath& path, const SkRasterClip& clip, SkBlitter* blitter) {
     if (clip.isEmpty() || !path.isFinite()) {

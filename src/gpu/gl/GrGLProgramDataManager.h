@@ -8,13 +8,13 @@
 #ifndef GrGLProgramDataManager_DEFINED
 #define GrGLProgramDataManager_DEFINED
 
-#include "include/gpu/gl/GrGLTypes.h"
-#include "src/core/SkTBlockList.h"
-#include "src/gpu/GrShaderVar.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/gl/GrGLTypes.h"
+#include "core/SkTBlockList.h"
+#include "gpu/GrShaderVar.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
-#include "include/private/SkTArray.h"
+#include "private/SkTArray.h"
 
 class GrGLGpu;
 class SkMatrix;

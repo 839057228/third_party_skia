@@ -8,7 +8,7 @@
 #ifndef SkMathPriv_DEFINED
 #define SkMathPriv_DEFINED
 
-#include "include/core/SkMath.h"
+#include "core/SkMath.h"
 
 /**
  *  Return the integer square root of value, with a bias of bitBias

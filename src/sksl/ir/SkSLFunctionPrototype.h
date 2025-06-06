@@ -8,9 +8,9 @@
 #ifndef SKSL_FUNCTIONPROTOTYPE
 #define SKSL_FUNCTIONPROTOTYPE
 
-#include "include/private/SkSLProgramElement.h"
-#include "src/sksl/ir/SkSLBlock.h"
-#include "src/sksl/ir/SkSLFunctionDeclaration.h"
+#include "private/SkSLProgramElement.h"
+#include "sksl/ir/SkSLBlock.h"
+#include "sksl/ir/SkSLFunctionDeclaration.h"
 
 namespace SkSL {
 

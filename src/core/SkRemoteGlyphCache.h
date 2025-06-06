@@ -14,9 +14,9 @@
 #include <memory>
 #include <vector>
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/utils/SkNoDrawCanvas.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "utils/SkNoDrawCanvas.h"
 
 class Deserializer;
 class Serializer;

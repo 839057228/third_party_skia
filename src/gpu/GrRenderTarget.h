@@ -8,8 +8,8 @@
 #ifndef GrRenderTarget_DEFINED
 #define GrRenderTarget_DEFINED
 
-#include "include/core/SkRect.h"
-#include "src/gpu/GrSurface.h"
+#include "core/SkRect.h"
+#include "gpu/GrSurface.h"
 
 class GrCaps;
 class GrAttachment;

@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkPDFMetadata.h"
+#include "pdf/SkPDFMetadata.h"
 
-#include "include/private/SkTo.h"
-#include "src/core/SkMD5.h"
-#include "src/core/SkUtils.h"
-#include "src/pdf/SkPDFTypes.h"
-#include "src/utils/SkUTF.h"
+#include "private/SkTo.h"
+#include "core/SkMD5.h"
+#include "core/SkUtils.h"
+#include "pdf/SkPDFTypes.h"
+#include "utils/SkUTF.h"
 
 #include <utility>
 

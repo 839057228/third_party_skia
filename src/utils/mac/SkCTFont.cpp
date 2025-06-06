@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if defined(SK_BUILD_FOR_MAC) || defined(SK_BUILD_FOR_IOS)
 
-#include "include/core/SkData.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkOnce.h"
-#include "src/sfnt/SkOTTable_OS_2.h"
-#include "src/sfnt/SkSFNTHeader.h"
-#include "src/utils/mac/SkCTFont.h"
-#include "src/utils/mac/SkUniqueCFRef.h"
+#include "core/SkData.h"
+#include "core/SkRefCnt.h"
+#include "private/SkOnce.h"
+#include "sfnt/SkOTTable_OS_2.h"
+#include "sfnt/SkSFNTHeader.h"
+#include "utils/mac/SkCTFont.h"
+#include "utils/mac/SkUniqueCFRef.h"
 
 #ifdef SK_BUILD_FOR_MAC
 #import <ApplicationServices/ApplicationServices.h>

@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/StrokeTessellateOp.h"
+#include "gpu/ops/StrokeTessellateOp.h"
 
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkPathPriv.h"
-#include "src/gpu/GrAppliedClip.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/tessellate/StrokeFixedCountTessellator.h"
-#include "src/gpu/tessellate/StrokeHardwareTessellator.h"
-#include "src/gpu/tessellate/shaders/GrStrokeTessellationShader.h"
+#include "core/SkMathPriv.h"
+#include "core/SkPathPriv.h"
+#include "gpu/GrAppliedClip.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/tessellate/StrokeFixedCountTessellator.h"
+#include "gpu/tessellate/StrokeHardwareTessellator.h"
+#include "gpu/tessellate/shaders/GrStrokeTessellationShader.h"
 
 namespace {
 

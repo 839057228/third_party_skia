@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/GrDriverBugWorkarounds.h"
+#include "gpu/GrDriverBugWorkarounds.h"
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 GrDriverBugWorkarounds::GrDriverBugWorkarounds() = default;
 

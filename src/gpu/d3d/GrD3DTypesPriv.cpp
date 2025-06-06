@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/d3d/GrD3DTypesPriv.h"
+#include "gpu/d3d/GrD3DTypesPriv.h"
 
 GrD3DSurfaceInfo GrD3DTextureResourceSpecToSurfaceInfo(const GrD3DTextureResourceSpec& d3dSpec,
                                                        uint32_t sampleCount,

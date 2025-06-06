@@ -8,13 +8,13 @@
 #ifndef GrGLSLShaderBuilder_DEFINED
 #define GrGLSLShaderBuilder_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/private/SkSLStatement.h"
-#include "include/private/SkSLString.h"
-#include "include/private/SkTDArray.h"
-#include "src/core/SkTBlockList.h"
-#include "src/gpu/GrShaderVar.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "core/SkSpan.h"
+#include "private/SkSLStatement.h"
+#include "private/SkSLString.h"
+#include "private/SkTDArray.h"
+#include "core/SkTBlockList.h"
+#include "gpu/GrShaderVar.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
 #include <stdarg.h>
 

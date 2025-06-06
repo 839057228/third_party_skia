@@ -8,10 +8,10 @@
 #ifndef SkColorSpaceXformSteps_DEFINED
 #define SkColorSpaceXformSteps_DEFINED
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImageInfo.h"
-#include "include/private/SkImageInfoPriv.h"
-#include "src/core/SkVM_fwd.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImageInfo.h"
+#include "private/SkImageInfoPriv.h"
+#include "core/SkVM_fwd.h"
 
 class SkRasterPipeline;
 

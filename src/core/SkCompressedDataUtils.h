@@ -8,10 +8,10 @@
 #ifndef SkCompressedDataUtils_DEFINED
 #define SkCompressedDataUtils_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
-#include "include/private/SkTArray.h"
+#include "core/SkImage.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
+#include "private/SkTArray.h"
 
 class SkBitmap;
 class SkData;

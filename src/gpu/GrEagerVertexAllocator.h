@@ -8,7 +8,7 @@
 #ifndef GrEagerVertexAllocator_DEFINED
 #define GrEagerVertexAllocator_DEFINED
 
-#include "src/gpu/GrThreadSafeCache.h"
+#include "gpu/GrThreadSafeCache.h"
 
 class GrMeshDrawTarget;
 

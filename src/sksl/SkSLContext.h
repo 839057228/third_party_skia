@@ -10,9 +10,9 @@
 
 #include <memory>
 
-#include "src/sksl/SkSLBuiltinTypes.h"
-#include "src/sksl/SkSLUtil.h"
-#include "src/sksl/ir/SkSLType.h"
+#include "sksl/SkSLBuiltinTypes.h"
+#include "sksl/SkSLUtil.h"
+#include "sksl/ir/SkSLType.h"
 
 namespace SkSL {
 

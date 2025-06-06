@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkColorData.h"
-#include "include/private/SkTPin.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkAutoMalloc.h"
-#include "src/core/SkDistanceFieldGen.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkPointPriv.h"
+#include "private/SkColorData.h"
+#include "private/SkTPin.h"
+#include "private/SkTemplates.h"
+#include "core/SkAutoMalloc.h"
+#include "core/SkDistanceFieldGen.h"
+#include "core/SkMask.h"
+#include "core/SkPointPriv.h"
 
 #include <utility>
 

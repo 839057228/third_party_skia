@@ -8,11 +8,11 @@
 #ifndef SkPictureData_DEFINED
 #define SkPictureData_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkDrawable.h"
-#include "include/core/SkPicture.h"
-#include "include/private/SkTArray.h"
-#include "src/core/SkPictureFlat.h"
+#include "core/SkBitmap.h"
+#include "core/SkDrawable.h"
+#include "core/SkPicture.h"
+#include "private/SkTArray.h"
+#include "core/SkPictureFlat.h"
 
 #include <memory>
 

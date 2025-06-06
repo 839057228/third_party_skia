@@ -6,25 +6,25 @@
  */
 
 
-#include "src/gpu/v1/PathRendererChain.h"
+#include "gpu/v1/PathRendererChain.h"
 
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/geometry/GrStyledShape.h"
-#include "src/gpu/ops/AAConvexPathRenderer.h"
-#include "src/gpu/ops/AAHairLinePathRenderer.h"
-#include "src/gpu/ops/AALinearizingConvexPathRenderer.h"
-#include "src/gpu/ops/AtlasPathRenderer.h"
-#include "src/gpu/ops/DashLinePathRenderer.h"
-#include "src/gpu/ops/DefaultPathRenderer.h"
-#include "src/gpu/ops/SmallPathRenderer.h"
-#include "src/gpu/ops/TessellationPathRenderer.h"
-#include "src/gpu/ops/TriangulatingPathRenderer.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/geometry/GrStyledShape.h"
+#include "gpu/ops/AAConvexPathRenderer.h"
+#include "gpu/ops/AAHairLinePathRenderer.h"
+#include "gpu/ops/AALinearizingConvexPathRenderer.h"
+#include "gpu/ops/AtlasPathRenderer.h"
+#include "gpu/ops/DashLinePathRenderer.h"
+#include "gpu/ops/DefaultPathRenderer.h"
+#include "gpu/ops/SmallPathRenderer.h"
+#include "gpu/ops/TessellationPathRenderer.h"
+#include "gpu/ops/TriangulatingPathRenderer.h"
 
 namespace skgpu::v1 {
 

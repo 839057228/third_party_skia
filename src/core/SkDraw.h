@@ -10,12 +10,12 @@
 #ifndef SkDraw_DEFINED
 #define SkDraw_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkStrokeRec.h"
-#include "src/core/SkGlyphRunPainter.h"
-#include "src/core/SkMask.h"
+#include "core/SkCanvas.h"
+#include "core/SkPaint.h"
+#include "core/SkPixmap.h"
+#include "core/SkStrokeRec.h"
+#include "core/SkGlyphRunPainter.h"
+#include "core/SkMask.h"
 
 class SkBitmap;
 class SkClipStack;

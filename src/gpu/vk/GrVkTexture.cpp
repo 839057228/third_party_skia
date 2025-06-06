@@ -6,16 +6,16 @@
  */
 
 
-#include "src/gpu/vk/GrVkTexture.h"
+#include "gpu/vk/GrVkTexture.h"
 
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/vk/GrVkDescriptorSet.h"
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkImageView.h"
-#include "src/gpu/vk/GrVkTextureRenderTarget.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/GrTexture.h"
+#include "gpu/vk/GrVkDescriptorSet.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkImageView.h"
+#include "gpu/vk/GrVkTextureRenderTarget.h"
+#include "gpu/vk/GrVkUtil.h"
 
-#include "include/gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkTypes.h"
 
 #define VK_CALL(GPU, X) GR_VK_CALL(GPU->vkInterface(), X)
 
