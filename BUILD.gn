@@ -1997,6 +1997,15 @@ if (use_oh_skia) {
             "-Wl,--no-warn-symbol-ordering",
           ]
         }
+        if (skia_feature_enable_inst_prefetch && target_cpu == "arm64" &&
+            skia_feature_product != "default") {
+          ldflags += [
+            "-Wl,-mllvm,--aarch64-enable-inst-prefetch",
+            "-Wl,-mllvm,--mir-cachemiss-profile-l2i=" + rebase_path(
+                   "${skia_feature_pgo_path}/afdo/libskia_canvaskit.z-l2i.afdo",
+                    root_build_dir),
+         ]
+        }
       }
     }
   }
