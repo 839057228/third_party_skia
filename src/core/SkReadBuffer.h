@@ -8,26 +8,26 @@
 #ifndef SkReadBuffer_DEFINED
 #define SkReadBuffer_DEFINED
 
-#include "include/core/SkFont.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSerialProcs.h"
-#include "src/core/SkBlenderBase.h"
-#include "src/core/SkColorFilterBase.h"
-#include "src/core/SkImageFilter_Base.h"
-#include "src/core/SkMaskFilterBase.h"
-#include "src/core/SkPaintPriv.h"
-#include "src/core/SkPicturePriv.h"
-#include "src/core/SkSamplingPriv.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkFont.h"
+#include "core/SkImageFilter.h"
+#include "core/SkPath.h"
+#include "core/SkPathEffect.h"
+#include "core/SkPicture.h"
+#include "core/SkRefCnt.h"
+#include "core/SkScalar.h"
+#include "core/SkSerialProcs.h"
+#include "core/SkBlenderBase.h"
+#include "core/SkColorFilterBase.h"
+#include "core/SkImageFilter_Base.h"
+#include "core/SkMaskFilterBase.h"
+#include "core/SkPaintPriv.h"
+#include "core/SkPicturePriv.h"
+#include "core/SkSamplingPriv.h"
+#include "core/SkWriteBuffer.h"
+#include "shaders/SkShaderBase.h"
 
 #ifdef SK_SUPPORT_LEGACY_DRAWLOOPER
-#include "include/core/SkDrawLooper.h"
+#include "core/SkDrawLooper.h"
 #endif
 
 class SkData;

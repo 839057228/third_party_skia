@@ -5,14 +5,14 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/vk/GrVkPipelineStateDataManager.h"
+#include "gpu/vk/GrVkPipelineStateDataManager.h"
 
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrGpuBuffer.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/vk/GrVkCommandBuffer.h"
-#include "src/gpu/vk/GrVkGpu.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrGpuBuffer.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/vk/GrVkCommandBuffer.h"
+#include "gpu/vk/GrVkGpu.h"
 
 GrVkPipelineStateDataManager::GrVkPipelineStateDataManager(const UniformInfoArray& uniforms,
                                                            uint32_t uniformSize,

@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/TessellationPathRenderer.h"
+#include "gpu/ops/TessellationPathRenderer.h"
 
-#include "include/private/SkVx.h"
-#include "src/core/SkPathPriv.h"
-#include "src/gpu/GrClip.h"
-#include "src/gpu/GrMemoryPool.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrVx.h"
-#include "src/gpu/effects/GrDisableColorXP.h"
-#include "src/gpu/geometry/GrStyledShape.h"
-#include "src/gpu/ops/PathInnerTriangulateOp.h"
-#include "src/gpu/ops/PathStencilCoverOp.h"
-#include "src/gpu/ops/PathTessellateOp.h"
-#include "src/gpu/ops/StrokeTessellateOp.h"
-#include "src/gpu/tessellate/Tessellation.h"
-#include "src/gpu/tessellate/WangsFormula.h"
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "private/SkVx.h"
+#include "core/SkPathPriv.h"
+#include "gpu/GrClip.h"
+#include "gpu/GrMemoryPool.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrVx.h"
+#include "gpu/effects/GrDisableColorXP.h"
+#include "gpu/geometry/GrStyledShape.h"
+#include "gpu/ops/PathInnerTriangulateOp.h"
+#include "gpu/ops/PathStencilCoverOp.h"
+#include "gpu/ops/PathTessellateOp.h"
+#include "gpu/ops/StrokeTessellateOp.h"
+#include "gpu/tessellate/Tessellation.h"
+#include "gpu/tessellate/WangsFormula.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
 
 namespace {
 

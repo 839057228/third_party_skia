@@ -8,9 +8,9 @@
 #ifndef GrPixmap_DEFINED
 #define GrPixmap_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkPixmap.h"
-#include "src/gpu/GrImageInfo.h"
+#include "core/SkData.h"
+#include "core/SkPixmap.h"
+#include "gpu/GrImageInfo.h"
 
 template <typename T, typename DERIVED> class GrPixmapBase {
 public:

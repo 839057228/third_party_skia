@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkTime.h"
+#include "core/SkScalar.h"
+#include "core/SkTime.h"
 
 #ifndef AnimTimer_DEFINED
 #define AnimTimer_DEFINED

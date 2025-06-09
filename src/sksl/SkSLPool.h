@@ -10,7 +10,7 @@
 
 #include <memory>
 
-#include "src/sksl/SkSLMemoryPool.h"
+#include "sksl/SkSLMemoryPool.h"
 
 namespace SkSL {
 

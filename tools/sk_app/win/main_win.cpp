@@ -8,7 +8,7 @@
 #include <windows.h>
 #include <tchar.h>
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #include "tools/sk_app/Application.h"
 #include "tools/sk_app/win/Window_win.h"
 #include "tools/timer/Timer.h"

@@ -9,12 +9,12 @@
 #ifndef GrVkRenderTarget_DEFINED
 #define GrVkRenderTarget_DEFINED
 
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/vk/GrVkImage.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/vk/GrVkImage.h"
 
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/vk/GrVkRenderPass.h"
-#include "src/gpu/vk/GrVkResourceProvider.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkRenderPass.h"
+#include "gpu/vk/GrVkResourceProvider.h"
 
 class GrVkFramebuffer;
 class GrVkGpu;

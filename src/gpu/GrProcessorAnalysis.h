@@ -8,7 +8,7 @@
 #ifndef GrProcessorAnalysis_DEFINED
 #define GrProcessorAnalysis_DEFINED
 
-#include "include/private/SkColorData.h"
+#include "private/SkColorData.h"
 
 class GrDrawOp;
 class GrFragmentProcessor;

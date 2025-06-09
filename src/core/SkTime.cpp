@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTime.h"
+#include "core/SkTime.h"
 
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkLeanWindows.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/SkTo.h"
+#include "core/SkLeanWindows.h"
 
 #include <chrono>
 

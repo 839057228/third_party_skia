@@ -8,10 +8,10 @@
 #ifndef AtlasInstancedHelper_DEFINED
 #define AtlasInstancedHelper_DEFINED
 
-#include "src/core/SkIPoint16.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrSurfaceProxyView.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "core/SkIPoint16.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrSurfaceProxyView.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
 namespace skgpu::v1 {
 

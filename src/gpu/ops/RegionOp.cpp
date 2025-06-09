@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/RegionOp.h"
+#include "gpu/ops/RegionOp.h"
 
-#include "include/core/SkRegion.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/GrCaps.h"
-#include "src/core/SkSafeMath.h"
-#include "src/gpu/GrDefaultGeoProcFactory.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/ops/GrMeshDrawOp.h"
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelperWithStencil.h"
+#include "core/SkRegion.h"
+#include "core/SkMatrixPriv.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/GrCaps.h"
+#include "core/SkSafeMath.h"
+#include "gpu/GrDefaultGeoProcFactory.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/ops/GrMeshDrawOp.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelperWithStencil.h"
 
 namespace skgpu::v1::RegionOp {
 
@@ -219,7 +219,7 @@ GrOp::Owner Make(GrRecordingContext* context,
 
 #if GR_TEST_UTILS
 
-#include "src/gpu/GrDrawOpTest.h"
+#include "gpu/GrDrawOpTest.h"
 
 GR_DRAW_OP_TEST_DEFINE(RegionOp) {
     SkRegion region;

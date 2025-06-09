@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/utils/SkCanvasStateUtils.h"
+#include "utils/SkCanvasStateUtils.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "src/core/SkDevice.h"
-#include "src/core/SkRasterClip.h"
-#include "src/core/SkWriter32.h"
-#include "src/utils/SkCanvasStack.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkDevice.h"
+#include "core/SkRasterClip.h"
+#include "core/SkWriter32.h"
+#include "utils/SkCanvasStack.h"
 
 /*
  * WARNING: The structs below are part of a stable ABI and as such we explicitly

@@ -1,8 +1,8 @@
 // Copyright 2019 Google LLC.
-#include "include/core/SkColor.h"
-#include "include/core/SkFontStyle.h"
-#include "modules/skparagraph/include/TextStyle.h"
-#include "modules/skparagraph/src/Run.h"
+#include "core/SkColor.h"
+#include "core/SkFontStyle.h"
+#include "skparagraph/include/TextStyle.h"
+#include "skparagraph/src/Run.h"
 
 namespace skia {
 namespace textlayout {

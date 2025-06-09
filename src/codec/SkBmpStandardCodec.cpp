@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkStream.h"
-#include "include/private/SkColorData.h"
-#include "src/codec/SkBmpStandardCodec.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/core/SkMathPriv.h"
+#include "core/SkStream.h"
+#include "private/SkColorData.h"
+#include "codec/SkBmpStandardCodec.h"
+#include "codec/SkCodecPriv.h"
+#include "core/SkMathPriv.h"
 
 /*
  * Creates an instance of the decoder

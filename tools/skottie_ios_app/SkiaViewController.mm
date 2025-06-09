@@ -3,8 +3,8 @@
 
 #include "tools/skottie_ios_app/SkiaViewController.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
 
 @implementation SkiaViewController {}
 - (bool)isPaused { return false; }

@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrAttachment.h"
+#include "gpu/GrAttachment.h"
 
-#include "include/private/GrResourceKey.h"
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrDataUtils.h"
-#include "src/gpu/GrGpu.h"
+#include "private/GrResourceKey.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrDataUtils.h"
+#include "gpu/GrGpu.h"
 
 size_t GrAttachment::onGpuMemorySize() const {
     // The GrTexture[RenderTarget] is built up by a bunch of attachments each of which are their

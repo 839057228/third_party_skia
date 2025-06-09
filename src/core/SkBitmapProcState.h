@@ -8,15 +8,15 @@
 #ifndef SkBitmapProcState_DEFINED
 #define SkBitmapProcState_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkShader.h"
-#include "include/private/SkFixed.h"
-#include "include/private/SkFloatBits.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkMipmapAccessor.h"
+#include "core/SkBitmap.h"
+#include "core/SkPaint.h"
+#include "core/SkShader.h"
+#include "private/SkFixed.h"
+#include "private/SkFloatBits.h"
+#include "private/SkTemplates.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkMipmapAccessor.h"
 
 typedef SkFixed3232    SkFractionalInt;
 #define SkScalarToFractionalInt(x)  SkScalarToFixed3232(x)

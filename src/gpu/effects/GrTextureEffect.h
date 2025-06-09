@@ -8,11 +8,11 @@
 #ifndef GrTextureEffect_DEFINED
 #define GrTextureEffect_DEFINED
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkMatrix.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrSurfaceProxyView.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "core/SkImageInfo.h"
+#include "core/SkMatrix.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrSurfaceProxyView.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
 
 class GrTextureEffect : public GrFragmentProcessor {
 public:

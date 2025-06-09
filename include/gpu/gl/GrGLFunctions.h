@@ -10,8 +10,8 @@
 #define GrGLFunctions_DEFINED
 
 #include <cstring>
-#include "include/gpu/gl/GrGLTypes.h"
-#include "include/private/SkTLogic.h"
+#include "gpu/gl/GrGLTypes.h"
+#include "private/SkTLogic.h"
 
 
 extern "C" {

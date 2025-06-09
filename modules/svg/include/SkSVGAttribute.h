@@ -8,8 +8,8 @@
 #ifndef SkSVGAttribute_DEFINED
 #define SkSVGAttribute_DEFINED
 
-#include "modules/svg/include/SkSVGTypes.h"
-#include "src/core/SkTLazy.h"
+#include "svg/include/SkSVGTypes.h"
+#include "core/SkTLazy.h"
 
 class SkSVGRenderContext;
 

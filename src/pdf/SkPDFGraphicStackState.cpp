@@ -1,12 +1,12 @@
 // Copyright 2019 Google LLC.
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "src/pdf/SkPDFGraphicStackState.h"
+#include "pdf/SkPDFGraphicStackState.h"
 
-#include "include/core/SkStream.h"
+#include "core/SkStream.h"
 #include "include/pathops/SkPathOps.h"
-#include "src/pdf/SkPDFUtils.h"
-#include "src/utils/SkClipStackUtils.h"
+#include "pdf/SkPDFUtils.h"
+#include "utils/SkClipStackUtils.h"
 
 static void emit_pdf_color(SkColor4f color, SkWStream* result) {
     SkASSERT(color.fA == 1);  // We handle alpha elsewhere.

@@ -8,11 +8,11 @@
 #ifndef AtlasRenderTask_DEFINED
 #define AtlasRenderTask_DEFINED
 
-#include "include/core/SkPath.h"
-#include "src/core/SkTBlockList.h"
-#include "src/gpu/GrDynamicAtlas.h"
-#include "src/gpu/ops/OpsTask.h"
-#include "src/gpu/tessellate/PathTessellator.h"
+#include "core/SkPath.h"
+#include "core/SkTBlockList.h"
+#include "gpu/GrDynamicAtlas.h"
+#include "gpu/ops/OpsTask.h"
+#include "gpu/tessellate/PathTessellator.h"
 
 struct SkIPoint16;
 

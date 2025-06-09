@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrRingBuffer.h"
+#include "gpu/GrRingBuffer.h"
 
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrResourceProvider.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrResourceProvider.h"
 
 // Get offset into buffer that has enough space for size
 // Returns fTotalSize if no space

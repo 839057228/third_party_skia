@@ -8,8 +8,8 @@
 #ifndef GrGpuBuffer_DEFINED
 #define GrGpuBuffer_DEFINED
 
-#include "src/gpu/GrBuffer.h"
-#include "src/gpu/GrGpuResource.h"
+#include "gpu/GrBuffer.h"
+#include "gpu/GrGpuResource.h"
 
 class GrGpu;
 

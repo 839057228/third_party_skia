@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/ports/SkRemotableFontMgr.h"
-#include "include/private/SkOnce.h"
+#include "ports/SkRemotableFontMgr.h"
+#include "private/SkOnce.h"
 
 SkRemotableFontIdentitySet::SkRemotableFontIdentitySet(int count, SkFontIdentity** data)
       : fCount(count), fData(count)

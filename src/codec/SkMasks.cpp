@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkMasks.h"
+#include "core/SkTypes.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkMasks.h"
 
 /*
  *

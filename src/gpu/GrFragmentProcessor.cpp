@@ -5,19 +5,19 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/GrFragmentProcessor.h"
+#include "gpu/GrFragmentProcessor.h"
 
-#include "src/core/SkRuntimeEffectPriv.h"
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/GrProcessorAnalysis.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/effects/GrBlendFragmentProcessor.h"
-#include "src/gpu/effects/GrSkSLFP.h"
-#include "src/gpu/effects/GrTextureEffect.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "core/SkRuntimeEffectPriv.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/GrProcessorAnalysis.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/effects/GrBlendFragmentProcessor.h"
+#include "gpu/effects/GrSkSLFP.h"
+#include "gpu/effects/GrTextureEffect.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
 // Advanced Filter
 bool GrFragmentProcessor::checkAFRecursively() const

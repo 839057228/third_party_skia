@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkArenaAlloc.h"
+#include "core/SkArenaAlloc.h"
 #include <algorithm>
 #include <new>
 

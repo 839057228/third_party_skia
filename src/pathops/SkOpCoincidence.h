@@ -7,10 +7,10 @@
 #ifndef SkOpCoincidence_DEFINED
 #define SkOpCoincidence_DEFINED
 
-#include "include/private/SkTDArray.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/pathops/SkOpSpan.h"
-#include "src/pathops/SkPathOpsTypes.h"
+#include "private/SkTDArray.h"
+#include "core/SkArenaAlloc.h"
+#include "pathops/SkOpSpan.h"
+#include "pathops/SkPathOpsTypes.h"
 
 class SkOpPtT;
 class SkOpSpanBase;

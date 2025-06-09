@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/tessellate/StrokeFixedCountTessellator.h"
+#include "gpu/tessellate/StrokeFixedCountTessellator.h"
 
-#include "src/core/SkGeometry.h"
-#include "src/gpu/GrMeshDrawTarget.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/geometry/GrPathUtils.h"
-#include "src/gpu/tessellate/StrokeIterator.h"
-#include "src/gpu/tessellate/WangsFormula.h"
-#include "src/gpu/tessellate/shaders/GrTessellationShader.h"
+#include "core/SkGeometry.h"
+#include "gpu/GrMeshDrawTarget.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/geometry/GrPathUtils.h"
+#include "gpu/tessellate/StrokeIterator.h"
+#include "gpu/tessellate/WangsFormula.h"
+#include "gpu/tessellate/shaders/GrTessellationShader.h"
 
 #if SK_GPU_V1
-#include "src/gpu/GrOpFlushState.h"
+#include "gpu/GrOpFlushState.h"
 #endif
 
 namespace skgpu {

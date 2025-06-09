@@ -4,16 +4,16 @@
 
 #include <optional>
 #include <vector>
-#include "include/core/SkColor.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkScalar.h"
-#include "modules/skparagraph/include/DartTypes.h"
-#include "modules/skparagraph/include/FontArguments.h"
-#include "modules/skparagraph/include/ParagraphPainter.h"
-#include "modules/skparagraph/include/TextShadow.h"
+#include "core/SkColor.h"
+#include "core/SkFont.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkFontStyle.h"
+#include "core/SkPaint.h"
+#include "core/SkScalar.h"
+#include "skparagraph/include/DartTypes.h"
+#include "skparagraph/include/FontArguments.h"
+#include "skparagraph/include/ParagraphPainter.h"
+#include "skparagraph/include/TextShadow.h"
 #include "drawing.h"
 
 // TODO: Make it external so the other platforms (Android) could use it

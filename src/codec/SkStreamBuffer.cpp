@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkStreamBuffer.h"
+#include "codec/SkStreamBuffer.h"
 
 SkStreamBuffer::SkStreamBuffer(std::unique_ptr<SkStream> stream)
     : fStream(std::move(stream))

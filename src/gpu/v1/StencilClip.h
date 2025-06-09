@@ -8,8 +8,8 @@
 #ifndef StencilClip_DEFINED
 #define StencilClip_DEFINED
 
-#include "src/gpu/GrAppliedClip.h"
-#include "src/gpu/GrFixedClip.h"
+#include "gpu/GrAppliedClip.h"
+#include "gpu/GrFixedClip.h"
 
 namespace skgpu::v1 {
 

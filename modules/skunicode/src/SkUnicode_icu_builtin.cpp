@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "modules/skunicode/src/SkUnicode_icu.h"
+#include "skunicode/src/SkUnicode_icu.h"
 
 #include <memory>
 #include <unicode/ubrk.h>

@@ -8,15 +8,15 @@
 #ifndef SkSpecialImage_DEFINED
 #define SkSpecialImage_DEFINED
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkSurfaceProps.h"
-#include "src/core/SkNextID.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkSurfaceProps.h"
+#include "core/SkNextID.h"
 
 #if SK_SUPPORT_GPU
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrSurfaceProxyView.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrSurfaceProxyView.h"
 #endif
 
 class GrRecordingContext;

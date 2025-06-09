@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/geometry/GrTriangulator.h"
+#include "gpu/geometry/GrTriangulator.h"
 
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/GrEagerVertexAllocator.h"
-#include "src/gpu/geometry/GrPathUtils.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/GrEagerVertexAllocator.h"
+#include "gpu/geometry/GrPathUtils.h"
 
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPointPriv.h"
+#include "core/SkGeometry.h"
+#include "core/SkPointPriv.h"
 
 #include <algorithm>
 

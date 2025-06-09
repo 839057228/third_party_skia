@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageGenerator.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "src/core/SkOSFile.h"
-#include "src/utils/SkOSPath.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
+#include "core/SkImage.h"
+#include "core/SkImageGenerator.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "core/SkOSFile.h"
+#include "utils/SkOSPath.h"
 #include "tools/ResourceFactory.h"
 #include "tools/Resources.h"
 #include "tools/flags/CommandLineFlags.h"

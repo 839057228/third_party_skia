@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/effects/SkDashPathEffect.h"
+#include "effects/SkDashPathEffect.h"
 
-#include "include/core/SkStrokeRec.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/effects/SkDashImpl.h"
-#include "src/utils/SkDashPathPriv.h"
+#include "core/SkStrokeRec.h"
+#include "private/SkTo.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
+#include "effects/SkDashImpl.h"
+#include "utils/SkDashPathPriv.h"
 
 #include <utility>
 

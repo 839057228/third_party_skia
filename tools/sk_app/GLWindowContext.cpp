@@ -6,16 +6,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkSurface.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "src/core/SkMathPriv.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/gl/GrGLDefines.h"
-#include "src/gpu/gl/GrGLUtil.h"
-#include "src/image/SkImage_Base.h"
+#include "core/SkCanvas.h"
+#include "core/SkSurface.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "core/SkMathPriv.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/gl/GrGLDefines.h"
+#include "gpu/gl/GrGLUtil.h"
+#include "image/SkImage_Base.h"
 #include "tools/sk_app/GLWindowContext.h"
 
 namespace sk_app {

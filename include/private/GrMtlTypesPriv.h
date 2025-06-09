@@ -8,8 +8,8 @@
 #ifndef GrMtlTypesPriv_DEFINED
 #define GrMtlTypesPriv_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "include/gpu/mtl/GrMtlTypes.h"
+#include "gpu/GrTypes.h"
+#include "gpu/mtl/GrMtlTypes.h"
 
 ///////////////////////////////////////////////////////////////////////////////
 

@@ -8,9 +8,9 @@
 #ifndef GrVkImageView_DEFINED
 #define GrVkImageView_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/vk/GrVkManagedResource.h"
+#include "gpu/GrTypes.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkManagedResource.h"
 
 #include <cinttypes>
 

@@ -9,9 +9,9 @@
 #ifndef SkTDArray_DEFINED
 #define SkTDArray_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkMalloc.h"
-#include "include/private/SkTo.h"
+#include "core/SkTypes.h"
+#include "private/SkMalloc.h"
+#include "private/SkTo.h"
 
 #include <algorithm>
 #include <initializer_list>

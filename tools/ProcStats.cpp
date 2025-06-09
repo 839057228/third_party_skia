@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #include "tools/ProcStats.h"
 
 #if defined(__Fuchsia__)

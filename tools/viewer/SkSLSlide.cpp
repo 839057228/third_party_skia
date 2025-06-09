@@ -7,11 +7,11 @@
 
 #include "tools/viewer/SkSLSlide.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkFont.h"
-#include "include/effects/SkGradientShader.h"
-#include "include/effects/SkPerlinNoiseShader.h"
-#include "src/core/SkEnumerate.h"
+#include "core/SkCanvas.h"
+#include "core/SkFont.h"
+#include "effects/SkGradientShader.h"
+#include "effects/SkPerlinNoiseShader.h"
+#include "core/SkEnumerate.h"
 #include "tools/Resources.h"
 #include "tools/viewer/Viewer.h"
 

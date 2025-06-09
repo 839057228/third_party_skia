@@ -8,7 +8,7 @@
 #ifndef GrVkAMDMemoryAllocator_DEFINED
 #define GrVkAMDMemoryAllocator_DEFINED
 
-#include "include/gpu/vk/GrVkMemoryAllocator.h"
+#include "gpu/vk/GrVkMemoryAllocator.h"
 #include <mutex>
 
 class GrVkCaps;

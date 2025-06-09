@@ -7,9 +7,9 @@
 #ifndef SkSampler_DEFINED
 #define SkSampler_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkTypes.h"
-#include "src/codec/SkCodecPriv.h"
+#include "codec/SkCodec.h"
+#include "core/SkTypes.h"
+#include "codec/SkCodecPriv.h"
 
 #ifdef SK_ENABLE_OHOS_CODEC
 class SK_API SkSampler : public SkNoncopyable {

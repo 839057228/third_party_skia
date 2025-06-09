@@ -10,10 +10,10 @@
 
 #import <Metal/Metal.h>
 
-#include "include/gpu/GrBackendSurface.h"
-#include "include/private/GrMtlTypesPriv.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/sksl/ir/SkSLProgram.h"
+#include "gpu/GrBackendSurface.h"
+#include "private/GrMtlTypesPriv.h"
+#include "private/GrTypesPriv.h"
+#include "sksl/ir/SkSLProgram.h"
 
 class GrMtlGpu;
 class GrSurface;

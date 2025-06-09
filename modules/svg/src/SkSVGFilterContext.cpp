@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorFilter.h"
-#include "include/effects/SkColorMatrix.h"
-#include "include/effects/SkImageFilters.h"
-#include "modules/svg/include/SkSVGFilterContext.h"
-#include "modules/svg/include/SkSVGNode.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkColorFilter.h"
+#include "effects/SkColorMatrix.h"
+#include "effects/SkImageFilters.h"
+#include "svg/include/SkSVGFilterContext.h"
+#include "svg/include/SkSVGNode.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGTypes.h"
 
 namespace {
 

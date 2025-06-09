@@ -8,7 +8,7 @@
 #ifndef SkThreadID_DEFINED
 #define SkThreadID_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 typedef int64_t SkThreadID;
 

@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/effects/GrCoverageSetOpXP.h"
+#include "gpu/effects/GrCoverageSetOpXP.h"
 
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/GrXferProcessor.h"
-#include "src/gpu/glsl/GrGLSLBlend.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrColor.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/GrXferProcessor.h"
+#include "gpu/glsl/GrGLSLBlend.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
 class CoverageSetOpXP : public GrXferProcessor {
 public:

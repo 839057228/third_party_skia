@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRect.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/effects/GrOvalEffect.h"
+#include "core/SkRect.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/effects/GrOvalEffect.h"
 
 GrFPResult GrOvalEffect::Make(std::unique_ptr<GrFragmentProcessor> inputFP, GrClipEdgeType edgeType,
                               const SkRect& oval, const GrShaderCaps& caps) {

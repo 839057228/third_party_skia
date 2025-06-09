@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/gl/GrGLAssembleHelpers.h"
-#include "src/gpu/gl/GrGLUtil.h"
+#include "gpu/gl/GrGLAssembleHelpers.h"
+#include "gpu/gl/GrGLUtil.h"
 
 void GrGetEGLQueryAndDisplay(GrEGLQueryStringFn** queryString, GrEGLDisplay* display,
                              void* ctx, GrGLGetProc get) {

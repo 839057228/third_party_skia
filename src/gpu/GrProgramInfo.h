@@ -8,9 +8,9 @@
 #ifndef GrProgramInfo_DEFINED
 #define GrProgramInfo_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrPipeline.h"
+#include "gpu/GrTypes.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrPipeline.h"
 
 class GrStencilSettings;
 

@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTraceMemoryDump.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/vk/GrVulkanTrackerInterface.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrGpuResource.h"
-#include "src/gpu/GrGpuResourcePriv.h"
-#include "src/gpu/GrResourceCache.h"
+#include "core/SkTraceMemoryDump.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/vk/GrVulkanTrackerInterface.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrGpuResource.h"
+#include "gpu/GrGpuResourcePriv.h"
+#include "gpu/GrResourceCache.h"
 #include <atomic>
-#include "include/core/SkLog.h"
-#include "include/core/SkTypes.h"
+#include "core/SkLog.h"
+#include "core/SkTypes.h"
 
 static inline GrResourceCache* get_resource_cache(GrGpu* gpu) {
     SkASSERT(gpu);

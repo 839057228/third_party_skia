@@ -8,8 +8,8 @@
 #ifndef SKSL_CODEGENERATOR
 #define SKSL_CODEGENERATOR
 
-#include "src/sksl/SkSLOutputStream.h"
-#include "src/sksl/ir/SkSLProgram.h"
+#include "sksl/SkSLOutputStream.h"
+#include "sksl/ir/SkSLProgram.h"
 
 namespace SkSL {
 

@@ -9,8 +9,8 @@
 
 #include "tools/skiaserve/Request.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkString.h"
+#include "core/SkData.h"
+#include "core/SkString.h"
 #include "tools/flags/CommandLineFlags.h"
 
 #include "microhttpd.h"

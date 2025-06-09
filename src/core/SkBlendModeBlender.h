@@ -8,7 +8,7 @@
 #ifndef SkBlendModeBlender_DEFINED
 #define SkBlendModeBlender_DEFINED
 
-#include "src/core/SkBlenderBase.h"
+#include "core/SkBlenderBase.h"
 
 class SkBlendModeBlender : public SkBlenderBase {
 public:

@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/effects/SkGradientShader.h"
-#include "modules/svg/include/SkSVGLinearGradient.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "effects/SkGradientShader.h"
+#include "svg/include/SkSVGLinearGradient.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGValue.h"
 
 SkSVGLinearGradient::SkSVGLinearGradient() : INHERITED(SkSVGTag::kLinearGradient) {}
 

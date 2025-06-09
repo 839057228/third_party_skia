@@ -8,9 +8,9 @@
 #ifndef SkPathMeasure_DEFINED
 #define SkPathMeasure_DEFINED
 
-#include "include/core/SkContourMeasure.h"
-#include "include/core/SkPath.h"
-#include "include/private/SkTDArray.h"
+#include "core/SkContourMeasure.h"
+#include "core/SkPath.h"
+#include "private/SkTDArray.h"
 
 class SK_API SkPathMeasure {
 public:

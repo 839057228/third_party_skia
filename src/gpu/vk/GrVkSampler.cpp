@@ -5,10 +5,10 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/vk/GrVkSampler.h"
+#include "gpu/vk/GrVkSampler.h"
 
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkSamplerYcbcrConversion.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkSamplerYcbcrConversion.h"
 
 static VkSamplerAddressMode wrap_mode_to_vk_sampler_address(GrSamplerState::WrapMode wrapMode) {
     switch (wrapMode) {

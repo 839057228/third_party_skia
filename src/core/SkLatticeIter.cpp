@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRect.h"
-#include "src/core/SkLatticeIter.h"
+#include "core/SkRect.h"
+#include "core/SkLatticeIter.h"
 
 /**
  *  Divs must be in increasing order with no duplicates.

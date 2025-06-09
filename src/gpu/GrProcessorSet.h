@@ -8,11 +8,11 @@
 #ifndef GrProcessorSet_DEFINED
 #define GrProcessorSet_DEFINED
 
-#include "include/private/SkTemplates.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrPaint.h"
-#include "src/gpu/GrProcessorAnalysis.h"
-#include "src/gpu/GrXferProcessor.h"
+#include "private/SkTemplates.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrPaint.h"
+#include "gpu/GrProcessorAnalysis.h"
+#include "gpu/GrXferProcessor.h"
 
 struct GrUserStencilSettings;
 class GrAppliedClip;

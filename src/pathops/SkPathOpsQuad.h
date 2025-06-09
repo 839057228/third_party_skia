@@ -8,8 +8,8 @@
 #ifndef SkPathOpsQuad_DEFINED
 #define SkPathOpsQuad_DEFINED
 
-#include "src/core/SkArenaAlloc.h"
-#include "src/pathops/SkPathOpsTCurve.h"
+#include "core/SkArenaAlloc.h"
+#include "pathops/SkPathOpsTCurve.h"
 
 struct SkOpCurve;
 

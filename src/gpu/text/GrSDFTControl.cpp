@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/text/GrSDFTControl.h"
+#include "gpu/text/GrSDFTControl.h"
 
-#include "include/core/SkFont.h"
-#include "include/core/SkGraphics.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSurfaceProps.h"
-#include "src/core/SkGlyphRunPainter.h"
+#include "core/SkFont.h"
+#include "core/SkGraphics.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkScalar.h"
+#include "core/SkSurfaceProps.h"
+#include "core/SkGlyphRunPainter.h"
 
 #include <tuple>
 

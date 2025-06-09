@@ -27,7 +27,7 @@
 #include <map>
 #include <vector>
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 #include "include/HyphenTrie.h"
 
 namespace skia {

@@ -5,11 +5,11 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/vk/GrVkDescriptorSet.h"
+#include "gpu/vk/GrVkDescriptorSet.h"
 
-#include "src/gpu/vk/GrVkDescriptorPool.h"
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkResourceProvider.h"
+#include "gpu/vk/GrVkDescriptorPool.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkResourceProvider.h"
 
 GrVkDescriptorSet::GrVkDescriptorSet(GrVkGpu* gpu,
                                      VkDescriptorSet descSet,

@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/effects/SkColorMatrix.h"
-#include "src/core/SkYUVMath.h"
+#include "effects/SkColorMatrix.h"
+#include "core/SkYUVMath.h"
 
 SkColorMatrix SkColorMatrix::RGBtoYUV(SkYUVColorSpace cs) {
     SkColorMatrix m;

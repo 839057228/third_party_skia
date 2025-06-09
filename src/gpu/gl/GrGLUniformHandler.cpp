@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/gl/GrGLUniformHandler.h"
+#include "gpu/gl/GrGLUniformHandler.h"
 
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/gl/GrGLCaps.h"
-#include "src/gpu/gl/GrGLGpu.h"
-#include "src/gpu/gl/builders/GrGLProgramBuilder.h"
-#include "src/sksl/SkSLCompiler.h"
+#include "gpu/GrTexture.h"
+#include "gpu/gl/GrGLCaps.h"
+#include "gpu/gl/GrGLGpu.h"
+#include "gpu/gl/builders/GrGLProgramBuilder.h"
+#include "sksl/SkSLCompiler.h"
 
 #define GL_CALL(X) GR_GL_CALL(this->glGpu()->glInterface(), X)
 #define GL_CALL_RET(R, X) GR_GL_CALL_RET(this->glGpu()->glInterface(), R, X)

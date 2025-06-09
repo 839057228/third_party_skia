@@ -8,7 +8,7 @@
 #ifndef SKSL_MODIFIERS
 #define SKSL_MODIFIERS
 
-#include "include/private/SkSLLayout.h"
+#include "private/SkSLLayout.h"
 
 #include <vector>
 

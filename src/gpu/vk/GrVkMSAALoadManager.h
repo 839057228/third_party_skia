@@ -8,10 +8,10 @@
 #ifndef GrVkMSAALoadManager_DEFINED
 #define GrVkMSAALoadManager_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/GrNativeRect.h"
-#include "src/gpu/vk/GrVkDescriptorSetManager.h"
+#include "gpu/GrTypes.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/GrNativeRect.h"
+#include "gpu/vk/GrVkDescriptorSetManager.h"
 
 class GrAttachment;
 class GrSurface;

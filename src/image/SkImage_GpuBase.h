@@ -8,11 +8,11 @@
 #ifndef SkImage_GpuBase_DEFINED
 #define SkImage_GpuBase_DEFINED
 
-#include "include/core/SkDeferredDisplayListRecorder.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/core/SkYUVAInfoLocation.h"
-#include "src/image/SkImage_Base.h"
+#include "core/SkDeferredDisplayListRecorder.h"
+#include "gpu/GrBackendSurface.h"
+#include "private/GrTypesPriv.h"
+#include "core/SkYUVAInfoLocation.h"
+#include "image/SkImage_Base.h"
 
 class GrColorSpaceXform;
 class GrDirectContext;

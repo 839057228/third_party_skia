@@ -8,8 +8,8 @@
 #ifndef GrMtlBuffer_DEFINED
 #define GrMtlBuffer_DEFINED
 
-#include "src/gpu/GrGpuBuffer.h"
-#include "src/gpu/mtl/GrMtlUniformHandler.h"
+#include "gpu/GrGpuBuffer.h"
+#include "gpu/mtl/GrMtlUniformHandler.h"
 
 #import <Metal/Metal.h>
 

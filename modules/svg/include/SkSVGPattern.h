@@ -8,8 +8,8 @@
 #ifndef SkSVGPattern_DEFINED
 #define SkSVGPattern_DEFINED
 
-#include "modules/svg/include/SkSVGHiddenContainer.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "svg/include/SkSVGHiddenContainer.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkSVGRenderContext;
 

@@ -9,9 +9,9 @@
 
 #include <math.h>
 
-#include "include/core/SkColorSpace.h"
-#include "include/private/SkFixed.h"
-#include "src/core/SkVM_fwd.h"
+#include "core/SkColorSpace.h"
+#include "private/SkFixed.h"
+#include "core/SkVM_fwd.h"
 
 #define SkColorSpacePrintf(...)
 

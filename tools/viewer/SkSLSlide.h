@@ -8,8 +8,8 @@
 #ifndef SkSLSlide_DEFINED
 #define SkSLSlide_DEFINED
 
-#include "include/core/SkM44.h"
-#include "include/effects/SkRuntimeEffect.h"
+#include "core/SkM44.h"
+#include "effects/SkRuntimeEffect.h"
 #include "tools/viewer/Slide.h"
 
 class SkSLSlide : public Slide {

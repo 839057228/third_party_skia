@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrCpuBuffer.h"
-#include "src/gpu/gl/GrGLBuffer.h"
-#include "src/gpu/gl/GrGLGpu.h"
-#include "src/gpu/gl/GrGLVertexArray.h"
+#include "gpu/GrCpuBuffer.h"
+#include "gpu/gl/GrGLBuffer.h"
+#include "gpu/gl/GrGLGpu.h"
+#include "gpu/gl/GrGLVertexArray.h"
 
 struct AttribLayout {
     bool        fNormalized;  // Only used by floating point types.

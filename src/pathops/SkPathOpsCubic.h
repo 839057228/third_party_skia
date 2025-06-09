@@ -8,9 +8,9 @@
 #ifndef SkPathOpsCubic_DEFINED
 #define SkPathOpsCubic_DEFINED
 
-#include "include/core/SkPath.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/pathops/SkPathOpsTCurve.h"
+#include "core/SkPath.h"
+#include "core/SkArenaAlloc.h"
+#include "pathops/SkPathOpsTCurve.h"
 
 struct SkDCubicPair;
 

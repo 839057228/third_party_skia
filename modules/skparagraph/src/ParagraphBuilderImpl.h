@@ -6,15 +6,15 @@
 #include <stack>
 #include <string>
 #include <tuple>
-#include "include/private/SkOnce.h"
-#include "include/private/SkTArray.h"
-#include "modules/skparagraph/include/FontCollection.h"
-#include "modules/skparagraph/include/Paragraph.h"
-#include "modules/skparagraph/include/ParagraphBuilder.h"
-#include "modules/skparagraph/include/ParagraphStyle.h"
-#include "modules/skparagraph/include/TextStyle.h"
+#include "private/SkOnce.h"
+#include "private/SkTArray.h"
+#include "skparagraph/include/FontCollection.h"
+#include "skparagraph/include/Paragraph.h"
+#include "skparagraph/include/ParagraphBuilder.h"
+#include "skparagraph/include/ParagraphStyle.h"
+#include "skparagraph/include/TextStyle.h"
 #ifdef OHOS_SUPPORT
-#include "modules/skparagraph/include/ParagraphLineFetcher.h"
+#include "skparagraph/include/ParagraphLineFetcher.h"
 #endif
 
 namespace skia {

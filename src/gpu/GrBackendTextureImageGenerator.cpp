@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/GrRecordingContext.h"
-#include "src/core/SkMessageBus.h"
-#include "src/gpu/GrBackendTextureImageGenerator.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrResourceCache.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrResourceProviderPriv.h"
-#include "src/gpu/GrSemaphore.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/GrTextureProxyPriv.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/gl/GrGLTexture.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrRecordingContext.h"
+#include "core/SkMessageBus.h"
+#include "gpu/GrBackendTextureImageGenerator.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrResourceCache.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrResourceProviderPriv.h"
+#include "gpu/GrSemaphore.h"
+#include "gpu/GrTexture.h"
+#include "gpu/GrTextureProxyPriv.h"
+#include "gpu/SkGr.h"
+#include "gpu/gl/GrGLTexture.h"
 
 GrBackendTextureImageGenerator::RefHelper::RefHelper(
                     GrTexture* texture,

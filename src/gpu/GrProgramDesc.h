@@ -8,10 +8,10 @@
 #ifndef GrProgramDesc_DEFINED
 #define GrProgramDesc_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/private/GrTypesPriv.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTo.h"
+#include "core/SkString.h"
+#include "private/GrTypesPriv.h"
+#include "private/SkTArray.h"
+#include "private/SkTo.h"
 
 #include <limits.h>
 

@@ -8,8 +8,8 @@
 #ifndef tessellate_AffineMatrix_DEFINED
 #define tessellate_AffineMatrix_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "src/gpu/tessellate/Tessellation.h"
+#include "core/SkMatrix.h"
+#include "gpu/tessellate/Tessellation.h"
 
 namespace skgpu {
 

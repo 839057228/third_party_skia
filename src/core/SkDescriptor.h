@@ -11,9 +11,9 @@
 #include <memory>
 #include <new>
 
-#include "include/private/SkMacros.h"
-#include "include/private/SkNoncopyable.h"
-#include "src/core/SkScalerContext.h"
+#include "private/SkMacros.h"
+#include "private/SkNoncopyable.h"
+#include "core/SkScalerContext.h"
 
 class SkDescriptor : SkNoncopyable {
 public:

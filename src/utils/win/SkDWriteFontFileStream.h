@@ -8,12 +8,12 @@
 #ifndef SkDWriteFontFileStream_DEFINED
 #define SkDWriteFontFileStream_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
-#include "include/core/SkStream.h"
-#include "include/private/SkMutex.h"
-#include "src/utils/win/SkObjBase.h"
-#include "src/utils/win/SkTScopedComPtr.h"
+#include "core/SkStream.h"
+#include "private/SkMutex.h"
+#include "utils/win/SkObjBase.h"
+#include "utils/win/SkTScopedComPtr.h"
 
 #include <dwrite.h>
 

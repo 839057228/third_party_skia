@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkExecutor.h"
-#include "src/core/SkTaskGroup.h"
+#include "core/SkExecutor.h"
+#include "core/SkTaskGroup.h"
 
 SkTaskGroup::SkTaskGroup(SkExecutor& executor) : fPending(0), fExecutor(executor) {}
 

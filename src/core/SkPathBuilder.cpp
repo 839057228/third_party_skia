@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkRRect.h"
-#include "include/private/SkPathRef.h"
-#include "include/private/SkSafe32.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPathPriv.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkRRect.h"
+#include "private/SkPathRef.h"
+#include "private/SkSafe32.h"
+#include "core/SkGeometry.h"
+#include "core/SkPathPriv.h"
 // need SkDVector
-#include "src/pathops/SkPathOpsPoint.h"
+#include "pathops/SkPathOpsPoint.h"
 
 SkPathBuilder::SkPathBuilder() {
     this->reset();

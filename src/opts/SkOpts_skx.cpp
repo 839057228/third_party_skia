@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkOpts.h"
+#include "core/SkOpts.h"
 
 #define SK_OPTS_NS skx
-#include "src/opts/SkVM_opts.h"
+#include "opts/SkVM_opts.h"
 
 namespace SkOpts {
     void Init_skx() {

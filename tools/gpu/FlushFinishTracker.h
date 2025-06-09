@@ -8,7 +8,7 @@
 #ifndef FlushFinishTracker_DEFINED
 #define FlushFinishTracker_DEFINED
 
-#include "include/core/SkRefCnt.h"
+#include "core/SkRefCnt.h"
 
 class GrDirectContext;
 

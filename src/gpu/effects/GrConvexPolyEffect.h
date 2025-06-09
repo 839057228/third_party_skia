@@ -8,10 +8,10 @@
 #ifndef GrConvexPolyEffect_DEFINED
 #define GrConvexPolyEffect_DEFINED
 
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrProcessor.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrProcessor.h"
 
 class GrInvariantOutput;
 class SkPath;

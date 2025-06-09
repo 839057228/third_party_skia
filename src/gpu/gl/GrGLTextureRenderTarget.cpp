@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/gl/GrGLTextureRenderTarget.h"
+#include "gpu/gl/GrGLTextureRenderTarget.h"
 
-#include "include/core/SkTraceMemoryDump.h"
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/gl/GrGLGpu.h"
+#include "core/SkTraceMemoryDump.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrTexture.h"
+#include "gpu/gl/GrGLGpu.h"
 
 GrGLTextureRenderTarget::GrGLTextureRenderTarget(GrGLGpu* gpu,
                                                  SkBudgeted budgeted,

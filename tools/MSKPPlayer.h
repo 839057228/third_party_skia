@@ -8,8 +8,8 @@
 #ifndef MSKPPlayer_DEFINED
 #define MSKPPlayer_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSize.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSize.h"
 
 #include <unordered_map>
 #include <vector>

@@ -8,7 +8,7 @@
 #ifndef GrRingBuffer_DEFINED
 #define GrRingBuffer_DEFINED
 
-#include "src/gpu/GrGpuBuffer.h"
+#include "gpu/GrGpuBuffer.h"
 
 #include <vector>
 

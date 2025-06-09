@@ -8,9 +8,9 @@
 #ifndef SkArenaAlloc_DEFINED
 #define SkArenaAlloc_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkTFitsIn.h"
-#include "include/private/SkTo.h"
+#include "core/SkTypes.h"
+#include "private/SkTFitsIn.h"
+#include "private/SkTo.h"
 
 #include <array>
 #include <cassert>

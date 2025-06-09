@@ -8,10 +8,10 @@
 #ifndef SkImage_GpuYUVA_DEFINED
 #define SkImage_GpuYUVA_DEFINED
 
-#include "include/gpu/GrBackendSurface.h"
-#include "src/core/SkCachedData.h"
-#include "src/gpu/GrYUVATextureProxies.h"
-#include "src/image/SkImage_GpuBase.h"
+#include "gpu/GrBackendSurface.h"
+#include "core/SkCachedData.h"
+#include "gpu/GrYUVATextureProxies.h"
+#include "image/SkImage_GpuBase.h"
 
 class GrDirectContext;
 class GrRecordingContext;

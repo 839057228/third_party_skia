@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/QuadPerEdgeAA.h"
+#include "gpu/ops/QuadPerEdgeAA.h"
 
-#include "include/private/SkVx.h"
-#include "src/gpu/GrMeshDrawTarget.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/geometry/GrQuadUtils.h"
-#include "src/gpu/glsl/GrGLSLColorSpaceXformHelper.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "private/SkVx.h"
+#include "gpu/GrMeshDrawTarget.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/SkGr.h"
+#include "gpu/geometry/GrQuadUtils.h"
+#include "gpu/glsl/GrGLSLColorSpaceXformHelper.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLVarying.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
 
 static_assert((int)GrQuadAAFlags::kLeft   == SkCanvas::kLeft_QuadAAFlag);
 static_assert((int)GrQuadAAFlags::kTop    == SkCanvas::kTop_QuadAAFlag);

@@ -15,9 +15,9 @@
 
 #ifdef SKIA_OHOS
  
-#include "src/core/SkSDFFilter.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/effects/GrBlendFragmentProcessor.h"
+#include "core/SkSDFFilter.h"
+#include "gpu/SkGr.h"
+#include "gpu/effects/GrBlendFragmentProcessor.h"
 
 #ifdef SK_ENABLE_SDF_BLUR_SWITCH
 #include <parameters.h>

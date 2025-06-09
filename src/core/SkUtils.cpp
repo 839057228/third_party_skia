@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkUtils.h"
+#include "core/SkUtils.h"
 #ifdef NOT_BUILD_FOR_OHOS_SDK
 #include <parameters.h>
 #endif

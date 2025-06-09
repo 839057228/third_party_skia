@@ -8,8 +8,8 @@
 #ifndef SkCanvasPriv_DEFINED
 #define SkCanvasPriv_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/private/SkNoncopyable.h"
+#include "core/SkCanvas.h"
+#include "private/SkNoncopyable.h"
 
 class SkReadBuffer;
 class SkWriteBuffer;

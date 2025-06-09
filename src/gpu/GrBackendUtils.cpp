@@ -5,28 +5,28 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrBackendUtils.h"
+#include "gpu/GrBackendUtils.h"
 
-#include "src/gpu/GrDataUtils.h"
+#include "gpu/GrDataUtils.h"
 
 #ifdef SK_GL
-#include "src/gpu/gl/GrGLUtil.h"
+#include "gpu/gl/GrGLUtil.h"
 #endif
 
 #ifdef SK_VULKAN
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/vk/GrVkUtil.h"
 #endif
 
 #ifdef SK_DIRECT3D
-#include "src/gpu/d3d/GrD3DUtil.h"
+#include "gpu/d3d/GrD3DUtil.h"
 #endif
 
 #ifdef SK_METAL
-#include "src/gpu/mtl/GrMtlCppUtil.h"
+#include "gpu/mtl/GrMtlCppUtil.h"
 #endif
 
 #ifdef SK_DAWN
-#include "src/gpu/dawn/GrDawnUtil.h"
+#include "gpu/dawn/GrDawnUtil.h"
 #endif
 
 SkImage::CompressionType GrBackendFormatToCompressionType(const GrBackendFormat& format) {

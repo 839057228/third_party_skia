@@ -8,17 +8,17 @@
 #ifndef SkGr_DEFINED
 #define SkGr_DEFINED
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/gpu/GrTypes.h"
-#include "include/private/SkColorData.h"
-#include "src/core/SkBlendModePriv.h"
-#include "src/gpu/GrBlend.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/GrSamplerState.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkImageInfo.h"
+#include "core/SkSamplingOptions.h"
+#include "gpu/GrTypes.h"
+#include "private/SkColorData.h"
+#include "core/SkBlendModePriv.h"
+#include "gpu/GrBlend.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrColor.h"
+#include "gpu/GrSamplerState.h"
 
 class GrCaps;
 class GrColorInfo;

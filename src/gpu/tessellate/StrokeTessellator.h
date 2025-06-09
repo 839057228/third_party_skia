@@ -8,10 +8,10 @@
 #ifndef tessellate_StrokeTessellator_DEFINED
 #define tessellate_StrokeTessellator_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkStrokeRec.h"
-#include "include/private/SkColorData.h"
-#include "src/gpu/tessellate/Tessellation.h"
+#include "core/SkPath.h"
+#include "core/SkStrokeRec.h"
+#include "private/SkColorData.h"
+#include "gpu/tessellate/Tessellation.h"
 
 class GrMeshDrawTarget;
 class GrOpFlushState;

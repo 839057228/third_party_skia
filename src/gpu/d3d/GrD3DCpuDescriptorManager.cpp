@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/d3d/GrD3DCpuDescriptorManager.h"
+#include "gpu/d3d/GrD3DCpuDescriptorManager.h"
 
-#include "src/gpu/d3d/GrD3DGpu.h"
+#include "gpu/d3d/GrD3DGpu.h"
 
 GrD3DCpuDescriptorManager::GrD3DCpuDescriptorManager(GrD3DGpu* gpu)
     : fRTVDescriptorPool(gpu, D3D12_DESCRIPTOR_HEAP_TYPE_RTV)

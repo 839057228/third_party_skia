@@ -8,7 +8,7 @@
 #ifndef GrBlurUtils_DEFINED
 #define GrBlurUtils_DEFINED
 
-#include "include/private/GrTypesPriv.h"
+#include "private/GrTypesPriv.h"
 
 class GrClip;
 class GrPaint;

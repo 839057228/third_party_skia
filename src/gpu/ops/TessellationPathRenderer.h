@@ -8,8 +8,8 @@
 #ifndef TessellationPathRenderer_DEFINED
 #define TessellationPathRenderer_DEFINED
 
-#include "include/gpu/GrTypes.h"
-#include "src/gpu/v1/PathRenderer.h"
+#include "gpu/GrTypes.h"
+#include "gpu/v1/PathRenderer.h"
 
 class GrCaps;
 

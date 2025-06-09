@@ -8,11 +8,11 @@
 #ifndef SkSVGFilterContext_DEFINED
 #define SkSVGFilterContext_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/private/SkTHash.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "private/SkTHash.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkImageFilter;
 class SkSVGFeInputType;

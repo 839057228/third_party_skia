@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/GrContext_Base.h"
+#include "private/GrContext_Base.h"
 
-#include "src/gpu/GrBaseContextPriv.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrContextThreadSafeProxyPriv.h"
-#include "src/gpu/GrShaderUtils.h"
-#include "src/gpu/effects/GrSkSLFP.h"
+#include "gpu/GrBaseContextPriv.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrContextThreadSafeProxyPriv.h"
+#include "gpu/GrShaderUtils.h"
+#include "gpu/effects/GrSkSLFP.h"
 
 GrContext_Base::GrContext_Base(sk_sp<GrContextThreadSafeProxy> proxy)
         : fThreadSafeProxy(std::move(proxy)) {

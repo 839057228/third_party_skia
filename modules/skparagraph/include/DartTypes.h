@@ -3,8 +3,8 @@
 #ifndef DartTypes_DEFINED
 #define DartTypes_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkTypes.h"
+#include "core/SkRect.h"
+#include "core/SkTypes.h"
 
 #include <algorithm>
 #include <iterator>

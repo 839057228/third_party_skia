@@ -7,10 +7,10 @@
 
 #include "tools/gpu/mtl/MtlTestContext.h"
 
-#include "include/gpu/GrContextOptions.h"
-#include "include/gpu/GrDirectContext.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/GrDirectContext.h"
 
-#include "src/gpu/mtl/GrMtlUtil.h"
+#include "gpu/mtl/GrMtlUtil.h"
 
 #ifdef SK_METAL
 

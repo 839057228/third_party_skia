@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkColorData.h"
-#include "include/private/SkHalf.h"
-#include "include/private/SkTemplates.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkSwizzler.h"
-#include "src/core/SkOpts.h"
+#include "private/SkColorData.h"
+#include "private/SkHalf.h"
+#include "private/SkTemplates.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkSwizzler.h"
+#include "core/SkOpts.h"
 
 #ifdef SK_BUILD_FOR_ANDROID_FRAMEWORK
     #include "include/android/SkAndroidFrameworkUtils.h"

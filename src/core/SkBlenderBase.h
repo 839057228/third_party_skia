@@ -8,11 +8,11 @@
 #ifndef SkBlenderBase_DEFINED
 #define SkBlenderBase_DEFINED
 
-#include "include/core/SkBlender.h"
-#include "include/core/SkColorSpace.h"
-#include "include/private/SkTOptional.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkVM.h"
+#include "core/SkBlender.h"
+#include "core/SkColorSpace.h"
+#include "private/SkTOptional.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkVM.h"
 
 struct GrFPArgs;
 class GrFragmentProcessor;

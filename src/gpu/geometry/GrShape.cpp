@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/geometry/GrShape.h"
+#include "gpu/geometry/GrShape.h"
 
-#include "src/core/SkPathPriv.h"
-#include "src/core/SkRRectPriv.h"
+#include "core/SkPathPriv.h"
+#include "core/SkRRectPriv.h"
 
 GrShape& GrShape::operator=(const GrShape& shape) {
     switch (shape.type()) {

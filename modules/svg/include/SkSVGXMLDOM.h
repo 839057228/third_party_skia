@@ -7,7 +7,7 @@
 #ifndef SkSVGXMLDOM_DEFINED
 #define SkSVGXMLDOM_DEFINED
 
-#include "src/xml/SkDOM.h"
+#include "xml/SkDOM.h"
 
 class SkSVGXMLDOM : public SkDOM {
 public:

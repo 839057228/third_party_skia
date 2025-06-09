@@ -16,10 +16,10 @@
 #include <thread>
 #include <unistd.h>
 
-#include "include/core/SkGraphics.h"
-#include "include/core/SkSurface.h"
-#include "src/core/SkRemoteGlyphCache.h"
-#include "src/core/SkScalerContext.h"
+#include "core/SkGraphics.h"
+#include "core/SkSurface.h"
+#include "core/SkRemoteGlyphCache.h"
+#include "core/SkScalerContext.h"
 
 static std::string gSkpName;
 static bool gUseGpu = true;

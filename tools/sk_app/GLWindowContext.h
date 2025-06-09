@@ -9,10 +9,10 @@
 #define GLWindowContext_DEFINED
 
 
-#include "include/gpu/gl/GrGLInterface.h"
+#include "gpu/gl/GrGLInterface.h"
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurface.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSurface.h"
 
 #include "tools/sk_app/WindowContext.h"
 

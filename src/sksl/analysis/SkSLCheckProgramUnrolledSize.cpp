@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLAnalysis.h"
+#include "sksl/SkSLAnalysis.h"
 
-#include "include/private/SkSLProgramElement.h"
-#include "include/private/SkSLStatement.h"
-#include "src/core/SkSafeMath.h"
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/analysis/SkSLProgramVisitor.h"
-#include "src/sksl/ir/SkSLForStatement.h"
-#include "src/sksl/ir/SkSLFunctionCall.h"
-#include "src/sksl/ir/SkSLFunctionDefinition.h"
-#include "src/sksl/ir/SkSLProgram.h"
+#include "private/SkSLProgramElement.h"
+#include "private/SkSLStatement.h"
+#include "core/SkSafeMath.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/analysis/SkSLProgramVisitor.h"
+#include "sksl/ir/SkSLForStatement.h"
+#include "sksl/ir/SkSLFunctionCall.h"
+#include "sksl/ir/SkSLFunctionDefinition.h"
+#include "sksl/ir/SkSLProgram.h"
 
 #include <unordered_map>
 #include <vector>

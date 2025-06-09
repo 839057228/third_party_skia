@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkOpts.h"
+#include "core/SkOpts.h"
 
 #define SK_OPTS_NS hsw
-#include "src/core/SkCubicSolver.h"
-#include "src/opts/SkBitmapProcState_opts.h"
-#include "src/opts/SkBlitRow_opts.h"
-#include "src/opts/SkRasterPipeline_opts.h"
-#include "src/opts/SkSwizzler_opts.h"
-#include "src/opts/SkUtils_opts.h"
-#include "src/opts/SkVM_opts.h"
+#include "core/SkCubicSolver.h"
+#include "opts/SkBitmapProcState_opts.h"
+#include "opts/SkBlitRow_opts.h"
+#include "opts/SkRasterPipeline_opts.h"
+#include "opts/SkSwizzler_opts.h"
+#include "opts/SkUtils_opts.h"
+#include "opts/SkVM_opts.h"
 
 namespace SkOpts {
     void Init_hsw() {

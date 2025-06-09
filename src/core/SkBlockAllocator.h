@@ -8,12 +8,12 @@
 #ifndef SkBlockAllocator_DEFINED
 #define SkBlockAllocator_DEFINED
 
-#include "include/core/SkMath.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkMacros.h"
-#include "include/private/SkNoncopyable.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkASAN.h"
+#include "core/SkMath.h"
+#include "core/SkTypes.h"
+#include "private/SkMacros.h"
+#include "private/SkNoncopyable.h"
+#include "private/SkTo.h"
+#include "core/SkASAN.h"
 
 #include <memory>  // std::unique_ptr
 #include <cstddef> // max_align_t

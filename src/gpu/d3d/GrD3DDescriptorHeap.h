@@ -8,9 +8,9 @@
 #ifndef GrD3DDescriptorHeap_DEFINED
 #define GrD3DDescriptorHeap_DEFINED
 
-#include "include/gpu/d3d/GrD3DTypes.h"
-#include "src/gpu/GrManagedResource.h"
-#include "src/utils/SkBitSet.h"
+#include "gpu/d3d/GrD3DTypes.h"
+#include "gpu/GrManagedResource.h"
+#include "utils/SkBitSet.h"
 
 class GrD3DGpu;
 

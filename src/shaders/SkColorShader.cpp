@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorSpace.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkUtils.h"
-#include "src/core/SkVM.h"
-#include "src/shaders/SkColorShader.h"
+#include "core/SkColorSpace.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkUtils.h"
+#include "core/SkVM.h"
+#include "shaders/SkColorShader.h"
 
 SkColorShader::SkColorShader(SkColor c) : fColor(c) {}
 
@@ -114,10 +114,10 @@ skvm::Color SkColor4Shader::onProgram(skvm::Builder* p,
 
 #if SK_SUPPORT_GPU
 
-#include "src/gpu/GrColorInfo.h"
-#include "src/gpu/GrColorSpaceXform.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/SkGr.h"
+#include "gpu/GrColorInfo.h"
+#include "gpu/GrColorSpaceXform.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/SkGr.h"
 
 std::unique_ptr<GrFragmentProcessor> SkColorShader::asFragmentProcessor(
         const GrFPArgs& args) const {

@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLThreadContext.h"
+#include "sksl/SkSLThreadContext.h"
 
-#include "include/sksl/DSLSymbols.h"
+#include "sksl/DSLSymbols.h"
 #if !defined(SKSL_STANDALONE) && SK_SUPPORT_GPU
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
 #endif // !defined(SKSL_STANDALONE) && SK_SUPPORT_GPU
-#include "src/sksl/SkSLCompiler.h"
-#include "src/sksl/SkSLIntrinsicMap.h"
-#include "src/sksl/ir/SkSLExternalFunction.h"
+#include "sksl/SkSLCompiler.h"
+#include "sksl/SkSLIntrinsicMap.h"
+#include "sksl/ir/SkSLExternalFunction.h"
 
 namespace SkSL {
 

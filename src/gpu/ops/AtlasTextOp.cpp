@@ -5,27 +5,27 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/AtlasTextOp.h"
+#include "gpu/ops/AtlasTextOp.h"
 
-#include "include/core/SkPoint3.h"
-#include "include/core/SkSpan.h"
-#include "include/gpu/GrRecordingContext.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrMemoryPool.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/effects/GrBitmapTextGeoProc.h"
-#include "src/gpu/effects/GrDistanceFieldGeoProc.h"
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelper.h"
-#include "src/gpu/text/GrAtlasManager.h"
-#include "src/gpu/text/GrDistanceFieldAdjustTable.h"
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "core/SkPoint3.h"
+#include "core/SkSpan.h"
+#include "gpu/GrRecordingContext.h"
+#include "core/SkMathPriv.h"
+#include "core/SkMatrixPriv.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkStrikeCache.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrMemoryPool.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/SkGr.h"
+#include "gpu/effects/GrBitmapTextGeoProc.h"
+#include "gpu/effects/GrDistanceFieldGeoProc.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelper.h"
+#include "gpu/text/GrAtlasManager.h"
+#include "gpu/text/GrDistanceFieldAdjustTable.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
 
 #include <new>
 #include <utility>
@@ -482,7 +482,7 @@ GrGeometryProcessor* AtlasTextOp::setupDfProcessor(SkArenaAlloc* arena,
 }
 
 #if GR_TEST_UTILS
-#include "src/gpu/GrDrawOpTest.h"
+#include "gpu/GrDrawOpTest.h"
 
 GrOp::Owner AtlasTextOp::CreateOpTestingOnly(SurfaceDrawContext* sdc,
                                              const SkPaint& skPaint,

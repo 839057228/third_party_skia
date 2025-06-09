@@ -10,8 +10,8 @@
 #ifndef SkTime_DEFINED
 #define SkTime_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkMacros.h"
+#include "core/SkTypes.h"
+#include "private/SkMacros.h"
 
 #include <cinttypes>
 

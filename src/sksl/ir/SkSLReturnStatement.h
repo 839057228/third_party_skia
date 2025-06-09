@@ -8,8 +8,8 @@
 #ifndef SKSL_RETURNSTATEMENT
 #define SKSL_RETURNSTATEMENT
 
-#include "include/private/SkSLStatement.h"
-#include "src/sksl/ir/SkSLExpression.h"
+#include "private/SkSLStatement.h"
+#include "sksl/ir/SkSLExpression.h"
 
 namespace SkSL {
 

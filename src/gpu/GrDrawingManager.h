@@ -8,19 +8,19 @@
 #ifndef GrDrawingManager_DEFINED
 #define GrDrawingManager_DEFINED
 
-#include "include/core/SkSpan.h"
-#include "include/core/SkSurface.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTHash.h"
-#include "src/gpu/GrBufferAllocPool.h"
-#include "src/gpu/GrDeferredUpload.h"
-#include "src/gpu/GrHashMapWithCache.h"
-#include "src/gpu/GrResourceCache.h"
-#include "src/gpu/GrSurfaceProxy.h"
+#include "core/SkSpan.h"
+#include "core/SkSurface.h"
+#include "private/SkTArray.h"
+#include "private/SkTHash.h"
+#include "gpu/GrBufferAllocPool.h"
+#include "gpu/GrDeferredUpload.h"
+#include "gpu/GrHashMapWithCache.h"
+#include "gpu/GrResourceCache.h"
+#include "gpu/GrSurfaceProxy.h"
 
 #if SK_GPU_V1
-#include "src/gpu/v1/PathRenderer.h"
-#include "src/gpu/v1/PathRendererChain.h"
+#include "gpu/v1/PathRenderer.h"
+#include "gpu/v1/PathRendererChain.h"
 #endif
 
 // Enabling this will print out which path renderers are being chosen

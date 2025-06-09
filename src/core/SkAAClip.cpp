@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkAAClip.h"
+#include "core/SkAAClip.h"
 
-#include "include/core/SkPath.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkMacros.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkBlitter.h"
-#include "src/core/SkRectPriv.h"
-#include "src/core/SkScan.h"
+#include "core/SkPath.h"
+#include "private/SkColorData.h"
+#include "private/SkMacros.h"
+#include "private/SkTo.h"
+#include "core/SkBlitter.h"
+#include "core/SkRectPriv.h"
+#include "core/SkScan.h"
 #include <atomic>
 #include <utility>
 

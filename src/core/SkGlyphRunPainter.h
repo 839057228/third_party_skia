@@ -8,15 +8,15 @@
 #ifndef SkGlyphRunPainter_DEFINED
 #define SkGlyphRunPainter_DEFINED
 
-#include "include/core/SkSurfaceProps.h"
-#include "src/core/SkDistanceFieldGen.h"
-#include "src/core/SkGlyphBuffer.h"
-#include "src/core/SkGlyphRun.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkTextBlobPriv.h"
+#include "core/SkSurfaceProps.h"
+#include "core/SkDistanceFieldGen.h"
+#include "core/SkGlyphBuffer.h"
+#include "core/SkGlyphRun.h"
+#include "core/SkScalerContext.h"
+#include "core/SkTextBlobPriv.h"
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/text/GrSDFTControl.h"
+#include "gpu/text/GrSDFTControl.h"
 class GrColorInfo;
 namespace skgpu { namespace v1 { class SurfaceDrawContext; }}
 #endif

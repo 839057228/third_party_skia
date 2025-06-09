@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/tessellate/PathCurveTessellator.h"
+#include "gpu/tessellate/PathCurveTessellator.h"
 
-#include "src/gpu/geometry/GrPathUtils.h"
-#include "src/gpu/tessellate/AffineMatrix.h"
-#include "src/gpu/tessellate/MiddleOutPolygonTriangulator.h"
-#include "src/gpu/tessellate/PatchWriter.h"
-#include "src/gpu/tessellate/WangsFormula.h"
+#include "gpu/geometry/GrPathUtils.h"
+#include "gpu/tessellate/AffineMatrix.h"
+#include "gpu/tessellate/MiddleOutPolygonTriangulator.h"
+#include "gpu/tessellate/PatchWriter.h"
+#include "gpu/tessellate/WangsFormula.h"
 
 #if SK_GPU_V1
-#include "src/gpu/GrMeshDrawTarget.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrResourceProvider.h"
+#include "gpu/GrMeshDrawTarget.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrResourceProvider.h"
 #endif
 
 namespace skgpu {

@@ -2,10 +2,10 @@
 #ifndef Decorations_DEFINED
 #define Decorations_DEFINED
 
-#include "include/core/SkPath.h"
-#include "modules/skparagraph/include/ParagraphPainter.h"
-#include "modules/skparagraph/include/TextStyle.h"
-#include "modules/skparagraph/src/TextLine.h"
+#include "core/SkPath.h"
+#include "skparagraph/include/ParagraphPainter.h"
+#include "skparagraph/include/TextStyle.h"
+#include "skparagraph/src/TextLine.h"
 
 #ifdef OHOS_SUPPORT
 #include "include/ParagraphStyle.h"

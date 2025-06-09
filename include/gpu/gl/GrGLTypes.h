@@ -9,8 +9,8 @@
 #ifndef GrGLTypes_DEFINED
 #define GrGLTypes_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/gl/GrGLConfig.h"
+#include "core/SkRefCnt.h"
+#include "gpu/gl/GrGLConfig.h"
 
 /**
  * Classifies GL contexts by which standard they implement (currently as OpenGL vs. OpenGL ES).

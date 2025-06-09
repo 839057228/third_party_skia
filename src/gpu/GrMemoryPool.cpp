@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrMemoryPool.h"
+#include "gpu/GrMemoryPool.h"
 
-#include "include/private/SkTPin.h"
-#include "src/core/SkASAN.h"
+#include "private/SkTPin.h"
+#include "core/SkASAN.h"
 
 #ifdef SK_DEBUG
     #include <atomic>

@@ -8,9 +8,9 @@
 #ifndef SkMallocPixelRef_DEFINED
 #define SkMallocPixelRef_DEFINED
 
-#include "include/core/SkPixelRef.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
+#include "core/SkPixelRef.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
 class SkData;
 struct SkImageInfo;
 

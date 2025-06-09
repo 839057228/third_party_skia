@@ -8,10 +8,10 @@
 #ifndef SkBuffer_DEFINED
 #define SkBuffer_DEFINED
 
-#include "include/core/SkScalar.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkNoncopyable.h"
-#include "src/core/SkSafeMath.h"
+#include "core/SkScalar.h"
+#include "core/SkTypes.h"
+#include "private/SkNoncopyable.h"
+#include "core/SkSafeMath.h"
 
 #include <limits>
 

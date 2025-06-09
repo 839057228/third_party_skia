@@ -9,8 +9,8 @@
 
 #ifdef SK_VULKAN
 
-#include "include/core/SkSurface.h"
-#include "include/gpu/GrDirectContext.h"
+#include "core/SkSurface.h"
+#include "gpu/GrDirectContext.h"
 #include "tools/gpu/vk/VkTestUtils.h"
 
 #define ACQUIRE_INST_VK_PROC(name)                                                           \

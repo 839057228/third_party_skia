@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrProgramDesc.h"
+#include "gpu/GrProgramDesc.h"
 
-#include "include/private/SkChecksum.h"
-#include "include/private/SkTo.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/GrProcessor.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/effects/GrTextureEffect.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "private/SkChecksum.h"
+#include "private/SkTo.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/GrProcessor.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/GrTexture.h"
+#include "gpu/effects/GrTextureEffect.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
 
 enum {
     kSamplerOrImageTypeKeyBits = 4

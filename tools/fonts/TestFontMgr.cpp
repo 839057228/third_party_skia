@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkFontDescriptor.h"
+#include "core/SkFontDescriptor.h"
 #include "tools/ToolUtils.h"
 #include "tools/fonts/TestFontMgr.h"
 #include "tools/fonts/TestTypeface.h"

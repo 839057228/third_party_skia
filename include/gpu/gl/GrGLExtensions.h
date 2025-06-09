@@ -8,9 +8,9 @@
 #ifndef GrGLExtensions_DEFINED
 #define GrGLExtensions_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/gpu/gl/GrGLFunctions.h"
-#include "include/private/SkTArray.h"
+#include "core/SkString.h"
+#include "gpu/gl/GrGLFunctions.h"
+#include "private/SkTArray.h"
 
 #include <utility>
 

@@ -10,17 +10,17 @@
 
 #include <memory>
 #include <unordered_map>
-#include "include/core/SkStringView.h"
-#include "include/private/SkSLProgramKind.h"
-#include "include/private/SkTOptional.h"
-#include "include/sksl/DSL.h"
-#include "include/sksl/DSLSymbols.h"
+#include "core/SkStringView.h"
+#include "private/SkSLProgramKind.h"
+#include "private/SkTOptional.h"
+#include "sksl/DSL.h"
+#include "sksl/DSLSymbols.h"
 #ifdef SKSL_EXT
-#include "src/sksl/SkSLLexerExt.h"
+#include "sksl/SkSLLexerExt.h"
 #else
-#include "src/sksl/SkSLLexer.h"
+#include "sksl/SkSLLexer.h"
 #endif
-#include "src/sksl/ir/SkSLProgram.h"
+#include "sksl/ir/SkSLProgram.h"
 
 namespace SkSL {
 

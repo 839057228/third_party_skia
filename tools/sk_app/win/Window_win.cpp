@@ -5,7 +5,7 @@
 * found in the LICENSE file.
 */
 
-#include "include/gpu/vk/GrVkVulkan.h"
+#include "gpu/vk/GrVkVulkan.h"
 
 #include "tools/sk_app/win/Window_win.h"
 
@@ -13,7 +13,7 @@
 #include <windows.h>
 #include <windowsx.h>
 
-#include "src/utils/SkUTF.h"
+#include "utils/SkUTF.h"
 #include "tools/sk_app/WindowContext.h"
 #include "tools/sk_app/win/WindowContextFactory_win.h"
 #include "tools/skui/ModifierKey.h"

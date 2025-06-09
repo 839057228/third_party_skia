@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMath.h"
-#include "include/core/SkTypes.h"
-#include "include/gpu/GrTypes.h"
-#include "include/private/GrResourceKey.h"
-#include "src/core/SkMipmap.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrResourceCache.h"
-#include "src/gpu/GrTexture.h"
+#include "core/SkMath.h"
+#include "core/SkTypes.h"
+#include "gpu/GrTypes.h"
+#include "private/GrResourceKey.h"
+#include "core/SkMipmap.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrResourceCache.h"
+#include "gpu/GrTexture.h"
 
 #ifdef SK_DEBUG
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrDirectContextPriv.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrDirectContextPriv.h"
 #endif
 
 void GrTexture::markMipmapsDirty() {

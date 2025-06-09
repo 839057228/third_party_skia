@@ -3,13 +3,13 @@
 
 #include "tools/skottie_ios_app/GrContextHolder.h"
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if SK_SUPPORT_GPU
 
-#include "include/gpu/GrContextOptions.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/gl/GrGLInterface.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/gl/GrGLInterface.h"
 
 #ifdef SK_GL
 GrContextHolder SkMakeGLContext() {

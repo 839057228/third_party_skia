@@ -8,7 +8,7 @@
 #ifndef GrMockTypesPriv_DEFINED
 #define GrMockTypesPriv_DEFINED
 
-#include "include/gpu/mock/GrMockTypes.h"
+#include "gpu/mock/GrMockTypes.h"
 
 struct GrMockTextureSpec {
     GrMockTextureSpec()

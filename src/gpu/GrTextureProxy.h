@@ -8,9 +8,9 @@
 #ifndef GrTextureProxy_DEFINED
 #define GrTextureProxy_DEFINED
 
-#include "include/gpu/GrBackendSurface.h"
-#include "src/gpu/GrSamplerState.h"
-#include "src/gpu/GrSurfaceProxy.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrSamplerState.h"
+#include "gpu/GrSurfaceProxy.h"
 
 class GrCaps;
 class GrDeferredProxyUploader;

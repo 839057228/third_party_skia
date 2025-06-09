@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkImageGenerator.h"
+#include "core/SkImageGenerator.h"
 
-#include "include/core/SkImage.h"
-#include "src/core/SkNextID.h"
+#include "core/SkImage.h"
+#include "core/SkNextID.h"
 
 SkImageGenerator::SkImageGenerator(const SkImageInfo& info, uint32_t uniqueID)
     : fInfo(info)
@@ -43,7 +43,7 @@ bool SkImageGenerator::getYUVAPlanes(const SkYUVAPixmaps& yuvaPixmaps) {
 }
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/GrSurfaceProxyView.h"
+#include "gpu/GrSurfaceProxyView.h"
 
 GrSurfaceProxyView SkImageGenerator::generateTexture(GrRecordingContext* ctx,
                                                      const SkImageInfo& info,
@@ -68,10 +68,10 @@ GrSurfaceProxyView SkImageGenerator::onGenerateTexture(GrRecordingContext*,
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-#include "include/core/SkBitmap.h"
-#include "src/codec/SkColorTable.h"
+#include "core/SkBitmap.h"
+#include "codec/SkColorTable.h"
 
-#include "include/core/SkGraphics.h"
+#include "core/SkGraphics.h"
 
 static SkGraphics::ImageGeneratorFromEncodedDataFactory gFactory;
 

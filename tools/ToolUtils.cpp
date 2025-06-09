@@ -5,26 +5,26 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorPriv.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPathBuilder.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkPixelRef.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkPoint3.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkTextBlob.h"
-#include "include/ports/SkTypeface_win.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkFloatingPoint.h"
-#include "src/core/SkFontPriv.h"
+#include "core/SkBitmap.h"
+#include "core/SkBlendMode.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorPriv.h"
+#include "core/SkImage.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "core/SkPathBuilder.h"
+#include "core/SkPicture.h"
+#include "core/SkPixelRef.h"
+#include "core/SkPixmap.h"
+#include "core/SkPoint3.h"
+#include "core/SkRRect.h"
+#include "core/SkShader.h"
+#include "core/SkSurface.h"
+#include "core/SkTextBlob.h"
+#include "ports/SkTypeface_win.h"
+#include "private/SkColorData.h"
+#include "private/SkFloatingPoint.h"
+#include "core/SkFontPriv.h"
 #include "tools/ToolUtils.h"
 
 #include <cmath>
@@ -33,7 +33,7 @@
 #if defined(SK_ENABLE_SVG)
 #include "modules/svg/include/SkSVGDOM.h"
 #include "modules/svg/include/SkSVGNode.h"
-#include "src/xml/SkDOM.h"
+#include "xml/SkDOM.h"
 #endif
 
 namespace ToolUtils {

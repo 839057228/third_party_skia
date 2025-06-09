@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkSLString.h"
-#include "src/sksl/SkSLUtil.h"
+#include "private/SkSLString.h"
+#include "sksl/SkSLUtil.h"
 #include <algorithm>
 #include <cinttypes>
 #include <errno.h>

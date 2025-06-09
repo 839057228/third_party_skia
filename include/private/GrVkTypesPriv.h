@@ -8,8 +8,8 @@
 #ifndef GrVkTypesPriv_DEFINED
 #define GrVkTypesPriv_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/vk/GrVkTypes.h"
+#include "core/SkRefCnt.h"
+#include "gpu/vk/GrVkTypes.h"
 
 class GrBackendSurfaceMutableStateImpl;
 
