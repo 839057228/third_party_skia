@@ -8,8 +8,8 @@
 #ifndef SkTypeface_win_DEFINED
 #define SkTypeface_win_DEFINED
 
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_BUILD_FOR_WIN
 

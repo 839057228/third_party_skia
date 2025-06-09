@@ -8,9 +8,9 @@
 #ifndef SKSL_ERROR_REPORTER
 #define SKSL_ERROR_REPORTER
 
-#include "include/core/SkStringView.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkSLString.h"
+#include "core/SkStringView.h"
+#include "core/SkTypes.h"
+#include "private/SkSLString.h"
 
 #include <string>
 #include <vector>

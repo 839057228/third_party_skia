@@ -8,9 +8,9 @@
 #ifndef GrRecordingContext_DEFINED
 #define GrRecordingContext_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/GrImageContext.h"
-#include "include/private/SkTArray.h"
+#include "core/SkRefCnt.h"
+#include "private/GrImageContext.h"
+#include "private/SkTArray.h"
 
 #if GR_GPU_STATS && GR_TEST_UTILS
 #include <map>

@@ -8,20 +8,20 @@
 #ifndef GrBackendSemaphore_DEFINED
 #define GrBackendSemaphore_DEFINED
 
-#include "include/gpu/GrTypes.h"
+#include "gpu/GrTypes.h"
 
-#include "include/gpu/gl/GrGLTypes.h"
+#include "gpu/gl/GrGLTypes.h"
 
 #ifdef SK_METAL
-#include "include/gpu/mtl/GrMtlTypes.h"
+#include "gpu/mtl/GrMtlTypes.h"
 #endif
 
 #ifdef SK_VULKAN
-#include "include/gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkTypes.h"
 #endif
 
 #ifdef SK_DIRECT3D
-#include "include/private/GrD3DTypesMinimal.h"
+#include "private/GrD3DTypesMinimal.h"
 #endif
 
 /**

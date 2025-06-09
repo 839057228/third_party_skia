@@ -8,13 +8,13 @@
 #ifndef SkCustomTypeface_DEFINED
 #define SkCustomTypeface_DEFINED
 
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkTypeface.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkFontStyle.h"
+#include "core/SkImage.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPicture.h"
+#include "core/SkTypeface.h"
 
 #include <vector>
 

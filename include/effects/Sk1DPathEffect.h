@@ -8,7 +8,7 @@
 #ifndef Sk1DPathEffect_DEFINED
 #define Sk1DPathEffect_DEFINED
 
-#include "include/core/SkPathEffect.h"
+#include "core/SkPathEffect.h"
 
 class SK_API SkPath1DPathEffect {
 public:

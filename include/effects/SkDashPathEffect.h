@@ -8,7 +8,7 @@
 #ifndef SkDashPathEffect_DEFINED
 #define SkDashPathEffect_DEFINED
 
-#include "include/core/SkPathEffect.h"
+#include "core/SkPathEffect.h"
 
 class SK_API SkDashPathEffect {
 public:

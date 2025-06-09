@@ -8,9 +8,9 @@
 #ifndef SkSemaphore_DEFINED
 #define SkSemaphore_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkOnce.h"
-#include "include/private/SkThreadAnnotations.h"
+#include "core/SkTypes.h"
+#include "private/SkOnce.h"
+#include "private/SkThreadAnnotations.h"
 #include <algorithm>
 #include <atomic>
 
