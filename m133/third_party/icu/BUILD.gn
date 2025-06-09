@@ -7,10 +7,16 @@ import("../../gn/skia.gni")
 import("../third_party.gni")
 import("icu.gni")
 
+if (skia_use_system_lib) {
+  skia_use_system_icu = true
+}
+
 if (skia_use_system_icu) {
-  system("icu") {
-    libs = [ "icuuc" ]
-    defines = [ "U_USING_ICU_NAMESPACE=0" ]
+  source_set("icu") {
+    external_deps = [
+      "icu:static_icu",
+      "icu:icundk"
+    ]
   }
 } else {
   if (target_cpu == "wasm") {
