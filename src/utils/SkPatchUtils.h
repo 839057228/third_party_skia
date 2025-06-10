@@ -8,8 +8,8 @@
 #ifndef SkPatchUtils_DEFINED
 #define SkPatchUtils_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/private/SkColorData.h"
+#include "core/SkMatrix.h"
+#include "private/SkColorData.h"
 
 class SkColorSpace;
 class SkVertices;

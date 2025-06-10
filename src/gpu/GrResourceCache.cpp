@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrResourceCache.h"
+#include "gpu/GrResourceCache.h"
 #include <atomic>
 #include <ctime>
 #include <vector>
@@ -14,29 +14,30 @@
 #ifdef NOT_BUILD_FOR_OHOS_SDK
 #include <parameters.h>
 #endif
-#include "include/core/SkString.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/private/GrSingleOwner.h"
-#include "include/private/SkTo.h"
-#include "include/utils/SkRandom.h"
-#include "src/core/SkMessageBus.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkScopeExit.h"
-#include "src/core/SkTSort.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrGpuResourceCacheAccess.h"
-#include "src/gpu/GrProxyProvider.h"
+#include "core/SkString.h"
+#include "gpu/GrDirectContext.h"
+
+#include "private/GrSingleOwner.h"
+#include "private/SkTo.h"
+#include "utils/SkRandom.h"
+#include "core/SkMessageBus.h"
+#include "core/SkOpts.h"
+#include "core/SkScopeExit.h"
+#include "core/SkTSort.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrGpuResourceCacheAccess.h"
+#include "gpu/GrProxyProvider.h"
 #ifdef SKIA_OHOS
-#include "src/gpu/GrPerfMonitorReporter.h"
+#include "gpu/GrPerfMonitorReporter.h"
 #endif
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/GrTextureProxyCacheAccess.h"
-#include "src/gpu/GrThreadSafeCache.h"
-#include "src/gpu/GrTracing.h"
-#include "src/gpu/SkGr.h"
+#include "gpu/GrTexture.h"
+#include "gpu/GrTextureProxyCacheAccess.h"
+#include "gpu/GrThreadSafeCache.h"
+#include "gpu/GrTracing.h"
+#include "gpu/SkGr.h"
 #ifdef SK_VULKAN
-#include "src/gpu/vk/GrVkImage.h"
+#include "gpu/vk/GrVkImage.h"
 #endif
 
 DECLARE_SKMESSAGEBUS_MESSAGE(GrUniqueKeyInvalidatedMessage, uint32_t, true);

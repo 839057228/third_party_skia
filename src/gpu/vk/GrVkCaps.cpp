@@ -5,29 +5,29 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/vk/GrVkCaps.h"
+#include "gpu/vk/GrVkCaps.h"
 
 #include <memory>
 
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/vk/GrVkBackendContext.h"
-#include "include/gpu/vk/GrVkExtensions.h"
-#include "src/core/SkCompressedDataUtils.h"
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrRenderTargetProxy.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/GrStencilSettings.h"
-#include "src/gpu/GrUtil.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkImage.h"
-#include "src/gpu/vk/GrVkInterface.h"
-#include "src/gpu/vk/GrVkRenderTarget.h"
-#include "src/gpu/vk/GrVkTexture.h"
-#include "src/gpu/vk/GrVkUniformHandler.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/vk/GrVkBackendContext.h"
+#include "gpu/vk/GrVkExtensions.h"
+#include "core/SkCompressedDataUtils.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrRenderTargetProxy.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/GrStencilSettings.h"
+#include "gpu/GrUtil.h"
+#include "gpu/SkGr.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkImage.h"
+#include "gpu/vk/GrVkInterface.h"
+#include "gpu/vk/GrVkRenderTarget.h"
+#include "gpu/vk/GrVkTexture.h"
+#include "gpu/vk/GrVkUniformHandler.h"
+#include "gpu/vk/GrVkUtil.h"
 
 #ifdef SK_BUILD_FOR_ANDROID
 #include <sys/system_properties.h>

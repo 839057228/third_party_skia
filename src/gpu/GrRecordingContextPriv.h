@@ -8,11 +8,11 @@
 #ifndef GrRecordingContextPriv_DEFINED
 #define GrRecordingContextPriv_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/BaseDevice.h"
-#include "src/gpu/GrImageContextPriv.h"
-#include "src/gpu/text/GrSDFTControl.h"
+#include "core/SkPaint.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/BaseDevice.h"
+#include "gpu/GrImageContextPriv.h"
+#include "gpu/text/GrSDFTControl.h"
 
 class GrImageInfo;
 class GrSwizzle;

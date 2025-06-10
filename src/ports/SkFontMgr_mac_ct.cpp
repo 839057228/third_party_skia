@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_MAC) || defined(SK_BUILD_FOR_IOS)
 
 #ifdef SK_BUILD_FOR_MAC
@@ -20,25 +20,25 @@
 #include <dlfcn.h>
 #endif
 
-#include "include/core/SkData.h"
-#include "include/core/SkFontArguments.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypeface.h"
-#include "include/ports/SkFontMgr_mac_ct.h"
-#include "include/private/SkFixed.h"
-#include "include/private/SkOnce.h"
-#include "include/private/SkTPin.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkFontDescriptor.h"
+#include "core/SkData.h"
+#include "core/SkFontArguments.h"
+#include "core/SkFontMgr.h"
+#include "core/SkFontStyle.h"
+#include "core/SkStream.h"
+#include "core/SkString.h"
+#include "core/SkTypeface.h"
+#include "ports/SkFontMgr_mac_ct.h"
+#include "private/SkFixed.h"
+#include "private/SkOnce.h"
+#include "private/SkTPin.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
+#include "core/SkFontDescriptor.h"
 #if defined(CROSS_PLATFORM)
-#include "src/ports/skia_ohos/HmSymbolConfig_ohos.h"
+#include "ports/skia_ohos/HmSymbolConfig_ohos.h"
 #endif
-#include "src/ports/SkTypeface_mac_ct.h"
-#include "src/utils/SkUTF.h"
+#include "ports/SkTypeface_mac_ct.h"
+#include "utils/SkUTF.h"
 
 #include <string.h>
 #include <memory>

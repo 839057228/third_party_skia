@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkPathRef.h"
+#include "private/SkPathRef.h"
 
-#include "include/core/SkPath.h"
-#include "include/core/SkLog.h"
-#include "include/private/SkNx.h"
-#include "include/private/SkOnce.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkBuffer.h"
-#include "src/core/SkPathPriv.h"
-#include "src/core/SkSafeMath.h"
+#include "core/SkPath.h"
+#include "core/SkLog.h"
+#include "private/SkNx.h"
+#include "private/SkOnce.h"
+#include "private/SkTo.h"
+#include "core/SkBuffer.h"
+#include "core/SkPathPriv.h"
+#include "core/SkSafeMath.h"
 
 //////////////////////////////////////////////////////////////////////////////
 SkPathRef::Editor::Editor(sk_sp<SkPathRef>* pathRef,

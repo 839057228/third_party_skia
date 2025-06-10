@@ -8,21 +8,20 @@
 #ifndef GrVkImage_DEFINED
 #define GrVkImage_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/vk/GrVkTypes.h"
+#include "core/SkTypes.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/vk/GrVkTypes.h"
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
-#include "include/gpu/vk/GrVulkanTrackerInterface.h"
+#include "gpu/vk/GrVulkanTrackerInterface.h"
 #endif
-#include "include/private/GrTypesPriv.h"
-#include "include/private/GrVkTypesPriv.h"
-#include "src/gpu/GrAttachment.h"
-#include "src/gpu/GrBackendSurfaceMutableStateImpl.h"
-#include "src/gpu/GrManagedResource.h"
-#include "src/gpu/GrRefCnt.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/vk/GrVkDescriptorSet.h"
-
+#include "private/GrTypesPriv.h"
+#include "private/GrVkTypesPriv.h"
+#include "gpu/GrAttachment.h"
+#include "gpu/GrBackendSurfaceMutableStateImpl.h"
+#include "gpu/GrManagedResource.h"
+#include "gpu/GrRefCnt.h"
+#include "gpu/GrTexture.h"
+#include "gpu/vk/GrVkDescriptorSet.h"
 #include <cinttypes>
 
 class GrVkGpu;

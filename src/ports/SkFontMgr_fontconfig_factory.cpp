@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkTypes.h"
-#include "include/ports/SkFontMgr_fontconfig.h"
+#include "core/SkFontMgr.h"
+#include "core/SkTypes.h"
+#include "ports/SkFontMgr_fontconfig.h"
 
 sk_sp<SkFontMgr> SkFontMgr::Factory() {
     return SkFontMgr_New_FontConfig(nullptr);

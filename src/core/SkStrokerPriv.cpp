@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPointPriv.h"
-#include "src/core/SkStrokerPriv.h"
+#include "core/SkPath.h"
+#include "core/SkGeometry.h"
+#include "core/SkPointPriv.h"
+#include "core/SkStrokerPriv.h"
 
 #include <utility>
 

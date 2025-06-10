@@ -8,8 +8,8 @@
 #ifndef GrGpuResourceCacheAccess_DEFINED
 #define GrGpuResourceCacheAccess_DEFINED
 
-#include "src/gpu/GrGpuResource.h"
-#include "src/gpu/GrGpuResourcePriv.h"
+#include "gpu/GrGpuResource.h"
+#include "gpu/GrGpuResourcePriv.h"
 
 namespace skiatest {
     class Reporter;

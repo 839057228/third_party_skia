@@ -8,9 +8,9 @@
 #ifndef SkClipStackDevice_DEFINED
 #define SkClipStackDevice_DEFINED
 
-#include "include/core/SkBlurTypes.h"
-#include "src/core/SkClipStack.h"
-#include "src/core/SkDevice.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkClipStack.h"
+#include "core/SkDevice.h"
 
 class SkClipStackDevice : public SkBaseDevice {
 public:

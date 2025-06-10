@@ -9,18 +9,18 @@
 #define SkSurfaceCharacterization_DEFINED
 
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSurfaceProps.h"
+#include "SkColorSpace.h"
+#include "SkImageInfo.h"
+#include "SkRefCnt.h"
+#include "SkSurfaceProps.h"
 
 class SkColorSpace;
 
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrContextThreadSafeProxy.h"
-#include "include/gpu/GrTypes.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrContextThreadSafeProxy.h"
+#include "gpu/GrTypes.h"
 
 /** \class SkSurfaceCharacterization
     A surface characterization contains all the information Ganesh requires to makes its internal

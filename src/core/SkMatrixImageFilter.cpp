@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkMatrixImageFilter.h"
+#include "core/SkMatrixImageFilter.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkRect.h"
-#include "include/effects/SkImageFilters.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkSamplingPriv.h"
-#include "src/core/SkSpecialImage.h"
-#include "src/core/SkSpecialSurface.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkCanvas.h"
+#include "core/SkRect.h"
+#include "effects/SkImageFilters.h"
+#include "core/SkReadBuffer.h"
+#include "SkSamplingPriv.h"
+#include "core/SkSpecialImage.h"
+#include "core/SkSpecialSurface.h"
+#include "SkWriteBuffer.h"
 
 SkMatrixImageFilter::SkMatrixImageFilter(const SkMatrix& transform,
                                          const SkSamplingOptions& sampling,

@@ -8,16 +8,16 @@
 #ifndef GrAuditTrail_DEFINED
 #define GrAuditTrail_DEFINED
 
-#include "include/gpu/GrTypes.h"
+#include "gpu/GrTypes.h"
 
 #if SK_GPU_V1
 
-#include "include/core/SkRect.h"
-#include "include/core/SkString.h"
-#include "include/gpu/GrConfig.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTHash.h"
-#include "src/gpu/GrRenderTargetProxy.h"
+#include "core/SkRect.h"
+#include "core/SkString.h"
+#include "gpu/GrConfig.h"
+#include "private/SkTArray.h"
+#include "private/SkTHash.h"
+#include "gpu/GrRenderTargetProxy.h"
 
 class GrOp;
 class SkJSONWriter;

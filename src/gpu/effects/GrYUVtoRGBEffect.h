@@ -8,9 +8,9 @@
 #ifndef GrYUVtoRGBEffect_DEFINED
 #define GrYUVtoRGBEffect_DEFINED
 
-#include "include/core/SkYUVAInfo.h"
-#include "src/core/SkYUVAInfoLocation.h"
-#include "src/gpu/GrFragmentProcessor.h"
+#include "core/SkYUVAInfo.h"
+#include "core/SkYUVAInfoLocation.h"
+#include "gpu/GrFragmentProcessor.h"
 
 class GrYUVATextureProxies;
 

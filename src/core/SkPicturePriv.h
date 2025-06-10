@@ -8,7 +8,7 @@
 #ifndef SkPicturePriv_DEFINED
 #define SkPicturePriv_DEFINED
 
-#include "include/core/SkPicture.h"
+#include "core/SkPicture.h"
 
 class SkReadBuffer;
 class SkWriteBuffer;

@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypeface.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkFontPriv.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkTypeface.h"
+#include "private/SkTo.h"
+#include "core/SkFontPriv.h"
+#include "core/SkReadBuffer.h"
+#include "SkWriteBuffer.h"
 
 // packed int at the beginning of the serialized font:
 //

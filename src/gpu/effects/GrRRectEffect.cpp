@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/effects/GrRRectEffect.h"
+#include "gpu/effects/GrRRectEffect.h"
 
-#include "src/core/SkRRectPriv.h"
-#include "src/core/SkTLazy.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/effects/GrConvexPolyEffect.h"
-#include "src/gpu/effects/GrOvalEffect.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "core/SkRRectPriv.h"
+#include "core/SkTLazy.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/effects/GrConvexPolyEffect.h"
+#include "gpu/effects/GrOvalEffect.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
 // The effects defined here only handle rrect radii >= kRadiusMin.
 static const SkScalar kRadiusMin = SK_ScalarHalf;

@@ -8,8 +8,8 @@
 #ifndef GrTextureResolveManager_DEFINED
 #define GrTextureResolveManager_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/gpu/GrDrawingManager.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrDrawingManager.h"
 
 class GrCaps;
 class GrDrawingManager;

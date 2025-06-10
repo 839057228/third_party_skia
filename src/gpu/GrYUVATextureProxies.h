@@ -8,10 +8,10 @@
 #ifndef GrYUVATextureProxies_DEFINED
 #define GrYUVATextureProxies_DEFINED
 
-#include "include/core/SkYUVAInfo.h"
-#include "src/core/SkYUVAInfoLocation.h"
-#include "src/gpu/GrSurfaceProxy.h"
-#include "src/gpu/GrSurfaceProxyView.h"
+#include "core/SkYUVAInfo.h"
+#include "core/SkYUVAInfoLocation.h"
+#include "gpu/GrSurfaceProxy.h"
+#include "gpu/GrSurfaceProxyView.h"
 
 class GrSurfaceProxyView;
 

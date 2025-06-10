@@ -8,8 +8,8 @@
 #ifndef GrVkDescriptorPool_DEFINED
 #define GrVkDescriptorPool_DEFINED
 
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/vk/GrVkManagedResource.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkManagedResource.h"
 
 #include <cinttypes>
 

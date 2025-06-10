@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/ir/SkSLConstructor.h"
+#include "sksl/ir/SkSLConstructor.h"
 
-#include "include/sksl/SkSLErrorReporter.h"
-#include "src/sksl/ir/SkSLConstructorArray.h"
-#include "src/sksl/ir/SkSLConstructorCompound.h"
-#include "src/sksl/ir/SkSLConstructorCompoundCast.h"
-#include "src/sksl/ir/SkSLConstructorDiagonalMatrix.h"
-#include "src/sksl/ir/SkSLConstructorMatrixResize.h"
-#include "src/sksl/ir/SkSLConstructorScalarCast.h"
-#include "src/sksl/ir/SkSLConstructorSplat.h"
-#include "src/sksl/ir/SkSLConstructorStruct.h"
-#include "src/sksl/ir/SkSLLiteral.h"
-#include "src/sksl/ir/SkSLPrefixExpression.h"
-#include "src/sksl/ir/SkSLType.h"
+#include "sksl/SkSLErrorReporter.h"
+#include "sksl/ir/SkSLConstructorArray.h"
+#include "sksl/ir/SkSLConstructorCompound.h"
+#include "sksl/ir/SkSLConstructorCompoundCast.h"
+#include "sksl/ir/SkSLConstructorDiagonalMatrix.h"
+#include "sksl/ir/SkSLConstructorMatrixResize.h"
+#include "sksl/ir/SkSLConstructorScalarCast.h"
+#include "sksl/ir/SkSLConstructorSplat.h"
+#include "sksl/ir/SkSLConstructorStruct.h"
+#include "sksl/ir/SkSLLiteral.h"
+#include "sksl/ir/SkSLPrefixExpression.h"
+#include "sksl/ir/SkSLType.h"
 
 namespace SkSL {
 

@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/PathInnerTriangulateOp.h"
+#include "gpu/ops/PathInnerTriangulateOp.h"
 
-#include "src/gpu/GrEagerVertexAllocator.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
-#include "src/gpu/tessellate/PathCurveTessellator.h"
-#include "src/gpu/tessellate/shaders/GrPathTessellationShader.h"
+#include "gpu/GrEagerVertexAllocator.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/tessellate/PathCurveTessellator.h"
+#include "gpu/tessellate/shaders/GrPathTessellationShader.h"
 
 namespace {
 

@@ -8,12 +8,12 @@
 #ifndef Sk4fGradientPriv_DEFINED
 #define Sk4fGradientPriv_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkImageInfo.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkHalf.h"
-#include "include/private/SkNx.h"
-#include "src/core/SkOpts.h"
+#include "core/SkColor.h"
+#include "core/SkImageInfo.h"
+#include "private/SkColorData.h"
+#include "private/SkHalf.h"
+#include "private/SkNx.h"
+#include "core/SkOpts.h"
 
 // Templates shared by various 4f gradient flavors.
 

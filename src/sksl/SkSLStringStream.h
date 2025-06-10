@@ -8,8 +8,8 @@
 #ifndef SKSL_STRINGSTREAM
 #define SKSL_STRINGSTREAM
 
-#include "include/private/SkSLString.h"
-#include "src/sksl/SkSLOutputStream.h"
+#include "private/SkSLString.h"
+#include "sksl/SkSLOutputStream.h"
 
 #ifdef SKSL_STANDALONE
 
@@ -47,8 +47,8 @@ private:
 
 #else
 
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
 
 namespace SkSL {
 

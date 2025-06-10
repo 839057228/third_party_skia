@@ -8,8 +8,8 @@
 #ifndef SkStrokeRec_DEFINED
 #define SkStrokeRec_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "include/private/SkMacros.h"
+#include "SkPaint.h"
+#include "private/SkMacros.h"
 
 class SkPath;
 

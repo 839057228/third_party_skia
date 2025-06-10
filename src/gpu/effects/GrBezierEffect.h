@@ -8,11 +8,11 @@
 #ifndef GrBezierEffect_DEFINED
 #define GrBezierEffect_DEFINED
 
-#include "include/private/GrTypesPriv.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrProcessor.h"
+#include "private/GrTypesPriv.h"
+#include "core/SkArenaAlloc.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrProcessor.h"
 
 /**
  * Shader is based off of Loop-Blinn Quadratic GPU Rendering

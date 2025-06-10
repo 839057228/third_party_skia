@@ -8,9 +8,9 @@
 #ifndef SKSL_DSL_CASE
 #define SKSL_DSL_CASE
 
-#include "include/private/SkSLDefines.h"
-#include "include/sksl/DSLExpression.h"
-#include "include/sksl/DSLStatement.h"
+#include "private/SkSLDefines.h"
+#include "sksl/DSLExpression.h"
+#include "sksl/DSLStatement.h"
 
 #include <memory>
 

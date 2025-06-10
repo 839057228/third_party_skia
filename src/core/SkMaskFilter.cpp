@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkMaskFilterBase.h"
+#include "SkMaskFilterBase.h"
 
-#include "include/core/SkPath.h"
-#include "include/core/SkRRect.h"
-#include "src/core/SkAutoMalloc.h"
-#include "src/core/SkBlitter.h"
-#include "src/core/SkCachedData.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkPathPriv.h"
-#include "src/core/SkRasterClip.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkPath.h"
+#include "core/SkRRect.h"
+#include "core/SkAutoMalloc.h"
+#include "core/SkBlitter.h"
+#include "core/SkCachedData.h"
+#include "core/SkDraw.h"
+#include "core/SkPathPriv.h"
+#include "core/SkRasterClip.h"
+#include "core/SkReadBuffer.h"
+#include "SkWriteBuffer.h"
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrSurfaceProxyView.h"
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/text/GrSDFMaskFilter.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrSurfaceProxyView.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/text/GrSDFMaskFilter.h"
 #endif
 
 SkMaskFilterBase::NinePatch::~NinePatch() {

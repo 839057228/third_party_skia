@@ -8,12 +8,12 @@
 #ifndef SkWebpCodec_DEFINED
 #define SkWebpCodec_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkEncodedImageFormat.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkTypes.h"
-#include "src/codec/SkFrameHolder.h"
-#include "src/codec/SkScalingCodec.h"
+#include "codec/SkCodec.h"
+#include "core/SkEncodedImageFormat.h"
+#include "core/SkImageInfo.h"
+#include "core/SkTypes.h"
+#include "codec/SkFrameHolder.h"
+#include "codec/SkScalingCodec.h"
 
 #include <vector>
 

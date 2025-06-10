@@ -8,8 +8,8 @@
 #ifndef SkDataTable_DEFINED
 #define SkDataTable_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/private/SkTDArray.h"
+#include "SkData.h"
+#include "private/SkTDArray.h"
 
 /**
  *  Like SkData, SkDataTable holds an immutable data buffer. The data buffer is

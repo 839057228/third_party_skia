@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrRenderTask.h"
+#include "gpu/GrRenderTask.h"
 
-#include "src/gpu/GrAttachment.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrTextureProxyPriv.h"
-#include "src/gpu/GrTextureResolveRenderTask.h"
+#include "gpu/GrAttachment.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrTextureProxyPriv.h"
+#include "gpu/GrTextureResolveRenderTask.h"
 
 uint32_t GrRenderTask::CreateUniqueID() {
     static std::atomic<uint32_t> nextID{1};

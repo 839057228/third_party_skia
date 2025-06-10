@@ -5,27 +5,28 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrResourceProvider.h"
+#include "gpu/GrResourceProvider.h"
 
-#include "include/gpu/GrBackendSemaphore.h"
-#include "include/private/GrResourceKey.h"
-#include "include/private/GrSingleOwner.h"
-#include "src/core/SkConvertPixels.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkMipmap.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/GrAttachment.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrDataUtils.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrGpuBuffer.h"
-#include "src/gpu/GrImageInfo.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrResourceCache.h"
-#include "src/gpu/GrSemaphore.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/SkGr.h"
+#include "gpu/GrBackendSemaphore.h"
+
+#include "private/GrResourceKey.h"
+#include "private/GrSingleOwner.h"
+#include "core/SkConvertPixels.h"
+#include "core/SkMathPriv.h"
+#include "core/SkMipmap.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/GrAttachment.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrDataUtils.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrGpuBuffer.h"
+#include "gpu/GrImageInfo.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrResourceCache.h"
+#include "gpu/GrSemaphore.h"
+#include "gpu/GrTexture.h"
+#include "gpu/SkGr.h"
 
 const int GrResourceProvider::kMinScratchTextureSize = 16;
 

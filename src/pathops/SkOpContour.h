@@ -7,8 +7,8 @@
 #ifndef SkOpContour_DEFINED
 #define SkOpContour_DEFINED
 
-#include "include/private/SkTDArray.h"
-#include "src/pathops/SkOpSegment.h"
+#include "private/SkTDArray.h"
+#include "pathops/SkOpSegment.h"
 
 enum class SkOpRayDir;
 struct SkOpRayHit;

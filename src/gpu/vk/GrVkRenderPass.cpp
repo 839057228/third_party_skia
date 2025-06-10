@@ -5,13 +5,13 @@
 * found in the LICENSE file.
 */
 
-#include "src/gpu/vk/GrVkRenderPass.h"
+#include "gpu/vk/GrVkRenderPass.h"
 
-#include "src/gpu/GrProcessor.h"
-#include "src/gpu/vk/GrVkFramebuffer.h"
-#include "src/gpu/vk/GrVkGpu.h"
-#include "src/gpu/vk/GrVkRenderTarget.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/GrProcessor.h"
+#include "gpu/vk/GrVkFramebuffer.h"
+#include "gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkRenderTarget.h"
+#include "gpu/vk/GrVkUtil.h"
 
 typedef GrVkRenderPass::AttachmentsDescriptor::AttachmentDesc AttachmentDesc;
 

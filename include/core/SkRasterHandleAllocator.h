@@ -8,7 +8,7 @@
 #ifndef SkRasterHandleAllocator_DEFINED
 #define SkRasterHandleAllocator_DEFINED
 
-#include "include/core/SkImageInfo.h"
+#include "SkImageInfo.h"
 
 class SkBitmap;
 class SkCanvas;

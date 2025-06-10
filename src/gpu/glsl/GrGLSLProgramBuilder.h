@@ -8,16 +8,16 @@
 #ifndef GrGLSLProgramBuilder_DEFINED
 #define GrGLSLProgramBuilder_DEFINED
 
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrXferProcessor.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
-#include "src/sksl/SkSLCompiler.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrXferProcessor.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "sksl/SkSLCompiler.h"
 
 #include <vector>
 

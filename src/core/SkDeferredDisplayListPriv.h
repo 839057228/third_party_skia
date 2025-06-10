@@ -8,7 +8,7 @@
 #ifndef SkDeferredDisplayListPriv_DEFINED
 #define SkDeferredDisplayListPriv_DEFINED
 
-#include "include/core/SkDeferredDisplayList.h"
+#include "core/SkDeferredDisplayList.h"
 
 /*************************************************************************************************/
 /** Class that adds methods to SkDeferredDisplayList that are only intended for use internal to Skia.

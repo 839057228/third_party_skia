@@ -8,7 +8,7 @@
 #ifndef GrTextureProxyPriv_DEFINED
 #define GrTextureProxyPriv_DEFINED
 
-#include "src/gpu/GrTextureProxy.h"
+#include "gpu/GrTextureProxy.h"
 
 class GrDeferredProxyUploader;
 class GrOpFlushState;

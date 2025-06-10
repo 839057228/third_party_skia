@@ -8,8 +8,8 @@
 #ifndef GrSamplerState_DEFINED
 #define GrSamplerState_DEFINED
 
-#include "include/core/SkSamplingOptions.h"
-#include "include/gpu/GrTypes.h"
+#include "core/SkSamplingOptions.h"
+#include "gpu/GrTypes.h"
 #include <limits>
 
 /**

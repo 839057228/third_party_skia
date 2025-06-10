@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/gl/GrGLSemaphore.h"
+#include "gpu/gl/GrGLSemaphore.h"
 
-#include "src/gpu/gl/GrGLGpu.h"
+#include "gpu/gl/GrGLGpu.h"
 
 GrGLSemaphore::GrGLSemaphore(GrGLGpu* gpu, bool isOwned)
         : fGpu(gpu), fSync(nullptr), fIsOwned(isOwned) {

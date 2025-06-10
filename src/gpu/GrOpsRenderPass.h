@@ -8,10 +8,10 @@
 #ifndef GrOpsRenderPass_DEFINED
 #define GrOpsRenderPass_DEFINED
 
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkDrawable.h"
-#include "src/gpu/GrDeferredUpload.h"
-#include "src/gpu/GrPipeline.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkDrawable.h"
+#include "gpu/GrDeferredUpload.h"
+#include "gpu/GrPipeline.h"
 
 class GrOpFlushState;
 class GrGpu;

@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include "src/gpu/vk/GrVkMemoryReclaimer.h"
+#include "gpu/vk/GrVkMemoryReclaimer.h"
 
-#include "include/core/SkLog.h"
+#include "core/SkLog.h"
 
 #define VK_CALL(GPU, X) GR_VK_CALL((GPU)->vkInterface(), X)
 

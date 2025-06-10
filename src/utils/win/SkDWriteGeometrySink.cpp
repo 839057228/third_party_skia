@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_WIN)
 
-#include "include/core/SkPath.h"
-#include "src/utils/SkFloatUtils.h"
-#include "src/utils/win/SkDWriteGeometrySink.h"
-#include "src/utils/win/SkObjBase.h"
+#include "core/SkPath.h"
+#include "utils/SkFloatUtils.h"
+#include "utils/win/SkDWriteGeometrySink.h"
+#include "utils/win/SkObjBase.h"
 
 #include <dwrite.h>
 #include <d2d1.h>

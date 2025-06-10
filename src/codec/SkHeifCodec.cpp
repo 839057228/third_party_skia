@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_HAS_HEIF_LIBRARY
-#include "include/codec/SkCodec.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkColorData.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkHeifCodec.h"
-#include "src/core/SkEndian.h"
+#include "codec/SkCodec.h"
+#include "core/SkStream.h"
+#include "private/SkColorData.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkHeifCodec.h"
+#include "core/SkEndian.h"
 
 #if !defined(WIN32) && !defined(_WIN32) && !defined(__WIN32__)
 #include <dlfcn.h>

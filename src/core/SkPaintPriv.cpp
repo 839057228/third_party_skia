@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPaint.h"
-#include "src/core/SkColorFilterBase.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkPaintPriv.h"
-#include "src/core/SkXfermodePriv.h"
-#include "src/shaders/SkColorFilterShader.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkPaint.h"
+#include "SkColorFilterBase.h"
+#include "core/SkColorSpacePriv.h"
+#include "SkPaintPriv.h"
+#include "core/SkXfermodePriv.h"
+#include "shaders/SkColorFilterShader.h"
+#include "shaders/SkShaderBase.h"
 
 static bool changes_alpha(const SkPaint& paint) {
     SkColorFilter* cf = paint.getColorFilter();

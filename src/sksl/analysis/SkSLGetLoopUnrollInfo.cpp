@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkFloatingPoint.h"
-#include "include/sksl/SkSLErrorReporter.h"
-#include "src/sksl/SkSLAnalysis.h"
-#include "src/sksl/SkSLConstantFolder.h"
-#include "src/sksl/ir/SkSLBinaryExpression.h"
-#include "src/sksl/ir/SkSLForStatement.h"
-#include "src/sksl/ir/SkSLPostfixExpression.h"
-#include "src/sksl/ir/SkSLPrefixExpression.h"
-#include "src/sksl/ir/SkSLVarDeclarations.h"
-#include "src/sksl/ir/SkSLVariableReference.h"
+#include "private/SkFloatingPoint.h"
+#include "sksl/SkSLErrorReporter.h"
+#include "sksl/SkSLAnalysis.h"
+#include "sksl/SkSLConstantFolder.h"
+#include "sksl/ir/SkSLBinaryExpression.h"
+#include "sksl/ir/SkSLForStatement.h"
+#include "sksl/ir/SkSLPostfixExpression.h"
+#include "sksl/ir/SkSLPrefixExpression.h"
+#include "sksl/ir/SkSLVarDeclarations.h"
+#include "sksl/ir/SkSLVariableReference.h"
 
 #include <cmath>
 #include <memory>

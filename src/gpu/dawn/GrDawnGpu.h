@@ -8,15 +8,15 @@
 #ifndef GrDawnGpu_DEFINED
 #define GrDawnGpu_DEFINED
 
-#include "src/gpu/GrGpu.h"
+#include "gpu/GrGpu.h"
 
 #include "dawn/webgpu_cpp.h"
-#include "src/core/SkLRUCache.h"
-#include "src/gpu/GrFinishCallbacks.h"
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/GrStagingBufferManager.h"
-#include "src/gpu/dawn/GrDawnRingBuffer.h"
-#include "src/sksl/ir/SkSLProgram.h"
+#include "core/SkLRUCache.h"
+#include "gpu/GrFinishCallbacks.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/GrStagingBufferManager.h"
+#include "gpu/dawn/GrDawnRingBuffer.h"
+#include "sksl/ir/SkSLProgram.h"
 
 #include <unordered_map>
 

@@ -8,7 +8,7 @@
 #ifndef SkYUVPlanesCache_DEFINED
 #define SkYUVPlanesCache_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 class SkCachedData;
 class SkResourceCache;

@@ -8,8 +8,8 @@
 #ifndef GrShaderCaps_DEFINED
 #define GrShaderCaps_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/gpu/glsl/GrGLSL.h"
+#include "core/SkRefCnt.h"
+#include "gpu/glsl/GrGLSL.h"
 
 namespace SkSL {
 class ShaderCapsFactory;

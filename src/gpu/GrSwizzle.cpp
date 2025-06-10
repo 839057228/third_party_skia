@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrSwizzle.h"
+#include "gpu/GrSwizzle.h"
 
-#include "src/core/SkRasterPipeline.h"
+#include "core/SkRasterPipeline.h"
 
 void GrSwizzle::apply(SkRasterPipeline* pipeline) const {
     SkASSERT(pipeline);

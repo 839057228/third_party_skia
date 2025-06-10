@@ -8,8 +8,8 @@
 #ifndef SkFontMgr_directory_DEFINED
 #define SkFontMgr_directory_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTypes.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTypes.h"
 
 class SkFontMgr;
 

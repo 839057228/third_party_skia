@@ -9,10 +9,10 @@
 #define GrDrawOp_DEFINED
 
 #include <functional>
-#include "src/core/SkIPoint16.h"
-#include "src/gpu/GrDeferredUpload.h"
-#include "src/gpu/GrPipeline.h"
-#include "src/gpu/ops/GrOp.h"
+#include "core/SkIPoint16.h"
+#include "gpu/GrDeferredUpload.h"
+#include "gpu/GrPipeline.h"
+#include "gpu/ops/GrOp.h"
 
 class GrAppliedClip;
 namespace skgpu { namespace v1 { class SurfaceDrawContext; }}

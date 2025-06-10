@@ -8,8 +8,8 @@
 #ifndef GrMtlTexture_DEFINED
 #define GrMtlTexture_DEFINED
 
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/mtl/GrMtlAttachment.h"
+#include "gpu/GrTexture.h"
+#include "gpu/mtl/GrMtlAttachment.h"
 #import <Metal/Metal.h>
 
 class GrMtlGpu;

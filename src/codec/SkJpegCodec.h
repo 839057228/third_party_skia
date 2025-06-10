@@ -8,11 +8,11 @@
 #ifndef SkJpegCodec_DEFINED
 #define SkJpegCodec_DEFINED
 
-#include "include/codec/SkCodec.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkTemplates.h"
-#include "src/codec/SkSwizzler.h"
+#include "codec/SkCodec.h"
+#include "core/SkImageInfo.h"
+#include "core/SkStream.h"
+#include "private/SkTemplates.h"
+#include "codec/SkSwizzler.h"
 
 class JpegDecoderMgr;
 

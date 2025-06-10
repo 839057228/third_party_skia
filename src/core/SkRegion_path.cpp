@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "include/private/SkTDArray.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkBlitter.h"
-#include "src/core/SkRegionPriv.h"
-#include "src/core/SkSafeMath.h"
-#include "src/core/SkScan.h"
-#include "src/core/SkTSort.h"
+#include "core/SkPath.h"
+#include "private/SkTDArray.h"
+#include "private/SkTo.h"
+#include "core/SkBlitter.h"
+#include "core/SkRegionPriv.h"
+#include "core/SkSafeMath.h"
+#include "core/SkScan.h"
+#include "core/SkTSort.h"
 
 // The rgnbuilder caller *seems* to pass short counts, possible often seens early failure, so
 // we may not want to promote this to a "std" routine just yet.

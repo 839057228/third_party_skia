@@ -8,7 +8,7 @@
 #ifndef SkSLProgramWriter_DEFINED
 #define SkSLProgramWriter_DEFINED
 
-#include "src/sksl/analysis/SkSLProgramVisitor.h"
+#include "sksl/analysis/SkSLProgramVisitor.h"
 
 namespace SkSL {
 

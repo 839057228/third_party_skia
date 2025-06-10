@@ -8,11 +8,11 @@
 #ifndef SKSL_SYMBOLTABLE
 #define SKSL_SYMBOLTABLE
 
-#include "include/private/SkSLString.h"
-#include "include/private/SkSLSymbol.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTHash.h"
-#include "include/sksl/SkSLErrorReporter.h"
+#include "private/SkSLString.h"
+#include "private/SkSLSymbol.h"
+#include "private/SkTArray.h"
+#include "private/SkTHash.h"
+#include "sksl/SkSLErrorReporter.h"
 
 #include <forward_list>
 #include <memory>

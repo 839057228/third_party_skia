@@ -8,9 +8,9 @@
 #ifndef SkYUVAInfo_DEFINED
 #define SkYUVAInfo_DEFINED
 
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkSize.h"
+#include "codec/SkEncodedOrigin.h"
+#include "SkImageInfo.h"
+#include "SkSize.h"
 
 #include <array>
 #include <tuple>

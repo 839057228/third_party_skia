@@ -8,8 +8,8 @@
 #ifndef SkSVGContainer_DEFINED
 #define SkSVGContainer_DEFINED
 
-#include "include/private/SkTArray.h"
-#include "modules/svg/include/SkSVGTransformableNode.h"
+#include "private/SkTArray.h"
+#include "svg/include/SkSVGTransformableNode.h"
 
 class SkSVGContainer : public SkSVGTransformableNode {
 public:

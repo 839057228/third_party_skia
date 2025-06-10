@@ -9,7 +9,7 @@
 #ifndef SkFlate_DEFINED
 #define SkFlate_DEFINED
 
-#include "include/core/SkStream.h"
+#include "core/SkStream.h"
 
 /**
   * Wrap a stream in this class to compress the information written to

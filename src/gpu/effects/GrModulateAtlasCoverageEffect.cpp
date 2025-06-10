@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/effects/GrModulateAtlasCoverageEffect.h"
+#include "gpu/effects/GrModulateAtlasCoverageEffect.h"
 
-#include "src/gpu/GrDynamicAtlas.h"
-#include "src/gpu/effects/GrTextureEffect.h"
+#include "gpu/GrDynamicAtlas.h"
+#include "gpu/effects/GrTextureEffect.h"
 
 GrModulateAtlasCoverageEffect::GrModulateAtlasCoverageEffect(
         Flags flags,

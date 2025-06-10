@@ -30,12 +30,12 @@
 #include "SkGifCodec.h"
 #include "SkLibGifCodec.h"
 
-#include "include/codec/SkCodecAnimation.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkColorData.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkColorTable.h"
-#include "src/codec/SkSwizzler.h"
+#include "codec/SkCodecAnimation.h"
+#include "core/SkStream.h"
+#include "private/SkColorData.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkColorTable.h"
+#include "codec/SkSwizzler.h"
 
 #include <algorithm>
 

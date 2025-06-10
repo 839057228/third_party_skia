@@ -7,13 +7,13 @@
 
 #include <memory>
 
-#include "include/private/GrImageContext.h"
+#include "private/GrImageContext.h"
 
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrContextThreadSafeProxyPriv.h"
-#include "src/gpu/GrImageContextPriv.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/effects/GrSkSLFP.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrContextThreadSafeProxyPriv.h"
+#include "gpu/GrImageContextPriv.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/effects/GrSkSLFP.h"
 
 GrImageContext::GrImageContext(sk_sp<GrContextThreadSafeProxy> proxy)
             : INHERITED(std::move(proxy)) {

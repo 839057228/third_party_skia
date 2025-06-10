@@ -5,29 +5,29 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/mtl/GrMtlGpu.h"
+#include "gpu/mtl/GrMtlGpu.h"
 
-#include "include/private/GrTypesPriv.h"
-#include "src/core/SkCompressedDataUtils.h"
-#include "src/core/SkConvertPixels.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkMipmap.h"
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrDataUtils.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/GrThreadSafePipelineBuilder.h"
-#include "src/gpu/mtl/GrMtlBuffer.h"
-#include "src/gpu/mtl/GrMtlCommandBuffer.h"
-#include "src/gpu/mtl/GrMtlOpsRenderPass.h"
-#include "src/gpu/mtl/GrMtlPipelineStateBuilder.h"
-#include "src/gpu/mtl/GrMtlRenderCommandEncoder.h"
-#include "src/gpu/mtl/GrMtlSemaphore.h"
-#include "src/gpu/mtl/GrMtlTexture.h"
-#include "src/gpu/mtl/GrMtlTextureRenderTarget.h"
-#include "src/gpu/mtl/GrMtlUtil.h"
+#include "private/GrTypesPriv.h"
+#include "core/SkCompressedDataUtils.h"
+#include "core/SkConvertPixels.h"
+#include "core/SkMathPriv.h"
+#include "core/SkMipmap.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrDataUtils.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrTexture.h"
+#include "gpu/GrThreadSafePipelineBuilder.h"
+#include "gpu/mtl/GrMtlBuffer.h"
+#include "gpu/mtl/GrMtlCommandBuffer.h"
+#include "gpu/mtl/GrMtlOpsRenderPass.h"
+#include "gpu/mtl/GrMtlPipelineStateBuilder.h"
+#include "gpu/mtl/GrMtlRenderCommandEncoder.h"
+#include "gpu/mtl/GrMtlSemaphore.h"
+#include "gpu/mtl/GrMtlTexture.h"
+#include "gpu/mtl/GrMtlTextureRenderTarget.h"
+#include "gpu/mtl/GrMtlUtil.h"
 
 #import <simd/simd.h>
 
@@ -1740,7 +1740,7 @@ void GrMtlGpu::testingOnly_endCapture() {
 #endif
 
 #ifdef SK_ENABLE_DUMP_GPU
-#include "src/utils/SkJSONWriter.h"
+#include "utils/SkJSONWriter.h"
 void GrMtlGpu::onDumpJSON(SkJSONWriter* writer) const {
     // We are called by the base class, which has already called beginObject(). We choose to nest
     // all of our caps information in a named sub-object.

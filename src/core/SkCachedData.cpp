@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkMalloc.h"
-#include "src/core/SkCachedData.h"
-#include "src/core/SkDiscardableMemory.h"
+#include "private/SkMalloc.h"
+#include "core/SkCachedData.h"
+#include "core/SkDiscardableMemory.h"
 
 SkCachedData::SkCachedData(void* data, size_t size)
     : fData(data)

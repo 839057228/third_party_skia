@@ -8,8 +8,8 @@
 #ifndef SkImageInfoPriv_DEFINED
 #define SkImageInfoPriv_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkImageInfo.h"
+#include "core/SkColor.h"
+#include "core/SkImageInfo.h"
 
 static inline uint32_t SkColorTypeChannelFlags(SkColorType ct) {
     switch (ct) {

@@ -8,8 +8,8 @@
 #ifndef SkGeometry_DEFINED
 #define SkGeometry_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/private/SkNx.h"
+#include "core/SkMatrix.h"
+#include "private/SkNx.h"
 
 static inline Sk2s from_point(const SkPoint& point) {
     return Sk2s::Load(&point);
@@ -475,7 +475,7 @@ struct SkCubicCoeff {
 
 }  // namespace
 
-#include "include/private/SkTemplates.h"
+#include "private/SkTemplates.h"
 
 /**
  *  Help class to allocate storage for approximating a conic with N quads.

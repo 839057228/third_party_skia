@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include "src/gpu/ops/BlurOp.h"
+#include "gpu/ops/BlurOp.h"
 
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrOpsRenderPass.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrOpsRenderPass.h"
 
 namespace skgpu::v1 {
 

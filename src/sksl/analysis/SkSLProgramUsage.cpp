@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLAnalysis.h"
-#include "src/sksl/SkSLCompiler.h"
-#include "src/sksl/analysis/SkSLProgramVisitor.h"
-#include "src/sksl/ir/SkSLFunctionCall.h"
-#include "src/sksl/ir/SkSLFunctionDeclaration.h"
-#include "src/sksl/ir/SkSLFunctionDefinition.h"
-#include "src/sksl/ir/SkSLInterfaceBlock.h"
-#include "src/sksl/ir/SkSLProgram.h"
-#include "src/sksl/ir/SkSLVarDeclarations.h"
-#include "src/sksl/ir/SkSLVariableReference.h"
+#include "sksl/SkSLAnalysis.h"
+#include "sksl/SkSLCompiler.h"
+#include "sksl/analysis/SkSLProgramVisitor.h"
+#include "sksl/ir/SkSLFunctionCall.h"
+#include "sksl/ir/SkSLFunctionDeclaration.h"
+#include "sksl/ir/SkSLFunctionDefinition.h"
+#include "sksl/ir/SkSLInterfaceBlock.h"
+#include "sksl/ir/SkSLProgram.h"
+#include "sksl/ir/SkSLVarDeclarations.h"
+#include "sksl/ir/SkSLVariableReference.h"
 
 namespace SkSL {
 namespace {

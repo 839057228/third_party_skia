@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkShader.h"
-#include "include/core/SkString.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkColorFilterBase.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkVM.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/shaders/SkColorFilterShader.h"
+#include "core/SkShader.h"
+#include "core/SkString.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkColorFilterBase.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkVM.h"
+#include "core/SkWriteBuffer.h"
+#include "shaders/SkColorFilterShader.h"
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/GrFragmentProcessor.h"
+#include "gpu/GrFragmentProcessor.h"
 #endif
 
 SkColorFilterShader::SkColorFilterShader(sk_sp<SkShader> shader,

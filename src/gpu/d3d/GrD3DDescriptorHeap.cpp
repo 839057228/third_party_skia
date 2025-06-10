@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/d3d/GrD3DDescriptorHeap.h"
-#include "src/gpu/d3d/GrD3DGpu.h"
+#include "gpu/d3d/GrD3DDescriptorHeap.h"
+#include "gpu/d3d/GrD3DGpu.h"
 
 std::unique_ptr<GrD3DDescriptorHeap> GrD3DDescriptorHeap::Make(GrD3DGpu* gpu,
                                                                D3D12_DESCRIPTOR_HEAP_TYPE type,

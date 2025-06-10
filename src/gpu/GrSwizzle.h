@@ -8,9 +8,9 @@
 #ifndef GrSwizzle_DEFINED
 #define GrSwizzle_DEFINED
 
-#include "include/core/SkString.h"
-#include "include/private/SkColorData.h"
-#include "src/gpu/GrColor.h"
+#include "core/SkString.h"
+#include "private/SkColorData.h"
+#include "gpu/GrColor.h"
 
 class SkRasterPipeline;
 

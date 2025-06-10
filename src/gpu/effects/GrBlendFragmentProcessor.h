@@ -8,8 +8,8 @@
 #ifndef GrBlendFragmentProcessor_DEFINED
 #define GrBlendFragmentProcessor_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkBlendMode.h"
+#include "core/SkRefCnt.h"
 
 class GrFragmentProcessor;
 

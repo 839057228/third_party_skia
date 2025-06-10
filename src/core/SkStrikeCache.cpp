@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkStrikeCache.h"
+#include "core/SkStrikeCache.h"
 
 #include <cctype>
 
-#include "include/core/SkGraphics.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkTraceMemoryDump.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkGlyphRunPainter.h"
-#include "src/core/SkScalerCache.h"
+#include "core/SkGraphics.h"
+#include "core/SkRefCnt.h"
+#include "core/SkTraceMemoryDump.h"
+#include "core/SkTypeface.h"
+#include "private/SkMutex.h"
+#include "private/SkTemplates.h"
+#include "core/SkGlyphRunPainter.h"
+#include "core/SkScalerCache.h"
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/text/GrStrikeCache.h"
+#include "gpu/text/GrStrikeCache.h"
 #endif
 
 bool gSkUseThreadLocalStrikeCaches_IAcknowledgeThisIsIncrediblyExperimental = false;

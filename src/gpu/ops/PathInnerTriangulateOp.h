@@ -8,10 +8,10 @@
 #ifndef PathInnerTriangulateOp_DEFINED
 #define PathInnerTriangulateOp_DEFINED
 
-#include "src/gpu/geometry/GrInnerFanTriangulator.h"
-#include "src/gpu/ops/FillPathFlags.h"
-#include "src/gpu/ops/GrDrawOp.h"
-#include "src/gpu/tessellate/shaders/GrTessellationShader.h"
+#include "gpu/geometry/GrInnerFanTriangulator.h"
+#include "gpu/ops/FillPathFlags.h"
+#include "gpu/ops/GrDrawOp.h"
+#include "gpu/tessellate/shaders/GrTessellationShader.h"
 
 namespace skgpu {
 

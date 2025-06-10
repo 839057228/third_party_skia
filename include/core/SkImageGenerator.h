@@ -8,11 +8,11 @@
 #ifndef SkImageGenerator_DEFINED
 #define SkImageGenerator_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkYUVAPixmaps.h"
+#include "SkBitmap.h"
+#include "SkColor.h"
+#include "SkImage.h"
+#include "SkImageInfo.h"
+#include "SkYUVAPixmaps.h"
 
 class GrRecordingContext;
 class GrSurfaceProxyView;

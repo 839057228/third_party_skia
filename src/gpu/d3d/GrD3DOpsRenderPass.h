@@ -8,10 +8,10 @@
 #ifndef GrD3DOpsRenderPass_DEFINED
 #define GrD3DOpsRenderPass_DEFINED
 
-#include "src/gpu/GrOpsRenderPass.h"
+#include "gpu/GrOpsRenderPass.h"
 
-#include "include/gpu/GrTypes.h"
-#include "include/private/GrTypesPriv.h"
+#include "gpu/GrTypes.h"
+#include "private/GrTypesPriv.h"
 
 class GrD3DGpu;
 class GrD3DPipelineState;

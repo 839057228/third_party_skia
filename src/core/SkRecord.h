@@ -8,10 +8,10 @@
 #ifndef SkRecord_DEFINED
 #define SkRecord_DEFINED
 
-#include "include/private/SkTLogic.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkRecords.h"
+#include "private/SkTLogic.h"
+#include "private/SkTemplates.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkRecords.h"
 
 // SkRecord represents a sequence of SkCanvas calls, saved for future use.
 // These future uses may include: replay, optimization, serialization, or combinations of those.

@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkTFitsIn.h"
-#include "include/private/SkTo.h"
-#include "src/images/SkImageEncoderPriv.h"
-#include "src/ports/SkNDKConversions.h"
+#include "private/SkTFitsIn.h"
+#include "private/SkTo.h"
+#include "images/SkImageEncoderPriv.h"
+#include "ports/SkNDKConversions.h"
 
 bool SkEncodeImageWithNDK(SkWStream* stream, const SkPixmap& pmap, SkEncodedImageFormat format,
                           int quality) {

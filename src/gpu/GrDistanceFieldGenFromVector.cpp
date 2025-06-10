@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkDistanceFieldGen.h"
-#include "src/gpu/GrDistanceFieldGenFromVector.h"
+#include "core/SkDistanceFieldGen.h"
+#include "gpu/GrDistanceFieldGenFromVector.h"
 
-#include "include/core/SkMatrix.h"
-#include "include/gpu/GrConfig.h"
-#include "include/private/SkTPin.h"
-#include "src/core/SkAutoMalloc.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPointPriv.h"
-#include "src/core/SkRectPriv.h"
-#include "src/gpu/geometry/GrPathUtils.h"
+#include "core/SkMatrix.h"
+#include "gpu/GrConfig.h"
+#include "private/SkTPin.h"
+#include "core/SkAutoMalloc.h"
+#include "core/SkGeometry.h"
+#include "core/SkPointPriv.h"
+#include "core/SkRectPriv.h"
+#include "gpu/geometry/GrPathUtils.h"
 
 namespace {
 // TODO: should we make this real (i.e. src/core) and distinguish it from

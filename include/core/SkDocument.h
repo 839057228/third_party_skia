@@ -8,8 +8,8 @@
 #ifndef SkDocument_DEFINED
 #define SkDocument_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkScalar.h"
+#include "SkRefCnt.h"
+#include "SkScalar.h"
 
 class SkCanvas;
 class SkWStream;

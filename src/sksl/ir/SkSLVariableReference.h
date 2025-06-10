@@ -8,7 +8,7 @@
 #ifndef SKSL_VARIABLEREFERENCE
 #define SKSL_VARIABLEREFERENCE
 
-#include "src/sksl/ir/SkSLExpression.h"
+#include "sksl/ir/SkSLExpression.h"
 
 namespace SkSL {
 

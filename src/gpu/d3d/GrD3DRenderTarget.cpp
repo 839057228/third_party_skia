@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/d3d/GrD3DRenderTarget.h"
+#include "gpu/d3d/GrD3DRenderTarget.h"
 
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/d3d/GrD3DTypes.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/d3d/GrD3DGpu.h"
-#include "src/gpu/d3d/GrD3DResourceProvider.h"
-#include "src/gpu/d3d/GrD3DTextureResource.h"
-#include "src/gpu/d3d/GrD3DUtil.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/d3d/GrD3DTypes.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/d3d/GrD3DGpu.h"
+#include "gpu/d3d/GrD3DResourceProvider.h"
+#include "gpu/d3d/GrD3DTextureResource.h"
+#include "gpu/d3d/GrD3DUtil.h"
 
 // We're virtually derived from GrSurface (via GrRenderTarget) so its
 // constructor must be explicitly called.

@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrYUVATextureProxies.h"
+#include "gpu/GrYUVATextureProxies.h"
 
 #ifdef SK_DEBUG
 static int num_channels(uint32_t channelFlags) {

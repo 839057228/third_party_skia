@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkImageInfo.h"
+#include "core/SkColorSpace.h"
+#include "core/SkImageInfo.h"
 
-#include "include/c/sk_colorspace.h"
-#include "include/c/sk_imageinfo.h"
+#include "c/sk_colorspace.h"
+#include "c/sk_imageinfo.h"
 
 const struct {
     sk_colortype_t  fC;

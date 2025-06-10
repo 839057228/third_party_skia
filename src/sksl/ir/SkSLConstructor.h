@@ -8,8 +8,8 @@
 #ifndef SKSL_CONSTRUCTOR
 #define SKSL_CONSTRUCTOR
 
-#include "include/core/SkSpan.h"
-#include "src/sksl/ir/SkSLExpression.h"
+#include "core/SkSpan.h"
+#include "sksl/ir/SkSLExpression.h"
 
 namespace SkSL {
 

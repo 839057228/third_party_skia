@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkPictureData.h"
+#include "core/SkPictureData.h"
 
-#include "include/core/SkImageGenerator.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkAutoMalloc.h"
-#include "src/core/SkPicturePriv.h"
-#include "src/core/SkPictureRecord.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkTextBlobPriv.h"
-#include "src/core/SkVerticesPriv.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkImageGenerator.h"
+#include "core/SkTypeface.h"
+#include "private/SkTo.h"
+#include "core/SkAutoMalloc.h"
+#include "SkPicturePriv.h"
+#include "core/SkPictureRecord.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkTextBlobPriv.h"
+#include "core/SkVerticesPriv.h"
+#include "SkWriteBuffer.h"
 
 #include <new>
 
@@ -60,7 +60,7 @@ SkPictureData::SkPictureData(const SkPictureRecord& record,
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "include/core/SkStream.h"
+#include "core/SkStream.h"
 
 static size_t compute_chunk_size(SkFlattenable::Factory* array, int count) {
     size_t size = 4;  // for 'count'

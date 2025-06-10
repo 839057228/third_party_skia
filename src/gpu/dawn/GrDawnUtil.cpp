@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/dawn/GrDawnUtil.h"
+#include "gpu/dawn/GrDawnUtil.h"
 
 size_t GrDawnBytesPerBlock(wgpu::TextureFormat format) {
     switch (format) {

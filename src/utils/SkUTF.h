@@ -3,7 +3,7 @@
 #ifndef SkUTF_DEFINED
 #define SkUTF_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #include <cstddef>
 #include <cstdint>
 #include <memory>

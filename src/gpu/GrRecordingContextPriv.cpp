@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrRecordingContextPriv.h"
+#include "gpu/GrRecordingContextPriv.h"
 
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrDrawingManager.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRenderTargetProxy.h"
-#include "src/gpu/GrSurfaceProxyView.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrDrawingManager.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRenderTargetProxy.h"
+#include "gpu/GrSurfaceProxyView.h"
 
 #if SK_GPU_V1
-#include "src/gpu/v1/Device_v1.h"
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
-#include "src/gpu/v1/SurfaceFillContext_v1.h"
+#include "gpu/v1/Device_v1.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
+#include "gpu/v1/SurfaceFillContext_v1.h"
 #endif
 
 void GrRecordingContextPriv::addOnFlushCallbackObject(GrOnFlushCallbackObject* onFlushCBObject) {

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrEagerVertexAllocator.h"
+#include "gpu/GrEagerVertexAllocator.h"
 
-#include "src/gpu/GrMeshDrawTarget.h"
+#include "gpu/GrMeshDrawTarget.h"
 
 //-------------------------------------------------------------------------------------------------
 void* GrEagerDynamicVertexAllocator::lock(size_t stride, int eagerCount) {

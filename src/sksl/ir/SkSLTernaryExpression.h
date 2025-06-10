@@ -8,7 +8,7 @@
 #ifndef SKSL_TERNARYEXPRESSION
 #define SKSL_TERNARYEXPRESSION
 
-#include "src/sksl/ir/SkSLExpression.h"
+#include "sksl/ir/SkSLExpression.h"
 
 namespace SkSL {
 

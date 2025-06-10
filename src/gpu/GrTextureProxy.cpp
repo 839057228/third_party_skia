@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/GrTextureProxyPriv.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/GrTextureProxyPriv.h"
 
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/GrDeferredProxyUploader.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrGpuResourcePriv.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrSurface.h"
-#include "src/gpu/GrTexture.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrDeferredProxyUploader.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrGpuResourcePriv.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrSurface.h"
+#include "gpu/GrTexture.h"
 
 // Deferred version - no data
 GrTextureProxy::GrTextureProxy(const GrBackendFormat& format,

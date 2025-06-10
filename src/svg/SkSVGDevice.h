@@ -8,10 +8,10 @@
 #ifndef SkSVGDevice_DEFINED
 #define SkSVGDevice_DEFINED
 
-#include "include/private/SkTArray.h"
-#include "include/private/SkTemplates.h"
-#include "include/utils/SkParsePath.h"
-#include "src/core/SkClipStackDevice.h"
+#include "private/SkTArray.h"
+#include "private/SkTemplates.h"
+#include "utils/SkParsePath.h"
+#include "core/SkClipStackDevice.h"
 
 class SkXMLWriter;
 

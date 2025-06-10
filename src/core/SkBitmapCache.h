@@ -8,7 +8,7 @@
 #ifndef SkBitmapCache_DEFINED
 #define SkBitmapCache_DEFINED
 
-#include "include/core/SkRect.h"
+#include "core/SkRect.h"
 #include <memory>
 
 class SkBitmap;

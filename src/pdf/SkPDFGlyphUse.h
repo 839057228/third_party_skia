@@ -3,8 +3,8 @@
 #ifndef SkPDFGlyphUse_DEFINED
 #define SkPDFGlyphUse_DEFINED
 
-#include "include/core/SkTypes.h"
-#include "src/utils/SkBitSet.h"
+#include "core/SkTypes.h"
+#include "utils/SkBitSet.h"
 
 class SkPDFGlyphUse {
 public:

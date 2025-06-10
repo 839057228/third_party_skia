@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrGpuResourcePriv.h"
-#include "src/gpu/d3d/GrD3DAMDMemoryAllocator.h"
-#include "src/gpu/d3d/GrD3DGpu.h"
-#include "src/gpu/d3d/GrD3DTextureResource.h"
+#include "gpu/GrGpuResourcePriv.h"
+#include "gpu/d3d/GrD3DAMDMemoryAllocator.h"
+#include "gpu/d3d/GrD3DGpu.h"
+#include "gpu/d3d/GrD3DTextureResource.h"
 
 void GrD3DTextureResource::setResourceState(const GrD3DGpu* gpu,
                                             D3D12_RESOURCE_STATES newResourceState,

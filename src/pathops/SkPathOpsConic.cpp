@@ -4,12 +4,12 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/pathops/SkIntersections.h"
-#include "src/pathops/SkLineParameters.h"
-#include "src/pathops/SkPathOpsConic.h"
-#include "src/pathops/SkPathOpsCubic.h"
-#include "src/pathops/SkPathOpsQuad.h"
-#include "src/pathops/SkPathOpsRect.h"
+#include "pathops/SkIntersections.h"
+#include "pathops/SkLineParameters.h"
+#include "pathops/SkPathOpsConic.h"
+#include "pathops/SkPathOpsCubic.h"
+#include "pathops/SkPathOpsQuad.h"
+#include "pathops/SkPathOpsRect.h"
 
 // cribbed from the float version in SkGeometry.cpp
 static void conic_deriv_coeff(const double src[],

@@ -8,9 +8,9 @@
 #ifndef GrGLVaryingHandler_DEFINED
 #define GrGLVaryingHandler_DEFINED
 
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/gl/GrGLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/gl/GrGLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLVarying.h"
 
 class GrGLVaryingHandler : public GrGLSLVaryingHandler {
 public:

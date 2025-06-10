@@ -10,14 +10,14 @@
 #define GrGLCaps_DEFINED
 
 #include <functional>
-#include "include/private/GrGLTypesPriv.h"
-#include "include/private/SkChecksum.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTHash.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrSwizzle.h"
-#include "src/gpu/gl/GrGLAttachment.h"
-#include "src/gpu/gl/GrGLUtil.h"
+#include "private/GrGLTypesPriv.h"
+#include "private/SkChecksum.h"
+#include "private/SkTArray.h"
+#include "private/SkTHash.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrSwizzle.h"
+#include "gpu/gl/GrGLAttachment.h"
+#include "gpu/gl/GrGLUtil.h"
 
 class GrGLContextInfo;
 class GrGLRenderTarget;

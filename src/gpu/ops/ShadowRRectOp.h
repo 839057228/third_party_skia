@@ -9,8 +9,8 @@
 #define ShadowRRectOp_DEFINED
 
 #include <memory>
-#include "src/gpu/GrColor.h"
-#include "src/gpu/ops/GrOp.h"
+#include "gpu/GrColor.h"
+#include "gpu/ops/GrOp.h"
 
 class GrRecordingContext;
 

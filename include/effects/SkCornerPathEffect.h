@@ -8,7 +8,7 @@
 #ifndef SkCornerPathEffect_DEFINED
 #define SkCornerPathEffect_DEFINED
 
-#include "include/core/SkPathEffect.h"
+#include "core/SkPathEffect.h"
 
 /** \class SkCornerPathEffect
 

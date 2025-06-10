@@ -5,18 +5,18 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkWriteBuffer.h"
+#include "SkWriteBuffer.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkData.h"
-#include "include/core/SkM44.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkImagePriv.h"
-#include "src/core/SkMatrixPriv.h"
-#include "src/core/SkPaintPriv.h"
-#include "src/core/SkPtrRecorder.h"
+#include "core/SkBitmap.h"
+#include "core/SkData.h"
+#include "core/SkM44.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "private/SkTo.h"
+#include "core/SkImagePriv.h"
+#include "core/SkMatrixPriv.h"
+#include "SkPaintPriv.h"
+#include "core/SkPtrRecorder.h"
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -141,7 +141,7 @@ bool SkBinaryWriteBuffer::writeToStream(SkWStream* stream) const {
     return fWriter.writeToStream(stream);
 }
 
-#include "src/image/SkImage_Base.h"
+#include "image/SkImage_Base.h"
 
 /*  Format:
  *      flags: U32

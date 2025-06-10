@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkPath.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkAnalyticEdge.h"
-#include "src/core/SkEdge.h"
-#include "src/core/SkEdgeBuilder.h"
-#include "src/core/SkEdgeClipper.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkLineClipper.h"
-#include "src/core/SkPathPriv.h"
-#include "src/core/SkSafeMath.h"
+#include "core/SkPath.h"
+#include "private/SkTo.h"
+#include "core/SkAnalyticEdge.h"
+#include "core/SkEdge.h"
+#include "core/SkEdgeBuilder.h"
+#include "core/SkEdgeClipper.h"
+#include "core/SkGeometry.h"
+#include "core/SkLineClipper.h"
+#include "core/SkPathPriv.h"
+#include "core/SkSafeMath.h"
 
 SkEdgeBuilder::Combine SkBasicEdgeBuilder::combineVertical(const SkEdge* edge, SkEdge* last) {
     if (last->fCurveCount || last->fDX || edge->fX != last->fX) {

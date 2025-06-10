@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/effects/GrBicubicEffect.h"
+#include "gpu/effects/GrBicubicEffect.h"
 
-#include "src/core/SkMatrixPriv.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/effects/GrMatrixEffect.h"
-#include "src/gpu/effects/GrTextureEffect.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "core/SkMatrixPriv.h"
+#include "gpu/GrTexture.h"
+#include "gpu/effects/GrMatrixEffect.h"
+#include "gpu/effects/GrTextureEffect.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 #include <cmath>
 
 class GrBicubicEffect::Impl : public ProgramImpl {
@@ -99,7 +99,7 @@ void GrBicubicEffect::Impl::emitCode(EmitArgs& args) {
     fragBuilder->codeAppendf("return bicubicColor;");
 }
 
-#include "src/shaders/SkImageShader.h"
+#include "shaders/SkImageShader.h"
 
 void GrBicubicEffect::Impl::onSetData(const GrGLSLProgramDataManager& pdm,
                                       const GrFragmentProcessor& fp) {

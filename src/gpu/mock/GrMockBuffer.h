@@ -8,9 +8,9 @@
 #ifndef GrMockBuffer_DEFINED
 #define GrMockBuffer_DEFINED
 
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrGpuBuffer.h"
-#include "src/gpu/mock/GrMockGpu.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrGpuBuffer.h"
+#include "gpu/mock/GrMockGpu.h"
 
 class GrMockBuffer : public GrGpuBuffer {
 public:

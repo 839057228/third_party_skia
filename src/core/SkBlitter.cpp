@@ -5,27 +5,27 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkBlitter.h"
+#include "core/SkBlitter.h"
 
-#include "include/core/SkColor.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkString.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkAntiRun.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkMaskFilterBase.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkPaintPriv.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkRegionPriv.h"
-#include "src/core/SkTLazy.h"
-#include "src/core/SkVMBlitter.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/core/SkXfermodeInterpretation.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkColor.h"
+#include "core/SkColorFilter.h"
+#include "core/SkString.h"
+#include "private/SkColorData.h"
+#include "private/SkTo.h"
+#include "core/SkAntiRun.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkMask.h"
+#include "SkMaskFilterBase.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkOpts.h"
+#include "SkPaintPriv.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkRegionPriv.h"
+#include "core/SkTLazy.h"
+#include "core/SkVMBlitter.h"
+#include "SkWriteBuffer.h"
+#include "core/SkXfermodeInterpretation.h"
+#include "shaders/SkShaderBase.h"
 
 // Hacks for testing.
 bool gUseSkVMBlitter{false};
@@ -641,7 +641,7 @@ SkBlitter* SkBlitterClipper::apply(SkBlitter* blitter, const SkRegion* clip,
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "src/core/SkCoreBlitters.h"
+#include "core/SkCoreBlitters.h"
 
 bool SkBlitter::UseLegacyBlitter(const SkPixmap& device,
                                  const SkPaint& paint,

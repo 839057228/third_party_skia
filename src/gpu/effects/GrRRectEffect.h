@@ -8,10 +8,10 @@
 #ifndef GrRRectEffect_DEFINED
 #define GrRRectEffect_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GrTypes.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrFragmentProcessor.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrTypes.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrFragmentProcessor.h"
 
 class GrShaderCaps;
 class GrProcessor;

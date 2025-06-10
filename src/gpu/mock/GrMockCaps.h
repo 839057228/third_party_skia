@@ -8,9 +8,9 @@
 #ifndef GrMockCaps_DEFINED
 #define GrMockCaps_DEFINED
 
-#include "include/gpu/mock/GrMockTypes.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/SkGr.h"
+#include "gpu/mock/GrMockTypes.h"
+#include "gpu/GrCaps.h"
+#include "gpu/SkGr.h"
 
 class GrMockCaps : public GrCaps {
 public:

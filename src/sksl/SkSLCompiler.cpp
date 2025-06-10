@@ -5,52 +5,52 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLCompiler.h"
+#include "sksl/SkSLCompiler.h"
 
 #include <memory>
 #include <unordered_set>
 
-#include "include/sksl/DSLCore.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/sksl/SkSLConstantFolder.h"
-#include "src/sksl/SkSLDSLParser.h"
-#include "src/sksl/SkSLIntrinsicMap.h"
-#include "src/sksl/SkSLOperators.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/SkSLRehydrator.h"
-#include "src/sksl/SkSLThreadContext.h"
-#include "src/sksl/codegen/SkSLGLSLCodeGenerator.h"
-#include "src/sksl/codegen/SkSLMetalCodeGenerator.h"
-#include "src/sksl/codegen/SkSLSPIRVCodeGenerator.h"
-#include "src/sksl/codegen/SkSLSPIRVtoHLSL.h"
-#include "src/sksl/dsl/priv/DSLWriter.h"
-#include "src/sksl/dsl/priv/DSL_priv.h"
-#include "src/sksl/ir/SkSLExpression.h"
-#include "src/sksl/ir/SkSLExpressionStatement.h"
-#include "src/sksl/ir/SkSLExternalFunctionReference.h"
-#include "src/sksl/ir/SkSLField.h"
-#include "src/sksl/ir/SkSLFieldAccess.h"
-#include "src/sksl/ir/SkSLFunctionCall.h"
-#include "src/sksl/ir/SkSLFunctionDefinition.h"
-#include "src/sksl/ir/SkSLFunctionReference.h"
-#include "src/sksl/ir/SkSLInterfaceBlock.h"
-#include "src/sksl/ir/SkSLLiteral.h"
-#include "src/sksl/ir/SkSLModifiersDeclaration.h"
-#include "src/sksl/ir/SkSLNop.h"
-#include "src/sksl/ir/SkSLSymbolTable.h"
-#include "src/sksl/ir/SkSLTernaryExpression.h"
-#include "src/sksl/ir/SkSLTypeReference.h"
-#include "src/sksl/ir/SkSLUnresolvedFunction.h"
-#include "src/sksl/ir/SkSLVarDeclarations.h"
-#include "src/sksl/transform/SkSLProgramWriter.h"
-#include "src/sksl/transform/SkSLTransform.h"
-#include "src/utils/SkBitSet.h"
+#include "sksl/DSLCore.h"
+#include "core/SkTraceEvent.h"
+#include "sksl/SkSLConstantFolder.h"
+#include "sksl/SkSLDSLParser.h"
+#include "sksl/SkSLIntrinsicMap.h"
+#include "sksl/SkSLOperators.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/SkSLRehydrator.h"
+#include "sksl/SkSLThreadContext.h"
+#include "sksl/codegen/SkSLGLSLCodeGenerator.h"
+#include "sksl/codegen/SkSLMetalCodeGenerator.h"
+#include "sksl/codegen/SkSLSPIRVCodeGenerator.h"
+#include "sksl/codegen/SkSLSPIRVtoHLSL.h"
+#include "sksl/dsl/priv/DSLWriter.h"
+#include "sksl/dsl/priv/DSL_priv.h"
+#include "sksl/ir/SkSLExpression.h"
+#include "sksl/ir/SkSLExpressionStatement.h"
+#include "sksl/ir/SkSLExternalFunctionReference.h"
+#include "sksl/ir/SkSLField.h"
+#include "sksl/ir/SkSLFieldAccess.h"
+#include "sksl/ir/SkSLFunctionCall.h"
+#include "sksl/ir/SkSLFunctionDefinition.h"
+#include "sksl/ir/SkSLFunctionReference.h"
+#include "sksl/ir/SkSLInterfaceBlock.h"
+#include "sksl/ir/SkSLLiteral.h"
+#include "sksl/ir/SkSLModifiersDeclaration.h"
+#include "sksl/ir/SkSLNop.h"
+#include "sksl/ir/SkSLSymbolTable.h"
+#include "sksl/ir/SkSLTernaryExpression.h"
+#include "sksl/ir/SkSLTypeReference.h"
+#include "sksl/ir/SkSLUnresolvedFunction.h"
+#include "sksl/ir/SkSLVarDeclarations.h"
+#include "sksl/transform/SkSLProgramWriter.h"
+#include "sksl/transform/SkSLTransform.h"
+#include "utils/SkBitSet.h"
 
 #include <fstream>
 
 #if !defined(SKSL_STANDALONE) & SK_SUPPORT_GPU
-#include "include/gpu/GrContextOptions.h"
-#include "src/gpu/GrShaderCaps.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/GrShaderCaps.h"
 #endif
 
 #ifdef SK_ENABLE_SPIRV_VALIDATION
@@ -64,17 +64,17 @@
 #define MODULE_DATA(name) MakeModulePath("sksl_" #name ".sksl")
 
 #ifdef SKSL_EXT
-#include "src/sksl/sksl_ext.sksl.h"
+#include "sksl/sksl_ext.sksl.h"
 #endif
 
 #else
 
 // At runtime, we load the dehydrated sksl data files. The data is a (pointer, size) pair.
-#include "src/sksl/generated/sksl_frag.dehydrated.sksl"
-#include "src/sksl/generated/sksl_gpu.dehydrated.sksl"
-#include "src/sksl/generated/sksl_public.dehydrated.sksl"
-#include "src/sksl/generated/sksl_rt_shader.dehydrated.sksl"
-#include "src/sksl/generated/sksl_vert.dehydrated.sksl"
+#include "sksl/generated/sksl_frag.dehydrated.sksl"
+#include "sksl/generated/sksl_gpu.dehydrated.sksl"
+#include "sksl/generated/sksl_public.dehydrated.sksl"
+#include "sksl/generated/sksl_rt_shader.dehydrated.sksl"
+#include "sksl/generated/sksl_vert.dehydrated.sksl"
 
 #define MODULE_DATA(name) MakeModuleData(SKSL_INCLUDE_sksl_##name,\
                                          SKSL_INCLUDE_sksl_##name##_LENGTH)

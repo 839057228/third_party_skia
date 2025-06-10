@@ -8,7 +8,7 @@
 #ifndef GrSPIRVVaryingHandler_DEFINED
 #define GrSPIRVVaryingHandler_DEFINED
 
-#include "src/gpu/glsl/GrGLSLVarying.h"
+#include "gpu/glsl/GrGLSLVarying.h"
 
  /*
   * This class can be used for basic SPIR-V varying handling. Each added varying just takes the

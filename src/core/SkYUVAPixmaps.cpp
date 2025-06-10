@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkYUVAPixmaps.h"
+#include "core/SkYUVAPixmaps.h"
 
-#include "include/private/SkImageInfoPriv.h"
-#include "src/core/SkConvertPixels.h"
-#include "src/core/SkYUVAInfoLocation.h"
+#include "private/SkImageInfoPriv.h"
+#include "core/SkConvertPixels.h"
+#include "core/SkYUVAInfoLocation.h"
 
 #if SK_SUPPORT_GPU
-#include "include/private/GrImageContext.h"
+#include "private/GrImageContext.h"
 #endif
 
 

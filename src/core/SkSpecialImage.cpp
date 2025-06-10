@@ -5,23 +5,23 @@
  * found in the LICENSE file
  */
 
-#include "src/core/SkSpecialImage.h"
+#include "core/SkSpecialImage.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkImage.h"
-#include "src/core/SkSpecialSurface.h"
-#include "src/core/SkSurfacePriv.h"
-#include "src/image/SkImage_Base.h"
+#include "core/SkBitmap.h"
+#include "core/SkCanvas.h"
+#include "core/SkImage.h"
+#include "core/SkSpecialSurface.h"
+#include "core/SkSurfacePriv.h"
+#include "image/SkImage_Base.h"
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrImageInfo.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrTextureProxy.h"
-#include "src/image/SkImage_Gpu.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrImageInfo.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrTextureProxy.h"
+#include "image/SkImage_Gpu.h"
 #endif
 
 // Currently the raster imagefilters can only handle certain imageinfos. Call this to know if

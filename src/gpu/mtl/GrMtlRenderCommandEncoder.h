@@ -9,10 +9,10 @@
 #define GrMtlRenderCommandEncoder_DEFINED
 
 #include <memory>
-#include "src/gpu/GrSamplerState.h"
-#include "src/gpu/mtl/GrMtlSampler.h"
-#include "src/gpu/mtl/GrMtlUniformHandler.h"
-#include "src/gpu/mtl/GrMtlUtil.h"
+#include "gpu/GrSamplerState.h"
+#include "gpu/mtl/GrMtlSampler.h"
+#include "gpu/mtl/GrMtlUniformHandler.h"
+#include "gpu/mtl/GrMtlUtil.h"
 
 class GrMtlSampler;
 

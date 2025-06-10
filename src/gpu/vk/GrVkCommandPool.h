@@ -8,9 +8,9 @@
 #ifndef GrVkCommandPool_DEFINED
 #define GrVkCommandPool_DEFINED
 
-#include "src/gpu/vk/GrVkInterface.h"
-#include "src/gpu/vk/GrVkManagedResource.h"
-#include "src/gpu/vk/GrVkResourceProvider.h"
+#include "gpu/vk/GrVkInterface.h"
+#include "gpu/vk/GrVkManagedResource.h"
+#include "gpu/vk/GrVkResourceProvider.h"
 
 #include <cinttypes>
 

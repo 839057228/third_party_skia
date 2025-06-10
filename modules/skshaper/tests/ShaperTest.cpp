@@ -5,17 +5,17 @@
 
 #if !defined(SK_BUILD_FOR_GOOGLE3)
 
-#include "include/core/SkData.h"
-#include "include/core/SkFont.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "include/core/SkTypes.h"
-#include "include/private/base/SkTo.h"
+#include "core/SkData.h"
+#include "core/SkFont.h"
+#include "core/SkPoint.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSpan.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "core/SkTypes.h"
+#include "private/base/SkTo.h"
 #include "modules/skshaper/include/SkShaper.h"
-#include "src/base/SkZip.h"
+#include "base/SkZip.h"
 #include "tools/Resources.h"
 
 #include <cinttypes>

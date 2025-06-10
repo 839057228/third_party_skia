@@ -8,9 +8,9 @@
 #ifndef SkPixmap_DEFINED
 #define SkPixmap_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkSamplingOptions.h"
+#include "SkColor.h"
+#include "SkImageInfo.h"
+#include "SkSamplingOptions.h"
 
 class SkData;
 struct SkMask;

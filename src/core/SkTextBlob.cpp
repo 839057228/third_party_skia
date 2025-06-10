@@ -5,25 +5,25 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkRSXform.h"
-#include "include/core/SkTextBlob.h"
-#include "include/core/SkTypeface.h"
-#include "src/core/SkFontPriv.h"
-#include "src/core/SkGlyphRun.h"
-#include "src/core/SkPaintPriv.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkSafeMath.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkStrikeSpec.h"
-#include "src/core/SkTextBlobPriv.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkRSXform.h"
+#include "core/SkTextBlob.h"
+#include "core/SkTypeface.h"
+#include "core/SkFontPriv.h"
+#include "core/SkGlyphRun.h"
+#include "SkPaintPriv.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkSafeMath.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkStrikeSpec.h"
+#include "core/SkTextBlobPriv.h"
+#include "SkWriteBuffer.h"
 
 #include <atomic>
 #include <limits>
 #include <new>
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/text/GrTextBlobCache.h"
+#include "gpu/text/GrTextBlobCache.h"
 #endif
 
 namespace {

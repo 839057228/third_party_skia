@@ -7,7 +7,7 @@
 #ifndef SkBitmapKey_DEFINED
 #define SkBitmapKey_DEFINED
 
-#include "include/core/SkRect.h"
+#include "core/SkRect.h"
 
 struct SkBitmapKey {
     SkIRect fSubset;

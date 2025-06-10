@@ -8,8 +8,8 @@
 #ifndef SkTDPQueue_DEFINED
 #define SkTDPQueue_DEFINED
 
-#include "include/private/SkTDArray.h"
-#include "src/core/SkTSort.h"
+#include "private/SkTDArray.h"
+#include "core/SkTSort.h"
 
 #include <utility>
 

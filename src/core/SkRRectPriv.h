@@ -8,7 +8,7 @@
 #ifndef SkRRectPriv_DEFINED
 #define SkRRectPriv_DEFINED
 
-#include "include/core/SkRRect.h"
+#include "core/SkRRect.h"
 
 class SkRBuffer;
 class SkWBuffer;

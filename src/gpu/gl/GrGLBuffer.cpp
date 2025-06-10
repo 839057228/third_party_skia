@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/gl/GrGLBuffer.h"
+#include "gpu/gl/GrGLBuffer.h"
 
-#include "include/core/SkTraceMemoryDump.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/GrGpuResourcePriv.h"
-#include "src/gpu/gl/GrGLCaps.h"
-#include "src/gpu/gl/GrGLGpu.h"
+#include "core/SkTraceMemoryDump.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/GrGpuResourcePriv.h"
+#include "gpu/gl/GrGLCaps.h"
+#include "gpu/gl/GrGLGpu.h"
 
 #define GL_CALL(X) GR_GL_CALL(this->glGpu()->glInterface(), X)
 #define GL_CALL_RET(RET, X) GR_GL_CALL_RET(this->glGpu()->glInterface(), RET, X)

@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/tessellate/StrokeHardwareTessellator.h"
+#include "gpu/tessellate/StrokeHardwareTessellator.h"
 
-#include "src/core/SkPathPriv.h"
-#include "src/gpu/GrMeshDrawTarget.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/geometry/GrPathUtils.h"
-#include "src/gpu/tessellate/WangsFormula.h"
-#include "src/gpu/tessellate/shaders/GrTessellationShader.h"
+#include "core/SkPathPriv.h"
+#include "gpu/GrMeshDrawTarget.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/geometry/GrPathUtils.h"
+#include "gpu/tessellate/WangsFormula.h"
+#include "gpu/tessellate/shaders/GrTessellationShader.h"
 
 #if SK_GPU_V1
-#include "src/gpu/GrOpFlushState.h"
+#include "gpu/GrOpFlushState.h"
 #endif
 
 namespace skgpu {

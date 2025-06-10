@@ -8,10 +8,10 @@
 #ifndef SkMipmapAccessor_DEFINED
 #define SkMipmapAccessor_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkMatrix.h"
-#include "src/core/SkMipmap.h"
+#include "core/SkBitmap.h"
+#include "core/SkImage.h"
+#include "core/SkMatrix.h"
+#include "core/SkMipmap.h"
 #include <tuple>
 
 class SkImage_Base;

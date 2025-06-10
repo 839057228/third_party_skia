@@ -8,9 +8,9 @@
 #ifndef SkBlitRow_opts_DEFINED
 #define SkBlitRow_opts_DEFINED
 
-#include "include/private/SkColorData.h"
-#include "include/private/SkVx.h"
-#include "src/core/SkMSAN.h"
+#include "private/SkColorData.h"
+#include "private/SkVx.h"
+#include "core/SkMSAN.h"
 
 // Helpers for blit_row_s32a_opaque(),
 // then blit_row_s32a_opaque() itself,

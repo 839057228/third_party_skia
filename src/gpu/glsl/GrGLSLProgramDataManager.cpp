@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
 
-#include "include/core/SkM44.h"
-#include "include/core/SkMatrix.h"
-#include "src/core/SkMatrixPriv.h"
+#include "core/SkM44.h"
+#include "core/SkMatrix.h"
+#include "core/SkMatrixPriv.h"
 
 void GrGLSLProgramDataManager::setSkMatrix(UniformHandle u, const SkMatrix& matrix) const {
     float mt[] = {

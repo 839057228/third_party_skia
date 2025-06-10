@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkContourMeasure.h"
-#include "include/core/SkPathMeasure.h"
+#include "core/SkContourMeasure.h"
+#include "core/SkPathMeasure.h"
 
 SkPathMeasure::SkPathMeasure() {}
 

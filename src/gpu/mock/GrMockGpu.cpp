@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/mock/GrMockGpu.h"
+#include "gpu/mock/GrMockGpu.h"
 
-#include "src/gpu/GrThreadSafePipelineBuilder.h"
-#include "src/gpu/mock/GrMockAttachment.h"
-#include "src/gpu/mock/GrMockBuffer.h"
-#include "src/gpu/mock/GrMockCaps.h"
-#include "src/gpu/mock/GrMockOpsRenderPass.h"
-#include "src/gpu/mock/GrMockTexture.h"
+#include "gpu/GrThreadSafePipelineBuilder.h"
+#include "gpu/mock/GrMockAttachment.h"
+#include "gpu/mock/GrMockBuffer.h"
+#include "gpu/mock/GrMockCaps.h"
+#include "gpu/mock/GrMockOpsRenderPass.h"
+#include "gpu/mock/GrMockTexture.h"
 
 #include <atomic>
 

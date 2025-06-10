@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkSpinlock.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrMemoryPool.h"
-#include "src/gpu/GrProcessor.h"
-#include "src/gpu/GrSamplerState.h"
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/GrXferProcessor.h"
+#include "private/SkSpinlock.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrMemoryPool.h"
+#include "gpu/GrProcessor.h"
+#include "gpu/GrSamplerState.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/GrXferProcessor.h"
 
 // We use a global pool protected by a mutex(spinlock). Chrome may use the same GrContext on
 // different threads. The GrContext is not used concurrently on different threads and there is a

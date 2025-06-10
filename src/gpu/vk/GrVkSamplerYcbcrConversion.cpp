@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/vk/GrVkSamplerYcbcrConversion.h"
+#include "gpu/vk/GrVkSamplerYcbcrConversion.h"
 
-#include "src/gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkGpu.h"
 
 GrVkSamplerYcbcrConversion* GrVkSamplerYcbcrConversion::Create(
         GrVkGpu* gpu, const GrVkYcbcrConversionInfo& info) {

@@ -8,9 +8,9 @@
 #ifndef GrSimpleMesh_DEFINED
 #define GrSimpleMesh_DEFINED
 
-#include "src/gpu/GrBuffer.h"
-#include "src/gpu/GrGpuBuffer.h"
-#include "src/gpu/GrOpsRenderPass.h"
+#include "gpu/GrBuffer.h"
+#include "gpu/GrGpuBuffer.h"
+#include "gpu/GrOpsRenderPass.h"
 
 class GrGeometryProcessor;
 

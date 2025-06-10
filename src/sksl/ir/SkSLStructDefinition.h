@@ -10,9 +10,9 @@
 
 #include <memory>
 
-#include "include/private/SkSLProgramElement.h"
-#include "src/sksl/ir/SkSLSymbolTable.h"
-#include "src/sksl/ir/SkSLType.h"
+#include "private/SkSLProgramElement.h"
+#include "sksl/ir/SkSLSymbolTable.h"
+#include "sksl/ir/SkSLType.h"
 
 namespace SkSL {
 

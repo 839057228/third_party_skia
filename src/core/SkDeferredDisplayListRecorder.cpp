@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkDeferredDisplayListRecorder.h"
+#include "core/SkDeferredDisplayListRecorder.h"
 
-#include "include/core/SkDeferredDisplayList.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkSurfaceCharacterization.h"
-#include "src/core/SkMessageBus.h"
+#include "core/SkDeferredDisplayList.h"
+#include "core/SkSurface.h"
+#include "core/SkSurfaceCharacterization.h"
+#include "core/SkMessageBus.h"
 
 #if !SK_SUPPORT_GPU
 SkDeferredDisplayListRecorder::SkDeferredDisplayListRecorder(const SkSurfaceCharacterization&) {}
@@ -25,16 +25,16 @@ sk_sp<SkDeferredDisplayList> SkDeferredDisplayListRecorder::detach() { return nu
 
 #else
 
-#include "include/core/SkPromiseImageTexture.h"
-#include "include/gpu/GrRecordingContext.h"
-#include "include/gpu/GrYUVABackendTextures.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/SkGr.h"
-#include "src/image/SkImage_Gpu.h"
-#include "src/image/SkImage_GpuYUVA.h"
-#include "src/image/SkSurface_Gpu.h"
+#include "core/SkPromiseImageTexture.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrYUVABackendTextures.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrTexture.h"
+#include "gpu/SkGr.h"
+#include "image/SkImage_Gpu.h"
+#include "image/SkImage_GpuYUVA.h"
+#include "image/SkSurface_Gpu.h"
 
 SkDeferredDisplayListRecorder::SkDeferredDisplayListRecorder(const SkSurfaceCharacterization& c)
         : fCharacterization(c) {

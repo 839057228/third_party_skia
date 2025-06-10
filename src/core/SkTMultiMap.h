@@ -8,8 +8,8 @@
 #ifndef SkTMultiMap_DEFINED
 #define SkTMultiMap_DEFINED
 
-#include "src/core/SkTDynamicHash.h"
-#include "include/core/SkLog.h"
+#include "core/SkTDynamicHash.h"
+#include "core/SkLog.h"
 #include "signal.h"
 
 constexpr static uint32_t RAISE_FATAL_ERROR = 42;

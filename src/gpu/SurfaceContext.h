@@ -8,18 +8,18 @@
 #ifndef SurfaceContext_DEFINED
 #define SurfaceContext_DEFINED
 
-#include "include/core/SkImage.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkSamplingOptions.h"
-#include "include/core/SkSurface.h"
-#include "src/gpu/GrColorInfo.h"
-#include "src/gpu/GrDataUtils.h"
-#include "src/gpu/GrImageInfo.h"
-#include "src/gpu/GrPixmap.h"
-#include "src/gpu/GrRenderTask.h"
-#include "src/gpu/GrSurfaceProxy.h"
-#include "src/gpu/GrSurfaceProxyView.h"
+#include "core/SkImage.h"
+#include "core/SkRect.h"
+#include "core/SkRefCnt.h"
+#include "core/SkSamplingOptions.h"
+#include "core/SkSurface.h"
+#include "gpu/GrColorInfo.h"
+#include "gpu/GrDataUtils.h"
+#include "gpu/GrImageInfo.h"
+#include "gpu/GrPixmap.h"
+#include "gpu/GrRenderTask.h"
+#include "gpu/GrSurfaceProxy.h"
+#include "gpu/GrSurfaceProxyView.h"
 
 class GrDrawingManager;
 class GrRecordingContext;

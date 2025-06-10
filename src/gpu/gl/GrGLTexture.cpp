@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/gl/GrGLTexture.h"
+#include "gpu/gl/GrGLTexture.h"
 
-#include "include/core/SkTraceMemoryDump.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/GrSemaphore.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/gl/GrGLGpu.h"
+#include "core/SkTraceMemoryDump.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/GrSemaphore.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/GrTexture.h"
+#include "gpu/gl/GrGLGpu.h"
 
 #define GPUGL static_cast<GrGLGpu*>(this->getGpu())
 #define GL_CALL(X) GR_GL_CALL(GPUGL->glInterface(), X)

@@ -8,11 +8,11 @@
 #ifndef SkStrikeInterface_DEFINED
 #define SkStrikeInterface_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkGlyph.h"
+#include "core/SkPaint.h"
+#include "core/SkPoint.h"
+#include "core/SkSpan.h"
+#include "core/SkTypes.h"
+#include "core/SkGlyph.h"
 
 #include <memory>
 

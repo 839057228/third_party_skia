@@ -10,7 +10,7 @@
 
 class SkStream;
 
-#include "include/core/SkTypeface.h"
+#include "core/SkTypeface.h"
 
 class SkFontStream {
 public:

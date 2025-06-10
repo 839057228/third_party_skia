@@ -8,20 +8,20 @@
 #ifndef SkWriter32_DEFINED
 #define SkWriter32_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkPoint3.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkRegion.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkNoncopyable.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
+#include "core/SkData.h"
+#include "core/SkMatrix.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "core/SkPoint3.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
+#include "core/SkRegion.h"
+#include "core/SkScalar.h"
+#include "core/SkStream.h"
+#include "core/SkTypes.h"
+#include "private/SkNoncopyable.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
 
 class SK_API SkWriter32 : SkNoncopyable {
 public:

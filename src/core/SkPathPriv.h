@@ -8,8 +8,8 @@
 #ifndef SkPathPriv_DEFINED
 #define SkPathPriv_DEFINED
 
-#include "include/core/SkPathBuilder.h"
-#include "include/private/SkIDChangeListener.h"
+#include "core/SkPathBuilder.h"
+#include "private/SkIDChangeListener.h"
 
 static_assert(0 == static_cast<int>(SkPathFillType::kWinding), "fill_type_mismatch");
 static_assert(1 == static_cast<int>(SkPathFillType::kEvenOdd), "fill_type_mismatch");

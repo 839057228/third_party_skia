@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGSVG.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "core/SkCanvas.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGSVG.h"
+#include "svg/include/SkSVGValue.h"
 
 bool SkSVGSVG::onPrepareToRender(SkSVGRenderContext* ctx) const {
     // x/y are ignored for outermost svg elements

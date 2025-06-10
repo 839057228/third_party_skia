@@ -11,18 +11,18 @@
 #include <vector>
 #include <memory>
 
-#include "include/private/SkSLDefines.h"
-#include "include/private/SkSLModifiers.h"
-#include "include/private/SkSLProgramElement.h"
-#include "include/private/SkTHash.h"
-#include "src/sksl/SkSLAnalysis.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/ir/SkSLExpression.h"
-#include "src/sksl/ir/SkSLLiteral.h"
-#include "src/sksl/ir/SkSLSymbolTable.h"
+#include "private/SkSLDefines.h"
+#include "private/SkSLModifiers.h"
+#include "private/SkSLProgramElement.h"
+#include "private/SkTHash.h"
+#include "sksl/SkSLAnalysis.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/ir/SkSLExpression.h"
+#include "sksl/ir/SkSLLiteral.h"
+#include "sksl/ir/SkSLSymbolTable.h"
 
 #ifdef SK_VULKAN
-#include "src/gpu/vk/GrVkCaps.h"
+#include "gpu/vk/GrVkCaps.h"
 #endif
 
 // name of the uniform used to handle features that are sensitive to whether Y is flipped.

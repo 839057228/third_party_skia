@@ -8,8 +8,8 @@
 #ifndef SkSVGFilter_DEFINED
 #define SkSVGFilter_DEFINED
 
-#include "modules/svg/include/SkSVGHiddenContainer.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "svg/include/SkSVGHiddenContainer.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkSVGFilter final : public SkSVGHiddenContainer {
 public:

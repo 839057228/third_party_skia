@@ -8,9 +8,9 @@
 #ifndef SkRasterPipeline_opts_DEFINED
 #define SkRasterPipeline_opts_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkTypes.h"
-#include "src/core/SkUtils.h"  // unaligned_{load,store}
+#include "core/SkData.h"
+#include "core/SkTypes.h"
+#include "core/SkUtils.h"  // unaligned_{load,store}
 #include <cstdint>
 
 // Every function in this file should be marked static and inline using SI.

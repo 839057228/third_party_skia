@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkData.h"
-#include "include/core/SkFontMetrics.h"
-#include "include/utils/SkCustomTypeface.h"
-#include "src/core/SkAdvancedTypefaceMetrics.h"
+#include "core/SkCanvas.h"
+#include "core/SkData.h"
+#include "core/SkFontMetrics.h"
+#include "utils/SkCustomTypeface.h"
+#include "core/SkAdvancedTypefaceMetrics.h"
 
 static SkFontMetrics scale_fontmetrics(const SkFontMetrics& src, float sx, float sy) {
     SkFontMetrics dst = src;
@@ -145,7 +145,7 @@ sk_sp<SkTypeface> SkCustomTypefaceBuilder::detach() {
 
 /////////////
 
-#include "src/core/SkScalerContext.h"
+#include "core/SkScalerContext.h"
 
 void SkUserTypeface::onFilterRec(SkScalerContextRec* rec) const {
     rec->setHinting(SkFontHinting::kNone);
@@ -185,7 +185,7 @@ SkTypeface::LocalizedStrings* SkUserTypeface::onCreateFamilyNameIterator() const
 
 //////////////
 
-#include "src/core/SkScalerContext.h"
+#include "core/SkScalerContext.h"
 
 class SkUserScalerContext : public SkScalerContext {
 public:
@@ -242,9 +242,9 @@ std::unique_ptr<SkScalerContext> SkUserTypeface::onCreateScalerContext(
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-#include "include/private/SkFloatingPoint.h"
-#include "src/core/SkAutoMalloc.h"
-#include "src/core/SkPathPriv.h"
+#include "private/SkFloatingPoint.h"
+#include "core/SkAutoMalloc.h"
+#include "core/SkPathPriv.h"
 
 static void write_scaled_float_to_16(SkWStream* stream, float x, float scale) {
     stream->write16(SkToS16(sk_float_round2int(x * scale)) & 0xFFFF);

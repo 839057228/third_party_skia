@@ -5,30 +5,30 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/GrBackendSurface.h"
+#include "gpu/GrBackendSurface.h"
 
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrBackendSurfaceMutableStateImpl.h"
-#include "src/gpu/gl/GrGLUtil.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrBackendSurfaceMutableStateImpl.h"
+#include "gpu/gl/GrGLUtil.h"
 
 #ifdef SK_DAWN
-#include "include/gpu/dawn/GrDawnTypes.h"
-#include "src/gpu/dawn/GrDawnUtil.h"
+#include "gpu/dawn/GrDawnTypes.h"
+#include "gpu/dawn/GrDawnUtil.h"
 #endif
 
 #ifdef SK_VULKAN
-#include "include/gpu/vk/GrVkTypes.h"
-#include "src/gpu/vk/GrVkImageLayout.h"
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "gpu/vk/GrVkImageLayout.h"
+#include "gpu/vk/GrVkUtil.h"
 #endif
 #ifdef SK_METAL
-#include "include/gpu/mtl/GrMtlTypes.h"
-#include "src/gpu/mtl/GrMtlCppUtil.h"
+#include "gpu/mtl/GrMtlTypes.h"
+#include "gpu/mtl/GrMtlCppUtil.h"
 #endif
 #ifdef SK_DIRECT3D
-#include "include/gpu/d3d/GrD3DTypes.h"
-#include "src/gpu/d3d/GrD3DResourceState.h"
-#include "src/gpu/d3d/GrD3DUtil.h"
+#include "gpu/d3d/GrD3DTypes.h"
+#include "gpu/d3d/GrD3DResourceState.h"
+#include "gpu/d3d/GrD3DUtil.h"
 #endif
 
 GrBackendFormat::GrBackendFormat(const GrBackendFormat& that)
@@ -390,13 +390,13 @@ bool GrBackendFormat::operator==(const GrBackendFormat& that) const {
 }
 
 #if defined(SK_DEBUG) || GR_TEST_UTILS
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 
 #ifdef SK_GL
-#include "src/gpu/gl/GrGLUtil.h"
+#include "gpu/gl/GrGLUtil.h"
 #endif
 #ifdef SK_VULKAN
-#include "src/gpu/vk/GrVkUtil.h"
+#include "gpu/vk/GrVkUtil.h"
 #endif
 
 SkString GrBackendFormat::toStr() const {

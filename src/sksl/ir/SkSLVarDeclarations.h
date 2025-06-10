@@ -8,10 +8,10 @@
 #ifndef SKSL_VARDECLARATIONS
 #define SKSL_VARDECLARATIONS
 
-#include "include/private/SkSLProgramElement.h"
-#include "include/private/SkSLStatement.h"
-#include "src/sksl/ir/SkSLExpression.h"
-#include "src/sksl/ir/SkSLVariable.h"
+#include "private/SkSLProgramElement.h"
+#include "private/SkSLStatement.h"
+#include "sksl/ir/SkSLExpression.h"
+#include "sksl/ir/SkSLVariable.h"
 
 namespace SkSL {
 

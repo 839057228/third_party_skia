@@ -8,8 +8,8 @@
 #ifndef SmallPathShapeData_DEFINED
 #define SmallPathShapeData_DEFINED
 
-#include "src/core/SkOpts.h"
-#include "src/gpu/GrDrawOpAtlas.h"
+#include "core/SkOpts.h"
+#include "gpu/GrDrawOpAtlas.h"
 
 class GrStyledShape;
 
