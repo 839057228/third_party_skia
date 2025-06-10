@@ -462,6 +462,10 @@ void GrVkCaps::init(const GrContextOptions& contextOptions, const GrVkInterface*
     }
 #endif
 
+    if (kHisi_VkVendor == properties.vendorID && 0x20001000 == properties.deviceID) { // 0x20001000 is gpu device id
+        fEnabledFeatures |= EnabledFeatures::kOverDraw;
+    }
+
     this->initFormatTable(vkInterface, physDev, properties);
     this->initStencilFormat(vkInterface, physDev);
 
