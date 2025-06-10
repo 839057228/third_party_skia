@@ -3,20 +3,20 @@
 #define TextLine_DEFINED
 
 #include "include/ParagraphStyle.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/private/SkBitmaskEnum.h" // IWYU pragma: keep
-#include "include/private/SkTArray.h"
-#include "modules/skparagraph/include/DartTypes.h"
-#include "modules/skparagraph/include/Metrics.h"
-#include "modules/skparagraph/include/ParagraphPainter.h"
-#include "modules/skparagraph/include/RunBase.h"
+#include "core/SkPoint.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "private/SkBitmaskEnum.h" // IWYU pragma: keep
+#include "private/SkTArray.h"
+#include "skparagraph/include/DartTypes.h"
+#include "skparagraph/include/Metrics.h"
+#include "skparagraph/include/ParagraphPainter.h"
+#include "skparagraph/include/RunBase.h"
 #ifdef OHOS_SUPPORT
-#include "modules/skparagraph/include/TextLineBase.h"
+#include "skparagraph/include/TextLineBase.h"
 #endif
-#include "modules/skparagraph/include/TextStyle.h"
-#include "modules/skparagraph/src/Run.h"
+#include "skparagraph/include/TextStyle.h"
+#include "skparagraph/src/Run.h"
 
 #include <stddef.h>
 #include <functional>

@@ -8,8 +8,8 @@
 #ifndef SkSVGFeBlend_DEFINED
 #define SkSVGFeBlend_DEFINED
 
-#include "modules/svg/include/SkSVGFe.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "svg/include/SkSVGFe.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkSVGFeBlend : public SkSVGFe {
 public:

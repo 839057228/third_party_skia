@@ -8,8 +8,8 @@
 #ifndef SkSVGImage_DEFINED
 #define SkSVGImage_DEFINED
 
-#include "modules/svg/include/SkSVGTransformableNode.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "svg/include/SkSVGTransformableNode.h"
+#include "svg/include/SkSVGTypes.h"
 
 namespace skresources {
 class ResourceProvider;

@@ -8,11 +8,11 @@
 #ifndef VkYcbcrSamplerHelper_DEFINED
 #define VkYcbcrSamplerHelper_DEFINED
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #ifdef SK_VULKAN
 
-#include "include/gpu/GrBackendSurface.h"
+#include "gpu/GrBackendSurface.h"
 
 class GrContext;
 class GrVkGpu;

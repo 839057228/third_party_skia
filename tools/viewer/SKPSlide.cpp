@@ -7,9 +7,9 @@
 
 #include "tools/viewer/SKPSlide.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkStream.h"
-#include "src/core/SkOSFile.h"
+#include "core/SkCanvas.h"
+#include "core/SkStream.h"
+#include "core/SkOSFile.h"
 
 SKPSlide::SKPSlide(const SkString& name, const SkString& path)
         : SKPSlide(name, SkStream::MakeFromFile(path.c_str())) {

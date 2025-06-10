@@ -22,10 +22,10 @@
 #if defined(SK_BUILD_FOR_UNIX)
 #include <execinfo.h>
 #endif
-#include "include/gpu/vk/GrVkBackendContext.h"
-#include "include/gpu/vk/GrVkExtensions.h"
-#include "src/core/SkAutoMalloc.h"
-#include "src/ports/SkOSLibrary.h"
+#include "gpu/vk/GrVkBackendContext.h"
+#include "gpu/vk/GrVkExtensions.h"
+#include "core/SkAutoMalloc.h"
+#include "ports/SkOSLibrary.h"
 
 #if defined(SK_ENABLE_SCOPED_LSAN_SUPPRESSIONS)
 #include <sanitizer/lsan_interface.h>

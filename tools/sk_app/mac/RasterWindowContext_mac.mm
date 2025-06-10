@@ -6,9 +6,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColorFilter.h"
-#include "include/gpu/gl/GrGLInterface.h"
+#include "core/SkCanvas.h"
+#include "core/SkColorFilter.h"
+#include "gpu/gl/GrGLInterface.h"
 #include "tools/ToolUtils.h"
 #include "tools/sk_app/GLWindowContext.h"
 #include "tools/sk_app/mac/WindowContextFactory_mac.h"

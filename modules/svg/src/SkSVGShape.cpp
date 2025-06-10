@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGShape.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGShape.h"
 
 SkSVGShape::SkSVGShape(SkSVGTag t) : INHERITED(t) {}
 

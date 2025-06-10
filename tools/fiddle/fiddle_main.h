@@ -8,14 +8,14 @@
 #define fiddle_main_DEFINED
 
 #ifdef FIDDLE_BUILD_TEST
-    #include "include/core/SkCanvas.h"
-    #include "include/core/SkDocument.h"
-    #include "include/core/SkPictureRecorder.h"
-    #include "include/core/SkStream.h"
-    #include "include/core/SkSurface.h"
-    #include "include/gpu/GrDirectContext.h"
-    #include "include/gpu/gl/GrGLAssembleInterface.h"
-    #include "include/gpu/gl/GrGLInterface.h"
+    #include "core/SkCanvas.h"
+    #include "core/SkDocument.h"
+    #include "core/SkPictureRecorder.h"
+    #include "core/SkStream.h"
+    #include "core/SkSurface.h"
+    #include "gpu/GrDirectContext.h"
+    #include "gpu/gl/GrGLAssembleInterface.h"
+    #include "gpu/gl/GrGLInterface.h"
 #else
     #include "skia.h"
 #endif

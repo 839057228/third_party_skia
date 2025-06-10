@@ -4,11 +4,11 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "include/core/SkTypes.h"
-#include "include/private/SkTFitsIn.h"
-#include "include/private/SkTemplates.h"
-#include "modules/skunicode/src/SkUnicode_icu_bidi.h"
-#include "src/utils/SkUTF.h"
+#include "core/SkTypes.h"
+#include "private/SkTFitsIn.h"
+#include "private/SkTemplates.h"
+#include "skunicode/src/SkUnicode_icu_bidi.h"
+#include "utils/SkUTF.h"
 #include <unicode/umachine.h>
 #include <cstdint>
 #include <memory>

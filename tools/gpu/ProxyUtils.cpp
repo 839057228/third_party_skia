@@ -7,23 +7,23 @@
 
 #include "tools/gpu/ProxyUtils.h"
 
-#include "include/core/SkColor.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/private/GrImageContext.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrDrawingManager.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrImageContextPriv.h"
-#include "src/gpu/GrPixmap.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/SurfaceContext.h"
-#include "src/image/SkImage_Base.h"
+#include "core/SkColor.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "private/GrImageContext.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrDrawingManager.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrImageContextPriv.h"
+#include "gpu/GrPixmap.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/SkGr.h"
+#include "gpu/SurfaceContext.h"
+#include "image/SkImage_Base.h"
 
 #if SK_GPU_V1
-#include "src/gpu/ops/GrSimpleMeshDrawOpHelper.h"
+#include "gpu/ops/GrSimpleMeshDrawOpHelper.h"
 #endif
 
 namespace sk_gpu_test {

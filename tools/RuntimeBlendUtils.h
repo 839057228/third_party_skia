@@ -8,8 +8,8 @@
 #ifndef RuntimeBlendUtils_DEFINED
 #define RuntimeBlendUtils_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "include/core/SkRefCnt.h"
+#include "core/SkBlendMode.h"
+#include "core/SkRefCnt.h"
 
 class SkBlender;
 

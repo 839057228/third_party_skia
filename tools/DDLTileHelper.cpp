@@ -7,16 +7,16 @@
 
 #include "tools/DDLTileHelper.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkDeferredDisplayListRecorder.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkSurface.h"
-#include "include/core/SkSurfaceCharacterization.h"
-#include "include/gpu/GrDirectContext.h"
-#include "src/core/SkDeferredDisplayListPriv.h"
-#include "src/core/SkTaskGroup.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/image/SkImage_Gpu.h"
+#include "core/SkCanvas.h"
+#include "core/SkDeferredDisplayListRecorder.h"
+#include "core/SkPicture.h"
+#include "core/SkSurface.h"
+#include "core/SkSurfaceCharacterization.h"
+#include "gpu/GrDirectContext.h"
+#include "core/SkDeferredDisplayListPriv.h"
+#include "core/SkTaskGroup.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "image/SkImage_Gpu.h"
 #include "tools/DDLPromiseImageHelper.h"
 
 void DDLTileHelper::TileData::init(int id,

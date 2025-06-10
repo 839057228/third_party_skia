@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/effects/SkImageFilters.h"
-#include "modules/svg/include/SkSVGAttributeParser.h"
-#include "modules/svg/include/SkSVGFeGaussianBlur.h"
-#include "modules/svg/include/SkSVGFilterContext.h"
-#include "modules/svg/include/SkSVGRenderContext.h"
-#include "modules/svg/include/SkSVGValue.h"
+#include "effects/SkImageFilters.h"
+#include "svg/include/SkSVGAttributeParser.h"
+#include "svg/include/SkSVGFeGaussianBlur.h"
+#include "svg/include/SkSVGFilterContext.h"
+#include "svg/include/SkSVGRenderContext.h"
+#include "svg/include/SkSVGValue.h"
 
 bool SkSVGFeGaussianBlur::parseAndSetAttribute(const char* name, const char* value) {
     return INHERITED::parseAndSetAttribute(name, value) ||

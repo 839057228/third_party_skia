@@ -3,12 +3,12 @@
 
 #include "tools/skottie_ios_app/SkiaContext.h"
 
-#include "include/core/SkSurface.h"
-#include "include/core/SkTime.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/gl/GrGLInterface.h"
-#include "include/gpu/gl/GrGLTypes.h"
+#include "core/SkSurface.h"
+#include "core/SkTime.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/gl/GrGLInterface.h"
+#include "gpu/gl/GrGLTypes.h"
 
 #import <GLKit/GLKit.h>
 #import <UIKit/UIKit.h>

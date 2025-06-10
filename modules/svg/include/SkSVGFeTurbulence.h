@@ -8,8 +8,8 @@
 #ifndef SkSVGFeTurbulence_DEFINED
 #define SkSVGFeTurbulence_DEFINED
 
-#include "modules/svg/include/SkSVGFe.h"
-#include "modules/svg/include/SkSVGTypes.h"
+#include "svg/include/SkSVGFe.h"
+#include "svg/include/SkSVGTypes.h"
 
 class SkSVGFeTurbulence : public SkSVGFe {
 public:

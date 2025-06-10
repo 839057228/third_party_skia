@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTime.h"
-#include "src/core/SkPicturePriv.h"
-#include "src/core/SkRecord.h"
-#include "src/core/SkRecordDraw.h"
-#include "src/core/SkRecordOpts.h"
-#include "src/core/SkRecorder.h"
+#include "core/SkBitmap.h"
+#include "core/SkPicture.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkStream.h"
+#include "core/SkTime.h"
+#include "core/SkPicturePriv.h"
+#include "core/SkRecord.h"
+#include "core/SkRecordDraw.h"
+#include "core/SkRecordOpts.h"
+#include "core/SkRecorder.h"
 #include "tools/flags/CommandLineFlags.h"
 #include <stdio.h>
 

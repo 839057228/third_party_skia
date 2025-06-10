@@ -8,7 +8,7 @@
 #ifndef SKPSlide_DEFINED
 #define SKPSlide_DEFINED
 
-#include "include/core/SkPicture.h"
+#include "core/SkPicture.h"
 #include "tools/viewer/Slide.h"
 
 class SKPSlide : public Slide {

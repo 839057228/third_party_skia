@@ -8,10 +8,10 @@
 #ifndef GrContextFactory_DEFINED
 #define GrContextFactory_DEFINED
 
-#include "include/gpu/GrContextOptions.h"
-#include "include/gpu/GrDirectContext.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/GrDirectContext.h"
 
-#include "include/private/SkTArray.h"
+#include "private/SkTArray.h"
 #include "tools/gpu/gl/GLTestContext.h"
 
 struct GrVkBackendContext;

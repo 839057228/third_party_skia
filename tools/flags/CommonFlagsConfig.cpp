@@ -7,12 +7,12 @@
 
 #include "tools/flags/CommonFlagsConfig.h"
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkStringView.h"
-#include "include/core/SkSurfaceProps.h"
-#include "include/private/SkTHash.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkSurfacePriv.h"
+#include "core/SkImageInfo.h"
+#include "core/SkStringView.h"
+#include "core/SkSurfaceProps.h"
+#include "private/SkTHash.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkSurfacePriv.h"
 
 #include <stdlib.h>
 #include <unordered_map>

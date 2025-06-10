@@ -8,15 +8,15 @@
 #ifndef PromiseImageHelper_DEFINED
 #define PromiseImageHelper_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkDeferredDisplayListRecorder.h"
-#include "include/core/SkPromiseImageTexture.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkYUVAPixmaps.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/private/SkTArray.h"
-#include "src/core/SkCachedData.h"
-#include "src/core/SkTLazy.h"
+#include "core/SkBitmap.h"
+#include "core/SkDeferredDisplayListRecorder.h"
+#include "core/SkPromiseImageTexture.h"
+#include "core/SkRefCnt.h"
+#include "core/SkYUVAPixmaps.h"
+#include "gpu/GrBackendSurface.h"
+#include "private/SkTArray.h"
+#include "core/SkCachedData.h"
+#include "core/SkTLazy.h"
 
 class GrDirectContext;
 class SkImage;
