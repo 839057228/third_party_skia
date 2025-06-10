@@ -13,31 +13,41 @@
  * limitations under the License.
  */
 
-#ifndef TEXT_PARAMETER_DEFINED
-#define TEXT_PARAMETER_DEFINED
-
-#ifdef ENABLE_TEXT_ENHANCE
-#include "parameters.h"
-
-namespace skia {
-namespace textlayout {
-class TextParameter {
-public:
-    static bool GetAutoSpacingEnable()
-    {
-        static bool autoSpacingEnable = OHOS::system::GetBoolParameter("persist.sys.text.autospacing.enable", false);
-        return autoSpacingEnable;
-    }
-    static uint32_t GetUnicodeSizeLimitForParagraphCache()
-    {
-        const uint32_t unicodeSizeDefaultLimit = 16000;
-        static uint32_t unicodeSizeLimit = OHOS::system::GetUintParameter(
-            "persist.sys.text.paragraph_cache.unicode_size_limit", unicodeSizeDefaultLimit);
-        return unicodeSizeLimit;
-    }
-};
-}  // namespace textlayout
-}  // namespace skia
-
-#endif // ENABLE_TEXT_ENHANCE
-#endif // TEXT_PARAMETER_DEFINED
+ #ifndef TEXT_PARAMETER_DEFINED
+ #define TEXT_PARAMETER_DEFINED
+ 
+ #ifdef ENABLE_TEXT_ENHANCE
+ #ifdef OHOS_TEXT_ENABLE
+ #include "parameters.h"
+ #endif
+ 
+ namespace skia {
+ namespace textlayout {
+ class TextParameter {
+ public:
+     static bool GetAutoSpacingEnable()
+     {
+ #ifdef OHOS_TEXT_ENABLE
+         static bool autoSpacingEnable = OHOS::system::GetBoolParameter("persist.sys.text.autospacing.enable", false);
+         return autoSpacingEnable;
+ #else
+         return false;
+ #endif
+     }
+     static uint32_t GetUnicodeSizeLimitForParagraphCache()
+     {
+         const uint32_t unicodeSizeDefaultLimit = 16000;
+ #ifdef OHOS_TEXT_ENABLE
+         static uint32_t unicodeSizeLimit = OHOS::system::GetUintParameter(
+             "persist.sys.text.paragraph_cache.unicode_size_limit", unicodeSizeDefaultLimit);
+         return unicodeSizeLimit;
+ #else
+         return unicodeSizeDefaultLimit;
+ #endif
+     }
+ };
+ }  // namespace textlayout
+ }  // namespace skia
+ 
+ #endif // ENABLE_TEXT_ENHANCE
+ #endif // TEXT_PARAMETER_DEFINED
