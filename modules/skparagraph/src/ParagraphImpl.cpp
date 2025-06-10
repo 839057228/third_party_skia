@@ -292,6 +292,8 @@ void ParagraphImpl::resetTextStyleRange(const TextRange& deletedRange)
     }
 }
 
+
+
 void ParagraphImpl::resetPlaceholderRange(const TextRange& deletedRange)
 {
     // reset fRange && fTextBefore && fBlockBefore
@@ -2231,6 +2233,41 @@ std::unique_ptr<Paragraph> ParagraphImpl::createCroppedCopy(size_t startIndex, s
         paragraph->resetTextStyleRange(secodeDeleteRange);
         paragraph->resetPlaceholderRange(secodeDeleteRange);
     }
+    // trim hard line break
+    const char* ch = paragraph->fText.c_str();
+    SkString newText;
+    std::vector<size_t> charMapping(paragraph->fText.size(), std::numeric_limits<size_t>::max()); // 用于存储字符的新索引
+    size_t oldIndex = 0;  // 记录原始文本索引
+    size_t newIndex = 0;  // 记录去除 `\n` 后的新索引
+
+    while (ch != paragraph->fText.c_str() + paragraph->fText.size()) {
+        auto unicode = SkUTF::NextUTF8(&ch, paragraph->fText.c_str() + paragraph->fText.size());
+    
+        if (unicode == '\n') {
+            charMapping[oldIndex] = (oldIndex > 0) ? charMapping[oldIndex - 1] : 0;  // 映射到前一个字符
+        } else {
+            charMapping[oldIndex] = newIndex++;  // 记录有效映射
+            newText.appendUnichar(unicode);
+        }
+    
+        oldIndex++;  // 移动原始索引
+    }
+
+    paragraph->fText = newText;
+
+    // **调整 `fTextStyles` 的 `fRange`**
+    // 🎯 **修正 `fTextStyles` 的 `fRange`**
+    for (auto& fs : paragraph->fTextStyles) {
+        fs.fRange.start = charMapping[fs.fRange.start];
+        fs.fRange.end = (fs.fRange.end > 0) ? charMapping[fs.fRange.end - 1] + 1 : 0;
+    }
+
+    // 🎯 **修正 `fPlaceholders` 的 `fRange`**
+    for (auto& ph : paragraph->fPlaceholders) {
+        ph.fRange.start = charMapping[ph.fRange.start];
+        ph.fRange.end = (ph.fRange.end > 0) ? charMapping[ph.fRange.end - 1] + 1 : 0;
+    }
+
     return paragraph;
 }
 
