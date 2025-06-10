@@ -526,6 +526,10 @@ bool GrDirectContext::supportsDistanceFieldText() const {
     return this->caps()->shaderCaps()->supportsDistanceFieldText();
 }
 
+uint32_t GrDirectContext::getEnabledFeatures() const {
+    return this->caps()->getEnabledFeatures();
+}
+
 //////////////////////////////////////////////////////////////////////////////
 void GrDirectContext::dumpAllResource(std::stringstream &dump) const {
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
