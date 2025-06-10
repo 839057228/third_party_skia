@@ -1865,6 +1865,7 @@ if (use_oh_skia) {
       defines += [ "ARKUI_X_ENABLE" ]
     }
     cflags = skia_common_cflags
+    cflags += [ "-mavx", "-Wno-ignored-attributes" ]
     if (!defined(ace_enable_gpu) || !ace_enable_gpu) {
       defines += [
         "SK_BUILD_FOR_UNIX",
@@ -2094,6 +2095,7 @@ if (use_oh_skia) {
 
     defines = skia_common_defines
     cflags = skia_common_cflags
+    cflags += [ "-mavx", "-Wno-ignored-attributes" ]
     if (!defined(ace_enable_gpu) || !ace_enable_gpu) {
       defines += [
         "SK_BUILD_FOR_UNIX",
@@ -4360,6 +4362,10 @@ ohos_static_library("sksl_ext_static") {
   include_dirs = [ "." ]
 }
 } else { # skia_use_m133
+  if (defined(is_mingw) && is_mingw == true) {
+    is_win = true
+  }
+
   skia_component("skia") {
   }
   import("${skia_modules_dir}/skcms/skcms.gni")
@@ -4573,6 +4579,7 @@ ohos_static_library("sksl_ext_static") {
 
     defines = skia_common_defines
     cflags = skia_common_cflags
+    cflags += [ "-mavx", "-Wno-ignored-attributes" ]
 
     if (skia_build_for_debugger) {
       defines += [ "SK_BUILD_FOR_DEBUGGER" ]
@@ -4590,7 +4597,7 @@ ohos_static_library("sksl_ext_static") {
 
     if (is_win) {
       sources += skia_ports_windows_sources +[
-                  # "${skia_root_dir}/src/ports/SkDebug_win.cpp",
+                  "${skia_root_dir}/src/ports/SkDebug_win.cpp",
                   "${skia_root_dir}/src/ports/SkImageGeneratorWIC.cpp",
                 ]
       libs += [
@@ -4846,6 +4853,7 @@ ohos_static_library("sksl_ext_static") {
 
     defines = skia_common_defines
     cflags = skia_common_cflags
+    cflags += [ "-mavx", "-Wno-ignored-attributes" ]
 
     if (skia_build_for_debugger) {
       defines += [ "SK_BUILD_FOR_DEBUGGER" ]
