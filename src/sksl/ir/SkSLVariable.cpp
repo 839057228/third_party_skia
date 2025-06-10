@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/ir/SkSLVariable.h"
+#include "sksl/ir/SkSLVariable.h"
 
-#include "src/sksl/SkSLCompiler.h"
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/SkSLMangler.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/SkSLThreadContext.h"
-#include "src/sksl/ir/SkSLSymbolTable.h"
-#include "src/sksl/ir/SkSLVarDeclarations.h"
+#include "sksl/SkSLCompiler.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/SkSLMangler.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/SkSLThreadContext.h"
+#include "sksl/ir/SkSLSymbolTable.h"
+#include "sksl/ir/SkSLVarDeclarations.h"
 
 namespace SkSL {
 

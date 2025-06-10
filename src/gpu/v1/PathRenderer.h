@@ -8,9 +8,9 @@
 #ifndef PathRenderer_DEFINED
 #define PathRenderer_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/GrTypesPriv.h"
-#include "include/private/SkTArray.h"
+#include "core/SkRefCnt.h"
+#include "private/GrTypesPriv.h"
+#include "private/SkTArray.h"
 
 class GrCaps;
 class GrClip;

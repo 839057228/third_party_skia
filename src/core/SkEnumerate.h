@@ -12,7 +12,7 @@
 #include <iterator>
 #include <tuple>
 
-#include "include/private/SkTLogic.h"
+#include "private/SkTLogic.h"
 
 template <typename Iter, typename C = skstd::monostate>
 class SkEnumerate {

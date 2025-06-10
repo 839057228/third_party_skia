@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkString.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkOnce.h"
-#include "src/core/SkBlendModePriv.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/core/SkXfermodePriv.h"
+#include "core/SkString.h"
+#include "private/SkColorData.h"
+#include "private/SkOnce.h"
+#include "core/SkBlendModePriv.h"
+#include "core/SkMathPriv.h"
+#include "core/SkOpts.h"
+#include "core/SkRasterPipeline.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
+#include "core/SkXfermodePriv.h"
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/effects/GrCustomXfermode.h"
-#include "src/gpu/effects/GrPorterDuffXferProcessor.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/effects/GrCustomXfermode.h"
+#include "gpu/effects/GrPorterDuffXferProcessor.h"
 #endif
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////

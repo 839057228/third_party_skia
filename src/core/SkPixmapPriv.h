@@ -8,9 +8,9 @@
 #ifndef SkPixmapPriv_DEFINED
 #define SkPixmapPriv_DEFINED
 
-#include "include/codec/SkEncodedOrigin.h"
-#include "include/core/SkPixmap.h"
-#include "src/core/SkAutoPixmapStorage.h"
+#include "codec/SkEncodedOrigin.h"
+#include "core/SkPixmap.h"
+#include "core/SkAutoPixmapStorage.h"
 
 class SkPixmapPriv {
 public:

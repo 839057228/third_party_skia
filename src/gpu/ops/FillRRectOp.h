@@ -8,8 +8,8 @@
 #ifndef FillRRectOp_DEFINED
 #define FillRRectOp_DEFINED
 
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/ops/GrOp.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/ops/GrOp.h"
 
 class GrCaps;
 class GrPaint;

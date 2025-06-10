@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrPipeline.h"
+#include "gpu/GrPipeline.h"
 
-#include "src/gpu/GrAppliedClip.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrXferProcessor.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/GrAppliedClip.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrXferProcessor.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 
 GrPipeline::GrPipeline(const InitArgs& args,
                        sk_sp<const GrXferProcessor> xferProcessor,

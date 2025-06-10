@@ -8,11 +8,11 @@
 #ifndef SkStroke_DEFINED
 #define SkStroke_DEFINED
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkStrokerPriv.h"
+#include "core/SkPaint.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "private/SkTo.h"
+#include "core/SkStrokerPriv.h"
 
 #ifdef SK_DEBUG
 extern bool gDebugStrokerErrorSet;

@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/GrVkTypesPriv.h"
+#include "private/GrVkTypesPriv.h"
 
-#include "src/gpu/GrBackendSurfaceMutableStateImpl.h"
-#include "src/gpu/vk/GrVkImageLayout.h"
+#include "gpu/GrBackendSurfaceMutableStateImpl.h"
+#include "gpu/vk/GrVkImageLayout.h"
 
 void GrVkBackendSurfaceInfo::cleanup() {};
 

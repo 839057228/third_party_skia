@@ -8,17 +8,17 @@
 #ifndef GrCaps_DEFINED
 #define GrCaps_DEFINED
 
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRefCnt.h"
-#include "include/core/SkString.h"
-#include "include/gpu/GrDriverBugWorkarounds.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/core/SkCompressedDataUtils.h"
-#include "src/gpu/GrBlend.h"
-#include "src/gpu/GrSamplerState.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/GrSurfaceProxy.h"
-#include "src/gpu/GrSwizzle.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRefCnt.h"
+#include "core/SkString.h"
+#include "gpu/GrDriverBugWorkarounds.h"
+#include "private/GrTypesPriv.h"
+#include "core/SkCompressedDataUtils.h"
+#include "gpu/GrBlend.h"
+#include "gpu/GrSamplerState.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/GrSurfaceProxy.h"
+#include "gpu/GrSwizzle.h"
 
 class GrBackendFormat;
 class GrBackendRenderTarget;

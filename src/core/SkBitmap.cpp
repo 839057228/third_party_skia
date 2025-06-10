@@ -5,29 +5,29 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkBitmap.h"
+#include "core/SkBitmap.h"
 
-#include "include/core/SkData.h"
-#include "include/core/SkMallocPixelRef.h"
-#include "include/core/SkMath.h"
-#include "include/core/SkPixelRef.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkUnPreMultiply.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkHalf.h"
-#include "include/private/SkImageInfoPriv.h"
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkConvertPixels.h"
-#include "src/core/SkMask.h"
-#include "src/core/SkMaskFilterBase.h"
-#include "src/core/SkMipmap.h"
-#include "src/core/SkPixelRefPriv.h"
-#include "src/core/SkPixmapPriv.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/core/SkWritePixelsRec.h"
+#include "core/SkData.h"
+#include "core/SkMallocPixelRef.h"
+#include "core/SkMath.h"
+#include "core/SkPixelRef.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkUnPreMultiply.h"
+#include "private/SkColorData.h"
+#include "private/SkHalf.h"
+#include "private/SkImageInfoPriv.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
+#include "core/SkConvertPixels.h"
+#include "core/SkMask.h"
+#include "core/SkMaskFilterBase.h"
+#include "core/SkMipmap.h"
+#include "core/SkPixelRefPriv.h"
+#include "core/SkPixmapPriv.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkWriteBuffer.h"
+#include "core/SkWritePixelsRec.h"
 
 #include <cstring>
 #include <utility>
@@ -509,9 +509,9 @@ static bool GetBitmapAlpha(const SkBitmap& src, uint8_t* SK_RESTRICT alpha, int 
                            pmap.info(), pmap.addr(), pmap.rowBytes());
 }
 
-#include "include/core/SkMaskFilter.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
+#include "core/SkMaskFilter.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
 
 bool SkBitmap::extractAlpha(SkBitmap* dst, const SkPaint* paint,
                             Allocator *allocator, SkIPoint* offset) const {

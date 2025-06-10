@@ -8,7 +8,7 @@
 #ifndef SkSamplingPriv_DEFINED
 #define SkSamplingPriv_DEFINED
 
-#include "include/core/SkSamplingOptions.h"
+#include "core/SkSamplingOptions.h"
 
 class SkReadBuffer;
 class SkWriteBuffer;

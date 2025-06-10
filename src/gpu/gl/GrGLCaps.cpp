@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/gl/GrGLCaps.h"
+#include "gpu/gl/GrGLCaps.h"
 
 #include <memory>
 
-#include "include/gpu/GrContextOptions.h"
-#include "src/core/SkCompressedDataUtils.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkTSearch.h"
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/GrSurfaceProxyPriv.h"
-#include "src/gpu/GrTextureProxyPriv.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/gl/GrGLContext.h"
-#include "src/gpu/gl/GrGLRenderTarget.h"
-#include "src/gpu/gl/GrGLTexture.h"
+#include "gpu/GrContextOptions.h"
+#include "core/SkCompressedDataUtils.h"
+#include "core/SkMathPriv.h"
+#include "core/SkTSearch.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/GrSurfaceProxyPriv.h"
+#include "gpu/GrTextureProxyPriv.h"
+#include "gpu/SkGr.h"
+#include "gpu/gl/GrGLContext.h"
+#include "gpu/gl/GrGLRenderTarget.h"
+#include "gpu/gl/GrGLTexture.h"
 
 #if defined(SK_BUILD_FOR_IOS)
 #include <TargetConditionals.h>
@@ -1140,7 +1140,7 @@ void GrGLCaps::initStencilSupport(const GrGLContextInfo& ctxInfo) {
 }
 
 #ifdef SK_ENABLE_DUMP_GPU
-#include "src/utils/SkJSONWriter.h"
+#include "utils/SkJSONWriter.h"
 
 static const char* multi_draw_type_name(GrGLCaps::MultiDrawType multiDrawType) {
     switch (multiDrawType) {

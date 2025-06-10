@@ -7,7 +7,7 @@
 #ifndef SkPathOpsLine_DEFINED
 #define SkPathOpsLine_DEFINED
 
-#include "src/pathops/SkPathOpsPoint.h"
+#include "pathops/SkPathOpsPoint.h"
 
 struct SkDLine {
     SkDPoint fPts[2];

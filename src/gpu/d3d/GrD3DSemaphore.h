@@ -8,10 +8,10 @@
 #ifndef GrMtlSemaphore_DEFINED
 #define GrMtlSemaphore_DEFINED
 
-#include "include/gpu/GrBackendSemaphore.h"
-#include "include/gpu/d3d/GrD3DTypes.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrSemaphore.h"
+#include "gpu/GrBackendSemaphore.h"
+#include "gpu/d3d/GrD3DTypes.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrSemaphore.h"
 
 class GrD3DGpu;
 

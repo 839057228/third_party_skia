@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkSLProgramElement.h"
-#include "src/sksl/ir/SkSLExpressionStatement.h"
-#include "src/sksl/ir/SkSLFunctionDefinition.h"
-#include "src/sksl/ir/SkSLNop.h"
-#include "src/sksl/ir/SkSLProgram.h"
-#include "src/sksl/ir/SkSLVarDeclarations.h"
-#include "src/sksl/transform/SkSLProgramWriter.h"
-#include "src/sksl/transform/SkSLTransform.h"
+#include "private/SkSLProgramElement.h"
+#include "sksl/ir/SkSLExpressionStatement.h"
+#include "sksl/ir/SkSLFunctionDefinition.h"
+#include "sksl/ir/SkSLNop.h"
+#include "sksl/ir/SkSLProgram.h"
+#include "sksl/ir/SkSLVarDeclarations.h"
+#include "sksl/transform/SkSLProgramWriter.h"
+#include "sksl/transform/SkSLTransform.h"
 
 namespace SkSL {
 

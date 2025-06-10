@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/effects/GrBezierEffect.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/effects/GrBezierEffect.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/glsl/GrGLSLVarying.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
 
 class GrConicEffect::Impl : public ProgramImpl {
 public:

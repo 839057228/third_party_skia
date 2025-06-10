@@ -8,8 +8,8 @@
 #ifndef GrGLSLVertexGeoBuilder_DEFINED
 #define GrGLSLVertexGeoBuilder_DEFINED
 
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/glsl/GrGLSLShaderBuilder.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/glsl/GrGLSLShaderBuilder.h"
 
 /**
  * Base class for vertex shader builder. This is the stage that computes input geometry for the

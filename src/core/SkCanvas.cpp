@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
+#include "core/SkCanvas.h"
 
-#include "include/core/SkBlender.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkImage.h"
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkLog.h"
-#include "include/core/SkPathEffect.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRasterHandleAllocator.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTextBlob.h"
-#include "include/core/SkVertices.h"
-#include "include/effects/SkRuntimeEffect.h"
-#include "include/private/SkTOptional.h"
-#include "include/private/SkTo.h"
-#include "include/utils/SkNoDrawCanvas.h"
+#include "core/SkBlender.h"
+#include "core/SkColorFilter.h"
+#include "core/SkImage.h"
+#include "core/SkImageFilter.h"
+#include "core/SkLog.h"
+#include "core/SkPathEffect.h"
+#include "core/SkPicture.h"
+#include "core/SkRRect.h"
+#include "core/SkRasterHandleAllocator.h"
+#include "core/SkString.h"
+#include "core/SkTextBlob.h"
+#include "core/SkVertices.h"
+#include "effects/SkRuntimeEffect.h"
+#include "private/SkTOptional.h"
+#include "private/SkTo.h"
+#include "utils/SkNoDrawCanvas.h"
 #include "src/core/SkArenaAlloc.h"
 #include "src/core/SkBitmapDevice.h"
 #include "src/core/SkCanvasPriv.h"
@@ -53,13 +53,13 @@
 #include <new>
 
 #ifdef SK_ENABLE_PATH_COMPLEXITY_DFX
-#include "src/core/SkPathComplexityDfx.h"
+#include "core/SkPathComplexityDfx.h"
 #endif
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrDirectContext.h"
-#include "src/gpu/BaseDevice.h"
-#include "src/gpu/SkGr.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/BaseDevice.h"
+#include "gpu/SkGr.h"
 #if defined(SK_BUILD_FOR_ANDROID_FRAMEWORK)
 #   include "src/gpu/GrRenderTarget.h"
 #   include "src/gpu/GrRenderTargetProxy.h"

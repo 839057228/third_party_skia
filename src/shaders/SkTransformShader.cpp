@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkRasterPipeline.h"
-#include "src/shaders/SkTransformShader.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkRasterPipeline.h"
+#include "shaders/SkTransformShader.h"
 
 SkTransformShader::SkTransformShader(const SkShaderBase& shader) : fShader{shader} {}
 

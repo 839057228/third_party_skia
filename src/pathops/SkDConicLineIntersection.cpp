@@ -4,10 +4,10 @@
  * Use of this source code is governed by a BSD-style license that can be
  * found in the LICENSE file.
  */
-#include "src/pathops/SkIntersections.h"
-#include "src/pathops/SkPathOpsConic.h"
-#include "src/pathops/SkPathOpsCurve.h"
-#include "src/pathops/SkPathOpsLine.h"
+#include "pathops/SkIntersections.h"
+#include "pathops/SkPathOpsConic.h"
+#include "pathops/SkPathOpsCurve.h"
+#include "pathops/SkPathOpsLine.h"
 
 class LineConicIntersections {
 public:

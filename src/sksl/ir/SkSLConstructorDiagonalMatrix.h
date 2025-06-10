@@ -8,11 +8,11 @@
 #ifndef SKSL_CONSTRUCTOR_DIAGONAL_MATRIX
 #define SKSL_CONSTRUCTOR_DIAGONAL_MATRIX
 
-#include "include/private/SkSLDefines.h"
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/ir/SkSLConstructor.h"
-#include "src/sksl/ir/SkSLExpression.h"
-#include "src/sksl/ir/SkSLLiteral.h"
+#include "private/SkSLDefines.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/ir/SkSLConstructor.h"
+#include "sksl/ir/SkSLExpression.h"
+#include "sksl/ir/SkSLLiteral.h"
 
 #include <memory>
 

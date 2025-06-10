@@ -8,7 +8,7 @@
 #ifndef SkPDFResourceDict_DEFINED
 #define SkPDFResourceDict_DEFINED
 
-#include "src/pdf/SkPDFFont.h"
+#include "pdf/SkPDFFont.h"
 
 #include <vector>
 

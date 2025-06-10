@@ -13,12 +13,12 @@
 #include <climits>
 #include <string>
 
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkString.h"
-#include "include/core/SkTypes.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTDArray.h"
-#include "include/private/SkTHash.h"
+#include "core/SkFontMgr.h"
+#include "core/SkString.h"
+#include "core/SkTypes.h"
+#include "private/SkTArray.h"
+#include "private/SkTDArray.h"
+#include "private/SkTHash.h"
 
 /** \class SkLanguage
 

@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkData.h"
-#include "include/core/SkStream.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkTDArray.h"
-#include "src/codec/SkBmpCodec.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/codec/SkIcoCodec.h"
-#include "src/codec/SkPngCodec.h"
-#include "src/core/SkStreamPriv.h"
-#include "src/core/SkTSort.h"
+#include "core/SkData.h"
+#include "core/SkStream.h"
+#include "private/SkColorData.h"
+#include "private/SkTDArray.h"
+#include "codec/SkBmpCodec.h"
+#include "codec/SkCodecPriv.h"
+#include "codec/SkIcoCodec.h"
+#include "codec/SkPngCodec.h"
+#include "core/SkStreamPriv.h"
+#include "core/SkTSort.h"
 
 /*
  * Checks the start of the stream to see if the image is an Ico or Cur

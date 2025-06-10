@@ -6,20 +6,20 @@
  */
 
 #define SK_OPTS_NS skslc_standalone
-#include "src/core/SkOpts.h"
-#include "src/opts/SkChecksum_opts.h"
-#include "src/opts/SkVM_opts.h"
+#include "core/SkOpts.h"
+#include "opts/SkChecksum_opts.h"
+#include "opts/SkVM_opts.h"
 
-#include "src/gpu/GrShaderUtils.h"
-#include "src/sksl/SkSLCompiler.h"
-#include "src/sksl/SkSLDehydrator.h"
-#include "src/sksl/SkSLFileOutputStream.h"
-#include "src/sksl/SkSLStringStream.h"
-#include "src/sksl/SkSLUtil.h"
-#include "src/sksl/codegen/SkSLPipelineStageCodeGenerator.h"
-#include "src/sksl/codegen/SkSLVMCodeGenerator.h"
-#include "src/sksl/ir/SkSLUnresolvedFunction.h"
-#include "src/sksl/ir/SkSLVarDeclarations.h"
+#include "gpu/GrShaderUtils.h"
+#include "sksl/SkSLCompiler.h"
+#include "sksl/SkSLDehydrator.h"
+#include "sksl/SkSLFileOutputStream.h"
+#include "sksl/SkSLStringStream.h"
+#include "sksl/SkSLUtil.h"
+#include "sksl/codegen/SkSLPipelineStageCodeGenerator.h"
+#include "sksl/codegen/SkSLVMCodeGenerator.h"
+#include "sksl/ir/SkSLUnresolvedFunction.h"
+#include "sksl/ir/SkSLVarDeclarations.h"
 
 #include "spirv-tools/libspirv.hpp"
 

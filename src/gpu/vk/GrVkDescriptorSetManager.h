@@ -8,12 +8,12 @@
 #ifndef GrVkDescriptorSetManager_DEFINED
 #define GrVkDescriptorSetManager_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/vk/GrVkTypes.h"
-#include "include/private/SkTArray.h"
-#include "src/gpu/GrResourceHandle.h"
-#include "src/gpu/vk/GrVkDescriptorPool.h"
-#include "src/gpu/vk/GrVkSampler.h"
+#include "core/SkRefCnt.h"
+#include "gpu/vk/GrVkTypes.h"
+#include "private/SkTArray.h"
+#include "gpu/GrResourceHandle.h"
+#include "gpu/vk/GrVkDescriptorPool.h"
+#include "gpu/vk/GrVkSampler.h"
 
 class GrVkDescriptorSet;
 class GrVkGpu;

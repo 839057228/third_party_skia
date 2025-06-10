@@ -11,9 +11,9 @@
 #include <unordered_map>
 #include <unordered_set>
 
-#include "src/sksl/SkSLOperators.h"
-#include "src/sksl/SkSLStringStream.h"
-#include "src/sksl/codegen/SkSLCodeGenerator.h"
+#include "sksl/SkSLOperators.h"
+#include "sksl/SkSLStringStream.h"
+#include "sksl/codegen/SkSLCodeGenerator.h"
 
 namespace SkSL {
 

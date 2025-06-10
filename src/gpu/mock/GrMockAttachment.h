@@ -8,9 +8,9 @@
 #ifndef GrMockAttachment_DEFINED
 #define GrMockAttachment_DEFINED
 
-#include "src/gpu/GrAttachment.h"
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/mock/GrMockGpu.h"
+#include "gpu/GrAttachment.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/mock/GrMockGpu.h"
 
 class GrMockAttachment : public GrAttachment {
 public:

@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkString.h"
-#include "src/core/SkDistanceFieldGen.h"
-#include "src/core/SkMaskFilterBase.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkSafeMath.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/gpu/text/GrSDFMaskFilter.h"
+#include "core/SkString.h"
+#include "core/SkDistanceFieldGen.h"
+#include "core/SkMaskFilterBase.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkSafeMath.h"
+#include "core/SkWriteBuffer.h"
+#include "gpu/text/GrSDFMaskFilter.h"
 
 class GrSDFMaskFilterImpl : public SkMaskFilterBase {
 public:

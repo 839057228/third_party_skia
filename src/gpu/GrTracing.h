@@ -8,9 +8,9 @@
 #ifndef GrTracing_DEFINED
 #define GrTracing_DEFINED
 
-#include "src/core/SkTraceEvent.h"
+#include "core/SkTraceEvent.h"
 
-#include "src/gpu/GrAuditTrail.h"
+#include "gpu/GrAuditTrail.h"
 
 /**
  * Context level GrTracing macros, classname and op are const char*, context is GrContext

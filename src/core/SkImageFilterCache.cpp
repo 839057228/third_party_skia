@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkImageFilterCache.h"
+#include "core/SkImageFilterCache.h"
 
 #include <vector>
 
-#include "include/core/SkImageFilter.h"
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkOnce.h"
-#include "include/private/SkTHash.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkSpecialImage.h"
-#include "src/core/SkTDynamicHash.h"
-#include "src/core/SkTInternalLList.h"
+#include "core/SkImageFilter.h"
+#include "core/SkRefCnt.h"
+#include "private/SkMutex.h"
+#include "private/SkOnce.h"
+#include "private/SkTHash.h"
+#include "core/SkOpts.h"
+#include "core/SkSpecialImage.h"
+#include "core/SkTDynamicHash.h"
+#include "core/SkTInternalLList.h"
 
 #ifdef SK_BUILD_FOR_IOS
   enum { kDefaultCacheSize = 2 * 1024 * 1024 };

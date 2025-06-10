@@ -8,13 +8,13 @@
 #ifndef SkTypeface_win_dw_DEFINED
 #define SkTypeface_win_dw_DEFINED
 
-#include "include/core/SkTypeface.h"
-#include "src/core/SkAdvancedTypefaceMetrics.h"
-#include "src/core/SkLeanWindows.h"
-#include "src/core/SkTypefaceCache.h"
-#include "src/utils/win/SkDWrite.h"
-#include "src/utils/win/SkHRESULT.h"
-#include "src/utils/win/SkTScopedComPtr.h"
+#include "core/SkTypeface.h"
+#include "core/SkAdvancedTypefaceMetrics.h"
+#include "core/SkLeanWindows.h"
+#include "core/SkTypefaceCache.h"
+#include "utils/win/SkDWrite.h"
+#include "utils/win/SkHRESULT.h"
+#include "utils/win/SkTScopedComPtr.h"
 
 #include <dwrite.h>
 #include <dwrite_1.h>

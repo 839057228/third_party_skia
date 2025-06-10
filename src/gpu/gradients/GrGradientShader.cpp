@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/gradients/GrGradientShader.h"
+#include "gpu/gradients/GrGradientShader.h"
 
-#include "src/gpu/gradients/GrGradientBitmapCache.h"
+#include "gpu/gradients/GrGradientBitmapCache.h"
 
-#include "include/gpu/GrRecordingContext.h"
-#include "src/core/SkMathPriv.h"
-#include "src/core/SkRuntimeEffectPriv.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/GrColorInfo.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/effects/GrMatrixEffect.h"
-#include "src/gpu/effects/GrSkSLFP.h"
-#include "src/gpu/effects/GrTextureEffect.h"
+#include "gpu/GrRecordingContext.h"
+#include "core/SkMathPriv.h"
+#include "core/SkRuntimeEffectPriv.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrColor.h"
+#include "gpu/GrColorInfo.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/SkGr.h"
+#include "gpu/effects/GrMatrixEffect.h"
+#include "gpu/effects/GrSkSLFP.h"
+#include "gpu/effects/GrTextureEffect.h"
 
 using Vec4 = skvx::Vec<4, float>;
 

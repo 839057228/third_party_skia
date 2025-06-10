@@ -8,11 +8,11 @@
 #ifndef GrStyle_DEFINED
 #define GrStyle_DEFINED
 
-#include "include/core/SkMatrix.h"
-#include "include/core/SkStrokeRec.h"
-#include "include/gpu/GrTypes.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkPathEffectBase.h"
+#include "core/SkMatrix.h"
+#include "core/SkStrokeRec.h"
+#include "gpu/GrTypes.h"
+#include "private/SkTemplates.h"
+#include "core/SkPathEffectBase.h"
 
 /**
  * Represents the various ways that a GrStyledShape can be styled. It has fill/stroking information

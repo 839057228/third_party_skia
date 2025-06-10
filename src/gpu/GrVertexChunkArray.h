@@ -8,11 +8,11 @@
 #ifndef GrVertexChunkArray_DEFINED
 #define GrVertexChunkArray_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/private/SkNoncopyable.h"
-#include "include/private/SkTArray.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/GrBuffer.h"
+#include "core/SkRefCnt.h"
+#include "private/SkNoncopyable.h"
+#include "private/SkTArray.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/GrBuffer.h"
 
 class GrMeshDrawTarget;
 

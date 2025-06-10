@@ -8,10 +8,10 @@
 #ifndef SkComposeShader_DEFINED
 #define SkComposeShader_DEFINED
 
-#include "include/core/SkBlendMode.h"
-#include "src/core/SkBlendModePriv.h"
-#include "src/core/SkBlenderBase.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkBlendMode.h"
+#include "core/SkBlendModePriv.h"
+#include "core/SkBlenderBase.h"
+#include "shaders/SkShaderBase.h"
 
 class SkShader_Blend final : public SkShaderBase {
 public:

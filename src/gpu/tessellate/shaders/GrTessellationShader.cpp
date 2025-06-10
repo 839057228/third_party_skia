@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/tessellate/shaders/GrTessellationShader.h"
+#include "gpu/tessellate/shaders/GrTessellationShader.h"
 
 const GrPipeline* GrTessellationShader::MakePipeline(const ProgramArgs& args,
                                                      GrAAType aaType,

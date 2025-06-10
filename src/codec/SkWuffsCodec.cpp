@@ -5,19 +5,19 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkWuffsCodec.h"
+#include "codec/SkWuffsCodec.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkPaint.h"
-#include "include/private/SkMalloc.h"
-#include "src/codec/SkFrameHolder.h"
-#include "src/codec/SkSampler.h"
-#include "src/codec/SkScalingCodec.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkRasterClip.h"
-#include "src/core/SkUtils.h"
+#include "core/SkBitmap.h"
+#include "core/SkMatrix.h"
+#include "core/SkPaint.h"
+#include "private/SkMalloc.h"
+#include "codec/SkFrameHolder.h"
+#include "codec/SkSampler.h"
+#include "codec/SkScalingCodec.h"
+#include "core/SkDraw.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkRasterClip.h"
+#include "core/SkUtils.h"
 
 #include <limits.h>
 

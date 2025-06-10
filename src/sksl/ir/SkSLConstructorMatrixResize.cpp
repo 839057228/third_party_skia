@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/ir/SkSLConstructorMatrixResize.h"
+#include "sksl/ir/SkSLConstructorMatrixResize.h"
 
-#include "src/sksl/ir/SkSLConstructor.h"
-#include "src/sksl/ir/SkSLType.h"
+#include "sksl/ir/SkSLConstructor.h"
+#include "sksl/ir/SkSLType.h"
 
 namespace SkSL {
 

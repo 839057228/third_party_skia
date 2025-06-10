@@ -8,9 +8,9 @@
 #ifndef GrMtlOpsRenderPass_DEFINED
 #define GrMtlOpsRenderPass_DEFINED
 
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrOpsRenderPass.h"
-#include "src/gpu/mtl/GrMtlGpu.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrOpsRenderPass.h"
+#include "gpu/mtl/GrMtlGpu.h"
 
 #import <Metal/Metal.h>
 

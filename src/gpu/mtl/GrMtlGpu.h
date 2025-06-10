@@ -8,23 +8,23 @@
 #ifndef GrMtlGpu_DEFINED
 #define GrMtlGpu_DEFINED
 
-#include "include/gpu/mtl/GrMtlBackendContext.h"
-#include "include/private/GrMtlTypesPriv.h"
-#include "include/private/SkDeque.h"
+#include "gpu/mtl/GrMtlBackendContext.h"
+#include "private/GrMtlTypesPriv.h"
+#include "private/SkDeque.h"
 
-#include "src/gpu/GrFinishCallbacks.h"
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrRingBuffer.h"
-#include "src/gpu/GrSemaphore.h"
-#include "src/gpu/GrStagingBufferManager.h"
-#include "src/gpu/GrTexture.h"
+#include "gpu/GrFinishCallbacks.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrRingBuffer.h"
+#include "gpu/GrSemaphore.h"
+#include "gpu/GrStagingBufferManager.h"
+#include "gpu/GrTexture.h"
 
-#include "src/gpu/mtl/GrMtlAttachment.h"
-#include "src/gpu/mtl/GrMtlCaps.h"
-#include "src/gpu/mtl/GrMtlCommandBuffer.h"
-#include "src/gpu/mtl/GrMtlResourceProvider.h"
-#include "src/gpu/mtl/GrMtlUtil.h"
+#include "gpu/mtl/GrMtlAttachment.h"
+#include "gpu/mtl/GrMtlCaps.h"
+#include "gpu/mtl/GrMtlCommandBuffer.h"
+#include "gpu/mtl/GrMtlResourceProvider.h"
+#include "gpu/mtl/GrMtlUtil.h"
 
 #import <Metal/Metal.h>
 

@@ -7,8 +7,8 @@
 #ifndef SkOpEdgeBuilder_DEFINED
 #define SkOpEdgeBuilder_DEFINED
 
-#include "src/pathops/SkOpContour.h"
-#include "src/pathops/SkPathWriter.h"
+#include "pathops/SkOpContour.h"
+#include "pathops/SkPathWriter.h"
 
 class SkOpEdgeBuilder {
 public:

@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
-#include "src/core/SkClipStack.h"
-#include "src/core/SkRectPriv.h"
-#include "src/shaders/SkShaderBase.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
+#include "core/SkClipStack.h"
+#include "core/SkRectPriv.h"
+#include "shaders/SkShaderBase.h"
 
 #include <atomic>
 #include <new>
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/GrProxyProvider.h"
+#include "gpu/GrProxyProvider.h"
 #endif
 
 SkClipStack::Element::Element(const Element& that) {

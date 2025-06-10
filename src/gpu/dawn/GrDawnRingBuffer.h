@@ -8,7 +8,7 @@
 #ifndef GrDawnRingBuffer_DEFINED
 #define GrDawnRingBuffer_DEFINED
 
-#include "src/gpu/dawn/GrDawnBuffer.h"
+#include "gpu/dawn/GrDawnBuffer.h"
 
 class GrDawnGpu;
 

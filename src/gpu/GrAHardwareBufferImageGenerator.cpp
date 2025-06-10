@@ -5,33 +5,33 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 
 #if defined(SK_BUILD_FOR_ANDROID) && __ANDROID_API__ >= 26
 #define GL_GLEXT_PROTOTYPES
 #define EGL_EGLEXT_PROTOTYPES
 
 
-#include "src/gpu/GrAHardwareBufferImageGenerator.h"
+#include "gpu/GrAHardwareBufferImageGenerator.h"
 
 #include <android/hardware_buffer.h>
 
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/GrRecordingContext.h"
-#include "include/gpu/gl/GrGLTypes.h"
-#include "src/core/SkMessageBus.h"
-#include "src/gpu/GrAHardwareBufferUtils.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/GrResourceCache.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrResourceProviderPriv.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/gl/GrGLDefines.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/gl/GrGLTypes.h"
+#include "core/SkMessageBus.h"
+#include "gpu/GrAHardwareBufferUtils.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/GrResourceCache.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrResourceProviderPriv.h"
+#include "gpu/GrTexture.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/SkGr.h"
+#include "gpu/gl/GrGLDefines.h"
 
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
@@ -39,8 +39,8 @@
 #include <GLES/glext.h>
 
 #ifdef SK_VULKAN
-#include "include/gpu/vk/GrVkExtensions.h"
-#include "src/gpu/vk/GrVkGpu.h"
+#include "gpu/vk/GrVkExtensions.h"
+#include "gpu/vk/GrVkGpu.h"
 #endif
 
 #define PROT_CONTENT_EXT_STR "EGL_EXT_protected_content"

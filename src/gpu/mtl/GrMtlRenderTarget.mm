@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/mtl/GrMtlRenderTarget.h"
+#include "gpu/mtl/GrMtlRenderTarget.h"
 
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/mtl/GrMtlFramebuffer.h"
-#include "src/gpu/mtl/GrMtlGpu.h"
-#include "src/gpu/mtl/GrMtlUtil.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/mtl/GrMtlFramebuffer.h"
+#include "gpu/mtl/GrMtlGpu.h"
+#include "gpu/mtl/GrMtlUtil.h"
 
 #if !__has_feature(objc_arc)
 #error This file must be compiled with Arc. Use -fobjc-arc flag

@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/GrMeshDrawOp.h"
+#include "gpu/ops/GrMeshDrawOp.h"
 
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrOpsRenderPass.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "include/core/SkMath.h"
-#include "src/gpu/GrResourceProvider.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrOpsRenderPass.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "core/SkMath.h"
+#include "gpu/GrResourceProvider.h"
 
 GrMeshDrawOp::GrMeshDrawOp(uint32_t classID) : INHERITED(classID) {}
 

@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkSLProgramElement.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/ir/SkSLFunctionDefinition.h"
-#include "src/sksl/ir/SkSLProgram.h"
-#include "src/sksl/transform/SkSLTransform.h"
+#include "private/SkSLProgramElement.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/ir/SkSLFunctionDefinition.h"
+#include "sksl/ir/SkSLProgram.h"
+#include "sksl/transform/SkSLTransform.h"
 
 #include <algorithm>
 

@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/codec/SkBmpCodec.h"
+#include "codec/SkBmpCodec.h"
 
 #include <memory>
 
-#include "include/core/SkStream.h"
-#include "include/private/SkColorData.h"
-#include "src/codec/SkBmpMaskCodec.h"
-#include "src/codec/SkBmpRLECodec.h"
-#include "src/codec/SkBmpStandardCodec.h"
-#include "src/codec/SkCodecPriv.h"
+#include "core/SkStream.h"
+#include "private/SkColorData.h"
+#include "codec/SkBmpMaskCodec.h"
+#include "codec/SkBmpRLECodec.h"
+#include "codec/SkBmpStandardCodec.h"
+#include "codec/SkCodecPriv.h"
 
 /*
  * Defines the version and type of the second bitmap header

@@ -9,11 +9,11 @@
 #ifndef GrGLContext_DEFINED
 #define GrGLContext_DEFINED
 
-#include "include/gpu/gl/GrGLExtensions.h"
-#include "include/gpu/gl/GrGLInterface.h"
-#include "src/gpu/gl/GrGLCaps.h"
-#include "src/gpu/gl/GrGLUtil.h"
-#include "src/gpu/glsl/GrGLSL.h"
+#include "gpu/gl/GrGLExtensions.h"
+#include "gpu/gl/GrGLInterface.h"
+#include "gpu/gl/GrGLCaps.h"
+#include "gpu/gl/GrGLUtil.h"
+#include "gpu/glsl/GrGLSL.h"
 
 struct GrContextOptions;
 

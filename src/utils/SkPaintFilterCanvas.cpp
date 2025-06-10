@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "include/utils/SkPaintFilterCanvas.h"
+#include "utils/SkPaintFilterCanvas.h"
 
-#include "include/core/SkPaint.h"
-#include "include/core/SkPixmap.h"
-#include "include/core/SkSurface.h"
-#include "src/core/SkCanvasPriv.h"
-#include "src/core/SkTLazy.h"
+#include "core/SkPaint.h"
+#include "core/SkPixmap.h"
+#include "core/SkSurface.h"
+#include "core/SkCanvasPriv.h"
+#include "core/SkTLazy.h"
 
 class SkPaintFilterCanvas::AutoPaintFilter {
 public:

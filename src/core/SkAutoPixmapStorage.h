@@ -8,8 +8,8 @@
 #ifndef SkAutoPixmapStorage_DEFINED
 #define SkAutoPixmapStorage_DEFINED
 
-#include "include/core/SkPixmap.h"
-#include "include/private/SkMalloc.h"
+#include "core/SkPixmap.h"
+#include "private/SkMalloc.h"
 
 class SK_API SkAutoPixmapStorage : public SkPixmap {
 public:

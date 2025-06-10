@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkSharedMutex.h"
+#include "core/SkSharedMutex.h"
 
-#include "include/core/SkTypes.h"
-#include "include/private/SkSemaphore.h"
+#include "core/SkTypes.h"
+#include "private/SkSemaphore.h"
 
 #include <cinttypes>
 
@@ -73,8 +73,8 @@
 
 #ifdef SK_DEBUG
 
-    #include "include/private/SkTDArray.h"
-    #include "include/private/SkThreadID.h"
+    #include "private/SkTDArray.h"
+    #include "private/SkThreadID.h"
 
     class SkSharedMutex::ThreadIDSet {
     public:

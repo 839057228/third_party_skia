@@ -8,9 +8,9 @@
 #ifndef SkAdvancedTypefaceMetrics_DEFINED
 #define SkAdvancedTypefaceMetrics_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/core/SkString.h"
-#include "include/private/SkBitmaskEnum.h"
+#include "core/SkRect.h"
+#include "core/SkString.h"
+#include "private/SkBitmaskEnum.h"
 
 /** \class SkAdvancedTypefaceMetrics
 

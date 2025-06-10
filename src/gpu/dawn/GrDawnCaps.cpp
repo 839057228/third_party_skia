@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/dawn/GrDawnCaps.h"
+#include "gpu/dawn/GrDawnCaps.h"
 
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrStencilSettings.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrStencilSettings.h"
 
 GrDawnCaps::GrDawnCaps(const GrContextOptions& contextOptions) : INHERITED(contextOptions) {
     fMipmapSupport = true;

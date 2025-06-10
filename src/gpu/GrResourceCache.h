@@ -13,19 +13,19 @@
 #include <stack>
 #include <unordered_set>
 
-#include "include/core/SkLog.h"
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/private/GrResourceKey.h"
-#include "include/private/SkTArray.h"
-#include "include/private/SkTHash.h"
-#include "src/core/SkMessageBus.h"
-#include "src/core/SkTDPQueue.h"
-#include "src/core/SkTInternalLList.h"
-#include "src/core/SkTMultiMap.h"
-#include "src/gpu/GrGpuResource.h"
-#include "src/gpu/GrGpuResourceCacheAccess.h"
-#include "src/gpu/GrGpuResourcePriv.h"
+#include "core/SkLog.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrDirectContext.h"
+#include "private/GrResourceKey.h"
+#include "private/SkTArray.h"
+#include "private/SkTHash.h"
+#include "core/SkMessageBus.h"
+#include "core/SkTDPQueue.h"
+#include "core/SkTInternalLList.h"
+#include "core/SkTMultiMap.h"
+#include "gpu/GrGpuResource.h"
+#include "gpu/GrGpuResourceCacheAccess.h"
+#include "gpu/GrGpuResourcePriv.h"
 
 class GrCaps;
 class GrProxyProvider;

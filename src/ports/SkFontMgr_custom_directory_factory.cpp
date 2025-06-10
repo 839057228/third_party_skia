@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFontMgr.h"
-#include "include/ports/SkFontMgr_directory.h"
+#include "core/SkFontMgr.h"
+#include "ports/SkFontMgr_directory.h"
 
 #ifndef SK_FONT_FILE_PREFIX
 #  if defined(SK_BUILD_FOR_MAC) || defined(SK_BUILD_FOR_IOS)

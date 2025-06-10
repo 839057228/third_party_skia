@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/vk/GrVkCommandPool.h"
+#include "gpu/vk/GrVkCommandPool.h"
 
-#include "src/core/SkTraceEvent.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/vk/GrVkCommandBuffer.h"
-#include "src/gpu/vk/GrVkGpu.h"
+#include "core/SkTraceEvent.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/vk/GrVkCommandBuffer.h"
+#include "gpu/vk/GrVkGpu.h"
 
 GrVkCommandPool* GrVkCommandPool::Create(GrVkGpu* gpu) {
     VkCommandPoolCreateFlags cmdPoolCreateFlags = VK_COMMAND_POOL_CREATE_TRANSIENT_BIT;

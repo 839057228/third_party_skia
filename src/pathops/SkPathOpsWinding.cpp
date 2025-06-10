@@ -21,10 +21,10 @@
 
 // bestXY is initialized by caller with basePt
 
-#include "src/core/SkTSort.h"
-#include "src/pathops/SkOpContour.h"
-#include "src/pathops/SkOpSegment.h"
-#include "src/pathops/SkPathOpsCurve.h"
+#include "core/SkTSort.h"
+#include "pathops/SkOpContour.h"
+#include "pathops/SkOpSegment.h"
+#include "pathops/SkPathOpsCurve.h"
 
 #include <utility>
 

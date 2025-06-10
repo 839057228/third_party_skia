@@ -5,21 +5,21 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/effects/GrSkSLFP.h"
+#include "gpu/effects/GrSkSLFP.h"
 
-#include "include/effects/SkRuntimeEffect.h"
-#include "include/private/GrContext_Base.h"
-#include "include/private/SkSLString.h"
-#include "src/core/SkRuntimeEffectPriv.h"
-#include "src/core/SkVM.h"
-#include "src/gpu/GrBaseContextPriv.h"
-#include "src/gpu/GrColorInfo.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramBuilder.h"
-#include "src/sksl/SkSLUtil.h"
-#include "src/sksl/codegen/SkSLPipelineStageCodeGenerator.h"
-#include "src/sksl/ir/SkSLVarDeclarations.h"
+#include "effects/SkRuntimeEffect.h"
+#include "private/GrContext_Base.h"
+#include "private/SkSLString.h"
+#include "core/SkRuntimeEffectPriv.h"
+#include "core/SkVM.h"
+#include "gpu/GrBaseContextPriv.h"
+#include "gpu/GrColorInfo.h"
+#include "gpu/GrTexture.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramBuilder.h"
+#include "sksl/SkSLUtil.h"
+#include "sksl/codegen/SkSLPipelineStageCodeGenerator.h"
+#include "sksl/ir/SkSLVarDeclarations.h"
 
 class GrSkSLFP::Impl : public ProgramImpl {
 public:
@@ -432,8 +432,8 @@ GR_DEFINE_FRAGMENT_PROCESSOR_TEST(GrSkSLFP);
 
 #if GR_TEST_UTILS
 
-#include "include/effects/SkOverdrawColorFilter.h"
-#include "src/core/SkColorFilterBase.h"
+#include "effects/SkOverdrawColorFilter.h"
+#include "core/SkColorFilterBase.h"
 
 extern const char* SKSL_OVERDRAW_SRC;
 

@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrDrawOpAtlas.h"
+#include "gpu/GrDrawOpAtlas.h"
 
 #include <memory>
 
-#include "include/core/SkLog.h"
-#include "include/private/SkTPin.h"
-#include "src/core/SkOpts.h"
-#include "src/gpu/GrBackendUtils.h"
-#include "src/gpu/GrOnFlushResourceProvider.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrProxyProvider.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/GrResourceProviderPriv.h"
-#include "src/gpu/GrSurfaceProxyPriv.h"
-#include "src/gpu/GrTexture.h"
-#include "src/gpu/GrTracing.h"
+#include "core/SkLog.h"
+#include "private/SkTPin.h"
+#include "core/SkOpts.h"
+#include "gpu/GrBackendUtils.h"
+#include "gpu/GrOnFlushResourceProvider.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrProxyProvider.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/GrResourceProviderPriv.h"
+#include "gpu/GrSurfaceProxyPriv.h"
+#include "gpu/GrTexture.h"
+#include "gpu/GrTracing.h"
 
 #ifdef DUMP_ATLAS_DATA
 static bool gDumpAtlasData = false;

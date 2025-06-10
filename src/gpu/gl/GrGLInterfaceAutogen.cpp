@@ -9,9 +9,9 @@
  * be overwritten.
  */
 
-#include "include/gpu/gl/GrGLExtensions.h"
-#include "include/gpu/gl/GrGLInterface.h"
-#include "src/gpu/gl/GrGLUtil.h"
+#include "gpu/gl/GrGLExtensions.h"
+#include "gpu/gl/GrGLInterface.h"
+#include "gpu/gl/GrGLUtil.h"
 
 #include <stdio.h>
 

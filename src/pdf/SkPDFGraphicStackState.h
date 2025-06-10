@@ -3,10 +3,10 @@
 #ifndef SkPDFGraphicStackState_DEFINED
 #define SkPDFGraphicStackState_DEFINED
 
-#include "include/core/SkColor.h"
-#include "include/core/SkMatrix.h"
-#include "include/core/SkScalar.h"
-#include "src/core/SkClipStack.h"
+#include "core/SkColor.h"
+#include "core/SkMatrix.h"
+#include "core/SkScalar.h"
+#include "core/SkClipStack.h"
 
 class SkDynamicMemoryWStream;
 

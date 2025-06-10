@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrRenderTaskCluster.h"
+#include "gpu/GrRenderTaskCluster.h"
 
-#include "include/private/SkTHash.h"
-#include "src/gpu/GrRenderTask.h"
+#include "private/SkTHash.h"
+#include "gpu/GrRenderTask.h"
 
 // Uncomment to get lots of logging.
 #define CLUSTER_DEBUGF(...) //SkDebugf(__VA_ARGS__)

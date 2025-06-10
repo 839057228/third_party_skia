@@ -8,8 +8,8 @@
 #ifndef SkAnalyticEdge_DEFINED
 #define SkAnalyticEdge_DEFINED
 
-#include "include/private/SkTo.h"
-#include "src/core/SkEdge.h"
+#include "private/SkTo.h"
+#include "core/SkEdge.h"
 
 #include <utility>
 

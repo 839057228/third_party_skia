@@ -16,10 +16,10 @@
 #ifndef BLUROP_DEFINED
 #define BLUROP_DEFINED
 
-#include "include/core/SkBlurTypes.h"
-#include "include/gpu/GrBackendSurface.h"
-#include "include/gpu/GrTypes.h"
-#include "src/gpu/ops/GrOp.h"
+#include "core/SkBlurTypes.h"
+#include "gpu/GrBackendSurface.h"
+#include "gpu/GrTypes.h"
+#include "gpu/ops/GrOp.h"
 
 class GrOpFlushState;
 class GrRecordingContext;

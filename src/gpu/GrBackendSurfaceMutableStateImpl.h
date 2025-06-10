@@ -8,8 +8,8 @@
 #ifndef GrBackendSurfaceMutableStateImpl_DEFINED
 #define GrBackendSurfaceMutableStateImpl_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GrBackendSurfaceMutableState.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrBackendSurfaceMutableState.h"
 
 class GrBackendSurfaceMutableStateImpl : public SkRefCnt {
 public:

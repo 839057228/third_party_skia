@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/utils/SkNullCanvas.h"
+#include "utils/SkNullCanvas.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/utils/SkNWayCanvas.h"
+#include "core/SkCanvas.h"
+#include "utils/SkNWayCanvas.h"
 
 std::unique_ptr<SkCanvas> SkMakeNullCanvas() {
     // An N-Way canvas forwards calls to N canvas's. When N == 0 it's

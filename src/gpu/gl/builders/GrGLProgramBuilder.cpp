@@ -5,31 +5,31 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/gl/builders/GrGLProgramBuilder.h"
+#include "gpu/gl/builders/GrGLProgramBuilder.h"
 
-#include "include/gpu/GrDirectContext.h"
-#include "src/core/SkATrace.h"
-#include "src/core/SkAutoMalloc.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/core/SkWriteBuffer.h"
-#include "src/gpu/GrAutoLocaleSetter.h"
-#include "src/gpu/GrDirectContextPriv.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrPersistentCacheUtils.h"
-#include "src/gpu/GrProgramDesc.h"
-#include "src/gpu/GrShaderCaps.h"
-#include "src/gpu/GrShaderUtils.h"
-#include "src/gpu/GrSwizzle.h"
-#include "src/gpu/GrXferProcessor.h"
-#include "src/gpu/gl/GrGLGpu.h"
-#include "src/gpu/gl/GrGLProgram.h"
-#include "src/gpu/gl/builders/GrGLProgramBuilder.h"
+#include "gpu/GrDirectContext.h"
+#include "core/SkATrace.h"
+#include "core/SkAutoMalloc.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkTraceEvent.h"
+#include "core/SkWriteBuffer.h"
+#include "gpu/GrAutoLocaleSetter.h"
+#include "gpu/GrDirectContextPriv.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrPersistentCacheUtils.h"
+#include "gpu/GrProgramDesc.h"
+#include "gpu/GrShaderCaps.h"
+#include "gpu/GrShaderUtils.h"
+#include "gpu/GrSwizzle.h"
+#include "gpu/GrXferProcessor.h"
+#include "gpu/gl/GrGLGpu.h"
+#include "gpu/gl/GrGLProgram.h"
+#include "gpu/gl/builders/GrGLProgramBuilder.h"
 
 #include <memory>
-#include "src/gpu/gl/builders/GrGLShaderStringBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/gl/builders/GrGLShaderStringBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
 
 #define GL_CALL(X) GR_GL_CALL(this->gpu()->glInterface(), X)
 #define GL_CALL_RET(R, X) GR_GL_CALL_RET(this->gpu()->glInterface(), R, X)

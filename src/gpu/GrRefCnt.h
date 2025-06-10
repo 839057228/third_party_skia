@@ -8,9 +8,9 @@
 #ifndef GrRefCnt_DEFINED
 #define GrRefCnt_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "src/gpu/GrGpuResource.h"
-#include "src/gpu/GrManagedResource.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrGpuResource.h"
+#include "gpu/GrManagedResource.h"
 
 // We have to use auto for the function pointers here because if the actual functions live on the
 // base class of T we need the function here to be a pointer to a function of the base class and not

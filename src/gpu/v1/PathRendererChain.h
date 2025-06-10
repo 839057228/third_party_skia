@@ -8,12 +8,12 @@
 #ifndef PathRendererChain_DEFINED
 #define PathRendererChain_DEFINED
 
-#include "src/gpu/v1/PathRenderer.h"
+#include "gpu/v1/PathRenderer.h"
 
-#include "include/core/SkTypes.h"
-#include "include/private/GrTypesPriv.h"
-#include "include/private/SkNoncopyable.h"
-#include "include/private/SkTArray.h"
+#include "core/SkTypes.h"
+#include "private/GrTypesPriv.h"
+#include "private/SkNoncopyable.h"
+#include "private/SkTArray.h"
 
 namespace skgpu::v1 {
 

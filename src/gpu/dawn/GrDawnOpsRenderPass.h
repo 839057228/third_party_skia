@@ -8,10 +8,10 @@
 #ifndef GrDawnOpsRenderPass_DEFINED
 #define GrDawnOpsRenderPass_DEFINED
 
-#include "src/gpu/GrOpsRenderPass.h"
+#include "gpu/GrOpsRenderPass.h"
 
-#include "include/gpu/GrTypes.h"
-#include "src/gpu/GrColor.h"
+#include "gpu/GrTypes.h"
+#include "gpu/GrColor.h"
 #include "dawn/webgpu_cpp.h"
 
 class GrDawnGpu;

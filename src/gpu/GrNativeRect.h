@@ -10,8 +10,8 @@
 #ifndef GrNativeRect_DEFINED
 #define GrNativeRect_DEFINED
 
-#include "include/core/SkRect.h"
-#include "include/gpu/GrTypes.h"
+#include "core/SkRect.h"
+#include "gpu/GrTypes.h"
 
 /**
  * Helper struct for dealing with bottom-up surface origins (bottom-up instead of top-down).

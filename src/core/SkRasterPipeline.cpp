@@ -5,12 +5,12 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkImageInfoPriv.h"
-#include "include/private/SkNx.h"
-#include "include/private/SkTemplates.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkRasterPipeline.h"
+#include "private/SkImageInfoPriv.h"
+#include "private/SkNx.h"
+#include "private/SkTemplates.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkOpts.h"
+#include "core/SkRasterPipeline.h"
 #include <algorithm>
 
 bool gForceHighPrecisionRasterPipeline;

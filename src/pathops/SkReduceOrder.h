@@ -7,9 +7,9 @@
 #ifndef SkReduceOrder_DEFINED
 #define SkReduceOrder_DEFINED
 
-#include "src/pathops/SkPathOpsCubic.h"
-#include "src/pathops/SkPathOpsLine.h"
-#include "src/pathops/SkPathOpsQuad.h"
+#include "pathops/SkPathOpsCubic.h"
+#include "pathops/SkPathOpsLine.h"
+#include "pathops/SkPathOpsQuad.h"
 
 struct SkConic;
 

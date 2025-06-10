@@ -5,24 +5,24 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLAnalysis.h"
-#include "src/sksl/SkSLConstantFolder.h"
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/dsl/priv/DSLWriter.h"
-#include "src/sksl/ir/SkSLChildCall.h"
-#include "src/sksl/ir/SkSLConstructorCompound.h"
-#include "src/sksl/ir/SkSLExternalFunctionCall.h"
-#include "src/sksl/ir/SkSLExternalFunctionReference.h"
-#include "src/sksl/ir/SkSLFunctionCall.h"
-#include "src/sksl/ir/SkSLFunctionReference.h"
-#include "src/sksl/ir/SkSLLiteral.h"
-#include "src/sksl/ir/SkSLMethodReference.h"
-#include "src/sksl/ir/SkSLTypeReference.h"
+#include "sksl/SkSLAnalysis.h"
+#include "sksl/SkSLConstantFolder.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/dsl/priv/DSLWriter.h"
+#include "sksl/ir/SkSLChildCall.h"
+#include "sksl/ir/SkSLConstructorCompound.h"
+#include "sksl/ir/SkSLExternalFunctionCall.h"
+#include "sksl/ir/SkSLExternalFunctionReference.h"
+#include "sksl/ir/SkSLFunctionCall.h"
+#include "sksl/ir/SkSLFunctionReference.h"
+#include "sksl/ir/SkSLLiteral.h"
+#include "sksl/ir/SkSLMethodReference.h"
+#include "sksl/ir/SkSLTypeReference.h"
 
-#include "include/private/SkFloatingPoint.h"
-#include "include/sksl/DSLCore.h"
-#include "src/core/SkMatrixInvert.h"
+#include "private/SkFloatingPoint.h"
+#include "sksl/DSLCore.h"
+#include "core/SkMatrixInvert.h"
 
 #include <array>
 

@@ -12,19 +12,19 @@
 #include <memory>
 #include "stdlib.h"
 #include "string.h"
-#include "include/private/SkSLDefines.h"
+#include "private/SkSLDefines.h"
 #ifdef SKSL_EXT
-#include "src/sksl/SkSLLexerExt.h"
+#include "sksl/SkSLLexerExt.h"
 #else
-#include "src/sksl/SkSLLexer.h"
+#include "sksl/SkSLLexer.h"
 #endif
 
 #ifndef SKSL_STANDALONE
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrContextOptions.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/GrShaderCaps.h"
+#include "gpu/GrContextOptions.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/GrShaderCaps.h"
 #endif // SK_SUPPORT_GPU
 #endif // SKSL_STANDALONE
 

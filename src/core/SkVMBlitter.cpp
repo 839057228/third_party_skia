@@ -5,22 +5,22 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkImageInfoPriv.h"
-#include "include/private/SkMacros.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkBlendModePriv.h"
-#include "src/core/SkBlenderBase.h"
-#include "src/core/SkColorFilterBase.h"
-#include "src/core/SkColorSpacePriv.h"
-#include "src/core/SkColorSpaceXformSteps.h"
-#include "src/core/SkCoreBlitters.h"
-#include "src/core/SkLRUCache.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkPaintPriv.h"
-#include "src/core/SkVM.h"
-#include "src/core/SkVMBlitter.h"
-#include "src/shaders/SkColorFilterShader.h"
+#include "private/SkImageInfoPriv.h"
+#include "private/SkMacros.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkBlendModePriv.h"
+#include "core/SkBlenderBase.h"
+#include "core/SkColorFilterBase.h"
+#include "core/SkColorSpacePriv.h"
+#include "core/SkColorSpaceXformSteps.h"
+#include "core/SkCoreBlitters.h"
+#include "core/SkLRUCache.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkOpts.h"
+#include "core/SkPaintPriv.h"
+#include "core/SkVM.h"
+#include "core/SkVMBlitter.h"
+#include "shaders/SkColorFilterShader.h"
 
 #include <cinttypes>
 

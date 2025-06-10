@@ -8,7 +8,7 @@
 #ifndef GrMatrixConvolutionEffect_DEFINED
 #define GrMatrixConvolutionEffect_DEFINED
 
-#include "src/gpu/GrFragmentProcessor.h"
+#include "gpu/GrFragmentProcessor.h"
 #include <array>
 #include <new>
 

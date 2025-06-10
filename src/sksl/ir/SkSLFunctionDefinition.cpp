@@ -5,20 +5,20 @@
  * found in the LICENSE file.
  */
 
-#include "include/sksl/DSLCore.h"
-#include "src/core/SkSafeMath.h"
-#include "src/sksl/SkSLAnalysis.h"
-#include "src/sksl/SkSLCompiler.h"
-#include "src/sksl/SkSLContext.h"
-#include "src/sksl/SkSLIntrinsicMap.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/SkSLThreadContext.h"
-#include "src/sksl/ir/SkSLFieldAccess.h"
-#include "src/sksl/ir/SkSLFunctionCall.h"
-#include "src/sksl/ir/SkSLFunctionDefinition.h"
-#include "src/sksl/ir/SkSLInterfaceBlock.h"
-#include "src/sksl/ir/SkSLReturnStatement.h"
-#include "src/sksl/transform/SkSLProgramWriter.h"
+#include "sksl/DSLCore.h"
+#include "core/SkSafeMath.h"
+#include "sksl/SkSLAnalysis.h"
+#include "sksl/SkSLCompiler.h"
+#include "sksl/SkSLContext.h"
+#include "sksl/SkSLIntrinsicMap.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/SkSLThreadContext.h"
+#include "sksl/ir/SkSLFieldAccess.h"
+#include "sksl/ir/SkSLFunctionCall.h"
+#include "sksl/ir/SkSLFunctionDefinition.h"
+#include "sksl/ir/SkSLInterfaceBlock.h"
+#include "sksl/ir/SkSLReturnStatement.h"
+#include "sksl/transform/SkSLProgramWriter.h"
 
 #include <forward_list>
 

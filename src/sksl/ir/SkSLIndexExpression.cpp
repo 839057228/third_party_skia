@@ -5,16 +5,16 @@
  * found in the LICENSE file.
  */
 
-#include "src/sksl/SkSLConstantFolder.h"
-#include "src/sksl/SkSLProgramSettings.h"
-#include "src/sksl/ir/SkSLBinaryExpression.h"
-#include "src/sksl/ir/SkSLConstructorArray.h"
-#include "src/sksl/ir/SkSLConstructorCompound.h"
-#include "src/sksl/ir/SkSLIndexExpression.h"
-#include "src/sksl/ir/SkSLLiteral.h"
-#include "src/sksl/ir/SkSLSwizzle.h"
-#include "src/sksl/ir/SkSLSymbolTable.h"
-#include "src/sksl/ir/SkSLTypeReference.h"
+#include "sksl/SkSLConstantFolder.h"
+#include "sksl/SkSLProgramSettings.h"
+#include "sksl/ir/SkSLBinaryExpression.h"
+#include "sksl/ir/SkSLConstructorArray.h"
+#include "sksl/ir/SkSLConstructorCompound.h"
+#include "sksl/ir/SkSLIndexExpression.h"
+#include "sksl/ir/SkSLLiteral.h"
+#include "sksl/ir/SkSLSwizzle.h"
+#include "sksl/ir/SkSLSymbolTable.h"
+#include "sksl/ir/SkSLTypeReference.h"
 
 namespace SkSL {
 

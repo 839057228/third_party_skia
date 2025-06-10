@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/ops/DrawAtlasPathOp.h"
+#include "gpu/ops/DrawAtlasPathOp.h"
 
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrOpsRenderPass.h"
-#include "src/gpu/GrProgramInfo.h"
-#include "src/gpu/GrResourceProvider.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLVarying.h"
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrOpsRenderPass.h"
+#include "gpu/GrProgramInfo.h"
+#include "gpu/GrResourceProvider.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLVarying.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
 
 namespace {
 

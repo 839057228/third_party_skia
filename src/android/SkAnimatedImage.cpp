@@ -6,15 +6,15 @@
  */
 
 #include "include/android/SkAnimatedImage.h"
-#include "include/codec/SkAndroidCodec.h"
-#include "include/codec/SkCodec.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPicture.h"
-#include "include/core/SkPictureRecorder.h"
-#include "include/core/SkPixelRef.h"
-#include "src/codec/SkCodecPriv.h"
-#include "src/core/SkImagePriv.h"
-#include "src/core/SkPixmapPriv.h"
+#include "codec/SkAndroidCodec.h"
+#include "codec/SkCodec.h"
+#include "core/SkCanvas.h"
+#include "core/SkPicture.h"
+#include "core/SkPictureRecorder.h"
+#include "core/SkPixelRef.h"
+#include "codec/SkCodecPriv.h"
+#include "core/SkImagePriv.h"
+#include "core/SkPixmapPriv.h"
 
 #include <limits.h>
 #include <utility>

@@ -8,10 +8,10 @@
 #ifndef GrColorInfo_DEFINED
 #define GrColorInfo_DEFINED
 
-#include "include/core/SkColorSpace.h"
-#include "include/core/SkRefCnt.h"
-#include "include/gpu/GrTypes.h"
-#include "src/gpu/GrColorSpaceXform.h"
+#include "core/SkColorSpace.h"
+#include "core/SkRefCnt.h"
+#include "gpu/GrTypes.h"
+#include "gpu/GrColorSpaceXform.h"
 
 /**
  * All the info needed to interpret a color: Color type + alpha type + color space. Also caches

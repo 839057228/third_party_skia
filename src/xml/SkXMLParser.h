@@ -10,7 +10,7 @@
 #ifndef SkXMLParser_DEFINED
 #define SkXMLParser_DEFINED
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 
 class SkStream;
 

@@ -8,19 +8,19 @@
 #ifndef GrGpu_DEFINED
 #define GrGpu_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkSurface.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/GrTypes.h"
-#include "include/private/SkTArray.h"
-#include "src/core/SkTInternalLList.h"
-#include "src/gpu/GrAttachment.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrOpsRenderPass.h"
-#include "src/gpu/GrPixmap.h"
-#include "src/gpu/GrSwizzle.h"
-#include "src/gpu/GrXferProcessor.h"
+#include "core/SkPath.h"
+#include "core/SkSpan.h"
+#include "core/SkSurface.h"
+#include "gpu/GrDirectContext.h"
+#include "gpu/GrTypes.h"
+#include "private/SkTArray.h"
+#include "core/SkTInternalLList.h"
+#include "gpu/GrAttachment.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrOpsRenderPass.h"
+#include "gpu/GrPixmap.h"
+#include "gpu/GrSwizzle.h"
+#include "gpu/GrXferProcessor.h"
 
 class GrAttachment;
 class GrBackendRenderTarget;

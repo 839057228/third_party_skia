@@ -5,30 +5,30 @@
  * found in the LICENSE file.
  */
 
-#include "include/effects/SkPerlinNoiseShader.h"
+#include "effects/SkPerlinNoiseShader.h"
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkColorFilter.h"
-#include "include/core/SkShader.h"
-#include "include/core/SkString.h"
-#include "include/core/SkUnPreMultiply.h"
-#include "include/private/SkTPin.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkMatrixProvider.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkVM.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkBitmap.h"
+#include "core/SkColorFilter.h"
+#include "core/SkShader.h"
+#include "core/SkString.h"
+#include "core/SkUnPreMultiply.h"
+#include "private/SkTPin.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkMatrixProvider.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkVM.h"
+#include "core/SkWriteBuffer.h"
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrRecordingContext.h"
-#include "src/gpu/GrFragmentProcessor.h"
-#include "src/gpu/GrRecordingContextPriv.h"
-#include "src/gpu/SkGr.h"
-#include "src/gpu/effects/GrMatrixEffect.h"
-#include "src/gpu/effects/GrTextureEffect.h"
-#include "src/gpu/glsl/GrGLSLFragmentShaderBuilder.h"
-#include "src/gpu/glsl/GrGLSLProgramDataManager.h"
-#include "src/gpu/glsl/GrGLSLUniformHandler.h"
+#include "gpu/GrRecordingContext.h"
+#include "gpu/GrFragmentProcessor.h"
+#include "gpu/GrRecordingContextPriv.h"
+#include "gpu/SkGr.h"
+#include "gpu/effects/GrMatrixEffect.h"
+#include "gpu/effects/GrTextureEffect.h"
+#include "gpu/glsl/GrGLSLFragmentShaderBuilder.h"
+#include "gpu/glsl/GrGLSLProgramDataManager.h"
+#include "gpu/glsl/GrGLSLUniformHandler.h"
 #endif
 
 static const int kBlockSize = 256;

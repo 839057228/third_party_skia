@@ -5,13 +5,13 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkStrokerPriv.h"
+#include "core/SkStrokerPriv.h"
 
-#include "include/private/SkMacros.h"
-#include "include/private/SkTo.h"
-#include "src/core/SkGeometry.h"
-#include "src/core/SkPathPriv.h"
-#include "src/core/SkPointPriv.h"
+#include "private/SkMacros.h"
+#include "private/SkTo.h"
+#include "core/SkGeometry.h"
+#include "core/SkPathPriv.h"
+#include "core/SkPointPriv.h"
 
 #include <utility>
 
@@ -1339,7 +1339,7 @@ void SkPathStroker::cubicTo(const SkPoint& pt1, const SkPoint& pt2,
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "src/core/SkPaintDefaults.h"
+#include "core/SkPaintDefaults.h"
 
 SkStroke::SkStroke() {
     fWidth      = SK_Scalar1;

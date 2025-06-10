@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkMath.h"
-#include "src/gpu/GrSubRunAllocator.h"
+#include "core/SkMath.h"
+#include "gpu/GrSubRunAllocator.h"
 
 #include <cstddef>
 #include <memory>

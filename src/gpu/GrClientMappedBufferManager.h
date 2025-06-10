@@ -8,10 +8,10 @@
 #ifndef GrClientMappedBufferManager_DEFINED
 #define GrClientMappedBufferManager_DEFINED
 
-#include "include/gpu/GrDirectContext.h"
-#include "include/private/SkTArray.h"
-#include "src/core/SkMessageBus.h"
-#include "src/gpu/GrGpuBuffer.h"
+#include "gpu/GrDirectContext.h"
+#include "private/SkTArray.h"
+#include "core/SkMessageBus.h"
+#include "gpu/GrGpuBuffer.h"
 #include <forward_list>
 
 /**

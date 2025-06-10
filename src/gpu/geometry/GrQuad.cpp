@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/geometry/GrQuad.h"
+#include "gpu/geometry/GrQuad.h"
 
-#include "include/core/SkMatrix.h"
+#include "core/SkMatrix.h"
 
 using V4f = skvx::Vec<4, float>;
 

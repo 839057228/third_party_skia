@@ -5,10 +5,10 @@
  * found in the LICENSE file.
  */
 
-#include "include/private/SkImageInfoPriv.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkSafeMath.h"
-#include "src/core/SkWriteBuffer.h"
+#include "private/SkImageInfoPriv.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkSafeMath.h"
+#include "core/SkWriteBuffer.h"
 
 int SkColorTypeBytesPerPixel(SkColorType ct) {
     switch (ct) {
@@ -141,7 +141,7 @@ bool SkColorTypeValidateAlphaType(SkColorType colorType, SkAlphaType alphaType,
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-#include "src/image/SkReadPixelsRec.h"
+#include "image/SkReadPixelsRec.h"
 
 bool SkReadPixelsRec::trim(int srcWidth, int srcHeight) {
     if (nullptr == fPixels || fRowBytes < fInfo.minRowBytes()) {
@@ -178,7 +178,7 @@ bool SkReadPixelsRec::trim(int srcWidth, int srcHeight) {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-#include "src/core/SkWritePixelsRec.h"
+#include "core/SkWritePixelsRec.h"
 
 bool SkWritePixelsRec::trim(int dstWidth, int dstHeight) {
     if (nullptr == fPixels || fRowBytes < fInfo.minRowBytes()) {

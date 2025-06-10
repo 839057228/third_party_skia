@@ -8,16 +8,16 @@
 #ifndef QuadPerEdgeAA_DEFINED
 #define QuadPerEdgeAA_DEFINED
 
-#include "include/core/SkPoint.h"
-#include "include/core/SkPoint3.h"
-#include "include/private/GrTypesPriv.h"
-#include "src/gpu/BufferWriter.h"
-#include "src/gpu/GrColor.h"
-#include "src/gpu/GrGeometryProcessor.h"
-#include "src/gpu/GrSamplerState.h"
-#include "src/gpu/geometry/GrQuad.h"
-#include "src/gpu/geometry/GrQuadUtils.h"
-#include "src/gpu/ops/TextureOp.h"
+#include "core/SkPoint.h"
+#include "core/SkPoint3.h"
+#include "private/GrTypesPriv.h"
+#include "gpu/BufferWriter.h"
+#include "gpu/GrColor.h"
+#include "gpu/GrGeometryProcessor.h"
+#include "gpu/GrSamplerState.h"
+#include "gpu/geometry/GrQuad.h"
+#include "gpu/geometry/GrQuadUtils.h"
+#include "gpu/ops/TextureOp.h"
 
 class GrCaps;
 class GrColorSpaceXform;

@@ -8,10 +8,10 @@
 #ifndef GrShape_DEFINED
 #define GrShape_DEFINED
 
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkRRect.h"
-#include "include/core/SkRect.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "core/SkRRect.h"
+#include "core/SkRect.h"
 
 // Represents an arc along an oval boundary, or a closed wedge of the oval.
 struct GrArc {

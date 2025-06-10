@@ -8,19 +8,19 @@
 #ifndef SkBitmapDevice_DEFINED
 #define SkBitmapDevice_DEFINED
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkBlurTypes.h"
-#include "include/core/SkCanvas.h"
-#include "include/core/SkColor.h"
-#include "include/core/SkImageInfo.h"
-#include "include/core/SkRect.h"
-#include "include/core/SkScalar.h"
-#include "include/core/SkSize.h"
-#include "include/core/SkSurfaceProps.h"
-#include "src/core/SkDevice.h"
-#include "src/core/SkGlyphRunPainter.h"
-#include "src/core/SkRasterClip.h"
-#include "src/core/SkRasterClipStack.h"
+#include "core/SkBitmap.h"
+#include "core/SkBlurTypes.h"
+#include "core/SkCanvas.h"
+#include "core/SkColor.h"
+#include "core/SkImageInfo.h"
+#include "core/SkRect.h"
+#include "core/SkScalar.h"
+#include "core/SkSize.h"
+#include "core/SkSurfaceProps.h"
+#include "core/SkDevice.h"
+#include "core/SkGlyphRunPainter.h"
+#include "core/SkRasterClip.h"
+#include "core/SkRasterClipStack.h"
 
 class SkImageFilterCache;
 class SkMatrix;

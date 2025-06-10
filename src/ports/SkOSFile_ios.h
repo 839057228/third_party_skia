@@ -8,12 +8,12 @@
 #ifndef SkOSFile_ios_DEFINED
 #define SkOSFile_ios_DEFINED
 
-#include "include/core/SkString.h"
+#include "core/SkString.h"
 
 #ifdef SK_BUILD_FOR_IOS
 #import <CoreFoundation/CoreFoundation.h>
 
-#include "include/ports/SkCFObject.h"
+#include "ports/SkCFObject.h"
 
 static bool ios_get_path_in_bundle(const char path[], SkString* result) {
     // Get a reference to the main bundle

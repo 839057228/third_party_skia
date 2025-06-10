@@ -8,8 +8,8 @@
 #ifndef DrawableOp_DEFINED
 #define DrawableOp_DEFINED
 
-#include "include/core/SkDrawable.h"
-#include "src/gpu/ops/GrOp.h"
+#include "core/SkDrawable.h"
+#include "gpu/ops/GrOp.h"
 
 class GrRecordingContext;
 

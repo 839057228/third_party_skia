@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrClientMappedBufferManager.h"
+#include "gpu/GrClientMappedBufferManager.h"
 
 #include <algorithm>
 

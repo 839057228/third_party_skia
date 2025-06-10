@@ -1,13 +1,13 @@
 // Copyright 2018 Google LLC.
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "src/pdf/SkPDFSubsetFont.h"
+#include "pdf/SkPDFSubsetFont.h"
 
 #if defined(SK_PDF_USE_HARFBUZZ_SUBSET)
 
-#include "include/private/SkTemplates.h"
-#include "include/private/SkTo.h"
-#include "src/utils/SkCallableTraits.h"
+#include "private/SkTemplates.h"
+#include "private/SkTo.h"
+#include "utils/SkCallableTraits.h"
 
 #include "hb.h"
 #include "hb-subset.h"

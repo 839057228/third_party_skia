@@ -5,8 +5,8 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/gl/GrGLInterface.h"
-#include "include/gpu/gl/egl/GrGLMakeEGLInterface.h"
+#include "gpu/gl/GrGLInterface.h"
+#include "gpu/gl/egl/GrGLMakeEGLInterface.h"
 
 sk_sp<const GrGLInterface> GrGLMakeNativeInterface() { return GrGLMakeEGLInterface(); }
 

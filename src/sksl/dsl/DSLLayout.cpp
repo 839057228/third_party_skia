@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/sksl/DSLLayout.h"
+#include "sksl/DSLLayout.h"
 
-#include "src/sksl/SkSLThreadContext.h"
+#include "sksl/SkSLThreadContext.h"
 
 namespace SkSL {
 

@@ -8,13 +8,13 @@
 #ifndef GrRenderTargetProxy_DEFINED
 #define GrRenderTargetProxy_DEFINED
 
-#include "include/private/GrTypesPriv.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/gpu/GrCaps.h"
-#include "src/gpu/GrNativeRect.h"
-#include "src/gpu/GrSubRunAllocator.h"
-#include "src/gpu/GrSurfaceProxy.h"
-#include "src/gpu/GrSwizzle.h"
+#include "private/GrTypesPriv.h"
+#include "core/SkArenaAlloc.h"
+#include "gpu/GrCaps.h"
+#include "gpu/GrNativeRect.h"
+#include "gpu/GrSubRunAllocator.h"
+#include "gpu/GrSurfaceProxy.h"
+#include "gpu/GrSwizzle.h"
 
 class GrResourceProvider;
 

@@ -8,7 +8,7 @@
 #ifndef GrCopyRenderTask_DEFINED
 #define GrCopyRenderTask_DEFINED
 
-#include "src/gpu/GrRenderTask.h"
+#include "gpu/GrRenderTask.h"
 
 class GrCopyRenderTask final : public GrRenderTask {
 public:

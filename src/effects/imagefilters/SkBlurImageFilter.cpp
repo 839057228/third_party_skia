@@ -7,27 +7,27 @@
 
 #include <algorithm>
 
-#include "include/core/SkBitmap.h"
-#include "include/core/SkTileMode.h"
-#include "include/effects/SkImageFilters.h"
-#include "include/private/SkColorData.h"
-#include "include/private/SkTFitsIn.h"
-#include "include/private/SkTPin.h"
-#include "include/private/SkVx.h"
-#include "src/core/SkArenaAlloc.h"
-#include "src/core/SkAutoPixmapStorage.h"
-#include "src/core/SkGpuBlurUtils.h"
-#include "src/core/SkImageFilter_Base.h"
-#include "src/core/SkOpts.h"
-#include "src/core/SkReadBuffer.h"
-#include "src/core/SkSpecialImage.h"
-#include "src/core/SkWriteBuffer.h"
+#include "core/SkBitmap.h"
+#include "core/SkTileMode.h"
+#include "effects/SkImageFilters.h"
+#include "private/SkColorData.h"
+#include "private/SkTFitsIn.h"
+#include "private/SkTPin.h"
+#include "private/SkVx.h"
+#include "core/SkArenaAlloc.h"
+#include "core/SkAutoPixmapStorage.h"
+#include "core/SkGpuBlurUtils.h"
+#include "core/SkImageFilter_Base.h"
+#include "core/SkOpts.h"
+#include "core/SkReadBuffer.h"
+#include "core/SkSpecialImage.h"
+#include "core/SkWriteBuffer.h"
 
 #if SK_SUPPORT_GPU
-#include "src/gpu/GrTextureProxy.h"
-#include "src/gpu/SkGr.h"
+#include "gpu/GrTextureProxy.h"
+#include "gpu/SkGr.h"
 #if SK_GPU_V1
-#include "src/gpu/v1/SurfaceDrawContext_v1.h"
+#include "gpu/v1/SurfaceDrawContext_v1.h"
 #endif // SK_GPU_V1
 #endif // SK_SUPPORT_GPU
 

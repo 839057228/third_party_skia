@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkTypes.h"
+#include "core/SkTypes.h"
 #if defined(SK_BUILD_FOR_WIN)
 
-#include "include/core/SkStream.h"
-#include "src/utils/win/SkIStream.h"
+#include "core/SkStream.h"
+#include "utils/win/SkIStream.h"
 
 /**
  * SkBaseIStream

@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "include/gpu/mock/GrMockTypes.h"
+#include "gpu/mock/GrMockTypes.h"
 
-#include "include/gpu/GrBackendSurface.h"
+#include "gpu/GrBackendSurface.h"
 
 GrBackendFormat GrMockRenderTargetInfo::getBackendFormat() const {
     return GrBackendFormat::MakeMock(fColorType, SkImage::CompressionType::kNone);

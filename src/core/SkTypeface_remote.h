@@ -8,14 +8,14 @@
 #ifndef SkRemoteTypeface_DEFINED
 #define SkRemoteTypeface_DEFINED
 
-#include "include/core/SkFontStyle.h"
-#include "include/core/SkPaint.h"
-#include "include/core/SkTypeface.h"
-#include "src/core/SkAdvancedTypefaceMetrics.h"
-#include "src/core/SkDescriptor.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/core/SkRemoteGlyphCache.h"
-#include "src/core/SkScalerContext.h"
+#include "core/SkFontStyle.h"
+#include "core/SkPaint.h"
+#include "core/SkTypeface.h"
+#include "core/SkAdvancedTypefaceMetrics.h"
+#include "core/SkDescriptor.h"
+#include "core/SkFontDescriptor.h"
+#include "core/SkRemoteGlyphCache.h"
+#include "core/SkScalerContext.h"
 
 class SkTypefaceProxy;
 class SkStrikeCache;

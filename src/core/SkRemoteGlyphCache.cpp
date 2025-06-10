@@ -5,7 +5,7 @@
  * found in the LICENSE file.
  */
 
-#include "src/core/SkRemoteGlyphCache.h"
+#include "core/SkRemoteGlyphCache.h"
 
 #include <bitset>
 #include <iterator>
@@ -14,26 +14,26 @@
 #include <string>
 #include <tuple>
 
-#include "include/core/SkSerialProcs.h"
-#include "include/core/SkSpan.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/SkChecksum.h"
-#include "include/private/SkTHash.h"
-#include "src/core/SkDevice.h"
-#include "src/core/SkDraw.h"
-#include "src/core/SkEnumerate.h"
-#include "src/core/SkGlyphRun.h"
-#include "src/core/SkScalerCache.h"
-#include "src/core/SkStrikeCache.h"
-#include "src/core/SkStrikeForGPU.h"
-#include "src/core/SkTLazy.h"
-#include "src/core/SkTraceEvent.h"
-#include "src/core/SkTypeface_remote.h"
+#include "core/SkSerialProcs.h"
+#include "core/SkSpan.h"
+#include "core/SkTypeface.h"
+#include "private/SkChecksum.h"
+#include "private/SkTHash.h"
+#include "core/SkDevice.h"
+#include "core/SkDraw.h"
+#include "core/SkEnumerate.h"
+#include "core/SkGlyphRun.h"
+#include "core/SkScalerCache.h"
+#include "core/SkStrikeCache.h"
+#include "core/SkStrikeForGPU.h"
+#include "core/SkTLazy.h"
+#include "core/SkTraceEvent.h"
+#include "core/SkTypeface_remote.h"
 
 #if SK_SUPPORT_GPU
-#include "include/gpu/GrContextOptions.h"
-#include "src/gpu/GrDrawOpAtlas.h"
-#include "src/gpu/text/GrSDFTControl.h"
+#include "gpu/GrContextOptions.h"
+#include "gpu/GrDrawOpAtlas.h"
+#include "gpu/text/GrSDFTControl.h"
 #endif
 
 // This essentially replaces the font_id used on the RendererSide with the font_id on the GPU side.

@@ -5,17 +5,17 @@
  * found in the LICENSE file.
  */
 
-#include "include/sksl/DSLFunction.h"
+#include "sksl/DSLFunction.h"
 
-#include "include/sksl/DSLVar.h"
-#include "src/sksl/SkSLAnalysis.h"
-#include "src/sksl/SkSLCompiler.h"
-#include "src/sksl/SkSLThreadContext.h"
-#include "src/sksl/dsl/priv/DSLWriter.h"
-#include "src/sksl/ir/SkSLFunctionCall.h"
-#include "src/sksl/ir/SkSLFunctionDefinition.h"
-#include "src/sksl/ir/SkSLFunctionPrototype.h"
-#include "src/sksl/ir/SkSLReturnStatement.h"
+#include "sksl/DSLVar.h"
+#include "sksl/SkSLAnalysis.h"
+#include "sksl/SkSLCompiler.h"
+#include "sksl/SkSLThreadContext.h"
+#include "sksl/dsl/priv/DSLWriter.h"
+#include "sksl/ir/SkSLFunctionCall.h"
+#include "sksl/ir/SkSLFunctionDefinition.h"
+#include "sksl/ir/SkSLFunctionPrototype.h"
+#include "sksl/ir/SkSLReturnStatement.h"
 
 namespace SkSL {
 

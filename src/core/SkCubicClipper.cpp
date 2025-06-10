@@ -6,8 +6,8 @@
  */
 
 
-#include "src/core/SkCubicClipper.h"
-#include "src/core/SkGeometry.h"
+#include "core/SkCubicClipper.h"
+#include "core/SkGeometry.h"
 
 #include <utility>
 

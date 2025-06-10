@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/geometry/GrAAConvexTessellator.h"
+#include "gpu/geometry/GrAAConvexTessellator.h"
 
-#include "include/core/SkCanvas.h"
-#include "include/core/SkPath.h"
-#include "include/core/SkPoint.h"
-#include "include/core/SkString.h"
-#include "include/private/SkTPin.h"
-#include "src/gpu/geometry/GrPathUtils.h"
+#include "core/SkCanvas.h"
+#include "core/SkPath.h"
+#include "core/SkPoint.h"
+#include "core/SkString.h"
+#include "private/SkTPin.h"
+#include "gpu/geometry/GrPathUtils.h"
 
 // Next steps:
 //  add an interactive sample app slide
@@ -986,7 +986,7 @@ void GrAAConvexTessellator::cubicTo(const SkMatrix& m, const SkPoint srcPts[4]) 
 }
 
 // include down here to avoid compilation errors caused by "-" overload in SkGeometry.h
-#include "src/core/SkGeometry.h"
+#include "core/SkGeometry.h"
 
 void GrAAConvexTessellator::conicTo(const SkMatrix& m, const SkPoint srcPts[3], SkScalar w) {
     SkPoint pts[3];

@@ -6,8 +6,8 @@
  */
 
 
-#include "src/pdf/SkPDFFormXObject.h"
-#include "src/pdf/SkPDFUtils.h"
+#include "pdf/SkPDFFormXObject.h"
+#include "pdf/SkPDFUtils.h"
 
 SkPDFIndirectReference SkPDFMakeFormXObject(SkPDFDocument* doc,
                                             std::unique_ptr<SkStreamAsset> content,

@@ -8,11 +8,11 @@
 #ifndef SkWriteBuffer_DEFINED
 #define SkWriteBuffer_DEFINED
 
-#include "include/core/SkData.h"
-#include "include/core/SkFlattenable.h"
-#include "include/core/SkSerialProcs.h"
-#include "include/private/SkTHash.h"
-#include "src/core/SkWriter32.h"
+#include "core/SkData.h"
+#include "core/SkFlattenable.h"
+#include "core/SkSerialProcs.h"
+#include "private/SkTHash.h"
+#include "core/SkWriter32.h"
 
 class SkFactorySet;
 class SkImage;

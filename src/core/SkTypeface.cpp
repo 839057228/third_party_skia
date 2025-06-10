@@ -5,23 +5,23 @@
  * found in the LICENSE file.
  */
 
-#include "include/core/SkFontMetrics.h"
-#include "include/core/SkFontMgr.h"
-#include "include/core/SkStream.h"
-#include "include/core/SkTypeface.h"
-#include "include/private/SkMutex.h"
-#include "include/private/SkOnce.h"
-#include "include/utils/SkCustomTypeface.h"
-#include "src/core/SkAdvancedTypefaceMetrics.h"
-#include "src/core/SkEndian.h"
-#include "src/core/SkFontDescriptor.h"
-#include "src/core/SkFontPriv.h"
-#include "src/core/SkLRUCache.h"
-#include "src/core/SkScalerContext.h"
-#include "src/core/SkSurfacePriv.h"
-#include "src/core/SkTypefaceCache.h"
-#include "src/sfnt/SkOTTable_OS_2.h"
-#include "src/utils/SkUTF.h"
+#include "core/SkFontMetrics.h"
+#include "core/SkFontMgr.h"
+#include "core/SkStream.h"
+#include "core/SkTypeface.h"
+#include "private/SkMutex.h"
+#include "private/SkOnce.h"
+#include "utils/SkCustomTypeface.h"
+#include "core/SkAdvancedTypefaceMetrics.h"
+#include "core/SkEndian.h"
+#include "core/SkFontDescriptor.h"
+#include "core/SkFontPriv.h"
+#include "core/SkLRUCache.h"
+#include "core/SkScalerContext.h"
+#include "core/SkSurfacePriv.h"
+#include "core/SkTypefaceCache.h"
+#include "sfnt/SkOTTable_OS_2.h"
+#include "utils/SkUTF.h"
 
 #include <mutex>
 
@@ -558,8 +558,8 @@ bool SkTypeface::onGetKerningPairAdjustments(const uint16_t glyphs[], int count,
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "include/core/SkPaint.h"
-#include "src/core/SkDescriptor.h"
+#include "core/SkPaint.h"
+#include "core/SkDescriptor.h"
 
 SkRect SkTypeface::getBounds() const {
     fBoundsOnce([this] {

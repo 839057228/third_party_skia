@@ -8,7 +8,7 @@
 #ifndef SKSL_CONSTRUCTOR_STRUCT
 #define SKSL_CONSTRUCTOR_STRUCT
 
-#include "src/sksl/ir/SkSLConstructor.h"
+#include "sksl/ir/SkSLConstructor.h"
 
 namespace SkSL {
 

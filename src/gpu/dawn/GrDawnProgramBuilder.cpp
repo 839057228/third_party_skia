@@ -5,15 +5,15 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/dawn/GrDawnProgramBuilder.h"
+#include "gpu/dawn/GrDawnProgramBuilder.h"
 
-#include "src/gpu/GrAutoLocaleSetter.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrShaderUtils.h"
-#include "src/gpu/GrStencilSettings.h"
-#include "src/gpu/dawn/GrDawnGpu.h"
-#include "src/gpu/dawn/GrDawnTexture.h"
-#include "src/gpu/effects/GrTextureEffect.h"
+#include "gpu/GrAutoLocaleSetter.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrShaderUtils.h"
+#include "gpu/GrStencilSettings.h"
+#include "gpu/dawn/GrDawnGpu.h"
+#include "gpu/dawn/GrDawnTexture.h"
+#include "gpu/effects/GrTextureEffect.h"
 
 static wgpu::BlendFactor to_dawn_blend_factor(GrBlendCoeff coeff) {
     switch (coeff) {

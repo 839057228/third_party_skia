@@ -5,11 +5,11 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/tessellate/shaders/GrPathTessellationShader.h"
+#include "gpu/tessellate/shaders/GrPathTessellationShader.h"
 
-#include "src/gpu/glsl/GrGLSLVertexGeoBuilder.h"
-#include "src/gpu/tessellate/Tessellation.h"
-#include "src/gpu/tessellate/WangsFormula.h"
+#include "gpu/glsl/GrGLSLVertexGeoBuilder.h"
+#include "gpu/tessellate/Tessellation.h"
+#include "gpu/tessellate/WangsFormula.h"
 
 using skgpu::PatchAttribs;
 

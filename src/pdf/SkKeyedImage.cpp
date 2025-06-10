@@ -5,9 +5,9 @@
  * found in the LICENSE file.
  */
 
-#include "src/pdf/SkKeyedImage.h"
+#include "pdf/SkKeyedImage.h"
 
-#include "src/image/SkImage_Base.h"
+#include "image/SkImage_Base.h"
 
 SkBitmapKey SkBitmapKeyFromImage(const SkImage* image) {
     if (!image) {

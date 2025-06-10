@@ -5,14 +5,14 @@
  * found in the LICENSE file.
  */
 
-#include "src/gpu/GrTextureResolveRenderTask.h"
+#include "gpu/GrTextureResolveRenderTask.h"
 
-#include "src/gpu/GrGpu.h"
-#include "src/gpu/GrMemoryPool.h"
-#include "src/gpu/GrOpFlushState.h"
-#include "src/gpu/GrRenderTarget.h"
-#include "src/gpu/GrResourceAllocator.h"
-#include "src/gpu/GrTexture.h"
+#include "gpu/GrGpu.h"
+#include "gpu/GrMemoryPool.h"
+#include "gpu/GrOpFlushState.h"
+#include "gpu/GrRenderTarget.h"
+#include "gpu/GrResourceAllocator.h"
+#include "gpu/GrTexture.h"
 
 void GrTextureResolveRenderTask::addProxy(GrDrawingManager* drawingMgr,
                                           sk_sp<GrSurfaceProxy> proxyRef,

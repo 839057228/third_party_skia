@@ -9,14 +9,14 @@
 
 // Despite the name and location, this is portable code.
 
-#include "src/ports/SkFontMgr_config_parser.h"
-#include "src/ports/skia_ohos/HmSymbolConfig_ohos.h"
+#include "ports/SkFontMgr_config_parser.h"
+#include "ports/skia_ohos/HmSymbolConfig_ohos.h"
 
 #include <expat.h>
 
-#include "include/core/SkStream.h"
-#include "include/private/SkFixed.h"
-#include "src/core/SkTSearch.h"
+#include "core/SkStream.h"
+#include "private/SkFixed.h"
+#include "core/SkTSearch.h"
 
 #define SK_FONT_CONFIG_FILE_NAME "fonts.xml"
 std::string SkFontMgr::containerFontPath = "";
