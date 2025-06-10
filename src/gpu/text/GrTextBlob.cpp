@@ -1466,6 +1466,38 @@ auto GrTextBlob::Key::Make(const SkGlyphRunList& glyphRunList,
     return {canCache, key};
 }
 
+bool GrTextBlob::Key::Compare(const GrTextBlob::Key& that) const {
+    if (fUniqueID != that.fUniqueID) { return false; }
+    if (fCanonicalColor != that.fCanonicalColor) { return false; }
+    if (fStyle != that.fStyle) { return false; }
+    if (fStyle != SkPaint::kFill_Style) {
+        if (fFrameWidth != that.fFrameWidth ||
+            fMiterLimit != that.fMiterLimit ||
+            fJoin != that.fJoin) {
+            return false;
+        }
+    }
+    if (fPixelGeometry != that.fPixelGeometry) { return false; }
+    if (fHasBlur != that.fHasBlur) { return false; }
+    if (fHasBlur) {
+        if (fBlurRec.fStyle != that.fBlurRec.fStyle || fBlurRec.fSigma != that.fBlurRec.fSigma) {
+            return false;
+        }
+    }
+    if (fScalerContextFlags != that.fScalerContextFlags) { return false; }
+
+    if (fSetOfDrawingTypes != that.fSetOfDrawingTypes) {
+        return false;
+    }
+
+    if (fSetOfDrawingTypes & GrSDFTControl::kDirect) {
+        auto [compatible, _] = check_integer_translate(fDrawMatrix, that.fDrawMatrix);
+        return compatible;
+    }
+
+    return true;
+}
+
 bool GrTextBlob::Key::operator==(const GrTextBlob::Key& that) const {
     if (fUniqueID != that.fUniqueID) { return false; }
     if (fCanonicalColor != that.fCanonicalColor) { return false; }

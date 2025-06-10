@@ -62,14 +62,19 @@ private:
 
         void removeBlob(GrTextBlob* blob);
 
-        sk_sp<GrTextBlob> find(const GrTextBlob::Key& key) const;
+        sk_sp<GrTextBlob> find(const GrTextBlob::Key& key);
 
-        int findBlobIndex(const GrTextBlob::Key& key) const;
+        int findBlobIndex(const GrTextBlob::Key& key, int startPos = 0) const;
 
         uint32_t fID;
         // Current clients don't generate multiple GrAtlasTextBlobs per SkTextBlob, so an array w/
         // linear search is acceptable.  If usage changes, we should re-evaluate this structure.
         SkSTArray<1, sk_sp<GrTextBlob>> fBlobs;
+
+        int isChanged = 0;
+        int lastFindIndex = -1;
+        int lastSize = 0;
+        GrTextBlob::Key lastFindKey;
     };
 
     void internalPurgeStaleBlobs() SK_REQUIRES(fSpinLock);

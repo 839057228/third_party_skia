@@ -209,6 +209,7 @@ public:
         SkPaint::Join fJoin;
 
         bool operator==(const Key& other) const;
+        bool Compare(const GrTextBlob::Key& that) const;
     };
 
     SK_DECLARE_INTERNAL_LLIST_INTERFACE(GrTextBlob);
