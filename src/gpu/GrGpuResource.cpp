@@ -254,13 +254,16 @@ uint32_t GrGpuResource::CreateUniqueID() {
 void GrGpuResource::setResourceTag(const GrGpuResourceTag tag, bool curRealAlloc)
 {
     int32_t pid = fGrResourceTag.fPid;
+    uint64_t wid = fGrResourceTag.fWid;
     fGrResourceTag = tag;
-    if ((pid == tag.fPid) && (fRealAlloc == curRealAlloc)) {
-        return;
-    }
     size_t size = this->gpuMemorySize();
-    get_resource_cache(fGpu)->resourceAccess().changeByteOfPid(pid, tag.fPid, size, fRealAlloc, curRealAlloc);
-    fRealAlloc = curRealAlloc;
+    if ((pid != tag.fPid) || (fRealAlloc != curRealAlloc)) {
+        get_resource_cache(fGpu)->resourceAccess().changeByteOfPid(pid, tag.fPid, size, fRealAlloc, curRealAlloc);
+        fRealAlloc = curRealAlloc;
+    }
+    if (wid != tag.fWid && isVkImageOrBuffer()) {
+        get_resource_cache(fGpu)->resourceAccess().changeByteOfWid(wid, tag.fWid, size);
+    }
 }
 
 //////////////////////////////////////////////////////////////////////////////

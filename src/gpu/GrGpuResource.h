@@ -324,6 +324,17 @@ public:
      * @return all GrGpuResourceTags.
      */
     GrGpuResourceTag getResourceTag() const { return fGrResourceTag; }
+
+    bool isVkImageOrBuffer() {
+        const char* type = this->getResourceType();
+        return strcmp(type, "VkImage") == 0
+            || strcmp(type, "kUniform Buffer") == 0
+            || strcmp(type, "kXferGpuToCpu Buffer") == 0
+            || strcmp(type, "kVertex Buffer") == 0
+            || strcmp(type, "kIndex Buffer") == 0
+            || strcmp(type, "kDrawIndirect Buffer") == 0
+            || strcmp(type, "kXferCpuToGpu Buffer") == 0;
+    }
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
     virtual void dumpVkImageInfo(std::stringstream& dump) const {
         dump << "\n";

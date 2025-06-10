@@ -886,6 +886,7 @@ public:
 #endif
     // OH ISSUE: get the memory information of the updated pid.
     void getUpdatedMemoryMap(std::unordered_map<int32_t, size_t> &out);
+    void getWindowMemoryMap(std::unordered_map<uint64_t, size_t> &out);
     // OH ISSUE: init gpu memory limit.
     void initGpuMemoryLimit(MemoryOverflowCalllback callback, uint64_t size);
     // OH ISSUE: check whether the PID is abnormal.

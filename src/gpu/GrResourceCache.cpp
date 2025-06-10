@@ -501,6 +501,11 @@ void GrResourceCache::insertResource(GrGpuResource* resource)
     SkDEBUGCODE(++fCount;)
     fBytes += size;
 
+    auto wid = resource->getResourceTag().fWid;
+    if (wid && resource->isVkImageOrBuffer()) {
+        fUpdatedBytesOfWid[wid] += size;
+    }
+
     // OH ISSUE: memory count
     auto pid = resource->getResourceTag().fPid;
     if (pid && resource->isRealAlloc()) {
@@ -569,6 +574,15 @@ void GrResourceCache::removeResource(GrGpuResource* resource) {
 
     SkDEBUGCODE(--fCount;)
     fBytes -= size;
+
+    auto wid = resource->getResourceTag().fWid;
+    if (wid && resource->isVkImageOrBuffer()) {
+        fUpdatedBytesOfWid[wid] -= size;
+        if (fUpdatedBytesOfWid[wid] == 0) {
+            fUpdatedBytesOfWid.erase(wid);
+        }
+    }
+
 
     // OH ISSUE: memory count
     auto pid = resource->getResourceTag().fPid;
@@ -755,7 +769,16 @@ void GrResourceCache::setPurgeableResourceLimit(int purgeableMaxCount)
 // OH ISSUE: get the memory information of the updated pid.
 void GrResourceCache::getUpdatedMemoryMap(std::unordered_map<int32_t, size_t> &out)
 {
-    fUpdatedBytesOfPid.swap(out);
+    for (auto& [pid, memSize] : fUpdatedBytesOfPid) {
+        out[pid] = memSize;
+    }
+}
+
+void GrResourceCache::getWindowMemoryMap(std::unordered_map<uint64_t, size_t> &out)
+{
+    for (auto& [wid, memSize] : fUpdatedBytesOfWid) {
+        out[wid] = memSize;
+    }
 }
 
 // OH ISSUE: init gpu memory limit.
@@ -789,6 +812,19 @@ void GrResourceCache::changeByteOfPid(int32_t beforePid, int32_t afterPid,
         auto& size = fBytesOfPid[afterPid];
         size += bytes;
         fUpdatedBytesOfPid[afterPid] = size;
+    }
+}
+
+void GrResourceCache::changeByteOfWid(uint64_t beforeWid, uint64_t afterWid, size_t bytes)
+{
+    if (beforeWid) {
+        fUpdatedBytesOfWid[beforeWid] -= bytes;
+        if (fUpdatedBytesOfWid[beforeWid] == 0) {
+            fUpdatedBytesOfWid.erase(beforeWid);
+        }
+    }
+    if (afterWid) {
+        fUpdatedBytesOfWid[afterWid] += bytes;
     }
 }
 
