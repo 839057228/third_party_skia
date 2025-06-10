@@ -113,6 +113,8 @@ public:
                                                  GrVkRenderPass::AttachmentsDescriptor* desc,
                                                  GrVkRenderPass::AttachmentFlags* flags);
 
+    bool isRealAllocMem() override { return false; }
+
 protected:
     enum class CreateType {
         kDirectlyWrapped, // We need to register this in the ctor
