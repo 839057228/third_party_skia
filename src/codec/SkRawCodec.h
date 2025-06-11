@@ -15,6 +15,8 @@
 
 class SkDngImage;
 class SkStream;
+class dng_host;
+class dng_negative;
 
 /*
  *
@@ -31,6 +33,14 @@ public:
     static std::unique_ptr<SkCodec> MakeFromStream(std::unique_ptr<SkStream>, Result*);
 
     ~SkRawCodec() override;
+
+    class RawExternalData : public ExternalData{
+    public:
+        std::shared_ptr<dng_host>       fDngHost;
+        std::shared_ptr<dng_negative>   fDngNegative;
+    };
+
+    virtual std::unique_ptr<ExternalData> getExternalData() override;
 
 protected:
 

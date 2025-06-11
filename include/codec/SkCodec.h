@@ -58,6 +58,15 @@ public:
      */
     static constexpr size_t MinBufferedBytesNeeded() { return 32; }
 
+    class ExternalData {
+    public:
+        virtual ~ExternalData(){}
+    };
+    /**
+     * Provides an interface for external data, allowing subclasses to pass data that should not be immediately deleted to the outside.
+     */
+    virtual std::unique_ptr<ExternalData> getExternalData() {return nullptr;}
+
     /**
      *  Error codes for various SkCodec methods.
      */
