@@ -586,7 +586,11 @@ void SkEdgeClipper::ClipPath(const SkPath& path, const SkRect& clip, bool canCul
                 const SkPoint* quadPts = quadder.computeQuads(e.fPts, iter.conicWeight(), conicTol);
                 for (int i = 0; i < quadder.countQuads(); ++i) {
                     if (clipper.clipQuad(quadPts, clip)) {
+#ifdef SK_BUILD_FOR_OHOS
                         consume(&clipper, e.fIsNewContour && i == 0, ctx);
+#else
+                        consume(&clipper, e.fIsNewContour, ctx);
+#endif
                     }
                     quadPts += 2;
                 }
