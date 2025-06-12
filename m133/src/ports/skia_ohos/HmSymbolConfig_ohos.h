@@ -22,10 +22,8 @@ namespace skia::text {
 
 const int NO_ERROR = 0;                          // no error
 const int ERROR_CONFIG_NOT_FOUND = 1;            // the configuration document is not found
-const int ERROR_CONFIG_FORMAT_NOT_SUPPORTED = 2; // the formation of configuration is not supported
-const int ERROR_CONFIG_INVALID_VALUE_TYPE = 4;   // invalid value type in the configuration
-const int ERROR_TYPE_COUNT = 11;
 const int ERROR_CONFIG_FUN_NOT_DEFINED = 12;
+const int ERROR_CONFIG_FILE_PATH_ERROR = 13;
 
 class SK_API HmSymbolConfig_OHOS {
 public:
