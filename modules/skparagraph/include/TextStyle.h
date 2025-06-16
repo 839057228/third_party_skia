@@ -24,8 +24,8 @@ namespace textlayout {
 #ifdef OHOS_SUPPORT
 const SkScalar TEXT_BADGE_FONT_SIZE_SCALE = 0.65;
 const SkScalar TEXT_BADGE_HEIGHT_SCALE = 2.0;
-const SkScalar SUPS_BASELINE_SHIFT_SCALE = - 0.7;
-const SkScalar SUBS_BASELINE_SHIFT_SCALE = 0.2;
+const SkScalar SUPERSCRIPT_BASELINE_SHIFT_SCALE = -0.7;
+const SkScalar SUBSCRIPT_BASELINE_SHIFT_SCALE = 0.2;
 #endif
 
 static inline bool nearlyZero(SkScalar x, SkScalar tolerance = SK_ScalarNearlyZero) {
@@ -373,7 +373,7 @@ public:
 
     TextBadgeType getTextBadgeType() const { return fBadgeType; }
 
-    void setTextBadgeType(TextBadgeType badgeType);
+    void setTextBadgeType(TextBadgeType badgeType) { fBadgeType = badgeType; }
 
     SkScalar getBadgeBaseLineShift() const;
 
