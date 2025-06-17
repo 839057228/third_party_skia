@@ -5,8 +5,8 @@
 #include "modules/skshaper/include/SkShaper_harfbuzz.h"
 #include "src/base/SkUTF.h"
 #ifdef ENABLE_TEXT_ENHANCE
-#include "src/Run.h"
 #include "include/TextGlobalConfig.h"
+#include "src/Run.h"
 #include "trace.h"
 #endif
 
@@ -16,7 +16,8 @@
 
 using namespace skia_private;
 #ifdef ENABLE_TEXT_ENHANCE
-static inline SkUnichar nextUtf8Unit(const char** ptr, const char* end) {
+static inline SkUnichar nextUtf8Unit(const char** ptr, const char* end)
+{
     SkUnichar val = SkUTF::NextUTF8(ptr, end);
     return val < 0 ? 0xFFFD : val;
 }
@@ -27,19 +28,20 @@ namespace textlayout {
 constexpr int UBIDI_LTR = 0;
 #endif
 
-void OneLineShaper::commitRunBuffer(const RunInfo&) {
-
+void OneLineShaper::commitRunBuffer(const RunInfo&)
+{
     fCurrentRun->commit();
 
     auto oldUnresolvedCount = fUnresolvedBlocks.size();
-/*
-    SkDebugf("Run [%zu:%zu)\n", fCurrentRun->fTextRange.start, fCurrentRun->fTextRange.end);
-    for (size_t i = 0; i < fCurrentRun->size(); ++i) {
-        SkDebugf("[%zu] %hu %u %f\n", i, fCurrentRun->fGlyphs[i], fCurrentRun->fClusterIndexes[i], fCurrentRun->fPositions[i].fX);
-    }
-*/
+    /*
+        SkDebugf("Run [%zu:%zu)\n", fCurrentRun->fTextRange.start, fCurrentRun->fTextRange.end);
+        for (size_t i = 0; i < fCurrentRun->size(); ++i) {
+            SkDebugf("[%zu] %hu %u %f\n", i, fCurrentRun->fGlyphs[i], fCurrentRun->fClusterIndexes[i],
+       fCurrentRun->fPositions[i].fX);
+        }
+    */
     // Find all unresolved blocks
-    sortOutGlyphs([&](GlyphRange block){
+    sortOutGlyphs([&](GlyphRange block) {
         if (block.width() == 0) {
             return;
         }
@@ -57,8 +59,8 @@ void OneLineShaper::commitRunBuffer(const RunInfo&) {
             // Nothing was resolved; preserve the initial run if it makes sense
             auto& front = fUnresolvedBlocks.front();
             if (front.fRun != nullptr) {
-               unresolved.fRun = front.fRun;
-               unresolved.fGlyphs = front.fGlyphs;
+                unresolved.fRun = front.fRun;
+                unresolved.fGlyphs = front.fGlyphs;
             }
             return;
         }
@@ -68,12 +70,12 @@ void OneLineShaper::commitRunBuffer(const RunInfo&) {
 }
 
 #ifdef SK_DEBUG
-void OneLineShaper::printState() {
+void OneLineShaper::printState()
+{
     SkDebugf("Resolved: %zu\n", fResolvedBlocks.size());
     for (auto& resolved : fResolvedBlocks) {
-        if (resolved.fRun ==  nullptr) {
-            SkDebugf("[%zu:%zu) unresolved\n",
-                    resolved.fText.start, resolved.fText.end);
+        if (resolved.fRun == nullptr) {
+            SkDebugf("[%zu:%zu) unresolved\n", resolved.fText.start, resolved.fText.end);
             continue;
         }
         SkString name("???");
@@ -81,9 +83,7 @@ void OneLineShaper::printState() {
             resolved.fRun->fFont.getTypeface()->getFamilyName(&name);
         }
         SkDebugf("[%zu:%zu) ", resolved.fGlyphs.start, resolved.fGlyphs.end);
-        SkDebugf("[%zu:%zu) with %s\n",
-                resolved.fText.start, resolved.fText.end,
-                name.c_str());
+        SkDebugf("[%zu:%zu) with %s\n", resolved.fText.start, resolved.fText.end, name.c_str());
     }
 
     auto size = fUnresolvedBlocks.size();
@@ -94,7 +94,8 @@ void OneLineShaper::printState() {
 }
 #endif
 
-void OneLineShaper::fillGaps(size_t startingCount) {
+void OneLineShaper::fillGaps(size_t startingCount)
+{
     // Fill out gaps between all unresolved blocks
     TextRange resolvedTextLimits = fCurrentRun->fTextRange;
     if (!fCurrentRun->leftToRight()) {
@@ -118,7 +119,8 @@ void OneLineShaper::fillGaps(size_t startingCount) {
             prevText = unresolved.fText;
         }
 
-        TextRange resolvedText(resolvedTextStart, fCurrentRun->leftToRight() ? unresolved.fText.start : unresolved.fText.end);
+        TextRange resolvedText(
+            resolvedTextStart, fCurrentRun->leftToRight() ? unresolved.fText.start : unresolved.fText.end);
         if (resolvedText.width() > 0) {
             if (!fCurrentRun->leftToRight()) {
                 std::swap(resolvedText.start, resolvedText.end);
@@ -140,12 +142,10 @@ void OneLineShaper::fillGaps(size_t startingCount) {
             }
         }
         resolvedGlyphsStart = unresolved.fGlyphs.end;
-        resolvedTextStart =  fCurrentRun->leftToRight()
-                                ? unresolved.fText.end
-                                : unresolved.fText.start;
+        resolvedTextStart = fCurrentRun->leftToRight() ? unresolved.fText.end : unresolved.fText.start;
     }
 
-    TextRange resolvedText(resolvedTextStart,resolvedTextLimits.end);
+    TextRange resolvedText(resolvedTextStart, resolvedTextLimits.end);
     if (resolvedText.width() > 0) {
         if (!fCurrentRun->leftToRight()) {
             std::swap(resolvedText.start, resolvedText.end);
@@ -163,10 +163,10 @@ void OneLineShaper::fillGaps(size_t startingCount) {
 // 3. charStart flag has kCombine.
 // one of the above conditions is met, will return true.
 // anything else, return false.
-bool OneLineShaper::isUnresolvedCombineGlyphRange(std::shared_ptr<Run> run, size_t glyphStart, size_t glyphEnd,
-    size_t charStart) const {
-    if (run == nullptr ||
-        (fParagraph != nullptr && !fParagraph->codeUnitHasProperty(charStart, SkUnicode::kCombine))) {
+bool OneLineShaper::isUnresolvedCombineGlyphRange(
+    std::shared_ptr<Run> run, size_t glyphStart, size_t glyphEnd, size_t charStart) const
+{
+    if (run == nullptr || (fParagraph != nullptr && !fParagraph->codeUnitHasProperty(charStart, SkUnicode::kCombine))) {
         return true;
     }
     size_t iterGlyphEnd = std::min(run->size(), glyphEnd);
@@ -183,7 +183,8 @@ bool OneLineShaper::isUnresolvedCombineGlyphRange(std::shared_ptr<Run> run, size
 // extract resolvedBlock(which isUnresolvedGlyphRange is false), emplace back to stagedUnresolvedBlocks.
 // the rest block emplace back to fUnresolvedBlocks without run.
 void OneLineShaper::splitUnresolvedBlockAndStageResolvedSubBlock(
-    std::deque<RunBlock>& stagedUnresolvedBlocks, const RunBlock& unresolvedBlock) {
+    std::deque<RunBlock>& stagedUnresolvedBlocks, const RunBlock& unresolvedBlock)
+{
     if (unresolvedBlock.fRun == nullptr) {
         return;
     }
@@ -191,9 +192,9 @@ void OneLineShaper::splitUnresolvedBlockAndStageResolvedSubBlock(
     bool hasUnresolvedText = false;
     size_t curTextStart = EMPTY_INDEX;
     size_t curGlyphEdge = EMPTY_INDEX;
-    run->iterateGlyphRangeInTextOrder(unresolvedBlock.fGlyphs,
-        [&stagedUnresolvedBlocks, &hasUnresolvedText, &curTextStart, &curGlyphEdge, run, this]
-        (size_t glyphStart, size_t glyphEnd, size_t charStart, size_t charEnd) {
+    run->iterateGlyphRangeInTextOrder(
+        unresolvedBlock.fGlyphs, [&stagedUnresolvedBlocks, &hasUnresolvedText, &curTextStart, &curGlyphEdge, run, this](
+                                     size_t glyphStart, size_t glyphEnd, size_t charStart, size_t charEnd) {
             if (!isUnresolvedCombineGlyphRange(run, glyphStart, glyphEnd, charStart)) {
                 if (curTextStart == EMPTY_INDEX) {
                     curTextStart = charStart;
@@ -236,7 +237,8 @@ void OneLineShaper::splitUnresolvedBlockAndStageResolvedSubBlock(
 
 // shape unresolved text separately.
 void OneLineShaper::shapeUnresolvedTextSeparatelyFromUnresolvedBlock(
-    const TextStyle& textStyle, const TypefaceVisitor& visitor) {
+    const TextStyle& textStyle, const TypefaceVisitor& visitor)
+{
     if (fUnresolvedBlocks.empty()) {
         return;
     }
@@ -265,7 +267,8 @@ void OneLineShaper::shapeUnresolvedTextSeparatelyFromUnresolvedBlock(
 }
 #endif
 
-void OneLineShaper::finish(const Block& block, SkScalar height, SkScalar& advanceX) {
+void OneLineShaper::finish(const Block& block, SkScalar height, SkScalar& advanceX)
+{
     auto blockText = block.fRange;
 
     // Add all unresolved blocks to resolved blocks
@@ -282,14 +285,11 @@ void OneLineShaper::finish(const Block& block, SkScalar height, SkScalar& advanc
 
     // Sort all pieces by text
     std::sort(fResolvedBlocks.begin(), fResolvedBlocks.end(),
-              [](const RunBlock& a, const RunBlock& b) {
-                return a.fText.start < b.fText.start;
-              });
+        [](const RunBlock& a, const RunBlock& b) { return a.fText.start < b.fText.start; });
 
     // Go through all of them
     size_t lastTextEnd = blockText.start;
     for (auto& resolvedBlock : fResolvedBlocks) {
-
         if (resolvedBlock.fText.end <= blockText.start) {
             continue;
         }
@@ -302,8 +302,8 @@ void OneLineShaper::finish(const Block& block, SkScalar height, SkScalar& advanc
         auto glyphs = resolvedBlock.fGlyphs;
         auto text = resolvedBlock.fText;
         if (lastTextEnd != text.start) {
-            SkDEBUGF("Text ranges mismatch: ...:%zu] - [%zu:%zu] (%zu-%zu)\n",
-                     lastTextEnd, text.start, text.end,  glyphs.start, glyphs.end);
+            SkDEBUGF("Text ranges mismatch: ...:%zu] - [%zu:%zu] (%zu-%zu)\n", lastTextEnd, text.start, text.end,
+                glyphs.start, glyphs.end);
             SkASSERT(false);
         }
         lastTextEnd = text.end;
@@ -319,29 +319,15 @@ void OneLineShaper::finish(const Block& block, SkScalar height, SkScalar& advanc
         }
 
         auto runAdvance = SkVector::Make(run->posX(glyphs.end) - run->posX(glyphs.start), run->fAdvance.fY);
-        const SkShaper::RunHandler::RunInfo info = {
-                run->fFont,
-                run->fBidiLevel,
-                runAdvance,
-                glyphs.width(),
-                SkShaper::RunHandler::Range(text.start - run->fClusterStart, text.width())
-        };
-        this->fParagraph->fRuns.emplace_back(
-                    this->fParagraph,
-                    info,
-                    run->fClusterStart,
-                    height,
-                    block.fStyle.getHalfLeading(),
-                    block.fStyle.getBaselineShift(),
-                    this->fParagraph->fRuns.size(),
-                    advanceX
-                );
+        const SkShaper::RunHandler::RunInfo info = { run->fFont, run->fBidiLevel, runAdvance, glyphs.width(),
+            SkShaper::RunHandler::Range(text.start - run->fClusterStart, text.width()) };
+        this->fParagraph->fRuns.emplace_back(this->fParagraph, info, run->fClusterStart, height,
+            block.fStyle.getHalfLeading(), block.fStyle.getBaselineShift(), this->fParagraph->fRuns.size(), advanceX);
         auto piece = &this->fParagraph->fRuns.back();
 
         // TODO: Optimize copying
-        SkPoint zero = {run->fPositions[glyphs.start].fX, 0};
+        SkPoint zero = { run->fPositions[glyphs.start].fX, 0 };
         for (size_t i = glyphs.start; i <= glyphs.end; ++i) {
-
             auto index = i - glyphs.start;
             if (i < glyphs.end) {
                 // There are only n glyphs in a run, not n+1.
@@ -378,45 +364,41 @@ void OneLineShaper::finish(const Block& block, SkScalar height, SkScalar& advanc
 }
 
 // Make it [left:right) regardless of a text direction
-TextRange OneLineShaper::normalizeTextRange(GlyphRange glyphRange) {
-
+TextRange OneLineShaper::normalizeTextRange(GlyphRange glyphRange)
+{
     if (fCurrentRun->leftToRight()) {
         return TextRange(clusterIndex(glyphRange.start), clusterIndex(glyphRange.end));
     } else {
         return TextRange(clusterIndex(glyphRange.end - 1),
-                glyphRange.start > 0
-                ? clusterIndex(glyphRange.start - 1)
-                : fCurrentRun->fTextRange.end);
+            glyphRange.start > 0 ? clusterIndex(glyphRange.start - 1) : fCurrentRun->fTextRange.end);
     }
 }
 
-void OneLineShaper::addFullyResolved() {
+void OneLineShaper::addFullyResolved()
+{
     if (this->fCurrentRun->size() == 0) {
         return;
     }
-    RunBlock resolved(fCurrentRun,
-                      this->fCurrentRun->fTextRange,
-                      GlyphRange(0, this->fCurrentRun->size()),
-                      this->fCurrentRun->size());
+    RunBlock resolved(fCurrentRun, this->fCurrentRun->fTextRange, GlyphRange(0, this->fCurrentRun->size()),
+        this->fCurrentRun->size());
     fResolvedBlocks.emplace_back(resolved);
 }
 
-void OneLineShaper::addUnresolvedWithRun(GlyphRange glyphRange) {
+void OneLineShaper::addUnresolvedWithRun(GlyphRange glyphRange)
+{
     auto extendedText = this->clusteredText(glyphRange); // It also modifies glyphRange if needed
     RunBlock unresolved(fCurrentRun, extendedText, glyphRange, 0);
     if (unresolved.fGlyphs.width() == fCurrentRun->size()) {
         SkASSERT(unresolved.fText.width() == fCurrentRun->fTextRange.width());
     } else if (!fUnresolvedBlocks.empty()) {
         auto& lastUnresolved = fUnresolvedBlocks.back();
-        if (lastUnresolved.fRun != nullptr &&
-            lastUnresolved.fRun->fIndex == fCurrentRun->fIndex) {
-
+        if (lastUnresolved.fRun != nullptr && lastUnresolved.fRun->fIndex == fCurrentRun->fIndex) {
             if (lastUnresolved.fText.end == unresolved.fText.start) {
-              // Two pieces next to each other - can join them
-              lastUnresolved.fText.end = unresolved.fText.end;
-              lastUnresolved.fGlyphs.end = glyphRange.end;
-              return;
-            } else if(lastUnresolved.fText == unresolved.fText) {
+                // Two pieces next to each other - can join them
+                lastUnresolved.fText.end = unresolved.fText.end;
+                lastUnresolved.fGlyphs.end = glyphRange.end;
+                return;
+            } else if (lastUnresolved.fText == unresolved.fText) {
                 // Nothing was resolved; ignore it
                 return;
             } else if (lastUnresolved.fText.contains(unresolved.fText)) {
@@ -436,13 +418,12 @@ void OneLineShaper::addUnresolvedWithRun(GlyphRange glyphRange) {
 
 // Glue whitespaces to the next/prev unresolved blocks
 // (so we don't have chinese text with english whitespaces broken into millions of tiny runs)
-void OneLineShaper::sortOutGlyphs(std::function<void(GlyphRange)>&& sortOutUnresolvedBLock) {
-
+void OneLineShaper::sortOutGlyphs(std::function<void(GlyphRange)>&& sortOutUnresolvedBLock)
+{
     GlyphRange block = EMPTY_RANGE;
     bool graphemeResolved = false;
     TextIndex graphemeStart = EMPTY_INDEX;
     for (size_t i = 0; i < fCurrentRun->size(); ++i) {
-
         ClusterIndex ci = clusterIndex(i);
         // Removing all pretty optimizations for whitespaces
         // because they get in a way of grapheme rounding
@@ -453,8 +434,7 @@ void OneLineShaper::sortOutGlyphs(std::function<void(GlyphRange)>&& sortOutUnres
         if ((fCurrentRun->leftToRight() ? gi > graphemeStart : gi < graphemeStart) || graphemeStart == EMPTY_INDEX) {
             // This is the Flutter change
             // Do not count control codepoints as unresolved
-            bool isControl8 = fParagraph->codeUnitHasProperty(ci,
-                                                              SkUnicode::CodeUnitFlags::kControl);
+            bool isControl8 = fParagraph->codeUnitHasProperty(ci, SkUnicode::CodeUnitFlags::kControl);
             // We only count glyph resolved if all the glyphs in its grapheme are resolved
             graphemeResolved = glyph != 0 || isControl8;
             graphemeStart = gi;
@@ -491,16 +471,17 @@ void OneLineShaper::sortOutGlyphs(std::function<void(GlyphRange)>&& sortOutUnres
 }
 
 #ifdef ENABLE_TEXT_ENHANCE
-BlockRange OneLineShaper::generateBlockRange(const Block& block, const TextRange& textRange) {
+BlockRange OneLineShaper::generateBlockRange(const Block& block, const TextRange& textRange)
+{
     size_t start = std::max(block.fRange.start, textRange.start);
     size_t end = std::min(block.fRange.end, textRange.end);
     return BlockRange(start, end);
 }
 #endif
 
-void OneLineShaper::iterateThroughFontStyles(TextRange textRange,
-                                             SkSpan<Block> styleSpan,
-                                             const ShapeSingleFontVisitor& visitor) {
+void OneLineShaper::iterateThroughFontStyles(
+    TextRange textRange, SkSpan<Block> styleSpan, const ShapeSingleFontVisitor& visitor)
+{
     Block combinedBlock;
     TArray<SkShaper::Feature> features;
 
@@ -510,19 +491,14 @@ void OneLineShaper::iterateThroughFontStyles(TextRange textRange,
                 SkDEBUGF("Incorrect font feature: %s=%d\n", ff.fName.c_str(), ff.fValue);
                 continue;
             }
-            SkShaper::Feature feature = {
-                SkSetFourByteTag(ff.fName[0], ff.fName[1], ff.fName[2], ff.fName[3]),
-                SkToU32(ff.fValue),
-                block.fRange.start,
-                block.fRange.end
-            };
+            SkShaper::Feature feature = { SkSetFourByteTag(ff.fName[0], ff.fName[1], ff.fName[2], ff.fName[3]),
+                SkToU32(ff.fValue), block.fRange.start, block.fRange.end };
             features.emplace_back(feature);
         }
         // Disable ligatures if letter spacing is enabled.
         if (block.fStyle.getLetterSpacing() > 0) {
-            features.emplace_back(SkShaper::Feature{
-                SkSetFourByteTag('l', 'i', 'g', 'a'), 0, block.fRange.start, block.fRange.end
-            });
+            features.emplace_back(
+                SkShaper::Feature { SkSetFourByteTag('l', 'i', 'g', 'a'), 0, block.fRange.start, block.fRange.end });
         }
     };
 
@@ -555,20 +531,21 @@ void OneLineShaper::iterateThroughFontStyles(TextRange textRange,
 
     visitor(combinedBlock, features);
 #ifdef SK_DEBUG
-    //printState();
+    // printState();
 #endif
 }
 
 #ifdef ENABLE_TEXT_ENHANCE
-void OneLineShaper::matchResolvedFontsFindTypeface(const TextStyle& textStyle, std::shared_ptr<RSTypeface>& typeface,
-    SkUnichar& unicode) {
+void OneLineShaper::matchResolvedFontsFindTypeface(
+    const TextStyle& textStyle, std::shared_ptr<RSTypeface>& typeface, SkUnichar& unicode)
+{
     FontKey fontKey(unicode, textStyle.getFontStyle(), textStyle.getLocale());
     auto found = fFallbackFonts.find(fontKey);
     if (found != fFallbackFonts.end()) {
         typeface = found->second;
     } else {
-        typeface = fParagraph->fFontCollection->defaultFallback(
-            unicode, textStyle.getFontStyle(), textStyle.getLocale());
+        typeface =
+            fParagraph->fFontCollection->defaultFallback(unicode, textStyle.getFontStyle(), textStyle.getLocale());
         if (typeface == nullptr) {
             // There is no fallback font for this character, so move on to the next character.
             return;
@@ -577,8 +554,9 @@ void OneLineShaper::matchResolvedFontsFindTypeface(const TextStyle& textStyle, s
     }
 }
 
-void OneLineShaper::matchResolvedFontsByUnicode(const TextStyle& textStyle, const TypefaceVisitor& visitor,
-    std::vector<RunBlock>& hopelessBlocks) {
+void OneLineShaper::matchResolvedFontsByUnicode(
+    const TextStyle& textStyle, const TypefaceVisitor& visitor, std::vector<RunBlock>& hopelessBlocks)
+{
     auto unresolvedRange = fUnresolvedBlocks.front().fText;
     auto unresolvedText = fParagraph->text(unresolvedRange);
     const char* ch = unresolvedText.begin();
@@ -642,8 +620,8 @@ void OneLineShaper::matchResolvedFontsByUnicode(const TextStyle& textStyle, cons
         }
     }
 }
-void OneLineShaper::matchResolvedFonts(const TextStyle& textStyle,
-                                       const TypefaceVisitor& visitor) {
+void OneLineShaper::matchResolvedFonts(const TextStyle& textStyle, const TypefaceVisitor& visitor)
+{
     std::vector<std::shared_ptr<RSTypeface>> typefaces = fParagraph->fFontCollection->findTypefaces(
         textStyle.getFontFamilies(), textStyle.getFontStyle(), textStyle.getFontArguments());
     for (const auto& typeface : typefaces) {
@@ -668,9 +646,10 @@ void OneLineShaper::matchResolvedFonts(const TextStyle& textStyle,
     }
 }
 #else
-void OneLineShaper::matchResolvedFonts(const TextStyle& textStyle,
-                                       const TypefaceVisitor& visitor) {
-    std::vector<sk_sp<SkTypeface>> typefaces = fParagraph->fFontCollection->findTypefaces(textStyle.getFontFamilies(), textStyle.getFontStyle(), textStyle.getFontArguments());
+void OneLineShaper::matchResolvedFonts(const TextStyle& textStyle, const TypefaceVisitor& visitor)
+{
+    std::vector<sk_sp<SkTypeface>> typefaces = fParagraph->fFontCollection->findTypefaces(
+        textStyle.getFontFamilies(), textStyle.getFontStyle(), textStyle.getFontArguments());
 
     for (const auto& typeface : typefaces) {
         if (visitor(typeface) == Resolved::Everything) {
@@ -704,10 +683,8 @@ void OneLineShaper::matchResolvedFonts(const TextStyle& textStyle,
                 SkUnichar emojiStart = -1;
                 // We may loop until we find a new codepoint/emoji run
                 while (ch != unresolvedText.end()) {
-                  emojiStart = OneLineShaper::getEmojiSequenceStart(
-                                                fParagraph->fUnicode.get(),
-                                                &ch,
-                                                unresolvedText.end());
+                    emojiStart =
+                        OneLineShaper::getEmojiSequenceStart(fParagraph->fUnicode.get(), &ch, unresolvedText.end());
                     if (emojiStart != -1) {
                         // We do not keep a cache of emoji runs, but we need to move the cursor
                         break;
@@ -732,18 +709,14 @@ void OneLineShaper::matchResolvedFonts(const TextStyle& textStyle,
                     }
                     if (typeface == nullptr) {
                         typeface = fParagraph->fFontCollection->defaultFallback(
-                                                    codepoint,
-                                                    textStyle.getFontStyle(),
-                                                    textStyle.getLocale());
+                            codepoint, textStyle.getFontStyle(), textStyle.getLocale());
                         if (typeface != nullptr) {
                             fFallbackFonts.set(fontKey, typeface);
                         }
                     }
                 } else {
                     typeface = fParagraph->fFontCollection->defaultEmojiFallback(
-                                                emojiStart,
-                                                textStyle.getFontStyle(),
-                                                textStyle.getLocale());
+                        emojiStart, textStyle.getFontStyle(), textStyle.getLocale());
                 }
 
                 if (typeface == nullptr) {
@@ -789,13 +762,12 @@ void OneLineShaper::matchResolvedFonts(const TextStyle& textStyle,
 }
 #endif
 
-bool OneLineShaper::iterateThroughShapingRegions(const ShapeVisitor& shape) {
-
+bool OneLineShaper::iterateThroughShapingRegions(const ShapeVisitor& shape)
+{
     size_t bidiIndex = 0;
 
     SkScalar advanceX = 0;
     for (auto& placeholder : fParagraph->fPlaceholders) {
-
         if (placeholder.fTextBefore.width() > 0) {
             // Shape the text by bidi regions
             while (bidiIndex < fParagraph->fBidiRegions.size()) {
@@ -827,18 +799,16 @@ bool OneLineShaper::iterateThroughShapingRegions(const ShapeVisitor& shape) {
         }
 
 #ifdef ENABLE_TEXT_ENHANCE
-        std::vector<std::shared_ptr<RSTypeface>> typefaces = fParagraph->fFontCollection->findTypefaces(
-            placeholder.fTextStyle.getFontFamilies(),
-            placeholder.fTextStyle.getFontStyle(),
-            placeholder.fTextStyle.getFontArguments());
+        std::vector<std::shared_ptr<RSTypeface>> typefaces =
+            fParagraph->fFontCollection->findTypefaces(placeholder.fTextStyle.getFontFamilies(),
+                placeholder.fTextStyle.getFontStyle(), placeholder.fTextStyle.getFontArguments());
         std::shared_ptr<RSTypeface> typeface = typefaces.empty() ? nullptr : typefaces.front();
         RSFont font(typeface, placeholder.fTextStyle.getFontSize(), 1, 0);
 #else
         // Get the placeholder font
-        std::vector<sk_sp<SkTypeface>> typefaces = fParagraph->fFontCollection->findTypefaces(
-            placeholder.fTextStyle.getFontFamilies(),
-            placeholder.fTextStyle.getFontStyle(),
-            placeholder.fTextStyle.getFontArguments());
+        std::vector<sk_sp<SkTypeface>> typefaces =
+            fParagraph->fFontCollection->findTypefaces(placeholder.fTextStyle.getFontFamilies(),
+                placeholder.fTextStyle.getFontStyle(), placeholder.fTextStyle.getFontArguments());
         sk_sp<SkTypeface> typeface = typefaces.empty() ? nullptr : typefaces.front();
         SkFont font(typeface, placeholder.fTextStyle.getFontSize());
 #endif
@@ -847,28 +817,17 @@ bool OneLineShaper::iterateThroughShapingRegions(const ShapeVisitor& shape) {
 #ifdef ENABLE_TEXT_ENHANCE
         uint8_t bidiLevel = UBIDI_LTR;
 #else
-        uint8_t bidiLevel = (bidiIndex < fParagraph->fBidiRegions.size())
-            ? fParagraph->fBidiRegions[bidiIndex].level
-            : 2;
+        uint8_t bidiLevel =
+            (bidiIndex < fParagraph->fBidiRegions.size()) ? fParagraph->fBidiRegions[bidiIndex].level : 2;
 #endif
-        const SkShaper::RunHandler::RunInfo runInfo = {
-            font,
-            bidiLevel,
-            SkPoint::Make(placeholder.fStyle.fWidth, placeholder.fStyle.fHeight),
-            1,
-            SkShaper::RunHandler::Range(0, placeholder.fRange.width())
-        };
-        auto& run = fParagraph->fRuns.emplace_back(this->fParagraph,
-                                       runInfo,
-                                       placeholder.fRange.start,
-                                       0.0f,
-                                       0.0f,
-                                       false,
-                                       fParagraph->fRuns.size(),
-                                       advanceX);
+        const SkShaper::RunHandler::RunInfo runInfo = { font, bidiLevel,
+            SkPoint::Make(placeholder.fStyle.fWidth, placeholder.fStyle.fHeight), 1,
+            SkShaper::RunHandler::Range(0, placeholder.fRange.width()) };
+        auto& run = fParagraph->fRuns.emplace_back(
+            this->fParagraph, runInfo, placeholder.fRange.start, 0.0f, 0.0f, false, fParagraph->fRuns.size(), advanceX);
 
         run.fPositions[0] = { advanceX, 0 };
-        run.fOffsets[0] = {0, 0};
+        run.fOffsets[0] = { 0, 0 };
         run.fClusterIndexes[0] = 0;
         run.fPlaceholderIndex = &placeholder - fParagraph->fPlaceholders.begin();
         advanceX += placeholder.fStyle.fWidth;
@@ -876,7 +835,8 @@ bool OneLineShaper::iterateThroughShapingRegions(const ShapeVisitor& shape) {
     return true;
 }
 
-bool OneLineShaper::shape() {
+bool OneLineShaper::shape()
+{
 #ifdef ENABLE_TEXT_ENHANCE
     TEXT_TRACE_FUNC();
 #endif
@@ -884,44 +844,42 @@ bool OneLineShaper::shape() {
     // (by place holders, possibly, by hard line breaks or tabs, too)
     auto limitlessWidth = std::numeric_limits<SkScalar>::max();
 
-    auto result = iterateThroughShapingRegions(
-            [this, limitlessWidth]
-            (TextRange textRange, SkSpan<Block> styleSpan, SkScalar& advanceX, TextIndex textStart, uint8_t defaultBidiLevel) {
+    auto result = iterateThroughShapingRegions([this, limitlessWidth](TextRange textRange, SkSpan<Block> styleSpan,
+                                                   SkScalar& advanceX, TextIndex textStart, uint8_t defaultBidiLevel) {
 
-        // Set up the shaper and shape the next
+    // Set up the shaper and shape the next
 #ifdef ENABLE_TEXT_ENHANCE
-        auto shaper = SkShapers::HB::ShapeDontWrapOrReorder(fParagraph->fUnicode,
-            RSFontMgr::CreateDefaultFontMgr());
+        auto shaper = SkShapers::HB::ShapeDontWrapOrReorder(fParagraph->fUnicode, RSFontMgr::CreateDefaultFontMgr());
 #else
         auto shaper = SkShapers::HB::ShapeDontWrapOrReorder(fParagraph->fUnicode,
-                                                            SkFontMgr::RefEmpty());  // no fallback
+            SkFontMgr::RefEmpty()); // no fallback
 #endif
-		if (shaper == nullptr) {
+        if (shaper == nullptr) {
             // For instance, loadICU does not work. We have to stop the process
             return false;
         }
 
         iterateThroughFontStyles(textRange, styleSpan,
-                [this, &shaper, defaultBidiLevel, limitlessWidth, &advanceX]
-                (Block block, TArray<SkShaper::Feature> features) {
-            auto blockSpan = SkSpan<Block>(&block, 1);
+            [this, &shaper, defaultBidiLevel, limitlessWidth, &advanceX](
+                Block block, TArray<SkShaper::Feature> features) {
+                auto blockSpan = SkSpan<Block>(&block, 1);
 
-            // Start from the beginning (hoping that it's a simple case one block - one run)
-            fHeight = block.fStyle.getHeightOverride() ? block.fStyle.getHeight() : 0;
-            fUseHalfLeading = block.fStyle.getHalfLeading();
-            fBaselineShift = block.fStyle.getBaselineShift();
-            fAdvance = SkVector::Make(advanceX, 0);
-            fCurrentText = block.fRange;
-            fUnresolvedBlocks.emplace_back(RunBlock(block.fRange));
+                // Start from the beginning (hoping that it's a simple case one block - one run)
+                fHeight = block.fStyle.getHeightOverride() ? block.fStyle.getHeight() : 0;
+                fUseHalfLeading = block.fStyle.getHalfLeading();
+                fBaselineShift = block.fStyle.getBaselineShift();
+                fAdvance = SkVector::Make(advanceX, 0);
+                fCurrentText = block.fRange;
+                fUnresolvedBlocks.emplace_back(RunBlock(block.fRange));
 
 #ifdef ENABLE_TEXT_ENHANCE
-            auto typefaceVisitor = [&](std::shared_ptr<RSTypeface> typeface) {
-                // Create one more font to try
-                RSFont font(std::move(typeface), block.fStyle.getFontSize(), 1, 0);
-                font.SetEdging(RSDrawing::FontEdging::ANTI_ALIAS);
-                font.SetHinting(RSDrawing::FontHinting::NONE);
-                font.SetSubpixel(true);
-                font.SetBaselineSnap(false);
+                auto typefaceVisitor = [&](std::shared_ptr<RSTypeface> typeface) {
+                    // Create one more font to try
+                    RSFont font(std::move(typeface), block.fStyle.getFontSize(), 1, 0);
+                    font.SetEdging(RSDrawing::FontEdging::ANTI_ALIAS);
+                    font.SetHinting(RSDrawing::FontHinting::NONE);
+                    font.SetSubpixel(true);
+                    font.SetBaselineSnap(false);
 #else
             this->matchResolvedFonts(block.fStyle, [&](sk_sp<SkTypeface> typeface) {
                 SkFont font(std::move(typeface), block.fStyle.getFontSize());
@@ -931,23 +889,20 @@ bool OneLineShaper::shape() {
                 font.setBaselineSnap(false);
 #endif // ENABLE_TEXT_ENHANCE
 
-
 #ifdef ENABLE_TEXT_ENHANCE
-                scaleFontWithCompressionConfig(font, ScaleOP::COMPRESS);
+                    scaleFontWithCompressionConfig(font, ScaleOP::COMPRESS);
 #endif
                 // Apply fake bold and/or italic settings to the font if the
                 // typeface's attributes do not match the intended font style.
 #ifdef ENABLE_TEXT_ENHANCE
-                int wantedWeight = block.fStyle.getFontStyle().GetWeight();
-                bool isCustomSymbol = block.fStyle.isCustomSymbol();
-                bool fakeBold =
-                    wantedWeight >= RSFontStyle::SEMI_BOLD_WEIGHT && !isCustomSymbol &&
-                    wantedWeight - font.GetTypeface()->GetFontStyle().GetWeight() >= 200;
-                bool fakeItalic =
-                    block.fStyle.getFontStyle().GetSlant() == RSFontStyle::ITALIC_SLANT &&
-                    font.GetTypeface()->GetFontStyle().GetSlant() != RSFontStyle::ITALIC_SLANT;
-                font.SetEmbolden(fakeBold);
-                font.SetSkewX(fakeItalic ? -SK_Scalar1 / 4 : 0);
+                    int wantedWeight = block.fStyle.getFontStyle().GetWeight();
+                    bool isCustomSymbol = block.fStyle.isCustomSymbol();
+                    bool fakeBold = wantedWeight >= RSFontStyle::SEMI_BOLD_WEIGHT && !isCustomSymbol &&
+                                    wantedWeight - font.GetTypeface()->GetFontStyle().GetWeight() >= 200;
+                    bool fakeItalic = block.fStyle.getFontStyle().GetSlant() == RSFontStyle::ITALIC_SLANT &&
+                                      font.GetTypeface()->GetFontStyle().GetSlant() != RSFontStyle::ITALIC_SLANT;
+                    font.SetEmbolden(fakeBold);
+                    font.SetSkewX(fakeItalic ? -SK_Scalar1 / 4 : 0);
 #else
                 int wantedWeight = block.fStyle.getFontStyle().weight();
                 bool fakeBold =
@@ -960,66 +915,64 @@ bool OneLineShaper::shape() {
                 font.setSkewX(fakeItalic ? -SK_Scalar1 / 4 : 0);
 #endif
 
-                // Walk through all the currently unresolved blocks
-                // (ignoring those that appear later)
-                auto resolvedCount = fResolvedBlocks.size();
-                auto unresolvedCount = fUnresolvedBlocks.size();
-                while (unresolvedCount-- > 0) {
-                    auto unresolvedRange = fUnresolvedBlocks.front().fText;
-                    if (unresolvedRange == EMPTY_TEXT) {
-                        // Duplicate blocks should be ignored
-                        fUnresolvedBlocks.pop_front();
-                        continue;
-                    }
-                    auto unresolvedText = fParagraph->text(unresolvedRange);
-
-                    SkShaper::TrivialFontRunIterator fontIter(font, unresolvedText.size());
-                    LangIterator langIter(unresolvedText, blockSpan,
-                                      fParagraph->paragraphStyle().getTextStyle());
-                    SkShaper::TrivialBiDiRunIterator bidiIter(defaultBidiLevel, unresolvedText.size());
-                    auto scriptIter = SkShapers::HB::ScriptRunIterator(unresolvedText.begin(),
-                                                                       unresolvedText.size());
-                    fCurrentText = unresolvedRange;
-
-                    // Map the block's features to subranges within the unresolved range.
-                    TArray<SkShaper::Feature> adjustedFeatures(features.size());
-                    for (const SkShaper::Feature& feature : features) {
-                        SkRange<size_t> featureRange(feature.start, feature.end);
-                        if (unresolvedRange.intersects(featureRange)) {
-                            SkRange<size_t> adjustedRange = unresolvedRange.intersection(featureRange);
-                            adjustedRange.Shift(-static_cast<std::make_signed_t<size_t>>(unresolvedRange.start));
-                            adjustedFeatures.push_back({feature.tag, feature.value, adjustedRange.start, adjustedRange.end});
+                    // Walk through all the currently unresolved blocks
+                    // (ignoring those that appear later)
+                    auto resolvedCount = fResolvedBlocks.size();
+                    auto unresolvedCount = fUnresolvedBlocks.size();
+                    while (unresolvedCount-- > 0) {
+                        auto unresolvedRange = fUnresolvedBlocks.front().fText;
+                        if (unresolvedRange == EMPTY_TEXT) {
+                            // Duplicate blocks should be ignored
+                            fUnresolvedBlocks.pop_front();
+                            continue;
                         }
+                        auto unresolvedText = fParagraph->text(unresolvedRange);
+
+                        SkShaper::TrivialFontRunIterator fontIter(font, unresolvedText.size());
+                        LangIterator langIter(unresolvedText, blockSpan, fParagraph->paragraphStyle().getTextStyle());
+                        SkShaper::TrivialBiDiRunIterator bidiIter(defaultBidiLevel, unresolvedText.size());
+                        auto scriptIter =
+                            SkShapers::HB::ScriptRunIterator(unresolvedText.begin(), unresolvedText.size());
+                        fCurrentText = unresolvedRange;
+
+                        // Map the block's features to subranges within the unresolved range.
+                        TArray<SkShaper::Feature> adjustedFeatures(features.size());
+                        for (const SkShaper::Feature& feature : features) {
+                            SkRange<size_t> featureRange(feature.start, feature.end);
+                            if (unresolvedRange.intersects(featureRange)) {
+                                SkRange<size_t> adjustedRange = unresolvedRange.intersection(featureRange);
+                                adjustedRange.Shift(-static_cast<std::make_signed_t<size_t>>(unresolvedRange.start));
+                                adjustedFeatures.push_back(
+                                    { feature.tag, feature.value, adjustedRange.start, adjustedRange.end });
+                            }
+                        }
+
+                        shaper->shape(unresolvedText.begin(), unresolvedText.size(), fontIter, bidiIter, *scriptIter,
+                            langIter, adjustedFeatures.data(), adjustedFeatures.size(), limitlessWidth, this);
+
+                        // Take off the queue the block we tried to resolved -
+                        // whatever happened, we have now smaller pieces of it to deal with
+                        fUnresolvedBlocks.pop_front();
                     }
 
-                    shaper->shape(unresolvedText.begin(), unresolvedText.size(),
-                            fontIter, bidiIter,*scriptIter, langIter,
-                            adjustedFeatures.data(), adjustedFeatures.size(),
-                            limitlessWidth, this);
-
-                    // Take off the queue the block we tried to resolved -
-                    // whatever happened, we have now smaller pieces of it to deal with
-                    fUnresolvedBlocks.pop_front();
-                }
-
-                if (fUnresolvedBlocks.empty()) {
-                    // In some cases it does not mean everything
-                    // (when we excluded some hopeless blocks from the list)
-                    return Resolved::Everything;
-                } else if (resolvedCount < fResolvedBlocks.size()) {
-                    return Resolved::Something;
-                } else {
-                    return Resolved::Nothing;
-                }
+                    if (fUnresolvedBlocks.empty()) {
+                        // In some cases it does not mean everything
+                        // (when we excluded some hopeless blocks from the list)
+                        return Resolved::Everything;
+                    } else if (resolvedCount < fResolvedBlocks.size()) {
+                        return Resolved::Something;
+                    } else {
+                        return Resolved::Nothing;
+                    }
 #ifdef ENABLE_TEXT_ENHANCE
-            };
-            this->matchResolvedFonts(block.fStyle, typefaceVisitor);
-            this->shapeUnresolvedTextSeparatelyFromUnresolvedBlock(block.fStyle, typefaceVisitor);
+                };
+                this->matchResolvedFonts(block.fStyle, typefaceVisitor);
+                this->shapeUnresolvedTextSeparatelyFromUnresolvedBlock(block.fStyle, typefaceVisitor);
 #else
             });
 #endif
-            this->finish(block, fHeight, advanceX);
-        });
+                this->finish(block, fHeight, advanceX);
+            });
 
         return true;
     });
@@ -1028,7 +981,8 @@ bool OneLineShaper::shape() {
 }
 
 #ifdef ENABLE_TEXT_ENHANCE
-void OneLineShaper::adjustRange(GlyphRange& glyphs, TextRange& textRange) {
+void OneLineShaper::adjustRange(GlyphRange& glyphs, TextRange& textRange)
+{
     if (fCurrentRun->leftToRight()) {
         while (glyphs.start > 0 && clusterIndex(glyphs.start) > textRange.start) {
             glyphs.start--;
@@ -1067,18 +1021,16 @@ void OneLineShaper::adjustRange(GlyphRange& glyphs, TextRange& textRange) {
 #endif
 
 // When we extend TextRange to the grapheme edges, we also extend glyphs range
-TextRange OneLineShaper::clusteredText(GlyphRange& glyphs) {
-
+TextRange OneLineShaper::clusteredText(GlyphRange& glyphs)
+{
     enum class Dir { left, right };
     enum class Pos { inclusive, exclusive };
 
     // [left: right)
     auto findBaseChar = [&](TextIndex index, Dir dir) -> TextIndex {
-
         if (dir == Dir::right) {
             while (index < fCurrentRun->fTextRange.end) {
-                if (this->fParagraph->codeUnitHasProperty(index,
-                                                      SkUnicode::CodeUnitFlags::kGraphemeStart)) {
+                if (this->fParagraph->codeUnitHasProperty(index, SkUnicode::CodeUnitFlags::kGraphemeStart)) {
                     return index;
                 }
                 ++index;
@@ -1086,8 +1038,7 @@ TextRange OneLineShaper::clusteredText(GlyphRange& glyphs) {
             return fCurrentRun->fTextRange.end;
         } else {
             while (index > fCurrentRun->fTextRange.start) {
-                if (this->fParagraph->codeUnitHasProperty(index,
-                                                      SkUnicode::CodeUnitFlags::kGraphemeStart)) {
+                if (this->fParagraph->codeUnitHasProperty(index, SkUnicode::CodeUnitFlags::kGraphemeStart)) {
                     return index;
                 }
                 --index;
@@ -1107,33 +1058,32 @@ TextRange OneLineShaper::clusteredText(GlyphRange& glyphs) {
 #else
     if (fCurrentRun->leftToRight()) {
         while (glyphs.start > 0 && clusterIndex(glyphs.start) > textRange.start) {
-          glyphs.start--;
+            glyphs.start--;
         }
         while (glyphs.end < fCurrentRun->size() && clusterIndex(glyphs.end) < textRange.end) {
-          glyphs.end++;
+            glyphs.end++;
         }
     } else {
         while (glyphs.start > 0 && clusterIndex(glyphs.start - 1) < textRange.end) {
-          glyphs.start--;
+            glyphs.start--;
         }
         while (glyphs.end < fCurrentRun->size() && clusterIndex(glyphs.end) > textRange.start) {
-          glyphs.end++;
+            glyphs.end++;
         }
     }
 #endif
     return { textRange.start, textRange.end };
 }
 
-bool OneLineShaper::FontKey::operator==(const OneLineShaper::FontKey& other) const {
+bool OneLineShaper::FontKey::operator==(const OneLineShaper::FontKey& other) const
+{
     return fUnicode == other.fUnicode && fFontStyle == other.fFontStyle && fLocale == other.fLocale;
 }
 
-uint32_t OneLineShaper::FontKey::Hasher::operator()(const OneLineShaper::FontKey& key) const {
-    return SkGoodHash()(key.fUnicode) ^
-           SkGoodHash()(key.fFontStyle) ^
-           SkGoodHash()(key.fLocale);
+uint32_t OneLineShaper::FontKey::Hasher::operator()(const OneLineShaper::FontKey& key) const
+{
+    return SkGoodHash()(key.fUnicode) ^ SkGoodHash()(key.fFontStyle) ^ SkGoodHash()(key.fLocale);
 }
-
 
 // By definition any emoji_sequence starts from a codepoint that has
 // UCHAR_EMOJI property.
@@ -1144,7 +1094,8 @@ uint32_t OneLineShaper::FontKey::Hasher::operator()(const OneLineShaper::FontKey
 // emoji_flag_sequence   := regional_indicator regional_indicator
 // emoji_keycap_sequence := [0-9#*] \x{FE0F 20E3}
 // These two cases require additional checks of the next codepoint(s).
-SkUnichar OneLineShaper::getEmojiSequenceStart(SkUnicode* unicode, const char** begin, const char* end) {
+SkUnichar OneLineShaper::getEmojiSequenceStart(SkUnicode* unicode, const char** begin, const char* end)
+{
     const char* next = *begin;
     auto codepoint1 = SkUTF::NextUTF8WithReplacement(&next, end);
 
@@ -1187,5 +1138,5 @@ SkUnichar OneLineShaper::getEmojiSequenceStart(SkUnicode* unicode, const char** 
     return -1;
 }
 
-}  // namespace textlayout
-}  // namespace skia
+} // namespace textlayout
+} // namespace skia

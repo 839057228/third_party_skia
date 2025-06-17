@@ -3,7 +3,15 @@
 # found in the LICENSE file.
 
 import("../../build_overrides/skia.gni")
+  if (defined(skia_feature_enable_pgo)) {
+  print("DDDDDD111")
+    }
+      print("DDDDDD112221")
 import("oh_skia.gni")
+  if (defined(skia_feature_enable_pgo)) {
+  print("DDDDDD111")
+    }
+      print("DDDDDD11221")
 import("platform.gni")
 
 if (!defined(is_skia_standalone)) {
@@ -204,8 +212,11 @@ declare_args() {
 assert(!skia_use_dawn || skia_enable_graphite)  # Dawn is Graphite-only
 
 # Our tools require static linking (they use non-exported symbols), and the Ganesh backend.
-skia_enable_tools = true # TODO: 133.`is_component_build` is false (//build/config/BUILDCONFIG.gn is set to false and Skia's BUILDCONFIG.gn is not used)
-    #skia_enable_tools && !is_component_build && skia_enable_ganesh
+# skia_enable_tools = true # TODO: 133.`is_component_build` is false (//build/config/BUILDCONFIG.gn is set to false and Skia's BUILDCONFIG.gn is not used)
+#     #skia_enable_tools && !is_component_build && skia_enable_ganesh
+  # Our tools require static linking (they use non-exported symbols), and the GPU backend.不确定是否需要
+skia_enable_tools =
+    skia_enable_tools && !is_component_build && skia_enable_gpu && !is_arkui_x    
 
 if (skia_enable_optimize_size) {
   assert(

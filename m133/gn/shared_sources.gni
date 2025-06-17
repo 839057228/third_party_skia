@@ -5,19 +5,48 @@
 
 # This is a list of all gni files have file lists which Skia exports for use.
 import("codec.gni")
+  if (defined(skia_feature_enable_pgo)) {
+  print("CCCC1")
+    }
 import("core.gni")
+  if (defined(skia_feature_enable_pgo)) {
+  print("CCCC222")
+    }
 import("effects.gni")
+  if (defined(skia_feature_enable_pgo)) {
+  print("CCCC333")
+    }
 import("effects_imagefilters.gni")
+  if (defined(skia_feature_enable_pgo)) {
+  print("CCCC444")
+    }
 import("fuzz.gni")
+  if (defined(skia_feature_enable_pgo)) {
+  print("CCCC555")
+    }
+    print("CCCC1A")
 import("gpu.gni")
+  if (defined(skia_feature_enable_pgo)) {
+  print("CCCC1")
+    }
 import("graphite.gni")
+  print("CCCC1A1")
 import("opts.gni")
+  print("CCCC1A2")
 import("pdf.gni")
+  print("CCCC1A3")
 import("ports.gni")
+  print("CCCC1A4")
 import("sksl.gni")
+  if (defined(skia_feature_enable_pgo)) {
+  print("CCCCdddd")
+    }
 import("utils.gni")
 import("xml.gni")
 import("xps.gni")
+  if (defined(skia_feature_enable_pgo)) {
+  print("CCCC40")
+    }
 skia_opts = {
   none_sources = none
   armv7_sources = armv7
@@ -34,3 +63,6 @@ skia_opts = {
   skx_sources = skx
   lasx_sources = lasx
 }
+  if (defined(skia_feature_enable_pgo)) {
+  print("vvvv")
+    }
