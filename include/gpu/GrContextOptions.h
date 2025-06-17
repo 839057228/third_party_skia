@@ -346,7 +346,7 @@ struct SK_API GrContextOptions {
     /**
      * Include or exclude specific GPU path renderers.
      */
-    GpuPathRenderers fGpuPathRenderers = GpuPathRenderers::kDefault;
+    GpuPathRenderers fGpuPathRenderers = GpuPathRenderers::kDefault & ~GpuPathRenderers::kAtlas;
 
     /**
      * Specify the GPU resource cache limit. Equivalent to calling `setResourceCacheLimit` on the
