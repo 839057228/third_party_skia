@@ -718,12 +718,13 @@ optional("fontmgr_fuchsia") {
 
 optional("fontmgr_mac_ct") {
   enabled = skia_use_fonthost_mac
+  defines = []
   if (is_arkui_x) {
     deps = [
       "//third_party/bounds_checking_function:libsec_static",
       "//third_party/jsoncpp:jsoncpp_static",
     ]
-    defines = [ "CROSS_PLATFORM" ]
+    defines += [ "CROSS_PLATFORM" ]
     include_dirs = [
       "//third_party/jsoncpp/include",
       "${skia_root_dir}/skia/src/ports/skia_ohos",
@@ -752,7 +753,7 @@ optional("fontmgr_mac_ct") {
       "${skia_root_dir}/src/ports/SkFontMgr_preview.h",
     ]
 
-    defines = [ "SK_BUILD_FONT_MGR_FOR_PREVIEW_MAC" ]
+    defines += [ "SK_BUILD_FONT_MGR_FOR_PREVIEW_MAC" ]
   }
 
   if (is_mac) {

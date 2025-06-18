@@ -166,10 +166,6 @@ public:
         runtimeOS = runtime;
     }
 #endif
-<<<<<<< HEAD
-=======
-
->>>>>>> 205c31e2a5... previewer字体不同平台的适配
 #ifdef ENABLE_TEXT_ENHANCE
     /**
      *  Adding a base class interface function to a subclass, generally doesn't go here
