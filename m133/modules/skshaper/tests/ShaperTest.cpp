@@ -1,7 +1,9 @@
 // Copyright 2019 Google LLC.
 // Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 
-#include "tests/Test.h"
+#include <cinttypes>
+#include <cstdint>
+#include <memory>
 
 #include "include/core/SkData.h"
 #include "include/core/SkFont.h"
@@ -17,12 +19,9 @@
 #include "modules/skshaper/include/SkShaper_skunicode.h"
 #include "modules/skunicode/include/SkUnicode.h"
 #include "src/base/SkZip.h"
+#include "tests/Test.h"
 #include "tools/Resources.h"
 #include "tools/fonts/FontToolUtils.h"
-
-#include <cinttypes>
-#include <cstdint>
-#include <memory>
 
 #if defined(SK_UNICODE_ICU_IMPLEMENTATION)
 #include "modules/skunicode/include/SkUnicode_icu.h"
@@ -38,12 +37,13 @@
 
 namespace {
 
-sk_sp<SkUnicode> get_unicode() {
+sk_sp<SkUnicode> get_unicode()
+{
 #if defined(SK_UNICODE_ICU_IMPLEMENTATION)
     if (auto unicode = SkUnicodes::ICU::Make()) {
         return unicode;
     }
-#endif  // defined(SK_UNICODE_ICU_IMPLEMENTATION)
+#endif // defined(SK_UNICODE_ICU_IMPLEMENTATION)
 #if defined(SK_UNICODE_LIBGRAPHEME_IMPLEMENTATION)
     if (auto unicode = SkUnicodes::Libgrapheme::Make()) {
         return unicode;
@@ -72,30 +72,35 @@ struct RunHandler final : public SkShaper::RunHandler {
     bool fCommitRunInfo = false;
     bool fCommitLine = false;
 
-    RunHandler(const char* resource, skiatest::Reporter* reporter, const char* utf8,size_t utf8Size)
-        : fResource(resource), fReporter(reporter), fUtf8(utf8), fUtf8Size(utf8Size) {}
+    RunHandler(const char* resource, skiatest::Reporter* reporter, const char* utf8, size_t utf8Size)
+        : fResource(resource), fReporter(reporter), fUtf8(utf8), fUtf8Size(utf8Size)
+    {}
 
-    void beginLine() override { fBeginLine = true;}
+    void beginLine() override
+    {
+        fBeginLine = true;
+    }
     void runInfo(const SkShaper::RunHandler::RunInfo& info) override {}
-    void commitRunInfo() override { fCommitRunInfo = true; }
-    SkShaper::RunHandler::Buffer runBuffer(const SkShaper::RunHandler::RunInfo& info) override {
+    void commitRunInfo() override
+    {
+        fCommitRunInfo = true;
+    }
+    SkShaper::RunHandler::Buffer runBuffer(const SkShaper::RunHandler::RunInfo& info) override
+    {
         fGlyphCount = SkToUInt(info.glyphCount);
         fRange = info.utf8Range;
         fGlyphs = std::make_unique<SkGlyphID[]>(info.glyphCount);
         fPositions = std::make_unique<SkPoint[]>(info.glyphCount);
         fClusters = std::make_unique<uint32_t[]>(info.glyphCount);
-        return SkShaper::RunHandler::Buffer{fGlyphs.get(),
-                                            fPositions.get(),
-                                            nullptr,
-                                            fClusters.get(),
-                                            {0, 0}};
+        return SkShaper::RunHandler::Buffer { fGlyphs.get(), fPositions.get(), nullptr, fClusters.get(), { 0, 0 } };
     }
-    void commitRunBuffer(const RunInfo& info) override {
+    void commitRunBuffer(const RunInfo& info) override
+    {
         REPORTER_ASSERT(fReporter, fGlyphCount == info.glyphCount, "%s", fResource);
         REPORTER_ASSERT(fReporter, fRange.begin() == info.utf8Range.begin(), "%s", fResource);
         REPORTER_ASSERT(fReporter, fRange.size() == info.utf8Range.size(), "%s", fResource);
         if (!(fRange.begin() + fRange.size() <= fUtf8Size)) {
-            REPORTER_ASSERT(fReporter, fRange.begin() + fRange.size() <= fUtf8Size, "%s",fResource);
+            REPORTER_ASSERT(fReporter, fRange.begin() + fRange.size() <= fUtf8Size, "%s", fResource);
             return;
         }
 
@@ -125,32 +130,31 @@ struct RunHandler final : public SkShaper::RunHandler {
                 chars.appendHex((unsigned char)c, 2);
                 chars.append(" ");
             }
-            SkDebugf(
-                "%s range: %zu-%zu(%zu) glyphCount:%u font: \"%s\" \"%s\" #%d %zuB\n"
-                "rangeText: \"%.*s\"\n"
-                "rangeBytes: %s\n"
-                "glyphs:%s\n\n",
-                fResource, fRange.begin(), fRange.end(), fRange.size(), fGlyphCount,
-                familyName.c_str(), postscriptName.c_str(), ttcIndex, fontSize,
-                (int)fRange.size(), fUtf8 + fRange.begin(),
-                chars.c_str(),
+            SkDebugf("%s range: %zu-%zu(%zu) glyphCount:%u font: \"%s\" \"%s\" #%d %zuB\n"
+                     "rangeText: \"%.*s\"\n"
+                     "rangeBytes: %s\n"
+                     "glyphs:%s\n\n",
+                fResource, fRange.begin(), fRange.end(), fRange.size(), fGlyphCount, familyName.c_str(),
+                postscriptName.c_str(), ttcIndex, fontSize, (int)fRange.size(), fUtf8 + fRange.begin(), chars.c_str(),
                 glyphs.c_str());
         }
 
         for (unsigned i = 0; i < fGlyphCount; ++i) {
-            REPORTER_ASSERT(fReporter, fClusters[i] >= fRange.begin(),
-                            "%" PRIu32 " >= %zu %s i:%u glyphCount:%u",
-                            fClusters[i], fRange.begin(), fResource, i, fGlyphCount);
-            REPORTER_ASSERT(fReporter, fClusters[i] < fRange.end(),
-                            "%" PRIu32 " < %zu %s i:%u glyphCount:%u",
-                            fClusters[i], fRange.end(), fResource, i, fGlyphCount);
+            REPORTER_ASSERT(fReporter, fClusters[i] >= fRange.begin(), "%" PRIu32 " >= %zu %s i:%u glyphCount:%u",
+                fClusters[i], fRange.begin(), fResource, i, fGlyphCount);
+            REPORTER_ASSERT(fReporter, fClusters[i] < fRange.end(), "%" PRIu32 " < %zu %s i:%u glyphCount:%u",
+                fClusters[i], fRange.end(), fResource, i, fGlyphCount);
         }
     }
-    void commitLine() override { fCommitLine = true; }
+    void commitLine() override
+    {
+        fCommitLine = true;
+    }
 };
 
 #if defined(SK_SHAPER_HARFBUZZ_AVAILABLE) && defined(SK_SHAPER_UNICODE_AVAILABLE)
-void shaper_test(skiatest::Reporter* reporter, const char* name, SkData* data) {
+void shaper_test(skiatest::Reporter* reporter, const char* name, SkData* data)
+{
     skiatest::ReporterContext context(reporter, name);
     auto unicode = get_unicode();
     if (!unicode) {
@@ -159,7 +163,7 @@ void shaper_test(skiatest::Reporter* reporter, const char* name, SkData* data) {
     }
 
     auto shaper = SkShapers::HB::ShaperDrivenWrapper(unicode,
-                                                     SkFontMgr::RefEmpty());  // no fallback
+        SkFontMgr::RefEmpty()); // no fallback
     if (!shaper) {
         ERRORF(reporter, "Could not create shaper.");
         return;
@@ -177,19 +181,17 @@ void shaper_test(skiatest::Reporter* reporter, const char* name, SkData* data) {
 
     const SkBidiIterator::Level defaultLevel = SkBidiIterator::kLTR;
     std::unique_ptr<SkShaper::BiDiRunIterator> bidi =
-            SkShapers::unicode::BidiRunIterator(unicode, utf8, utf8Bytes, defaultLevel);
+        SkShapers::unicode::BidiRunIterator(unicode, utf8, utf8Bytes, defaultLevel);
     SkASSERT(bidi);
 
-    std::unique_ptr<SkShaper::LanguageRunIterator> language =
-            SkShaper::MakeStdLanguageRunIterator(utf8, utf8Bytes);
+    std::unique_ptr<SkShaper::LanguageRunIterator> language = SkShaper::MakeStdLanguageRunIterator(utf8, utf8Bytes);
     SkASSERT(language);
 
-    std::unique_ptr<SkShaper::ScriptRunIterator> script =
-            SkShapers::HB::ScriptRunIterator(utf8, utf8Bytes);
+    std::unique_ptr<SkShaper::ScriptRunIterator> script = SkShapers::HB::ScriptRunIterator(utf8, utf8Bytes);
     SkASSERT(script);
 
     std::unique_ptr<SkShaper::FontRunIterator> fontRuns =
-            SkShaper::MakeFontMgrRunIterator(utf8, utf8Bytes, font, SkFontMgr::RefEmpty());
+        SkShaper::MakeFontMgrRunIterator(utf8, utf8Bytes, font, SkFontMgr::RefEmpty());
     SkASSERT(fontRuns);
     shaper->shape(utf8, utf8Bytes, *fontRuns, *bidi, *script, *language, nullptr, 0, kWidth, &rh);
 
@@ -199,24 +201,17 @@ void shaper_test(skiatest::Reporter* reporter, const char* name, SkData* data) {
     REPORTER_ASSERT(reporter, rh.fCommitRunInfo);
     REPORTER_ASSERT(reporter, rh.fCommitLine);
 
-    constexpr SkFourByteTag latn = SkSetFourByteTag('l','a','t','n');
+    constexpr SkFourByteTag latn = SkSetFourByteTag('l', 'a', 't', 'n');
     auto fontIterator = SkShaper::TrivialFontRunIterator(font, data->size());
     auto bidiIterator = SkShaper::TrivialBiDiRunIterator(0, data->size());
     auto scriptIterator = SkShaper::TrivialScriptRunIterator(latn, data->size());
     auto languageIterator = SkShaper::TrivialLanguageRunIterator("en-US", data->size());
-    shaper->shape((const char*)data->data(),
-                  data->size(),
-                  fontIterator,
-                  bidiIterator,
-                  scriptIterator,
-                  languageIterator,
-                  nullptr,
-                  0,
-                  kWidth,
-                  &rh);
+    shaper->shape((const char*)data->data(), data->size(), fontIterator, bidiIterator, scriptIterator, languageIterator,
+        nullptr, 0, kWidth, &rh);
 }
 
-void cluster_test(skiatest::Reporter* reporter, const char* resource) {
+void cluster_test(skiatest::Reporter* reporter, const char* resource)
+{
     auto data = GetResourceAsData(resource);
     if (!data) {
         ERRORF(reporter, "Could not get resource %s.", resource);
@@ -226,15 +221,22 @@ void cluster_test(skiatest::Reporter* reporter, const char* resource) {
     shaper_test(reporter, resource, data.get());
 }
 
-#endif  // defined(SK_SHAPER_HARFBUZZ_AVAILABLE) && defined(SK_SHAPER_UNICODE_AVAILABLE)
+#endif // defined(SK_SHAPER_HARFBUZZ_AVAILABLE) && defined(SK_SHAPER_UNICODE_AVAILABLE)
 
-}  // namespace
+} // namespace
 
 #if defined(SK_SHAPER_HARFBUZZ_AVAILABLE) && defined(SK_SHAPER_UNICODE_AVAILABLE)
 
-DEF_TEST(Shaper_cluster_empty, r) { shaper_test(r, "empty", SkData::MakeEmpty().get()); }
+DEF_TEST(Shaper_cluster_empty, r)
+{
+    shaper_test(r, "empty", SkData::MakeEmpty().get());
+}
 
-#define SHAPER_TEST(X) DEF_TEST(Shaper_cluster_ ## X, r) { cluster_test(r, "text/" #X ".txt"); }
+#define SHAPER_TEST(X)                      \
+    DEF_TEST(Shaper_cluster_##X, r)         \
+    {                                       \
+        cluster_test(r, "text/" #X ".txt"); \
+    }
 SHAPER_TEST(arabic)
 SHAPER_TEST(armenian)
 SHAPER_TEST(balinese)
@@ -271,4 +273,4 @@ SHAPER_TEST(taitham)
 SHAPER_TEST(tamil)
 #undef SHAPER_TEST
 
-#endif  // #if defined(SK_SHAPER_HARFBUZZ_AVAILABLE) && defined(SK_SHAPER_UNICODE_AVAILABLE)
+#endif // #if defined(SK_SHAPER_HARFBUZZ_AVAILABLE) && defined(SK_SHAPER_UNICODE_AVAILABLE)

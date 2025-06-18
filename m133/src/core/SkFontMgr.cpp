@@ -176,7 +176,7 @@ sk_sp<SkFontMgr> SkFontMgr::RefDefault() {
     static sk_sp<SkFontMgr> singleton;
 
     once([]{
-        sk_sp<SkFontMgr> fm = SkFontMgr_New_OHOS();
+ sk_sp<SkFontMgr> fm = sk_make_sp<SkEmptyFontMgr>();
         singleton = fm ? std::move(fm) : sk_make_sp<SkEmptyFontMgr>();
     });
     return singleton;

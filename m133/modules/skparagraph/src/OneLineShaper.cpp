@@ -931,8 +931,7 @@ bool OneLineShaper::shape()
                         SkShaper::TrivialFontRunIterator fontIter(font, unresolvedText.size());
                         LangIterator langIter(unresolvedText, blockSpan, fParagraph->paragraphStyle().getTextStyle());
                         SkShaper::TrivialBiDiRunIterator bidiIter(defaultBidiLevel, unresolvedText.size());
-                        auto scriptIter =
-                            SkShapers::HB::ScriptRunIterator(unresolvedText.begin(), unresolvedText.size());
+                        auto scriptIter = SkShapers::HB::ScriptRunIterator(unresolvedText.begin(), unresolvedText.size());
                         fCurrentText = unresolvedRange;
 
                         // Map the block's features to subranges within the unresolved range.

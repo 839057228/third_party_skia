@@ -8,21 +8,28 @@
 #ifndef SkShaper_skunicode_DEFINED
 #define SkShaper_skunicode_DEFINED
 
-#include "include/core/SkRefCnt.h"
-#include "modules/skshaper/include/SkShaper.h"
-
 #include <cstddef>
 #include <cstdint>
 #include <memory>
 
+#include "include/core/SkRefCnt.h"
+#include "modules/skshaper/include/SkShaper.h"
+
 class SkUnicode;
-
+#ifdef ENABLE_DRAWING_ADAPTER
+namespace SkiaRsText {
+#endif
 namespace SkShapers::unicode {
-SKSHAPER_API std::unique_ptr<SkShaper::BiDiRunIterator> BidiRunIterator(sk_sp<SkUnicode> unicode,
-                                                                        const char* utf8,
-                                                                        size_t utf8Bytes,
-                                                                        uint8_t bidiLevel);
+SKSHAPER_API std::unique_ptr<SkShaper::BiDiRunIterator> BidiRunIterator(
+    sk_sp<SkUnicode> unicode, const char* utf8, size_t utf8Bytes, uint8_t bidiLevel);
 
-}  // namespace SkShapers::unicode
-
+} // namespace SkShapers::unicode
+#ifdef ENABLE_DRAWING_ADAPTER
+}
+using SkShaper = SkiaRsText::SkShaper;
+// namespace SkShapers::unicode = SkiaRsText::SkShapers::unicode;
+namespace SkShapers::unicode{
+    using namespace SkiaRsText::SkShapers::unicode;;
+}
+#endif
 #endif
