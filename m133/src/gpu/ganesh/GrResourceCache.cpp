@@ -265,6 +265,14 @@ std::set<GrGpuResourceTag> GrResourceCache::getAllGrGpuResourceTags() const {
     return result;
 }
 
+#ifdef SKIA_OHOS
+// OH ISSUE: set purgeable resource max count limit.
+void GrResourceCache::setPurgeableResourceLimit(int purgeableMaxCount)
+{
+    fPurgeableMaxCount = purgeableMaxCount;
+}
+#endif
+
 void GrResourceCache::refResource(GrGpuResource* resource) {
     SkASSERT(resource);
     SkASSERT(resource->getContext()->priv().getResourceCache() == this);

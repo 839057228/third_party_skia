@@ -225,7 +225,14 @@ public:
      */
     bool purgeToMakeHeadroom(size_t desiredHeadroomBytes);
 
-    bool overBudget() const { return fBudgetedBytes > fMaxBytes; }
+    bool overBudget() const
+    {
+#ifdef SKIA_OHOS
+        return (fBudgetedBytes > fMaxBytes) || (fPurgeableQueue.count() > fPurgeableMaxCount); // OH ISSUE: purgeable resources count limit.
+#else
+        return (fBudgetedBytes > fMaxBytes);
+#endif
+    }
 
     /**
      * Purge unlocked resources from the cache until the the provided byte count has been reached
@@ -306,6 +313,11 @@ public:
     }
 
     std::set<GrGpuResourceTag> getAllGrGpuResourceTags() const; // Get the tag of all GPU resources
+
+#ifdef SKIA_OHOS
+    // OH ISSUE: set purgeable resource max count limit.
+    void setPurgeableResourceLimit(int purgeableMaxCount);
+#endif
 
     // It'd be nice if this could be private but SkMessageBus relies on macros to define types that
     // require this to be public.
@@ -415,6 +427,11 @@ private:
 
     // our budget, used in purgeAsNeeded()
     size_t                              fMaxBytes = kDefaultMaxSize;
+
+#ifdef SKIA_OHOS
+    // OH ISSUE: purgeable queue max count limit, used in purgeAsNeeded()
+    int                                 fPurgeableMaxCount = INT32_MAX;
+#endif
 
 #if GR_CACHE_STATS
     int                                 fHighWaterCount = 0;

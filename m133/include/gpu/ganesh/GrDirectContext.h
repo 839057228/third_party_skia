@@ -962,6 +962,11 @@ public:
      */
     std::set<GrGpuResourceTag> getAllGrGpuResourceTags() const;
 
+#ifdef SKIA_OHOS
+    // OH ISSUE: set purgeable resource max count limit.
+    void setPurgeableResourceLimit(int purgeableMaxCount);
+#endif
+
 protected:
     GrDirectContext(GrBackendApi backend,
                     const GrContextOptions& options,
