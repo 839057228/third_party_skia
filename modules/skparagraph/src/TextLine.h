@@ -228,6 +228,7 @@ public:
     void resetBlobShift(const Run& run);
     void updateBlobAndRunShift(Run& run);
     void shiftPlaceholderByVerticalAlignMode(Run& run, TextVerticalAlign VerticalAlignment);
+    void applyPlaceholderVerticalShift();
     void shiftTextByVerticalAlignment(Run& run, TextVerticalAlign VerticalAlignment, const RSRect& groupClustersBounds);
     void applyVerticalShift();
 #endif
