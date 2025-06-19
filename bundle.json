@@ -40,7 +40,8 @@
                 "icu",
                 "graphic_2d",
                 "libpng",
-                "freetype"
+                "freetype",
+                "spirv-tools"
             ],
             "third_party": [
                 "vulkan-headers"
