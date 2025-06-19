@@ -64,13 +64,14 @@ ohos_static_library("skia_paragraph_ohos_new") {
       "$skia_modules_root/skunicode/src/SkUnicode_icu_builtin.cpp",
     ]
       # skshaper
-  defines += [ "SKSHAPER_IMPLEMENTATION=1" ]
-      sources += [
+    defines += [ "SKSHAPER_IMPLEMENTATION=1" ]
+
+  }
+  sources += [
     "$skia_modules_root/skshaper/src/SkShaper.cpp",
     "$skia_modules_root/skshaper/src/SkShaper_harfbuzz.cpp",
     "$skia_modules_root/skshaper/src/SkShaper_primitive.cpp",
   ]
-  }
 
 
   

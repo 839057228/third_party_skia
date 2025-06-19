@@ -57,11 +57,16 @@ struct SkUbrkGetLocaleByType<
 
 #define SKICU_FUNC(funcname) funcname,
 std::unique_ptr<SkICULib> SkLoadICULib() {
-    return std::make_unique<SkICULib>(SkICULib{
-        SKICU_EMIT_FUNCS
-        &SkUbrkClone<const UBreakIterator*>::clone,
-        nullptr,
-        &SkUbrkGetLocaleByType<const UBreakIterator*>::getLocaleByType,
-    });
+    
+//     #pragma message("SKICU_EMIT_FUNCS展开结果:")
+// #define DEBUG_PRINT_MACRO(x) #x
+// #pragma message(DEBUG_PRINT_MACRO(SKICU_EMIT_FUNCS))
+return nullptr;
+    // return std::make_unique<SkICULib>(SkICULib{
+    //     SKICU_EMIT_FUNCS
+    //     &SkUbrkClone<const UBreakIterator*>::clone,
+    //     nullptr,
+    //     &SkUbrkGetLocaleByType<const UBreakIterator*>::getLocaleByType,
+    // });
 }
 

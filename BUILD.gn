@@ -4555,6 +4555,7 @@ ohos_static_library("sksl_ext_static") {
 
     if (is_arkui_x) {
       deps -= [ "${skia_root_dir}:fontmgr_ohos", ]
+
       deps += [ "//third_party/bounds_checking_function:libsec_static" ]
     }
 
@@ -4933,6 +4934,10 @@ ohos_static_library("sksl_ext_static") {
     sources += [ "${skia_root_dir}/src/ports/SkOSFile_posix.cpp" ]
     if (is_ios) {
       sources += [ "${skia_root_dir}/src/ports/SkOSFile_ios.h" ]
+      deps += [
+        "${skia_root_dir}:fontmgr_mac_ct_factory",
+        "${skia_root_dir}:fontmgr_mac_ct"
+      ]
     }
 
     if (is_ohos) {
@@ -4947,6 +4952,11 @@ ohos_static_library("sksl_ext_static") {
         deps += [ "${skia_third_party_dir}/cpu-features" ]
       }
       sources += [ "${skia_root_dir}/src/ports/SkDebug_android.cpp" ]
+      # sources -= ["${skia_root_dir}/src/core/SkFontMgr.cpp"]
+      deps += [
+        "${skia_root_dir}:fontmgr_android_factory",
+        "${skia_root_dir}:fontmgr_android"
+      ]
       libs += [
         "EGL",
         "GLESv2",

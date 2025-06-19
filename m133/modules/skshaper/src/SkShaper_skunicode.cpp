@@ -20,9 +20,9 @@
 #include "src/base/SkUTF.h"
 
 using SkUnicodeBidi = std::unique_ptr<SkBidiIterator>;
-#ifdef ENABLE_DRAWING_ADAPTER
-namespace SkiaRsText {
-#endif
+// #ifdef ENABLE_DRAWING_ADAPTER
+// namespace SkiaRsText {
+// #endif
 /** Replaces invalid utf-8 sequences with REPLACEMENT CHARACTER U+FFFD. */
 static inline SkUnichar utf8_next(const char** ptr, const char* end)
 {
@@ -155,6 +155,6 @@ std::unique_ptr<SkShaper::BiDiRunIterator> BidiRunIterator(
     return std::make_unique<SkUnicodeBidiRunIterator>(utf8, utf8 + utf8Bytes, std::move(bidi));
 }
 } // namespace SkShapers::unicode
-#ifdef ENABLE_DRAWING_ADAPTER
-} // namespace skshaper
-#endif
+// #ifdef ENABLE_DRAWING_ADAPTER
+// } // namespace skshaper
+// #endif
