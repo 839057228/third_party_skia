@@ -8,7 +8,7 @@
 #ifndef VkTestMemoryAllocator_DEFINED
 #define VkTestMemoryAllocator_DEFINED
 
-#include <vk_mem_alloc.h>
+#include "../../../third_party/vulkanmemoryallocator/vk_mem_alloc.h"
 #include "include/gpu/vk/VulkanMemoryAllocator.h"
 
 namespace skgpu {

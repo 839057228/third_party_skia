@@ -8,7 +8,7 @@ import("../../../../gn/skia.gni")
 config("vulkanmemoryallocator_public") {
   include_dirs = [
     ".",
-    "$skia_vulkan_memory_allocator_dir/include",
+    "../../../../third_party/vulkanmemoryallocator"
   ]
 }
 

@@ -23,8 +23,8 @@ config("libjpeg-turbo-inline") {
 }
 
 if (skia_use_system_libjpeg_turbo2) {
-  source_set("libjpeg") {
-    public_external_deps = [ "libjpeg-turbo:turbojpeg" ]
+  source_set("libjpegm133") {
+    external_deps = [ "libjpeg-turbo:turbojpeg" ]
   }
 } else {
   third_party("libjpegm133") {
