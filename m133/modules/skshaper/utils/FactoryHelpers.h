@@ -36,7 +36,8 @@ namespace SkShapers {
 #if defined(SK_SHAPER_HARFBUZZ_AVAILABLE) && defined(SK_SHAPER_UNICODE_AVAILABLE)
 class HarfbuzzFactory final : public Factory {
 public:
-    HarfbuzzFactory() {
+    HarfbuzzFactory()
+    {
 #if defined(SK_UNICODE_ICU_IMPLEMENTATION)
         fUnicode = SkUnicodes::ICU::Make();
 #endif
@@ -51,47 +52,55 @@ public:
         }
 #endif
     }
-    std::unique_ptr<SkShaper> makeShaper(sk_sp<SkFontMgr> fallback) override {
+    std::unique_ptr<SkShaper> makeShaper(sk_sp<SkFontMgr> fallback) override
+    {
         return SkShapers::HB::ShaperDrivenWrapper(fUnicode, fallback);
     }
 
-    std::unique_ptr<SkShaper::BiDiRunIterator> makeBidiRunIterator(const char* utf8,
-                                                                size_t utf8Bytes,
-                                                                uint8_t bidiLevel) override {
+    std::unique_ptr<SkShaper::BiDiRunIterator> makeBidiRunIterator(
+        const char* utf8, size_t utf8Bytes, uint8_t bidiLevel) override
+    {
         return SkShapers::unicode::BidiRunIterator(fUnicode, utf8, utf8Bytes, bidiLevel);
     }
 
-    std::unique_ptr<SkShaper::ScriptRunIterator> makeScriptRunIterator(const char* utf8,
-                                                                 size_t utf8Bytes,
-                                                                 SkFourByteTag script) override {
+    std::unique_ptr<SkShaper::ScriptRunIterator> makeScriptRunIterator(
+        const char* utf8, size_t utf8Bytes, SkFourByteTag script) override
+    {
         return SkShapers::HB::ScriptRunIterator(utf8, utf8Bytes, script);
     }
 
-    SkUnicode* getUnicode() override { return fUnicode.get(); }
+    SkUnicode* getUnicode() override
+    {
+        return fUnicode.get();
+    }
 
 private:
     sk_sp<SkUnicode> fUnicode;
 };
-#endif  // defined(SK_SHAPER_HARFBUZZ_AVAILABLE) && defined(SK_SHAPER_UNICODE_AVAILABLE)
+#endif // defined(SK_SHAPER_HARFBUZZ_AVAILABLE) && defined(SK_SHAPER_UNICODE_AVAILABLE)
 
 #if defined(SK_SHAPER_CORETEXT_AVAILABLE)
 class CoreTextFactory final : public Factory {
-    std::unique_ptr<SkShaper> makeShaper(sk_sp<SkFontMgr>) override {
+    std::unique_ptr<SkShaper> makeShaper(sk_sp<SkFontMgr>) override
+    {
         return SkShapers::CT::CoreText();
     }
-    std::unique_ptr<SkShaper::BiDiRunIterator> makeBidiRunIterator(const char* utf8,
-                                                                size_t utf8Bytes,
-                                                                uint8_t bidiLevel) override {
+    std::unique_ptr<SkShaper::BiDiRunIterator> makeBidiRunIterator(
+        const char* utf8, size_t utf8Bytes, uint8_t bidiLevel) override
+    {
         return std::make_unique<SkShaper::TrivialBiDiRunIterator>(0, 0);
     }
-    std::unique_ptr<SkShaper::ScriptRunIterator> makeScriptRunIterator(const char* utf8,
-                                                                 size_t utf8Bytes,
-                                                                 SkFourByteTag script) override {
+    std::unique_ptr<SkShaper::ScriptRunIterator> makeScriptRunIterator(
+        const char* utf8, size_t utf8Bytes, SkFourByteTag script) override
+    {
         return std::make_unique<SkShaper::TrivialScriptRunIterator>(0, 0);
     }
-    SkUnicode* getUnicode() override { return nullptr; }
+    SkUnicode* getUnicode() override
+    {
+        return nullptr;
+    }
 };
-#endif  // defined(SK_SHAPER_CORETEXT_AVAILABLE)
+#endif // defined(SK_SHAPER_CORETEXT_AVAILABLE)
 
 // This convenience function will return a set of callbacks that has the "best" text shaping
 // depending on what parts of Skia the client has compiled in. For example, if the clients
@@ -101,16 +110,17 @@ class CoreTextFactory final : public Factory {
 // This must be inline (and defined in this header) because the *client* has to compile this code
 // with all defines set by *their* dependencies (which may include defines from SkShaper and
 // SkUnicode modules).
-inline sk_sp<Factory> BestAvailable() {
+inline sk_sp<Factory> BestAvailable()
+{
 #if defined(SK_SHAPER_HARFBUZZ_AVAILABLE) && defined(SK_SHAPER_UNICODE_AVAILABLE)
     return sk_make_sp<SkShapers::HarfbuzzFactory>();
 #elif defined(SK_SHAPER_CORETEXT_AVAILABLE)
     return sk_make_sp<SkShapers::CoreTextFactory>();
 #else
-    return SkShapers::Primitive::Factory();
+    return SkShaperPrimitive::Factory();
 #endif
 }
 
-};  // namespace SkShapers
+}; // namespace SkShapers
 
-#endif  // SkShaperFactoryHelpers_DEFINED
+#endif // SkShaperFactoryHelpers_DEFINED

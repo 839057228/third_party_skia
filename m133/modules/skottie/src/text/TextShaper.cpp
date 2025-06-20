@@ -7,6 +7,11 @@
 
 #include "modules/skottie/include/TextShaper.h"
 
+#include <algorithm>
+#include <memory>
+#include <numeric>
+#include <utility>
+
 #include "include/core/SkCanvas.h"
 #include "include/core/SkFontMetrics.h"
 #include "include/core/SkFontMgr.h"
@@ -29,11 +34,6 @@
 #include "src/base/SkUTF.h"
 #include "src/core/SkFontPriv.h"
 
-#include <algorithm>
-#include <memory>
-#include <numeric>
-#include <utility>
-
 #if !defined(SK_DISABLE_LEGACY_SHAPER_FACTORY)
 #include "modules/skshaper/utils/FactoryHelpers.h"
 #endif
@@ -44,7 +44,8 @@ using namespace skia_private;
 
 namespace skottie {
 namespace {
-static bool is_whitespace(char c) {
+static bool is_whitespace(char c)
+{
     // TODO: we've been getting away with this simple heuristic,
     // but ideally we should use SkUicode::isWhiteSpace().
     return c == ' ' || c == '\t' || c == '\r' || c == '\n';
@@ -55,13 +56,10 @@ static bool is_whitespace(char c) {
 class ResultBuilder final : public SkShaper::RunHandler {
 public:
     ResultBuilder(const Shaper::TextDesc& desc, const SkRect& box, const sk_sp<SkFontMgr>& fontmgr,
-                  const sk_sp<SkShapers::Factory>& shapingFactory)
-            : fDesc(desc)
-            , fBox(box)
-            , fHAlignFactor(HAlignFactor(fDesc.fHAlign))
-            , fFont(fDesc.fTypeface, fDesc.fTextSize)
-            , fFontMgr(fontmgr)
-            , fShapingFactory(shapingFactory) {
+        const sk_sp<SkShapers::Factory>& shapingFactory)
+        : fDesc(desc), fBox(box), fHAlignFactor(HAlignFactor(fDesc.fHAlign)), fFont(fDesc.fTypeface, fDesc.fTextSize),
+          fFontMgr(fontmgr), fShapingFactory(shapingFactory)
+    {
         // If the shaper callback returns null, fallback to the primitive shaper.
         SkASSERT(fShapingFactory);
         fShaper = fShapingFactory->makeShaper(fFontMgr);
@@ -76,7 +74,8 @@ public:
         fFont.setEdging(SkFont::Edging::kAntiAlias);
     }
 
-    void beginLine() override {
+    void beginLine() override
+    {
         fLineGlyphs.reset(0);
         fLinePos.reset(0);
         fLineClusters.reset(0);
@@ -84,12 +83,13 @@ public:
         fLineGlyphCount = 0;
 
         fCurrentPosition = fOffset;
-        fPendingLineAdvance  = { 0, 0 };
+        fPendingLineAdvance = { 0, 0 };
 
         fLastLineDescent = 0;
     }
 
-    void runInfo(const RunInfo& info) override {
+    void runInfo(const RunInfo& info) override
+    {
         fPendingLineAdvance += info.fAdvance;
 
         SkFontMetrics metrics;
@@ -102,31 +102,29 @@ public:
 
     void commitRunInfo() override {}
 
-    Buffer runBuffer(const RunInfo& info) override {
+    Buffer runBuffer(const RunInfo& info) override
+    {
         const auto run_start_index = fLineGlyphCount;
         fLineGlyphCount += info.glyphCount;
 
         fLineGlyphs.realloc(fLineGlyphCount);
         fLinePos.realloc(fLineGlyphCount);
         fLineClusters.realloc(fLineGlyphCount);
-        fLineRuns.push_back({info.fFont, info.glyphCount});
+        fLineRuns.push_back({ info.fFont, info.glyphCount });
 
         SkVector alignmentOffset { fHAlignFactor * (fPendingLineAdvance.x() - fBox.width()), 0 };
 
-        return {
-            fLineGlyphs.get()   + run_start_index,
-            fLinePos.get()      + run_start_index,
-            nullptr,
-            fLineClusters.get() + run_start_index,
-            fCurrentPosition + alignmentOffset
-        };
+        return { fLineGlyphs.get() + run_start_index, fLinePos.get() + run_start_index, nullptr,
+            fLineClusters.get() + run_start_index, fCurrentPosition + alignmentOffset };
     }
 
-    void commitRunBuffer(const RunInfo& info) override {
+    void commitRunBuffer(const RunInfo& info) override
+    {
         fCurrentPosition += info.fAdvance;
     }
 
-    void commitLine() override {
+    void commitLine() override
+    {
         fOffset.fY += fDesc.fLineHeight;
 
         // Observed AE handling of whitespace, for alignment purposes:
@@ -159,44 +157,39 @@ public:
 
             // Compute the cumulative whitespace advance.
             fAdvanceBuffer.resize(ws_count);
-            fLineRuns.back().fFont.getWidths(fLineGlyphs.data() + fLineGlyphCount - ws_count,
-                                             SkToInt(ws_count), fAdvanceBuffer.data(), nullptr);
+            fLineRuns.back().fFont.getWidths(
+                fLineGlyphs.data() + fLineGlyphCount - ws_count, SkToInt(ws_count), fAdvanceBuffer.data(), nullptr);
 
-            const auto ws_advance = std::accumulate(fAdvanceBuffer.begin(),
-                                                    fAdvanceBuffer.end(),
-                                                    0.0f);
+            const auto ws_advance = std::accumulate(fAdvanceBuffer.begin(), fAdvanceBuffer.end(), 0.0f);
 
             // Offset needed to compensate for whitespace.
-            const auto offset = ws_advance*-fHAlignFactor;
+            const auto offset = ws_advance * -fHAlignFactor;
 
             // Shift the whole line horizontally by the computed offset.
-            std::transform(fLinePos.data(),
-                           fLinePos.data() + fLineGlyphCount,
-                           fLinePos.data(),
-                           [&offset](SkPoint pos) { return SkPoint{pos.fX + offset, pos.fY}; });
+            std::transform(fLinePos.data(), fLinePos.data() + fLineGlyphCount, fLinePos.data(), [&offset](SkPoint pos) {
+                return SkPoint { pos.fX + offset, pos.fY };
+            });
         };
 
         adjust_trailing_whitespace();
 
         const auto commit_proc = (fDesc.fFlags & Shaper::Flags::kFragmentGlyphs)
-            ? &ResultBuilder::commitFragementedRun
-            : &ResultBuilder::commitConsolidatedRun;
+                                     ? &ResultBuilder::commitFragementedRun
+                                     : &ResultBuilder::commitConsolidatedRun;
 
         size_t run_offset = 0;
         for (const auto& rec : fLineRuns) {
             SkASSERT(run_offset < fLineGlyphCount);
-            (this->*commit_proc)(rec,
-                        fLineGlyphs.get()   + run_offset,
-                        fLinePos.get()      + run_offset,
-                        fLineClusters.get() + run_offset,
-                        fLineCount);
+            (this->*commit_proc)(rec, fLineGlyphs.get() + run_offset, fLinePos.get() + run_offset,
+                fLineClusters.get() + run_offset, fLineCount);
             run_offset += rec.fSize;
         }
 
         fLineCount++;
     }
 
-    Shaper::Result finalize(SkSize* shaped_size) {
+    Shaper::Result finalize(SkSize* shaped_size)
+    {
         if (!(fDesc.fFlags & Shaper::Flags::kFragmentGlyphs)) {
             // All glyphs (if any) are pending in a single fragment.
             SkASSERT(fResult.fFragments.size() <= 1);
@@ -222,11 +215,11 @@ public:
                 // By default, first line is vertically-aligned on a baseline of 0.
                 // The typographical height considered for vertical alignment is the distance
                 // between the first line top (ascent) to the last line bottom (descent).
-                const auto typographical_top    = fBox.fTop + ascent,
+                const auto typographical_top = fBox.fTop + ascent,
                            typographical_bottom = fBox.fTop + fLastLineDescent +
-                                          fDesc.fLineHeight*(fLineCount > 0 ? fLineCount - 1 : 0ul);
+                                                  fDesc.fLineHeight * (fLineCount > 0 ? fLineCount - 1 : 0ul);
 
-                box.fTop    = std::min(box.fTop,    typographical_top);
+                box.fTop = std::min(box.fTop, typographical_top);
                 box.fBottom = std::max(box.fBottom, typographical_bottom);
             }
 
@@ -240,27 +233,27 @@ public:
         float v_offset = -fDesc.fLineShift;
 
         switch (fDesc.fVAlign) {
-        case Shaper::VAlign::kTop:
-            v_offset -= ascent;
-            break;
-        case Shaper::VAlign::kTopBaseline:
-            // Default behavior.
-            break;
-        case Shaper::VAlign::kHybridTop:
-        case Shaper::VAlign::kVisualTop:
-            ebox.init(extent_box(fDesc.fVAlign == Shaper::VAlign::kHybridTop));
-            v_offset += fBox.fTop - ebox->fTop;
-            break;
-        case Shaper::VAlign::kHybridCenter:
-        case Shaper::VAlign::kVisualCenter:
-            ebox.init(extent_box(fDesc.fVAlign == Shaper::VAlign::kHybridCenter));
-            v_offset += fBox.centerY() - ebox->centerY();
-            break;
-        case Shaper::VAlign::kHybridBottom:
-        case Shaper::VAlign::kVisualBottom:
-            ebox.init(extent_box(fDesc.fVAlign == Shaper::VAlign::kHybridBottom));
-            v_offset += fBox.fBottom - ebox->fBottom;
-            break;
+            case Shaper::VAlign::kTop:
+                v_offset -= ascent;
+                break;
+            case Shaper::VAlign::kTopBaseline:
+                // Default behavior.
+                break;
+            case Shaper::VAlign::kHybridTop:
+            case Shaper::VAlign::kVisualTop:
+                ebox.init(extent_box(fDesc.fVAlign == Shaper::VAlign::kHybridTop));
+                v_offset += fBox.fTop - ebox->fTop;
+                break;
+            case Shaper::VAlign::kHybridCenter:
+            case Shaper::VAlign::kVisualCenter:
+                ebox.init(extent_box(fDesc.fVAlign == Shaper::VAlign::kHybridCenter));
+                v_offset += fBox.centerY() - ebox->centerY();
+                break;
+            case Shaper::VAlign::kHybridBottom:
+            case Shaper::VAlign::kVisualBottom:
+                ebox.init(extent_box(fDesc.fVAlign == Shaper::VAlign::kHybridBottom));
+                v_offset += fBox.fBottom - ebox->fBottom;
+                break;
         }
 
         if (shaped_size) {
@@ -279,7 +272,8 @@ public:
         return std::move(fResult);
     }
 
-    void shapeLine(const char* start, const char* end, size_t utf8_offset) {
+    void shapeLine(const char* start, const char* end, size_t utf8_offset)
+    {
         if (!fShaper) {
             return;
         }
@@ -304,13 +298,8 @@ public:
             // TODO(fmalita): investigate whether it makes sense to move this special case down
             // to commitFragmentedRun().
             if (fDesc.fFlags & Shaper::Flags::kFragmentGlyphs) {
-                fResult.fFragments.push_back({
-                    Shaper::ShapedGlyphs(),
-                    {fBox.x(),fBox.y()},
-                    0, 0,
-                    fLineCount - 1,
-                    false
-                });
+                fResult.fFragments.push_back(
+                    { Shaper::ShapedGlyphs(), { fBox.x(), fBox.y() }, 0, 0, fLineCount - 1, false });
             }
 
             return;
@@ -326,42 +315,34 @@ public:
             }
         }
 
-        const auto shape_width  = fDesc.fLinebreak == Shaper::LinebreakPolicy::kExplicit
-                                    ? SK_ScalarMax
-                                    : fBox.width();
-        const auto shape_ltr    = fDesc.fDirection == Shaper::Direction::kLTR;
+        const auto shape_width = fDesc.fLinebreak == Shaper::LinebreakPolicy::kExplicit ? SK_ScalarMax : fBox.width();
+        const auto shape_ltr = fDesc.fDirection == Shaper::Direction::kLTR;
         const size_t utf8_bytes = SkToSizeT(end - start);
 
-        static constexpr uint8_t kBidiLevelLTR = 0,
-                                 kBidiLevelRTL = 1;
+        static constexpr uint8_t kBidiLevelLTR = 0, kBidiLevelRTL = 1;
         const auto lang_iter = fDesc.fLocale
-                ? std::make_unique<SkShaper::TrivialLanguageRunIterator>(fDesc.fLocale, utf8_bytes)
-                : SkShaper::MakeStdLanguageRunIterator(start, utf8_bytes);
+                                   ? std::make_unique<SkShaper::TrivialLanguageRunIterator>(fDesc.fLocale, utf8_bytes)
+                                   : SkShaper::MakeStdLanguageRunIterator(start, utf8_bytes);
 #if defined(SKOTTIE_TRIVIAL_FONTRUN_ITER)
         // Chrome Linux/CrOS does not have a fallback-capable fontmgr, and crashes if fallback is
         // triggered.  Using a TrivialFontRunIterator avoids the issue (https://crbug.com/1520148).
-        const auto font_iter = std::make_unique<SkShaper::TrivialFontRunIterator>(fFont,
-                                                                                  utf8_bytes);
+        const auto font_iter = std::make_unique<SkShaper::TrivialFontRunIterator>(fFont, utf8_bytes);
 #else
-        const auto font_iter = SkShaper::MakeFontMgrRunIterator(
-                                    start, utf8_bytes, fFont,
-                                    fFontMgr ? fFontMgr : SkFontMgr::RefEmpty(), // used as fallback
-                                    fDesc.fFontFamily,
-                                    fFont.getTypeface()->fontStyle(),
-                                    lang_iter.get());
+        const auto font_iter = SkShaper::MakeFontMgrRunIterator(start, utf8_bytes, fFont,
+            fFontMgr ? fFontMgr : SkFontMgr::RefEmpty(), // used as fallback
+            fDesc.fFontFamily, fFont.getTypeface()->fontStyle(), lang_iter.get());
 #endif
 
         std::unique_ptr<SkShaper::BiDiRunIterator> bidi_iter =
-                fShapingFactory->makeBidiRunIterator(start, utf8_bytes,
-                                                  shape_ltr ? kBidiLevelLTR : kBidiLevelRTL);
+            fShapingFactory->makeBidiRunIterator(start, utf8_bytes, shape_ltr ? kBidiLevelLTR : kBidiLevelRTL);
         if (!bidi_iter) {
             bidi_iter = std::make_unique<SkShaper::TrivialBiDiRunIterator>(
-                    shape_ltr ? kBidiLevelLTR : kBidiLevelRTL, utf8_bytes);
+                shape_ltr ? kBidiLevelLTR : kBidiLevelRTL, utf8_bytes);
         }
 
         constexpr SkFourByteTag unknownScript = SkSetFourByteTag('Z', 'z', 'z', 'z');
         std::unique_ptr<SkShaper::ScriptRunIterator> scpt_iter =
-                fShapingFactory->makeScriptRunIterator(start, utf8_bytes, unknownScript);
+            fShapingFactory->makeScriptRunIterator(start, utf8_bytes, unknownScript);
         if (!scpt_iter) {
             scpt_iter = std::make_unique<SkShaper::TrivialScriptRunIterator>(unknownScript, utf8_bytes);
         }
@@ -372,25 +353,15 @@ public:
 
         fUTF8 = start;
         fUTF8Offset = utf8_offset;
-        fShaper->shape(start,
-                       utf8_bytes,
-                       *font_iter,
-                       *bidi_iter,
-                       *scpt_iter,
-                       *lang_iter,
-                       nullptr,
-                       0,
-                       shape_width,
-                       this);
+        fShaper->shape(
+            start, utf8_bytes, *font_iter, *bidi_iter, *scpt_iter, *lang_iter, nullptr, 0, shape_width, this);
         fUTF8 = nullptr;
     }
 
 private:
-    void commitFragementedRun(const skottie::Shaper::RunRec& run,
-                              const SkGlyphID* glyphs,
-                              const SkPoint* pos,
-                              const uint32_t* clusters,
-                              uint32_t line_index) {
+    void commitFragementedRun(const skottie::Shaper::RunRec& run, const SkGlyphID* glyphs, const SkPoint* pos,
+        const uint32_t* clusters, uint32_t line_index)
+    {
         float ascent = 0;
 
         if (fDesc.fFlags & Shaper::Flags::kTrackFragmentAdvanceAscent) {
@@ -409,23 +380,19 @@ private:
         // one fragment per glyph.  Glyph positioning is externalized
         // (positions returned in Fragment::fPos).
         for (size_t i = 0; i < run.fSize; ++i) {
-            const auto advance = (fDesc.fFlags & Shaper::Flags::kTrackFragmentAdvanceAscent)
-                    ? fAdvanceBuffer[SkToInt(i)]
-                    : 0.0f;
+            const auto advance =
+                (fDesc.fFlags & Shaper::Flags::kTrackFragmentAdvanceAscent) ? fAdvanceBuffer[SkToInt(i)] : 0.0f;
 
-            fResult.fFragments.push_back({
-                {
-                    { {run.fFont, 1} },
-                    { glyphs[i] },
-                    { {0,0} },
-                    fDesc.fFlags & Shaper::kClusters
-                        ? std::vector<size_t>{ fUTF8Offset + clusters[i] }
-                        : std::vector<size_t>({}),
-                },
-                { fBox.x() + pos[i].fX, fBox.y() + pos[i].fY },
-                advance, ascent,
-                line_index, is_whitespace(fUTF8[clusters[i]])
-            });
+            fResult.fFragments.push_back(
+                { {
+                      { { run.fFont, 1 } },
+                      { glyphs[i] },
+                      { { 0, 0 } },
+                      fDesc.fFlags & Shaper::kClusters ? std::vector<size_t> { fUTF8Offset + clusters[i] }
+                                                       : std::vector<size_t>({}),
+                  },
+                    { fBox.x() + pos[i].fX, fBox.y() + pos[i].fY }, advance, ascent, line_index,
+                    is_whitespace(fUTF8[clusters[i]]) });
 
             // Note: we only check the first code point in the cluster for whitespace.
             // It's unclear whether thers's a saner approach.
@@ -433,23 +400,21 @@ private:
         }
     }
 
-    void commitConsolidatedRun(const skottie::Shaper::RunRec& run,
-                               const SkGlyphID* glyphs,
-                               const SkPoint* pos,
-                               const uint32_t* clusters,
-                               uint32_t) {
+    void commitConsolidatedRun(const skottie::Shaper::RunRec& run, const SkGlyphID* glyphs, const SkPoint* pos,
+        const uint32_t* clusters, uint32_t)
+    {
         // In consolidated mode we just accumulate glyphs to a single fragment in ResultBuilder.
         // Glyph positions are baked in the fragment runs (Fragment::fPos only reflects the
         // box origin).
 
         if (fResult.fFragments.empty()) {
-            fResult.fFragments.push_back({{{}, {}, {}, {}}, {fBox.x(), fBox.y()}, 0, 0, 0, false});
+            fResult.fFragments.push_back({ { {}, {}, {}, {} }, { fBox.x(), fBox.y() }, 0, 0, 0, false });
         }
 
         auto& current_glyphs = fResult.fFragments.back().fGlyphs;
         current_glyphs.fRuns.push_back(run);
         current_glyphs.fGlyphIDs.insert(current_glyphs.fGlyphIDs.end(), glyphs, glyphs + run.fSize);
-        current_glyphs.fGlyphPos.insert(current_glyphs.fGlyphPos.end(), pos   , pos    + run.fSize);
+        current_glyphs.fGlyphPos.insert(current_glyphs.fGlyphPos.end(), pos, pos + run.fSize);
 
         for (size_t i = 0; i < run.fSize; ++i) {
             fResult.fMissingGlyphCount += (glyphs[i] == kMissingGlyphID);
@@ -463,16 +428,21 @@ private:
         }
     }
 
-    static float HAlignFactor(SkTextUtils::Align align) {
+    static float HAlignFactor(SkTextUtils::Align align)
+    {
         switch (align) {
-        case SkTextUtils::kLeft_Align:   return  0.0f;
-        case SkTextUtils::kCenter_Align: return -0.5f;
-        case SkTextUtils::kRight_Align:  return -1.0f;
+            case SkTextUtils::kLeft_Align:
+                return 0.0f;
+            case SkTextUtils::kCenter_Align:
+                return -0.5f;
+            case SkTextUtils::kRight_Align:
+                return -1.0f;
         }
         return 0.0f; // go home, msvc...
     }
 
-    SkScalar ascent() const {
+    SkScalar ascent() const
+    {
         // Use the explicit ascent, when specified.
         // Note: ascent values are negative (relative to the baseline).
         return fDesc.fAscent ? fDesc.fAscent : fFirstLineAscent;
@@ -480,49 +450,47 @@ private:
 
     inline static constexpr SkGlyphID kMissingGlyphID = 0;
 
-    const Shaper::TextDesc&   fDesc;
-    const SkRect&             fBox;
-    const float               fHAlignFactor;
+    const Shaper::TextDesc& fDesc;
+    const SkRect& fBox;
+    const float fHAlignFactor;
 
-    SkFont                          fFont;
-    const sk_sp<SkFontMgr>          fFontMgr;
-    std::unique_ptr<SkShaper>       fShaper;
-    sk_sp<SkShapers::Factory>       fShapingFactory;
+    SkFont fFont;
+    const sk_sp<SkFontMgr> fFontMgr;
+    std::unique_ptr<SkShaper> fShaper;
+    sk_sp<SkShapers::Factory> fShapingFactory;
 
-    AutoSTMalloc<64, SkGlyphID>          fLineGlyphs;
-    AutoSTMalloc<64, SkPoint>            fLinePos;
-    AutoSTMalloc<64, uint32_t>           fLineClusters;
+    AutoSTMalloc<64, SkGlyphID> fLineGlyphs;
+    AutoSTMalloc<64, SkPoint> fLinePos;
+    AutoSTMalloc<64, uint32_t> fLineClusters;
     STArray<16, skottie::Shaper::RunRec> fLineRuns;
-    size_t                                 fLineGlyphCount = 0;
+    size_t fLineGlyphCount = 0;
 
     STArray<64, float, true> fAdvanceBuffer;
 
-    SkPoint  fCurrentPosition{ 0, 0 };
-    SkPoint  fOffset{ 0, 0 };
-    SkVector fPendingLineAdvance{ 0, 0 };
+    SkPoint fCurrentPosition { 0, 0 };
+    SkPoint fOffset { 0, 0 };
+    SkVector fPendingLineAdvance { 0, 0 };
     uint32_t fLineCount = 0;
-    float    fFirstLineAscent = 0,
-             fLastLineDescent = 0;
+    float fFirstLineAscent = 0, fLastLineDescent = 0;
 
-    const char* fUTF8       = nullptr; // only valid during shapeLine() calls
-    size_t      fUTF8Offset = 0;       // current line offset within the original string
+    const char* fUTF8 = nullptr; // only valid during shapeLine() calls
+    size_t fUTF8Offset = 0;      // current line offset within the original string
 
     Shaper::Result fResult;
 };
 
-Shaper::Result ShapeImpl(const SkString& txt, const Shaper::TextDesc& desc,
-                         const SkRect& box, const sk_sp<SkFontMgr>& fontmgr,
-                         const sk_sp<SkShapers::Factory>& shapingFactory,
-                         SkSize* shaped_size) {
+Shaper::Result ShapeImpl(const SkString& txt, const Shaper::TextDesc& desc, const SkRect& box,
+    const sk_sp<SkFontMgr>& fontmgr, const sk_sp<SkShapers::Factory>& shapingFactory, SkSize* shaped_size)
+{
     const auto& is_line_break = [](SkUnichar uch) {
         // TODO: other explicit breaks?
         return uch == '\r';
     };
 
-    const char* ptr        = txt.c_str();
+    const char* ptr = txt.c_str();
     const char* line_start = ptr;
-    const char* begin      = ptr;
-    const char* end        = ptr + txt.size();
+    const char* begin = ptr;
+    const char* end = ptr + txt.size();
 
     ResultBuilder rbuilder(desc, box, fontmgr, shapingFactory);
     while (ptr < end) {
@@ -536,13 +504,11 @@ Shaper::Result ShapeImpl(const SkString& txt, const Shaper::TextDesc& desc,
     return rbuilder.finalize(shaped_size);
 }
 
-bool result_fits(const Shaper::Result& res, const SkSize& res_size,
-                 const SkRect& box, const Shaper::TextDesc& desc) {
+bool result_fits(const Shaper::Result& res, const SkSize& res_size, const SkRect& box, const Shaper::TextDesc& desc)
+{
     // optional max line count constraint
     if (desc.fMaxLines) {
-        const auto line_count = res.fFragments.empty()
-                ? 0
-                : res.fFragments.back().fLineIndex + 1;
+        const auto line_count = res.fFragments.empty() ? 0 : res.fFragments.back().fLineIndex + 1;
         if (line_count > desc.fMaxLines) {
             return false;
         }
@@ -552,9 +518,9 @@ bool result_fits(const Shaper::Result& res, const SkSize& res_size,
     return res_size.width() <= box.width() && res_size.height() <= box.height();
 }
 
-Shaper::Result ShapeToFit(const SkString& txt, const Shaper::TextDesc& orig_desc,
-                          const SkRect& box, const sk_sp<SkFontMgr>& fontmgr,
-                          const sk_sp<SkShapers::Factory>& shapingFactory) {
+Shaper::Result ShapeToFit(const SkString& txt, const Shaper::TextDesc& orig_desc, const SkRect& box,
+    const sk_sp<SkFontMgr>& fontmgr, const sk_sp<SkShapers::Factory>& shapingFactory)
+{
     Shaper::Result best_result;
 
     if (box.isEmpty() || orig_desc.fTextSize <= 0) {
@@ -566,9 +532,9 @@ Shaper::Result ShapeToFit(const SkString& txt, const Shaper::TextDesc& orig_desc
     const auto min_scale = std::max(desc.fMinTextSize / desc.fTextSize, 0.0f),
                max_scale = std::max(desc.fMaxTextSize / desc.fTextSize, min_scale);
 
-    float in_scale = min_scale,                          // maximum scale that fits inside
-         out_scale = max_scale,                          // minimum scale that doesn't fit
-         try_scale = SkTPin(1.0f, min_scale, max_scale); // current probe
+    float in_scale = min_scale,                         // maximum scale that fits inside
+        out_scale = max_scale,                          // minimum scale that doesn't fit
+        try_scale = SkTPin(1.0f, min_scale, max_scale); // current probe
 
     // Perform a binary search for the best vertical fit (SkShaper already handles
     // horizontal fitting), starting with the specified text size.
@@ -578,22 +544,22 @@ Shaper::Result ShapeToFit(const SkString& txt, const Shaper::TextDesc& orig_desc
     static constexpr size_t kMaxIter = 16;
     for (size_t i = 0; i < kMaxIter; ++i) {
         SkASSERT(try_scale >= in_scale && try_scale <= out_scale);
-        desc.fTextSize   = try_scale * orig_desc.fTextSize;
+        desc.fTextSize = try_scale * orig_desc.fTextSize;
         desc.fLineHeight = try_scale * orig_desc.fLineHeight;
-        desc.fLineShift  = try_scale * orig_desc.fLineShift;
-        desc.fAscent     = try_scale * orig_desc.fAscent;
+        desc.fLineShift = try_scale * orig_desc.fLineShift;
+        desc.fAscent = try_scale * orig_desc.fAscent;
 
-        SkSize res_size = {0, 0};
+        SkSize res_size = { 0, 0 };
         auto res = ShapeImpl(txt, desc, box, fontmgr, shapingFactory, &res_size);
 
         const auto prev_scale = try_scale;
         if (!result_fits(res, res_size, box, desc)) {
             out_scale = try_scale;
             try_scale = (in_scale == min_scale)
-                    // initial in_scale not found yet - search exponentially
-                    ? std::max(min_scale, try_scale * 0.5f)
-                    // in_scale found - binary search
-                    : (in_scale + out_scale) * 0.5f;
+                            // initial in_scale not found yet - search exponentially
+                            ? std::max(min_scale, try_scale * 0.5f)
+                            // in_scale found - binary search
+                            : (in_scale + out_scale) * 0.5f;
         } else {
             // It fits - so it's a candidate.
             best_result = std::move(res);
@@ -601,10 +567,10 @@ Shaper::Result ShapeToFit(const SkString& txt, const Shaper::TextDesc& orig_desc
 
             in_scale = try_scale;
             try_scale = (out_scale == max_scale)
-                    // initial out_scale not found yet - search exponentially
-                    ? std::min(max_scale, try_scale * 2)
-                    // out_scale found - binary search
-                    : (in_scale + out_scale) * 0.5f;
+                            // initial out_scale not found yet - search exponentially
+                            ? std::min(max_scale, try_scale * 2)
+                            // out_scale found - binary search
+                            : (in_scale + out_scale) * 0.5f;
         }
 
         if (try_scale == prev_scale) {
@@ -616,24 +582,26 @@ Shaper::Result ShapeToFit(const SkString& txt, const Shaper::TextDesc& orig_desc
     return best_result;
 }
 
-
 // Applies capitalization rules.
 class AdjustedText {
 public:
-    AdjustedText(const SkString& txt, const Shaper::TextDesc& desc, SkUnicode* unicode)
-        : fText(txt) {
+    AdjustedText(const SkString& txt, const Shaper::TextDesc& desc, SkUnicode* unicode) : fText(txt)
+    {
         switch (desc.fCapitalization) {
-        case Shaper::Capitalization::kNone:
-            break;
-        case Shaper::Capitalization::kUpperCase:
-            if (unicode) {
-                *fText.writable() = unicode->toUpper(*fText);
-            }
-            break;
+            case Shaper::Capitalization::kNone:
+                break;
+            case Shaper::Capitalization::kUpperCase:
+                if (unicode) {
+                    *fText.writable() = unicode->toUpper(*fText);
+                }
+                break;
         }
     }
 
-    operator const SkString&() const { return *fText; }
+    operator const SkString&() const
+    {
+        return *fText;
+    }
 
 private:
     SkTCopyOnFirstWrite<SkString> fText;
@@ -642,39 +610,41 @@ private:
 } // namespace
 
 Shaper::Result Shaper::Shape(const SkString& text, const TextDesc& desc, const SkPoint& point,
-                             const sk_sp<SkFontMgr>& fontmgr, const sk_sp<SkShapers::Factory>& shapingFactory) {
+    const sk_sp<SkFontMgr>& fontmgr, const sk_sp<SkShapers::Factory>& shapingFactory)
+{
     const AdjustedText adjText(text, desc, shapingFactory->getUnicode());
 
     return (desc.fResize == ResizePolicy::kScaleToFit ||
-            desc.fResize == ResizePolicy::kDownscaleToFit) // makes no sense in point mode
-            ? Result()
-            : ShapeImpl(adjText, desc, SkRect::MakeEmpty().makeOffset(point.x(), point.y()),
-                        fontmgr, shapingFactory, nullptr);
+               desc.fResize == ResizePolicy::kDownscaleToFit) // makes no sense in point mode
+               ? Result()
+               : ShapeImpl(adjText, desc, SkRect::MakeEmpty().makeOffset(point.x(), point.y()), fontmgr, shapingFactory,
+                     nullptr);
 }
 
 Shaper::Result Shaper::Shape(const SkString& text, const TextDesc& desc, const SkRect& box,
-                             const sk_sp<SkFontMgr>& fontmgr, const sk_sp<SkShapers::Factory>& shapingFactory) {
+    const sk_sp<SkFontMgr>& fontmgr, const sk_sp<SkShapers::Factory>& shapingFactory)
+{
     const AdjustedText adjText(text, desc, shapingFactory->getUnicode());
 
-    switch(desc.fResize) {
-    case ResizePolicy::kNone:
-        return ShapeImpl(adjText, desc, box, fontmgr, shapingFactory, nullptr);
-    case ResizePolicy::kScaleToFit:
-        return ShapeToFit(adjText, desc, box, fontmgr, shapingFactory);
-    case ResizePolicy::kDownscaleToFit: {
-        SkSize size;
-        auto result = ShapeImpl(adjText, desc, box, fontmgr, shapingFactory, &size);
+    switch (desc.fResize) {
+        case ResizePolicy::kNone:
+            return ShapeImpl(adjText, desc, box, fontmgr, shapingFactory, nullptr);
+        case ResizePolicy::kScaleToFit:
+            return ShapeToFit(adjText, desc, box, fontmgr, shapingFactory);
+        case ResizePolicy::kDownscaleToFit: {
+            SkSize size;
+            auto result = ShapeImpl(adjText, desc, box, fontmgr, shapingFactory, &size);
 
-        return result_fits(result, size, box, desc)
-                ? result
-                : ShapeToFit(adjText, desc, box, fontmgr, shapingFactory);
-    }
+            return result_fits(result, size, box, desc) ? result
+                                                        : ShapeToFit(adjText, desc, box, fontmgr, shapingFactory);
+        }
     }
 
     SkUNREACHABLE;
 }
 
-SkRect Shaper::ShapedGlyphs::computeBounds(BoundsType btype) const {
+SkRect Shaper::ShapedGlyphs::computeBounds(BoundsType btype) const
+{
     auto bounds = SkRect::MakeEmpty();
 
     AutoSTArray<16, SkRect> glyphBounds;
@@ -692,25 +662,24 @@ SkRect Shaper::ShapedGlyphs::computeBounds(BoundsType btype) const {
         }
 
         switch (btype) {
-        case BoundsType::kConservative: {
-            SkRect run_bounds;
-            run_bounds.setBounds(fGlyphPos.data() + offset, SkToInt(run.fSize));
-            run_bounds.fLeft   += font_bounds.left();
-            run_bounds.fTop    += font_bounds.top();
-            run_bounds.fRight  += font_bounds.right();
-            run_bounds.fBottom += font_bounds.bottom();
+            case BoundsType::kConservative: {
+                SkRect run_bounds;
+                run_bounds.setBounds(fGlyphPos.data() + offset, SkToInt(run.fSize));
+                run_bounds.fLeft += font_bounds.left();
+                run_bounds.fTop += font_bounds.top();
+                run_bounds.fRight += font_bounds.right();
+                run_bounds.fBottom += font_bounds.bottom();
 
-            bounds.join(run_bounds);
-        } break;
-        case BoundsType::kTight: {
-            glyphBounds.reset(SkToInt(run.fSize));
-            run.fFont.getBounds(fGlyphIDs.data() + offset,
-                                SkToInt(run.fSize), glyphBounds.data(), nullptr);
+                bounds.join(run_bounds);
+            } break;
+            case BoundsType::kTight: {
+                glyphBounds.reset(SkToInt(run.fSize));
+                run.fFont.getBounds(fGlyphIDs.data() + offset, SkToInt(run.fSize), glyphBounds.data(), nullptr);
 
-            for (size_t i = 0; i < run.fSize; ++i) {
-                bounds.join(glyphBounds[SkToInt(i)].makeOffset(fGlyphPos[offset + i]));
-            }
-        } break;
+                for (size_t i = 0; i < run.fSize; ++i) {
+                    bounds.join(glyphBounds[SkToInt(i)].makeOffset(fGlyphPos[offset + i]));
+                }
+            } break;
         }
 
         offset += run.fSize;
@@ -719,40 +688,37 @@ SkRect Shaper::ShapedGlyphs::computeBounds(BoundsType btype) const {
     return bounds;
 }
 
-void Shaper::ShapedGlyphs::draw(SkCanvas* canvas,
-                                const SkPoint& origin,
-                                const SkPaint& paint) const {
+void Shaper::ShapedGlyphs::draw(SkCanvas* canvas, const SkPoint& origin, const SkPaint& paint) const
+{
     size_t offset = 0;
     for (const auto& run : fRuns) {
-        canvas->drawGlyphs(SkToInt(run.fSize),
-                           fGlyphIDs.data() + offset,
-                           fGlyphPos.data() + offset,
-                           origin,
-                           run.fFont,
-                           paint);
+        canvas->drawGlyphs(
+            SkToInt(run.fSize), fGlyphIDs.data() + offset, fGlyphPos.data() + offset, origin, run.fFont, paint);
         offset += run.fSize;
     }
 }
 
-SkRect Shaper::Result::computeVisualBounds() const {
+SkRect Shaper::Result::computeVisualBounds() const
+{
     auto bounds = SkRect::MakeEmpty();
 
-    for (const auto& frag: fFragments) {
-        bounds.join(frag.fGlyphs.computeBounds(ShapedGlyphs::BoundsType::kTight)
-                                .makeOffset(frag.fOrigin));
+    for (const auto& frag : fFragments) {
+        bounds.join(frag.fGlyphs.computeBounds(ShapedGlyphs::BoundsType::kTight).makeOffset(frag.fOrigin));
     }
 
     return bounds;
 }
 
 #if !defined(SK_DISABLE_LEGACY_SHAPER_FACTORY)
-Shaper::Result Shaper::Shape(const SkString& text, const TextDesc& desc, const SkPoint& point,
-             const sk_sp<SkFontMgr>& fontmgr) {
+Shaper::Result Shaper::Shape(
+    const SkString& text, const TextDesc& desc, const SkPoint& point, const sk_sp<SkFontMgr>& fontmgr)
+{
     return Shaper::Shape(text, desc, point, fontmgr, SkShapers::BestAvailable());
 }
 
-Shaper::Result Shaper::Shape(const SkString& text, const TextDesc& desc, const SkRect& box,
-             const sk_sp<SkFontMgr>& fontmgr) {
+Shaper::Result Shaper::Shape(
+    const SkString& text, const TextDesc& desc, const SkRect& box, const sk_sp<SkFontMgr>& fontmgr)
+{
     return Shaper::Shape(text, desc, box, fontmgr, SkShapers::BestAvailable());
 }
 

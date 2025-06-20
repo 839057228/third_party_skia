@@ -96,6 +96,7 @@ public:
 
     virtual std::vector<ParagraphPainter::PaintID> updateColor(size_t from, size_t to, SkColor color,
         UtfEncodeType encodeType) = 0;
+    virtual bool isRunCombinated() const = 0;
 #endif
 
     bool didExceedMaxLines() { return fExceededMaxLines; }

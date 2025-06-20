@@ -40,11 +40,10 @@
 #include "modules/skshaper/include/SkShaper_skunicode.h"
 #endif
 
-#include <hb-ot.h>
-#include <hb.h>
-
 #include <cstdint>
 #include <cstring>
+#include <hb-ot.h>
+#include <hb.h>
 #include <memory>
 #include <type_traits>
 #include <utility>
@@ -54,32 +53,30 @@ using namespace skia_private;
 // HB_FEATURE_GLOBAL_START and HB_FEATURE_GLOBAL_END were not added until HarfBuzz 2.0
 // They would have always worked, they just hadn't been named yet.
 #if !defined(HB_FEATURE_GLOBAL_START)
-#  define HB_FEATURE_GLOBAL_START 0
+#define HB_FEATURE_GLOBAL_START 0
 #endif
 #if !defined(HB_FEATURE_GLOBAL_END)
-# define HB_FEATURE_GLOBAL_END ((unsigned int) -1)
+#define HB_FEATURE_GLOBAL_END ((unsigned int)-1)
 #endif
 
 namespace {
-using HBBlob   = std::unique_ptr<hb_blob_t  , SkFunctionObject<hb_blob_destroy>  >;
-using HBFace   = std::unique_ptr<hb_face_t  , SkFunctionObject<hb_face_destroy>  >;
-using HBFont   = std::unique_ptr<hb_font_t  , SkFunctionObject<hb_font_destroy>  >;
+using HBBlob = std::unique_ptr<hb_blob_t, SkFunctionObject<hb_blob_destroy>>;
+using HBFace = std::unique_ptr<hb_face_t, SkFunctionObject<hb_face_destroy>>;
+using HBFont = std::unique_ptr<hb_font_t, SkFunctionObject<hb_font_destroy>>;
 using HBBuffer = std::unique_ptr<hb_buffer_t, SkFunctionObject<hb_buffer_destroy>>;
 
 using SkUnicodeBreak = std::unique_ptr<SkBreakIterator>;
 
-hb_position_t skhb_position(SkScalar value) {
+hb_position_t skhb_position(SkScalar value)
+{
     // Treat HarfBuzz hb_position_t as 16.16 fixed-point.
     constexpr int kHbPosition1 = 1 << 16;
     return SkScalarRoundToInt(value * kHbPosition1);
 }
 
-hb_bool_t skhb_glyph(hb_font_t* hb_font,
-                     void* font_data,
-                     hb_codepoint_t unicode,
-                     hb_codepoint_t variation_selector,
-                     hb_codepoint_t* glyph,
-                     void* user_data) {
+hb_bool_t skhb_glyph(hb_font_t* hb_font, void* font_data, hb_codepoint_t unicode, hb_codepoint_t variation_selector,
+    hb_codepoint_t* glyph, void* user_data)
+{
 #ifdef ENABLE_TEXT_ENHANCE
     RSFont& font = *reinterpret_cast<RSFont*>(font_data);
     *glyph = font.UnicharToGlyph(unicode);
@@ -90,21 +87,15 @@ hb_bool_t skhb_glyph(hb_font_t* hb_font,
     return *glyph != 0;
 }
 
-hb_bool_t skhb_nominal_glyph(hb_font_t* hb_font,
-                             void* font_data,
-                             hb_codepoint_t unicode,
-                             hb_codepoint_t* glyph,
-                             void* user_data) {
-  return skhb_glyph(hb_font, font_data, unicode, 0, glyph, user_data);
+hb_bool_t skhb_nominal_glyph(
+    hb_font_t* hb_font, void* font_data, hb_codepoint_t unicode, hb_codepoint_t* glyph, void* user_data)
+{
+    return skhb_glyph(hb_font, font_data, unicode, 0, glyph, user_data);
 }
 
-unsigned skhb_nominal_glyphs(hb_font_t *hb_font, void *font_data,
-                             unsigned int count,
-                             const hb_codepoint_t *unicodes,
-                             unsigned int unicode_stride,
-                             hb_codepoint_t *glyphs,
-                             unsigned int glyph_stride,
-                             void *user_data) {
+unsigned skhb_nominal_glyphs(hb_font_t* hb_font, void* font_data, unsigned int count, const hb_codepoint_t* unicodes,
+    unsigned int unicode_stride, hb_codepoint_t* glyphs, unsigned int glyph_stride, void* user_data)
+{
 #ifdef ENABLE_TEXT_ENHANCE
     RSFont& font = *reinterpret_cast<RSFont*>(font_data);
 #else
@@ -120,11 +111,9 @@ unsigned skhb_nominal_glyphs(hb_font_t *hb_font, void *font_data,
     }
     AutoSTMalloc<256, SkGlyphID> glyph(count);
 #ifdef ENABLE_TEXT_ENHANCE
-    font.TextToGlyphs(unicode.get(), count * sizeof(SkUnichar), RSDrawing::TextEncoding::UTF32,
-                      glyph.get(), count);
+    font.TextToGlyphs(unicode.get(), count * sizeof(SkUnichar), RSDrawing::TextEncoding::UTF32, glyph.get(), count);
 #else
-    font.textToGlyphs(unicode.get(), count * sizeof(SkUnichar), SkTextEncoding::kUTF32,
-                        glyph.get(), count);
+    font.textToGlyphs(unicode.get(), count * sizeof(SkUnichar), SkTextEncoding::kUTF32, glyph.get(), count);
 #endif
 
     // Copy the results back to the sparse array.
@@ -137,10 +126,8 @@ unsigned skhb_nominal_glyphs(hb_font_t *hb_font, void *font_data,
     return done;
 }
 
-hb_position_t skhb_glyph_h_advance(hb_font_t* hb_font,
-                                   void* font_data,
-                                   hb_codepoint_t hbGlyph,
-                                   void* user_data) {
+hb_position_t skhb_glyph_h_advance(hb_font_t* hb_font, void* font_data, hb_codepoint_t hbGlyph, void* user_data)
+{
 #ifdef ENABLE_TEXT_ENHANCE
     RSFont& font = *reinterpret_cast<RSFont*>(font_data);
 #else
@@ -164,14 +151,9 @@ hb_position_t skhb_glyph_h_advance(hb_font_t* hb_font,
     return skhb_position(advance);
 }
 
-void skhb_glyph_h_advances(hb_font_t* hb_font,
-                           void* font_data,
-                           unsigned count,
-                           const hb_codepoint_t* glyphs,
-                           unsigned int glyph_stride,
-                           hb_position_t* advances,
-                           unsigned int advance_stride,
-                           void* user_data) {
+void skhb_glyph_h_advances(hb_font_t* hb_font, void* font_data, unsigned count, const hb_codepoint_t* glyphs,
+    unsigned int glyph_stride, hb_position_t* advances, unsigned int advance_stride, void* user_data)
+{
 #ifdef ENABLE_TEXT_ENHANCE
     RSFont& font = *reinterpret_cast<RSFont*>(font_data);
 #else
@@ -215,11 +197,9 @@ void skhb_glyph_h_advances(hb_font_t* hb_font,
 // supposed to heuristically place combining marks around base glyphs. HarfBuzz
 // does this by measuring "ink boxes" of glyphs, and placing them according to
 // Unicode mark classes. Above, below, centered or left or right, etc.
-hb_bool_t skhb_glyph_extents(hb_font_t* hb_font,
-                             void* font_data,
-                             hb_codepoint_t hbGlyph,
-                             hb_glyph_extents_t* extents,
-                             void* user_data) {
+hb_bool_t skhb_glyph_extents(
+    hb_font_t* hb_font, void* font_data, hb_codepoint_t hbGlyph, hb_glyph_extents_t* extents, void* user_data)
+{
 #ifdef ENABLE_TEXT_ENHANCE
     RSFont& font = *reinterpret_cast<RSFont*>(font_data);
 #else
@@ -259,13 +239,13 @@ hb_bool_t skhb_glyph_extents(hb_font_t* hb_font,
     return true;
 }
 
-#define SK_HB_VERSION_CHECK(x, y, z) \
-    (HB_VERSION_MAJOR >  (x)) || \
-    (HB_VERSION_MAJOR == (x) && HB_VERSION_MINOR >  (y)) || \
-    (HB_VERSION_MAJOR == (x) && HB_VERSION_MINOR == (y) && HB_VERSION_MICRO >= (z))
+#define SK_HB_VERSION_CHECK(x, y, z)                                                   \
+    (HB_VERSION_MAJOR > (x)) || (HB_VERSION_MAJOR == (x) && HB_VERSION_MINOR > (y)) || \
+        (HB_VERSION_MAJOR == (x) && HB_VERSION_MINOR == (y) && HB_VERSION_MICRO >= (z))
 
-hb_font_funcs_t* skhb_get_font_funcs() {
-    static hb_font_funcs_t* const funcs = []{
+hb_font_funcs_t* skhb_get_font_funcs()
+{
+    static hb_font_funcs_t* const funcs = [] {
         // HarfBuzz will use the default (parent) implementation if they aren't set.
         hb_font_funcs_t* const funcs = hb_font_funcs_create();
         hb_font_funcs_set_variation_glyph_func(funcs, skhb_glyph, nullptr, nullptr);
@@ -289,7 +269,8 @@ hb_font_funcs_t* skhb_get_font_funcs() {
     return funcs;
 }
 
-hb_blob_t* skhb_get_table(hb_face_t* face, hb_tag_t tag, void* user_data) {
+hb_blob_t* skhb_get_table(hb_face_t* face, hb_tag_t tag, void* user_data)
+{
 #ifdef ENABLE_TEXT_ENHANCE
     RSTypeface& typeface = *reinterpret_cast<RSTypeface*>(user_data);
 
@@ -307,10 +288,8 @@ hb_blob_t* skhb_get_table(hb_face_t* face, hb_tag_t tag, void* user_data) {
     }
 
     auto rawData = data.release();
-    return hb_blob_create(rawData, size,
-                          HB_MEMORY_MODE_READONLY, rawData, [](void* ctx) {
-                              std::unique_ptr<char[]>((char*)ctx);
-                          });
+    return hb_blob_create(
+        rawData, size, HB_MEMORY_MODE_READONLY, rawData, [](void* ctx) { std::unique_ptr<char[]>((char*)ctx); });
 #else
     SkTypeface& typeface = *reinterpret_cast<SkTypeface*>(user_data);
 
@@ -319,22 +298,20 @@ hb_blob_t* skhb_get_table(hb_face_t* face, hb_tag_t tag, void* user_data) {
         return nullptr;
     }
     SkData* rawData = data.release();
-    return hb_blob_create(reinterpret_cast<char*>(rawData->writable_data()), rawData->size(),
-                          HB_MEMORY_MODE_READONLY, rawData, [](void* ctx) {
-                              SkSafeUnref(((SkData*)ctx));
-                          });
+    return hb_blob_create(reinterpret_cast<char*>(rawData->writable_data()), rawData->size(), HB_MEMORY_MODE_READONLY,
+        rawData, [](void* ctx) { SkSafeUnref(((SkData*)ctx)); });
 #endif
 }
 
 #ifdef ENABLE_TEXT_ENHANCE
-HBFace create_hb_face(const RSTypeface& typeface) {
+HBFace create_hb_face(const RSTypeface& typeface)
+{
     int index = 0;
     HBFace face;
     if (!face) {
-        face.reset(hb_face_create_for_tables(
-            skhb_get_table,
+        face.reset(hb_face_create_for_tables(skhb_get_table,
             const_cast<RSTypeface*>(std::make_unique<RSTypeface>(typeface).release()),
-            [](void* user_data){ std::unique_ptr<RSTypeface>(reinterpret_cast<RSTypeface*>(user_data)); }));
+            [](void* user_data) { std::unique_ptr<RSTypeface>(reinterpret_cast<RSTypeface*>(user_data)); }));
         hb_face_set_index(face.get(), (unsigned)index);
     }
     SkASSERT(face);
@@ -346,19 +323,18 @@ HBFace create_hb_face(const RSTypeface& typeface) {
     return face;
 }
 #else
-HBBlob stream_to_blob(std::unique_ptr<SkStreamAsset> asset) {
+HBBlob stream_to_blob(std::unique_ptr<SkStreamAsset> asset)
+{
     size_t size = asset->getLength();
     HBBlob blob;
     if (const void* base = asset->getMemoryBase()) {
-        blob.reset(hb_blob_create((const char*)base, SkToUInt(size),
-                                  HB_MEMORY_MODE_READONLY, asset.release(),
-                                  [](void* p) { delete (SkStreamAsset*)p; }));
+        blob.reset(hb_blob_create((const char*)base, SkToUInt(size), HB_MEMORY_MODE_READONLY, asset.release(),
+            [](void* p) { delete (SkStreamAsset*)p; }));
     } else {
         // SkDebugf("Extra SkStreamAsset copy\n");
         void* ptr = size ? sk_malloc_throw(size) : nullptr;
         asset->read(ptr, size);
-        blob.reset(hb_blob_create((char*)ptr, SkToUInt(size),
-                                  HB_MEMORY_MODE_READONLY, ptr, sk_free));
+        blob.reset(hb_blob_create((char*)ptr, SkToUInt(size), HB_MEMORY_MODE_READONLY, ptr, sk_free));
     }
     SkASSERT(blob);
     hb_blob_make_immutable(blob.get());
@@ -367,7 +343,8 @@ HBBlob stream_to_blob(std::unique_ptr<SkStreamAsset> asset) {
 
 SkDEBUGCODE(static hb_user_data_key_t gDataIdKey;)
 
-HBFace create_hb_face(const SkTypeface& typeface) {
+    HBFace create_hb_face(const SkTypeface& typeface)
+{
     int index = 0;
     std::unique_ptr<SkStreamAsset> typefaceAsset = typeface.openExistingStream(&index);
     HBFace face;
@@ -386,10 +363,8 @@ HBFace create_hb_face(const SkTypeface& typeface) {
         }
     }
     if (!face) {
-        face.reset(hb_face_create_for_tables(
-            skhb_get_table,
-            const_cast<SkTypeface*>(SkRef(&typeface)),
-            [](void* user_data){ SkSafeUnref(reinterpret_cast<SkTypeface*>(user_data)); }));
+        face.reset(hb_face_create_for_tables(skhb_get_table, const_cast<SkTypeface*>(SkRef(&typeface)),
+            [](void* user_data) { SkSafeUnref(reinterpret_cast<SkTypeface*>(user_data)); }));
         hb_face_set_index(face.get(), (unsigned)index);
     }
     SkASSERT(face);
@@ -398,19 +373,18 @@ HBFace create_hb_face(const SkTypeface& typeface) {
     }
     hb_face_set_upem(face.get(), typeface.getUnitsPerEm());
 
-    SkDEBUGCODE(
-        hb_face_set_user_data(face.get(), &gDataIdKey, const_cast<SkTypeface*>(&typeface),
-                              nullptr, false);
-    )
+    SkDEBUGCODE(hb_face_set_user_data(face.get(), &gDataIdKey, const_cast<SkTypeface*>(&typeface), nullptr, false);)
 
-    return face;
+        return face;
 }
 #endif
 
 #ifdef ENABLE_TEXT_ENHANCE
-HBFont create_typeface_hb_font(const RSTypeface& typeface) {
+HBFont create_typeface_hb_font(const RSTypeface& typeface)
+{
 #else
-HBFont create_typeface_hb_font(const SkTypeface& typeface) {
+HBFont create_typeface_hb_font(const SkTypeface& typeface)
+{
 #endif
     HBFace face(create_hb_face(typeface));
     if (!face) {
@@ -428,9 +402,7 @@ HBFont create_typeface_hb_font(const SkTypeface& typeface) {
     if (axis_count > 0) {
         AutoSTMalloc<4, SkFontArguments::VariationPosition::Coordinate> axis_values(axis_count);
         if (typeface.getVariationDesignPosition(axis_values, axis_count) == axis_count) {
-            hb_font_set_variations(otFont.get(),
-                                   reinterpret_cast<hb_variation_t*>(axis_values.get()),
-                                   axis_count);
+            hb_font_set_variations(otFont.get(), reinterpret_cast<hb_variation_t*>(axis_values.get()), axis_count);
         }
     }
 #endif
@@ -439,32 +411,30 @@ HBFont create_typeface_hb_font(const SkTypeface& typeface) {
 }
 
 #ifdef ENABLE_TEXT_ENHANCE
-HBFont create_sub_hb_font(const RSFont& font, const HBFont& typefaceFont) {
+HBFont create_sub_hb_font(const RSFont& font, const HBFont& typefaceFont)
+{
     // Creating a sub font means that non-available functions
     // are found from the parent.
     HBFont skFont(hb_font_create_sub_font(typefaceFont.get()));
     hb_font_set_funcs(skFont.get(), skhb_get_font_funcs(),
-                      reinterpret_cast<void *>(std::make_unique<RSFont>(font).release()),
-                      [](void* user_data){ std::unique_ptr<RSFont>(reinterpret_cast<RSFont*>(user_data)); });
+        reinterpret_cast<void*>(std::make_unique<RSFont>(font).release()),
+        [](void* user_data) { std::unique_ptr<RSFont>(reinterpret_cast<RSFont*>(user_data)); });
     int scale = skhb_position(font.GetSize());
     hb_font_set_scale(skFont.get(), scale, scale);
 
     return skFont;
 }
 #else
-HBFont create_sub_hb_font(const SkFont& font, const HBFont& typefaceFont) {
-    SkDEBUGCODE(
-        hb_face_t* face = hb_font_get_face(typefaceFont.get());
-        void* dataId = hb_face_get_user_data(face, &gDataIdKey);
-        SkASSERT(dataId == font.getTypeface());
-    )
+HBFont create_sub_hb_font(const SkFont& font, const HBFont& typefaceFont)
+{
+    SkDEBUGCODE(hb_face_t* face = hb_font_get_face(typefaceFont.get());
+                void* dataId = hb_face_get_user_data(face, &gDataIdKey); SkASSERT(dataId == font.getTypeface());)
 
-    // Creating a sub font means that non-available functions
-    // are found from the parent.
-    HBFont skFont(hb_font_create_sub_font(typefaceFont.get()));
-    hb_font_set_funcs(skFont.get(), skhb_get_font_funcs(),
-                      reinterpret_cast<void *>(new SkFont(font)),
-                      [](void* user_data){ delete reinterpret_cast<SkFont*>(user_data); });
+        // Creating a sub font means that non-available functions
+        // are found from the parent.
+        HBFont skFont(hb_font_create_sub_font(typefaceFont.get()));
+    hb_font_set_funcs(skFont.get(), skhb_get_font_funcs(), reinterpret_cast<void*>(new SkFont(font)),
+        [](void* user_data) { delete reinterpret_cast<SkFont*>(user_data); });
     int scale = skhb_position(font.getSize());
     hb_font_set_scale(skFont.get(), scale, scale);
 
@@ -473,24 +443,23 @@ HBFont create_sub_hb_font(const SkFont& font, const HBFont& typefaceFont) {
 #endif
 
 /** Replaces invalid utf-8 sequences with REPLACEMENT CHARACTER U+FFFD. */
-static inline SkUnichar utf8_next(const char** ptr, const char* end) {
+static inline SkUnichar utf8_next(const char** ptr, const char* end)
+{
     SkUnichar val = SkUTF::NextUTF8(ptr, end);
     return val < 0 ? 0xFFFD : val;
 }
 
-class SkUnicodeHbScriptRunIterator final: public SkShaper::ScriptRunIterator {
+class SkUnicodeHbScriptRunIterator final : public SkShaper::ScriptRunIterator {
 public:
-    SkUnicodeHbScriptRunIterator(const char* utf8,
-                                 size_t utf8Bytes,
-                                 hb_script_t defaultScript)
-            : fCurrent(utf8)
-            , fBegin(utf8)
-            , fEnd(fCurrent + utf8Bytes)
-            , fCurrentScript(defaultScript) {}
-    hb_script_t hb_script_for_unichar(SkUnichar u) {
-         return hb_unicode_script(hb_unicode_funcs_get_default(), u);
+    SkUnicodeHbScriptRunIterator(const char* utf8, size_t utf8Bytes, hb_script_t defaultScript)
+        : fCurrent(utf8), fBegin(utf8), fEnd(fCurrent + utf8Bytes), fCurrentScript(defaultScript)
+    {}
+    hb_script_t hb_script_for_unichar(SkUnichar u)
+    {
+        return hb_unicode_script(hb_unicode_funcs_get_default(), u);
     }
-    void consume() override {
+    void consume() override
+    {
         SkASSERT(fCurrent < fEnd);
         SkUnichar u = utf8_next(&fCurrent, fEnd);
         fCurrentScript = hb_script_for_unichar(u);
@@ -513,30 +482,36 @@ public:
             fCurrentScript = HB_SCRIPT_COMMON;
         }
     }
-    size_t endOfCurrentRun() const override {
+    size_t endOfCurrentRun() const override
+    {
         return fCurrent - fBegin;
     }
-    bool atEnd() const override {
+    bool atEnd() const override
+    {
         return fCurrent == fEnd;
     }
 
-    SkFourByteTag currentScript() const override {
+    SkFourByteTag currentScript() const override
+    {
         return SkSetFourByteTag(HB_UNTAG(fCurrentScript));
     }
+
 private:
-    char const * fCurrent;
-    char const * const fBegin;
-    char const * const fEnd;
+    char const* fCurrent;
+    char const* const fBegin;
+    char const* const fEnd;
     hb_script_t fCurrentScript;
 };
 
 class RunIteratorQueue {
 public:
-    void insert(SkShaper::RunIterator* runIterator, int priority) {
-        fEntries.insert({runIterator, priority});
+    void insert(SkShaper::RunIterator* runIterator, int priority)
+    {
+        fEntries.insert({ runIterator, priority });
     }
 
-    bool advanceRuns() {
+    bool advanceRuns()
+    {
         const SkShaper::RunIterator* leastRun = fEntries.peek().runIterator;
         if (leastRun->atEnd()) {
             SkASSERT(this->allRunsAreAtEnd());
@@ -551,17 +526,19 @@ public:
             SkDEBUGCODE(previousEndOfCurrentRun = currentRun->endOfCurrentRun());
             currentRun->consume();
             SkASSERT(previousEndOfCurrentRun < currentRun->endOfCurrentRun());
-            fEntries.insert({currentRun, priority});
+            fEntries.insert({ currentRun, priority });
         }
         return true;
     }
 
-    size_t endOfCurrentRun() const {
+    size_t endOfCurrentRun() const
+    {
         return fEntries.peek().runIterator->endOfCurrentRun();
     }
 
 private:
-    bool allRunsAreAtEnd() const {
+    bool allRunsAreAtEnd() const
+    {
         for (int i = 0; i < fEntries.count(); ++i) {
             if (!fEntries.at(i).runIterator->atEnd()) {
                 return false;
@@ -574,10 +551,11 @@ private:
         SkShaper::RunIterator* runIterator;
         int priority;
     };
-    static bool CompareEntry(Entry const& a, Entry const& b) {
+    static bool CompareEntry(Entry const& a, Entry const& b)
+    {
         size_t aEnd = a.runIterator->endOfCurrentRun();
         size_t bEnd = b.runIterator->endOfCurrentRun();
-        return aEnd  < bEnd || (aEnd == bEnd && a.priority < b.priority);
+        return aEnd < bEnd || (aEnd == bEnd && a.priority < b.priority);
     }
     SkTDPQueue<Entry, CompareEntry> fEntries;
 };
@@ -597,9 +575,9 @@ struct ShapedGlyph {
 #ifdef ENABLE_TEXT_ENHANCE
 struct ShapedRun {
     ShapedRun(SkShaper::RunHandler::Range utf8Range, const RSFont& font, SkBidiIterator::Level level,
-              std::unique_ptr<ShapedGlyph[]> glyphs, size_t numGlyphs, SkVector advance = {0, 0})
-        : fUtf8Range(utf8Range), fFont(font), fLevel(level),
-            fGlyphs(std::move(glyphs)), fNumGlyphs(numGlyphs), fAdvance(advance)
+        std::unique_ptr<ShapedGlyph[]> glyphs, size_t numGlyphs, SkVector advance = { 0, 0 })
+        : fUtf8Range(utf8Range), fFont(font), fLevel(level), fGlyphs(std::move(glyphs)), fNumGlyphs(numGlyphs),
+          fAdvance(advance)
     {}
 
     SkShaper::RunHandler::Range fUtf8Range;
@@ -612,9 +590,9 @@ struct ShapedRun {
 #else
 struct ShapedRun {
     ShapedRun(SkShaper::RunHandler::Range utf8Range, const SkFont& font, SkBidiIterator::Level level,
-              std::unique_ptr<ShapedGlyph[]> glyphs, size_t numGlyphs, SkVector advance = {0, 0})
-        : fUtf8Range(utf8Range), fFont(font), fLevel(level)
-        , fGlyphs(std::move(glyphs)), fNumGlyphs(numGlyphs), fAdvance(advance)
+        std::unique_ptr<ShapedGlyph[]> glyphs, size_t numGlyphs, SkVector advance = { 0, 0 })
+        : fUtf8Range(utf8Range), fFont(font), fLevel(level), fGlyphs(std::move(glyphs)), fNumGlyphs(numGlyphs),
+          fAdvance(advance)
     {}
 
     SkShaper::RunHandler::Range fUtf8Range;
@@ -638,12 +616,14 @@ struct ShapedLine {
     SkVector fAdvance = { 0, 0 };
 };
 
-constexpr bool is_LTR(SkBidiIterator::Level level) {
+constexpr bool is_LTR(SkBidiIterator::Level level)
+{
     return (level & 1) == 0;
 }
 
-void append(SkShaper::RunHandler* handler, const SkShaper::RunHandler::RunInfo& runInfo,
-                   const ShapedRun& run, size_t startGlyphIndex, size_t endGlyphIndex) {
+void append(SkShaper::RunHandler* handler, const SkShaper::RunHandler::RunInfo& runInfo, const ShapedRun& run,
+    size_t startGlyphIndex, size_t endGlyphIndex)
+{
     SkASSERT(startGlyphIndex <= endGlyphIndex);
     const size_t glyphLen = endGlyphIndex - startGlyphIndex;
 
@@ -651,11 +631,10 @@ void append(SkShaper::RunHandler* handler, const SkShaper::RunHandler::RunInfo& 
     SkASSERT(buffer.glyphs);
     SkASSERT(buffer.positions);
 
-    SkVector advance = {0,0};
+    SkVector advance = { 0, 0 };
     for (size_t i = 0; i < glyphLen; i++) {
         // Glyphs are in logical order, but output ltr since PDF readers seem to expect that.
-        const ShapedGlyph& glyph = run.fGlyphs[is_LTR(run.fLevel) ? startGlyphIndex + i
-                                                                  : endGlyphIndex - 1 - i];
+        const ShapedGlyph& glyph = run.fGlyphs[is_LTR(run.fLevel) ? startGlyphIndex + i : endGlyphIndex - 1 - i];
         buffer.glyphs[i] = glyph.fID;
         if (buffer.offsets) {
             buffer.positions[i] = advance + buffer.point;
@@ -676,7 +655,8 @@ void append(SkShaper::RunHandler* handler, const SkShaper::RunHandler::RunInfo& 
     handler->commitRunBuffer(runInfo);
 }
 
-void emit(SkUnicode* unicode, const ShapedLine& line, SkShaper::RunHandler* handler) {
+void emit(SkUnicode* unicode, const ShapedLine& line, SkShaper::RunHandler* handler)
+{
     // Reorder the runs and glyphs per line and write them out.
     handler->beginLine();
 
@@ -692,13 +672,8 @@ void emit(SkUnicode* unicode, const ShapedLine& line, SkShaper::RunHandler* hand
         int logicalIndex = logicalFromVisual[i];
 
         const auto& run = line.runs[logicalIndex];
-        const SkShaper::RunHandler::RunInfo info = {
-            run.fFont,
-            run.fLevel,
-            run.fAdvance,
-            run.fNumGlyphs,
-            run.fUtf8Range
-        };
+        const SkShaper::RunHandler::RunInfo info = { run.fFont, run.fLevel, run.fAdvance, run.fNumGlyphs,
+            run.fUtf8Range };
         handler->runInfo(info);
     }
     handler->commitRunInfo();
@@ -706,13 +681,8 @@ void emit(SkUnicode* unicode, const ShapedLine& line, SkShaper::RunHandler* hand
         int logicalIndex = logicalFromVisual[i];
 
         const auto& run = line.runs[logicalIndex];
-        const SkShaper::RunHandler::RunInfo info = {
-            run.fFont,
-            run.fLevel,
-            run.fAdvance,
-            run.fNumGlyphs,
-            run.fUtf8Range
-        };
+        const SkShaper::RunHandler::RunInfo info = { run.fFont, run.fLevel, run.fAdvance, run.fNumGlyphs,
+            run.fUtf8Range };
         append(handler, info, run, 0, run.fNumGlyphs);
     }
 
@@ -720,24 +690,21 @@ void emit(SkUnicode* unicode, const ShapedLine& line, SkShaper::RunHandler* hand
 }
 
 struct ShapedRunGlyphIterator {
-    ShapedRunGlyphIterator(const TArray<ShapedRun>& origRuns)
-        : fRuns(&origRuns), fRunIndex(0), fGlyphIndex(0)
-    { }
+    ShapedRunGlyphIterator(const TArray<ShapedRun>& origRuns) : fRuns(&origRuns), fRunIndex(0), fGlyphIndex(0) {}
 
     ShapedRunGlyphIterator(const ShapedRunGlyphIterator& that) = default;
     ShapedRunGlyphIterator& operator=(const ShapedRunGlyphIterator& that) = default;
-    bool operator==(const ShapedRunGlyphIterator& that) const {
-        return fRuns == that.fRuns &&
-               fRunIndex == that.fRunIndex &&
-               fGlyphIndex == that.fGlyphIndex;
+    bool operator==(const ShapedRunGlyphIterator& that) const
+    {
+        return fRuns == that.fRuns && fRunIndex == that.fRunIndex && fGlyphIndex == that.fGlyphIndex;
     }
-    bool operator!=(const ShapedRunGlyphIterator& that) const {
-        return fRuns != that.fRuns ||
-               fRunIndex != that.fRunIndex ||
-               fGlyphIndex != that.fGlyphIndex;
+    bool operator!=(const ShapedRunGlyphIterator& that) const
+    {
+        return fRuns != that.fRuns || fRunIndex != that.fRunIndex || fGlyphIndex != that.fGlyphIndex;
     }
 
-    ShapedGlyph* next() {
+    ShapedGlyph* next()
+    {
         const TArray<ShapedRun>& runs = *fRuns;
         SkASSERT(fRunIndex < runs.size());
         SkASSERT(fGlyphIndex < runs[fRunIndex].fNumGlyphs);
@@ -757,7 +724,8 @@ struct ShapedRunGlyphIterator {
         return &runs[fRunIndex].fGlyphs[fGlyphIndex];
     }
 
-    ShapedGlyph* current() {
+    ShapedGlyph* current()
+    {
         const TArray<ShapedRun>& runs = *fRuns;
 #ifdef ENABLE_TEXT_ENHANCE
         if (static_cast<size_t>(fRunIndex) >= runs.size()) {
@@ -776,130 +744,89 @@ struct ShapedRunGlyphIterator {
 
 class ShaperHarfBuzz : public SkShaper {
 public:
-    ShaperHarfBuzz(sk_sp<SkUnicode>,
-                   HBBuffer,
+    ShaperHarfBuzz(sk_sp<SkUnicode>, HBBuffer,
 #ifdef ENABLE_TEXT_ENHANCE
-                   std::shared_ptr<RSFontMgr>);
+        std::shared_ptr<RSFontMgr>);
 #else
-                   sk_sp<SkFontMgr>);
+        sk_sp<SkFontMgr>);
 #endif
 
 protected:
     sk_sp<SkUnicode> fUnicode;
 
-    ShapedRun shape(const char* utf8, size_t utf8Bytes,
-                    const char* utf8Start,
-                    const char* utf8End,
-                    const BiDiRunIterator&,
-                    const LanguageRunIterator&,
-                    const ScriptRunIterator&,
-                    const FontRunIterator&,
-                    const Feature*, size_t featuresSize) const;
+    ShapedRun shape(const char* utf8, size_t utf8Bytes, const char* utf8Start, const char* utf8End,
+        const BiDiRunIterator&, const LanguageRunIterator&, const ScriptRunIterator&, const FontRunIterator&,
+        const Feature*, size_t featuresSize) const;
+
 private:
 #ifdef ENABLE_TEXT_ENHANCE
     const std::shared_ptr<RSFontMgr> fFontMgr;
 #else
     const sk_sp<SkFontMgr> fFontMgr; // for fallback
 #endif
-    HBBuffer               fBuffer;
-    hb_language_t          fUndefinedLanguage;
+    HBBuffer fBuffer;
+    hb_language_t fUndefinedLanguage;
 
 #if !defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
     void shape(const char* utf8, size_t utf8Bytes,
 #ifdef ENABLE_TEXT_ENHANCE
-               const RSFont&,
+        const RSFont&,
 #else
-               const SkFont&,
+        const SkFont&,
 #endif
-               bool leftToRight,
-               SkScalar width,
-               RunHandler*) const override;
+        bool leftToRight, SkScalar width, RunHandler*) const override;
 
-    void shape(const char* utf8Text, size_t textBytes,
-               FontRunIterator&,
-               BiDiRunIterator&,
-               ScriptRunIterator&,
-               LanguageRunIterator&,
-               SkScalar width,
-               RunHandler*) const override;
+    void shape(const char* utf8Text, size_t textBytes, FontRunIterator&, BiDiRunIterator&, ScriptRunIterator&,
+        LanguageRunIterator&, SkScalar width, RunHandler*) const override;
 #endif
 
-    void shape(const char* utf8Text, size_t textBytes,
-               FontRunIterator&,
-               BiDiRunIterator&,
-               ScriptRunIterator&,
-               LanguageRunIterator&,
-               const Feature*, size_t featuresSize,
-               SkScalar width,
-               RunHandler*) const override;
+    void shape(const char* utf8Text, size_t textBytes, FontRunIterator&, BiDiRunIterator&, ScriptRunIterator&,
+        LanguageRunIterator&, const Feature*, size_t featuresSize, SkScalar width, RunHandler*) const override;
 
-    virtual void wrap(char const * const utf8, size_t utf8Bytes,
-                      const BiDiRunIterator&,
-                      const LanguageRunIterator&,
-                      const ScriptRunIterator&,
-                      const FontRunIterator&,
-                      RunIteratorQueue& runSegmenter,
-                      const Feature*, size_t featuresSize,
-                      SkScalar width,
-                      RunHandler*) const = 0;
+    virtual void wrap(char const* const utf8, size_t utf8Bytes, const BiDiRunIterator&, const LanguageRunIterator&,
+        const ScriptRunIterator&, const FontRunIterator&, RunIteratorQueue& runSegmenter, const Feature*,
+        size_t featuresSize, SkScalar width, RunHandler*) const = 0;
 };
 
 class ShaperDrivenWrapper : public ShaperHarfBuzz {
 public:
     using ShaperHarfBuzz::ShaperHarfBuzz;
+
 private:
-    void wrap(char const * const utf8, size_t utf8Bytes,
-              const BiDiRunIterator&,
-              const LanguageRunIterator&,
-              const ScriptRunIterator&,
-              const FontRunIterator&,
-              RunIteratorQueue& runSegmenter,
-              const Feature*, size_t featuresSize,
-              SkScalar width,
-              RunHandler*) const override;
+    void wrap(char const* const utf8, size_t utf8Bytes, const BiDiRunIterator&, const LanguageRunIterator&,
+        const ScriptRunIterator&, const FontRunIterator&, RunIteratorQueue& runSegmenter, const Feature*,
+        size_t featuresSize, SkScalar width, RunHandler*) const override;
 };
 
 class ShapeThenWrap : public ShaperHarfBuzz {
 public:
     using ShaperHarfBuzz::ShaperHarfBuzz;
+
 private:
-    void wrap(char const * const utf8, size_t utf8Bytes,
-              const BiDiRunIterator&,
-              const LanguageRunIterator&,
-              const ScriptRunIterator&,
-              const FontRunIterator&,
-              RunIteratorQueue& runSegmenter,
-              const Feature*, size_t featuresSize,
-              SkScalar width,
-              RunHandler*) const override;
+    void wrap(char const* const utf8, size_t utf8Bytes, const BiDiRunIterator&, const LanguageRunIterator&,
+        const ScriptRunIterator&, const FontRunIterator&, RunIteratorQueue& runSegmenter, const Feature*,
+        size_t featuresSize, SkScalar width, RunHandler*) const override;
 };
 
 class ShapeDontWrapOrReorder : public ShaperHarfBuzz {
 public:
     using ShaperHarfBuzz::ShaperHarfBuzz;
-private:
-    void wrap(char const * const utf8, size_t utf8Bytes,
-              const BiDiRunIterator&,
-              const LanguageRunIterator&,
-              const ScriptRunIterator&,
-              const FontRunIterator&,
-              RunIteratorQueue& runSegmenter,
-              const Feature*, size_t featuresSize,
-              SkScalar width,
-              RunHandler*) const override;
-};
 
+private:
+    void wrap(char const* const utf8, size_t utf8Bytes, const BiDiRunIterator&, const LanguageRunIterator&,
+        const ScriptRunIterator&, const FontRunIterator&, RunIteratorQueue& runSegmenter, const Feature*,
+        size_t featuresSize, SkScalar width, RunHandler*) const override;
+};
 
 ShaperHarfBuzz::ShaperHarfBuzz(sk_sp<SkUnicode> unicode,
 #ifdef ENABLE_TEXT_ENHANCE
-                               HBBuffer buffer, std::shared_ptr<RSFontMgr> fallback) : fUnicode(unicode),
-                               fFontMgr(fallback ? std::move(fallback) : RSFontMgr::CreateDefaultFontMgr()),
+    HBBuffer buffer, std::shared_ptr<RSFontMgr> fallback)
+    : fUnicode(unicode), fFontMgr(fallback ? std::move(fallback) : RSFontMgr::CreateDefaultFontMgr()),
 #else
-                               HBBuffer buffer, sk_sp<SkFontMgr> fallback) : fUnicode(unicode),
-                               fFontMgr(fallback ? std::move(fallback) : SkFontMgr::RefEmpty()),
+    HBBuffer buffer, sk_sp<SkFontMgr> fallback)
+    : fUnicode(unicode), fFontMgr(fallback ? std::move(fallback) : SkFontMgr::RefEmpty()),
 #endif
-                               fBuffer(std::move(buffer)),
-                               fUndefinedLanguage(hb_language_from_string("und", -1))
+      fBuffer(std::move(buffer)), fUndefinedLanguage(hb_language_from_string("und", -1))
 {
 #if defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
     SkASSERT(fUnicode);
@@ -907,19 +834,16 @@ ShaperHarfBuzz::ShaperHarfBuzz(sk_sp<SkUnicode> unicode,
 }
 
 #if !defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
-void ShaperHarfBuzz::shape(const char* utf8,
-                           size_t utf8Bytes,
+void ShaperHarfBuzz::shape(const char* utf8, size_t utf8Bytes,
 #ifdef ENABLE_TEXT_ENHANCE
-                           const RSFont& srcFont,
+    const RSFont& srcFont,
 #else
-                           const SkFont& srcFont,
+    const SkFont& srcFont,
 #endif
-                           bool leftToRight,
-                           SkScalar width,
-                           RunHandler* handler) const {
+    bool leftToRight, SkScalar width, RunHandler* handler) const
+{
     SkBidiIterator::Level defaultLevel = leftToRight ? SkBidiIterator::kLTR : SkBidiIterator::kRTL;
-    std::unique_ptr<BiDiRunIterator> bidi(
-            SkShapers::unicode::BidiRunIterator(fUnicode, utf8, utf8Bytes, defaultLevel));
+    std::unique_ptr<BiDiRunIterator> bidi(SkShapers::unicode::BidiRunIterator(fUnicode, utf8, utf8Bytes, defaultLevel));
 
     if (!bidi) {
         return;
@@ -935,8 +859,7 @@ void ShaperHarfBuzz::shape(const char* utf8,
         return;
     }
 
-    std::unique_ptr<FontRunIterator> font(
-                MakeFontMgrRunIterator(utf8, utf8Bytes, srcFont, fFontMgr));
+    std::unique_ptr<FontRunIterator> font(MakeFontMgrRunIterator(utf8, utf8Bytes, srcFont, fFontMgr));
     if (!font) {
         return;
     }
@@ -944,48 +867,31 @@ void ShaperHarfBuzz::shape(const char* utf8,
     this->shape(utf8, utf8Bytes, *font, *bidi, *script, *language, width, handler);
 }
 
-void ShaperHarfBuzz::shape(const char* utf8,
-                           size_t utf8Bytes,
-                           FontRunIterator& font,
-                           BiDiRunIterator& bidi,
-                           ScriptRunIterator& script,
-                           LanguageRunIterator& language,
-                           SkScalar width,
-                           RunHandler* handler) const {
+void ShaperHarfBuzz::shape(const char* utf8, size_t utf8Bytes, FontRunIterator& font, BiDiRunIterator& bidi,
+    ScriptRunIterator& script, LanguageRunIterator& language, SkScalar width, RunHandler* handler) const
+{
     this->shape(utf8, utf8Bytes, font, bidi, script, language, nullptr, 0, width, handler);
 }
-#endif  // !defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
+#endif // !defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
 
-void ShaperHarfBuzz::shape(const char* utf8,
-                           size_t utf8Bytes,
-                           FontRunIterator& font,
-                           BiDiRunIterator& bidi,
-                           ScriptRunIterator& script,
-                           LanguageRunIterator& language,
-                           const Feature* features,
-                           size_t featuresSize,
-                           SkScalar width,
-                           RunHandler* handler) const {
+void ShaperHarfBuzz::shape(const char* utf8, size_t utf8Bytes, FontRunIterator& font, BiDiRunIterator& bidi,
+    ScriptRunIterator& script, LanguageRunIterator& language, const Feature* features, size_t featuresSize,
+    SkScalar width, RunHandler* handler) const
+{
     SkASSERT(handler);
     RunIteratorQueue runSegmenter;
-    runSegmenter.insert(&font,     3); // The font iterator is always run last in case of tie.
-    runSegmenter.insert(&bidi,     2);
-    runSegmenter.insert(&script,   1);
+    runSegmenter.insert(&font, 3); // The font iterator is always run last in case of tie.
+    runSegmenter.insert(&bidi, 2);
+    runSegmenter.insert(&script, 1);
     runSegmenter.insert(&language, 0);
 
-    this->wrap(utf8, utf8Bytes, bidi, language, script, font, runSegmenter,
-               features, featuresSize, width, handler);
+    this->wrap(utf8, utf8Bytes, bidi, language, script, font, runSegmenter, features, featuresSize, width, handler);
 }
 
-void ShaperDrivenWrapper::wrap(char const * const utf8, size_t utf8Bytes,
-                               const BiDiRunIterator& bidi,
-                               const LanguageRunIterator& language,
-                               const ScriptRunIterator& script,
-                               const FontRunIterator& font,
-                               RunIteratorQueue& runSegmenter,
-                               const Feature* features, size_t featuresSize,
-                               SkScalar width,
-                               RunHandler* handler) const
+void ShaperDrivenWrapper::wrap(char const* const utf8, size_t utf8Bytes, const BiDiRunIterator& bidi,
+    const LanguageRunIterator& language, const ScriptRunIterator& script, const FontRunIterator& font,
+    RunIteratorQueue& runSegmenter, const Feature* features, size_t featuresSize, SkScalar width,
+    RunHandler* handler) const
 {
     ShapedLine line;
 
@@ -993,7 +899,7 @@ void ShaperDrivenWrapper::wrap(char const * const utf8, size_t utf8Bytes,
     const char* utf8End = utf8;
     SkUnicodeBreak lineBreakIterator;
     SkString currentLanguage;
-    while (runSegmenter.advanceRuns()) {  // For each item
+    while (runSegmenter.advanceRuns()) { // For each item
         utf8Start = utf8End;
         utf8End = utf8 + runSegmenter.endOfCurrentRun();
 
@@ -1007,34 +913,32 @@ void ShaperDrivenWrapper::wrap(char const * const utf8, size_t utf8Bytes,
 
         struct TextProps {
             int glyphLen = 0;
-            SkVector advance = {0, 0};
+            SkVector advance = { 0, 0 };
         };
         // map from character position to [safe to break, glyph position, advance]
         std::unique_ptr<TextProps[]> modelText;
         int modelTextOffset = 0;
-        SkVector modelAdvanceOffset = {0, 0};
+        SkVector modelAdvanceOffset = { 0, 0 };
 
-        while (utf8Start < utf8End) {  // While there are still code points left in this item
+        while (utf8Start < utf8End) { // While there are still code points left in this item
             size_t utf8runLength = utf8End - utf8Start;
             if (modelNeedsRegenerated) {
-                model = shape(utf8, utf8Bytes,
-                              utf8Start, utf8End,
-                              bidi, language, script, font,
-                              features, featuresSize);
+                model =
+                    shape(utf8, utf8Bytes, utf8Start, utf8End, bidi, language, script, font, features, featuresSize);
                 modelGlyphOffset = 0;
 
-                SkVector advance = {0, 0};
+                SkVector advance = { 0, 0 };
                 modelText = std::make_unique<TextProps[]>(utf8runLength + 1);
                 size_t modelStartCluster = utf8Start - utf8;
                 size_t previousCluster = 0;
                 for (size_t i = 0; i < model.fNumGlyphs; ++i) {
                     SkASSERT(modelStartCluster <= model.fGlyphs[i].fCluster);
-                    SkASSERT(                     model.fGlyphs[i].fCluster < (size_t)(utf8End - utf8));
+                    SkASSERT(model.fGlyphs[i].fCluster < (size_t)(utf8End - utf8));
                     if (!model.fGlyphs[i].fUnsafeToBreak) {
                         // Store up to the first glyph in the cluster.
                         size_t currentCluster = model.fGlyphs[i].fCluster - modelStartCluster;
                         if (previousCluster != currentCluster) {
-                            previousCluster  = currentCluster;
+                            previousCluster = currentCluster;
                             modelText[currentCluster].glyphLen = i;
                             modelText[currentCluster].advance = advance;
                         }
@@ -1045,7 +949,7 @@ void ShaperDrivenWrapper::wrap(char const * const utf8, size_t utf8Bytes,
                 modelText[utf8runLength].glyphLen = model.fNumGlyphs;
                 modelText[utf8runLength].advance = model.fAdvance;
                 modelTextOffset = 0;
-                modelAdvanceOffset = {0, 0};
+                modelAdvanceOffset = { 0, 0 };
                 modelNeedsRegenerated = false;
             }
 
@@ -1053,8 +957,7 @@ void ShaperDrivenWrapper::wrap(char const * const utf8, size_t utf8Bytes,
             // Maybe break iterator with model?
             if (!lineBreakIterator || !currentLanguage.equals(language.currentLanguage())) {
                 currentLanguage = language.currentLanguage();
-                lineBreakIterator = fUnicode->makeBreakIterator(currentLanguage.c_str(),
-                                                                SkUnicode::BreakType::kLines);
+                lineBreakIterator = fUnicode->makeBreakIterator(currentLanguage.c_str(), SkUnicode::BreakType::kLines);
                 if (!lineBreakIterator) {
                     return;
                 }
@@ -1065,37 +968,31 @@ void ShaperDrivenWrapper::wrap(char const * const utf8, size_t utf8Bytes,
             SkBreakIterator& breakIterator = *lineBreakIterator;
 
 #ifdef ENABLE_TEXT_ENHANCE
-            ShapedRun best(RunHandler::Range(), RSFont(), 0, nullptr, 0,
-                           { SK_ScalarNegativeInfinity, SK_ScalarNegativeInfinity });
+            ShapedRun best(
+                RunHandler::Range(), RSFont(), 0, nullptr, 0, { SK_ScalarNegativeInfinity, SK_ScalarNegativeInfinity });
 #else
-            ShapedRun best(RunHandler::Range(), SkFont(), 0, nullptr, 0,
-                           { SK_ScalarNegativeInfinity, SK_ScalarNegativeInfinity });
+            ShapedRun best(
+                RunHandler::Range(), SkFont(), 0, nullptr, 0, { SK_ScalarNegativeInfinity, SK_ScalarNegativeInfinity });
 #endif
             bool bestIsInvalid = true;
             bool bestUsesModelForGlyphs = false;
             SkScalar widthLeft = width - line.fAdvance.fX;
 
-            for (int32_t breakIteratorCurrent = breakIterator.next();
-                 !breakIterator.isDone();
-                 breakIteratorCurrent = breakIterator.next())
-            {
+            for (int32_t breakIteratorCurrent = breakIterator.next(); !breakIterator.isDone();
+                 breakIteratorCurrent = breakIterator.next()) {
                 // TODO: if past a safe to break, future safe to break will be at least as long
 
                 // TODO: adjust breakIteratorCurrent by ignorable whitespace
                 bool candidateUsesModelForGlyphs = false;
-                ShapedRun candidate = [&](const TextProps& props){
+                ShapedRun candidate = [&](const TextProps& props) {
                     if (props.glyphLen) {
                         candidateUsesModelForGlyphs = true;
-                        return ShapedRun(RunHandler::Range(utf8Start - utf8, breakIteratorCurrent),
-                                         font.currentFont(), bidi.currentLevel(),
-                                         std::unique_ptr<ShapedGlyph[]>(),
-                                         props.glyphLen - modelGlyphOffset,
-                                         props.advance - modelAdvanceOffset);
+                        return ShapedRun(RunHandler::Range(utf8Start - utf8, breakIteratorCurrent), font.currentFont(),
+                            bidi.currentLevel(), std::unique_ptr<ShapedGlyph[]>(), props.glyphLen - modelGlyphOffset,
+                            props.advance - modelAdvanceOffset);
                     } else {
-                        return shape(utf8, utf8Bytes,
-                                     utf8Start, utf8Start + breakIteratorCurrent,
-                                     bidi, language, script, font,
-                                     features, featuresSize);
+                        return shape(utf8, utf8Bytes, utf8Start, utf8Start + breakIteratorCurrent, bidi, language,
+                            script, font, features, featuresSize);
                     }
                 }(modelText[breakIteratorCurrent + modelTextOffset]);
                 auto score = [widthLeft](const ShapedRun& run) -> SkScalar {
@@ -1116,12 +1013,12 @@ void ShaperDrivenWrapper::wrap(char const * const utf8, size_t utf8Bytes,
             if (width < line.fAdvance.fX + best.fAdvance.fX && !line.runs.empty()) {
                 emit(fUnicode.get(), line, handler);
                 line.runs.clear();
-                line.fAdvance = {0, 0};
+                line.fAdvance = { 0, 0 };
             } else {
                 if (bestUsesModelForGlyphs) {
                     best.fGlyphs = std::make_unique<ShapedGlyph[]>(best.fNumGlyphs);
                     memcpy(best.fGlyphs.get(), model.fGlyphs.get() + modelGlyphOffset,
-                           best.fNumGlyphs * sizeof(ShapedGlyph));
+                        best.fNumGlyphs * sizeof(ShapedGlyph));
                     modelGlyphOffset += best.fNumGlyphs;
                     modelTextOffset += best.fUtf8Range.size();
                     modelAdvanceOffset += best.fAdvance;
@@ -1136,7 +1033,7 @@ void ShaperDrivenWrapper::wrap(char const * const utf8, size_t utf8Bytes,
                 if (utf8Start != utf8End) {
                     emit(fUnicode.get(), line, handler);
                     line.runs.clear();
-                    line.fAdvance = {0, 0};
+                    line.fAdvance = { 0, 0 };
                 }
             }
         }
@@ -1144,249 +1041,229 @@ void ShaperDrivenWrapper::wrap(char const * const utf8, size_t utf8Bytes,
     emit(fUnicode.get(), line, handler);
 }
 
-void ShapeThenWrap::wrap(char const * const utf8, size_t utf8Bytes,
-                         const BiDiRunIterator& bidi,
-                         const LanguageRunIterator& language,
-                         const ScriptRunIterator& script,
-                         const FontRunIterator& font,
-                         RunIteratorQueue& runSegmenter,
-                         const Feature* features, size_t featuresSize,
-                         SkScalar width,
-                         RunHandler* handler) const
+void ShapeThenWrap::wrap(char const* const utf8, size_t utf8Bytes, const BiDiRunIterator& bidi,
+    const LanguageRunIterator& language, const ScriptRunIterator& script, const FontRunIterator& font,
+    RunIteratorQueue& runSegmenter, const Feature* features, size_t featuresSize, SkScalar width,
+    RunHandler* handler) const
 {
     TArray<ShapedRun> runs;
-{
-    SkString currentLanguage;
-    SkUnicodeBreak lineBreakIterator;
-    SkUnicodeBreak graphemeBreakIterator;
-    bool needIteratorInit = true;
-    const char* utf8Start = nullptr;
-    const char* utf8End = utf8;
-    while (runSegmenter.advanceRuns()) {
-        utf8Start = utf8End;
-        utf8End = utf8 + runSegmenter.endOfCurrentRun();
+    {
+        SkString currentLanguage;
+        SkUnicodeBreak lineBreakIterator;
+        SkUnicodeBreak graphemeBreakIterator;
+        bool needIteratorInit = true;
+        const char* utf8Start = nullptr;
+        const char* utf8End = utf8;
+        while (runSegmenter.advanceRuns()) {
+            utf8Start = utf8End;
+            utf8End = utf8 + runSegmenter.endOfCurrentRun();
 
-        runs.emplace_back(shape(utf8, utf8Bytes,
-                                utf8Start, utf8End,
-                                bidi, language, script, font,
-                                features, featuresSize));
-        ShapedRun& run = runs.back();
+            runs.emplace_back(
+                shape(utf8, utf8Bytes, utf8Start, utf8End, bidi, language, script, font, features, featuresSize));
+            ShapedRun& run = runs.back();
 
-        if (needIteratorInit || !currentLanguage.equals(language.currentLanguage())) {
-            currentLanguage = language.currentLanguage();
-            lineBreakIterator = fUnicode->makeBreakIterator(currentLanguage.c_str(),
-                                                            SkUnicode::BreakType::kLines);
-            if (!lineBreakIterator) {
+            if (needIteratorInit || !currentLanguage.equals(language.currentLanguage())) {
+                currentLanguage = language.currentLanguage();
+                lineBreakIterator = fUnicode->makeBreakIterator(currentLanguage.c_str(), SkUnicode::BreakType::kLines);
+                if (!lineBreakIterator) {
+                    return;
+                }
+                graphemeBreakIterator =
+                    fUnicode->makeBreakIterator(currentLanguage.c_str(), SkUnicode::BreakType::kGraphemes);
+                if (!graphemeBreakIterator) {
+                    return;
+                }
+                needIteratorInit = false;
+            }
+            size_t utf8runLength = utf8End - utf8Start;
+            if (!lineBreakIterator->setText(utf8Start, utf8runLength)) {
                 return;
             }
-            graphemeBreakIterator = fUnicode->makeBreakIterator(currentLanguage.c_str(),
-                                                                SkUnicode::BreakType::kGraphemes);
-            if (!graphemeBreakIterator) {
+            if (!graphemeBreakIterator->setText(utf8Start, utf8runLength)) {
                 return;
             }
-            needIteratorInit = false;
-        }
-        size_t utf8runLength = utf8End - utf8Start;
-        if (!lineBreakIterator->setText(utf8Start, utf8runLength)) {
-            return;
-        }
-        if (!graphemeBreakIterator->setText(utf8Start, utf8runLength)) {
-            return;
-        }
 
-        uint32_t previousCluster = 0xFFFFFFFF;
-        for (size_t i = 0; i < run.fNumGlyphs; ++i) {
-            ShapedGlyph& glyph = run.fGlyphs[i];
-            int32_t glyphCluster = glyph.fCluster;
+            uint32_t previousCluster = 0xFFFFFFFF;
+            for (size_t i = 0; i < run.fNumGlyphs; ++i) {
+                ShapedGlyph& glyph = run.fGlyphs[i];
+                int32_t glyphCluster = glyph.fCluster;
 
-            int32_t lineBreakIteratorCurrent = lineBreakIterator->current();
-            while (!lineBreakIterator->isDone() && lineBreakIteratorCurrent < glyphCluster)
-            {
-                lineBreakIteratorCurrent = lineBreakIterator->next();
+                int32_t lineBreakIteratorCurrent = lineBreakIterator->current();
+                while (!lineBreakIterator->isDone() && lineBreakIteratorCurrent < glyphCluster) {
+                    lineBreakIteratorCurrent = lineBreakIterator->next();
+                }
+                glyph.fMayLineBreakBefore =
+                    glyph.fCluster != previousCluster && lineBreakIteratorCurrent == glyphCluster;
+
+                int32_t graphemeBreakIteratorCurrent = graphemeBreakIterator->current();
+                while (!graphemeBreakIterator->isDone() && graphemeBreakIteratorCurrent < glyphCluster) {
+                    graphemeBreakIteratorCurrent = graphemeBreakIterator->next();
+                }
+                glyph.fGraphemeBreakBefore =
+                    glyph.fCluster != previousCluster && graphemeBreakIteratorCurrent == glyphCluster;
+
+                previousCluster = glyph.fCluster;
             }
-            glyph.fMayLineBreakBefore = glyph.fCluster != previousCluster &&
-                                        lineBreakIteratorCurrent == glyphCluster;
-
-            int32_t graphemeBreakIteratorCurrent = graphemeBreakIterator->current();
-            while (!graphemeBreakIterator->isDone() && graphemeBreakIteratorCurrent < glyphCluster)
-            {
-                graphemeBreakIteratorCurrent = graphemeBreakIterator->next();
-            }
-            glyph.fGraphemeBreakBefore = glyph.fCluster != previousCluster &&
-                                         graphemeBreakIteratorCurrent == glyphCluster;
-
-            previousCluster = glyph.fCluster;
         }
     }
-}
 
-// Iterate over the glyphs in logical order to find potential line lengths.
-{
-    /** The position of the beginning of the line. */
-    ShapedRunGlyphIterator beginning(runs);
+    // Iterate over the glyphs in logical order to find potential line lengths.
+    {
+        /** The position of the beginning of the line. */
+        ShapedRunGlyphIterator beginning(runs);
 
-    /** The position of the candidate line break. */
-    ShapedRunGlyphIterator candidateLineBreak(runs);
-    SkScalar candidateLineBreakWidth = 0;
+        /** The position of the candidate line break. */
+        ShapedRunGlyphIterator candidateLineBreak(runs);
+        SkScalar candidateLineBreakWidth = 0;
 
-    /** The position of the candidate grapheme break. */
-    ShapedRunGlyphIterator candidateGraphemeBreak(runs);
-    SkScalar candidateGraphemeBreakWidth = 0;
+        /** The position of the candidate grapheme break. */
+        ShapedRunGlyphIterator candidateGraphemeBreak(runs);
+        SkScalar candidateGraphemeBreakWidth = 0;
 
-    /** The position of the current location. */
-    ShapedRunGlyphIterator current(runs);
-    SkScalar currentWidth = 0;
-    while (ShapedGlyph* glyph = current.current()) {
-        // 'Break' at graphemes until a line boundary, then only at line boundaries.
-        // Only break at graphemes if no line boundary is valid.
-        if (current != beginning) {
-            if (glyph->fGraphemeBreakBefore || glyph->fMayLineBreakBefore) {
-                // TODO: preserve line breaks <= grapheme breaks
-                // and prevent line breaks inside graphemes
-                candidateGraphemeBreak = current;
-                candidateGraphemeBreakWidth = currentWidth;
-                if (glyph->fMayLineBreakBefore) {
-                    candidateLineBreak = current;
-                    candidateLineBreakWidth = currentWidth;
+        /** The position of the current location. */
+        ShapedRunGlyphIterator current(runs);
+        SkScalar currentWidth = 0;
+        while (ShapedGlyph* glyph = current.current()) {
+            // 'Break' at graphemes until a line boundary, then only at line boundaries.
+            // Only break at graphemes if no line boundary is valid.
+            if (current != beginning) {
+                if (glyph->fGraphemeBreakBefore || glyph->fMayLineBreakBefore) {
+                    // TODO: preserve line breaks <= grapheme breaks
+                    // and prevent line breaks inside graphemes
+                    candidateGraphemeBreak = current;
+                    candidateGraphemeBreakWidth = currentWidth;
+                    if (glyph->fMayLineBreakBefore) {
+                        candidateLineBreak = current;
+                        candidateLineBreakWidth = currentWidth;
+                    }
                 }
             }
-        }
 
-        SkScalar glyphWidth = glyph->fAdvance.fX;
-        // Break when overwidth, the glyph has a visual representation, and some space is used.
-        if (width < currentWidth + glyphWidth && glyph->fHasVisual && candidateGraphemeBreakWidth > 0){
-            if (candidateLineBreak != beginning) {
-                beginning = candidateLineBreak;
-                currentWidth -= candidateLineBreakWidth;
-                candidateGraphemeBreakWidth -= candidateLineBreakWidth;
-                candidateLineBreakWidth = 0;
-            } else if (candidateGraphemeBreak != beginning) {
-                beginning = candidateGraphemeBreak;
-                candidateLineBreak = beginning;
-                currentWidth -= candidateGraphemeBreakWidth;
-                candidateGraphemeBreakWidth = 0;
-                candidateLineBreakWidth = 0;
+            SkScalar glyphWidth = glyph->fAdvance.fX;
+            // Break when overwidth, the glyph has a visual representation, and some space is used.
+            if (width < currentWidth + glyphWidth && glyph->fHasVisual && candidateGraphemeBreakWidth > 0) {
+                if (candidateLineBreak != beginning) {
+                    beginning = candidateLineBreak;
+                    currentWidth -= candidateLineBreakWidth;
+                    candidateGraphemeBreakWidth -= candidateLineBreakWidth;
+                    candidateLineBreakWidth = 0;
+                } else if (candidateGraphemeBreak != beginning) {
+                    beginning = candidateGraphemeBreak;
+                    candidateLineBreak = beginning;
+                    currentWidth -= candidateGraphemeBreakWidth;
+                    candidateGraphemeBreakWidth = 0;
+                    candidateLineBreakWidth = 0;
+                } else {
+                    SK_ABORT("");
+                }
+
+                if (width < currentWidth) {
+                    if (width < candidateGraphemeBreakWidth) {
+                        candidateGraphemeBreak = candidateLineBreak;
+                        candidateGraphemeBreakWidth = candidateLineBreakWidth;
+                    }
+                    current = candidateGraphemeBreak;
+                    currentWidth = candidateGraphemeBreakWidth;
+                }
+
+                glyph = beginning.current();
+                if (glyph) {
+                    glyph->fMustLineBreakBefore = true;
+                }
+
             } else {
-                SK_ABORT("");
+                current.next();
+                currentWidth += glyphWidth;
             }
-
-            if (width < currentWidth) {
-                if (width < candidateGraphemeBreakWidth) {
-                    candidateGraphemeBreak = candidateLineBreak;
-                    candidateGraphemeBreakWidth = candidateLineBreakWidth;
-                }
-                current = candidateGraphemeBreak;
-                currentWidth = candidateGraphemeBreakWidth;
-            }
-
-            glyph = beginning.current();
-            if (glyph) {
-                glyph->fMustLineBreakBefore = true;
-            }
-
-        } else {
-            current.next();
-            currentWidth += glyphWidth;
         }
     }
-}
 
-// Reorder the runs and glyphs per line and write them out.
-{
-    ShapedRunGlyphIterator previousBreak(runs);
-    ShapedRunGlyphIterator glyphIterator(runs);
-    int previousRunIndex = -1;
-    while (glyphIterator.current()) {
-        const ShapedRunGlyphIterator current = glyphIterator;
-        ShapedGlyph* nextGlyph = glyphIterator.next();
+    // Reorder the runs and glyphs per line and write them out.
+    {
+        ShapedRunGlyphIterator previousBreak(runs);
+        ShapedRunGlyphIterator glyphIterator(runs);
+        int previousRunIndex = -1;
+        while (glyphIterator.current()) {
+            const ShapedRunGlyphIterator current = glyphIterator;
+            ShapedGlyph* nextGlyph = glyphIterator.next();
 
-        if (previousRunIndex != current.fRunIndex) {
+            if (previousRunIndex != current.fRunIndex) {
 #ifdef ENABLE_TEXT_ENHANCE
-            RSFontMetrics metrics;
-            runs[current.fRunIndex].fFont.GetMetrics(&metrics);
+                RSFontMetrics metrics;
+                runs[current.fRunIndex].fFont.GetMetrics(&metrics);
 #else
-            SkFontMetrics metrics;
-            runs[current.fRunIndex].fFont.getMetrics(&metrics);
+                SkFontMetrics metrics;
+                runs[current.fRunIndex].fFont.getMetrics(&metrics);
 #endif
-            previousRunIndex = current.fRunIndex;
-        }
-
-        // Nothing can be written until the baseline is known.
-        if (!(nextGlyph == nullptr || nextGlyph->fMustLineBreakBefore)) {
-            continue;
-        }
-
-        int numRuns = current.fRunIndex - previousBreak.fRunIndex + 1;
-        AutoSTMalloc<4, SkBidiIterator::Level> runLevels(numRuns);
-        for (int i = 0; i < numRuns; ++i) {
-            runLevels[i] = runs[previousBreak.fRunIndex + i].fLevel;
-        }
-        AutoSTMalloc<4, int32_t> logicalFromVisual(numRuns);
-        fUnicode->reorderVisual(runLevels, numRuns, logicalFromVisual);
-
-        // step through the runs in reverse visual order and the glyphs in reverse logical order
-        // until a visible glyph is found and force them to the end of the visual line.
-
-        handler->beginLine();
-
-        struct SubRun { const ShapedRun& run; size_t startGlyphIndex; size_t endGlyphIndex; };
-        auto makeSubRun = [&runs, &previousBreak, &current, &logicalFromVisual](size_t visualIndex){
-            int logicalIndex = previousBreak.fRunIndex + logicalFromVisual[visualIndex];
-            const auto& run = runs[logicalIndex];
-            size_t startGlyphIndex = (logicalIndex == previousBreak.fRunIndex)
-                                   ? previousBreak.fGlyphIndex
-                                   : 0;
-            size_t endGlyphIndex = (logicalIndex == current.fRunIndex)
-                                 ? current.fGlyphIndex + 1
-                                 : run.fNumGlyphs;
-            return SubRun{ run, startGlyphIndex, endGlyphIndex };
-        };
-        auto makeRunInfo = [](const SubRun& sub) {
-            uint32_t startUtf8 = sub.run.fGlyphs[sub.startGlyphIndex].fCluster;
-            uint32_t endUtf8 = (sub.endGlyphIndex < sub.run.fNumGlyphs)
-                             ? sub.run.fGlyphs[sub.endGlyphIndex].fCluster
-                             : sub.run.fUtf8Range.end();
-
-            SkVector advance = SkVector::Make(0, 0);
-            for (size_t i = sub.startGlyphIndex; i < sub.endGlyphIndex; ++i) {
-                advance += sub.run.fGlyphs[i].fAdvance;
+                previousRunIndex = current.fRunIndex;
             }
 
-            return RunHandler::RunInfo{
-                sub.run.fFont,
-                sub.run.fLevel,
-                advance,
-                sub.endGlyphIndex - sub.startGlyphIndex,
-                RunHandler::Range(startUtf8, endUtf8 - startUtf8)
+            // Nothing can be written until the baseline is known.
+            if (!(nextGlyph == nullptr || nextGlyph->fMustLineBreakBefore)) {
+                continue;
+            }
+
+            int numRuns = current.fRunIndex - previousBreak.fRunIndex + 1;
+            AutoSTMalloc<4, SkBidiIterator::Level> runLevels(numRuns);
+            for (int i = 0; i < numRuns; ++i) {
+                runLevels[i] = runs[previousBreak.fRunIndex + i].fLevel;
+            }
+            AutoSTMalloc<4, int32_t> logicalFromVisual(numRuns);
+            fUnicode->reorderVisual(runLevels, numRuns, logicalFromVisual);
+
+            // step through the runs in reverse visual order and the glyphs in reverse logical order
+            // until a visible glyph is found and force them to the end of the visual line.
+
+            handler->beginLine();
+
+            struct SubRun {
+                const ShapedRun& run;
+                size_t startGlyphIndex;
+                size_t endGlyphIndex;
             };
-        };
+            auto makeSubRun = [&runs, &previousBreak, &current, &logicalFromVisual](size_t visualIndex) {
+                int logicalIndex = previousBreak.fRunIndex + logicalFromVisual[visualIndex];
+                const auto& run = runs[logicalIndex];
+                size_t startGlyphIndex = (logicalIndex == previousBreak.fRunIndex) ? previousBreak.fGlyphIndex : 0;
+                size_t endGlyphIndex = (logicalIndex == current.fRunIndex) ? current.fGlyphIndex + 1 : run.fNumGlyphs;
+                return SubRun { run, startGlyphIndex, endGlyphIndex };
+            };
+            auto makeRunInfo = [](const SubRun& sub) {
+                uint32_t startUtf8 = sub.run.fGlyphs[sub.startGlyphIndex].fCluster;
+                uint32_t endUtf8 = (sub.endGlyphIndex < sub.run.fNumGlyphs)
+                                       ? sub.run.fGlyphs[sub.endGlyphIndex].fCluster
+                                       : sub.run.fUtf8Range.end();
 
-        for (int i = 0; i < numRuns; ++i) {
-            handler->runInfo(makeRunInfo(makeSubRun(i)));
+                SkVector advance = SkVector::Make(0, 0);
+                for (size_t i = sub.startGlyphIndex; i < sub.endGlyphIndex; ++i) {
+                    advance += sub.run.fGlyphs[i].fAdvance;
+                }
+
+                return RunHandler::RunInfo { sub.run.fFont, sub.run.fLevel, advance,
+                    sub.endGlyphIndex - sub.startGlyphIndex, RunHandler::Range(startUtf8, endUtf8 - startUtf8) };
+            };
+
+            for (int i = 0; i < numRuns; ++i) {
+                handler->runInfo(makeRunInfo(makeSubRun(i)));
+            }
+            handler->commitRunInfo();
+            for (int i = 0; i < numRuns; ++i) {
+                SubRun sub = makeSubRun(i);
+                append(handler, makeRunInfo(sub), sub.run, sub.startGlyphIndex, sub.endGlyphIndex);
+            }
+
+            handler->commitLine();
+
+            previousRunIndex = -1;
+            previousBreak = glyphIterator;
         }
-        handler->commitRunInfo();
-        for (int i = 0; i < numRuns; ++i) {
-            SubRun sub = makeSubRun(i);
-            append(handler, makeRunInfo(sub), sub.run, sub.startGlyphIndex, sub.endGlyphIndex);
-        }
-
-        handler->commitLine();
-
-        previousRunIndex = -1;
-        previousBreak = glyphIterator;
     }
 }
-}
 
-void ShapeDontWrapOrReorder::wrap(char const * const utf8, size_t utf8Bytes,
-                                  const BiDiRunIterator& bidi,
-                                  const LanguageRunIterator& language,
-                                  const ScriptRunIterator& script,
-                                  const FontRunIterator& font,
-                                  RunIteratorQueue& runSegmenter,
-                                  const Feature* features, size_t featuresSize,
-                                  SkScalar width,
-                                  RunHandler* handler) const
+void ShapeDontWrapOrReorder::wrap(char const* const utf8, size_t utf8Bytes, const BiDiRunIterator& bidi,
+    const LanguageRunIterator& language, const ScriptRunIterator& script, const FontRunIterator& font,
+    RunIteratorQueue& runSegmenter, const Feature* features, size_t featuresSize, SkScalar width,
+    RunHandler* handler) const
 {
     sk_ignore_unused_variable(width);
     TArray<ShapedRun> runs;
@@ -1397,32 +1274,18 @@ void ShapeDontWrapOrReorder::wrap(char const * const utf8, size_t utf8Bytes,
         utf8Start = utf8End;
         utf8End = utf8 + runSegmenter.endOfCurrentRun();
 
-        runs.emplace_back(shape(utf8, utf8Bytes,
-                                utf8Start, utf8End,
-                                bidi, language, script, font,
-                                features, featuresSize));
+        runs.emplace_back(
+            shape(utf8, utf8Bytes, utf8Start, utf8End, bidi, language, script, font, features, featuresSize));
     }
 
     handler->beginLine();
     for (const auto& run : runs) {
-        const RunHandler::RunInfo info = {
-            run.fFont,
-            run.fLevel,
-            run.fAdvance,
-            run.fNumGlyphs,
-            run.fUtf8Range
-        };
+        const RunHandler::RunInfo info = { run.fFont, run.fLevel, run.fAdvance, run.fNumGlyphs, run.fUtf8Range };
         handler->runInfo(info);
     }
     handler->commitRunInfo();
     for (const auto& run : runs) {
-        const RunHandler::RunInfo info = {
-            run.fFont,
-            run.fLevel,
-            run.fAdvance,
-            run.fNumGlyphs,
-            run.fUtf8Range
-        };
+        const RunHandler::RunInfo info = { run.fFont, run.fLevel, run.fAdvance, run.fNumGlyphs, run.fUtf8Range };
         append(handler, info, run, 0, run.fNumGlyphs);
     }
     handler->commitLine();
@@ -1430,8 +1293,7 @@ void ShapeDontWrapOrReorder::wrap(char const * const utf8, size_t utf8Bytes,
 
 class HBLockedFaceCache {
 public:
-    HBLockedFaceCache(SkLRUCache<SkTypefaceID, HBFont>& lruCache, SkMutex& mutex)
-        : fLRUCache(lruCache), fMutex(mutex)
+    HBLockedFaceCache(SkLRUCache<SkTypefaceID, HBFont>& lruCache, SkMutex& mutex) : fLRUCache(lruCache), fMutex(mutex)
     {
         fMutex.acquire();
     }
@@ -1439,42 +1301,43 @@ public:
     HBLockedFaceCache& operator=(const HBLockedFaceCache&) = delete;
     HBLockedFaceCache& operator=(HBLockedFaceCache&&) = delete;
 
-    ~HBLockedFaceCache() {
+    ~HBLockedFaceCache()
+    {
         fMutex.release();
     }
 
-    HBFont* find(SkTypefaceID fontId) {
+    HBFont* find(SkTypefaceID fontId)
+    {
         return fLRUCache.find(fontId);
     }
-    HBFont* insert(SkTypefaceID fontId, HBFont hbFont) {
+    HBFont* insert(SkTypefaceID fontId, HBFont hbFont)
+    {
         return fLRUCache.insert(fontId, std::move(hbFont));
     }
-    void reset() {
+    void reset()
+    {
         fLRUCache.reset();
     }
+
 private:
     SkLRUCache<SkTypefaceID, HBFont>& fLRUCache;
     SkMutex& fMutex;
 };
-static HBLockedFaceCache get_hbFace_cache() {
+static HBLockedFaceCache get_hbFace_cache()
+{
     static SkMutex gHBFaceCacheMutex;
     static SkLRUCache<SkTypefaceID, HBFont> gHBFaceCache(100);
     return HBLockedFaceCache(gHBFaceCache, gHBFaceCacheMutex);
 }
 
-ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
-                                  size_t const utf8Bytes,
-                                  char const * const utf8Start,
-                                  char const * const utf8End,
-                                  const BiDiRunIterator& bidi,
-                                  const LanguageRunIterator& language,
-                                  const ScriptRunIterator& script,
-                                  const FontRunIterator& font,
-                                  Feature const * const features, size_t const featuresSize) const
+ShapedRun ShaperHarfBuzz::shape(char const* const utf8, size_t const utf8Bytes, char const* const utf8Start,
+    char const* const utf8End, const BiDiRunIterator& bidi, const LanguageRunIterator& language,
+    const ScriptRunIterator& script, const FontRunIterator& font, Feature const* const features,
+    size_t const featuresSize) const
 {
     size_t utf8runLength = utf8End - utf8Start;
-    ShapedRun run(RunHandler::Range(utf8Start - utf8, utf8runLength),
-                  font.currentFont(), bidi.currentLevel(), nullptr, 0);
+    ShapedRun run(
+        RunHandler::Range(utf8Start - utf8, utf8runLength), font.currentFont(), bidi.currentLevel(), nullptr, 0);
 
     hb_buffer_t* buffer = fBuffer.get();
     SkAutoTCallVProc<hb_buffer_t, hb_buffer_clear_contents> autoClearBuffer(buffer);
@@ -1500,7 +1363,7 @@ ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
     // Add postcontext.
     hb_buffer_add_utf8(buffer, utf8Current, utf8 + utf8Bytes - utf8Current, 0, 0);
 
-    hb_direction_t direction = is_LTR(bidi.currentLevel()) ? HB_DIRECTION_LTR:HB_DIRECTION_RTL;
+    hb_direction_t direction = is_LTR(bidi.currentLevel()) ? HB_DIRECTION_LTR : HB_DIRECTION_RTL;
     hb_buffer_set_direction(buffer, direction);
     hb_buffer_set_script(buffer, hb_script_from_iso15924_tag((hb_tag_t)script.currentScript()));
     // Buffers with HB_LANGUAGE_INVALID race since hb_language_get_default is not thread safe.
@@ -1543,19 +1406,15 @@ ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
 
     STArray<32, hb_feature_t> hbFeatures;
     for (const auto& feature : SkSpan(features, featuresSize)) {
-        if (feature.end < SkTo<size_t>(utf8Start - utf8) ||
-                          SkTo<size_t>(utf8End   - utf8)  <= feature.start)
-        {
+        if (feature.end < SkTo<size_t>(utf8Start - utf8) || SkTo<size_t>(utf8End - utf8) <= feature.start) {
             continue;
         }
-        if (feature.start <= SkTo<size_t>(utf8Start - utf8) &&
-                             SkTo<size_t>(utf8End   - utf8) <= feature.end)
-        {
-            hbFeatures.push_back({ (hb_tag_t)feature.tag, feature.value,
-                                   HB_FEATURE_GLOBAL_START, HB_FEATURE_GLOBAL_END});
+        if (feature.start <= SkTo<size_t>(utf8Start - utf8) && SkTo<size_t>(utf8End - utf8) <= feature.end) {
+            hbFeatures.push_back(
+                { (hb_tag_t)feature.tag, feature.value, HB_FEATURE_GLOBAL_START, HB_FEATURE_GLOBAL_END });
         } else {
-            hbFeatures.push_back({ (hb_tag_t)feature.tag, feature.value,
-                                   SkTo<unsigned>(feature.start), SkTo<unsigned>(feature.end)});
+            hbFeatures.push_back(
+                { (hb_tag_t)feature.tag, feature.value, SkTo<unsigned>(feature.start), SkTo<unsigned>(feature.end) });
         }
     }
 
@@ -1573,9 +1432,8 @@ ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
     hb_glyph_info_t* info = hb_buffer_get_glyph_infos(buffer, nullptr);
     hb_glyph_position_t* pos = hb_buffer_get_glyph_positions(buffer, nullptr);
 
-    run = ShapedRun(RunHandler::Range(utf8Start - utf8, utf8runLength),
-                    font.currentFont(), bidi.currentLevel(),
-                    std::unique_ptr<ShapedGlyph[]>(new ShapedGlyph[len]), len);
+    run = ShapedRun(RunHandler::Range(utf8Start - utf8, utf8runLength), font.currentFont(), bidi.currentLevel(),
+        std::unique_ptr<ShapedGlyph[]>(new ShapedGlyph[len]), len);
 
     // Undo skhb_position with (1.0/(1<<16)) and scale as needed.
     AutoSTArray<32, SkGlyphID> glyphIDs(len);
@@ -1596,7 +1454,7 @@ ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
 #else
     double SkScalarFromHBPosX = +(1.52587890625e-5) * run.fFont.getScaleX();
 #endif
-    double SkScalarFromHBPosY = -(1.52587890625e-5);  // HarfBuzz y-up, Skia y-down
+    double SkScalarFromHBPosY = -(1.52587890625e-5); // HarfBuzz y-up, Skia y-down
     SkVector runAdvance = { 0, 0 };
     for (unsigned i = 0; i < len; i++) {
         ShapedGlyph& glyph = run.fGlyphs[i];
@@ -1608,9 +1466,9 @@ ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
         glyph.fAdvance.fY = pos[i].y_advance * SkScalarFromHBPosY;
 
 #ifdef ENABLE_TEXT_ENHANCE
-        glyph.fHasVisual = !glyphBounds[i].IsEmpty(); //!font->currentTypeface()->glyphBoundsAreZero(glyph.fID);
+        glyph.fHasVisual = !glyphBounds[i].IsEmpty(); //! font->currentTypeface()->glyphBoundsAreZero(glyph.fID);
 #else
-        glyph.fHasVisual = !glyphBounds[i].isEmpty(); //!font->currentTypeface()->glyphBoundsAreZero(glyph.fID);
+        glyph.fHasVisual = !glyphBounds[i].isEmpty(); //! font->currentTypeface()->glyphBoundsAreZero(glyph.fID);
 #endif
 #if SK_HB_VERSION_CHECK(1, 5, 0)
         glyph.fUnsafeToBreak = info[i].mask & HB_GLYPH_FLAG_UNSAFE_TO_BREAK;
@@ -1625,7 +1483,7 @@ ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
 
     return run;
 }
-}  // namespace
+} // namespace
 
 #if !defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
 
@@ -1641,12 +1499,13 @@ ShapedRun ShaperHarfBuzz::shape(char const * const utf8,
 #include "modules/skunicode/include/SkUnicode_icu4x.h"
 #endif
 
-static sk_sp<SkUnicode> get_unicode() {
+static sk_sp<SkUnicode> get_unicode()
+{
 #if defined(SK_UNICODE_ICU_IMPLEMENTATION)
     if (auto unicode = SkUnicodes::ICU::Make()) {
         return unicode;
     }
-#endif  // defined(SK_UNICODE_ICU_IMPLEMENTATION)
+#endif // defined(SK_UNICODE_ICU_IMPLEMENTATION)
 #if defined(SK_UNICODE_LIBGRAPHEME_IMPLEMENTATION)
     if (auto unicode = SkUnicodes::Libgrapheme::Make()) {
         return unicode;
@@ -1660,49 +1519,61 @@ static sk_sp<SkUnicode> get_unicode() {
     return nullptr;
 }
 
-std::unique_ptr<SkShaper::ScriptRunIterator>
-SkShaper::MakeHbIcuScriptRunIterator(const char* utf8, size_t utf8Bytes) {
-    return SkShapers::HB::ScriptRunIterator(utf8, utf8Bytes);
-}
-
-std::unique_ptr<SkShaper::ScriptRunIterator>
-SkShaper::MakeSkUnicodeHbScriptRunIterator(const char* utf8, size_t utf8Bytes) {
+#ifdef ENABLE_DRAWING_ADAPTER
+namespace SkiaRsText {
+#endif
+std::unique_ptr<SkShaper::ScriptRunIterator> SkShaper::MakeHbIcuScriptRunIterator(const char* utf8, size_t utf8Bytes)
+{
     return SkShapers::HB::ScriptRunIterator(utf8, utf8Bytes);
 }
 
 std::unique_ptr<SkShaper::ScriptRunIterator> SkShaper::MakeSkUnicodeHbScriptRunIterator(
-        const char* utf8, size_t utf8Bytes, SkFourByteTag script) {
+    const char* utf8, size_t utf8Bytes)
+{
+    return SkShapers::HB::ScriptRunIterator(utf8, utf8Bytes);
+}
+
+std::unique_ptr<SkShaper::ScriptRunIterator> SkShaper::MakeSkUnicodeHbScriptRunIterator(
+    const char* utf8, size_t utf8Bytes, SkFourByteTag script)
+{
     return SkShapers::HB::ScriptRunIterator(utf8, utf8Bytes, script);
 }
 
 #ifdef ENABLE_TEXT_ENHANCE
-std::unique_ptr<SkShaper> SkShaper::MakeShaperDrivenWrapper(std::shared_ptr<RSFontMgr> fontmgr) {
+std::unique_ptr<SkShaper> SkShaper::MakeShaperDrivenWrapper(std::shared_ptr<RSFontMgr> fontmgr)
+{
     return SkShapers::HB::ShaperDrivenWrapper(get_unicode(), fontmgr);
 }
 
-std::unique_ptr<SkShaper> SkShaper::MakeShapeThenWrap(std::shared_ptr<RSFontMgr> fontmgr) {
+std::unique_ptr<SkShaper> SkShaper::MakeShapeThenWrap(std::shared_ptr<RSFontMgr> fontmgr)
+{
     return SkShapers::HB::ShapeThenWrap(get_unicode(), fontmgr);
 }
 #else
-std::unique_ptr<SkShaper> SkShaper::MakeShaperDrivenWrapper(sk_sp<SkFontMgr> fontmgr) {
+std::unique_ptr<SkShaper> SkShaper::MakeShaperDrivenWrapper(sk_sp<SkFontMgr> fontmgr)
+{
     return SkShapers::HB::ShaperDrivenWrapper(get_unicode(), fontmgr);
 }
 
-std::unique_ptr<SkShaper> SkShaper::MakeShapeThenWrap(sk_sp<SkFontMgr> fontmgr) {
+std::unique_ptr<SkShaper> SkShaper::MakeShapeThenWrap(sk_sp<SkFontMgr> fontmgr)
+{
     return SkShapers::HB::ShapeThenWrap(get_unicode(), fontmgr);
 }
 #endif // ENABLE_TEXT_ENHANCE
 
-void SkShaper::PurgeHarfBuzzCache() { SkShapers::HB::PurgeCaches(); }
-#endif  // !defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
+void SkShaper::PurgeHarfBuzzCache()
+{
+    SkShapers::HB::PurgeCaches();
+}
+#endif // !defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
 
 namespace SkShapers::HB {
 #ifdef ENABLE_TEXT_ENHANCE
-std::unique_ptr<SkShaper> ShaperDrivenWrapper(sk_sp<SkUnicode> unicode,
-                                              std::shared_ptr<RSFontMgr> fallback) {
+std::unique_ptr<SkShaper> ShaperDrivenWrapper(sk_sp<SkUnicode> unicode, std::shared_ptr<RSFontMgr> fallback)
+{
 #else
-std::unique_ptr<SkShaper> ShaperDrivenWrapper(sk_sp<SkUnicode> unicode,
-                                              sk_sp<SkFontMgr> fallback) {
+std::unique_ptr<SkShaper> ShaperDrivenWrapper(sk_sp<SkUnicode> unicode, sk_sp<SkFontMgr> fallback)
+{
 #endif
     if (!unicode) {
         return nullptr;
@@ -1712,17 +1583,15 @@ std::unique_ptr<SkShaper> ShaperDrivenWrapper(sk_sp<SkUnicode> unicode,
         SkDEBUGF("Could not create hb_buffer");
         return nullptr;
     }
-    return std::make_unique<::ShaperDrivenWrapper>(
-            unicode, std::move(buffer), std::move(fallback));
+    return std::make_unique<::ShaperDrivenWrapper>(unicode, std::move(buffer), std::move(fallback));
 }
 
 #ifdef ENABLE_TEXT_ENHANCE
-std::unique_ptr<SkShaper> ShapeThenWrap(sk_sp<SkUnicode> unicode,
-                                        std::shared_ptr<RSFontMgr> fallback) {
-
+std::unique_ptr<SkShaper> ShapeThenWrap(sk_sp<SkUnicode> unicode, std::shared_ptr<RSFontMgr> fallback)
+{
 #else
-std::unique_ptr<SkShaper> ShapeThenWrap(sk_sp<SkUnicode> unicode,
-                                        sk_sp<SkFontMgr> fallback) {
+std::unique_ptr<SkShaper> ShapeThenWrap(sk_sp<SkUnicode> unicode, sk_sp<SkFontMgr> fallback)
+{
 #endif
     if (!unicode) {
         return nullptr;
@@ -1732,16 +1601,15 @@ std::unique_ptr<SkShaper> ShapeThenWrap(sk_sp<SkUnicode> unicode,
         SkDEBUGF("Could not create hb_buffer");
         return nullptr;
     }
-    return std::make_unique<::ShapeThenWrap>(
-            unicode, std::move(buffer), std::move(fallback));
+    return std::make_unique<::ShapeThenWrap>(unicode, std::move(buffer), std::move(fallback));
 }
 
 #ifdef ENABLE_TEXT_ENHANCE
-std::unique_ptr<SkShaper> ShapeDontWrapOrReorder(sk_sp<SkUnicode> unicode,
-                                                 std::shared_ptr<RSFontMgr> fallback) {
+std::unique_ptr<SkShaper> ShapeDontWrapOrReorder(sk_sp<SkUnicode> unicode, std::shared_ptr<RSFontMgr> fallback)
+{
 #else
-std::unique_ptr<SkShaper> ShapeDontWrapOrReorder(sk_sp<SkUnicode> unicode,
-                                                 sk_sp<SkFontMgr> fallback) {
+std::unique_ptr<SkShaper> ShapeDontWrapOrReorder(sk_sp<SkUnicode> unicode, sk_sp<SkFontMgr> fallback)
+{
 #endif
     if (!unicode) {
         return nullptr;
@@ -1751,22 +1619,25 @@ std::unique_ptr<SkShaper> ShapeDontWrapOrReorder(sk_sp<SkUnicode> unicode,
         SkDEBUGF("Could not create hb_buffer");
         return nullptr;
     }
-    return std::make_unique<::ShapeDontWrapOrReorder>(
-            unicode, std::move(buffer), std::move(fallback));
+    return std::make_unique<::ShapeDontWrapOrReorder>(unicode, std::move(buffer), std::move(fallback));
 }
 
-std::unique_ptr<SkShaper::ScriptRunIterator> ScriptRunIterator(const char* utf8, size_t utf8Bytes) {
+std::unique_ptr<SkShaper::ScriptRunIterator> ScriptRunIterator(const char* utf8, size_t utf8Bytes)
+{
     return std::make_unique<SkUnicodeHbScriptRunIterator>(utf8, utf8Bytes, HB_SCRIPT_UNKNOWN);
 }
-std::unique_ptr<SkShaper::ScriptRunIterator> ScriptRunIterator(const char* utf8,
-                                                               size_t utf8Bytes,
-                                                               SkFourByteTag script) {
+std::unique_ptr<SkShaper::ScriptRunIterator> ScriptRunIterator(const char* utf8, size_t utf8Bytes, SkFourByteTag script)
+{
     return std::make_unique<SkUnicodeHbScriptRunIterator>(
-            utf8, utf8Bytes, hb_script_from_iso15924_tag((hb_tag_t)script));
+        utf8, utf8Bytes, hb_script_from_iso15924_tag((hb_tag_t)script));
 }
 
-void PurgeCaches() {
+void PurgeCaches()
+{
     HBLockedFaceCache cache = get_hbFace_cache();
     cache.reset();
 }
-}  // namespace SkShapers::HB
+} // namespace SkShapers::HB
+#ifdef ENABLE_DRAWING_ADAPTER
+} // namespace SkiaRsText
+#endif // ENABLE_DRAWING_ADAPTER

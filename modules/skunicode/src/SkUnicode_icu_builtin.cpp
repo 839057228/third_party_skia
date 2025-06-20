@@ -32,6 +32,7 @@ struct SkUbrkClone<T, void_t<decltype(ubrk_clone(std::declval<T>(), nullptr))>> 
 
 std::unique_ptr<SkICULib> SkLoadICULib() {
 
+    return nullptr;
     return std::make_unique<SkICULib>(SkICULib{
         SKICU_EMIT_FUNCS
 

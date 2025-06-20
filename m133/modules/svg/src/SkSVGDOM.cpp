@@ -7,6 +7,12 @@
 
 #include "modules/svg/include/SkSVGDOM.h"
 
+#include <array>
+#include <cstring>
+#include <stdint.h>
+#include <tuple>
+#include <utility>
+
 #include "include/core/SkData.h"
 #include "include/core/SkFontMgr.h"
 #include "include/core/SkString.h"
@@ -57,16 +63,10 @@
 #include "src/core/SkTraceEvent.h"
 #include "src/xml/SkDOM.h"
 
-#include <stdint.h>
-#include <array>
-#include <cstring>
-#include <tuple>
-#include <utility>
-
 namespace {
 
-bool SetIRIAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr,
-                      const char* stringValue) {
+bool SetIRIAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr, const char* stringValue)
+{
     auto parseResult = SkSVGAttributeParser::parse<SkSVGIRI>(stringValue);
     if (!parseResult.isValid()) {
         return false;
@@ -76,16 +76,16 @@ bool SetIRIAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr,
     return true;
 }
 
-bool SetStringAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr,
-                           const char* stringValue) {
+bool SetStringAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr, const char* stringValue)
+{
     SkString str(stringValue, strlen(stringValue));
     SkSVGStringType strType = SkSVGStringType(str);
     node->setAttribute(attr, SkSVGStringValue(strType));
     return true;
 }
 
-bool SetTransformAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr,
-                           const char* stringValue) {
+bool SetTransformAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr, const char* stringValue)
+{
     auto parseResult = SkSVGAttributeParser::parse<SkSVGTransformType>(stringValue);
     if (!parseResult.isValid()) {
         return false;
@@ -95,8 +95,8 @@ bool SetTransformAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr,
     return true;
 }
 
-bool SetLengthAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr,
-                        const char* stringValue) {
+bool SetLengthAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr, const char* stringValue)
+{
     auto parseResult = SkSVGAttributeParser::parse<SkSVGLength>(stringValue);
     if (!parseResult.isValid()) {
         return false;
@@ -106,8 +106,8 @@ bool SetLengthAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr,
     return true;
 }
 
-bool SetViewBoxAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr,
-                         const char* stringValue) {
+bool SetViewBoxAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr, const char* stringValue)
+{
     SkSVGViewBoxType viewBox;
     SkSVGAttributeParser parser(stringValue);
     if (!parser.parseViewBox(&viewBox)) {
@@ -118,9 +118,8 @@ bool SetViewBoxAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr,
     return true;
 }
 
-bool SetObjectBoundingBoxUnitsAttribute(const sk_sp<SkSVGNode>& node,
-                                        SkSVGAttribute attr,
-                                        const char* stringValue) {
+bool SetObjectBoundingBoxUnitsAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr, const char* stringValue)
+{
     auto parseResult = SkSVGAttributeParser::parse<SkSVGObjectBoundingBoxUnits>(stringValue);
     if (!parseResult.isValid()) {
         return false;
@@ -130,8 +129,8 @@ bool SetObjectBoundingBoxUnitsAttribute(const sk_sp<SkSVGNode>& node,
     return true;
 }
 
-bool SetPreserveAspectRatioAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr,
-                                     const char* stringValue) {
+bool SetPreserveAspectRatioAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribute attr, const char* stringValue)
+{
     SkSVGPreserveAspectRatio par;
     SkSVGAttributeParser parser(stringValue);
     if (!parser.parsePreserveAspectRatio(&par)) {
@@ -142,13 +141,18 @@ bool SetPreserveAspectRatioAttribute(const sk_sp<SkSVGNode>& node, SkSVGAttribut
     return true;
 }
 
-SkString TrimmedString(const char* first, const char* last) {
+SkString TrimmedString(const char* first, const char* last)
+{
     SkASSERT(first);
     SkASSERT(last);
     SkASSERT(first <= last);
 
-    while (first <= last && *first <= ' ') { first++; }
-    while (first <= last && *last  <= ' ') { last--; }
+    while (first <= last && *first <= ' ') {
+        first++;
+    }
+    while (first <= last && *last <= ' ') {
+        last--;
+    }
 
     SkASSERT(last - first + 1 >= 0);
     return SkString(first, SkTo<size_t>(last - first + 1));
@@ -157,9 +161,10 @@ SkString TrimmedString(const char* first, const char* last) {
 // Breaks a "foo: bar; baz: ..." string into key:value pairs.
 class StyleIterator {
 public:
-    StyleIterator(const char* str) : fPos(str) { }
+    StyleIterator(const char* str) : fPos(str) {}
 
-    std::tuple<SkString, SkString> next() {
+    std::tuple<SkString, SkString> next()
+    {
         SkString name, value;
 
         if (fPos) {
@@ -168,7 +173,7 @@ public:
 
             const char* valueSep = strchr(fPos, ':');
             if (valueSep && valueSep < sep) {
-                name  = TrimmedString(fPos, valueSep - 1);
+                name = TrimmedString(fPos, valueSep - 1);
                 value = TrimmedString(valueSep + 1, sep - 1);
             }
 
@@ -179,7 +184,8 @@ public:
     }
 
 private:
-    const char* nextSeparator() const {
+    const char* nextSeparator() const
+    {
         const char* sep = fPos;
         while (*sep != ';' && *sep != '\0') {
             sep++;
@@ -192,9 +198,8 @@ private:
 
 bool set_string_attribute(const sk_sp<SkSVGNode>& node, const char* name, const char* value);
 
-bool SetStyleAttributes(const sk_sp<SkSVGNode>& node, SkSVGAttribute,
-                        const char* stringValue) {
-
+bool SetStyleAttributes(const sk_sp<SkSVGNode>& node, SkSVGAttribute, const char* stringValue)
+{
     SkString name, value;
     StyleIterator iter(stringValue);
     for (;;) {
@@ -211,7 +216,7 @@ bool SetStyleAttributes(const sk_sp<SkSVGNode>& node, SkSVGAttribute,
 template<typename T>
 struct SortedDictionaryEntry {
     const char* fKey;
-    const T     fValue;
+    const T fValue;
 };
 
 struct AttrParseInfo {
@@ -220,99 +225,98 @@ struct AttrParseInfo {
 };
 
 SortedDictionaryEntry<AttrParseInfo> gAttributeParseInfo[] = {
-    { "cx"                 , { SkSVGAttribute::kCx               , SetLengthAttribute       }},
-    { "cy"                 , { SkSVGAttribute::kCy               , SetLengthAttribute       }},
-    { "filterUnits"        , { SkSVGAttribute::kFilterUnits      ,
-                               SetObjectBoundingBoxUnitsAttribute }},
+    { "cx", { SkSVGAttribute::kCx, SetLengthAttribute } },
+    { "cy", { SkSVGAttribute::kCy, SetLengthAttribute } },
+    { "filterUnits", { SkSVGAttribute::kFilterUnits, SetObjectBoundingBoxUnitsAttribute } },
     // focal point x & y
-    { "fx"                 , { SkSVGAttribute::kFx               , SetLengthAttribute       }},
-    { "fy"                 , { SkSVGAttribute::kFy               , SetLengthAttribute       }},
-    { "height"             , { SkSVGAttribute::kHeight           , SetLengthAttribute       }},
-    { "preserveAspectRatio", { SkSVGAttribute::kPreserveAspectRatio,
-                               SetPreserveAspectRatioAttribute }},
-    { "r"                  , { SkSVGAttribute::kR                , SetLengthAttribute       }},
-    { "rx"                 , { SkSVGAttribute::kRx               , SetLengthAttribute       }},
-    { "ry"                 , { SkSVGAttribute::kRy               , SetLengthAttribute       }},
-    { "style"              , { SkSVGAttribute::kUnknown          , SetStyleAttributes       }},
-    { "text"               , { SkSVGAttribute::kText             , SetStringAttribute       }},
-    { "transform"          , { SkSVGAttribute::kTransform        , SetTransformAttribute    }},
-    { "viewBox"            , { SkSVGAttribute::kViewBox          , SetViewBoxAttribute      }},
-    { "width"              , { SkSVGAttribute::kWidth            , SetLengthAttribute       }},
-    { "x"                  , { SkSVGAttribute::kX                , SetLengthAttribute       }},
-    { "x1"                 , { SkSVGAttribute::kX1               , SetLengthAttribute       }},
-    { "x2"                 , { SkSVGAttribute::kX2               , SetLengthAttribute       }},
-    { "xlink:href"         , { SkSVGAttribute::kHref             , SetIRIAttribute          }},
-    { "y"                  , { SkSVGAttribute::kY                , SetLengthAttribute       }},
-    { "y1"                 , { SkSVGAttribute::kY1               , SetLengthAttribute       }},
-    { "y2"                 , { SkSVGAttribute::kY2               , SetLengthAttribute       }},
+    { "fx", { SkSVGAttribute::kFx, SetLengthAttribute } },
+    { "fy", { SkSVGAttribute::kFy, SetLengthAttribute } },
+    { "height", { SkSVGAttribute::kHeight, SetLengthAttribute } },
+    { "preserveAspectRatio", { SkSVGAttribute::kPreserveAspectRatio, SetPreserveAspectRatioAttribute } },
+    { "r", { SkSVGAttribute::kR, SetLengthAttribute } },
+    { "rx", { SkSVGAttribute::kRx, SetLengthAttribute } },
+    { "ry", { SkSVGAttribute::kRy, SetLengthAttribute } },
+    { "style", { SkSVGAttribute::kUnknown, SetStyleAttributes } },
+    { "text", { SkSVGAttribute::kText, SetStringAttribute } },
+    { "transform", { SkSVGAttribute::kTransform, SetTransformAttribute } },
+    { "viewBox", { SkSVGAttribute::kViewBox, SetViewBoxAttribute } },
+    { "width", { SkSVGAttribute::kWidth, SetLengthAttribute } },
+    { "x", { SkSVGAttribute::kX, SetLengthAttribute } },
+    { "x1", { SkSVGAttribute::kX1, SetLengthAttribute } },
+    { "x2", { SkSVGAttribute::kX2, SetLengthAttribute } },
+    { "xlink:href", { SkSVGAttribute::kHref, SetIRIAttribute } },
+    { "y", { SkSVGAttribute::kY, SetLengthAttribute } },
+    { "y1", { SkSVGAttribute::kY1, SetLengthAttribute } },
+    { "y2", { SkSVGAttribute::kY2, SetLengthAttribute } },
 };
 
-SortedDictionaryEntry<sk_sp<SkSVGNode>(*)()> gTagFactories[] = {
-    { "a"                  , []() -> sk_sp<SkSVGNode> { return SkSVGG::Make();                   }},
-    { "circle"             , []() -> sk_sp<SkSVGNode> { return SkSVGCircle::Make();              }},
-    { "clipPath"           , []() -> sk_sp<SkSVGNode> { return SkSVGClipPath::Make();            }},
-    { "defs"               , []() -> sk_sp<SkSVGNode> { return SkSVGDefs::Make();                }},
-    { "ellipse"            , []() -> sk_sp<SkSVGNode> { return SkSVGEllipse::Make();             }},
-    { "feBlend"            , []() -> sk_sp<SkSVGNode> { return SkSVGFeBlend::Make();             }},
-    { "feColorMatrix"      , []() -> sk_sp<SkSVGNode> { return SkSVGFeColorMatrix::Make();       }},
-    { "feComponentTransfer", []() -> sk_sp<SkSVGNode> { return SkSVGFeComponentTransfer::Make(); }},
-    { "feComposite"        , []() -> sk_sp<SkSVGNode> { return SkSVGFeComposite::Make();         }},
-    { "feDiffuseLighting"  , []() -> sk_sp<SkSVGNode> { return SkSVGFeDiffuseLighting::Make();   }},
-    { "feDisplacementMap"  , []() -> sk_sp<SkSVGNode> { return SkSVGFeDisplacementMap::Make();   }},
-    { "feDistantLight"     , []() -> sk_sp<SkSVGNode> { return SkSVGFeDistantLight::Make();      }},
-    { "feFlood"            , []() -> sk_sp<SkSVGNode> { return SkSVGFeFlood::Make();             }},
-    { "feFuncA"            , []() -> sk_sp<SkSVGNode> { return SkSVGFeFunc::MakeFuncA();         }},
-    { "feFuncB"            , []() -> sk_sp<SkSVGNode> { return SkSVGFeFunc::MakeFuncB();         }},
-    { "feFuncG"            , []() -> sk_sp<SkSVGNode> { return SkSVGFeFunc::MakeFuncG();         }},
-    { "feFuncR"            , []() -> sk_sp<SkSVGNode> { return SkSVGFeFunc::MakeFuncR();         }},
-    { "feGaussianBlur"     , []() -> sk_sp<SkSVGNode> { return SkSVGFeGaussianBlur::Make();      }},
-    { "feImage"            , []() -> sk_sp<SkSVGNode> { return SkSVGFeImage::Make();             }},
-    { "feMerge"            , []() -> sk_sp<SkSVGNode> { return SkSVGFeMerge::Make();             }},
-    { "feMergeNode"        , []() -> sk_sp<SkSVGNode> { return SkSVGFeMergeNode::Make();         }},
-    { "feMorphology"       , []() -> sk_sp<SkSVGNode> { return SkSVGFeMorphology::Make();        }},
-    { "feOffset"           , []() -> sk_sp<SkSVGNode> { return SkSVGFeOffset::Make();            }},
-    { "fePointLight"       , []() -> sk_sp<SkSVGNode> { return SkSVGFePointLight::Make();        }},
-    { "feSpecularLighting" , []() -> sk_sp<SkSVGNode> { return SkSVGFeSpecularLighting::Make();  }},
-    { "feSpotLight"        , []() -> sk_sp<SkSVGNode> { return SkSVGFeSpotLight::Make();         }},
-    { "feTurbulence"       , []() -> sk_sp<SkSVGNode> { return SkSVGFeTurbulence::Make();        }},
-    { "filter"             , []() -> sk_sp<SkSVGNode> { return SkSVGFilter::Make();              }},
-    { "g"                  , []() -> sk_sp<SkSVGNode> { return SkSVGG::Make();                   }},
-    { "image"              , []() -> sk_sp<SkSVGNode> { return SkSVGImage::Make();               }},
-    { "line"               , []() -> sk_sp<SkSVGNode> { return SkSVGLine::Make();                }},
-    { "linearGradient"     , []() -> sk_sp<SkSVGNode> { return SkSVGLinearGradient::Make();      }},
-    { "mask"               , []() -> sk_sp<SkSVGNode> { return SkSVGMask::Make();                }},
-    { "path"               , []() -> sk_sp<SkSVGNode> { return SkSVGPath::Make();                }},
-    { "pattern"            , []() -> sk_sp<SkSVGNode> { return SkSVGPattern::Make();             }},
-    { "polygon"            , []() -> sk_sp<SkSVGNode> { return SkSVGPoly::MakePolygon();         }},
-    { "polyline"           , []() -> sk_sp<SkSVGNode> { return SkSVGPoly::MakePolyline();        }},
-    { "radialGradient"     , []() -> sk_sp<SkSVGNode> { return SkSVGRadialGradient::Make();      }},
-    { "rect"               , []() -> sk_sp<SkSVGNode> { return SkSVGRect::Make();                }},
-    { "stop"               , []() -> sk_sp<SkSVGNode> { return SkSVGStop::Make();                }},
-//    "svg" handled explicitly
-    { "text"               , []() -> sk_sp<SkSVGNode> { return SkSVGText::Make();                }},
-    { "textPath"           , []() -> sk_sp<SkSVGNode> { return SkSVGTextPath::Make();            }},
-    { "tspan"              , []() -> sk_sp<SkSVGNode> { return SkSVGTSpan::Make();               }},
-    { "use"                , []() -> sk_sp<SkSVGNode> { return SkSVGUse::Make();                 }},
+SortedDictionaryEntry<sk_sp<SkSVGNode> (*)()> gTagFactories[] = {
+    { "a", []() -> sk_sp<SkSVGNode> { return SkSVGG::Make(); } },
+    { "circle", []() -> sk_sp<SkSVGNode> { return SkSVGCircle::Make(); } },
+    { "clipPath", []() -> sk_sp<SkSVGNode> { return SkSVGClipPath::Make(); } },
+    { "defs", []() -> sk_sp<SkSVGNode> { return SkSVGDefs::Make(); } },
+    { "ellipse", []() -> sk_sp<SkSVGNode> { return SkSVGEllipse::Make(); } },
+    { "feBlend", []() -> sk_sp<SkSVGNode> { return SkSVGFeBlend::Make(); } },
+    { "feColorMatrix", []() -> sk_sp<SkSVGNode> { return SkSVGFeColorMatrix::Make(); } },
+    { "feComponentTransfer", []() -> sk_sp<SkSVGNode> { return SkSVGFeComponentTransfer::Make(); } },
+    { "feComposite", []() -> sk_sp<SkSVGNode> { return SkSVGFeComposite::Make(); } },
+    { "feDiffuseLighting", []() -> sk_sp<SkSVGNode> { return SkSVGFeDiffuseLighting::Make(); } },
+    { "feDisplacementMap", []() -> sk_sp<SkSVGNode> { return SkSVGFeDisplacementMap::Make(); } },
+    { "feDistantLight", []() -> sk_sp<SkSVGNode> { return SkSVGFeDistantLight::Make(); } },
+    { "feFlood", []() -> sk_sp<SkSVGNode> { return SkSVGFeFlood::Make(); } },
+    { "feFuncA", []() -> sk_sp<SkSVGNode> { return SkSVGFeFunc::MakeFuncA(); } },
+    { "feFuncB", []() -> sk_sp<SkSVGNode> { return SkSVGFeFunc::MakeFuncB(); } },
+    { "feFuncG", []() -> sk_sp<SkSVGNode> { return SkSVGFeFunc::MakeFuncG(); } },
+    { "feFuncR", []() -> sk_sp<SkSVGNode> { return SkSVGFeFunc::MakeFuncR(); } },
+    { "feGaussianBlur", []() -> sk_sp<SkSVGNode> { return SkSVGFeGaussianBlur::Make(); } },
+    { "feImage", []() -> sk_sp<SkSVGNode> { return SkSVGFeImage::Make(); } },
+    { "feMerge", []() -> sk_sp<SkSVGNode> { return SkSVGFeMerge::Make(); } },
+    { "feMergeNode", []() -> sk_sp<SkSVGNode> { return SkSVGFeMergeNode::Make(); } },
+    { "feMorphology", []() -> sk_sp<SkSVGNode> { return SkSVGFeMorphology::Make(); } },
+    { "feOffset", []() -> sk_sp<SkSVGNode> { return SkSVGFeOffset::Make(); } },
+    { "fePointLight", []() -> sk_sp<SkSVGNode> { return SkSVGFePointLight::Make(); } },
+    { "feSpecularLighting", []() -> sk_sp<SkSVGNode> { return SkSVGFeSpecularLighting::Make(); } },
+    { "feSpotLight", []() -> sk_sp<SkSVGNode> { return SkSVGFeSpotLight::Make(); } },
+    { "feTurbulence", []() -> sk_sp<SkSVGNode> { return SkSVGFeTurbulence::Make(); } },
+    { "filter", []() -> sk_sp<SkSVGNode> { return SkSVGFilter::Make(); } },
+    { "g", []() -> sk_sp<SkSVGNode> { return SkSVGG::Make(); } },
+    { "image", []() -> sk_sp<SkSVGNode> { return SkSVGImage::Make(); } },
+    { "line", []() -> sk_sp<SkSVGNode> { return SkSVGLine::Make(); } },
+    { "linearGradient", []() -> sk_sp<SkSVGNode> { return SkSVGLinearGradient::Make(); } },
+    { "mask", []() -> sk_sp<SkSVGNode> { return SkSVGMask::Make(); } },
+    { "path", []() -> sk_sp<SkSVGNode> { return SkSVGPath::Make(); } },
+    { "pattern", []() -> sk_sp<SkSVGNode> { return SkSVGPattern::Make(); } },
+    { "polygon", []() -> sk_sp<SkSVGNode> { return SkSVGPoly::MakePolygon(); } },
+    { "polyline", []() -> sk_sp<SkSVGNode> { return SkSVGPoly::MakePolyline(); } },
+    { "radialGradient", []() -> sk_sp<SkSVGNode> { return SkSVGRadialGradient::Make(); } },
+    { "rect", []() -> sk_sp<SkSVGNode> { return SkSVGRect::Make(); } },
+    { "stop", []() -> sk_sp<SkSVGNode> { return SkSVGStop::Make(); } },
+    //    "svg" handled explicitly
+    { "text", []() -> sk_sp<SkSVGNode> { return SkSVGText::Make(); } },
+    { "textPath", []() -> sk_sp<SkSVGNode> { return SkSVGTextPath::Make(); } },
+    { "tspan", []() -> sk_sp<SkSVGNode> { return SkSVGTSpan::Make(); } },
+    { "use", []() -> sk_sp<SkSVGNode> { return SkSVGUse::Make(); } },
 };
 
 struct ConstructionContext {
     ConstructionContext(SkSVGIDMapper* mapper) : fParent(nullptr), fIDMapper(mapper) {}
     ConstructionContext(const ConstructionContext& other, const sk_sp<SkSVGNode>& newParent)
-        : fParent(newParent.get()), fIDMapper(other.fIDMapper) {}
+        : fParent(newParent.get()), fIDMapper(other.fIDMapper)
+    {}
 
-    SkSVGNode*     fParent;
+    SkSVGNode* fParent;
     SkSVGIDMapper* fIDMapper;
 };
 
-bool set_string_attribute(const sk_sp<SkSVGNode>& node, const char* name, const char* value) {
+bool set_string_attribute(const sk_sp<SkSVGNode>& node, const char* name, const char* value)
+{
     if (node->parseAndSetAttribute(name, value)) {
         // Handled by new code path
         return true;
     }
 
-    const int attrIndex = SkStrSearch(&gAttributeParseInfo[0].fKey,
-                                      SkTo<int>(std::size(gAttributeParseInfo)),
-                                      name, sizeof(gAttributeParseInfo[0]));
+    const int attrIndex = SkStrSearch(
+        &gAttributeParseInfo[0].fKey, SkTo<int>(std::size(gAttributeParseInfo)), name, sizeof(gAttributeParseInfo[0]));
     if (attrIndex < 0) {
 #if defined(SK_VERBOSE_SVG_PARSING)
         SkDebugf("unhandled attribute: %s\n", name);
@@ -332,9 +336,10 @@ bool set_string_attribute(const sk_sp<SkSVGNode>& node, const char* name, const 
     return true;
 }
 
-void parse_node_attributes(const SkDOM& xmlDom, const SkDOM::Node* xmlNode,
-                           const sk_sp<SkSVGNode>& svgNode, SkSVGIDMapper* mapper) {
-    const char* name, *value;
+void parse_node_attributes(
+    const SkDOM& xmlDom, const SkDOM::Node* xmlNode, const sk_sp<SkSVGNode>& svgNode, SkSVGIDMapper* mapper)
+{
+    const char *name, *value;
     SkDOM::AttrIter attrIter(xmlDom, xmlNode);
     while ((name = attrIter.next(&value))) {
         // We're handling id attributes out of band for now.
@@ -346,8 +351,8 @@ void parse_node_attributes(const SkDOM& xmlDom, const SkDOM::Node* xmlNode,
     }
 }
 
-sk_sp<SkSVGNode> construct_svg_node(const SkDOM& dom, const ConstructionContext& ctx,
-                                    const SkDOM::Node* xmlNode) {
+sk_sp<SkSVGNode> construct_svg_node(const SkDOM& dom, const ConstructionContext& ctx, const SkDOM::Node* xmlNode)
+{
     const char* elem = dom.getName(xmlNode);
     const SkDOM::Type elemType = dom.getType(xmlNode);
 
@@ -366,13 +371,11 @@ sk_sp<SkSVGNode> construct_svg_node(const SkDOM& dom, const ConstructionContext&
     auto make_node = [](const ConstructionContext& ctx, const char* elem) -> sk_sp<SkSVGNode> {
         if (strcmp(elem, "svg") == 0) {
             // Outermost SVG element must be tagged as such.
-            return SkSVGSVG::Make(ctx.fParent ? SkSVGSVG::Type::kInner
-                                              : SkSVGSVG::Type::kRoot);
+            return SkSVGSVG::Make(ctx.fParent ? SkSVGSVG::Type::kInner : SkSVGSVG::Type::kRoot);
         }
 
-        const int tagIndex = SkStrSearch(&gTagFactories[0].fKey,
-                                         SkTo<int>(std::size(gTagFactories)),
-                                         elem, sizeof(gTagFactories[0]));
+        const int tagIndex =
+            SkStrSearch(&gTagFactories[0].fKey, SkTo<int>(std::size(gTagFactories)), elem, sizeof(gTagFactories[0]));
         if (tagIndex < 0) {
 #if defined(SK_VERBOSE_SVG_PARSING)
             SkDebugf("unhandled element: <%s>\n", elem);
@@ -392,8 +395,7 @@ sk_sp<SkSVGNode> construct_svg_node(const SkDOM& dom, const ConstructionContext&
     parse_node_attributes(dom, xmlNode, node, ctx.fIDMapper);
 
     ConstructionContext localCtx(ctx, node);
-    for (auto* child = dom.getFirstChild(xmlNode, nullptr); child;
-         child = dom.getNextSibling(child)) {
+    for (auto* child = dom.getFirstChild(xmlNode, nullptr); child; child = dom.getNextSibling(child)) {
         sk_sp<SkSVGNode> childNode = construct_svg_node(dom, localCtx, child);
         if (childNode) {
             node->appendChild(std::move(childNode));
@@ -405,22 +407,26 @@ sk_sp<SkSVGNode> construct_svg_node(const SkDOM& dom, const ConstructionContext&
 
 } // anonymous namespace
 
-SkSVGDOM::Builder& SkSVGDOM::Builder::setFontManager(sk_sp<SkFontMgr> fmgr) {
+SkSVGDOM::Builder& SkSVGDOM::Builder::setFontManager(sk_sp<SkFontMgr> fmgr)
+{
     fFontMgr = std::move(fmgr);
     return *this;
 }
 
-SkSVGDOM::Builder& SkSVGDOM::Builder::setResourceProvider(sk_sp<skresources::ResourceProvider> rp) {
+SkSVGDOM::Builder& SkSVGDOM::Builder::setResourceProvider(sk_sp<skresources::ResourceProvider> rp)
+{
     fResourceProvider = std::move(rp);
     return *this;
 }
 
-SkSVGDOM::Builder& SkSVGDOM::Builder::setTextShapingFactory(sk_sp<SkShapers::Factory> f) {
+SkSVGDOM::Builder& SkSVGDOM::Builder::setTextShapingFactory(sk_sp<SkShapers::Factory> f)
+{
     fTextShapingFactory = f;
     return *this;
 }
 
-sk_sp<SkSVGDOM> SkSVGDOM::Builder::make(SkStream& str) const {
+sk_sp<SkSVGDOM> SkSVGDOM::Builder::make(SkStream& str) const
+{
     TRACE_EVENT0("skia", TRACE_FUNC);
     SkSVGXMLDOM xmlDom;
     if (!xmlDom.build(str)) {
@@ -436,23 +442,22 @@ sk_sp<SkSVGDOM> SkSVGDOM::Builder::make(SkStream& str) const {
     }
 
     class NullResourceProvider final : public skresources::ResourceProvider {
-        sk_sp<SkData> load(const char[], const char[]) const override { return nullptr; }
+        sk_sp<SkData> load(const char[], const char[]) const override
+        {
+            return nullptr;
+        }
     };
 
-    auto resource_provider = fResourceProvider ? fResourceProvider
-                                               : sk_make_sp<NullResourceProvider>();
+    auto resource_provider = fResourceProvider ? fResourceProvider : sk_make_sp<NullResourceProvider>();
 
     auto factory = fTextShapingFactory ? fTextShapingFactory : SkShapers::Primitive::Factory();
 
-    return sk_sp<SkSVGDOM>(new SkSVGDOM(sk_sp<SkSVGSVG>(static_cast<SkSVGSVG*>(root.release())),
-                                        std::move(fFontMgr),
-                                        std::move(resource_provider),
-                                        std::move(mapper),
-                                        std::move(factory)));
+    return sk_sp<SkSVGDOM>(new SkSVGDOM(sk_sp<SkSVGSVG>(static_cast<SkSVGSVG*>(root.release())), std::move(fFontMgr),
+        std::move(resource_provider), std::move(mapper), std::move(factory)));
 }
 
-
-sk_sp<SkSVGDOM> SkSVGDOM::Builder::make(SkStream& str, uint64_t svgColor) const {
+sk_sp<SkSVGDOM> SkSVGDOM::Builder::make(SkStream& str, uint64_t svgColor) const
+{
     TRACE_EVENT0("skia", TRACE_FUNC);
     SkSVGXMLDOM xmlDom;
     if (!xmlDom.build(str, svgColor)) {
@@ -468,67 +473,50 @@ sk_sp<SkSVGDOM> SkSVGDOM::Builder::make(SkStream& str, uint64_t svgColor) const 
     }
 
     class NullResourceProvider final : public skresources::ResourceProvider {
-        sk_sp<SkData> load(const char[], const char[]) const override { return nullptr; }
+        sk_sp<SkData> load(const char[], const char[]) const override
+        {
+            return nullptr;
+        }
     };
 
-    auto resource_provider = fResourceProvider ? fResourceProvider
-                                               : sk_make_sp<NullResourceProvider>();
+    auto resource_provider = fResourceProvider ? fResourceProvider : sk_make_sp<NullResourceProvider>();
 
     auto factory = fTextShapingFactory ? fTextShapingFactory : SkShapers::Primitive::Factory();
 
-    return sk_sp<SkSVGDOM>(new SkSVGDOM(sk_sp<SkSVGSVG>(static_cast<SkSVGSVG*>(root.release())),
-                                        std::move(fFontMgr), 
-                                        std::move(resource_provider),
-                                        std::move(mapper),
-                                        std::move(factory)));
+    return sk_sp<SkSVGDOM>(new SkSVGDOM(sk_sp<SkSVGSVG>(static_cast<SkSVGSVG*>(root.release())), std::move(fFontMgr),
+        std::move(resource_provider), std::move(mapper), std::move(factory)));
 }
 
-SkSVGDOM::SkSVGDOM(sk_sp<SkSVGSVG> root,
-                   sk_sp<SkFontMgr> fmgr,
-                   sk_sp<skresources::ResourceProvider> rp,
-                   SkSVGIDMapper&& mapper,
-                   sk_sp<SkShapers::Factory> fact)
-        : fRoot(std::move(root))
-        , fFontMgr(std::move(fmgr))
-        , fTextShapingFactory(std::move(fact))
-        , fResourceProvider(std::move(rp))
-        , fIDMapper(std::move(mapper))
-        , fSVGResizePercentage(DEFAULT_RESIZE_PERCENTAGE)
-        , fContainerSize(fRoot->intrinsicSize(SkSVGLengthContext(SkSize::Make(0, 0)))) {
+SkSVGDOM::SkSVGDOM(sk_sp<SkSVGSVG> root, sk_sp<SkFontMgr> fmgr, sk_sp<skresources::ResourceProvider> rp,
+    SkSVGIDMapper&& mapper, sk_sp<SkShapers::Factory> fact)
+    : fRoot(std::move(root)), fFontMgr(std::move(fmgr)), fTextShapingFactory(std::move(fact)),
+      fResourceProvider(std::move(rp)), fIDMapper(std::move(mapper)), fSVGResizePercentage(DEFAULT_RESIZE_PERCENTAGE),
+      fContainerSize(fRoot->intrinsicSize(SkSVGLengthContext(SkSize::Make(0, 0))))
+{
     SkASSERT(fResourceProvider);
     SkASSERT(fTextShapingFactory);
 }
 
-void SkSVGDOM::render(SkCanvas* canvas) const {
+void SkSVGDOM::render(SkCanvas* canvas) const
+{
     TRACE_EVENT0("skia", TRACE_FUNC);
     if (fRoot) {
-        SkSVGLengthContext       lctx(fContainerSize, fSVGResizePercentage);
+        SkSVGLengthContext lctx(fContainerSize, fSVGResizePercentage);
         SkSVGPresentationContext pctx;
-        fRoot->render(SkSVGRenderContext(canvas,
-                                         fFontMgr,
-                                         fResourceProvider,
-                                         fIDMapper,
-                                         lctx,
-                                         pctx,
-                                         {nullptr, nullptr},
-                                         fTextShapingFactory));
+        fRoot->render(SkSVGRenderContext(
+            canvas, fFontMgr, fResourceProvider, fIDMapper, lctx, pctx, { nullptr, nullptr }, fTextShapingFactory));
     }
 }
 
-void SkSVGDOM::renderNode(SkCanvas* canvas, SkSVGPresentationContext& pctx, const char* id) const {
+void SkSVGDOM::renderNode(SkCanvas* canvas, SkSVGPresentationContext& pctx, const char* id) const
+{
     TRACE_EVENT0("skia", TRACE_FUNC);
 
     if (fRoot) {
         SkSVGLengthContext lctx(fContainerSize);
-        fRoot->renderNode(SkSVGRenderContext(canvas,
-                                             fFontMgr,
-                                             fResourceProvider,
-                                             fIDMapper,
-                                             lctx,
-                                             pctx,
-                                             {nullptr, nullptr},
-                                             fTextShapingFactory),
-                          SkSVGIRI(SkSVGIRI::Type::kLocal, SkSVGStringType(id)));
+        fRoot->renderNode(SkSVGRenderContext(canvas, fFontMgr, fResourceProvider, fIDMapper, lctx, pctx,
+                              { nullptr, nullptr }, fTextShapingFactory),
+            SkSVGIRI(SkSVGIRI::Type::kLocal, SkSVGStringType(id)));
     }
 }
 
@@ -539,21 +527,25 @@ void SkSVGDOM::setResizePercentage(float resizePercentage)
     fContainerSize.fHeight *= fSVGResizePercentage / DEFAULT_RESIZE_PERCENTAGE;
 }
 
-const SkSize& SkSVGDOM::containerSize() const {
+const SkSize& SkSVGDOM::containerSize() const
+{
     return fContainerSize;
 }
 
-void SkSVGDOM::setContainerSize(const SkSize& containerSize) {
+void SkSVGDOM::setContainerSize(const SkSize& containerSize)
+{
     // TODO: inval
     fContainerSize = containerSize;
 }
 
-sk_sp<SkSVGNode>* SkSVGDOM::findNodeById(const char* id) {
+sk_sp<SkSVGNode>* SkSVGDOM::findNodeById(const char* id)
+{
     SkString idStr(id);
     return this->fIDMapper.find(idStr);
 }
 
 // TODO(fuego): move this to SkSVGNode or its own CU.
-bool SkSVGNode::setAttribute(const char* attributeName, const char* attributeValue) {
+bool SkSVGNode::setAttribute(const char* attributeName, const char* attributeValue)
+{
     return set_string_attribute(sk_ref_sp(this), attributeName, attributeValue);
 }

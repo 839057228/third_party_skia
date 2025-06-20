@@ -244,7 +244,9 @@ std::unique_ptr<Paragraph> ParagraphBuilderImpl::Build() {
 
     fUTF8IndexForUTF16Index.clear();
     fUTF16IndexForUTF8Index.clear();
+    SkDebugf("ParagraphBuilderImpl::Build() called\n");
 #if !defined(SK_DISABLE_LEGACY_PARAGRAPH_UNICODE) && defined(SK_UNICODE_CLIENT_IMPLEMENTATION)
+
     if (fUsingClientInfo && !fUnicode) {
         // This is the place where SkUnicode is paired with SkParagraph
         fUnicode = SkUnicodes::Client::Make(this->getText(),
@@ -252,9 +254,17 @@ std::unique_ptr<Paragraph> ParagraphBuilderImpl::Build() {
                                             std::move(fGraphemeBreaksUtf8),
                                             std::move(fLineBreaksUtf8));
     }
+    SkDebugf("ParagraphBuilderImpl:: SkUnicodes::Client::Make");
 #endif
 
+#if defined(SK_UNICODE_ICU_IMPLEMENTATION)
+SkDebugf("ParagraphBuilderImpl:: SK_UNICODE_ICU_IMPLEMENTATION");
+    if (!fUnicode) {
+        fUnicode = get_unicode();
+    }
+#endif
     SkASSERT_RELEASE(fUnicode);
+    SkDebugf("ParagraphBuilderImpl:: make_unique<ParagraphImpl");
     return std::make_unique<ParagraphImpl>(
             fUtf8, fParagraphStyle, fStyledBlocks, fPlaceholders, fFontCollection, fUnicode);
 }

@@ -21,6 +21,9 @@
 #include <cstring>
 #include <memory>
 
+#ifdef ENABLE_DRAWING_ADAPTER
+namespace SkiaRsText {
+#endif
 class SkShaperPrimitive : public SkShaper {
 public:
     SkShaperPrimitive() {}
@@ -28,42 +31,30 @@ private:
 #if !defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
     void shape(const char* utf8, size_t utf8Bytes,
 #ifdef ENABLE_TEXT_ENHANCE
-               const RSFont& srcFont,
+        const RSFont& srcFont,
 #else
-               const SkFont& srcFont,
+        const SkFont& srcFont,
 #endif
-               bool leftToRight,
-               SkScalar width,
-               RunHandler*) const override;
+        bool leftToRight, SkScalar width, RunHandler*) const override;
 
-    void shape(const char* utf8, size_t utf8Bytes,
-               FontRunIterator&,
-               BiDiRunIterator&,
-               ScriptRunIterator&,
-               LanguageRunIterator&,
-               SkScalar width,
-               RunHandler*) const override;
+    void shape(const char* utf8, size_t utf8Bytes, FontRunIterator&, BiDiRunIterator&, ScriptRunIterator&,
+        LanguageRunIterator&, SkScalar width, RunHandler*) const override;
 #endif
 
-    void shape(const char* utf8, size_t utf8Bytes,
-               FontRunIterator&,
-               BiDiRunIterator&,
-               ScriptRunIterator&,
-               LanguageRunIterator&,
-               const Feature*, size_t featureSize,
-               SkScalar width,
-               RunHandler*) const override;
+    void shape(const char* utf8, size_t utf8Bytes, FontRunIterator&, BiDiRunIterator&, ScriptRunIterator&,
+        LanguageRunIterator&, const Feature*, size_t featureSize, SkScalar width, RunHandler*) const override;
 
 #ifdef ENABLE_TEXT_ENHANCE
-    void shapeProcessUtf(const char* utf8, size_t utf8Bytes, SkScalar width, RunHandler* handler,
-        RSFont font, std::unique_ptr<SkGlyphID[]>& glyphs, std::unique_ptr<SkScalar[]>& advances) const;
+    void shapeProcessUtf(const char* utf8, size_t utf8Bytes, SkScalar width, RunHandler* handler, RSFont font,
+        std::unique_ptr<SkGlyphID[]>& glyphs, std::unique_ptr<SkScalar[]>& advances) const;
 #endif
 };
 
-static inline bool is_breaking_whitespace(SkUnichar c) {
+static inline bool is_breaking_whitespace(SkUnichar c)
+{
     switch (c) {
         case 0x0020: // SPACE
-        //case 0x00A0: // NO-BREAK SPACE
+        // case 0x00A0: // NO-BREAK SPACE
         case 0x1680: // OGHAM SPACE MARK
         case 0x180E: // MONGOLIAN VOWEL SEPARATOR
         case 0x2000: // EN QUAD
@@ -81,7 +72,7 @@ static inline bool is_breaking_whitespace(SkUnichar c) {
         case 0x202F: // NARROW NO-BREAK SPACE
         case 0x205F: // MEDIUM MATHEMATICAL SPACE
         case 0x3000: // IDEOGRAPHIC SPACE
-        //case 0xFEFF: // ZERO WIDTH NO-BREAK SPACE
+                     // case 0xFEFF: // ZERO WIDTH NO-BREAK SPACE
             return true;
         default:
             return false;
@@ -90,12 +81,11 @@ static inline bool is_breaking_whitespace(SkUnichar c) {
 
 static size_t linebreak(const char text[], const char stop[],
 #ifdef ENABLE_TEXT_ENHANCE
-                        const RSFont& font, SkScalar width,
+    const RSFont& font, SkScalar width,
 #else
-                        const SkFont& font, SkScalar width,
+    const SkFont& font, SkScalar width,
 #endif
-                        SkScalar* advance,
-                        size_t* trailing)
+    SkScalar* advance, size_t* trailing)
 {
     SkScalar accumulatedWidth = 0;
     int glyphIndex = 0;
@@ -152,59 +142,48 @@ static size_t linebreak(const char text[], const char stop[],
 }
 
 #if !defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
-void SkShaperPrimitive::shape(const char* utf8,
-                              size_t utf8Bytes,
-                              FontRunIterator& font,
-                              BiDiRunIterator& bidi,
-                              ScriptRunIterator& script,
-                              LanguageRunIterator& lang,
-                              SkScalar width,
-                              RunHandler* handler) const {
+void SkShaperPrimitive::shape(const char* utf8, size_t utf8Bytes, FontRunIterator& font, BiDiRunIterator& bidi,
+    ScriptRunIterator& script, LanguageRunIterator& lang, SkScalar width, RunHandler* handler) const
+{
     return this->shape(utf8, utf8Bytes, font, bidi, script, lang, nullptr, 0, width, handler);
 }
 
-void SkShaperPrimitive::shape(const char* utf8,
-                              size_t utf8Bytes,
+void SkShaperPrimitive::shape(const char* utf8, size_t utf8Bytes,
 #ifdef ENABLE_TEXT_ENHANCE
-                              const RSFont& font,
+    const RSFont& font,
 #else
-                              const SkFont& font,
+    const SkFont& font,
 #endif
-                              bool leftToRight,
-                              SkScalar width,
-                              RunHandler* handler) const {
-    std::unique_ptr<FontRunIterator> fontRuns(
-            MakeFontMgrRunIterator(utf8, utf8Bytes, font, nullptr));
+    bool leftToRight, SkScalar width, RunHandler* handler) const
+{
+    std::unique_ptr<FontRunIterator> fontRuns(MakeFontMgrRunIterator(utf8, utf8Bytes, font, nullptr));
     if (!fontRuns) {
         return;
     }
     // bidi, script, and lang are all unused so we can construct them with empty data.
-    TrivialBiDiRunIterator bidi{0, 0};
-    TrivialScriptRunIterator script{0, 0};
-    TrivialLanguageRunIterator lang{nullptr, 0};
+    TrivialBiDiRunIterator bidi { 0, 0 };
+    TrivialScriptRunIterator script { 0, 0 };
+    TrivialLanguageRunIterator lang { nullptr, 0 };
     return this->shape(utf8, utf8Bytes, *fontRuns, bidi, script, lang, nullptr, 0, width, handler);
 }
 #endif
 
 #ifdef ENABLE_TEXT_ENHANCE
 void SkShaperPrimitive::shapeProcessUtf(const char* utf8, size_t utf8Bytes, SkScalar width, RunHandler* handler,
-    RSFont font, std::unique_ptr<SkGlyphID[]>& glyphs, std::unique_ptr<SkScalar[]>& advances) const {
+    RSFont font, std::unique_ptr<SkGlyphID[]>& glyphs, std::unique_ptr<SkScalar[]>& advances) const
+{
     size_t glyphOffset = 0;
     size_t utf8Offset = 0;
     do {
         size_t bytesCollapsed;
-        size_t bytesConsumed = linebreak(utf8, utf8 + utf8Bytes, font, width,
-                                         advances.get() + glyphOffset, &bytesCollapsed);
+        size_t bytesConsumed =
+            linebreak(utf8, utf8 + utf8Bytes, font, width, advances.get() + glyphOffset, &bytesCollapsed);
         size_t bytesVisible = bytesConsumed - bytesCollapsed;
 
         size_t numGlyphs = SkUTF::CountUTF8(utf8, bytesVisible);
-        const RunHandler::RunInfo info = {
-            font,
-            0,
-            { font.MeasureText(utf8, bytesVisible, RSDrawing::TextEncoding::UTF8), 0 },
-            numGlyphs,
-            RunHandler::Range(utf8Offset, bytesVisible)
-        };
+        const RunHandler::RunInfo info = { font, 0,
+            { font.MeasureText(utf8, bytesVisible, RSDrawing::TextEncoding::UTF8), 0 }, numGlyphs,
+            RunHandler::Range(utf8Offset, bytesVisible) };
         handler->beginLine();
         if (info.glyphCount) {
             handler->runInfo(info);
@@ -239,16 +218,9 @@ void SkShaperPrimitive::shapeProcessUtf(const char* utf8, size_t utf8Bytes, SkSc
 }
 #endif
 
-void SkShaperPrimitive::shape(const char* utf8,
-                              size_t utf8Bytes,
-                              FontRunIterator& fontRuns,
-                              BiDiRunIterator&,
-                              ScriptRunIterator&,
-                              LanguageRunIterator&,
-                              const Feature*,
-                              size_t,
-                              SkScalar width,
-                              RunHandler* handler) const {
+void SkShaperPrimitive::shape(const char* utf8, size_t utf8Bytes, FontRunIterator& fontRuns, BiDiRunIterator&,
+    ScriptRunIterator&, LanguageRunIterator&, const Feature*, size_t, SkScalar width, RunHandler* handler) const
+{
 #ifdef ENABLE_TEXT_ENHANCE
     RSFont font;
     if (!fontRuns.atEnd()) {
@@ -293,18 +265,13 @@ void SkShaperPrimitive::shape(const char* utf8,
     size_t utf8Offset = 0;
     do {
         size_t bytesCollapsed;
-        size_t bytesConsumed = linebreak(utf8, utf8 + utf8Bytes, font, width,
-                                         advances.get() + glyphOffset, &bytesCollapsed);
+        size_t bytesConsumed =
+            linebreak(utf8, utf8 + utf8Bytes, font, width, advances.get() + glyphOffset, &bytesCollapsed);
         size_t bytesVisible = bytesConsumed - bytesCollapsed;
 
         size_t numGlyphs = SkUTF::CountUTF8(utf8, bytesVisible);
-        const RunHandler::RunInfo info = {
-            font,
-            0,
-            { font.measureText(utf8, bytesVisible, SkTextEncoding::kUTF8), 0 },
-            numGlyphs,
-            RunHandler::Range(utf8Offset, bytesVisible)
-        };
+        const RunHandler::RunInfo info = { font, 0, { font.measureText(utf8, bytesVisible, SkTextEncoding::kUTF8), 0 },
+            numGlyphs, RunHandler::Range(utf8Offset, bytesVisible) };
         handler->beginLine();
         if (info.glyphCount) {
             handler->runInfo(info);
@@ -340,9 +307,19 @@ void SkShaperPrimitive::shape(const char* utf8,
 #endif
 
 #if !defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
-std::unique_ptr<SkShaper> SkShaper::MakePrimitive() { return SkShapers::Primitive::PrimitiveText(); }
+std::unique_ptr<SkShaper> SkShaper::MakePrimitive()
+{
+    return SkShapers::Primitive::PrimitiveText();
+}
 #endif
 
 namespace SkShapers::Primitive {
-std::unique_ptr<SkShaper> PrimitiveText() { return std::make_unique<SkShaperPrimitive>(); }
-}  // namespace SkShapers
+std::unique_ptr<SkShaper> PrimitiveText()
+{
+    return std::make_unique<SkShaperPrimitive>();
+}
+} // namespace SkShapers::Primitive
+
+#ifdef ENABLE_DRAWING_ADAPTER
+} // namespace SkiaRsText
+#endif // ENABLE_DRAWING_ADAPTER

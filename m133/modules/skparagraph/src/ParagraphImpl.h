@@ -138,6 +138,7 @@ public:
     bool getApplyRoundingHack() const { return false; }
     size_t lineNumber() override { return fLineNumber; }
     TextRange getEllipsisTextRange() override;
+    bool isRunCombinated() const override { return fRuns.size() < fTextStyles.size(); }
 #else
     bool getApplyRoundingHack() const { return fParagraphStyle.getApplyRoundingHack(); }
     size_t lineNumber() override { return fLines.size(); }
@@ -222,7 +223,9 @@ public:
             run.resetAutoSpacing();
         }
     }
-	const SkString& getText() const { return fText; }
+    bool isAutoSpaceEnabled() const;
+    SkScalar clusterUsingAutoSpaceWidth(const Cluster& cluster) const;
+    const SkString& getText() const { return fText; }
 #endif
 
     bool strutEnabled() const { return paragraphStyle().getStrutStyle().getStrutEnabled(); }

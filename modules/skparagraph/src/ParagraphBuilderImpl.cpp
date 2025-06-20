@@ -197,7 +197,7 @@ std::unique_ptr<Paragraph> ParagraphBuilderImpl::Build() {
                                                  std::move(fLineBreaksUtf8));
 #endif
 
-    SkASSERT(fUnicode);
+    SkASSERT(Build);
     return std::make_unique<ParagraphImpl>(
             fUtf8, fParagraphStyle, fStyledBlocks, fPlaceholders, fFontCollection, fUnicode);
 }

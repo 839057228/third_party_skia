@@ -11,28 +11,29 @@
 
 namespace {
 class PrimitiveFactory final : public SkShapers::Factory {
-    std::unique_ptr<SkShaper> makeShaper(sk_sp<SkFontMgr>) override {
+    std::unique_ptr<SkShaper> makeShaper(sk_sp<SkFontMgr>) override
+    {
         return SkShapers::Primitive::PrimitiveText();
     }
-    std::unique_ptr<SkShaper::BiDiRunIterator> makeBidiRunIterator(const char*,
-                                                                size_t,
-                                                                uint8_t) override {
+    std::unique_ptr<SkShaper::BiDiRunIterator> makeBidiRunIterator(const char*, size_t, uint8_t) override
+    {
         return std::make_unique<SkShaper::TrivialBiDiRunIterator>(0, 0);
     }
-    std::unique_ptr<SkShaper::ScriptRunIterator> makeScriptRunIterator(const char*,
-                                                                 size_t,
-                                                                 SkFourByteTag) override {
+    std::unique_ptr<SkShaper::ScriptRunIterator> makeScriptRunIterator(const char*, size_t, SkFourByteTag) override
+    {
         return std::make_unique<SkShaper::TrivialScriptRunIterator>(0, 0);
     }
 
-    SkUnicode* getUnicode() override {
+    SkUnicode* getUnicode() override
+    {
         return nullptr;
     }
 };
-}
+} // namespace
 
 namespace SkShapers::Primitive {
-sk_sp<SkShapers::Factory> Factory() {
+sk_sp<SkShapers::Factory> Factory()
+{
     return sk_make_sp<PrimitiveFactory>();
 }
-}  // namespace SkShapers::Primitive
+} // namespace SkShapers::Primitive
