@@ -544,13 +544,14 @@ public:
 
 std::unique_ptr<SkUnicode> SkUnicode::MakeIcuBasedUnicode() {
     #if defined(SK_USING_THIRD_PARTY_ICU)
+
     if (!SkLoadICU()) {
         static SkOnce once;
         once([] { SkDEBUGF("SkLoadICU() failed!\n"); });
         return nullptr;
     }
     #endif
-
+    SkDEBUGF("liuwei___ ICULib");
     return ICULib()
         ? std::make_unique<SkUnicode_icu>()
         : nullptr;

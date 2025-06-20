@@ -194,8 +194,11 @@ ParagraphImpl::ParagraphImpl(const std::u16string& utf16text,
                         std::move(fonts),
                         std::move(unicode))
 {
+    SkDebugf("ParagraphBuilderImpl:: ParagraphImpl fUnicode");
     SkASSERT(fUnicode);
+    SkDebugf("ParagraphBuilderImpl:: ParagraphImpl SkASSERT(fUnicode)");
     fText =  SkUnicode::convertUtf16ToUtf8(utf16text);
+    SkDebugf("ParagraphBuilderImpl:: ParagraphImpl fText =  SkUnicode::convertUtf16ToUtf8(utf16text);");
 }
 
 ParagraphImpl::~ParagraphImpl() = default;
@@ -320,6 +323,8 @@ void ParagraphImpl::resetPlaceholderRange(const TextRange& deletedRange)
 #endif
 
 void ParagraphImpl::layout(SkScalar rawWidth) {
+    //liuweitodo
+    return;
 #ifdef ENABLE_TEXT_ENHANCE
     TEXT_TRACE_FUNC();
     fLineNumber = 1;

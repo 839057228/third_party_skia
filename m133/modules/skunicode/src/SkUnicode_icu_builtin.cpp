@@ -62,11 +62,11 @@ std::unique_ptr<SkICULib> SkLoadICULib() {
 // #define DEBUG_PRINT_MACRO(x) #x
 // #pragma message(DEBUG_PRINT_MACRO(SKICU_EMIT_FUNCS))
 return nullptr;
-    // return std::make_unique<SkICULib>(SkICULib{
-    //     SKICU_EMIT_FUNCS
-    //     &SkUbrkClone<const UBreakIterator*>::clone,
-    //     nullptr,
-    //     &SkUbrkGetLocaleByType<const UBreakIterator*>::getLocaleByType,
-    // });
+    return std::make_unique<SkICULib>(SkICULib{
+        SKICU_EMIT_FUNCS
+        &SkUbrkClone<const UBreakIterator*>::clone,
+        nullptr,
+        &SkUbrkGetLocaleByType<const UBreakIterator*>::getLocaleByType,
+    });
 }
 
