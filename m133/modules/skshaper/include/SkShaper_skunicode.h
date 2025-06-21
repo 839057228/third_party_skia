@@ -18,11 +18,13 @@
 class SkUnicode;
 
 namespace SkShapers::unicode {
+    //liuweitodo 可能不需要这个宏
+#if !defined(SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS)
 SKSHAPER_API std::unique_ptr<SkShaper::BiDiRunIterator> BidiRunIterator(sk_sp<SkUnicode> unicode,
                                                                         const char* utf8,
                                                                         size_t utf8Bytes,
                                                                         uint8_t bidiLevel);
-
+#endif //!SK_DISABLE_LEGACY_SKSHAPER_FUNCTIONS
 }  // namespace SkShapers::unicode
 
 #endif
