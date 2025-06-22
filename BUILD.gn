@@ -4870,8 +4870,7 @@ ohos_static_library("sksl_ext_static") {
       "${skia_root_dir}:skia_public",
       ":skia_config",
     ]
-#liuweitodo  本次新增，可能不需要
-    #include_dirs = [ "${skia_third_party_dir}/externals/libgifcodec" ]
+
     configs = skia_library_configs
     deps = [
       "${skia_root_dir}:fontmgr_FontConfigInterface",
@@ -4896,7 +4895,6 @@ ohos_static_library("sksl_ext_static") {
       "${skia_root_dir}:crabbyavif",
       "${skia_root_dir}:heif",
       "${skia_root_dir}:hsw",
-      # liuweitodo 如果报错需要删除下一行，否则不删
       "${skia_root_dir}:fontmgr_factory",
       "${skia_root_dir}:jpeg_decode",
       "${skia_root_dir}:jpegxl_decode",
@@ -4985,7 +4983,11 @@ ohos_static_library("sksl_ext_static") {
     }
 
     if (is_android) {
-      deps += [ "${skia_third_party_dir}/expat" ]
+      if (use_new_skia) { 
+        deps += [ "${skia_third_party_dir}/expat:expatm133" ]
+      } else {
+        deps += [ "${skia_third_party_dir}/expat" ]
+      }
       if (defined(ndk) && ndk != "") {
         deps += [ "${skia_third_party_dir}/cpu-features" ]
       }
