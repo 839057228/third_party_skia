@@ -755,7 +755,7 @@ optional("fontmgr_mac_ct") {
   }
   sources_for_tests = [ "tests/TypefaceMacTest.cpp" ]
 
-  if (use_oh_skia) {
+  if (use_oh_skia && is_arkui_x) {
     # Use hos font
     sources += [
       "${skia_root_dir}/src/ports/SkFontMgr_config_parser.cpp",

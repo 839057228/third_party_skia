@@ -4433,7 +4433,7 @@ ohos_static_library("sksl_ext_static") {
   skia_component("skia") {
   }
   import("${skia_modules_dir}/skcms/skcms.gni")
-  static_library("skcms") {
+  skia_source_set("skcms") {
     cflags = []
     if (!is_win || is_clang) {
       cflags += [ "-std=c11" ]
