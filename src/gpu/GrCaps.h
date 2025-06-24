@@ -34,6 +34,7 @@ class SkJSONWriter;
 /**
  * Represents the capabilities of a GrContext.
  */
+// zdd
 class GrCaps : public SkRefCnt {
 public:
     GrCaps(const GrContextOptions&);
