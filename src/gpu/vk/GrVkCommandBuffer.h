@@ -9,6 +9,7 @@
 #define GrVkCommandBuffer_DEFINED
 
 #include "include/core/SkBlurTypes.h"
+#include "include/core/SkHpsEffectTypes.h"
 #include "include/gpu/vk/GrVkTypes.h"
 #include "src/gpu/GrManagedResource.h"
 #include "src/gpu/GrRefCnt.h"
@@ -326,6 +327,12 @@ public:
                        SkISize colorAttachmentDimensions,
                        const SkOriginInfo& originInfo,
                        const SkBlurArg& blurArg);
+
+    void drawHpsEffectImage(const GrVkGpu* gpu,
+                            const GrVkImage* image,
+                            SkISize colorAttachmentDimensions,
+                            const SkOriginInfo& originInfo,
+                            const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect);
 
 #ifdef SUPPORT_OPAQUE_OPTIMIZATION
     void setOpaqueRegion(const GrVkGpu* gpu,

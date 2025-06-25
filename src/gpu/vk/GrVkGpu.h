@@ -205,6 +205,8 @@ public:
 
     std::array<int, 2> GetHpsDimension(const SkBlurArg& blurArg) const override;
 
+    void HpsEffectSupport(std::vector<const char *>& extensionProperties) const override;
+
     void vmaDefragment() override { fMemoryAllocatorCacheImage->vmaDefragment(); }
     void dumpVmaStats(SkString *out) override;
 

@@ -9,6 +9,7 @@
 #define SkCanvas_DEFINED
 
 #include "include/core/SkBlurTypes.h"
+#include "include/core/SkHpsEffectTypes.h"
 #include "include/core/SkBlendMode.h"
 #include "include/core/SkClipOp.h"
 #include "include/core/SkColor.h"
@@ -2257,6 +2258,14 @@ public:
         return this->onDrawBlurImage(image, blurArg);
     }
 
+    bool drawHpsEffectImage(const SkImage* image, const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect)
+    {
+        if (image == nullptr)
+        {
+            return false;
+        }
+        return this->onDrawHpsEffectImage(image, hpsEffect);
+    }
 
 protected:
     // default impl defers to getDevice()->newSurface(info)
@@ -2367,6 +2376,7 @@ protected:
     virtual void onDiscard();
 
     virtual bool onDrawBlurImage(const SkImage* image, const SkBlurArg& blurArg);
+    virtual bool onDrawHpsEffectImage(const SkImage* image, const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect)
 
 private:
 

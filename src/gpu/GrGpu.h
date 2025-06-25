@@ -442,6 +442,7 @@ void popGrResourceTag()
     virtual void releaseUnlockedBackendObjects() {}
 
     virtual std::array<int, 2> GetHpsDimension(const SkBlurArg& blurArg) const { return {0, 0}; }
+    virtual void HpsEffectSupport(std::vector<const char *>& extensionProperties) const {}
 
     ///////////////////////////////////////////////////////////////////////////
     // Debugging and Stats

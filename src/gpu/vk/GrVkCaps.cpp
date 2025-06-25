@@ -618,6 +618,12 @@ void GrVkCaps::applyDriverCorrectnessWorkarounds(const VkPhysicalDevicePropertie
     }
 }
 
+void GrVkCaps::initHPS(const VkPhysicalDeviceProperties& properties)
+{
+    fSupportHpsBlur = (kHisi_VkVender == properties.vendorID);
+    fSupportHpsEffect = (kHisi_VkVender == properties.vendorID);
+}
+
 void GrVkCaps::initGrCaps(const GrVkInterface* vkInterface,
                           VkPhysicalDevice physDev,
                           const VkPhysicalDeviceProperties& properties,
@@ -705,7 +711,7 @@ void GrVkCaps::initGrCaps(const GrVkInterface* vkInterface,
         fPerformPartialClearsAsDraws = true;
     }
 
-    fSupportHpsBlur = (kHisi_VkVendor == properties.vendorID);
+    initHPS(properties);
 
 #ifdef SUPPORT_OPAQUE_OPTIMIZATION
     fSupportOpaqueRegion = (kHisi_VkVendor == properties.vendorID) && \
@@ -2016,6 +2022,29 @@ bool GrVkCaps::supportsOpaqueRegion() const
     return fSupportOpaqueRegion && opaqueRegionEnabled;
 }
 #endif
+
+bool GrVkCaps::supportsHpsFeature(const GrSurfaceProxyView* proxyViewPtr) const
+{
+    if (proxyViewPtr == nullptr) {
+        return false;
+    }
+    if (proxyViewPtr->asTextureProxy() == nullptr)
+    {
+        return false;
+    }
+    const GrBackendFormat& grBackendFormat = proxyViewPtr->asTextureProxy()->backendFormat();
+    VkFormat format;
+    if (!grBackendFormat.asVkFormat(&format)) {
+        return false;
+    }
+    if (((format == VkFormat::VK_FORMAT_R8G8B8A8_UNORM)
+        || (format == VkFormat::VK_FORMAT_R8G8B8_UNORM)
+        || (format == VkFormat::VK_FORMAT_R16G16B16A16_SFLOAT))
+        && fSupportHpsEffect) {
+        return true;
+    }
+    return false;
+}
 
 #if GR_TEST_UTILS
 std::vector<GrCaps::TestFormatColorTypeCombination> GrVkCaps::getTestingCombinations() const {

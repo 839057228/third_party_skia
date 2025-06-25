@@ -1103,4 +1103,14 @@ bool Device::drawBlurImage(const SkImage* image, const SkBlurArg& blurArg)
     }
 }
 
+bool Device::drawHpsEffectImage(const SkImage* image, const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect)
+{
+    if (image == nullptr) {
+        return false;
+    }
+    if (auto[view, ct] = as_IB(image)->asView(this->recordingContext(), GrMipmapped::kNo); view) {
+        return fSurfaceDrawContext->drawHpsEffectImage(std::move(view), hpsEffect);
+    }
+}
+
 } // namespace skgpu::v1

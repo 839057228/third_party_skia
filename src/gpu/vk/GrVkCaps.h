@@ -274,6 +274,8 @@ public:
 
     bool supportsHpsBlur(const GrSurfaceProxyView* proxyViewPtr) const override;
 
+    bool supportsHpsFeature(const GrSurfaceProxyView* proxyViewPtr) const override;
+
 #ifdef SUPPORT_OPAQUE_OPTIMIZATION
     bool supportsOpaqueRegion() const override;
 #endif
@@ -302,6 +304,7 @@ private:
                     const VkPhysicalDeviceMemoryProperties&,
                     const VkPhysicalDeviceFeatures2&,
                     const GrVkExtensions&);
+    void initHPS(const VkPhysicalDeviceProperties& properties);
     void initShaderCaps(const VkPhysicalDeviceProperties&, const VkPhysicalDeviceFeatures2&);
 
     void initFormatTable(const GrVkInterface*, VkPhysicalDevice, const VkPhysicalDeviceProperties&);
@@ -432,6 +435,7 @@ private:
     bool fSupportsMemorylessAttachments = false;
 
     bool fSupportHpsBlur = false;
+    bool fSupportHpsEffect = false;
 
 #ifdef SUPPORT_OPAQUE_OPTIMIZATION
     bool fSupportOpaqueRegion = false;

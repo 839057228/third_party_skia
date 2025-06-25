@@ -352,6 +352,8 @@ filegroup(
         "ops/GrSimpleMeshDrawOpHelper.h",
         "ops/GrSimpleMeshDrawOpHelperWithStencil.cpp",
         "ops/GrSimpleMeshDrawOpHelperWithStencil.h",
+        "ops/HpsEffectOP.cpp",
+        "ops/HpsEffectOP.h",
         "ops/LatticeOp.cpp",
         "ops/LatticeOp.h",
         "ops/OpsTask.cpp",

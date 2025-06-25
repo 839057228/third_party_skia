@@ -999,6 +999,209 @@ void GrVkPrimaryCommandBuffer::drawBlurImage(const GrVkGpu* gpu,
     GR_VK_CALL(gpu->vkInterface(), CmdDrawBlurImageHUAWEI(fCmdBuffer, &drawBlurImageInfo));
 }
 
+void PreProcessHps(const GrVkImage* image, SkISize colorAttachmentDimensions, const SkOriginInfo& originInfo,
+                   const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect,
+                   VkImageEffectInfoHUAWEI& hpsEffectImageInfo)
+{
+    auto hpseffectInfo = hpsEffect[0];
+
+    VkRect2D srcRegion;
+    srcRegion.offset = { hpseffectInfo->srcRect.fLeft, hpseffectInfo->srcRect.fTop };
+    srcRegion.extent = { (uint32_t)hpseffectInfo->srcRect.width(), (uint32_t)hpseffectInfo->srcRect.height() };
+
+    VkRect2D dstRegion;
+    dstRegion.offset = { hpseffectInfo->dstRect.fLeft, hpseffectInfo->dstRect.fTop };
+    dstRegion.extent = { (uint32_t)hpseffectInfo->dstRect.width(), (uint32_t)hpseffectInfo->dstRect.height() };
+
+    if (originInfo.rtOrigin == kBottomLeft_GrSurfaceOrigin) {
+        dstRegion.offset.y = colorAttachmentDimensions.height() - hpseffectInfo->dstRect.fBottom;
+    }
+
+    hpsEffectImageInfo.sType = VkStructureTypeHUAWEI::VK_STRUCTURE_TYPE_IMAGE_EFFECT_INFO_HUAWEI;
+    hpsEffectImageInfo.pNext = nullptr;
+    hpsEffectImageInfo.srcImageView = image->textureView()->imageView();
+    hpsEffectImageInfo.orientation = (originInfo.rtOrigin != originInfo.imageOrigin)
+                                ? VK_IMAGE_ORIGIN_TYPE_Y_AXIS_FLIP
+                                : VK_IMAGE_ORIGIN_TYPE_NONE_FLIP;
+    hpsEffectImageInfo.srcRegion = srcRegion;
+    hpsEffectImageInfo.dstRegion = dstRegion;
+}
+
+VkStructPnextHUAWEI* GenerateBlurEffect(const std::shared_ptr<SkHpsArg>& effectInfo,
+    VkStructPnextHUAWEI* lastInfo, std::vector<VkImageGaussianBlurInfoHUAWEI>& blurEffects,
+    std::vector<VkImageGaussianBlurColorFilterInfoHUAWEI>& blurColorfilters)
+{
+    auto blurArg = std::static_pointer_cast<SkBlurArg>(effectInfo);
+
+    VkImageGaussianBlurColorFilterInfoHUAWEI colorFilterInfo {};
+    colorFilterInfo.saturation = blurArg->saturation;
+    colorFilterInfo.brightness = blurArg->brightness;
+    blurColorfilters.push_back(colorFilterInfo);
+
+    VkImageGaussianBlurInfoHUAWEI drawBlurImageInfo {};
+    drawBlurImageInfo.sType = VkStructureTypeHUAWEI::VK_STRUCTURE_TYPE_IMAGE_GAUSSIAN_BLUR_INFO_HUAWEI;
+    drawBlurImageInfo.pNext = nullptr;
+    drawBlurImageInfo.sigma = blurArg->sigma;
+    drawBlurImageInfo.pNoise = nullptr;
+    drawBlurImageInfo.pColorfilter = &blurColorfilters.back();
+
+    blurEffects.push_back(drawBlurImageInfo);
+    lastInfo->pNext = &blurEffects.back();
+    lastInfo = reinterpret_cast<VkStructPnextHUAWEI*>(&blurEffects.back());
+    return lastInfo;
+}
+
+VkStructPnextHUAWEI* GenerateGrayEffect(const std::shared_ptr<SkHpsArg>& effectInfo,
+    VkStructPnextHUAWEI* lastInfo, std::vector<VkImageGaussianBlurInfoHUAWEI>& grayEffects)
+{
+    auto grayArg = std::static_pointer_cast<SkAiBarArg>(effectInfo);
+
+    VkImageGrayInfoHUAWEI grayEffectInfo {};
+    grayEffectInfo.sType = VkStructureTypeHUAWEI::VK_STRUCTURE_TYPE_IMAGE_GRAY_INFO_HUAWEI;
+    grayEffectInfo.pNext = nullptr;
+    grayEffectInfo.grayCoefLow = grayArg->grayCoefLow;
+    grayEffectInfo.grayCoefHigh = grayArg->grayCoefHigh;
+
+    grayEffects.push_back(grayEffectInfo);
+    lastInfo->pNext = &grayEffects.back();
+    lastInfo = reinterpret_cast<VkStructPnextHUAWEI*>(&grayEffects.back());
+    return lastInfo;
+}
+
+VkStructPnextHUAWEI* GenerateAiBarEffect(const std::shared_ptr<SkHpsArg>& effectInfo,
+    VkStructPnextHUAWEI* lastInfo, std::vector<VkImageGaussianBlurInfoHUAWEI>& aibarEffects)
+{
+    auto aibarArg = std::static_pointer_cast<SkAiBarArg>(effectInfo);
+
+    VkImageAiBarInfoHUAWEI aibarEffectInfo {};
+    aibarEffectInfo.sType = VkStructureTypeHUAWEI::VK_STRUCTURE_TYPE_IMAGE_AIBAR_INFO_HUAWEI;
+    aibarEffectInfo.pNext = nullptr;
+    aibarEffectInfo.low = aibarArg->low;
+    aibarEffectInfo.high = aibarArg->high;
+    aibarEffectInfo.threshold = aibarArg->threshold;
+    aibarEffectInfo.opacity = aibarArg->opacity;
+    aibarEffectInfo.saturation = aibarArg->saturation;
+
+    aibarEffects.push_back(aibarEffectInfo);
+    lastInfo->pNext = &aibarEffects.back();
+    lastInfo = reinterpret_cast<VkStructPnextHUAWEI*>(&aibarEffects.back());
+    return lastInfo;
+}
+
+VkStructPnextHUAWEI* GenerateStretchEffect(const std::shared_ptr<SkHpsArg>& effectInfo,
+    VkStructPnextHUAWEI* lastInfo, std::vector<VkImageGaussianBlurInfoHUAWEI>& stretchEffects)
+{
+    auto stretchArg = std::static_pointer_cast<SkStretchArg>(effectInfo);
+
+    VkImageStretchInfoHUAWEI stretchEffectInfo {};
+    stretchEffectInfo.sType = VkStructureTypeHUAWEI::VK_STRUCTURE_TYPE_IMAGE_STRETCH_INFO_HUAWEI;
+    stretchEffectInfo.pNext = nullptr;
+    stretchEffectInfo.offsetX = stretchArg->offsetX;
+    stretchEffectInfo.offsetY = stretchArg->offsetY;
+    stretchEffectInfo.offsetZ = stretchArg->offsetZ;
+    stretchEffectInfo.offsetW = stretchArg->offsetW;
+    stretchEffectInfo.tileMode = stretchArg->tileMode;
+
+    stretchEffects.push_back(stretchEffectInfo);
+    lastInfo->pNext = &stretchEffects.back();
+    lastInfo = reinterpret_cast<VkStructPnextHUAWEI*>(&stretchEffects.back());
+    return lastInfo;
+}
+
+VkStructPnextHUAWEI* GenerateGraBlurEffect(const std::shared_ptr<SkHpsArg>& effectInfo,
+    VkStructPnextHUAWEI* lastInfo, std::vector<VkImageGaussianBlurInfoHUAWEI>& grablurEffects)
+{
+    auto grablurArg = std::static_pointer_cast<SkGradientBlurArg>(effectInfo);
+
+    VkImageGradientBlurInfoHUAWEI grablurEffectInfo {};
+    grablurEffectInfo.sType = VkStructureTypeHUAWEI::VK_STRUCTURE_TYPE_IMAGE_GRADIENT_BLUR_INFO_HUAWEI;
+    grablurEffectInfo.pNext = nullptr;
+    grablurEffectInfo.low = grablurArg->blurRadius;
+    grablurEffectInfo.high = grablurArg->fractionStops->data();
+    grablurEffectInfo.threshold = grablurArg->fractionStopsCount;
+    grablurEffectInfo.opacity = grablurArg->direction;
+    std::copy(grablurArg->mat.begin(), grablurArg->mat.end(), grablurEffectInfo.mat);
+
+    grablurEffects.push_back(grablurEffectInfo);
+    lastInfo->pNext = &grablurEffects.back();
+    lastInfo = reinterpret_cast<VkStructPnextHUAWEI*>(&grablurEffects.back());
+    return lastInfo;
+}
+
+VkStructPnextHUAWEI* GenerateMesaEffect(const std::shared_ptr<SkHpsArg>& effectInfo,
+    VkStructPnextHUAWEI* lastInfo, std::vector<VkImageGaussianBlurInfoHUAWEI>& mesaEffects)
+{
+    auto mesaArg = std::static_pointer_cast<SkMesaArg>(effectInfo);
+
+    VkImageMesaBlurInfoHUAWEI mesaEffectInfo {};
+    mesaEffectInfo.sType = VkStructureTypeHUAWEI::VK_STRUCTURE_TYPE_IMAGE_MESA_BLUR_INFO_HUAWEI;
+    mesaEffectInfo.pNext = nullptr;
+    mesaEffectInfo.sigma = mesaArg->sigma;
+    mesaEffectInfo.grayCoefLow = mesaArg->grayCoefLow;
+    mesaEffectInfo.grayCoefHigh = mesaArg->grayCoefHigh;
+    mesaEffectInfo.offsetX = mesaArg->offsetX;
+    mesaEffectInfo.offsetY = mesaArg->offsetY;
+    mesaEffectInfo.offsetZ = mesaArg->offsetZ;
+    mesaEffectInfo.offsetW = mesaArg->offsetW;
+    mesaEffectInfo.tileMode = mesaArg->tileMode;
+
+    mesaEffects.push_back(mesaEffectInfo);
+    lastInfo->pNext = &mesaEffects.back();
+    lastInfo = reinterpret_cast<VkStructPnextHUAWEI*>(&mesaEffects.back());
+    return lastInfo;
+}
+
+void GrVkPrimaryCommandBuffer::drawHpsEffectImage(const GrVkGpu* gpu,
+                                             const GrVkImage* image,
+                                             SkISize colorAttachmentDimensions,
+                                             const SkOriginInfo& originInfo,
+                                             const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect)
+{
+    if ((gpu == nullptr) || (image == nullptr)) return;
+    this->addingWork(gpu);
+    if (hpsEffect.empty()) {
+        SkDebugf("drawHpsEffectImage hpsEffect is empty");
+        return;
+    }
+    VkImageEffectInfoHUAWEI hpsEffectImageInfo;
+    PreProcessHps(image, colorAttachmentDimension, originInfo, hpsEffect, hpsEffectImageInfo);
+    VkStructPnextHUAWEI* lastInfo = reinterpret_cast<VkStructPnextHUAWEI*>(&hpsEffectImageInfo);
+    std::vector<VkImageGaussianBlurInfoHUAWEI> blurEffects;
+    std::vector<VkImageGrayInfoHUAWEI> grayEffects;
+    std::vector<VkImageAiBarInfoHUAWEI> aibarEffects;
+    std::vector<VkImageStretchInfoHUAWEI> stretchEffects;
+    std::vector<VkImageGradientBlurInfoHUAWEI> grablurEffects;
+    std::vector<VkImageMesaBlurInfoHUAWEI> mesaEffects;
+    std::vector<VkImageGaussianBlurColorFilterInfoHUAWEI> blurColorfilters;
+    for (auto& effectInfo : hpsEffect) {
+        switch (effectInfo->GetEffectType()) {
+            case SkHpsEffect::BLUR: {
+                lastInfo = GenerateBlurEffect(effectInfo, lastInfo, blurEffects, blurColorfilters);
+                break; }
+            case SkHpsEffect::GREY: {
+                lastInfo = GenerateGrayEffect(effectInfo, lastInfo, grayEffects);
+                break; }
+            case SkHpsEffect::AIBAR: {
+                lastInfo = GenerateAiBarEffect(effectInfo, lastInfo, aibarEffects);
+                break; }
+            case SkHpsEffect::STRETCH: {
+                lastInfo = GenerateStretchEffect(effectInfo, lastInfo, stretchEffects);
+                break; }
+            case SkHpsEffect::LINEAR_GRADIENT_BLUR: {
+                lastInfo = GenerateGraBlurEffect(effectInfo, lastInfo, grablurEffects);
+                break; }
+            case SkHpsEffect::MESA: {
+                lastInfo = GenerateMesaEffect(effectInfo, lastInfo, mesaEffects);
+                break; }
+            default:
+                break;
+            }
+    }
+
+    GR_VK_CALL(gpu->vkInterface(), CmdDrawImageEffectHUAWEI(fCmdBuffer,
+        reinterpret_cast<const VkImageEffectInfoHUAWEI*>(&hpsEffectImageInfo)));
+}
+
 #ifdef SUPPORT_OPAQUE_OPTIMIZATION
 void GrVkPrimaryCommandBuffer::setOpaqueRegion(const GrVkGpu* gpu,
                                                uint32_t opaqueRegionCount,

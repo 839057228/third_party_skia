@@ -973,6 +973,40 @@ void GrVkOpsRenderPass::onDrawBlurImage(const GrSurfaceProxyView& proxyView, con
     return;
 }
 
+void GrVkOpsRenderPass::onDrawHpsEffectImage(const GrSurfaceProxyView proxyView,
+    const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect) {
+    if (!proxyView.proxy()) {
+        return;
+    }
+
+    GrVkTexture* texture = static_cast<GrVkTexture*>(proxyView.proxy()->peekTexture());
+    if (!texture) {
+        return;
+    }
+    GrVkImage* image = texture->textureImage();
+    if (!image) {
+        return;
+    }
+
+    std::string ve_type;
+    for (auto effect : hpsEffect) {
+        ve_type += std::to_string(effect->GetEffectType());
+        ve_type += " ";
+    }
+    HITRACE_OHOS_NAME_FMT_ALWAYS("DrawHPSImage %s", ve_type.c_str());
+    // reference textureop, resource's refcount should add.
+    fGpu->currentCommandBuffer()->addResource(image->textureView());
+    fGpu->currentCommandBuffer()->addResource(image->resource());
+    // OH ISSUE : fix hps blur, add GrSurface reference protection
+    fGpu->currentCommandBuffer()->addGrSurface(sk_ref_sp<const GrSurface>(texture));
+    SkOriginInfo originInfo {};
+    originInfo.imageOrigin = proxyView.origin();
+    originInfo.rtOrigin = fOrigin;
+    fGpu->currentCommandBuffer()->drawHpsEffectImage(fGpu, image, fFramebuffer->colorAttachment()->dimensions(),
+                                                originInfo, hpsEffect);
+    return;
+}
+
 #ifdef SUPPORT_OPAQUE_OPTIMIZATION
 void GrVkOpsRenderPass::onSetOpaqueRegion(uint32_t opaqueRegionCount, const SkIRect* region)
 {

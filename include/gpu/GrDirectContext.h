@@ -303,6 +303,7 @@ public:
     void registerVulkanErrorCallback(const std::function<void()>& vulkanErrorCallback);
 
     std::array<int, 2> CalcHpsBluredImageDimension(const SkBlurArg& blurArg);
+    void HpsEffectSupport(std::vector<const char *>& extensionProperties);
     /**
      * This entry point is intended for instances where an app has been backgrounded or
      * suspended.

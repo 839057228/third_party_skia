@@ -37,6 +37,7 @@ filegroup(
         "SkFontStyle.h",
         "SkFontTypes.h",
         "SkGraphics.h",
+        "SkHpsEffectTypes.h",
         "SkICC.h",
         "SkImage.h",
         "SkImageEncoder.h",

@@ -349,6 +349,11 @@ std::array<int, 2> GrDirectContext::CalcHpsBluredImageDimension(const SkBlurArg&
     return fGpu->GetHpsDimension(blurArg);
 }
 
+void GrDirectContext::HpsEffectSupport(std::vector<const char *>& extensionProperties)
+{
+    fGpu->HpsEffectSupport(extensionProperties);
+}
+
 void GrDirectContext::purgeUnlockedResourcesByTag(bool scratchResourceseOnly, const GrGpuResourceTag& tag) {
     ASSERT_SINGLE_OWNER
     fResourceCache->purgeUnlockedResourcesByTag(scratchResourceseOnly, tag);

@@ -10,6 +10,7 @@
 #define SkNWayCanvas_DEFINED
 
 #include "include/core/SkBlurTypes.h"
+#include "include/core/SkHpsEffectTypes.h"
 #include "include/core/SkCanvasVirtualEnforcer.h"
 #include "include/private/SkTDArray.h"
 #include "include/utils/SkNoDrawCanvas.h"
@@ -85,6 +86,7 @@ protected:
     void onFlush() override;
 
     bool onDrawBlurImage(const SkImage* image, const SkBlurArg& blurArg) override;
+    bool onDrawHpsEffectImage(const SkImage* image, const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect) override;
 
     class Iter;
 

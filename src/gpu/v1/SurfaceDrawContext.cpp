@@ -56,6 +56,7 @@
 #include "src/gpu/geometry/GrQuadUtils.h"
 #include "src/gpu/geometry/GrStyledShape.h"
 #include "src/gpu/ops/BlurOp.h"
+#include "src/gpu/ops/HpsEffectOP.h"
 #include "src/gpu/ops/ClearOp.h"
 #include "src/gpu/ops/DrawAtlasOp.h"
 #include "src/gpu/ops/DrawVerticesOp.h"
@@ -2217,6 +2218,17 @@ bool SurfaceDrawContext::drawBlurImage(GrSurfaceProxyView proxyView, const SkBlu
         return false;
     }
     this->addOp(GrOp::Make<BlurOp>(fContext, std::move(proxyView), blurArg));
+    return true;
+}
+
+bool SurfaceDrawContext::drawHpsEffectImage(GrSurfaceProxyView proxyView,
+    const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect)
+{
+    if (!this->caps()->supportsHpsfeature(&proxyView)) {
+        SK_LOGD("ERROR: check HpsEffect fail.\n");
+        return false;
+    }
+    this->addOp(GrOp::Make<HpsEffectOp>(fContext, std::move(proxyView), HpsEffect));
     return true;
 }
 

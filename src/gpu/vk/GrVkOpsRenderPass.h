@@ -11,6 +11,7 @@
 #include "src/gpu/GrOpsRenderPass.h"
 
 #include "include/core/SkBlurTypes.h"
+#include "include/core/SkHpsEffectTypes.h"
 #include "include/gpu/GrTypes.h"
 #include "include/gpu/vk/GrVkTypes.h"
 #include "src/gpu/GrColor.h"
@@ -97,6 +98,9 @@ private:
     void onClearStencilClip(const GrScissorState& scissor, bool insideStencilMask) override;
 
     void onDrawBlurImage(const GrSurfaceProxyView& proxyView, const SkBlurArg& blurArg) override;
+
+    void onDrawHpsEffectImage(const GrSurfaceProxyView proxyView,
+        const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect) override;
 
 #ifdef SUPPORT_OPAQUE_OPTIMIZATION
     void onSetOpaqueRegion(uint32_t opaqueRegionCount, const SkIRect* region) override;

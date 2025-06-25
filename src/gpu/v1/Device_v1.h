@@ -9,6 +9,7 @@
 #define SkGpuDevice_DEFINED
 
 #include "include/core/SkBlurTypes.h"
+#include "include/core/SkHpsEffectTypes.h"
 #include "include/core/SkBitmap.h"
 #include "include/core/SkPicture.h"
 #include "include/core/SkRegion.h"
@@ -146,6 +147,8 @@ public:
     bool android_utils_clipWithStencil() override;
 
     bool drawBlurImage(const SkImage* image, const SkBlurArg& blurArg) override;
+
+    bool drawHpsEffectImage(const SkImage* image, const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect) override;
 
 #ifdef SK_ENABLE_STENCIL_CULLING_OHOS
     // Stencil Culling API

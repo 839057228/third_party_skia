@@ -9,6 +9,7 @@
 #define GrOpsRenderPass_DEFINED
 
 #include "include/core/SkBlurTypes.h"
+#include "include/core/SkHpsEffectTypes.h"
 #include "include/core/SkDrawable.h"
 #include "src/gpu/GrDeferredUpload.h"
 #include "src/gpu/GrPipeline.h"
@@ -143,6 +144,8 @@ public:
 
     void drawBlurImage(const GrSurfaceProxyView& proxyView, SkBlurArg& blurArg);
 
+    void drawHpsEffectImage(const GrSurfaceProxyView& proxyView, std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect);
+
 #ifdef SUPPORT_OPAQUE_OPTIMIZATION
     void setOpaqueRegion(uint32_t opaqueRegionCount, const SkIRect* region);
 #endif
@@ -212,6 +215,9 @@ private:
 #endif
     virtual void onExecuteDrawable(std::unique_ptr<SkDrawable::GpuDrawHandler>) {}
     virtual void onDrawBlurImage(const GrSurfaceProxyView& proxyView, const SkBlurArg& blurArg) {};
+    virtual void onDrawHpsEffectImage(const GrSurfaceProxyView& proxyView,
+        const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect) {};
+
 #ifdef SUPPORT_OPAQUE_OPTIMIZATION
     virtual void onSetOpaqueRegion(uint32_t opaqueRegionCount, const SkIRect* region) {};
 #endif
