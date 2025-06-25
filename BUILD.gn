@@ -2231,6 +2231,7 @@ if (use_oh_skia) {
         "hilog:libhilog",
         "hitrace:hitrace_meter",
         "init:libbegetutil",
+        "vulkan_headers:vulkan_headers",
       ]
       defines += [ "SK_ENABLE_SDF_BLUR_SWITCH" ]
       defines += [ "SK_ENABLE_PATH_COMPLEXITY_DFX" ]
@@ -4461,6 +4462,10 @@ ohos_static_library("sksl_ext_static") {
     defines = skia_common_defines
   }
 
+  config("oboe_config") {
+    include_dirs = [ "//third_party/skia/third_party/externals/oboe" ]
+  }
+
   template("make_skia_deps") {
     forward_variables_from(invoker, "*")
     ohos_source_set("skia_$platform") {
@@ -4537,6 +4542,7 @@ ohos_static_library("sksl_ext_static") {
       ":skia_config",
       "${skia_root_dir}:harfbuzz_config",
       "${skia_root_dir}:icu_config",
+      ":oboe_config",
     ]
     configs = skia_library_configs
     if (enhanced_opt) {
@@ -4716,6 +4722,7 @@ ohos_static_library("sksl_ext_static") {
         "hilog:libhilog",
         "hitrace:hitrace_meter",
         "init:libbegetutil",
+        "vulkan_headers:vulkan_headers",
       ]
       defines += [ "SK_ENABLE_SDF_BLUR_SWITCH" ]
       defines += [ "SK_ENABLE_PATH_COMPLEXITY_DFX" ]
