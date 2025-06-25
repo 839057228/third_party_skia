@@ -1016,7 +1016,7 @@ if (skia_lex) {
 
   action("run_sksllex") {
     script = "gn/run_sksllex.py"
-    deps = [ ":sksllex(${skia_root_dir}/gn/toolchain:$host_toolchain)" ]
+    deps = [ ":sksllex($host_toolchain)" ]
     sources = [ "src/sksl/lex/sksl.lex" ]
 
     # GN insists its outputs should go somewhere underneath target_out_dir, so we trick it with a
@@ -1062,10 +1062,7 @@ if (skia_compile_modules || skia_compile_sksl_tests) {
       "src/sksl/sksl_shared.sksl",
       "src/sksl/sksl_vert.sksl",
     ]
-    skslc_dir = "$root_out_dir/"
-    if (host_toolchain != default_toolchain_name) {
-      skslc_dir += "$host_toolchain/"
-    }
+    skslc_dir = "$root_out_dir/clang_x64/thirdparty/skia"
     outputs = [ "$skslc_dir/{{source_file_part}}" ]
   }
 }
@@ -1198,7 +1195,7 @@ if (skia_compile_modules) {
 # `Compile SkSL Tests` relies on skslc and the precompiled modules.
 if (skia_compile_sksl_tests) {
   # Build skslc.
-  skia_executable("skslc") {
+  ohos_executable("skslc") {
     defines = [
       "SKSL_STANDALONE",
       "SK_DISABLE_TRACING",
@@ -1226,25 +1223,20 @@ if (skia_compile_sksl_tests) {
     }
     sources += skia_sksl_codegen_sources
     sources += skia_sksl_core_sources
-    sources += skia_sksl_hlsl_sources
     sources += skia_sksl_pipeline_sources
     sources += skia_sksl_tracing_sources
     sources += skia_sksl_validate_spirv_sources
-    sources += skia_sksl_validate_wgsl_sources
     include_dirs = [ "." ]
-    deps = [
-      ":run_sksllex",
-      "${skia_third_party_dir}/externals/dawn/src/tint/api:api",
-      "${skia_third_party_dir}/externals/spirv-tools:spvtools",
-      "${skia_third_party_dir}/externals/spirv-tools:spvtools_val",
-      "${skia_third_party_dir}/spirv-cross:spirv_cross",
+    deps = [ ":run_sksllex" ]
+    external_deps = [
+      "spirv-tools:libdeqp_spirvtools",
+      "spirv-tools:libdeqp_spirvtools-val",
     ]
+    part_name = "skia"
+    subsystem_name = "thirdparty"
   }
 
-  skslc_path = "$root_out_dir/"
-  if (host_toolchain != default_toolchain_name) {
-    skslc_path += "$host_toolchain/"
-  }
+  skslc_path = "$root_out_dir/clang_x64/thirdparty/skia/"
   skslc_path += "skslc"
   if (host_os == "win") {
     skslc_path += ".exe"
@@ -1258,7 +1250,7 @@ if (skia_compile_sksl_tests) {
       script = "gn/compile_sksl_tests.py"
       deps = [
         ":sksl_modules",
-        ":skslc(${skia_root_dir}/gn/toolchain:$host_toolchain)",
+        ":skslc($host_toolchain)",
       ]
       sources = []
       outputs = []
@@ -1318,11 +1310,7 @@ if (skia_compile_sksl_tests) {
     lang = "--metal"
     settings = "--settings"
   }
-  compile_sksl("hlsl_tests") {
-    sources = sksl_hlsl_tests_sources
-    outExtensions = [ ".hlsl" ]
-    lang = "--hlsl"
-    settings = "--settings"
+  group("compile_sksl_hlsl_tests") {
   }
   compile_sksl("skrp_tests") {
     sources = sksl_skrp_tests_sources
@@ -1342,11 +1330,7 @@ if (skia_compile_sksl_tests) {
     lang = "--spirv"
     settings = "--settings"
   }
-  compile_sksl("wgsl_tests") {
-    sources = sksl_wgsl_tests_sources
-    outExtensions = [ ".wgsl" ]
-    lang = "--wgsl"
-    settings = "--settings"
+  group("compile_sksl_wgsl_tests") {
   }
 } else {
   group("compile_sksl_glsl_tests") {
@@ -1647,7 +1631,12 @@ optional("jpeg_decode") {
   enabled = skia_use_libjpeg_turbo_decode
   public_defines = [ "SK_CODEC_DECODES_JPEG" ]
 
-  deps = [ "${skia_third_party_dir}/libjpeg-turbo:libjpegm133" ]
+  deps = []
+  if (skia_use_system_lib) {
+    external_deps = [ "libjpeg-turbo:turbojpeg" ]
+  } else {
+    deps += [ "${skia_third_party_dir}/libjpeg-turbo:libjpegm133" ]
+  }
   sources = [
     "src/codec/SkJpegCodec.cpp",
     "src/codec/SkJpegDecoderMgr.cpp",
@@ -1671,7 +1660,12 @@ optional("jpeg_encode") {
   enabled = skia_use_libjpeg_turbo_encode && !skia_use_ndk_images
   public_defines = [ "SK_CODEC_ENCODES_JPEG" ]
 
-  deps = [ "${skia_third_party_dir}/libjpeg-turbo:libjpegm133" ]
+  deps = []
+  if (skia_use_system_lib) {
+    external_deps = [ "libjpeg-turbo:turbojpeg" ]
+  } else {
+    deps += [ "${skia_third_party_dir}/libjpeg-turbo:libjpegm133" ]
+  }
   public = skia_encode_jpeg_public
   sources = skia_encode_jpeg_srcs
 
@@ -1766,14 +1760,22 @@ optional("pdf") {
     if (skia_feature_zlib != "") {
       external_deps += [ skia_feature_zlib ]
     } else {
-      deps += [ "${skia_third_party_dir}/zlib" ]
+      if (skia_use_system_lib) {
+        external_deps += [ "zlib:libz" ]
+      } else {
+        deps += [ "${skia_third_party_dir}/zlib" ]
+      }
     }
   }
   public = skia_pdf_public
   sources = skia_pdf_sources
   sources_when_disabled = [ "src/pdf/SkDocument_PDF_None.cpp" ]
   if (skia_pdf_subset_harfbuzz) {
-    deps += [ "${skia_third_party_dir}/harfbuzz" ]
+    if (skia_use_system_lib) {
+      external_deps += [ "harfbuzz:harfbuzz_static" ]
+    } else {
+      deps += [ "${skia_third_party_dir}/harfbuzz" ]
+    }
     defines = [ "SK_PDF_USE_HARFBUZZ_SUBSET" ]
   }
   deps += [
@@ -1797,7 +1799,11 @@ optional("png_decode_libpng") {
     "SK_CODEC_DECODES_PNG_WITH_LIBPNG",
   ]
 
-  deps = [ "${skia_third_party_dir}/libpng" ]
+  if (skia_use_system_lib) {
+    external_deps = [ "libpng:libpng" ]
+  } else {
+    deps = [ "${skia_third_party_dir}/libpng" ]
+  }
   sources = [ "src/codec/SkIcoCodec.cpp" ] + skia_codec_png_base +
             skia_codec_libpng_srcs
   defines = [ "ICO_CODEC_HW_HIGH_QUALITY_DECODE" ]
@@ -1811,7 +1817,11 @@ optional("png_encode") {
   ]
 
   public = skia_encode_png_public
-  deps = [ "${skia_third_party_dir}/libpng" ]
+  if (skia_use_system_lib) {
+    external_deps = [ "libpng:libpng" ]
+  } else {
+    deps = [ "${skia_third_party_dir}/libpng" ]
+  }
   sources = skia_encode_png_srcs
 }
 
@@ -1840,12 +1850,10 @@ optional("typeface_freetype") {
   }
 
   public_defines = [ "SK_TYPEFACE_FACTORY_FREETYPE" ]
-  deps = [ "${skia_third_party_dir}/freetype2" ]
-  if (defined(external_deps)) {
-    external_deps += [ "bounds_checking_function:libsec_shared" ]
-  } else {
-    external_deps = [ "bounds_checking_function:libsec_shared" ]
-  }
+  external_deps = [
+    "freetype:freetype_static",
+    "bounds_checking_function:libsec_shared"
+  ]
 
   sources = skia_ports_freetype_sources
   sources_for_tests = [ "tests/FontScanner_FreeTypeTest.cpp" ]
@@ -3085,11 +3093,20 @@ if (skia_enable_tools) {
       "modules/sksg:tests",
       "modules/skshaper",
       "modules/skunicode:tests",
-      "${skia_third_party_dir}/libpng",
       "${skia_third_party_dir}/libwebp:libwebpm133",
-      "${skia_third_party_dir}/zlib",
     ]
     external_deps = [ "vulkan-headers:vulkan_headers" ]
+    if (skia_use_system_lib) {
+      external_deps += [
+        "libpng:libpng",
+        "zlib:libz",
+      ]
+    } else {
+      deps += [
+        "${skia_third_party_dir}/libpng",
+        "${skia_third_party_dir}/zlib",
+      ]
+    }
     if (gm_test_enable_font) {
       deps += [
         "modules/skparagraph:tests",
@@ -3149,8 +3166,12 @@ if (skia_enable_tools) {
     deps = [
       ":flags",
       ":skia",
-      "${skia_third_party_dir}/libpng",
     ]
+    if (skia_use_system_lib) {
+      external_deps = [ "libpng:libpng" ]
+    } else {
+      deps += [ "${skia_third_party_dir}/libpng" ]
+    }
   }
   if (target_cpu != "wasm") {
     test_app("convert-to-nia") {
