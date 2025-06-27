@@ -12,6 +12,14 @@
 * See the License for the specific language governing permissions and
 * limitations under the License.
  */
+
+#ifdef _WIN32
+#include <cstdlib>
+#else
+#include <cstddef>
+#include <climits>
+#endif
+
 #include "HmSymbolConfig_ohos.h"
 
 namespace skia::text {
@@ -41,6 +49,20 @@ int HmSymbolConfig_OHOS::LoadSymbolConfig(const char* fileName, SkString fileDir
     }
     std::string fNameStr(fileName, strlen(fileName));
     fullname += fNameStr;
-    return fLoadSymbolConfigFunc(fullname.c_str());
+
+    char tmpPath[PATH_MAX] = {0};
+    if (fullname.size() > PATH_MAX) {
+        return ERROR_CONFIG_FILE_PATH_ERROR;
+    }
+#ifdef _WIN32
+    auto canonicalFilePath = _fullpath(tmpPath, fullname.c_str(), sizeof(tmpPath));
+#else
+    auto canonicalFilePath = realpath(fullname.c_str(), tmpPath);
+#endif
+    if (canonicalFilePath == nullptr) {
+        return ERROR_CONFIG_FILE_PATH_ERROR;
+    }
+
+    return fLoadSymbolConfigFunc(canonicalFilePath);
 }
 } // namespace skia::text
