@@ -16,6 +16,7 @@ if (skia_feature_upgrade) {
     import("//foundation/arkui/ace_engine/ace_config.gni")
   }
 }
+
 if (!skia_feature_upgrade) {
 import("gn/flutter_defines.gni")
 import("gn/fuchsia_defines.gni")
