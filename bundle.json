@@ -41,10 +41,10 @@
                 "icu",
                 "graphic_2d",
                 "libpng",
-                "freetype",
-                "vulkan-headers"
+                "freetype"
             ],
             "third_party": [
+                "vulkan-headers"
             ]
         },
         "build": {
