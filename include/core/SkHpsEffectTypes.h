@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2025-2025. All rights reserved.
  * Description: HPS Effect type
- * create: 2025/06/24
+ * Create: 2025/06/24
  */
 
 #ifndef SkHpsEffectTypes_DEFINED
@@ -30,7 +30,6 @@ class SkHpsArg {
 public:
     SkRect srcRect;
     SkRect dstRect;
-    int hpsImageEffect;
     SkHpsArg(const SkRect& srcRect, const SkRect& dstRect)
     {
         this->srcRect = srcRect;
@@ -44,7 +43,7 @@ class SkGreyArg : public SkHpsArg {
 public:
     float greyCoefLow { 1E-6 };
     float greyCoefHigh { 1E-6 };
-    SkGreyArg(const SkRect& srcRect, const SkRect& dstRect float greyCoefLow,
+    SkGreyArg(const SkRect& srcRect, const SkRect& dstRect, float greyCoefLow,
         float greyCoefHigh) : SkHpsArg(srcRect, dstRect)
     {
         this->greyCoefLow = greyCoefLow;
@@ -52,7 +51,7 @@ public:
     }
     SkHpsEffect GetEffectType()
     {
-        return SkHpsEffect::GRAY;
+        return SkHpsEffect::GREY;
     }
 };
 
@@ -68,7 +67,7 @@ public:
     int tileMode { 0 };
     float width { 1E-6 };
     float height { 1E-6 };
-    SkMesaArg(const SkRect& s, const SkRect& d const SkScalar& sgm,
+    SkMesaArg(const SkRect& s, const SkRect& d, const SkScalar& sgm,
         float gcl, float gch, float offX, float offY, float offZ, float offW,
         int tMode, float w, float h)
         : SkHpsArg(s, d), sigma(sgm), greyCoefLow(gcl), greyCoefHigh(gch), offsetX(offX),
@@ -86,7 +85,7 @@ public:
     float threshold { 1E-6 };
     float opacity { 1E-6 };
     float saturation { 1E-6 };
-    SkAiBarArg(const SkRect& srcRect, const SkRect& dstRect float low, float high, float threshold,
+    SkAiBarArg(const SkRect& srcRect, const SkRect& dstRect, float low, float high, float threshold,
         float opacity, float saturation) : SkHpsArg(srcRect, dstRect)
     {
         this->low = low;
@@ -110,7 +109,7 @@ public:
     int tileMode { 0 };
     float width { 1E-6 };
     float height { 1E-6 };
-    SkStretchArg(const SkRect& srcRect, const SkRect& dstRect float offsetX, float offsetY, float offsetZ,
+    SkStretchArg(const SkRect& srcRect, const SkRect& dstRect, float offsetX, float offsetY, float offsetZ,
         float offsetW, int tileMode, float width, float height) : SkHpsArg(srcRect, dstRect)
     {
         this->offsetX = offsetX;
@@ -136,8 +135,8 @@ public:
     float geoWidth { 1E-6 };
     float geoHeight { 1E-6 };
     std::array<float, 9> mat;
-    SkGradientBlurArg(const SkRect& srcRect, const SkRect& dstRect SkScalar& sgm,
-        std::shared_ptr<std::vector<float>> fractionStops, unint32_t fractionStopsCount,
+    SkGradientBlurArg(const SkRect& srcRect, const SkRect& dstRect, const SkScalar& sgm,
+        std::shared_ptr<std::vector<float>> fractionStops, uint32_t fractionStopsCount,
         int direction, float geoWidth, float geoHeight,  std::array<float, 9>& mat) : SkHpsArg(srcRect, dstRect)
     {
         this->blurRadius = sgm;
