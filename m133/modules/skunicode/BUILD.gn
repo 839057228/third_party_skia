@@ -235,13 +235,14 @@ if (skia_use_icu || skia_use_client_icu || skia_use_libgrapheme ||
           "../..:test",
         ]
         sources = skia_unicode_tests
+        external_deps = []
         if (skia_use_system_lib) {
           external_deps += [ "icu:static_icu_bidi_for_skia" ]
         } else {
           deps += [ skia_icu_bidi_third_party_dir ]
         }
         if (is_ohos) {
-          external_deps = [ "hitrace:hitrace_meter" ]
+          external_deps += [ "hitrace:hitrace_meter" ]
         }
         if (is_arkui_x) {
             deps += [ "//third_party/bounds_checking_function:libsec_static" ]
