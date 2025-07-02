@@ -686,25 +686,6 @@ static ResultCode process_command(SkSpan<std::string> args) {
                                  SkSL::OutputStream& out) {
             return SkSL::ToMetal(program, shaderCaps, out, SkSL::PrettyPrint::kYes);
         });
-    } else if (skstd::ends_with(outputPath, ".hlsl")) {
-        return compileProgram([](SkSL::Compiler& compiler,
-                                 const SkSL::ShaderCaps* shaderCaps,
-                                 SkSL::Program& program,
-                                 SkSL::OutputStream& out) {
-            return SkSL::ToHLSL(program, shaderCaps, out, SkSL::ValidateSPIRVAndDissassemble);
-        });
-    } else if (skstd::ends_with(outputPath, ".wgsl")) {
-        return compileProgram([](SkSL::Compiler& compiler,
-                                 const SkSL::ShaderCaps* shaderCaps,
-                                 SkSL::Program& program,
-                                 SkSL::OutputStream& out) {
-            return SkSL::ToWGSL(program,
-                                shaderCaps,
-                                out,
-                                SkSL::PrettyPrint::kYes,
-                                SkSL::IncludeSyntheticCode::kYes,
-                                SkSL::ValidateWGSL);
-        });
     } else if (skstd::ends_with(outputPath, ".skrp")) {
         settings.fMaxVersionAllowed = SkSL::Version::k300;
         return compileProgramAsRuntimeShader([&](SkSL::Compiler& compiler,
