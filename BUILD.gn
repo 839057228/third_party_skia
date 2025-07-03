@@ -4658,7 +4658,7 @@ ohos_static_library("sksl_ext_static") {
 
     ldflags = [
       "-Wl,--gc-sections",
-      "-Wl,--icf=all",
+      "-Wl,--icf=safe",
     ]
 
     if (skia_build_for_debugger) {
