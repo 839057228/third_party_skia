@@ -9,7 +9,7 @@
 //
 // JPEG decode.
 
-#include "./jpegdec.h"
+#include "jpegdec.h"
 
 #ifdef HAVE_CONFIG_H
 #include "webp/config.h"
@@ -25,8 +25,8 @@
 #include <string.h>
 
 #include "webp/encode.h"
-#include "./imageio_util.h"
-#include "./metadata.h"
+#include "imageio_util.h"
+#include "metadata.h"
 
 // -----------------------------------------------------------------------------
 // Metadata processing

@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../unit_test/unit_test.h"
+#include "unit_test.h"
 #include "libyuv/basic_types.h"
 #include "libyuv/cpu_id.h"
 #include "libyuv/version.h"
@@ -230,14 +230,14 @@ static int FileExists(const char* file_name) {
 }
 
 TEST_F(LibYUVBaseTest, TestLinuxNeon) {
-  if (FileExists("../../unit_test/testdata/arm_v7.txt")) {
-    printf("Note: testing to load \"../../unit_test/testdata/arm_v7.txt\"\n");
+  if (FileExists("../testdata/arm_v7.txt")) {
+    printf("Note: testing to load \"../testdata/arm_v7.txt\"\n");
 
-    EXPECT_EQ(0, ArmCpuCaps("../../unit_test/testdata/arm_v7.txt"));
-    EXPECT_EQ(kCpuHasNEON, ArmCpuCaps("../../unit_test/testdata/tegra3.txt"));
-    EXPECT_EQ(kCpuHasNEON, ArmCpuCaps("../../unit_test/testdata/juno.txt"));
+    EXPECT_EQ(0, ArmCpuCaps("../testdata/arm_v7.txt"));
+    EXPECT_EQ(kCpuHasNEON, ArmCpuCaps("../testdata/tegra3.txt"));
+    EXPECT_EQ(kCpuHasNEON, ArmCpuCaps("../testdata/juno.txt"));
   } else {
-    printf("WARNING: unable to load \"../../unit_test/testdata/arm_v7.txt\"\n");
+    printf("WARNING: unable to load \"../testdata/arm_v7.txt\"\n");
   }
 #if defined(__linux__) && defined(__ARM_NEON__)
   if (FileExists("/proc/cpuinfo")) {
@@ -252,15 +252,15 @@ TEST_F(LibYUVBaseTest, TestLinuxNeon) {
 }
 
 TEST_F(LibYUVBaseTest, TestLinuxMipsMsa) {
-  if (FileExists("../../unit_test/testdata/mips.txt")) {
-    printf("Note: testing to load \"../../unit_test/testdata/mips.txt\"\n");
+  if (FileExists("../testdata/mips.txt")) {
+    printf("Note: testing to load \"../testdata/mips.txt\"\n");
 
-    EXPECT_EQ(0, MipsCpuCaps("../../unit_test/testdata/mips.txt"));
-    EXPECT_EQ(kCpuHasMSA, MipsCpuCaps("../../unit_test/testdata/mips_msa.txt"));
+    EXPECT_EQ(0, MipsCpuCaps("../testdata/mips.txt"));
+    EXPECT_EQ(kCpuHasMSA, MipsCpuCaps("../testdata/mips_msa.txt"));
     EXPECT_EQ(kCpuHasMSA,
-              MipsCpuCaps("../../unit_test/testdata/mips_loongson2k.txt"));
+              MipsCpuCaps("../testdata/mips_loongson2k.txt"));
   } else {
-    printf("WARNING: unable to load \"../../unit_test/testdata/mips.txt\"\n");
+    printf("WARNING: unable to load \"../testdata/mips.txt\"\n");
   }
 }
 

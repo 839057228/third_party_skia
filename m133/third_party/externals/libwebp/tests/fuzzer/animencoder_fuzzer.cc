@@ -17,7 +17,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "./fuzz_utils.h"
+#include "fuzz_utils.h"
 #include "src/webp/encode.h"
 #include "src/webp/mux.h"
 

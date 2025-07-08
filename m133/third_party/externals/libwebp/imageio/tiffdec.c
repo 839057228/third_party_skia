@@ -9,7 +9,7 @@
 //
 // TIFF decode.
 
-#include "./tiffdec.h"
+#include "tiffdec.h"
 
 #ifdef HAVE_CONFIG_H
 #include "webp/config.h"
@@ -23,8 +23,8 @@
 #include <tiffio.h>
 
 #include "webp/encode.h"
-#include "./imageio_util.h"
-#include "./metadata.h"
+#include "imageio_util.h"
+#include "metadata.h"
 
 static const struct {
   ttag_t tag;

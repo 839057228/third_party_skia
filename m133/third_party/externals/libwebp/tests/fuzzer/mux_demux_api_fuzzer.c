@@ -14,7 +14,7 @@
 //
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "./fuzz_utils.h"
+#include "fuzz_utils.h"
 #include "src/webp/demux.h"
 #include "src/webp/mux.h"
 

@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../unit_test/unit_test.h"
+#include "unit_test.h"
 #include "libyuv/video_common.h"
 
 namespace libyuv {

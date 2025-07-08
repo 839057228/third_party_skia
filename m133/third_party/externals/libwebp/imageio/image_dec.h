@@ -20,13 +20,13 @@
 #include "webp/config.h"
 #endif
 
-#include "./metadata.h"
-#include "./jpegdec.h"
-#include "./pngdec.h"
-#include "./pnmdec.h"
-#include "./tiffdec.h"
-#include "./webpdec.h"
-#include "./wicdec.h"
+#include "imageio/metadata.h"
+#include "imageio/jpegdec.h"
+#include "imageio/pngdec.h"
+#include "imageio/pnmdec.h"
+#include "imageio/tiffdec.h"
+#include "imageio/webpdec.h"
+#include "imageio/wicdec.h"
 
 #ifdef __cplusplus
 extern "C" {

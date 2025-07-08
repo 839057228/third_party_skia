@@ -21,12 +21,12 @@
 #include "webp/config.h"
 #endif
 
-#include "../examples/example_util.h"
-#include "../imageio/image_dec.h"
-#include "../imageio/imageio_util.h"
-#include "../imageio/webpdec.h"
-#include "./stopwatch.h"
-#include "./unicode.h"
+#include "examples/example_util.h"
+#include "imageio/image_dec.h"
+#include "imageio/imageio_util.h"
+#include "imageio/webpdec.h"
+#include "stopwatch.h"
+#include "unicode.h"
 #include "sharpyuv/sharpyuv.h"
 #include "webp/encode.h"
 

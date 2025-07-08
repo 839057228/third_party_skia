@@ -58,7 +58,7 @@
 
 #define LENGTH  16
 
-#include "./md5.h"
+#include "md5.h"
 
 static char *MD5End(MD5_CTX *ctx, char *buf)
 {

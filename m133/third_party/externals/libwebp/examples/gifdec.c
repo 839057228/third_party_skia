@@ -9,7 +9,7 @@
 //
 // GIF decode.
 
-#include "./gifdec.h"
+#include "gifdec.h"
 
 #include <stdio.h>
 

@@ -251,7 +251,7 @@ if (libyuv_include_tests) {
 
   test("libyuv_unittest") {
     testonly = true
-
+    include_dirs = [ "unit_test" ]
     sources = [
       "unit_test/basictypes_test.cc",
       "unit_test/color_test.cc",
@@ -357,6 +357,7 @@ if (libyuv_include_tests) {
   }
 
   executable("psnr") {
+    include_dirs = [ "util" ]
     sources = [
       # sources
       "util/psnr.cc",

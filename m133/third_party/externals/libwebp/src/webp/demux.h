@@ -48,9 +48,9 @@
 #ifndef WEBP_WEBP_DEMUX_H_
 #define WEBP_WEBP_DEMUX_H_
 
-#include "./decode.h"     // for WEBP_CSP_MODE
-#include "./mux_types.h"
-#include "./types.h"
+#include "src/webp/decode.h"     // for WEBP_CSP_MODE
+#include "src/webp/mux_types.h"
+#include "src/webp/types.h"
 
 #ifdef __cplusplus
 extern "C" {

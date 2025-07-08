@@ -30,8 +30,8 @@
 #include <omp.h>
 #endif
 
-#include "./psnr.h"
-#include "./ssim.h"
+#include "psnr.h"
+#include "ssim.h"
 #ifdef HAVE_JPEG
 #include "libyuv/compare.h"
 #include "libyuv/convert.h"

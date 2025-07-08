@@ -13,7 +13,7 @@
 
 #include "extras/extras.h"
 #include "imageio/imageio_util.h"
-#include "../examples/unicode.h"
+#include "examples/unicode.h"
 
 int main(int argc, const char* argv[]) {
   int c;

@@ -19,9 +19,9 @@
 #include <stdlib.h>  // for 'strtod'.
 #include <string.h>  // for 'strcmp'.
 
-#include "./anim_util.h"
-#include "./example_util.h"
-#include "./unicode.h"
+#include "anim_util.h"
+#include "example_util.h"
+#include "unicode.h"
 
 #if defined(_MSC_VER) && _MSC_VER < 1900
 #define snprintf _snprintf

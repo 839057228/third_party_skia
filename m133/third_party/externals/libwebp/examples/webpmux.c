@@ -61,9 +61,9 @@
 #include <string.h>
 #include "webp/decode.h"
 #include "webp/mux.h"
-#include "../examples/example_util.h"
-#include "../imageio/imageio_util.h"
-#include "./unicode.h"
+#include "examples/example_util.h"
+#include "imageio/imageio_util.h"
+#include "unicode.h"
 
 //------------------------------------------------------------------------------
 // Config object to parse command-line arguments.

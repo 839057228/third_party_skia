@@ -30,11 +30,11 @@
 #include <gif_lib.h>
 #include "webp/encode.h"
 #include "webp/mux.h"
-#include "../examples/example_util.h"
-#include "../imageio/imageio_util.h"
-#include "./gifdec.h"
-#include "./unicode.h"
-#include "./unicode_gif.h"
+#include "examples/example_util.h"
+#include "imageio/imageio_util.h"
+#include "gifdec.h"
+#include "unicode.h"
+#include "unicode_gif.h"
 
 #if !defined(STDIN_FILENO)
 #define STDIN_FILENO 0

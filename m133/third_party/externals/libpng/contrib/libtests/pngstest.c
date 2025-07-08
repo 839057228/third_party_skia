@@ -32,7 +32,7 @@
 #ifdef PNG_FREESTANDING_TESTS
 #  include <png.h>
 #else
-#  include "../../png.h"
+#  include "png.h"
 #endif
 
 /* 1.6.1 added support for the configure test harness, which uses 77 to indicate
@@ -45,7 +45,7 @@
 #endif
 
 #ifdef PNG_SIMPLIFIED_READ_SUPPORTED /* Else nothing can be done */
-#include "../tools/sRGB.h"
+#include "contrib/tools/sRGB.h"
 
 /* KNOWN ISSUES
  *

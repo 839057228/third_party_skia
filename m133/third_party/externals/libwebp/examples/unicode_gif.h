@@ -14,7 +14,7 @@
 #ifndef WEBP_EXAMPLES_UNICODE_GIF_H_
 #define WEBP_EXAMPLES_UNICODE_GIF_H_
 
-#include "./unicode.h"
+#include "examples/unicode.h"
 #ifdef HAVE_CONFIG_H
 #include "webp/config.h"  // For WEBP_HAVE_GIF
 #endif
@@ -28,7 +28,7 @@
 
 #include <gif_lib.h>
 #include <string.h>
-#include "./gifdec.h"
+#include "examples/gifdec.h"
 
 #if !defined(STDIN_FILENO)
 #define STDIN_FILENO 0

@@ -154,8 +154,6 @@ static_library("simd") {
     deps += [ ":simd_asm" ]
     sources = [ "simd/x86_64/jsimd.c" ]
   } else if ((current_cpu == "arm" || current_cpu == "arm64") && arm_use_neon) {
-    include_dirs += [ "simd/arm/" ]
-
     sources = [
       "simd/arm/jccolor-neon.c",
       "simd/arm/jcgray-neon.c",

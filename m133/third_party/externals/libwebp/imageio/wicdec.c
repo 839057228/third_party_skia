@@ -9,7 +9,7 @@
 //
 // Windows Imaging Component (WIC) decode.
 
-#include "./wicdec.h"
+#include "wicdec.h"
 
 #ifdef HAVE_CONFIG_H
 #include "webp/config.h"
@@ -33,9 +33,9 @@
 #include <windows.h>
 #include <wincodec.h>
 
-#include "../examples/unicode.h"
-#include "./imageio_util.h"
-#include "./metadata.h"
+#include "examples/unicode.h"
+#include "imageio_util.h"
+#include "metadata.h"
 #include "webp/encode.h"
 
 #define IFS(fn)                                                     \
