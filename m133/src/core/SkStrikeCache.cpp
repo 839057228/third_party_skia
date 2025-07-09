@@ -54,6 +54,28 @@ void SkStrikeCache::PurgeAll() {
     GlobalStrikeCache()->purgeAll();
 }
 
+#ifdef ENABLE_TEXT_ENHANCE
+void SkStrikeCache::RemoveStrikeByHash(uint32_t hash) {
+    GlobalStrikeCache()->removeStrikeByHash(hash);
+}
+
+void SkStrikeCache::removeStrikeByHash(uint32_t hash) {
+    SkAutoMutexExclusive ac(fLock);
+
+    std::vector<sk_sp<SkStrike>*> strikes;
+
+    fStrikeLookup.foreach([&](sk_sp<SkStrike>* strike) {
+        if (strike && (*strike) && (*strike)->strikeSpec().typeface().GetHash() == hash) {
+            strikes.push_back(strike);
+        }
+    });
+
+    for (const auto& strike : strikes) {
+        this->internalRemoveStrike(strike->get());
+    }
+}
+#endif
+
 void SkStrikeCache::Dump() {
     SkDebugf("GlyphCache [     used    budget ]\n");
     SkDebugf("    bytes  [ %8zu  %8zu ]\n",
