@@ -55,7 +55,7 @@
 #include <mutex>
 #include "src/core/SkChecksum.h"
 #include "src/core/SkLRUCache.h"
-#include "include/core/SkGraphics.h"
+#include "src/core/SkStrikeCache.h"
 #endif
 
 using namespace skia_private;
@@ -69,7 +69,7 @@ SkTypeface::~SkTypeface() {
     if (fTypefaceDestroyed) {
         fTypefaceDestroyed(uniqueID());
     } else {
-        SkGraphics::PurgeFontCache();
+        SkStrikeCache::RemoveStrikeByHash(GetHash());
     }
 }
 void SkTypeface::RegisterOnTypefaceDestroyed(std::function<void(uint32_t)> cb) {
