@@ -4647,25 +4647,25 @@ ohos_static_library("sksl_ext_static") {
     defines = skia_common_defines
     cflags = skia_common_cflags
     cflags += [
-      "-Wno-ignored-attributes",
-      "-ffunction-sections",
-      "-fdata-sections",
-      "-fvisibility=hidden",
-      "-fno-unwind-tables",
-      "-fno-asynchronous-unwind-tables",
-    ]
+      "-Wno-ignored-attributes"]
+    #   "-ffunction-sections",
+    #   "-fdata-sections",
+    #   "-fvisibility=hidden",
+    #   "-fno-unwind-tables",
+    #   "-fno-asynchronous-unwind-tables",
+    # ]
 
-    cflags_cc = [
-      "-fvisibility-inlines-hidden",
-      "-fno-rtti",
-    ]
+    # cflags_cc = [
+    #   "-fvisibility-inlines-hidden",
+    #   "-fno-rtti",
+    # ]
 
-    if (!is_mac && !is_asan) {
-      ldflags = [
-        "-Wl,--gc-sections",
-        "-Wl,--icf=safe",
-      ]
-    }
+    # if (!is_mac && !is_asan) {
+    #   ldflags = [
+    #     "-Wl,--gc-sections",
+    #     "-Wl,--icf=safe",
+    #   ]
+    # }
 
     if (skia_build_for_debugger) {
       defines += [ "SK_BUILD_FOR_DEBUGGER" ]
