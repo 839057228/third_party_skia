@@ -297,6 +297,10 @@ public:
 
     bool supportsMemorylessAttachments() const { return fSupportsMemorylessAttachments; }
 
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+    bool supportsOpaqueRegion() const override;
+#endif
+
 #if defined(GPU_TEST_UTILS)
     std::vector<GrTest::TestFormatColorTypeCombination> getTestingCombinations() const override;
 #endif
@@ -508,6 +512,10 @@ private:
     bool fMustLoadFullImageWithDiscardableMSAA = false;
     bool fSupportsDiscardableMSAAForDMSAA = true;
     bool fSupportsMemorylessAttachments = false;
+
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+    bool fSupportOpaqueRegion = false;
+#endif
 
     uint32_t fMaxDrawIndirectDrawCount = 0;
 

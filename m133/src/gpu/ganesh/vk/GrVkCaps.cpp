@@ -40,6 +40,9 @@
 #include "src/gpu/ganesh/vk/GrVkUniformHandler.h"
 #include "src/gpu/ganesh/vk/GrVkUtil.h"
 #include "src/gpu/vk/VulkanUtilsPriv.h"
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+#include <parameters.h>
+#endif
 
 #include <limits.h>
 #include <algorithm>
@@ -49,6 +52,10 @@
 
 #ifdef SK_BUILD_FOR_ANDROID
 #include <sys/system_properties.h>
+#endif
+
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+#define SK_OPAQUE_REGION_HARDWARE_SUPPORT_MIN_VERSION 0x20021000
 #endif
 
 GrVkCaps::GrVkCaps(const GrContextOptions& contextOptions,
@@ -738,6 +745,11 @@ void GrVkCaps::initGrCaps(const skgpu::VulkanInterface* vkInterface,
     if (kARM_VkVendor == properties.vendorID || kHisi_VkVendor == properties.vendorID) {
         fShouldCollapseSrcOverToSrcWhenAble = true;
     }
+
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+    fSupportOpaqueRegion = (kHisi_VkVendor == properties.vendorID) && \
+        (properties.deviceID >= SK_OPAQUE_REGION_HARDWARE_SUPPORT_MIN_VERSION);
+#endif
 }
 
 void GrVkCaps::initShaderCaps(const VkPhysicalDeviceProperties& properties,
@@ -2204,6 +2216,15 @@ GrVkCaps::IntelGPUType GrVkCaps::GetIntelGPUType(uint32_t deviceID) {
     }
     return IntelGPUType::kOther;
 }
+
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+bool GrVkCaps::supportsOpaqueRegion() const
+{
+    static const bool opaqueRegionEnabled = \
+        OHOS::system::GetIntParameter("persist.sys.graphic.openOpaqueRegion", 1) != 0;
+    return fSupportOpaqueRegion && opaqueRegionEnabled;
+}
+#endif
 
 #if defined(GPU_TEST_UTILS)
 std::vector<GrTest::TestFormatColorTypeCombination> GrVkCaps::getTestingCombinations() const {

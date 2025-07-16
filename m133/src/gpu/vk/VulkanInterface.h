@@ -224,6 +224,9 @@ public:
         // Functions for YCBCRConversion
         VkPtr<PFN_vkCreateSamplerYcbcrConversion> fCreateSamplerYcbcrConversion;
         VkPtr<PFN_vkDestroySamplerYcbcrConversion> fDestroySamplerYcbcrConversion;
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+        VkPtr<PFN_vkCmdSetOpaqueRegionHUAWEI> fCmdSetOpaqueRegionHUAWEI;
+#endif
 
         // Functions for VK_EXT_device_fault
         VkPtr<PFN_vkGetDeviceFaultInfoEXT> fGetDeviceFaultInfo;

@@ -914,3 +914,10 @@ void GrVkOpsRenderPass::onExecuteDrawable(std::unique_ptr<SkDrawable::GpuDrawHan
     drawable->draw(info);
     fGpu->addDrawable(std::move(drawable));
 }
+
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+void GrVkOpsRenderPass::onSetOpaqueRegion(uint32_t opaqueRegionCount, const SkIRect* region)
+{
+    fGpu->currentCommandBuffer()->setOpaqueRegion(fGpu, opaqueRegionCount, region);
+}
+#endif

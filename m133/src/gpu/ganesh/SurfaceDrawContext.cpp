@@ -613,7 +613,12 @@ void SurfaceDrawContext::drawTexture(const GrClip* clip,
                                      GrQuadAAFlags edgeAA,
                                      SkCanvas::SrcRectConstraint constraint,
                                      const SkMatrix& viewMatrix,
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+                                     sk_sp<GrColorSpaceXform> colorSpaceXform,
+                                     bool supportOpaqueOpt) {
+#else
                                      sk_sp<GrColorSpaceXform> colorSpaceXform) {
+#endif
     // If we are using dmsaa then go through FillRRectOp (via fillRectToRect).
     if ((this->alwaysAntialias() || this->caps()->reducedShaderMode()) &&
         edgeAA != GrQuadAAFlags::kNone) {
@@ -656,8 +661,13 @@ void SurfaceDrawContext::drawTexture(const GrClip* clip,
             &srcRect : nullptr;
     DrawQuad quad{GrQuad::MakeFromRect(dstRect, viewMatrix), GrQuad(srcRect), edgeAA};
 
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+    this->drawTexturedQuad(clip, std::move(view), srcAlphaType, std::move(colorSpaceXform), filter,
+                           mm, color, blendMode, &quad, subset, supportOpaqueOpt);
+#else
     this->drawTexturedQuad(clip, std::move(view), srcAlphaType, std::move(colorSpaceXform), filter,
                            mm, color, blendMode, &quad, subset);
+#endif
 }
 
 void SurfaceDrawContext::drawTexturedQuad(const GrClip* clip,
@@ -669,7 +679,12 @@ void SurfaceDrawContext::drawTexturedQuad(const GrClip* clip,
                                           const SkPMColor4f& color,
                                           SkBlendMode blendMode,
                                           DrawQuad* quad,
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+                                          const SkRect* subset,
+                                          bool supportOpaqueOpt) {
+#else
                                           const SkRect* subset) {
+#endif
     ASSERT_SINGLE_OWNER
     RETURN_IF_ABANDONED
     SkDEBUGCODE(this->validate();)
@@ -696,7 +711,11 @@ void SurfaceDrawContext::drawTexturedQuad(const GrClip* clip,
         this->addDrawOp(finalClip,
                         ganesh::TextureOp::Make(fContext, std::move(proxyView), srcAlphaType,
                                                 std::move(textureXform), filter, mm, color,
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+                                                saturate, blendMode, aaType, quad, subset, supportOpaqueOpt));
+#else
                                                 saturate, blendMode, aaType, quad, subset));
+#endif
     }
 }
 
