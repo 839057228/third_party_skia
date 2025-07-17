@@ -20,6 +20,9 @@
 #include "include/private/gpu/ganesh/GrTypesPriv.h"
 #include "src/gpu/ganesh/GrProcessor.h"
 #include "src/gpu/ganesh/glsl/GrGLSLUniformHandler.h"
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+#include "include/core/SkRRect.h"
+#endif
 
 #include <cstdint>
 #include <functional>
@@ -327,6 +330,12 @@ public:
     // Generates debug info for this processor tree by recursively calling dumpInfo() on this
     // processor and its children.
     SkString dumpTreeInfo() const;
+#endif
+
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+    virtual SkRRect getRRect() const {
+        return SkRRect::MakeEmpty();
+    }
 #endif
 
 protected:

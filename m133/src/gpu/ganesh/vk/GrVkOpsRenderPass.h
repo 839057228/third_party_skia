@@ -111,6 +111,10 @@ private:
 
     void onClearStencilClip(const GrScissorState& scissor, bool insideStencilMask) override;
 
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+    void onSetOpaqueRegion(uint32_t opaqueRegionCount, const SkIRect* region) override;
+#endif
+
     using LoadFromResolve = GrVkRenderPass::LoadFromResolve;
 
     bool beginRenderPass(const VkClearValue& clearColor, LoadFromResolve loadFromResolve);

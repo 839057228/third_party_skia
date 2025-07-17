@@ -30,7 +30,12 @@ class SkShader;
 
 SkImage::SkImage(const SkImageInfo& info, uint32_t uniqueID)
         : fInfo(info)
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+        , fUniqueID(kNeedNewImageUniqueID == uniqueID ? SkNextID::ImageID() : uniqueID)
+        , fSupportOpaqueOpt(false) {
+#else
         , fUniqueID(kNeedNewImageUniqueID == uniqueID ? SkNextID::ImageID() : uniqueID) {
+#endif
     SkASSERT(info.width() > 0);
     SkASSERT(info.height() > 0);
 }
@@ -324,3 +329,13 @@ sk_sp<SkImage> SkImage::withMipmaps(sk_sp<SkMipmap> mips) const {
 sk_sp<SkImage> SkImage::withDefaultMipmaps() const {
     return this->withMipmaps(nullptr);
 }
+
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+void SkImage::setSupportOpaqueOpt(bool supportOpaqueOpt) {
+    fSupportOpaqueOpt = supportOpaqueOpt;
+}
+
+bool SkImage::getSupportOpaqueOpt() const {
+    return fSupportOpaqueOpt;
+}
+#endif

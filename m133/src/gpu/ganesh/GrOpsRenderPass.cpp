@@ -68,6 +68,13 @@ void GrOpsRenderPass::executeDrawable(std::unique_ptr<SkDrawable::GpuDrawHandler
     this->onExecuteDrawable(std::move(drawable));
 }
 
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+void GrOpsRenderPass::setOpaqueRegion(uint32_t opaqueRegionCount, const SkIRect* region)
+{
+    this->onSetOpaqueRegion(opaqueRegionCount, region);
+}
+#endif
+
 void GrOpsRenderPass::bindPipeline(const GrProgramInfo& programInfo, const SkRect& drawBounds) {
 #ifdef SK_DEBUG
     // Both the 'programInfo' and this renderPass have an origin. Since they come from the same
