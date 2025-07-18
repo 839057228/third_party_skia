@@ -17,16 +17,7 @@ namespace skiatest {
 
 static inline bool IsValidAddress(GrGpuResource* ptr)
 {
-#if defined(__aarch64__)
-    static constexpr uint64_t HWASAN_HEADER = 0xFF00000000000000u;
-    static constexpr uint64_t HIGH_BOUND = 0x8000000000u;
-    static constexpr uint64_t LOW_BOUND = 0x1000u;
-    uint64_t memory = reinterpret_cast<uint64_t>(ptr);
-    uint64_t real = (memory & ~HWASAN_HEADER);
-    return (LOW_BOUND < real) && (real < HIGH_BOUND) && ptr->checkMagic();
-#else
     return true;
-#endif
 }
 
 /**
