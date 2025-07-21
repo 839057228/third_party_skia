@@ -26,7 +26,8 @@ static inline SkUnichar nextUtf8Unit(const char** ptr, const char* end) {
 namespace skia {
 namespace textlayout {
 #ifdef ENABLE_TEXT_ENHANCE
-constexpr int UBIDI_LTR = 0;
+constexpr uint8_t UBIDI_LTR = 0;
+constexpr uint8_t UBIDI_MIXED = 2;
 #endif
 
 void OneLineShaper::commitRunBuffer(const RunInfo&) {
@@ -344,7 +345,11 @@ void OneLineShaper::finish(const Block& block, SkScalar height, SkScalar& advanc
                     run->fClusterStart,
                     height,
                     block.fStyle.getHalfLeading(),
+#ifdef ENABLE_TEXT_ENHANCE
+                    block.fStyle.getBaselineShift() + block.fStyle.getBadgeBaseLineShift(),
+#else
                     block.fStyle.getBaselineShift(),
+#endif
                     this->fParagraph->fRuns.size(),
                     advanceX
                 );
@@ -864,7 +869,8 @@ bool OneLineShaper::iterateThroughShapingRegions(const ShapeVisitor& shape) {
 
         // "Shape" the placeholder
 #ifdef ENABLE_TEXT_ENHANCE
-        uint8_t bidiLevel = UBIDI_LTR;
+        uint8_t bidiLevel = (fParagraph->paragraphStyle().getTextDirection() == TextDirection::kLtr)
+            ? UBIDI_LTR : UBIDI_MIXED;
 #else
         uint8_t bidiLevel = (bidiIndex < fParagraph->fBidiRegions.size())
             ? fParagraph->fBidiRegions[bidiIndex].level
@@ -928,7 +934,11 @@ bool OneLineShaper::shape() {
             // Start from the beginning (hoping that it's a simple case one block - one run)
             fHeight = block.fStyle.getHeightOverride() ? block.fStyle.getHeight() : 0;
             fUseHalfLeading = block.fStyle.getHalfLeading();
+#ifdef ENABLE_TEXT_ENHANCE
+            fBaselineShift = block.fStyle.getBaselineShift() + block.fStyle.getBadgeBaseLineShift();
+#else
             fBaselineShift = block.fStyle.getBaselineShift();
+#endif
             fAdvance = SkVector::Make(advanceX, 0);
             fCurrentText = block.fRange;
             fUnresolvedBlocks.emplace_back(RunBlock(block.fRange));

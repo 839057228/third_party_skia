@@ -22,6 +22,9 @@
 #include "modules/skparagraph/src/Decorations.h"
 #include "modules/skparagraph/src/ParagraphImpl.h"
 #include "modules/skparagraph/src/ParagraphPainterImpl.h"
+#ifdef ENABLE_TEXT_ENHANCE
+#include "modules/skparagraph/src/TextLineBaseImpl.h"
+#endif
 #include "modules/skshaper/include/SkShaper.h"
 #include "modules/skshaper/include/SkShaper_harfbuzz.h"
 #include "modules/skshaper/include/SkShaper_skunicode.h"
@@ -275,7 +278,6 @@ void TextLine::paint(ParagraphPainter* painter,
 
 void TextLine::paint(ParagraphPainter* painter, SkScalar x, SkScalar y) {
 #ifdef ENABLE_TEXT_ENHANCE
-    applyVerticalShift();
     prepareRoundRect();
     paintRoundRect(painter, x, y);
     fIsArcText = false;
@@ -623,9 +625,6 @@ void TextLine::format(TextAlign align, SkScalar maxWidth) {
     } else if (align == TextAlign::kCenter) {
         fShift = delta / 2;
     }
-#ifdef ENABLE_TEXT_ENHANCE
-    applyVerticalShift();
-#endif
 }
 
 #ifdef ENABLE_TEXT_ENHANCE
@@ -718,8 +717,10 @@ void TextLine::buildTextBlob(TextRange textRange,
         record.fClipRect = context.clip.makeOffset(this->offset());
     }
 
-    SkASSERT(nearlyEqual(context.run->baselineShift(), style.getBaselineShift()));
-    SkScalar correctedBaseline = SkScalarFloorToScalar(this->baseline() + style.getBaselineShift() + 0.5);
+    SkScalar correctedBaseline = SkScalarFloorToScalar(this->baseline() + style.getTotalVerticalShift() + 0.5);
+    if (fOwner->getParagraphStyle().getVerticalAlignment() != TextVerticalAlign::BASELINE) {
+        correctedBaseline = SkScalarFloorToScalar(this->baseline() + context.run->getRunTotalShift() + 0.5);
+    }
     record.fBlob = builder.Make();
     if (record.fBlob != nullptr) {
         auto bounds = record.fBlob->Bounds();
@@ -857,7 +858,11 @@ void TextLine::paintShadow(ParagraphPainter* painter,
                            TextRange textRange,
                            const TextStyle& style,
                            const ClipContext& context) const {
+#ifdef ENABLE_TEXT_ENHANCE
+    SkScalar correctedBaseline = SkScalarFloorToScalar(this->baseline() + context.run->getRunTotalShift() + 0.5);
+#else
     SkScalar correctedBaseline = SkScalarFloorToScalar(this->baseline() + style.getBaselineShift() + 0.5);
+#endif
 
     for (TextShadow shadow : style.getShadows()) {
         if (!shadow.hasShadow()) continue;
@@ -906,13 +911,28 @@ SkScalar TextLine::calculateThickness(const TextStyle& style, const ClipContext&
 
 void TextLine::paintDecorations(ParagraphPainter* painter, SkScalar x, SkScalar y, TextRange textRange, const TextStyle& style, const ClipContext& context) const {
     ParagraphPainterAutoRestore ppar(painter);
+#ifdef ENABLE_TEXT_ENHANCE
+    if (fOwner->getParagraphStyle().getVerticalAlignment() == TextVerticalAlign::BASELINE) {
+        painter->translate(x + this->offset().fX, y + this->offset().fY + style.getTotalVerticalShift());
+    } else {
+        painter->translate(x + this->offset().fX, y + this->offset().fY + context.run->baselineShift());
+    }
+#else
     painter->translate(x + this->offset().fX, y + this->offset().fY + style.getBaselineShift());
+#endif
     Decorations decorations;
 #ifdef ENABLE_TEXT_ENHANCE
-    decorations.setDecorationContext(fDecorationContext);
     decorations.setVerticalAlignment(fOwner->getParagraphStyle().getVerticalAlignment());
-#endif
+    decorations.setDecorationContext(fDecorationContext);
+    SkScalar correctedBaseline = 0.0f;
+    if (fOwner->getParagraphStyle().getVerticalAlignment() == TextVerticalAlign::BASELINE) {
+        correctedBaseline = SkScalarFloorToScalar(-this->sizes().rawAscent() + style.getTotalVerticalShift() + 0.5);
+    } else {
+        correctedBaseline = SkScalarFloorToScalar(-this->sizes().rawAscent() + context.run->baselineShift() + 0.5);
+    }
+#else
     SkScalar correctedBaseline = SkScalarFloorToScalar(-this->sizes().rawAscent() + style.getBaselineShift() + 0.5);
+#endif
     decorations.paint(painter, style, context, correctedBaseline);
 }
 
@@ -2368,7 +2388,7 @@ void TextLine::getRectsForRange(TextRange textRange0,
 
             auto intersect = textRange * textRange0;
 #ifdef ENABLE_TEXT_ENHANCE
-            if (intersect.empty() && !this->fBreakWithHyphen) {
+            if (intersect.empty() && !(this->fBreakWithHyphen && textRange0.end == fText.end && run->isEllipsis())) {
 #else
             if (intersect.empty()) {
 #endif
@@ -3132,7 +3152,12 @@ void TextLine::updateBlobShift(const Run& run, SkScalar& verticalShift) {
     if (nearlyZero(block.fStyle.getVerticalAlignShift())) {
         block.fStyle.setVerticalAlignShift(run.getVerticalAlignShift());
     }
-    verticalShift = std::max(block.fStyle.getVerticalAlignShift(), run.getVerticalAlignShift());
+
+    if (fOwner->getParagraphStyle().getVerticalAlignment() == TextVerticalAlign::BOTTOM) {
+        verticalShift = std::min(block.fStyle.getVerticalAlignShift(), run.getVerticalAlignShift());
+    } else {
+        verticalShift = std::max(block.fStyle.getVerticalAlignShift(), run.getVerticalAlignShift());
+    }
     block.fStyle.setVerticalAlignShift(verticalShift);
 }
 
@@ -3147,14 +3172,26 @@ void TextLine::updateBlobAndRunShift(Run& run) {
     Block& block = fOwner->getBlockByRun(run);
     TextRange range = block.fRange;
     // Update run's vertical shift by text style
-    for (size_t textIndex = range.start; textIndex < range.end; ++textIndex) {
+    size_t textIndex{range.start};
+    while (textIndex < range.end) {
         ClusterIndex clusterIndex = fOwner->clusterIndex(textIndex);
         if (clusterIndex < clusters().start || clusterIndex > run.clusterRange().start) {
             break;
         }
         Run& run = fOwner->runByCluster(clusterIndex);
         run.setVerticalAlignShift(verticalShift);
-        textIndex = run.textRange().end - 1;
+        textIndex = run.textRange().end;
+    }
+
+    if (textIndex == range.end) {
+        return;
+    }
+    // Update textStyle's vertical shift base on run
+    for (auto& block : fOwner->exportTextStyles()) {
+        if (block.fRange.start < run.textRange().start || block.fRange.start >= run.textRange().end) {
+            continue;
+        }
+        block.fStyle.setVerticalAlignShift(verticalShift);
     }
 }
 
@@ -3174,6 +3211,9 @@ void TextLine::shiftPlaceholderByVerticalAlignMode(Run& run, TextVerticalAlign V
         case TextVerticalAlign::BOTTOM:
             aligment = PlaceholderAlignment::kBottom;
             break;
+        case TextVerticalAlign::BASELINE:
+            aligment = PlaceholderAlignment::kAboveBaseline;
+            break;
         default:
             break;
     }
@@ -3182,12 +3222,8 @@ void TextLine::shiftPlaceholderByVerticalAlignMode(Run& run, TextVerticalAlign V
     }
 }
 
-void TextLine::shiftTextByVerticalAlignment(Run& run, TextVerticalAlign VerticalAlignment,
-    const RSRect& groupClustersBounds) {
-    if (isLineHeightDominatedByRun(run) || VerticalAlignment == TextVerticalAlign::BASELINE) {
-        return;
-    }
-    SkScalar shift{0.0f};
+void TextLine::shiftTextByVerticalAlignment(Run& run, TextVerticalAlign VerticalAlignment) {
+    SkScalar shift = 0.0f;
     switch (VerticalAlignment) {
         case TextVerticalAlign::TOP:
             shift = sizes().ascent() - run.ascent();
@@ -3197,7 +3233,7 @@ void TextLine::shiftTextByVerticalAlignment(Run& run, TextVerticalAlign Vertical
             shift = (sizes().ascent() + sizes().descent() - run.descent() - run.ascent()) / 2;
             break;
         case TextVerticalAlign::BOTTOM:
-            shift = (sizes().descent() - groupClustersBounds.GetBottom()) - sizes().height() / BOTTOM_PADDING_FACTOR;
+            shift = sizes().descent() - run.descent();
             if (shift < 0) {
                 shift = 0;
             }
@@ -3205,16 +3241,11 @@ void TextLine::shiftTextByVerticalAlignment(Run& run, TextVerticalAlign Vertical
         default:
             break;
     }
-
     run.setVerticalAlignShift(shift);
-    updateBlobAndRunShift(run);
 }
 
-void TextLine::applyVerticalShift() {
+void TextLine::applyPlaceholderVerticalShift() {
     TextVerticalAlign VerticalAlignment = fOwner->getParagraphStyle().getVerticalAlignment();
-    if (VerticalAlignment == TextVerticalAlign::BASELINE) {
-        return;
-    }
 
     ClusterRange clustersRange = clusters();
     ClusterIndex curClusterIndex = clustersRange.start;
@@ -3229,17 +3260,74 @@ void TextLine::applyVerticalShift() {
 
         if (run.isPlaceholder()) {
             shiftPlaceholderByVerticalAlignMode(run, VerticalAlignment);
-            curClusterIndex = groupClusterRange.end;
+        }
+        curClusterIndex = groupClusterRange.end;
+    }
+}
+
+void TextLine::applyVerticalShift() {
+    TextVerticalAlign verticalAlignment = fOwner->getParagraphStyle().getVerticalAlignment();
+    if (verticalAlignment == TextVerticalAlign::BASELINE) {
+        return;
+    }
+
+    ClusterRange clustersRange = clustersWithSpaces();
+    ClusterIndex curClusterIndex = clustersRange.start;
+    while (curClusterIndex < clustersRange.end) {
+        Run& run = fOwner->runByCluster(curClusterIndex);
+        if (run.isPlaceholder()) {
+            shiftPlaceholderByVerticalAlignMode(run, verticalAlignment);
+            curClusterIndex = run.clusterRange().end;
             continue;
         }
-        // Reset vertical shift because run may cross multiple lines
-        run.setVerticalAlignShift(0);
+        shiftTextByVerticalAlignment(run, verticalAlignment);
+        curClusterIndex = run.clusterRange().end;
+    }
 
-        // Just for vertical center alignment
-        RSRect groupClustersBounds = getClusterRangeBounds(groupClusterRange, fOwner);
-        shiftTextByVerticalAlignment(run, VerticalAlignment, groupClustersBounds);
+    if (ellipsis()) {
+        shiftTextByVerticalAlignment(*ellipsis(), verticalAlignment);
+    }
+}
 
-        curClusterIndex = groupClusterRange.end;
+void TextLine::refresh() {
+    // Refresh line runs order
+    auto& start = fOwner->cluster(clustersWithSpaces().start);
+    auto& end = fOwner->cluster(clustersWithSpaces().end - 1);
+    size_t numRuns = end.runIndex() - start.runIndex() + 1;
+    constexpr int kPreallocCount = 4;
+    AutoSTArray<kPreallocCount, SkUnicode::BidiLevel> runLevels(numRuns);
+    size_t runLevelsIndex = 0;
+    std::vector<RunIndex> placeholdersInOriginalOrder;
+    InternalLineMetrics maxRunMetrics = getMaxRunMetrics();
+    for (auto runIndex = start.runIndex(); runIndex <= end.runIndex(); ++runIndex) {
+        Run& run = fOwner->run(runIndex);
+        runLevels[runLevelsIndex++] = run.fBidiLevel;
+        maxRunMetrics.add(
+            InternalLineMetrics(run.correctAscent(), run.correctDescent(), run.fFontMetrics.fLeading));
+        if (run.isPlaceholder()) {
+            placeholdersInOriginalOrder.push_back(runIndex);
+        }
+    }
+    setMaxRunMetrics(maxRunMetrics);
+    AutoSTArray<kPreallocCount, int32_t> logicalOrder(numRuns);
+    fOwner->getUnicode()->reorderVisual(runLevels.data(), numRuns, logicalOrder.data());
+    auto firstRunIndex = start.runIndex();
+    auto placeholderIter = placeholdersInOriginalOrder.begin();
+    skia_private::STArray<1, size_t, true> runsInVisualOrder{};
+    for (auto index : logicalOrder) {
+        auto runIndex = firstRunIndex + index;
+        if (fOwner->run(runIndex).isPlaceholder()) {
+            runsInVisualOrder.push_back(*placeholderIter++);
+        } else {
+            runsInVisualOrder.push_back(runIndex);
+        }
+    }
+    setLineAllRuns(runsInVisualOrder);
+
+    if (ellipsis()) {
+        size_t runIndex = fOwner->cluster(clusters().start).runIndex();
+        ellipsis()->fIndex = runIndex;
+        setEllipsisRunIndex(runIndex);
     }
 }
 
@@ -3334,7 +3422,6 @@ SkRect TextLine::generatePaintRegion(SkScalar x, SkScalar y)
     SkRect rect = getAllShadowsRect(x, y);
     paintRegion.join(rect);
 
-    // textblob
     this->ensureTextBlobCachePopulated();
     for (auto& record : fTextBlobCache) {
         rect = GetTextBlobSkTightBound(record.fBlob, x + record.fOffset.fX, y + record.fOffset.fY, record.fClipRect);
