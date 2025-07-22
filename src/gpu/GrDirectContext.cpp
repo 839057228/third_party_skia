@@ -211,6 +211,12 @@ void GrDirectContext::freeGpuResources() {
     fResourceCache->purgeUnlockedResources();
 }
 
+#ifdef OHOS_SUPPORT
+void GrDirectContext::freeCpuCache() {
+    fStrikeCache->freeAll();
+}
+#endif
+
 bool GrDirectContext::init() {
     ASSERT_SINGLE_OWNER
     if (!fGpu) {

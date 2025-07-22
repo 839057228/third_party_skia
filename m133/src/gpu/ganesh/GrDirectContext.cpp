@@ -241,6 +241,12 @@ void GrDirectContext::freeGpuResources() {
     fResourceCache->purgeUnlockedResources(GrPurgeResourceOptions::kAllResources);
 }
 
+#ifdef ENABLE_TEXT_ENHANCE
+void GrDirectContext::freeCpuCache() {
+    fStrikeCache->freeAll();
+}
+#endif
+
 bool GrDirectContext::init() {
     ASSERT_SINGLE_OWNER
     if (!fGpu) {

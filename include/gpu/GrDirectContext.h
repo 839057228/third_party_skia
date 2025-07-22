@@ -263,6 +263,14 @@ public:
      */
     void freeGpuResources();
 
+#ifdef OHOS_SUPPORT
+    /**
+     * Frees CPU cache created by the context. Can be called to reduce CPU memory
+     * pressure.
+     */
+    void freeCpuCache();
+#endif
+
     /**
      * Purge GPU resources that haven't been used in the past 'msNotUsed' milliseconds or are
      * otherwise marked for deletion, regardless of whether the context is under budget.
