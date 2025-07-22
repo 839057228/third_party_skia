@@ -167,6 +167,7 @@ private:
         kTexture_SpecialIntrinsic,
 #ifdef SKSL_EXT
         kTextureSize_SpecialIntrinsic,
+        kSampleGather_SpecialIntrinsic,
         kNonuniformEXT_SpecialIntrinsic,
 #endif
     };
