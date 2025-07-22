@@ -209,6 +209,7 @@ void SPIRVCodeGenerator::setupIntrinsics() {
                                                                       SpvOpUndef);
 #ifdef SKSL_EXT
     fIntrinsicMap[k_textureSize_IntrinsicKind] = SPECIAL(TextureSize);
+    fIntrinsicMap[k_sampleGather_IntrinsicKind] = SPECIAL(SampleGather);
     fIntrinsicMap[k_nonuniformEXT_IntrinsicKind] = SPECIAL(NonuniformEXT);
 #endif
 // interpolateAt* not yet supported...
@@ -1282,6 +1283,21 @@ SpvId SPIRVCodeGenerator::writeSpecialIntrinsic(const FunctionCall& c, SpecialIn
             SpvId lod = this->writeExpression(*arguments[1], out);
             this->writeInstruction(SpvOpImage, imageType, image, sampledImage, out);
             this->writeInstruction(SpvOpImageQuerySizeLod, dimsType, result, image, lod, out);
+            break;
+        }
+        case kSampleGather_SpecialIntrinsic: {
+            SpvOp_ op = SpvOpImageGather;
+            SpvId type = this->getType(callType);
+            SpvId sampler = this->writeExpression(*arguments[0], out);
+            SpvId uv = this->writeExpression(*arguments[1], out);
+            SpvId comp;
+            if (arguments.size() == 3) {
+                comp = this->writeExpression(*arguments[2], out);
+            } else {
+                SkASSERT(arguments.size() == 2);
+                comp = this->writeLiteral(0, *fContext.fTypes.fInt);
+            }
+            this->writeInstruction(op, type, result, sampler, uv, comp, out);
             break;
         }
         case kNonuniformEXT_SpecialIntrinsic: {
