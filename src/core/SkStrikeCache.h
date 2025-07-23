@@ -180,10 +180,6 @@ public:
     // SkTraceMemoryDump interface.
     static void DumpMemoryStatistics(SkTraceMemoryDump* dump);
 
-#ifdef OHOS_SUPPORT
-    static void RemoveStrikeByHash(uint32_t hash);
-    void removeStrikeByHash(uint32_t hash) SK_EXCLUDES(fLock);
-#endif
     void purgeAll() SK_EXCLUDES(fLock); // does not change budget
 
     int getCacheCountLimit() const SK_EXCLUDES(fLock);

@@ -7,7 +7,6 @@
 
 #include "include/core/SkFontMetrics.h"
 #include "include/core/SkFontMgr.h"
-#include "include/core/SkGraphics.h"
 #include "include/core/SkStream.h"
 #include "include/core/SkTypeface.h"
 #include "include/private/SkMutex.h"
@@ -30,14 +29,10 @@ SkTypeface::SkTypeface(const SkFontStyle& style, bool isFixedPitch)
     : fUniqueID(SkTypefaceCache::NewFontID()), fStyle(style), fIsFixedPitch(isFixedPitch) { }
 
 #ifdef OHOS_SUPPORT
-#include "src/core/SkStrikeCache.h"
-
 std::function<void(uint32_t)> SkTypeface::fTypefaceDestroyed = nullptr;
 SkTypeface::~SkTypeface() {
     if (fTypefaceDestroyed) {
         fTypefaceDestroyed(uniqueID());
-    } else {
-        SkStrikeCache::RemoveStrikeByHash(GetHash());
     }
 }
 

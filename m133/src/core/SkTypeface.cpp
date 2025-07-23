@@ -55,7 +55,6 @@
 #include <mutex>
 #include "src/core/SkChecksum.h"
 #include "src/core/SkLRUCache.h"
-#include "src/core/SkStrikeCache.h"
 #endif
 
 using namespace skia_private;
@@ -68,8 +67,6 @@ std::function<void(uint32_t)> SkTypeface::fTypefaceDestroyed = nullptr;
 SkTypeface::~SkTypeface() {
     if (fTypefaceDestroyed) {
         fTypefaceDestroyed(uniqueID());
-    } else {
-        SkStrikeCache::RemoveStrikeByHash(GetHash());
     }
 }
 void SkTypeface::RegisterOnTypefaceDestroyed(std::function<void(uint32_t)> cb) {

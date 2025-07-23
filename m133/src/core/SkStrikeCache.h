@@ -63,10 +63,6 @@ public:
     // SkTraceMemoryDump interface.
     static void DumpMemoryStatistics(SkTraceMemoryDump* dump);
 
-#ifdef ENABLE_TEXT_ENHANCE
-    static void RemoveStrikeByHash(uint32_t hash);
-    void removeStrikeByHash(uint32_t hash) SK_EXCLUDES(fLock);
-#endif
     void purgeAll() SK_EXCLUDES(fLock); // does not change budget
     void purgePinned(size_t minBytesNeeded = 0) SK_EXCLUDES(fLock);
 
