@@ -4664,7 +4664,7 @@ ohos_static_library("sksl_ext_static") {
       "-Wno-ignored-attributes",
       "-ffunction-sections",
       "-fdata-sections",
-      "-fvisibility=hidden",
+      # "-fvisibility=hidden",
       "-fno-unwind-tables",
       "-fno-asynchronous-unwind-tables",
     ]
