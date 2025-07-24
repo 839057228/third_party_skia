@@ -9,6 +9,7 @@
 #define SkTypeface_DEFINED
 
 #ifdef OHOS_SUPPORT
+#include <functional>
 #include <vector>
 #endif
 
