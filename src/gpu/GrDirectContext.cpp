@@ -213,6 +213,12 @@ void GrDirectContext::freeGpuResources() {
 
 #ifdef OHOS_SUPPORT
 void GrDirectContext::freeCpuCache() {
+    ASSERT_SINGLE_OWNER
+
+    if (this->abandoned() || fStrikeCache == nullptr) {
+        return;
+    }
+
     fStrikeCache->freeAll();
 }
 #endif

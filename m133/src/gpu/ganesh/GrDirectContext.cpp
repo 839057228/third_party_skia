@@ -243,6 +243,12 @@ void GrDirectContext::freeGpuResources() {
 
 #ifdef ENABLE_TEXT_ENHANCE
 void GrDirectContext::freeCpuCache() {
+    ASSERT_SINGLE_OWNER
+
+    if (this->abandoned() || fStrikeCache == nullptr) {
+        return;
+    }
+
     fStrikeCache->freeAll();
 }
 #endif
