@@ -57,8 +57,13 @@
 #include "dng_types.h"  // NO_G3_REWRITE
 #include "dng_utils.h"  // NO_G3_REWRITE
 
+#ifdef USE_SYSTEM_EXTERNALS
+#include "piex.h"  // NO_G3_REWRITE
+#include "piex_types.h"  // NO_G3_REWRITE
+#else
 #include "src/piex.h"  // NO_G3_REWRITE
 #include "src/piex_types.h"  // NO_G3_REWRITE
+#endif
 
 using namespace skia_private;
 
