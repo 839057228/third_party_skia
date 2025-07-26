@@ -29,6 +29,22 @@
 #include "webp/decode.h"
 #include "webp/demux.h"
 #include "webp/encode.h"
+#include "plugin/hispeed_plugin.h"
+
+#ifdef USE_HISPEED_PLUGIN
+
+struct HispeedPluginLoader {
+    HispeedPluginLoader() {
+        WebPLoadHispeedPlugin();
+    }
+
+    ~HispeedPluginLoader() {
+        WebPUnloadHispeedPlugin();
+    }
+};
+
+static HispeedPluginLoader hispeedPluginLoader;
+#endif
 
 bool SkWebpCodec::IsWebp(const void* buf, size_t bytesRead) {
     // WEBP starts with the following:
