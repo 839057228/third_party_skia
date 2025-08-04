@@ -1664,7 +1664,10 @@ optional("gpu") {
   }
 
   if (is_ohos) {
-    external_deps += [ "hitrace:hitrace_meter" ]
+    external_deps += [
+      "hilog:libhilog",
+      "hitrace:hitrace_meter",
+    ]
     if (!build_ohos_sdk && !is_arkui_x) {
       external_deps += [ "init:libbegetutil" ]
     }

@@ -7,6 +7,7 @@
 
 #include "src/gpu/ganesh/GrDrawOpAtlas.h"
 
+#include "include/core/SkLog.h"
 #include "include/core/SkRect.h"
 #include "include/gpu/GpuTypes.h"
 #include "include/gpu/ganesh/GrTypes.h"
@@ -146,7 +147,7 @@ GrDrawOpAtlas::GrDrawOpAtlas(GrProxyProvider* proxyProvider, const GrBackendForm
     SkASSERT(fPlotHeight * numPlotsY == fTextureHeight);
 
     fNumPlots = numPlotsX * numPlotsY;
-    SkDebugf(
+    SK_LOGD(
         "Texture[Width:%{public}d, Height:%{public}d, MaxPage:%{public}d], "
         "Plot[Width:%{public}d, Height:%{public}d].",
         fTextureWidth, fTextureHeight, fMaxPages, fPlotWidth, fPlotHeight
