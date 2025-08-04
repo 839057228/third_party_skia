@@ -19,8 +19,8 @@
 #include "webp/config.h"
 #endif
 
-#include "../imageio/imageio_util.h"
-#include "./unicode.h"
+#include "imageio/imageio_util.h"
+#include "unicode.h"
 #include "webp/decode.h"
 #include "webp/format_constants.h"
 #include "webp/mux_types.h"

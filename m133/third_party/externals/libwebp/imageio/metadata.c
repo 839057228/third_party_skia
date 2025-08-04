@@ -10,7 +10,7 @@
 //  Metadata types and functions.
 //
 
-#include "./metadata.h"
+#include "metadata.h"
 
 #include <stdlib.h>
 #include <string.h>

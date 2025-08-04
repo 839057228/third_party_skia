@@ -8,6 +8,6 @@
 // IWYU pragma: private, include "png.h"
 
 // IWYU pragma: begin_exports
-#include "../externals/libpng/scripts/pnglibconf.h.prebuilt"
+#include "scripts/pnglibconf.h.prebuilt"
 // IWYU pragma: end_exports
 #undef PNG_READ_OPT_PLTE_SUPPORTED

@@ -20,9 +20,9 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-#include "./img_alpha.h"
-#include "./img_grid.h"
-#include "./img_peak.h"
+#include "tests/fuzzer/img_alpha.h"
+#include "tests/fuzzer/img_grid.h"
+#include "tests/fuzzer/img_peak.h"
 #include "src/dsp/dsp.h"
 #include "src/webp/encode.h"
 

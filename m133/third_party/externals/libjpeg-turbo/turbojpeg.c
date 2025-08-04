@@ -38,11 +38,11 @@
 #include <jerror.h>
 #include <setjmp.h>
 #include <errno.h>
-#include "./turbojpeg.h"
-#include "./tjutil.h"
+#include "turbojpeg.h"
+#include "tjutil.h"
 #include "transupp.h"
-#include "./jpegcomp.h"
-#include "./cdjpeg.h"
+#include "jpegcomp.h"
+#include "cdjpeg.h"
 
 extern void jpeg_mem_dest_tj(j_compress_ptr, unsigned char **, unsigned long *,
                              boolean);

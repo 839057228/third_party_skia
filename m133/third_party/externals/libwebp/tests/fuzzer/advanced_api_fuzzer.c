@@ -17,7 +17,7 @@
 #include <stdint.h>
 #include <string.h>
 
-#include "./fuzz_utils.h"
+#include "fuzz_utils.h"
 #include "src/utils/rescaler_utils.h"
 #include "src/webp/decode.h"
 

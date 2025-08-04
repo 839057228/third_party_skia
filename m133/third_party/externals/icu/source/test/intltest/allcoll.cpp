@@ -17,7 +17,7 @@
 #include "allcoll.h"
 #include "cmemory.h"
 #include "sfwdchit.h"
-#include "../cintltst/calldata.h"
+#include "cintltst/calldata.h"
 
 
 CollationDummyTest::CollationDummyTest()

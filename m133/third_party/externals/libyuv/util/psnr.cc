@@ -8,7 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#include "./psnr.h"  // NOLINT
+#include "psnr.h"  // NOLINT
 
 #ifdef _OPENMP
 #include <omp.h>

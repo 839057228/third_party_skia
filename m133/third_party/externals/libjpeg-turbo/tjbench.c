@@ -38,8 +38,8 @@
 #include <errno.h>
 #include <limits.h>
 #include <cdjpeg.h>
-#include "./tjutil.h"
-#include "./turbojpeg.h"
+#include "tjutil.h"
+#include "turbojpeg.h"
 
 
 #define THROW(op, err) { \

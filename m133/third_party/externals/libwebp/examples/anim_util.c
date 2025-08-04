@@ -9,7 +9,7 @@
 //
 // Utilities for animated images
 
-#include "./anim_util.h"
+#include "anim_util.h"
 
 #include <assert.h>
 #include <math.h>
@@ -22,10 +22,10 @@
 #include "webp/format_constants.h"
 #include "webp/decode.h"
 #include "webp/demux.h"
-#include "../imageio/imageio_util.h"
-#include "./gifdec.h"
-#include "./unicode.h"
-#include "./unicode_gif.h"
+#include "imageio/imageio_util.h"
+#include "gifdec.h"
+#include "unicode.h"
+#include "unicode_gif.h"
 
 #if defined(_MSC_VER) && _MSC_VER < 1900
 #define snprintf _snprintf

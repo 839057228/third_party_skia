@@ -10,7 +10,7 @@
 //  Utility functions used by the example programs.
 //
 
-#include "./example_util.h"
+#include "example_util.h"
 
 #include <assert.h>
 #include <stdio.h>
@@ -18,7 +18,7 @@
 #include <string.h>
 
 #include "webp/mux_types.h"
-#include "../imageio/imageio_util.h"
+#include "imageio/imageio_util.h"
 
 //------------------------------------------------------------------------------
 // String parsing

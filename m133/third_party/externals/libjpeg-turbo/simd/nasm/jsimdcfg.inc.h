@@ -12,10 +12,10 @@
 
 #define JPEG_INTERNALS
 
-#include "../jpeglib.h"
-#include "../jconfig.h"
-#include "../jmorecfg.h"
-#include "jsimd.h"
+#include "jpeglib.h"
+#include "jconfig.h"
+#include "jmorecfg.h"
+#include "simd/jsimd.h"
 
 ;
 ; -- jpeglib.h

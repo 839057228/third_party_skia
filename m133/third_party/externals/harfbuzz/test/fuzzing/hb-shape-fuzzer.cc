@@ -6,7 +6,7 @@
 #include <stdlib.h>
 
 #define TEST_OT_FACE_NO_MAIN 1
-#include "../api/test-ot-face.c"
+#include "api/test-ot-face.c"
 #undef TEST_OT_FACE_NO_MAIN
 
 extern "C" int LLVMFuzzerTestOneInput (const uint8_t *data, size_t size)
