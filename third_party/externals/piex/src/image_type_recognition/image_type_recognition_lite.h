@@ -28,6 +28,7 @@
 #include <stddef.h>
 
 #include "src/binary_parse/range_checked_byte_ptr.h"
+#include "third_party/externals/piex/src/binary_parse/range_checked_byte_ptr.h"
 
 namespace piex {
 namespace image_type_recognition {
