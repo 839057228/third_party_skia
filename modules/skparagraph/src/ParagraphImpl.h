@@ -136,6 +136,11 @@ public:
 
 #ifdef OHOS_SUPPORT
     TextRange getEllipsisTextRange() override;
+<<<<<<< HEAD
+=======
+    bool isRunCombinated() const override { return fRuns.size() < fTextStyles.size(); }
+    std::string GetDumpInfo() const override;
+>>>>>>> c3f198ccba (modify review comments)
 #endif
 
     TextLine& addLine(SkVector offset, SkVector advance,
@@ -407,6 +412,7 @@ private:
     TextBox getEmptyTextRect(RectHeightStyle rectHeightStyle) const;
     size_t prefixByteCountUntilChar(size_t index);
     void copyProperties(const ParagraphImpl& source);
+    std::string_view GetState() const;
 #endif
 
     // Input
