@@ -537,6 +537,8 @@ skia_skgpu_v1_sources = [
   "$_src/gpu/ops/GrSimpleMeshDrawOpHelper.h",
   "$_src/gpu/ops/GrSimpleMeshDrawOpHelperWithStencil.cpp",
   "$_src/gpu/ops/GrSimpleMeshDrawOpHelperWithStencil.h",
+  "$_src/gpu/ops/HpsEffectOP.cpp",
+  "$_src/gpu/ops/HpsEffectOP.h",
   "$_src/gpu/ops/LatticeOp.cpp",
   "$_src/gpu/ops/LatticeOp.h",
   "$_src/gpu/ops/OpsTask.cpp",

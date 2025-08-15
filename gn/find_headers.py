@@ -60,6 +60,7 @@ with open(skia_h, 'w') as f:
     f.write('#include "third_party/skia/include/core/SkFontStyle.h"\n')
     f.write('#include "third_party/skia/include/core/SkFontTypes.h"\n')
     f.write('#include "third_party/skia/include/core/SkGraphics.h"\n')
+    f.write('#include "third_party/skia/include/core/SkHpsEffectTypes.h"\n')
     f.write('#include "third_party/skia/include/core/SkICC.h"\n')
     f.write('#include "third_party/skia/include/core/SkImage.h"\n')
     f.write('#include "third_party/skia/include/core/SkImageEncoder.h"\n')

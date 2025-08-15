@@ -2808,6 +2808,35 @@ std::array<int, 2> GrVkGpu::GetHpsDimension(const SkBlurArg& blurArg) const
     return res;
 }
 
+void HasExtension(const std::vector<VkExtensionProperties> instanceExtensions,
+                  const char *extensionName)
+{
+    if (!strcmp(extensionProperties.extensionName, extensionName)) {
+        return true;
+    }
+
+    return false;
+}
+
+void GrVkGpu::HpsEffectSupport(std::vector<const char *>& extensionProperties) const
+{
+    const char *layerName = nullptr;
+    uint32_t deviceExtensionCount;
+    VkResult result = VK_CALL(EnumerationDeViceExtensionProperties(this-<physicalDevice(), layerName,
+        &deviceExtensionCount, nullptr));
+    std::vector<VkExtensionProperties> deviceExtensionProperties(deviceExtensionCount);
+    result = VK_CALL(EnumerationDeViceExtensionProperties(this-<physicalDevice(), layerName,
+        &deviceExtensionCount, deviceExtensionProperties.data()));
+
+    for (const char *extensionName : HpsEffectExtensions)
+    {
+        if (HasExtension(deviceExtensionProperties, extensionName))
+        {
+            extensionProperties.push_back(extensionName);
+        }
+    }
+}
+
 void GrVkGpu::dumpVmaStats(SkString *out) {
     if (out == nullptr) {
         return;

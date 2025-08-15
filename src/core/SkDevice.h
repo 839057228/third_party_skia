@@ -9,6 +9,7 @@
 #define SkDevice_DEFINED
 
 #include "include/core/SkBlurTypes.h"
+#include "include/core/SkHpsEffectTypes.h"
 #include "include/core/SkCanvas.h"
 #include "include/core/SkColor.h"
 #include "include/core/SkRefCnt.h"
@@ -333,6 +334,8 @@ protected:
 
     virtual bool drawBlurImage(const SkImage* image, const SkBlurArg& blurArg) = 0;
 
+    virtual bool drawHpsEffectImage(const SkImage* image, const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect) = 0;
+
     virtual sk_sp<SkSpecialImage> makeSpecial(const SkBitmap&);
     virtual sk_sp<SkSpecialImage> makeSpecial(const SkImage*);
 
@@ -542,6 +545,9 @@ protected:
                            const SkSamplingOptions&, const SkPaint&) override {}
 
     bool drawBlurImage(const SkImage* image, const SkBlurArg& blurArg) override { return false; }
+
+    bool drawHpsEffectImage(const SkImage* image,
+        const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect) override { return false; }
 
     void onDrawGlyphRunList(const SkGlyphRunList& glyphRunList, const SkPaint& paint) override {}
 

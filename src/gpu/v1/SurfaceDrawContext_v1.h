@@ -9,6 +9,7 @@
 #define SurfaceDrawContext_v1_DEFINED
 
 #include "include/core/SkBlurTypes.h"
+#include "include/core/SkHpsEffectTypes.h"
 #include "include/core/SkCanvas.h"
 #include "include/core/SkDrawable.h"
 #include "include/core/SkRefCnt.h"
@@ -647,6 +648,8 @@ public:
     void setStencilRef(uint32_t stencilRef) { fStencilRef = stencilRef; }
     void resetStencilRef() { fStencilRef = UINT32_MAX; }
 #endif
+
+    bool drawHpsEffectImage(GrSurfaceProxyView proxyView, const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect);
 
 private:
     enum class QuadOptimization;

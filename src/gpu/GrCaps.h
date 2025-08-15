@@ -518,6 +518,7 @@ public:
 #endif
 
     virtual bool supportsHpsBlur(const GrSurfaceProxyView* proxyViewPtr) const { return false; }
+    virtual bool supportsHpsFeature(const GrSurfaceProxyView* proxyViewPtr) const { return false; }
 
 #ifdef SUPPORT_OPAQUE_OPTIMIZATION
     virtual bool supportsOpaqueRegion() const { return false; }

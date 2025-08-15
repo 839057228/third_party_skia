@@ -9,6 +9,7 @@
 #define SkNoDrawCanvas_DEFINED
 
 #include "include/core/SkBlurTypes.h"
+#include "include/core/SkHpsEffectTypes.h"
 #include "include/core/SkCanvas.h"
 #include "include/core/SkCanvasVirtualEnforcer.h"
 
@@ -75,6 +76,9 @@ protected:
                                SrcRectConstraint) override {}
 
     bool onDrawBlurImage(const SkImage* image, const SkBlurArg& blurArg) override { return false; }
+
+    bool onDrawHpsEffectImage(const SkImage* image,
+        const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect) override { return false; }
 
 private:
     using INHERITED = SkCanvasVirtualEnforcer<SkCanvas>;

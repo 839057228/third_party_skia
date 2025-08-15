@@ -2859,4 +2859,8 @@ bool SkCanvas::onDrawBlurImage(const SkImage* image, const SkBlurArg& blurArg)
     return this->topDevice()->drawBlurImage(image, blurArg);
 }
 
+bool SkCanvas::onDrawHpsEffectImage(const SkImage* image, const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect)
+{
+    return this->topDevice()->drawHpsEffectImage(image, hpsEffect);
+}
 ///////////////////////////////////////////////////////////////////////////////////////////////////

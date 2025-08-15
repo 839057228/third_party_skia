@@ -382,3 +382,14 @@ bool SkNWayCanvas::onDrawBlurImage(const SkImage* image, const SkBlurArg& blurAr
     result |= this->INHERITED::onDrawBlurImage(image, blurArg);
     return result;
 }
+
+bool SkNWayCanvas::onDrawHpsEffectImage(const SkImage* image, const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect)
+{
+    Iter iter(fList);
+    bool result = false;
+    while (iter.next()) {
+        result |= iter->drawHpsEffectImage(image, hpsEffect);
+    }
+    result |= this->INHERITED::onDrawHpsEffectImage(image, hpsEffect);
+    return result;
+}

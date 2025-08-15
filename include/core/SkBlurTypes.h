@@ -8,6 +8,7 @@
 #ifndef SkBlurTypes_DEFINED
 #define SkBlurTypes_DEFINED
 
+#include "include/core/SkHpsEffectTypes.h"
 #include "include/core/SkRect.h"
 #include "include/core/SkScalar.h"
 #include "include/core/SkTypes.h"
@@ -29,20 +30,21 @@ typedef struct SkOriginInfo {
 } SkOriginInfo;
 
 //for huawei hps blur
-struct SkBlurArg {
-    SkRect srcRect;
-    SkRect dstRect;
+class SkBlurArg : public SkHpsArg{
+public:
     SkScalar sigma { 1E-6 };
     float saturation { 1.0 };
     float brightness { 1.0 };
     SkBlurArg(const SkRect& srcRect, const SkRect& dstRect, const SkScalar& sigma,
-        float saturation, float brightness)
+        float saturation, float brightness) : SkHpsArg(srcRect, dstRect)
     {
-        this->srcRect = srcRect;
-        this->dstRect = dstRect;
         this->sigma = sigma;
         this->saturation = saturation;
         this->brightness = brightness;
+    }
+    SkHpsEffect GetEffectType()
+    {
+        return SkHpsEffect::BLUR;
     }
 };
 

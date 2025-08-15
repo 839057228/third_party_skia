@@ -10,6 +10,7 @@
 
 #include "include/core/SkBitmap.h"
 #include "include/core/SkBlurTypes.h"
+#include "include/core/SkHpsEffectTypes.h"
 #include "include/core/SkCanvas.h"
 #include "include/core/SkColor.h"
 #include "include/core/SkImageInfo.h"
@@ -137,6 +138,9 @@ protected:
                     const SkSamplingOptions&, const SkPaint&);
 
     bool drawBlurImage(const SkImage* image, const SkBlurArg& blurArg) override { return false; }
+
+    bool drawHpsEffectImage(const SkImage* image,
+        const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect) override { return false; }
 
 private:
     friend class SkCanvas;

@@ -9,6 +9,7 @@
 #define SkClipStackDevice_DEFINED
 
 #include "include/core/SkBlurTypes.h"
+#include "include/core/SkHpsEffectTypes.h"
 #include "src/core/SkClipStack.h"
 #include "src/core/SkDevice.h"
 
@@ -38,6 +39,9 @@ protected:
     SkIRect onDevClipBounds() const override;
 
     bool drawBlurImage(const SkImage* image, const SkBlurArg& blurArg) override { return false; }
+
+    bool drawHpsEffectImage(const SkImage* image,
+        const std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect) override { return false; }
 
 private:
     enum {

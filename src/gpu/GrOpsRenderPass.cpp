@@ -71,6 +71,12 @@ void GrOpsRenderPass::drawBlurImage(const GrSurfaceProxyView& proxyView, SkBlurA
     this->onDrawBlurImage(proxyView, blurArg);
 }
 
+void GrOpsRenderPass::drawHpsEffectImage(const GrSurfaceProxyView& proxyView,
+    std::vector<std::shared_ptr<SkHpsArg>>& hpsEffect)
+{
+    this->onDrawHpsEffectImage(proxyView, hpsEffect);
+}
+
 #ifdef SUPPORT_OPAQUE_OPTIMIZATION
 void GrOpsRenderPass::setOpaqueRegion(uint32_t opaqueRegionCount, const SkIRect* region)
 {
