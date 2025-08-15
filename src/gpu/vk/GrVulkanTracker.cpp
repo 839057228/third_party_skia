@@ -17,9 +17,11 @@
 #include "include/gpu/vk/GrVulkanTrackerInterface.h"
 #include "src/gpu/vk/GrVkImage.h"
 #include <deque>
+#include <parameters.h>
 
 static thread_local ParallelDebug::VkImageInvokeRecord CALLER_;
 static thread_local std::deque<ParallelDebug::VkImageDestroyRecord> DELETE_;
+static constexpr size_t DESTROY_RECORD_CAPACITY = 100;
 static std::atomic<int64_t> count;
 
 static inline int64_t GetNanoSecords()
@@ -27,6 +29,13 @@ static inline int64_t GetNanoSecords()
     struct timespec ts {};
     clock_gettime(CLOCK_REALTIME, &ts);
     return ts.tv_sec * 100000000LL + ts.tv_nsec;
+}
+
+bool ParallelDebug::IsVkImageDfxEnabled()
+{
+    static const bool dfxEnabled =
+        std::atoi(OHOS::system::GetParameter("persist.sys.graphic.openVkImageMemoryDfx", "0").c_str()) != 0;
+    return dfxEnabled;
 }
 
 uint64_t ParallelDebug::GetNodeId()
@@ -61,9 +70,11 @@ void ParallelDebug::VkImageDestroyRecord::Record(VkImage image,
                                                 const ParallelDebug::VkImageInvokeRecord* call,
                                                 VkDeviceMemory fMemory)
 {
-    static constexpr size_t N = 100;
+    if (call == nullptr) {
+        return;
+    }
     DELETE_.push_back({image, borrow, *call, fMemory, GetNanoSecords()});
-    if (DELETE_.size() > N) {
+    if (DELETE_.size() > DESTROY_RECORD_CAPACITY) {
         DELETE_.pop_front();
     }
 }
