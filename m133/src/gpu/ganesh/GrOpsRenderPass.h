@@ -149,6 +149,10 @@ public:
      */
     void executeDrawable(std::unique_ptr<SkDrawable::GpuDrawHandler>);
 
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+    void setOpaqueRegion(uint32_t opaqueRegionCount, const SkIRect* region);
+#endif
+
 protected:
     GrOpsRenderPass() : fOrigin(kTopLeft_GrSurfaceOrigin), fRenderTarget(nullptr) {}
 
@@ -210,6 +214,9 @@ private:
     virtual void onClear(const GrScissorState&, std::array<float, 4> color) = 0;
     virtual void onClearStencilClip(const GrScissorState&, bool insideStencilMask) = 0;
     virtual void onExecuteDrawable(std::unique_ptr<SkDrawable::GpuDrawHandler>) {}
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+    virtual void onSetOpaqueRegion(uint32_t opaqueRegionCount, const SkIRect* region) {};
+#endif
 
     enum class DrawPipelineStatus {
         kOk = 0,

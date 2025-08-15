@@ -69,7 +69,12 @@ public:
                             SkBlendMode,
                             GrAAType,
                             DrawQuad*,
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+                            const SkRect* subset = nullptr,
+                            bool supportOpaqueOpt = false);
+#else
                             const SkRect* subset = nullptr);
+#endif
 
     // Automatically falls back to using one FillRectOp per entry if dynamic states are not
     // supported, or if the blend mode is not src-over. 'cnt' is the size of the entry array.

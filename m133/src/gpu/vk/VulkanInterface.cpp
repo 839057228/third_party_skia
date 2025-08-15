@@ -172,6 +172,9 @@ VulkanInterface::VulkanInterface(VulkanGetProc getProc,
     ACQUIRE_PROC(CmdNextSubpass, VK_NULL_HANDLE, device);
     ACQUIRE_PROC(CmdEndRenderPass, VK_NULL_HANDLE, device);
     ACQUIRE_PROC(CmdExecuteCommands, VK_NULL_HANDLE, device);
+#ifdef SUPPORT_OPAQUE_OPTIMIZATION
+    ACQUIRE_PROC(CmdSetOpaqueRegionHUAWEI, VK_NULL_HANDLE, device);
+#endif
 
     // Functions for VK_KHR_get_physical_device_properties2
     if (physicalDeviceVersion >= VK_MAKE_VERSION(1, 1, 0)) {
