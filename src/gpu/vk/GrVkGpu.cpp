@@ -2757,7 +2757,7 @@ void GrVkGpu::dumpVkImageDfx(const std::string& errorCategory) {
     dumpDeviceFaultInfo(errorCategory);
     auto context = getContext();
     if (context == nullptr) {
-        SK_LOGE("GrVkGpu::dumpVkImageDfx %{public}s context nullptr", errorCategory.c_str());
+        SK_LOGE("GrVkGpu::dumpVkImageDfx %{public}s context is nullptr", errorCategory.c_str());
         return;
     }
     std::stringstream dump;
@@ -2769,13 +2769,13 @@ void GrVkGpu::dumpVkImageDfx(const std::string& errorCategory) {
 }
 #endif
 
-void GrVkGpu::reportVulkanError(const std::string& errorCategory) {
+void GrVkGpu::processVulkanError(const std::string& errorCategory) {
     auto context = getContext();
     if (context == nullptr) {
-        SK_LOGE("GrVkGpu::reportVulkanError %{public}s context nullptr", errorCategory.c_str());
+        SK_LOGE("GrVkGpu::processVulkanError %{public}s context is nullptr", errorCategory.c_str());
         return;
     }
-    SK_LOGE("GrVkGpu::reportVulkanError report %{public}s", errorCategory.c_str());
+    SK_LOGE("GrVkGpu::processVulkanError %{public}s", errorCategory.c_str());
     context->processVulkanError();
 }
 
@@ -2799,20 +2799,20 @@ bool GrVkGpu::checkVkResult(VkResult result) {
             }
 #endif
             fDeviceIsLost = true;
-            reportVulkanError("VK_ERROR_DEVICE_LOST");
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
             dumpVkImageDfx("VK_ERROR_DEVICE_LOST");
 #endif
+            processVulkanError("VK_ERROR_DEVICE_LOST");
             return false;
         case VK_ERROR_OUT_OF_DEVICE_MEMORY:
         case VK_ERROR_OUT_OF_HOST_MEMORY:
             this->setOOMed();
             return false;
         case VK_HUAWEI_GPU_ERROR_RECOVER:
-            reportVulkanError("VK_HUAWEI_GPU_ERROR_RECOVER");
 #ifdef SKIA_DFX_FOR_RECORD_VKIMAGE
             dumpVkImageDfx("VK_HUAWEI_GPU_ERROR_RECOVER");
 #endif
+            processVulkanError("VK_HUAWEI_GPU_ERROR_RECOVER");
             return true;
         default:
             return false;

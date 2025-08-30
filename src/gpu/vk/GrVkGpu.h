@@ -416,7 +416,7 @@ private:
     void dumpDeviceFaultInfo(const std::string& errorCategory);
     void dumpVkImageDfx(const std::string& errorCategory);
 #endif
-    void reportVulkanError(const std::string& errorCategory);
+    void processVulkanError(const std::string& errorCategory);
 
     sk_sp<const GrVkInterface>                            fInterface;
     sk_sp<GrVkMemoryAllocator>                            fMemoryAllocator;
