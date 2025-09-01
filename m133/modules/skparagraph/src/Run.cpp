@@ -442,7 +442,9 @@ SkScalar Run::usingAutoSpaceWidth(const Cluster& cluster) const
 void Run::copyTo(RSTextBlobBuilder& builder, size_t pos, size_t size) const {
     SkASSERT(pos + size <= this->size());
     const auto& blobBuffer = builder.AllocRunPos(fFont, SkToInt(size));
-    if (!blobBuffer.glyphs || !fGlyphs.data()) {
+    if (!blobBuffer.glyphs || !fGlyphs.data() || pos + size > this->size()) {
+        TEXT_LOGE("Failed to copy run, target %{public}p source %{public}p copy pos %{public}zu size %{public}zu",
+            blobBuffer.glyphs, fGlyphs.data(), pos, size);
         return;
     }
 
@@ -471,7 +473,9 @@ void Run::copyTo(RSTextBlobBuilder& builder,
                  size_t size) const {
     SkASSERT(pos + size <= this->size());
     auto& blobBuffer = builder.AllocRunRSXform(fFont, SkToInt(size));
-    if (!blobBuffer.glyphs || !fGlyphs.data()) {
+    if (!blobBuffer.glyphs || !fGlyphs.data() || (pos + size > this->size())) {
+        TEXT_LOGE("Failed to copy run, target %{public}p source %{public}p copy pos %{public}zu size %{public}zu",
+            blobBuffer.glyphs, fGlyphs.data(), pos, size);
         return;
     }
 
