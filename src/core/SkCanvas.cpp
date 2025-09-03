@@ -2345,12 +2345,14 @@ void SkCanvas::drawImageRect(const SkImage* image, const SkRect& src, const SkRe
     if (!fillable(dst) || !fillable(src)) {
         return;
     }
+    HITRACE_OHOS_NAME_ALWAYS("oldSkia drawImageRect");
     this->onDrawImageRect2(image, src, dst, sampling, paint, constraint);
 }
 
 void SkCanvas::drawImageRect(const SkImage* image, const SkRect& dst,
                              const SkSamplingOptions& sampling, const SkPaint* paint) {
     RETURN_ON_NULL(image);
+    HITRACE_OHOS_NAME_ALWAYS("oldSkia drawImageRect");
     this->drawImageRect(image, SkRect::MakeIWH(image->width(), image->height()), dst, sampling,
                         paint, kFast_SrcRectConstraint);
 }
