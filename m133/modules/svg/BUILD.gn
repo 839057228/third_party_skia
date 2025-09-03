@@ -28,6 +28,7 @@ if (skia_enable_svg && skia_use_expat) {
     if (use_oh_skia) {
       configs += [ "../../:skia_wno" ]
     }
+    defines = [ "ENABLE_TEXT_ENHANCE" ]
   }
 
   if (skia_enable_tools) {
