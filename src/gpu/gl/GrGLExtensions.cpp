@@ -101,6 +101,7 @@ bool GrGLExtensions::init(GrGLStandard standard,
         fStrings.push_back_n(extensionCnt);
         for (int i = 0; i < extensionCnt; ++i) {
             const char* ext = (const char*) getStringi(GR_GL_EXTENSIONS, i);
+            if(ext == nullptr)continue;
             fStrings[i] = ext;
         }
     } else {
