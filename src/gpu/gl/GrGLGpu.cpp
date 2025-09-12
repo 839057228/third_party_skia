@@ -1505,7 +1505,7 @@ sk_sp<GrTexture> GrGLGpu::onCreateCompressedTexture(SkISize dimensions,
                                                 GrProtected isProtected,
                                                 OH_NativeBuffer* nativeBuffer,
                                                 size_t bufferSize) {
-    SkASSERT(!"unimplemented");
+    SkASSERT(false && "unimplemented");
     return nullptr;
 }
 

@@ -512,7 +512,7 @@ SkTSect::SkTSect(const SkTCurve& c
 {
     this->resetRemovedEnds();
     fHead = this->addOne();
-    SkDEBUGCODE(fHead->debugSetGlobalState(debugGlobalState));
+    SkDEBUGCODE(fHead->debugSetGlobalState(fDebugGlobalState));
     fHead->init(c);
 }
 

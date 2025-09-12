@@ -87,9 +87,10 @@ void OneLineShaper::printState() {
                     resolved.fText.start, resolved.fText.end);
             continue;
         }
+
         SkString name("???");
-        if (resolved.fRun->fFont.getTypeface() != nullptr) {
-            resolved.fRun->fFont.getTypeface()->getFamilyName(&name);
+        if (resolved.fRun->fFont.GetTypeface() != nullptr) {
+            name = SkString{resolved.fRun->fFont.GetTypeface()->GetFamilyName()};
         }
         SkDebugf("[%zu:%zu) ", resolved.fGlyphs.start, resolved.fGlyphs.end);
         SkDebugf("[%zu:%zu) with %s\n",
