@@ -7,18 +7,6 @@ assert(is_fuchsia)
 import("${skia_root_dir}/build/fuchsia/sdk.gni")
 
 fuchsia_sdk_manifest_exists = false
-if (is_fuchsia && using_fuchsia_sdk) {
-  manifest_exists = exec_script("${skia_root_dir}/build/fuchsia/file_exists",
-                                [
-                                  "-file_name",
-                                  rebase_path(fuchsia_sdk_manifest_path),
-                                ],
-                                "list lines",
-                                [ "${skia_root_dir}/build/fuchsia/file_exists" ])
-  if (manifest_exists == [ "true" ]) {
-    fuchsia_sdk_manifest_exists = true
-  }
-}
 
 group("fuchsia") {
   if (fuchsia_sdk_manifest_exists == true) {

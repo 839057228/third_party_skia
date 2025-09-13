@@ -42,7 +42,6 @@ declare_args() {
   # large -j to Ninja (e.g. Goma build). Unfortunately this is also one of the
   # slowest steps in a build, so we don't want to limit too much. Use the number
   # of CPUs as a default.
-  dlsymutil_pool_depth = exec_script("num_cpus.py", [], "value")
 
   # Too many linkers running at once causes issues for some builders. Allow
   # such builders to limit the number of concurrent link steps.
@@ -70,11 +69,7 @@ if (current_toolchain == default_toolchain) {
   }
   if (0 <= link_pool_depth) {
     pool("link_pool") {
-      if (link_pool_depth == 0) {
-        depth = exec_script("num_cpus.py", [], "value")
-      } else {
-        depth = link_pool_depth
-      }
+      depth = link_pool_depth
     }
   }
 }

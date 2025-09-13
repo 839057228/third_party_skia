@@ -12,9 +12,6 @@ if (skia_feature_upgrade) {
   import("m133/gn/shared_sources.gni")
   import("m133/gn/skia.gni")
   import("m133/gn/toolchain/wasm.gni")
-  if (is_arkui_x) {
-    import("//foundation/arkui/ace_engine/ace_config.gni")
-  }
 }
 if (!skia_feature_upgrade) {
 import("gn/flutter_defines.gni")
@@ -1456,21 +1453,16 @@ optional("gpu") {
 optional("gif") {
   enabled = !skia_use_wuffs && skia_use_libgifcodec
   _libgifcodec_gni_path = "third_party/externals/libgifcodec/libgifcodec.gni"
-  if ("True" ==
-      exec_script("gn/checkpath.py",
-                  [ rebase_path(_libgifcodec_gni_path, root_build_dir) ],
-                  "trim string")) {
-    public_defines = [ "SK_USE_LIBGIFCODEC" ]
-    public_include_dirs = [
-      ".",
-      skia_libgifcodec_path,
-    ]
-    include_dirs = public_include_dirs
-    import(_libgifcodec_gni_path)
-    sources = rebase_path(libgifcodec_sources + libgifcodec_public,
-                          ".",
-                          skia_libgifcodec_path)
-  }
+  public_defines = [ "SK_USE_LIBGIFCODEC" ]
+  public_include_dirs = [
+    ".",
+    skia_libgifcodec_path,
+  ]
+  include_dirs = public_include_dirs
+  import(_libgifcodec_gni_path)
+  sources = rebase_path(libgifcodec_sources + libgifcodec_public,
+                        ".",
+                        skia_libgifcodec_path)
 }
 
 optional("heif") {
@@ -2348,19 +2340,6 @@ if (use_oh_skia) {
       }
     }
   }
-  if (is_arkui_x) {
-    foreach(item, ace_platforms) {
-      make_skia_deps(item.name) {
-        platform = item.name
-        config = {
-        }
-
-        if (defined(item.config)) {
-          config = item.config
-        }
-      }
-    }
-  }
 }
 
 # DebugCanvas used in experimental/wasm-skp-debugger
@@ -2610,16 +2589,8 @@ if (skia_enable_tools) {
         extra_configs = [ ":skia_private" ]
         launchscreen = "platform_tools/ios/app/LaunchScreen.storyboard"
         data_sources = [ "resources" ]
-        if ("True" == exec_script("${skia_root_dir}/gn/checkdir.py",
-                                  [ rebase_path("skps", root_build_dir) ],
-                                  "trim string")) {
-          data_sources += [ "skps" ]
-        }
-        if ("True" == exec_script("${skia_root_dir}/gn/checkdir.py",
-                                  [ rebase_path("mskps", root_build_dir) ],
-                                  "trim string")) {
-          data_sources += [ "mskps" ]
-        }
+        data_sources += [ "skps" ]
+        data_sources += [ "mskps" ]
       }
     } else {
       # !is_ios

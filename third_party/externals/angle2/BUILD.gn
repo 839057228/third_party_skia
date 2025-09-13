@@ -249,8 +249,6 @@ if (_use_copy_compiler_dll) {
   # We also ship an older DLL for compatiblity with Windows 7 machines without
   # the UCRT. This DLL isn't available in the standard SDK distribution.
   _old_compiler = "$windows_sdk_path/Redist/D3D/$target_cpu/d3dcompiler_old.dll"
-  _has_old_compiler =
-      exec_script("scripts/file_exists.py", [ _old_compiler ], "value")
 
   copy("copy_compiler_dll") {
     sources = [ "$windows_sdk_path/Redist/D3D/$target_cpu/d3dcompiler_47.dll" ]
@@ -676,8 +674,7 @@ action("angle_commit_id") {
   visibility = [ ":angle_version" ]
 
   # Add git as a dependency if it is available.
-  if (angle_enable_commit_id &&
-      exec_script("src/commit_id.py", [ "check" ], "value") == 1) {
+  if (angle_enable_commit_id) {
     # commit id should depend on angle's HEAD revision
     inputs = [ ".git/HEAD" ]
     branch = read_file(".git/HEAD", "string")
@@ -687,12 +684,6 @@ action("angle_commit_id") {
 
       # If git has packed the contents of .git/refs/heads/ in .git/packed-refs,
       # unpack the head before depending on it.
-      exec_script("src/commit_id.py",
-                  [
-                    "unpack",
-                    _ref_file,
-                  ],
-                  "")
       inputs += [ ".git/" + _ref_file ]
     }
   }
@@ -1451,10 +1442,6 @@ if (is_android && symbol_level != 0) {
 if ((angle_standalone || build_with_chromium) && is_android &&
     current_toolchain == default_toolchain) {
   apk_version_code = "0"
-  if (angle_enable_commit_id) {
-    apk_version_code =
-        exec_script("src/commit_id.py", [ "position" ], "trim string")
-  }
 
   # Package ANGLE libraries for normal use on Android
   angle_apk("angle_chromium_apk") {
