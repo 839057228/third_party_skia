@@ -3470,6 +3470,7 @@ if (skia_enable_tools) {
         ":common_flags_images",
         ":compile_all_sksl_tests",
         ":flags",
+        ":fontmgr_factory",
         ":gm",
         ":gpu_tool_utils",
         ":hash_and_encode",
