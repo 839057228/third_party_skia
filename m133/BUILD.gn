@@ -1746,7 +1746,7 @@ optional("jpeg_decode") {
   if (skia_use_system_lib) {
     external_deps = [ "libjpeg-turbo:turbojpeg" ]
   } else {
-    deps += [ "${skia_third_party_dir}/libjpeg-turbo:libjpegm133" ]
+    deps += [ "${skia_third_party_dir}/libjpeg-turbo:libjpeg" ]
   }
   sources = [
     "src/codec/SkJpegCodec.cpp",
@@ -1775,7 +1775,7 @@ optional("jpeg_encode") {
   if (skia_use_system_lib) {
     external_deps = [ "libjpeg-turbo:turbojpeg" ]
   } else {
-    deps += [ "${skia_third_party_dir}/libjpeg-turbo:libjpegm133" ]
+    deps += [ "${skia_third_party_dir}/libjpeg-turbo:libjpeg" ]
   }
   public = skia_encode_jpeg_public
   sources = skia_encode_jpeg_srcs
@@ -1958,12 +1958,12 @@ optional("raw") {
 
   deps = [
     "${skia_third_party_dir}/dng_sdk",
-    "${skia_third_party_dir}/piex:piexm133",
+    "${skia_third_party_dir}/piex:piex",
   ]
   if (skia_use_system_lib) {
     external_deps = [ "libjpeg-turbo:turbojpeg" ]
   } else {
-    deps += [ "${skia_third_party_dir}/libjpeg-turbo:libjpegm133" ]
+    deps += [ "${skia_third_party_dir}/libjpeg-turbo:libjpeg" ]
   }
   # SkRawCodec catches any exceptions thrown by dng_sdk, insulating the rest of
   # Skia.
@@ -2204,7 +2204,7 @@ optional("webp_decode") {
   if (skia_feature_hispeed_plugin) {
     public_defines += [ "USE_HISPEED_PLUGIN" ]
   }
-  deps = [ "${skia_third_party_dir}/libwebp:libwebpm133" ]
+  deps = [ "${skia_third_party_dir}/libwebp:libwebp" ]
   sources = [ "src/codec/SkWebpCodec.cpp" ]
 }
 
@@ -2213,7 +2213,7 @@ optional("webp_encode") {
   public_defines = [ "SK_CODEC_ENCODES_WEBP" ]
   public = skia_encode_webp_public
 
-  deps = [ "${skia_third_party_dir}/libwebp:libwebpm133" ]
+  deps = [ "${skia_third_party_dir}/libwebp:libwebp" ]
   sources = skia_encode_webp_srcs
 }
 
@@ -3318,7 +3318,7 @@ if (skia_enable_tools) {
       "modules/sksg:tests",
       "modules/skshaper",
       "modules/skunicode:tests",
-      "${skia_third_party_dir}/libwebp:libwebpm133",
+      "${skia_third_party_dir}/libwebp:libwebp",
     ]
     if (skia_use_vulkan) {
       external_deps = [ "vulkan-headers:vulkan_headers" ]

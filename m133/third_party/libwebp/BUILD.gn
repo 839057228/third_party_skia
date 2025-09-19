@@ -53,7 +53,7 @@ if (skia_use_system_libwebp2) {
     }
   }
 
-  third_party("libwebpm133") {
+  third_party("libwebp") {
     public_include_dirs = [
       "../externals/libwebp/src",
       "../externals/libwebp",
