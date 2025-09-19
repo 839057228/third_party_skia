@@ -86,6 +86,9 @@ std::unique_ptr<GrDrawOpAtlas> GrDrawOpAtlas::Make(GrProxyProvider* proxyProvide
 #ifdef SK_ENABLE_SMALL_PAGE
                                                    int atlasPageNum,
 #endif
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+                                                   fSingleOwner(owner),
+#endif
                                                    EvictionCallback* evictor,
                                                    std::string_view label) {
     if (!format.isValid()) {
@@ -137,6 +140,9 @@ GrDrawOpAtlas::GrDrawOpAtlas(GrProxyProvider* proxyProvider, const GrBackendForm
 #else
         , fMaxPages(AllowMultitexturing::kYes == allowMultitexturing ?
                             PlotLocator::kMaxMultitexturePages : 1)
+#endif
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+        , fSingleOwner(owner)
 #endif
         , fNumActivePages(0) {
     int numPlotsX = width/plotWidth;

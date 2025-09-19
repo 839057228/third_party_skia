@@ -264,6 +264,10 @@ private:
     bool fUseRadicalsCompact = false;
 #endif
 
+#ifdef SKIA_OHOS_SINGLE_OWNER
+    mutable GrSingleOwner* fSingleOwner;
+#endif
+
     SkDEBUGCODE(void validate(const skgpu::AtlasLocator& atlasLocator) const;)
 };
 
