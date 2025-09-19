@@ -86,6 +86,9 @@ std::unique_ptr<GrDrawOpAtlas> GrDrawOpAtlas::Make(GrProxyProvider* proxyProvide
 #ifdef SK_ENABLE_SMALL_PAGE
                                                    int atlasPageNum,
 #endif
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+                                                   skgpu::SingleOwner* owner,
+#endif
                                                    EvictionCallback* evictor,
                                                    std::string_view label) {
     if (!format.isValid()) {
@@ -95,6 +98,9 @@ std::unique_ptr<GrDrawOpAtlas> GrDrawOpAtlas::Make(GrProxyProvider* proxyProvide
     std::unique_ptr<GrDrawOpAtlas> atlas(new GrDrawOpAtlas(proxyProvider, format, colorType, bpp,
                                                            width, height, plotWidth, plotHeight,
                                                            generationCounter,
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+                                                           owner,
+#endif
 #ifdef SK_ENABLE_SMALL_PAGE
                                                            allowMultitexturing, atlasPageNum, label));
 #else
@@ -115,6 +121,9 @@ std::unique_ptr<GrDrawOpAtlas> GrDrawOpAtlas::Make(GrProxyProvider* proxyProvide
 GrDrawOpAtlas::GrDrawOpAtlas(GrProxyProvider* proxyProvider, const GrBackendFormat& format,
                              SkColorType colorType, size_t bpp, int width, int height,
                              int plotWidth, int plotHeight, GenerationCounter* generationCounter,
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+                             skgpu::SingleOwner* owner,
+#endif
 #ifdef SK_ENABLE_SMALL_PAGE
                              AllowMultitexturing allowMultitexturing, int atlasPageNum, std::string_view label)
 #else
@@ -132,6 +141,9 @@ GrDrawOpAtlas::GrDrawOpAtlas(GrProxyProvider* proxyProvider, const GrBackendForm
         , fAtlasGeneration(fGenerationCounter->next())
         , fPrevFlushToken(AtlasToken::InvalidToken())
         , fFlushesSinceLastUse(0)
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+        , fSingleOwner(owner)
+#endif
 #ifdef SK_ENABLE_SMALL_PAGE
         , fMaxPages(AllowMultitexturing::kYes == allowMultitexturing ? ((atlasPageNum > 16) ? 16 : atlasPageNum) : 1)
 #else

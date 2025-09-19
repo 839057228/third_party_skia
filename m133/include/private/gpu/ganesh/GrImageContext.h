@@ -40,17 +40,17 @@ protected:
 
     GrImageContext* asImageContext() override { return this; }
 
-private:
-    // When making promise images, we currently need a placeholder GrImageContext instance to give
-    // to the SkImage that has no real power, just a wrapper around the ThreadSafeProxy.
-    // TODO: De-power SkImage to ThreadSafeProxy or at least figure out a way to share one instance.
-    static sk_sp<GrImageContext> MakeForPromiseImage(sk_sp<GrContextThreadSafeProxy>);
-
     // In debug builds we guard against improper thread handling
     // This guard is passed to the GrDrawingManager and, from there to all the
     // GrSurfaceDrawContexts.  It is also passed to the GrResourceProvider and SkGpuDevice.
     // TODO: Move this down to GrRecordingContext.
     mutable skgpu::SingleOwner fSingleOwner;
+
+private:
+    // When making promise images, we currently need a placeholder GrImageContext instance to give
+    // to the SkImage that has no real power, just a wrapper around the ThreadSafeProxy.
+    // TODO: De-power SkImage to ThreadSafeProxy or at least figure out a way to share one instance.
+    static sk_sp<GrImageContext> MakeForPromiseImage(sk_sp<GrContextThreadSafeProxy>);
 };
 
 #endif

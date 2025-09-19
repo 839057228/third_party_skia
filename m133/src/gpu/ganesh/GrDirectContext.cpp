@@ -312,7 +312,11 @@ bool GrDirectContext::init() {
     fAtlasManager = std::make_unique<GrAtlasManager>(proxyProvider,
                                                      this->options().fGlyphCacheTextureMaximumBytes,
                                                      allowMultitexturing,
-                                                     this->options().fSupportBilerpFromGlyphAtlas);
+                                                     this->options().fSupportBilerpFromGlyphAtlas
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+                                                     ,&fSingleOwner
+#endif
+                                                    );
     this->priv().addOnFlushCallbackObject(fAtlasManager.get());
 
     return true;
@@ -454,7 +458,11 @@ bool GrDirectContext::wait(int numSemaphores, const GrBackendSemaphore waitSemap
 #if !defined(SK_ENABLE_OPTIMIZE_SIZE)
 skgpu::ganesh::SmallPathAtlasMgr* GrDirectContext::onGetSmallPathAtlasMgr() {
     if (!fSmallPathAtlasMgr) {
-        fSmallPathAtlasMgr = std::make_unique<skgpu::ganesh::SmallPathAtlasMgr>();
+        fSmallPathAtlasMgr = std::make_unique<skgpu::ganesh::SmallPathAtlasMgr>(
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+            &fSingleOwner
+#endif
+        );
 
         this->priv().addOnFlushCallbackObject(fSmallPathAtlasMgr.get());
     }

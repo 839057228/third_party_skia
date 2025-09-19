@@ -29,7 +29,15 @@ static int g_NumFreedShapes = 0;
 
 namespace skgpu::ganesh {
 
-SmallPathAtlasMgr::SmallPathAtlasMgr() {}
+SmallPathAtlasMgr::SmallPathAtlasMgr(
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+        skgpu::SingleOwner* owner
+#endif
+)
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+        : fSingleOwner(owner)
+#endif 
+{}
 
 SmallPathAtlasMgr::~SmallPathAtlasMgr() {
     this->reset();
@@ -84,6 +92,9 @@ bool SmallPathAtlasMgr::initAtlas(GrProxyProvider* proxyProvider, const GrCaps* 
                                  GrDrawOpAtlas::AllowMultitexturing::kYes,
 #ifdef SK_ENABLE_SMALL_PAGE
                                  pageNum,
+#endif
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+                                 fSingleOwner,
 #endif
                                  this,
                                  /*label=*/"SmallPathAtlas");

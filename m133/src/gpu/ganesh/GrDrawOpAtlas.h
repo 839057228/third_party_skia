@@ -13,6 +13,7 @@
 #include "include/gpu/ganesh/GrBackendSurface.h"
 #include "include/private/base/SkAssert.h"
 #include "include/private/base/SkDebug.h"
+#include "include/private/base/SingleOwner.h"
 #include "src/gpu/AtlasTypes.h"
 #include "src/gpu/ganesh/GrDeferredUpload.h"
 #include "src/gpu/ganesh/GrSurfaceProxyView.h"
@@ -90,6 +91,9 @@ public:
                                                AllowMultitexturing allowMultitexturing,
 #ifdef SK_ENABLE_SMALL_PAGE
                                                int atlasPageNum,
+#endif
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+                                               skgpu::SingleOwner* owner,
 #endif
                                                skgpu::PlotEvictionCallback* evictor,
                                                std::string_view label);
@@ -181,6 +185,9 @@ private:
     GrDrawOpAtlas(GrProxyProvider*, const GrBackendFormat& format, SkColorType, size_t bpp,
                   int width, int height, int plotWidth, int plotHeight,
                   skgpu::AtlasGenerationCounter* generationCounter,
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+                  skgpu::SingleOwner* owner,
+#endif
 #ifdef SK_ENABLE_SMALL_PAGE
                   AllowMultitexturing allowMultitexturing, int atlasPageNum, std::string_view label);
 #else
@@ -256,6 +263,9 @@ private:
     // proxies kept separate to make it easier to pass them up to client
     GrSurfaceProxyView fViews[skgpu::PlotLocator::kMaxMultitexturePages];
     Page fPages[skgpu::PlotLocator::kMaxMultitexturePages];
+#ifdef SKIA_OHOS_SINGLE_OWNER
+    mutable skgpu::SingleOwner* fSingleOwner;
+#endif
     uint32_t fMaxPages;
 
     uint32_t fNumActivePages;
@@ -263,7 +273,6 @@ private:
 #ifdef SK_ENABLE_SMALL_PAGE
     bool fUseRadicalsCompact = false;
 #endif
-
     SkDEBUGCODE(void validate(const skgpu::AtlasLocator& atlasLocator) const;)
 };
 

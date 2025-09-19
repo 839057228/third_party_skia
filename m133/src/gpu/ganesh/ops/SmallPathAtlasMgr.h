@@ -43,7 +43,11 @@ class SmallPathAtlasMgr final : public GrOnFlushCallbackObject,
                                 public skgpu::PlotEvictionCallback,
                                 public skgpu::AtlasGenerationCounter {
 public:
-    SmallPathAtlasMgr();
+    SmallPathAtlasMgr(
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+        skgpu::SingleOwner* owner
+#endif
+    );
     ~SmallPathAtlasMgr() override;
 
     void reset();
@@ -102,6 +106,9 @@ private:
     std::unique_ptr<GrDrawOpAtlas> fAtlas;
     ShapeCache                     fShapeCache;
     ShapeDataList                  fShapeList;
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+    mutable skgpu::SingleOwner* fSingleOwner;
+#endif
 };
 
 }  // namespace skgpu::ganesh
