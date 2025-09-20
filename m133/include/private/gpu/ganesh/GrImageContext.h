@@ -38,6 +38,10 @@ protected:
     /** This is only useful for debug purposes */
     skgpu::SingleOwner* singleOwner() const { return &fSingleOwner; }
 
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+    skgpu::SingleOwnerOHOS* singleOwnerOHOS() const { return &fSingleOwnerOHOS; }
+#endif
+
     GrImageContext* asImageContext() override { return this; }
 
 private:
@@ -51,6 +55,9 @@ private:
     // GrSurfaceDrawContexts.  It is also passed to the GrResourceProvider and SkGpuDevice.
     // TODO: Move this down to GrRecordingContext.
     mutable skgpu::SingleOwner fSingleOwner;
+#if defined(SKIA_OHOS_SINGLE_OWNER)
+    mutable skgpu::SingleOwnerOHOS fSingleOwnerOHOS;
+#endif
 };
 
 #endif
