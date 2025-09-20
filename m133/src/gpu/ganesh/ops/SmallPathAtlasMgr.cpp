@@ -85,6 +85,7 @@ bool SmallPathAtlasMgr::initAtlas(GrProxyProvider* proxyProvider, const GrCaps* 
 #ifdef SK_ENABLE_SMALL_PAGE
                                  pageNum,
 #endif
+                                 nullptr,
                                  this,
                                  /*label=*/"SmallPathAtlas");
 
