@@ -30,7 +30,7 @@ class SkFontMgr;
 #include "include/core/SkFontMgr.h"
 #endif
 
-#ifdef ENABLE_DRAWING_ADAPTER
+#if defined(ENABLE_DRAWING_ADAPTER) || defined(ENABLE_TEXT_ENHANCE)
 #include "modules/skparagraph/include/drawing.h"
 #endif
 
@@ -101,8 +101,10 @@ public:
     public:
 #ifdef ENABLE_DRAWING_ADAPTER
         virtual const RSFont& currentFont() const = 0;
+        virtual const RSFont* font() const = 0;
 #else
         virtual const SkFont& currentFont() const = 0;
+        virtual const SkFont* font() const = 0;
 #endif
     };
     class BiDiRunIterator : public RunIterator {
@@ -156,6 +158,7 @@ public:
         TrivialFontRunIterator(const RSFont& font, size_t utf8Bytes)
             : TrivialRunIterator(utf8Bytes), fFont(font) {}
         const RSFont& currentFont() const override { return fFont; }
+        const RSFont* font() const override { return &fFont; }
     private:
         RSFont fFont;
     };
@@ -173,6 +176,7 @@ public:
         TrivialFontRunIterator(const SkFont& font, size_t utf8Bytes)
             : TrivialRunIterator(utf8Bytes), fFont(font) {}
         const SkFont& currentFont() const override { return fFont; }
+        const SkFont* font() const override { return &fFont; }
     private:
         SkFont fFont;
     };
@@ -316,6 +320,22 @@ public:
                        size_t featuresSize,
                        SkScalar width,
                        RunHandler*) const = 0;
+
+#ifndef ENABLE_TEXT_ENHANCE
+    static uint32_t hashBase(const SkTypeface& typeface, SkScalar size);
+    static uint32_t hash(const SkTypeface& typeface, SkScalar size, const char* utf8, size_t utf8Bytes){
+        auto hash = hashBase(typeface, size);
+        return hash ^ hashBuffer(typeface.uniqueID(), utf8, utf8Bytes);
+#else
+    static uint32_t hashBase(const RSTypeface& typeface, SkScalar size);
+    static uint32_t hash(const RSTypeface& typeface, SkScalar size, const char* utf8, size_t utf8Bytes){
+        auto hash = hashBase(typeface, size);
+        return hash ^ hashBuffer(typeface.GetUniqueID(), utf8, utf8Bytes);
+#endif
+    }
+
+    static uint32_t hashBuffer(uint32_t seed, const char* utf8, size_t utf8Bytes);
+    static uint32_t hashFeatures(const Feature* features, size_t featuresSize, size_t begin, size_t end, size_t offset = 0);
 
 private:
     SkShaper(const SkShaper&) = delete;

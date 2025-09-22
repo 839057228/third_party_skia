@@ -26,6 +26,7 @@ namespace textlayout {
 #ifdef ENABLE_TEXT_ENHANCE
 constexpr uint8_t UBIDI_LTR = 0;
 constexpr uint8_t UBIDI_MIXED = 2;
+#define USE_FONT_MGR_ITERATOR
 #endif
 
 void OneLineShaper::commitRunBuffer(const RunInfo&) {
@@ -1011,9 +1012,15 @@ bool OneLineShaper::shape() {
                     }
                     auto unresolvedText = fParagraph->text(unresolvedRange);
 
-                    SkShaper::TrivialFontRunIterator fontIter(font, unresolvedText.size());
                     LangIterator langIter(unresolvedText, blockSpan,
                                       fParagraph->paragraphStyle().getTextStyle());
+#ifdef USE_FONT_MGR_ITERATOR
+                    auto fontIterInstance = SkShaper::MakeFontMgrRunIterator(unresolvedText.begin(), unresolvedText.size(), font,
+                                        fParagraph->fFontCollection->getFallbackManager(), nullptr, font.GetTypeface()->GetFontStyle(),  &langIter);
+                    auto& fontIter = *fontIterInstance.get();
+#else // use trivial font iterator
+                    SkShaper::TrivialFontRunIterator fontIter(font, unresolvedText.size());
+#endif
                     SkShaper::TrivialBiDiRunIterator bidiIter(defaultBidiLevel, unresolvedText.size());
                     auto scriptIter = SkShapers::HB::ScriptRunIterator(unresolvedText.begin(),
                                                                        unresolvedText.size());

@@ -13,6 +13,7 @@
 #include "include/private/base/SkTFitsIn.h"
 #include "modules/skshaper/include/SkShaper.h"
 #include "src/base/SkUTF.h"
+#include "src/core/SkChecksum.h"
 #include <limits.h>
 #include <algorithm>
 #include <cstring>
@@ -188,6 +189,13 @@ public:
         return *fCurrentFont;
     }
 
+    const RSFont* font() const override {
+        if (fCurrentFont) {
+            return fCurrentFont;
+        }
+        return &fFont;
+    }
+
 private:
     char const * fCurrent;
     char const * const fBegin;
@@ -285,6 +293,13 @@ public:
         return *fCurrentFont;
     }
 
+    const SkFont* font() const override {
+        if (fCurrentFont) {
+            return fCurrentFont;
+        }
+        return &fFont;
+    }
+
 private:
     char const * fCurrent;
     char const * const fBegin;
@@ -338,6 +353,44 @@ SkShaper::MakeFontMgrRunIterator(const char* utf8, size_t utf8Bytes, const SkFon
 std::unique_ptr<SkShaper::LanguageRunIterator>
 SkShaper::MakeStdLanguageRunIterator(const char* utf8, size_t utf8Bytes) {
     return std::make_unique<TrivialLanguageRunIterator>(std::locale().name().c_str(), utf8Bytes);
+}
+
+#ifndef ENABLE_TEXT_ENHANCE
+uint32_t SkShaper::hashBase(const SkTypeface& typeface, SkScalar size){
+    uint32_t uniqueId = typeface.uniqueID();
+#else
+uint32_t SkShaper::hashBase(const RSTypeface& typeface, SkScalar size){
+    uint32_t uniqueId = typeface.GetUniqueID();
+#endif
+    // typically unique id is less than full 8 bits
+    uint32_t hash = (uniqueId << 24) | (uniqueId << 16) | SkScalarRoundToInt(size);
+#ifdef INCLUDE_TYPEFACE_HASH
+    // in principle, combining size and unique ID should get us far, but for better seeding combine with
+    // full typeface hash, because of the multiple layers of wrappers, this can be quite (,even too) expensive
+    hash ^= typeface.GetHash();
+#endif
+    return hash;
+}
+
+uint32_t SkShaper::hashBuffer(uint32_t seed, const char* utf8, size_t utf8Bytes) {
+    return SkChecksum::Hash32(utf8, utf8Bytes, seed) | utf8Bytes;
+}
+
+uint32_t SkShaper::hashFeatures(const Feature* features, size_t featuresSize, size_t begin, size_t end, size_t offset)
+{
+    uint32_t result {0};
+    if (features && featuresSize) {
+        for (size_t ii = 0; ii < featuresSize; ii++) {
+            auto effectiveMin = std::max(features[ii].start - offset, begin);
+            auto effectiveMax = std::min(features[ii].end - offset, end);
+            if (effectiveMax > effectiveMin) {
+                // calculate the hash using tag and value + current range (instead full Feature range)
+                result ^= SkChecksum::Hash32(reinterpret_cast<const char*>(&features[ii]), 8,
+                (effectiveMax | (effectiveMin << 16)));
+            }
+        }
+    }
+    return result;
 }
 
 #ifndef ENABLE_TEXT_ENHANCE
