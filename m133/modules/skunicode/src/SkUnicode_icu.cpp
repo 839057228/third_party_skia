@@ -481,8 +481,11 @@ class SkUnicode_icu : public SkUnicode {
     }
 
 #ifdef ENABLE_TEXT_ENHANCE
-    static bool isPunctuation(SkUnichar unichar)
-    {
+    static bool isDot(SkUnichar unichar) { return unichar == '.'; }
+
+    static bool isAtSign(SkUnichar unichar) { return unichar == '@'; }
+
+    static bool isPunctuation(SkUnichar unichar) {
         if (sk_u_ispunct(unichar)) {
             return true;
         }
@@ -507,10 +510,13 @@ class SkUnicode_icu : public SkUnicode {
         }
         return false;
     }
+
     static bool isEllipsis(SkUnichar unichar) { return (unichar == 0x2026 || unichar == 0x002E); }
+
     static bool isGraphemeExtend(SkUnichar unichar) {
         return sk_u_hasBinaryProperty(unichar, UCHAR_GRAPHEME_EXTEND);
     }
+
     static bool isCustomSoftBreak(SkUnichar unichar) {
         // ‘ “ ( [ { < « — – • – – $ £ € + = × \ % ° # * @ _ § © ®
         static const std::unordered_set<SkUnichar> kBreakTriggerCodePoints {
@@ -623,6 +629,17 @@ public:
     }
 
 #ifdef ENABLE_TEXT_ENHANCE
+    void processEamil(skia_private::TArray<SkUnicode::CodeUnitFlags, true>* results,
+        int i, SkUnichar unichar) {
+        if (!fSawAtSign && isAtSign(unichar)) {
+            fSawAtSign = true;
+            return;
+        }
+        if (fSawAtSign && isDot(unichar)) {
+            results->at(i) |= SkUnicode::kSoftLineBreakBefore;
+        }
+    }
+
     void processPunctuationAndEllipsis(skia_private::TArray<SkUnicode::CodeUnitFlags, true>* results,
         int i, SkUnichar unichar) {
         if (SkUnicode_icu::isPunctuation(unichar)) {
@@ -813,6 +830,9 @@ public:
 
 private:
     sk_sp<SkBidiFactory> fBidiFact = sk_make_sp<SkBidiICUFactory>();
+#ifdef ENABLE_TEXT_ENHANCE
+    bool fSawAtSign{false};
+#endif
 };
 
 namespace SkUnicodes::ICU {
