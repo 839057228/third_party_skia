@@ -481,8 +481,11 @@ class SkUnicode_icu : public SkUnicode {
     }
 
 #ifdef ENABLE_TEXT_ENHANCE
-    static bool isPunctuation(SkUnichar unichar)
-    {
+    static bool isDot(SkUnichar unichar) { return unichar == '.'; }
+
+    static bool isAtSign(SkUnichar unichar) { return unichar == '@'; }
+
+    static bool isPunctuation(SkUnichar unichar) {
         if (sk_u_ispunct(unichar)) {
             return true;
         }
@@ -507,16 +510,19 @@ class SkUnicode_icu : public SkUnicode {
         }
         return false;
     }
+
     static bool isEllipsis(SkUnichar unichar) { return (unichar == 0x2026 || unichar == 0x002E); }
+
     static bool isGraphemeExtend(SkUnichar unichar) {
         return sk_u_hasBinaryProperty(unichar, UCHAR_GRAPHEME_EXTEND);
     }
+
     static bool isCustomSoftBreak(SkUnichar unichar) {
-        // ‘ “ ( [ { < « — – • – – $ £ € + = × \ % ° # * @ _ § © ®
+        // ‘ “ ( [ { < « — – • – – $ £ € + = × \ % # * @ § © ®
         static const std::unordered_set<SkUnichar> kBreakTriggerCodePoints {
             0x2018, 0x201C, 0x0028, 0x005B, 0x007B, 0x003C, 0x00AB, 0x2014, 0x2013,
             0x2022, 0x0024, 0x00A3, 0x20AC, 0x002B, 0x003D, 0x00D7, 0x005C, 0x0025,
-            0x00B0, 0x0023, 0x002A, 0x0040, 0x005F, 0x00A7, 0x00A9, 0x00AE
+            0x0023, 0x002A, 0x0040, 0x00A7, 0x00A9, 0x00AE
         };
 
         return kBreakTriggerCodePoints.count(unichar) > 0;
@@ -623,6 +629,17 @@ public:
     }
 
 #ifdef ENABLE_TEXT_ENHANCE
+    void processEmail(skia_private::TArray<SkUnicode::CodeUnitFlags, true>* results,
+        int i, SkUnichar unichar) {
+        if (!fSawAtSign && isAtSign(unichar)) {
+            fSawAtSign = true;
+            return;
+        }
+        if (fSawAtSign && isDot(unichar)) {
+            results->at(i) |= SkUnicode::kSoftLineBreakBefore;
+        }
+    }
+
     void processPunctuationAndEllipsis(skia_private::TArray<SkUnicode::CodeUnitFlags, true>* results,
         int i, SkUnichar unichar) {
         if (SkUnicode_icu::isPunctuation(unichar)) {
@@ -680,6 +697,7 @@ public:
                     results->at(i) |= SkUnicode::kIdeographic;
                 }
                 processPunctuationAndEllipsis(results, i, unichar);
+                processEmail(results, i, unichar);
             }
 
             if (SkUnicode_icu::isGraphemeExtend(unichar)) {
@@ -813,6 +831,9 @@ public:
 
 private:
     sk_sp<SkBidiFactory> fBidiFact = sk_make_sp<SkBidiICUFactory>();
+#ifdef ENABLE_TEXT_ENHANCE
+    bool fSawAtSign{false};
+#endif
 };
 
 namespace SkUnicodes::ICU {
