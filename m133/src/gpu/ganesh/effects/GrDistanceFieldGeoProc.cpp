@@ -285,6 +285,11 @@ void GrDistanceFieldA8TextGeoProc::addToKey(const GrShaderCaps& caps,
     key |= ProgramImpl::ComputeMatrixKey(caps, fLocalMatrix) << 16;
     b->add32(key);
     b->add32(this->numTextureSamplers());
+#ifndef SK_ENABLE_SMALL_PAGE
+    b->add32(0, "smallPage");
+#else
+    b->add32(1, "smallPage");
+#endif
 }
 
 std::unique_ptr<GrGeometryProcessor::ProgramImpl> GrDistanceFieldA8TextGeoProc::makeProgramImpl(
@@ -538,6 +543,11 @@ void GrDistanceFieldPathGeoProc::addToKey(const GrShaderCaps& caps,
     key |= fLocalMatrix.hasPerspective() << (16 + ProgramImpl::kMatrixKeyBits);
     b->add32(key);
     b->add32(this->numTextureSamplers());
+#ifndef SK_ENABLE_SMALL_PAGE
+    b->add32(0, "smallPage");
+#else
+    b->add32(1, "smallPage");
+#endif
 }
 
 std::unique_ptr<GrGeometryProcessor::ProgramImpl> GrDistanceFieldPathGeoProc::makeProgramImpl(
@@ -861,6 +871,11 @@ void GrDistanceFieldLCDTextGeoProc::addToKey(const GrShaderCaps& caps,
     key |= fFlags << 16;
     b->add32(key);
     b->add32(this->numTextureSamplers());
+#ifndef SK_ENABLE_SMALL_PAGE
+    b->add32(0, "smallPage");
+#else
+    b->add32(1, "smallPage");
+#endif
 }
 
 std::unique_ptr<GrGeometryProcessor::ProgramImpl> GrDistanceFieldLCDTextGeoProc::makeProgramImpl(

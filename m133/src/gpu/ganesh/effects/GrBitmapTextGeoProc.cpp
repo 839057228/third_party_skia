@@ -216,6 +216,11 @@ void GrBitmapTextGeoProc::addToKey(const GrShaderCaps& caps, skgpu::KeyBuilder* 
                "localMatrixType");
     b->add32(this->numTextureSamplers(), "numTextures");
     b->add32(GrColorSpaceXform::XformKey(fColorSpaceXform.get()), "colorSpaceXform");
+#ifndef SK_ENABLE_SMALL_PAGE
+    b->add32(0, "smallPage");
+#else
+    b->add32(1, "smallPage");
+#endif
 }
 
 std::unique_ptr<GrGeometryProcessor::ProgramImpl> GrBitmapTextGeoProc::makeProgramImpl(
