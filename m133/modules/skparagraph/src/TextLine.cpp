@@ -1517,7 +1517,7 @@ std::unique_ptr<Run> TextLine::shapeString(const SkString& str, const Cluster* c
     // Initialize textStyle from the current cluster to prevent block-missing after line break.
     TextRange omittedTextRange(cluster->textRange().start, fOwner->text().size());
     BlockRange omittedTextBlockRange = fOwner->findAllBlocks(omittedTextRange);
-    if(omittedTextBlockRange.start < fOwner->text().size()){
+    if (omittedTextBlockRange.start < fOwner->text().size()) {
         textStyle = fOwner->block(omittedTextBlockRange.start).fStyle;
     }
 #endif
@@ -1542,8 +1542,8 @@ std::unique_ptr<Run> TextLine::shapeString(const SkString& str, const Cluster* c
         font.SetEdging(RSDrawing::FontEdging::ANTI_ALIAS);
         font.SetHinting(RSDrawing::FontHinting::SLIGHT);
         font.SetSubpixel(true);
-        std::unique_ptr<SkShaper> shaper = SkShapers::HB::ShapeDontWrapOrReorder(fOwner->getUnicode(), 
-            fallback ? RSFontMgr::CreateDefaultFontMgr() : RSFontMgr::CreateDefaultFontMgr());
+        std::unique_ptr<SkShaper> shaper = SkShapers::HB::ShapeDontWrapOrReorder(fOwner->getUnicode(),
+                fallback ? RSFontMgr::CreateDefaultFontMgr() : RSFontMgr::CreateDefaultFontMgr());
         const SkBidiIterator::Level defaultLevel = SkBidiIterator::kLTR;
         const char* utf8 = str.c_str();
         size_t utf8Bytes = str.size();
