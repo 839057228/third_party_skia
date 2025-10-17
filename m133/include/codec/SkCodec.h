@@ -843,6 +843,12 @@ public:
     SkSampler* callGetSampler(bool flag) { return this->getSampler(flag); }
 #endif
 
+    // Optional for raw image stream info
+    bool isFormRaw = false;
+    std::uint32_t rawType = 0;
+    std::uint32_t offsetInRaw = 0;
+    std::uint32_t lengthInRaw = 0;
+
 protected:
     const SkEncodedInfo& getEncodedInfo() const { return fEncodedInfo; }
 

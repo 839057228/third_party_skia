@@ -59,6 +59,7 @@
 
 #include "src/piex.h"  // NO_G3_REWRITE
 #include "src/piex_types.h"  // NO_G3_REWRITE
+#include "src/image_type_recognition/image_type_recognition_lite.h"
 
 using namespace skia_private;
 
@@ -669,8 +670,9 @@ std::unique_ptr<SkCodec> SkRawCodec::MakeFromStream(std::unique_ptr<SkStream> st
     // Does not take the ownership of rawStream.
     SkPiexStream piexStream(rawStream.get());
     ::piex::PreviewImageData imageData;
-    if (::piex::IsRaw(&piexStream)) {
-        ::piex::Error error = ::piex::GetPreviewImageData(&piexStream, &imageData);
+    ::piex::Error error = ::piex::GetPreviewImageData(&piexStream, &imageData);
+    auto rawType = static_cast<::piex::image_type_recognition::RawImageTypes>(imageData.raw_type);
+    if (::piex::image_type_recognition::IsRaw(rawType)) {
         if (error == ::piex::Error::kFail) {
             *result = kInvalidInput;
             return nullptr;
@@ -699,8 +701,14 @@ std::unique_ptr<SkCodec> SkRawCodec::MakeFromStream(std::unique_ptr<SkStream> st
                 *result = kInvalidInput;
                 return nullptr;
             }
-            return SkJpegCodec::MakeFromStream(std::move(memoryStream), result,
-                                               std::move(profile));
+            auto codec = SkJpegCodec::MakeFromStream(std::move(memoryStream), result, std::move(profile));
+            if (codec != nullptr) {
+                codec->isFormRaw = true;
+                codec->rawType = imageData.raw_type;
+                codec->offsetInRaw = imageData.preview.offset;
+                codec->lengthInRaw = imageData.preview.length;
+            }
+            return codec;
         }
     }
 
