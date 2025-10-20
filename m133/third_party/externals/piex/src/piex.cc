@@ -662,7 +662,13 @@ Error GetPreviewImageData(StreamInterface* data,
   }
   RangeCheckedBytePtr header_buffer(file_header.data(), file_header.size());
 
+#ifdef SK_ENABLE_OHOS_CODEC
+  RawImageTypes rawType = RecognizeRawImageTypeLite(header_buffer);
+  preview_image_data->raw_type = static_cast<uint32_t>(rawType);
+  switch (rawType) {
+#else
   switch (RecognizeRawImageTypeLite(header_buffer)) {
+#endif
     case image_type_recognition::kArwImage:
       return ArwGetPreviewData(data, preview_image_data);
     case image_type_recognition::kCr2Image:

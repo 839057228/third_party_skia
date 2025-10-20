@@ -12,6 +12,9 @@ third_party("piexm133") {
   public_include_dirs = [ "../externals/piex" ]
 
   defines = [ "BREAK_IF_DEBUGGING_AND_OUT_OF_RANGE" ]
+  if (is_ohos) {
+    defines += [ "SK_ENABLE_OHOS_CODEC" ]
+  }
 
   sources = [
     "../externals/piex/src/binary_parse/cached_paged_byte_array.cc",
